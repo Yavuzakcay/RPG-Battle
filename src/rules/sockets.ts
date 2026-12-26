@@ -1,7 +1,7 @@
 /**
  * Görev KATALOG-GUC-TAM D: mühür taşı yuvaları (zırha/kalkana/cübbeye takılan artifact; `data/yuva-kurallari.json`).
  * Taş ayrı bir kapsayıcı değil: yuvaya takılınca etkisini yuvanın eşyasını giyene verir; yuvada olmayan (gevşek) taş etkisizdir.
- * - Konaklar: giyilen SRD zırhı (`$armor`) ve kalkanı (`$shield`): kademe 1 yuva; katalog zırhı/kalkanı/cübbesi (taşınan): 1 yuva,
+ * - Konaklar: giyilen SRD zırhı (`$armor`) ve kalkanı (`$shield`): kademe 1 yuva; katalog zırhı/kalkanı/cübbesi: 1 yuva,
  *   nadirlikte kademe 2; özel konaklar (Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü): 10 yuva, yalnız Seviye 3.
  * - Taş kademesi ≤ yuva kademesi; Sv.1 cübbeye takılmaz (PDF); Sv.3 yalnız özel konaklarda.
  * - Etkiler: Sv.1 türüne sabit −3 (`k109.flatReduce`), Sv.2 eşya kaydının kendisi (`activeItemNames`'e girer: direnç + paket
@@ -9,11 +9,15 @@
  *   Hükümdar Vuruşu (silah isabetine ilk taşın türünden 1d6 / 1d8 / 2d6).
  * - Görev SILAH-AILELERI (PR 3a): aile konağı (`Item.aile`, `konak.aile`): anahtar aile kimliği, 1 yuva, kademe evreden; L7 (kademe 3)
  *   İlkel taşı alır. Silah yuvasındaki taş savunma vermez, bağlı silahın isabetine ek hasar verir (`weaponSocketHits`). Bir taş tek konakta.
+ * - Görev KUSANMA PR 2 (kural sürümü 207): yalnız gerçekten giyilen gövde zırhının ve tutulan kalkanın yuvası var: büyülü zırh giyiliyorsa
+ *   tabanınınki (`$armor`), zırhsızken hiçbiri sayılmaz. Açıkta kalan taş çantaya döner (`orphanStones` → `kusanma.ts` `yuvaDuzelt`).
+ *   206 ve altında kurulan savaşçı (`yuvaCift`) eski çift yuvayla.
  * Saf (React, DOM, localStorage yok).
  */
 import data from '../../data/yuva-kurallari.json';
 import aileVeri from '../../data/esya-aileleri.json';
 import { items } from '../data';
+import { kusanili } from './kusanmaHook';
 export { yukAdi } from './yukAdi';
 
 type Tier = 1 | 2 | 3;
@@ -33,7 +37,7 @@ export const familySpellWeapon = (aile: string): boolean => !!AILE.silah.find((f
  * işlemez, bağlı silahın isabetine ek hasar).
  */
 export interface SocketHost { key: string; name: string; slots: number; tier: Tier; only?: Tier; robe?: boolean; permanent?: boolean; family?: string; weapon?: boolean }
-type SheetLike = { itemNames: string[]; armorName?: string | null; shield?: boolean; yuvalar?: Record<string, string[]> };
+type SheetLike = { itemNames: string[]; armorName?: string | null; shield?: boolean; yuvalar?: Record<string, string[]>; yuvaCift?: true; kusanmaKapali?: true };
 
 /** SILAH-AILELERI: evrenin yuva kademesi (0 yuvasız; L3–4 → 1, L5–6 → 2, L7 → 3; `data/esya-aileleri.json`). */
 export const evreTier = (evre: number | undefined): 0 | Tier => AILE.evreler.find((e) => e.evre === evre)?.yuva ?? 0;
@@ -45,10 +49,14 @@ const itemById = (id: string) => items.find((i) => i.id === id);
 const itemByName = (n: string) => items.find((i) => i.name === n);
 
 /** Karakterin yuva taşıyan eşyaları. */
-export function socketHosts(s: SheetLike): SocketHost[] {
+export function socketHosts(raw: SheetLike): SocketHost[] {
+  const eski = !!raw.yuvaCift || !!raw.kusanmaKapali;
+  const s = eski ? raw : kusanili(raw);
   const out: SocketHost[] = [];
-  if (s.armorName) out.push({ key: '$armor', name: s.armorName, slots: 1, tier: 1 });
-  if (s.shield) out.push({ key: '$shield', name: 'Shield', slots: 1, tier: 1 });
+  // Giyilen katalog zırhı ya da kalkanı kendi konağını taşır (SRD'nin büyülü zırhında yuva düz zırhınki gibi: `$armor`).
+  const buyulu = (tur: string): boolean => !eski && s.itemNames.some((n) => { const k = itemByName(n)?.katalog; return k?.tur === tur && k.yuva !== D.konak.cubbeYuvasi; });
+  if (s.armorName && (eski || s.armorName !== 'Zırhsız') && !buyulu('zirh')) out.push({ key: '$armor', name: s.armorName, slots: 1, tier: 1 });
+  if (s.shield && !buyulu('kalkan')) out.push({ key: '$shield', name: 'Shield', slots: 1, tier: 1 });
   for (const n of s.itemNames) {
     const it = itemByName(n);
     const k = (it as { katalog?: { tur?: string; yuva?: string; nadirlik?: string } } | undefined)?.katalog;
@@ -98,6 +106,15 @@ export function socketedStones(s: SheetLike): Array<{ host: SocketHost; stones: 
     byKey.set(h.key, list);
   }
   return hosts.map((h) => ({ host: h, stones: byKey.get(h.key) ?? [] })).filter((x) => x.stones.length);
+}
+
+/**
+ * Görev KUSANMA PR 2: konağı artık giyilmeyen ya da taşınmayan taşlar (konak anahtarı → taş kimlikleri). Kaynaşmış taşlar (kalıcı konak)
+ * zırhıyla kalır; sınıf silahı ailesinin taşı eskisi gibi ailesini bekler (evre yükselince yeni evreye geçer).
+ */
+export function orphanStones(s: SheetLike): Array<{ key: string; stones: string[] }> {
+  const hosts = new Set(socketHosts(s).map((h) => h.key));
+  return Object.entries(s.yuvalar ?? {}).filter(([key, l]) => l.length && !hosts.has(key) && !D.konak.ozel[key]?.kalici && !D.konak.aile?.[key]).map(([key, stones]) => ({ key, stones }));
 }
 
 /** Taş başka bir konakta takılı mı (oluşturucu listesi: taş tek yerde). */

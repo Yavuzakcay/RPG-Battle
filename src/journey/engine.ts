@@ -4,7 +4,7 @@
  * Kurallar `data/yolculuk/ayarlar.json`: saat sayacı, kısa/uzun dinlenme (SRD 5.2.1 Resting), kısa dinlenme sınırı ve
  * Kolay'da 1 HP ile kalkma (ev kuralları), ganimet (altın + iksir), kilometre taşı ya da XP ile seviye.
  */
-import { esyaKazan, esyasiVar } from '../rules/kusanma';
+import { cikar, esyaKazan, esyasiVar, kusan, kusanmaSatirlari, uyumDolu } from '../rules/kusanma';
 import ayar from '../../data/yolculuk/ayarlar.json';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { getClass, items } from '../data';
@@ -200,6 +200,14 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       if (isFinalStop(state)) events.push({ type: 'journey_finished', result: 'won' });
       return done(state, events);
     }
+    case 'equip_item': {
+      const m = state.party.find((x) => x.id === cmd.memberId);
+      if (!state.kosu || !state.stopDone) return fail('Savaş sürerken kuşanılmaz.');
+      const { ustunde, canta } = m ? kusanmaSatirlari(m.sheet) : { ustunde: [], canta: [] };
+      if (!m || !(cmd.giy ? canta : ustunde).some((x) => x.ad === cmd.item)) return fail('Bu eşya burada değil.');
+      if (cmd.giy && uyumDolu(m.sheet, cmd.item)) return fail('Uyum dolu.');
+      return done(state, [{ type: 'item_equipped', memberId: m.id, item: cmd.item, giy: cmd.giy }]);
+    }
     case 'drink_potion': {
       const m = state.party.find((x) => x.id === cmd.memberId);
       if (cmd.item) {
@@ -280,6 +288,13 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       const party = s.party.map((m) => (e.revived.includes(m.id) ? { ...m, status: up(m.status) } : m));
       return { ...s, party, stop: e.stop, hour: e.hour, stopDone: settledOnArrival(next), ...(s.path && next ? { path: [...s.path, next.id] } : {}) };
     }
+    case 'item_equipped':
+      return { ...s, party: s.party.map((m) => {
+        if (m.id !== e.memberId) return m;
+        const sheet = e.giy ? kusan(m.sheet, e.item, { duzSakla: true }) : cikar(m.sheet, e.item);
+        // Can tavanı düşerse (CON artıran zırh çıkarsa) can da tavana iner.
+        return { ...m, sheet, status: { ...m.status, hp: Math.min(m.status.hp, fullStatus(sheet).hp) } };
+      }) };
     case 'potion_drunk':
       if (e.item) return withoutItems({ ...s, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: { ...m.status, hp: e.hp } } : m)) }, { [e.ownerId ?? e.memberId]: [e.item] });
       return { ...s, potions: s.potions - 1, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: { ...m.status, hp: e.hp } } : m)) };

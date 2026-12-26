@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUSANMA PR 2: kuşanma arayüzü ve tek Mühür Taşı yuvası (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
+
+- **Oluşturucu:** büyülü silah, zırh ve kalkan "Silah ekle" ve "Zırhı değiştir" katlarının "Büyülü" bölümünde (arama, taban türü, nadirlik; ilk 24 kart, şu an takılabilenler önce). "Eşya ekle"de yalnız aksesuar, tüketilebilir, sihirli ve araç; zırhsız cüppeler aksesuarda, büyülü cephane tüketilebilirde. Yetkinlik süzgeci, uyum sayacı ve uyum koşulu ortak.
+- **Kuşan / Çıkar:** karakter kartında "Kuşandıkları" katı, oluşturucuda çanta satırı, Akın'da yalnız savaş arasında (yolculuk komutu `equip_item`, olay `item_equipped`).
+- **Tek yuva (kullanıcı kararı):** Mühür Taşı yuvası yalnız gerçekten giyilen gövde zırhında ve tutulan kalkanda. Büyülü zırh giyiliyorsa taban zırhınki, zırhsızken hiçbiri sayılmaz (eskiden "Zırhsız" da yuva taşıyordu). SRD'nin büyülü zırhında yuva düz zırhınki gibi kademe 1. Cüppe, Koruyucu Ejderha Mührü ve sınıf silahı yuvaları aynen.
+- **Açıkta kalan taş:** silinmez, çantaya döner ve not çıkar (eski karakterde açılışta bir kez, zırh ya da kalkan değişince ekranda). Kaltakkıran'ın kaynaşmış taşları zırhıyla kalır; sınıf silahı ailesinin taşı eskisi gibi ailesini bekler. Düz zırhtan düz zırha geçince taş yeni zırhta kalır.
+- **Eski kayıt:** 206 ve altında kurulan savaşçı iki yuvayla; kayıtlı savaş savaşçıyı içinde taşır. Hazır kâğıtlar ve sim partileri 207'de aynı.
+- **Hasar türleri** oyuncunun dilinde: kart, eşya özeti ve savaş çekmecesi (`equipmentText.ts` `hasarAdi`; canavar saldırısının SRD metni `hasarMetni`). Rapor görüntüsü depoya girmez, sohbette gösterilir (kullanıcı kuralı).
 ## Kart hatası: kâğıt boss Akın ve Hazır savaş kartında kendi çizimiyle (2026-12-26; yalnız görünüm; sürümler aynı)
 
 - Kartlar kâğıt bossu (iblis, melek, Malek, Mora, Tarvok, Hex) alt sınıf jetonuyla çiziyordu; savaşta doğruydu. Boss profilinden jeton üreten tek işlev artık `src/battle/bossFazlar.ts` `bossAvatar`: savaş (`withBossProfil`) ve kart (`src/app/sheetFoe.ts` `sheetFoeAvatar`) ikisi de onu kullanır. Kâğıt düşmanı savaş dışında çizen yeni ekran `sheetFoeAvatar` kullanır, `sheetAvatar` değil.

@@ -6,6 +6,7 @@
 import { items } from '../../data';
 import { t } from '../../i18n';
 import { STONE_IDS, socketHosts, socketProblem, stoneUsedElsewhere } from '../../rules/sockets';
+import { esyaTabani, giyilenler, kusanmaAdi } from '../../rules/kusanma';
 import StoneGlowIcon from '../../ui/StoneGlowIcon';
 import type { CharacterSheet } from '../../rules/stats';
 import { Fold, InfoPop } from './shared';
@@ -15,8 +16,9 @@ import { LazySigilIcon, SIGIL_HOST } from '../../ui/sigilLazy';
 type SetFn = (p: Partial<CharacterSheet>) => void;
 
 export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: SetFn }) {
-  const W = t().builder.wiz;
-  const hosts = socketHosts(s);
+  const W = t().builder.wiz, giy = giyilenler(s);
+  // SRD'nin büyülü zırhı ve kalkanı kendi adıyla ("Half Plate Armor +1").
+  const hosts = socketHosts(s).map((h) => { const it = h.key === '$armor' ? giy.zirh : h.key === '$shield' ? giy.kalkan : undefined; return it ? { ...h, name: kusanmaAdi(it, esyaTabani(s, it)) } : h; });
   const total = hosts.reduce((n, h) => n + h.slots, 0);
   const used = hosts.reduce((n, h) => n + (s.yuvalar?.[h.key]?.length ?? 0), 0);
   const nameOf = (id: string) => items.find((i) => i.id === id)?.name ?? id;
@@ -25,7 +27,10 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
     if (id) cur[i] = id; else cur.splice(i, 1);
     const next = { ...(s.yuvalar ?? {}), [key]: cur.filter(Boolean) };
     if (!next[key]?.length) delete next[key];
-    set({ yuvalar: next });
+    // Görev KUSANMA PR 2: çantaya dönmüş taş yuvaya takılınca çantadan alınır.
+    const takili = new Set(Object.values(next).flat().map(nameOf));
+    const canta = s.canta?.filter((n) => !takili.has(n));
+    set({ yuvalar: next, ...(canta && canta.length !== s.canta?.length ? { canta: canta.length ? canta : undefined } : {}) });
   };
   // ARAYUZ-SADE-9 (S13): taş takılıysa ya da 2+ seviyede yuvalı eşya varsa açık; 1. seviyede taşsızken ve yuvalı eşya yokken
   // (SADE-KAPANIS: her seviyede, "Yuva yok" satırı açıkta görünmez) katlı.
