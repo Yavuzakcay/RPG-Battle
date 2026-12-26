@@ -2,6 +2,11 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ESKI-HARITA-DISI: eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26; kural ve kayıt sürümü aynı)
+
+- Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
+- `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
+
 ## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
 
 - **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı).
