@@ -149,5 +149,13 @@
    {"id":"calinan-ganimet","kind":"chest","at":[23,8]}
   ]
  },
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "dayan": {
+   "ad": {"tr":"Ork kampında 6 tur dayan","en":"Hold in the orc camp for 6 rounds"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
+ }
 }

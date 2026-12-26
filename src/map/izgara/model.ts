@@ -107,6 +107,8 @@ export interface IzgaraVeri {
   v1Hiza?: { sutun: readonly (readonly [number, number])[]; satir: readonly (readonly [number, number])[] };
   /** `ertelendi`: listede yok (`veri.ts` `IZGARALAR`), yalnız dosyası durur. */
   durum: 'taslak' | 'onayli' | 'ertelendi';
+  /** Görev AKIN-20: Akın görevleri, doğrudan v2 altıgeniyle (1 tabanlı; RawMap `gorevler` biçimi). */
+  gorevler?: Record<string, unknown>;
   gorseller: readonly IzgaraGorseli[];
   izgara: IzgaraTanimi;
   maske?: readonly Poligon[];

@@ -4,7 +4,7 @@
  * ve jetonuyla gelir; tek başına seçilen canavar değişmez. Kod hiçbir boss adı bilmez.
  */
 import data from '../../data/mahser-kadro.json';
-import type { Monster } from '../data';
+import { getMonster, type Monster } from '../data';
 import { isKagitKey, KAGIT_PREFIX } from './sheetFoe';
 
 interface Kadro { dusmanlar: Record<string, number>; hayvan?: { canavar: string; gorsel: string; ad: { tr: string; en: string } } }
@@ -54,4 +54,9 @@ export function kadroHayvanlari(monsters: readonly Monster[]): KadroHayvani[] {
     const m = hayvan && monsters.find((x) => x.id === hayvan.canavar);
     return m && hayvan ? [{ key: `${HAYVAN_PREFIX}${KAGIT_PREFIX}${id}`, ad: hayvan.ad, monster: { ...m, avatar: hayvan.gorsel, avatarUyku: hayvan.gorsel } }] : [];
   });
+}
+/** `kagit:<kimlik>` boss'un kadrosundaki hayvan (yoksa undefined). */
+export function kadroHayvani(kagitId: string): KadroHayvani | undefined {
+  const h = isKagitKey(kagitId) ? mahserKadrosu(kagitId)?.hayvan : undefined;
+  return h && kadroHayvanlari([getMonster(h.canavar)]).find((x) => x.key === `${HAYVAN_PREFIX}${kagitId}`);
 }

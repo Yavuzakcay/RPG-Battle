@@ -49,5 +49,8 @@
     {"ad": "kuzeybati", "hedef": null, "poligon": [[0, 200], [60, 200], [60, 510], [0, 510]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 890], [2576, 890], [2576, 1120], [2510, 1120]]}
   ],
-  "not": "Görselde köprü taş ayaklı, tahta korkuluklu."
+  "not": "Görselde köprü taş ayaklı, tahta korkuluklu.",
+  "gorevler": {
+    "sandik": {"ad": {"tr": "Kanyondaki sandığı al", "en": "Take the chest from the canyon"}, "list": [{"id": "al", "kind": "retrieve", "objectId": "kanyon-sandigi", "hexes": [[5, 13], [5, 12], [6, 13], [6, 12], [4, 13], [4, 12], [5, 14], [5, 11], [6, 14], [6, 11]]}], "nesneler": [{"id": "kanyon-sandigi", "kind": "chest", "at": [19, 13]}]}
+  }
 }

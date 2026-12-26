@@ -100,11 +100,12 @@ export function akinEkOdulleri(j: JourneyState): string[] {
   return out;
 }
 
-/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. */
-export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[]): JourneyPrize[] {
+/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. `gorevPayi`: tamamlanan görev için sona ikinci bir eşya. */
+export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[], gorevPayi = false): JourneyPrize[] {
   const rng = seededRng((j.seed ^ ((j.stop + 1) * 0x9e3779b1)) >>> 0);
   const olu = party.some((m) => m.status.dead);
   const iksir = iksirSec(party, j.level, rng);
   const esya = esyaSec(party, j.level, j.items ?? [], rng) ?? (olu ? iksir : iksirSec(party, j.level, rng, iksir && 'id' in iksir ? iksir.id : undefined));
-  return [esya, olu ? { tur: 'diriltme' } as const : iksir, { tur: 'kisa' } as const].filter((x): x is JourneyPrize => !!x);
+  const pay = gorevPayi ? esyaSec(party, j.level, [...(j.items ?? []), ...(esya && 'id' in esya ? [esya.id] : [])], rng) : null;
+  return [esya, olu ? { tur: 'diriltme' } as const : iksir, { tur: 'kisa' } as const, pay].filter((x): x is JourneyPrize => !!x);
 }

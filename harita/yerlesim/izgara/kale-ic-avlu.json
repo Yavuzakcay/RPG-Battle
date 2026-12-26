@@ -71,5 +71,8 @@
     { "ad": "ic-kale-kapisi", "hedef": "kale-taht-salonu", "poligon": [[1165, 320], [1325, 320], [1325, 400], [1165, 400]] },
     { "ad": "bati-kapisi", "hedef": "zindan", "poligon": [[265, 730], [345, 730], [345, 830], [265, 830]] }
   ],
-  "not": "Zindan çıkışı v1'de avlunun kuzeybatı merdivenindeydi; bu görselde o merdiven yok, batı surundaki küçük kapıya bağlandı. Gece kademeleri bu görselle aynı kamera değil: kale-esas-kare."
+  "not": "Zindan çıkışı v1'de avlunun kuzeybatı merdivenindeydi; bu görselde o merdiven yok, batı surundaki küçük kapıya bağlandı. Gece kademeleri bu görselle aynı kamera değil: kale-esas-kare.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Avluyu 6 tur tut", "en": "Hold the courtyard for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

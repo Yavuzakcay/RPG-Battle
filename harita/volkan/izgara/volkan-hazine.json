@@ -355,5 +355,8 @@
     ]
    }
   ]
- }
+ },
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Hazinenin başında 6 tur dayan", "en": "Hold by the hoard for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

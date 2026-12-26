@@ -74,5 +74,8 @@
     {"ad": "cukur-guney", "hedef": null, "poligon": [[1860, 1500], [2080, 1500], [2080, 1571], [1860, 1571]]},
     {"ad": "magara", "hedef": null, "poligon": [[2380, 640], [2460, 620], [2460, 710], [2380, 710]]}
   ],
-  "not": "Gece görseli gündüzden biraz farklı kırpılmış (`hiza`); tek ızgara ikisini de karşılar. Kuzeydoğudaki mağara ağzının hedefi yok."
+  "not": "Gece görseli gündüzden biraz farklı kırpılmış (`hiza`); tek ızgara ikisini de karşılar. Kuzeydoğudaki mağara ağzının hedefi yok.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Ork kampında 6 tur dayan", "en": "Hold in the orc camp for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

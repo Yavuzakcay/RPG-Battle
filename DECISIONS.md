@@ -18,6 +18,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **4. grup kapandı:** 83 "Evet" satırının hepsi birleşmiş kodda motorda doğrulandı; 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Alt sınıf tabloları güncel sayılarla yeniden yazıldı.
 - Testler: `src/battle/metinDuzelt205.test.ts`, `src/battle/esya205.test.ts`, regresyon `src/sim/metinDuzelt205Regresyon.test.ts` (değişen güç yoksa 205 = 204; dört harita, 5 ft ve 3 ft). Kilit testi `metinDuzelt203.test.ts` (Sarsan Yankı'nın geniş sayımı) 205 ilkellerini ayırıyor.
 - **#304 (KUSANMA, 204) üstüne alındı, bu iş 205 oldu.** `create.ts`'te iki taraf da kaldı: büyülü silah KUSANMA'nın yolundan (`esyaSilahi`), eşyanın 205 katmanı kural sürümüyle okunur. "Zırhsızken" koşulu kuşanılan büyülü zırha da bakar (test).
+## AKIN-20 PR 1: tablo akınları, veri ve koşu (2026-12-26; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Tek kaynak:** 200 akın `data/akinlar.json`'da (10 biyom × 5 seviye bandı × 4 zorluk). Ekran, koşu, ölçüm ve belge (`AKIN-20.md` ← `scripts/akin-20.ts`) aynı veriyi okur. Biyomu seçilen koşunun üreteci (`akinBiyom.ts`) kalktı; Karışık'ın üreteci ve Malek Koşusu aynı.
+- **Tablo değişimleri (kullanıcı kararı):** Hasid Deniz Zor'a, Fettan Orman Zor'a, Kozmik Anka Volkan Kâbus'a, Tutsak Ejderha Buzul Kâbus'a (Açık Buzul'da; ara savaşlar sfenksler, çünkü Buzul'da iki ejderha teması zaten var). Boşalan Çöl Kolay finali kapsam kuralı için Ancient Blue Dragon oldu.
+- **Deniz bugün iki savaş** (Güverte → Ada). Açık Deniz savaşları veride `bekliyor: "acikDeniz"`; harita gelince `acik.acikDeniz` açılır. Yalnız orada geçen 12 yaratık belgede.
+- **Ölçek:** listeler 4 kişi ve bandın referans seviyesi (Kolay 2., Normal ve Zor 3., Kâbus 4. seviyesi) için. Oran partinin XP bütçesinden; %8'den yakınsa liste aynen. Önce yardımcı sayısı değişir (en çok 8 düşman), kalan fark düşman canına yazılır (0,5–1,5 kat). Boss hep kalır. Bandın dışındaki parti bandın en yakın ucu gibi ölçeklenir: güçlü parti kolay bandı kolay geçer, zayıf parti yüksek bandı zor oynar.
+- **Görev:** yeri, nesnesi, masumu ve adı haritanın ızgara dosyasında (`gorevler`) ya da haritanın önerdiği hedefte. Hedef motoru değişmedi.
+  - Başarısız görevde parti ayaktaysa akın sürer, o savaşın ödülü düşer.
+  - Bütün düşmanlar ölürse savaş kazanılır: dayanma tamamlanmış sayılır; ulaşma, taşıma ve yok etme yapılmadıysa yalnız görev payı verilmez.
+  - **Görev payı:** ödül teklifine ikinci bir eşya eklenir (dört seçenekten biri).
+  - **Yok etme en az 3 tur sürer:** yapay zekâ denemesinde fıçı, mühür ve kuşatma hedefleri uzaktan atışla 1. turda bitiyor, savaş atlanıyordu.
+  - Taşınacak eşya kırılırsa savaş bitmez, görev yapılmamış sayılır.
+- **⚠ görev denemesi:** 37 işaretli savaşın hepsi yapay zekâyla oynandı, oynanamayan çıkmadı. Tablo yazılırken iki görev değişti: Ork Kampı'nda çadır yok etme (yakın dövüşle erişilemiyor) ve Nöbetçi'de gizli sandık, "6 tur dayan" oldu.
+- **Yerleşim:** masumlar görevle birlikte kurulur; yalnız yüzen canavar derin suya, partiden en az 30 ft uzağa konur (yalnız tablo akınında). Tabloda harita değişmez; sığmayan yardımcı eksilir.
+- **Kâğıt bosslar** Mahşer kadrolarıyla (`data/mahser-kadro.json`), kadro hayvanı kendi adı ve jetonuyla.
+- **Dinlenme ve eşya savaş sayısına göre** (`data/akin.json` `tabloKosusu.savasSayisi`): 2–3 savaşta 1 kısa; 4'te 1 kısa 1 uzun; 5'te 2 kısa 1 uzun; 6'da 3 kısa 1 uzun. Yenilgide eşya için en az 1, 2, 2, 3, 3 zafer; ek eşya yalnız 6 savaşı bitirene.
+- **Kâbus** motorda Zor'dur; asıl adı koşunun kendisinde durur.
+- **Eski kayıtlar:** yarım biyom koşusu kendi güzergâhıyla sürer, derecesi eski anahtara yazılır (gerçek eski dosya `tests/fixtures/akin-biyomlu.json.gz`). Eski biyom dereceleri silinmedi, yeni kartlarda gösterilmez.
+- **Ekran** bu PR'da yalnız yeni koşuya bağlandı: biyom kartları, partinin bandı, dört zorluk. Asıl ekran PR 2'de.
+- **Denge ilk kez ölçüldü, listeler ayarlanmadı (kullanıcı kararı):** bant × zorluk başına iki örnek, 30 koşu, kural sürümü 202 (`DENGE.md`). Aynı zorlukta biyomdan biyoma büyük fark var: Normal Buzul %0–100; Kâbus Bataklık 5–16'da Zor'dan genelde kolay; Kâbus Şehir neredeyse hiç bitmiyor. Tam ölçüm ve liste ayarı birlikte yapılacak.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı denetimi (`tsc`, `wrangler --dry-run`), build (ana parça 498,4 / 500 kB), `check:harita`, telefon boyutunda Akın uçtan uca. `check:ses` atlandı (ilgisiz).
 
 ## KUSANMA PR 1: büyülü silah, asa, zırh ve kalkan gerçek silah ve zırh gibi (2026-12-26; kural sürümü 204, kayıt sürümü aynı)
 

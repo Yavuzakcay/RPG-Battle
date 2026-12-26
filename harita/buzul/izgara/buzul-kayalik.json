@@ -42,5 +42,9 @@
     {"ad": "kuzey", "hedef": null, "poligon": [[1380, 0], [1720, 0], [1720, 60], [1380, 60]]},
     {"ad": "guney", "hedef": null, "poligon": [[1640, 1500], [2010, 1500], [2010, 1571], [1640, 1571]]}
   ],
-  "not": "v1’in parti başlangıcı (kuzeybatı) v2 görselinde kayalık: parti gölün doğu kıyısında, düşmana aynı uzaklıkta başlar. v1’in yükseltili doğu düzlüğü v2’de düz. Mühür görseldeki tek buz kümesine kondu."
+  "not": "v1’in parti başlangıcı (kuzeybatı) v2 görselinde kayalık: parti gölün doğu kıyısında, düşmana aynı uzaklıkta başlar. v1’in yükseltili doğu düzlüğü v2’de düz. Mühür görseldeki tek buz kümesine kondu.",
+  "gorevler": {
+    "kayalik": {"ad": {"tr": "Kayalığı aş", "en": "Cross the crags"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[29, 13], [30, 13], [29, 14], [31, 12], [27, 13], [31, 13], [30, 14], [31, 14], [31, 11], [32, 11], [26, 12], [32, 12], [26, 13], [32, 13], [32, 14], [30, 15], [31, 15], [28, 9], [29, 9], [26, 10], [27, 10], [31, 10], [32, 10], [25, 14]]}]},
+    "sandik": {"ad": {"tr": "Kayalıktaki sandığı al", "en": "Take the chest from the crags"}, "list": [{"id": "al", "kind": "retrieve", "objectId": "kayalik-sandigi", "hexes": [[17, 14], [16, 14], [17, 13], [16, 13], [17, 15], [16, 15], [18, 14], [18, 13], [15, 14], [15, 13]]}], "nesneler": [{"id": "kayalik-sandigi", "kind": "chest", "at": [26, 9]}]}
+  }
 }

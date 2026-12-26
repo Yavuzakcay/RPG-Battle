@@ -69,9 +69,9 @@ async function senaryo(ad, viewport) {
   await p.click('[data-testid="home-akin"]');
   await p.waitForSelector('[data-testid="akin-basla"]:not([disabled])');
   bekle(await p.locator('.akin-uye.on').count() === 4, 'hazır parti dört kişi değil');
-  // AKIN-BIYOM: dokuz kart ve ayrı Malek Koşusu kartı, görselleri yüklü; Karışık seçili; telefonda iki sütun (Karışık bütün satır), masaüstünde üç.
+  // AKIN-20: on bir kart ve ayrı Malek Koşusu kartı, görselleri yüklü; Karışık seçili; telefonda iki sütun (Karışık bütün satır), masaüstünde üç.
   const kartlar = await p.evaluate(() => [...document.querySelectorAll('.akin-biyom')].map((b) => { const r = b.getBoundingClientRect(); const i = b.querySelector('img'); return { id: b.dataset.testid.replace('akin-biyom-', ''), x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height), img: i.complete && i.naturalWidth > 0, on: b.getAttribute('aria-checked') === 'true', tasan: b.querySelector('strong').scrollWidth > r.width }; }));
-  bekle(kartlar.length === 10 && kartlar.at(-1).id === 'malek' && kartlar.every((k) => k.img && !k.tasan && k.h >= 44), `biyom kartları eksik: ${JSON.stringify(kartlar)}`);
+  bekle(kartlar.length === 12 && kartlar.at(-1).id === 'malek' && kartlar.every((k) => k.img && !k.tasan && k.h >= 44), `biyom kartları eksik: ${JSON.stringify(kartlar)}`);
   bekle(kartlar.filter((k) => k.on).map((k) => k.id).join() === 'karisik', 'Karışık seçili gelmedi');
   bekle(new Set(kartlar.map((k) => k.x)).size === (ad === 'telefon' ? 2 : 3), `biyom kartlarının sütunu: ${JSON.stringify(kartlar.map((k) => k.x))}`);
   bekle(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'kurulum yana taşıyor');
@@ -130,14 +130,15 @@ async function senaryo(ad, viewport) {
   bekle(/En iyi: 5\/5/.test(await p.locator('main').innerText()), 'en iyi derece yok');
   adim('boss yenildi: sonuç, zar teması, en iyi derece');
 
-  // Biyom koşusu: seçilen biyomun haritasında başlar, başlıkta adı; derecesi kendi kartında, Karışık'ınki değişmez.
+  // Tablo akını: seçilen biyomun haritalarında, tablodaki savaş sayısıyla başlar, başlıkta adı; derecesi kendi kartında, Karışık'ınki değişmez.
   await p.click('[data-testid="akin-biyom-orman"]');
   bekle(/Kadim Açıklık/.test(await p.locator('.akin-nerede').innerText()), 'biyomun boss haritası yazmıyor');
+  bekle(await p.locator('.akin-secim', { hasText: 'Uzunluk' }).count() === 0 && await p.locator('.akin-secim', { hasText: 'Kâbus' }).count() === 1, 'tablo akınında uzunluk seçiliyor ya da Kâbus yok');
   await resim('8-biyom', true);
   await p.click('[data-testid="akin-basla"]');
   await p.waitForSelector('.strip-item.now');
-  const rota = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem('rpg-battle-akin')).events.map((e) => e.route ?? e.state?.route).find(Boolean); return { biyom: l.kosu.biyom, haritalar: l.stops.map((x) => x.harita.mapId) }; });
-  bekle(rota.biyom === 'orman' && rota.haritalar.every((x) => x.startsWith('orman')) && rota.haritalar.at(-1) === 'orman-aciklik' && new Set(rota.haritalar).size === 5, `biyom güzergâhı: ${JSON.stringify(rota)}`);
+  const rota = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem('rpg-battle-akin')).events.map((e) => e.route ?? e.state?.route).find(Boolean); return { biyom: l.kosu.biyom, bant: l.kosu.bant, haritalar: l.stops.map((x) => x.harita.mapId) }; });
+  bekle(rota.biyom === 'orman' && rota.bant >= 1 && rota.haritalar.every((x) => x.startsWith('orman')) && rota.haritalar.at(-1) === 'orman-aciklik' && new Set(rota.haritalar).size === 6, `biyom güzergâhı: ${JSON.stringify(rota)}`);
   await savasiBitir(p);
   await akinAc(p);
   bekle(/Orman/.test(await p.locator('[data-testid="akin-biyom-adi"]').innerText()), 'koşu başlığında biyom adı yok');
@@ -149,8 +150,8 @@ async function senaryo(ad, viewport) {
   await p.click('[data-testid="akin-yeni"]');
   await p.waitForSelector('[data-testid="akin-basla"]');
   const kartYazi = async (id) => (await p.locator(`[data-testid="akin-biyom-${id}"]`).innerText()).replace(/\s+/g, ' ').trim();
-  bekle(/1\/5/.test(await kartYazi('orman')) && /5\/5/.test(await kartYazi('karisik')) && !/\//.test(await kartYazi('dag')), `kart dereceleri: ${await kartYazi('orman')} | ${await kartYazi('karisik')} | ${await kartYazi('dag')}`);
-  adim('biyom koşusu: Orman haritaları, final Kadim Açıklık, başlıkta ad, kendi derecesi');
+  bekle(/1\/6/.test(await kartYazi('orman')) && /5\/5/.test(await kartYazi('karisik')) && !/\//.test(await kartYazi('dag')), `kart dereceleri: ${await kartYazi('orman')} | ${await kartYazi('karisik')} | ${await kartYazi('dag')}`);
+  adim('tablo akını: Orman haritaları, final Kadim Açıklık, başlıkta ad, kendi derecesi');
 
   // Malek Koşusu: ayrı kart; zorluk ve uzunluk yok; altı savaş ödülsüz ve dinlenmesiz.
   const malekBasla = async () => { await p.click('[data-testid="akin-biyom-malek"]'); await p.click('[data-testid="akin-basla"]'); await p.waitForFunction(() => !!document.querySelector('.strip-item') || !!document.querySelector('.boss-intro')); };

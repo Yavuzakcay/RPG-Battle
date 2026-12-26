@@ -29,7 +29,7 @@ export interface AkinEk {
 export interface AkinKayit { events: JourneyEvent[]; state: JourneyState; ek: AkinEk }
 interface Dosya { version: number; savedAt: string; events: JourneyEvent[]; ek?: AkinEk; ozet: AkinOzet }
 
-const ozetle = (j: JourneyState): AkinOzet => ({ durak: savasNo(j), uzunluk: savasSayisi(j), zorluk: j.route.kosu?.ozel ?? j.difficulty, bitti: !!j.result });
+const ozetle = (j: JourneyState): AkinOzet => ({ durak: savasNo(j), uzunluk: savasSayisi(j), zorluk: j.route.kosu?.ozel ?? j.route.kosu?.zorluk ?? j.difficulty, bitti: !!j.result });
 
 export function saveAkin(k: AkinKayit, s: Depo | null = yerelDepo()): boolean {
   const f: Dosya = { version: AKIN_VERSION, savedAt: new Date().toISOString(), events: k.events, ek: k.ek, ozet: ozetle(k.state) };
