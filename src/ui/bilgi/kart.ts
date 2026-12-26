@@ -17,6 +17,7 @@ import { buyuOzeti, denemeKos, denemeOf, type MenuOzet } from '../menuOzet';
 import { hakMetni, isaretli, kaynakMetni, sayiMetinleri, slotsuzMetni } from '../menuOzetMetin';
 import { sekmeHaklari, slotsuzHak } from '../menuHak';
 import { motorText } from '../motorText';
+import { saldiriTurAdi } from '../../rules/turAdi';
 import { buyuAciklamasi, buyuFarki, canavarAciklamasi, nefesAciklamasi, ogeAciklamasi, silahAciklamasi, silahOzellikleri, yukariMetni } from './aciklama';
 
 type Slot = Partial<Extract<Command, { type: 'cast_spell' }>>;
@@ -132,7 +133,7 @@ function silahKarti(state: BattleState, c: Combatant, sira: number): Kart | null
   const oz = x.silah ? silahOzellikleri(x.silah) : { ozellik: [], ustalik: '' };
   const a = x.saldiri !== undefined ? c.attacks[x.saldiri] : undefined;
   return {
-    baslik: x.ad, alt: t().battle.label.attack, metin: x.silah ? silahAciklamasi(x.silah) : a ? canavarAciklamasi(c, a.name) : [],
+    baslik: x.ad, alt: [t().battle.label.attack, saldiriTurAdi(x.silah?.weaponId)].filter(Boolean).join(' · '), metin: x.silah ? silahAciklamasi(x.silah) : a ? canavarAciklamasi(c, a.name) : [],
     satirlar: [
       ...etkiSatirlari(x.olcum),
       ...satir((x.silah?.range ?? (a?.ranged && a.range) ? L.range : L.reach) as string, buyuk(x.menzil.replace(/^(erişim|reach) /, ''))),

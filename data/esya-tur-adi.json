@@ -1,0 +1,34 @@
+{
+  "_aciklama": "HEX-TAKIM C: eşyanın kartta görünen tür adı (yalnız görünüm; taban silah, yetkinlik, ustalık ve kural `katalog.taban`da kalır). `aile`: sınıf silahı ailesinin yedi evresi; `esya`: tek eşya. Listede olmayan eşyada taban silahın adı görünür. `guc.gizli`: kartın üst satırının zaten söylediği güç başlıkları; `guc.metin`: adı bir şey söylemeyen başlıklar, kartta adı yerine metninin başı yazılır; `guc.ozet`: adı yerine eşyanın özeti yazılır; `guc.tekrar`: metin başlığı kartın sayılarını yineleyen eşyalar (metin yazılmaz); `guc.metinYeter`: metni bütün sayıları söyleyen eşyalar (sayılar ayrıca yazılmaz).",
+  "aile": {
+    "boomerang": "Boomerang",
+    "eye-medallion": "Medallion",
+    "war-fan": "War Fan",
+    "chakram": "Chakram",
+    "censer-mace": "Censer"
+  },
+  "esya": {
+    "boomerang": "Boomerang",
+    "ember-perfume-bottle": "Perfume Bottle",
+    "storm-perfume-bottle": "Perfume Bottle",
+    "frost-perfume-bottle": "Perfume Bottle",
+    "dryleaf-handwraps": "Handwraps",
+    "gale-footwraps": "Footwraps",
+    "whirlwind-katana": "Katana",
+    "mooncut-katana": "Katana",
+    "bloodtide-katana": "Katana",
+    "cinderfrost-katana": "Katana",
+    "sacred-yataghan": "Yataghan",
+    "khopesh": "Khopesh",
+    "kanabo": "Kanabo",
+    "war-scythe": "War Scythe",
+    "roped-harpoon": "Harpoon"
+  },
+  "guc": {
+    "gizli": ["Silah", "Zırh", "Kalkan", "Cübbe", "Sınıf uyumu"],
+    "metin": ["Temel etki", "Silahın ek etkisi", "Zırh ek etkisi", "Cübbe ek etkisi", "Kalkan ek etkisi"],
+    "ozet": ["Nasıl kullanılır"],
+    "tekrar": ["staff-of-the-confluence", "ashen-bone-staff", "giantcore-club", "archmages-conduit-staff", "sovereigns-staff", "acidarrow-staff", "weavefold-cloak"],
+    "metinYeter": ["armor-of-fleetness", "plate-of-endurance", "marshals-crested-plate", "vigilant-drake-helm", "stormwing-cloak", "blazing-fist-gauntlets", "dexterous-silk-gloves", "lifespring-amulet", "guardian-dragon-sigil", "lich-crown"]
+  }
+}

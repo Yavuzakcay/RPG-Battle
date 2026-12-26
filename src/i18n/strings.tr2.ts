@@ -7,7 +7,7 @@ import { trAciklama } from '../data';
 /** Görev S2: nesne adları (günlük). */
 const OBJ_TR: Record<string, string> = { oilBarrel: 'yağ fıçısı', powderKeg: 'barut fıçısı', chest: 'sandık', table: 'masa', door: 'kapı', brazier: 'mangal' };
 /** "nekrotik hasar" ama "asit hasarı": sıfat olan hasar türü ek almaz. */
-const HASAR_SIFAT = ['ezici', 'delici', 'kesici', 'nekrotik', 'psişik', 'ışıl'];
+const HASAR_SIFAT = ['ezici', 'delici', 'kesici', 'nekrotik', 'psişik'];
 const hasarSoz = (tur: string): string => (!tur ? 'hasar' : HASAR_SIFAT.includes(tur) ? `${tur} hasar` : `${tur} hasarı`);
 
 /** Küçük sayılar yazıyla ("iki d6"). */
@@ -86,8 +86,12 @@ export const TR_EXTRA = {
     },
     shield: '+2 AC', shieldDetail: 'Kalkan: AC +2. Bir elini kullanır; Monk zırhsız savunmasını kapatır.',
     category: { simple: 'basit', martial: 'savaş' },
-    damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıl', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
+    damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıltı', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
     melee: 'yakın dövüş', ranged: 'menzilli',
+    /** HEX-TAKIM C: büyülü silahın kart satırı ve güç özeti. */
+    doner: 'geri döner', veya: 'ya da', erisim: (ft: number): string => `erişim ${ft} ft`, saldiriYetenegi: { strDex: 'STR ya da DEX', strInt: 'STR ya da INT', buyu: 'büyü yeteneğiyle' } as Record<string, string>,
+    gucFazla: (n: number): string => `+${n} güç`, turOlabilir: (ty: string): string => `hasar türü ${ty} olabilir`, isabetKosulu: { ranged: 'menzilli', melee: 'yakın dövüşte', critOnly: 'kritikte' },
+    kosulluHasar: (d: string, ty: string, k: string): string => `+${d} ${ty} (${k})`, tabanla: (taban: string): string => `${taban} yetkinliği ve ustalığıyla kullanılır.`,
     prop: {
       finesse: 'Finesse', light: 'Light', heavy: 'Heavy', twoHanded: 'Two-Handed', reach: 'Reach', thrown: 'Thrown', loading: 'Loading',
       ammunition: 'Ammunition', versatile: (d: string) => `Versatile (${d})`, range: (a: number, b: number) => `${a}/${b} ft`,
@@ -712,7 +716,7 @@ export const TR_EXTRA = {
       addWeapon: 'Silah ekle', addItem: 'Eşya ekle', noItems: 'Henüz eşya seçmedin.', itemsChosen: (n: number) => `${n} seçili (sayı sınırı yok)`,
       attuneCount: (n: number, max: number) => `Uyumlu eşya ${n}/${max}`,
       attuneInfo: (max: number) => `Bazı sihirli eşyalar "uyum" ister (Attunement): aynı anda en çok ${max} tanesine uyum sağlayabilirsin. Uyum istemeyen eşyaların sayı sınırı yok.`,
-      attuneFull: (max: number) => `Uyum doldu (${max}/${max}): yeni uyumlu eşya için birini çıkar.`, attuneTag: 'uyum ister',
+      attuneFull: (max: number) => `Uyum doldu (${max}/${max}): yeni uyumlu eşya için birini çıkar.`,
       // Görev METIN-DUZELT PR C: uyum koşulu (`src/rules/takmaKosulu.ts`; yalnız eşya yeni takılırken).
       takma: {
         sinif: (who: string) => `Takılamaz: yalnız ${who} uyumlanabilir.`, ya: 'ya da',
@@ -725,7 +729,7 @@ export const TR_EXTRA = {
       itemResist: (n: number) => `${n}. direnç`, itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
       equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
       // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
-      magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
+      itemInfo: (ad: string): string => `${ad}: açıklama`, magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
       weaponGroups: { kilic: 'Kılıç', hancer: 'Hançer ve orak', balta: 'Balta ve sırıklı', cekic: 'Topuz ve çekiç', mizrak: 'Mızrak', asa: 'Asa', yay: 'Yay ve arbalet', diger: 'Diğer' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
       tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: y` : 'Y'}uvası giyilmediği için çantaya döndü: ${list}.`, stoneInBag: 'Mühür taşı: "Yuvalar"dan bir zırha ya da kalkana takılır',
@@ -2365,7 +2369,7 @@ export const TR_EXTRA = {
     pro: {
       sec: { ne: 'Ne işe yarar', nasil: 'Nasıl kullanılır', etken: 'Etken içerik', risk: 'Riskler', kimler: 'Kimler kullanamaz', maliyet: 'Maliyet ve ağırlık', durum: 'Oyundaki durum', malzeme: 'Malzeme ve bedel' } as Record<string, string>,
       badge: { ok: 'Savaşta çalışır', part: 'Kısmen çalışır', off: 'Savaş dışı', none: 'Yalnız açıklama' } as Record<string, string>,
-      dmg: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıl', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
+      dmg: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıltı', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
       ab: { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA' } as Record<string, string>,
       rarity: { Common: 'Yaygın', Uncommon: 'Yaygın olmayan', Rare: 'Nadir', 'Very Rare': 'Çok nadir', Legendary: 'Efsanevi', Artifact: 'Artefakt', Varies: 'Değişken' } as Record<string, string>,
       action: { action: 'Eylem', bonus: 'Bonus eylem' } as Record<string, string>,
@@ -2373,7 +2377,7 @@ export const TR_EXTRA = {
         area: 'Alan', burning: 'Yanma', conditions: 'Durumlar', escape: 'Kurtulma', heal: 'İyileştirme', tempHp: 'Geçici HP', duration: 'Süre', coat: 'Silaha sürülür',
         bonus: 'Büyülü bonus', onHit: 'İsabette', spells: 'Yüklü büyüler', charges: 'Yük', attune: 'Uyum', cost: 'Maliyet', weight: 'Ağırlık', rarity: 'Nadirlik',
         don: 'Giyme / çıkarma', strength: 'Güç şartı', stealth: 'Gizlen', category: 'Sınıf', reason: 'Not', diff: 'Oyunda farklı', fixedDc: 'Sabit DC', setAbility: 'Yetenek değeri', requires: 'Giyme şartı',
-        base: 'Taban silah / zırh', baseDiff: 'Taban farkı', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Güçler' },
+        kind: 'Tür', base: 'Taban silah / zırh', baseDiff: 'Taban farkı', attuneBy: 'Uyum koşulu', source: 'Kaynak', features: 'Güçler' },
       katNadirlik: { siradan: 'Sıradan', olagandisi: 'Sıra Dışı', nadir: 'Nadir', cokNadir: 'Çok Nadir', efsanevi: 'Efsanevi', yadigar: 'Yadigâr' } as Record<string, string>,
       katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', hikaye: 'hikâye (Serüven / Game Master)', 'savas-disi': 'savaş dışı' } as Record<string, string>,
       katKaynak: (ref: string) => `Dice & Hex özgün eşya kataloğu (${ref})`, priceless: 'Satılamaz / paha biçilemez',
@@ -2422,7 +2426,7 @@ export const TR_EXTRA = {
          */
         gameDiff: {
           'ice-storm': 'İki hasar türü (2d10 ezici + 4d6 soğuk) Game Master kurulumundaki "4–5. seviye büyülerin tam SRD yan etkileri" anahtarına bağlı (varsayılan açık); anahtar kapalıyken tek tür: 7d6 soğuk.',
-          'flame-strike': 'İki hasar türü (5d6 ateş + 5d6 ışıl) Game Master kurulumundaki "4–5. seviye büyülerin tam SRD yan etkileri" anahtarına bağlı (varsayılan açık); anahtar kapalıyken tek tür: 10d6 ışıl.',
+          'flame-strike': 'İki hasar türü (5d6 ateş + 5d6 ışıltı) Game Master kurulumundaki "4–5. seviye büyülerin tam SRD yan etkileri" anahtarına bağlı (varsayılan açık); anahtar kapalıyken tek tür: 10d6 ışıl.',
           'meteor-swarm': 'İki hasar türü (20d6 ateş + 20d6 ezici) Game Master kurulumundaki "4–5. seviye büyülerin tam SRD yan etkileri" anahtarına bağlı (varsayılan açık); anahtar kapalıyken tek tür: 40d6 ateş.',
           'bestow-curse': 'Yüksek yuvada süre: 4. seviye 10 dakika, 5. seviye ve üstü 8 saat ve konsantrasyonsuz. SRD\'nin 7–8. seviye 24 saat ve 9. seviye kaldırılana dek süresi oyunda 8 saat sayılır (savaştan uzun; savaşta fark yok).',
         } as Record<string, string>,

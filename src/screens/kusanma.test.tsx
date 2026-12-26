@@ -113,7 +113,7 @@ describe('hasar türü oyuncunun dilinde', () => {
     expect(hasarMetni('7 (2d6) Fire damage plus 3 (1d6) Slashing damage.')).toBe('7 (2d6) ateş hasarı artı 3 (1d6) kesici hasar.');
     expect(hasarMetni('5 (1d10) Cold, Fire, or Lightning damage.')).toBe('5 (1d10) soğuk, ateş ya da yıldırım hasarı.');
     expect(saldirilar.map(hasarMetni).filter((x) => new RegExp(TUR.source.replace('( damage)?', ' damage'), 'i').test(x))).toEqual([]);
-    for (const it of items.filter((i) => i.onHit && i.onHit.dice !== '0')) expect(itemSummary(it).split(' · ').find((x) => x.startsWith('isabette')), it.id).not.toMatch(TUR);
+    for (const it of items.filter((i) => i.onHit && i.onHit.dice !== '0')) expect(itemSummary(it).split(' · ').filter((x) => /^(isabette|\+\d|hasar türü)/.test(x)).join(' · '), it.id).not.toMatch(TUR);
     setLang('en');
     expect(saldirilar.map(hasarMetni)).toEqual(saldirilar);
   });

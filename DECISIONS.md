@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEX-TAKIM C: büyülü eşya kartı savaştakini söyler (2026-12-26; yalnız görünüm, sürümler aynı)
+
+- **Tür adı:** `data/esya-tur-adi.json` ve `src/rules/turAdi.ts` tek kaynak (Boomerang, Medallion, War Fan, Chakram, Censer, Katana…). Taban silah, yetkinlik, ustalık ve kayıt değişmez; ⓘ kutusunda "Dart yetkinliği ve ustalığıyla kullanılır" yazar.
+- **Sayılar:** `src/rules/silahKarti.ts` zarı, türü, bonusu, menzili, geri dönmeyi ve yeteneği savaşın okuduğu veriden çıkarır. `src/battle/kartSavas.test.ts` her büyülü silahı, zırhı ve kalkanı gerçek savaş kurulumuyla karşılaştırır.
+- **Güçler:** kartta en çok üç çalışan güç, sonra "+N güç". Tamamı ⓘ kutusunda, telefonda tek dokunuş. Üst satırdaki +N yinelenmez. SRD eşyasında açıklama Türkçede prospektüsten, İngilizcede SRD metninden.
+- **Koşullu hasar** koşuluyla yazılır; tür değiştiren etki ek hasar gibi yazılmaz.
+- ⚠ **Metni savaşı tutmayan iki eşya, düzeltilmedi:** Mountain-Crusher's Chained Monolith (metin 2d8, erişim 10 ft ve fırlatma; savaş 2d6, 5 ft) ve Javelin of Lightning (SRD'deki 4d6'lık çizgi yok, yalnız hasar türü değişir). Kart savaştakini yazar.
+- "ışıl" hasar türü her yerde "ışıltı" oldu.
+
 ## HEX-TAKIM B: Kaltakkıran ve Hex'in Paladin Zırhı kartındaki gibi (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
 
 - **Yer:** veri `Item.ikiForm` ve `surumMin: 213` ilkelleri (`silahFormu`, `kiskac`), motor `src/battle/ikiForm213.ts` ve `src/battle/paket/p213.ts`; uyum bedeli `data/yuva-kurallari.json` `uyum`. Testler `src/battle/hexTakim213.test.ts`, regresyon `src/sim/hexTakim213Regresyon.test.ts` (iki eşya yokken 213 = 212).

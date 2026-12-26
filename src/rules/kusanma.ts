@@ -472,16 +472,6 @@ export const TABAN_GRUPLARI = Object.keys(D.tabanGrubu);
 /** Eşya bu taban türünden olabilir mi (tabanı seçilen eşya her uygun türde). */
 export const tabanGrubunda = (it: Item, grup: string): boolean => tabanAdaylari(it).some((n) => D.tabanGrubu[grup]?.includes(weapons.find((w) => w.name === n)?.id ?? ''));
 
-type Katman = { ozellikler?: Array<{ ilkeller?: Array<Record<string, unknown>> }>; ilkeller?: Array<Record<string, unknown>> };
-/** Büyülü silahın kart değerleri: zar, hasar türü ve menzil tabandan, kartının yazdığı fark (`silahOzelligi`) kendinden. */
-export function silahKarti(it: Item, taban: string): { silah: Weapon; zar: string; tur: string; bonus: number } | null {
-  const w = weapons.find((x) => x.name === taban);
-  if (!w) return null;
-  const fark = Object.values((it.paket ?? {}) as Record<string, unknown>).filter((k): k is Katman => !!k && typeof k === 'object' && !Array.isArray(k))
-    .flatMap((k) => [...(k.ilkeller ?? []), ...(k.ozellikler ?? []).flatMap((o) => o.ilkeller ?? [])]).filter((x) => x.tur === 'silahOzelligi');
-  const son = (a: string): string | undefined => fark.map((x) => x[a]).filter((x): x is string => typeof x === 'string').pop();
-  return { silah: w, zar: son('zar') ?? w.damage, tur: son('hasarTuru') ?? w.damageType, bonus: it.bonus?.weapon ?? 0 };
-}
 /** Büyülü zırhın kartı: tabanın satırı, AC'si eşyanın bonusuyla. */
 export function zirhKarti(it: Item, taban: string): (typeof armor)[number] | null {
   const a = armor.find((x) => x.name === taban);

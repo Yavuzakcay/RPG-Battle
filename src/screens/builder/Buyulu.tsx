@@ -11,7 +11,7 @@ import { maxAttuned, type CharacterSheet } from '../../rules/stats';
 import { EsyaIkonu } from '../../ui/EsyaIkonu';
 import { itemDetail, itemSummary } from '../../ui/equipmentText';
 import { kusanmaDegeri } from '../../ui/kusanmaMetni';
-import { Fold } from './shared';
+import { Fold, InfoPop } from './shared';
 
 /** Bir seferde çizilen kart (telefonda 250 kart birden çizilmesin). */
 export const BUYULU_SAYFA = 24;
@@ -52,13 +52,16 @@ export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh
           const aday = tabanAdaylari(it), taban = esyaTabani(s, it) ?? (aday.length === 1 ? aday[0] as string : null);
           const deger = kusanmaDegeri(it, taban);
           return (
-            <button key={it.id} type="button" className={`pick-card buyulu tier-${itemTier(it)}`} data-esya={it.id} disabled={!!engel} title={engel ?? itemDetail(it)} onClick={() => props.onSec(it)}>
+            <div key={it.id} className="buyulu-hucre">
+            <button type="button" className={`pick-card buyulu tier-${itemTier(it)}`} data-esya={it.id} disabled={!!engel} title={engel ?? undefined} onClick={() => props.onSec(it)}>
               <EsyaIkonu id={it.id} size={40} />
               <span className="buyulu-metin"><b>{it.name}</b>
-                <small className="buyulu-deger">{[aday.length > 1 ? W.basePickLater : aday[0], deger].filter(Boolean).join(' · ')}</small>
-                <small>{itemSummary(it)}</small>
+                <small className="buyulu-deger">{[aday.length > 1 ? W.basePickLater : '', deger].filter(Boolean).join(' · ')}</small>
+                <small>{itemSummary(it, true)}</small>
                 {engel && <small className="error">{engel}</small>}</span>
             </button>
+            <InfoPop text={itemDetail(it)} label={W.itemInfo(it.name)} />
+            </div>
           );
         })}
       </div>

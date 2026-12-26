@@ -44,7 +44,7 @@ import { takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
 
 /** Ortak simgeler (glif): eşya özeti ham SRD metnine (`it.text`) düşmediyse simgeli; düştüyse metin aynen. */
 const rawFallback = (it: Item): boolean => !!it.text && itemSummary(it).includes(it.text);
-const itemSumNode = (it: Item) => (rawFallback(it) ? itemSummary(it) : <GlyphText text={itemSummary(it)} />);
+const itemSumNode = (it: Item, ust = false) => (rawFallback(it) ? itemSummary(it, ust) : <GlyphText text={itemSummary(it, ust)} />);
 const itemDescPart = (it: Item): string | undefined => (rawFallback(it) ? undefined : itemDetail(it));
 
 /** "Eşya ekle" türleri: kuşanılanlar kendi bölümünde; cephane tüketilebilir, zırhsız cüppe aksesuar sayılır. */
@@ -178,11 +178,11 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
     return (
       <li key={x.ad} className="eq-row on buyulu" data-esya={x.id}>
         <EsyaIkonu id={x.id} />
-        <span className="eq-main"><b>{x.gorunen}<GlyphBadges list={itemGlyphs(x.it)} /></b><small>{satirDegeri(x)}</small><small>{itemSumNode(x.it)}</small>
+        <span className="eq-main"><b>{x.gorunen}<GlyphBadges list={itemGlyphs(x.it)} /></b><small>{satirDegeri(x)}</small><small>{itemSumNode(x.it, true)}</small>
           {((e) => e && <small className="error">{e}</small>)(engelMetni(x.it))}
           {tabanSecici(x.it)}
           <span className="eq-eylem">{w && yildiz(w.id)}<button type="button" aria-label={W.toBag(x.gorunen)} onClick={() => uygula(cikar(s, x.ad))}>{W.unequip}</button></span></span>
-        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} />
+        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} label={W.itemInfo(x.gorunen)} />
         <button className="ghost eq-remove" aria-label={W.removeItem(x.ad)} onClick={() => uygula(esyaSil(s, x.ad))}>×</button>
       </li>
     );
@@ -348,7 +348,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                         {ok.slice(1).map((w) => <option key={w} value={w}>{w}</option>)}
                       </select></label>;
                   })()}</span>
-                <InfoPop text={itemDetail(it)} desc={itemDescPart(it)} />
+                <InfoPop text={itemDetail(it)} desc={itemDescPart(it)} label={W.itemInfo(it.name)} />
                 <button className="ghost eq-remove" aria-label={W.removeItem(it.name)} onClick={() => uygula(esyaSil(s, it.name))}>×</button>
               </li>
             ))}
@@ -400,11 +400,12 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                       const locked = !!it.attunement && attuneFull && !(it.uyumGrubu && s.itemNames.some((n) => items.find((x) => x.name === n)?.uyumGrubu === it.uyumGrubu));
                       const engel = engelOf(it);
                       return (
-                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
+                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : undefined}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
                           <input type="checkbox" checked={false} disabled={locked || !!engel}
                             onChange={() => set({ itemNames: toggle(s.itemNames, it.name, true) })} />
-                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : it.attunement && <small className="mute">{W.attuneTag}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel && <small className="error">{takmaMetni(engel)}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <InfoPop text={itemDetail(it)} label={W.itemInfo(it.name)} />
                         </label>
                       );
                     })}

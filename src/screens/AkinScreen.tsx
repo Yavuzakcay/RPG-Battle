@@ -364,7 +364,7 @@ export function esyaAciklama(it: Item): string {
   const guc = getLang() === 'tr' || yazi.every((g) => !g.tr) ? yazi.map((g) => g.metin).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
   if (guc) return `${deger}${guc}${uyum}`;
-  const ozet = itemSummary(it);
+  const ozet = itemSummary(it, !!kd);
   const metin = describeTr('esya', it.id);
   return deger + (!metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`);
 }
