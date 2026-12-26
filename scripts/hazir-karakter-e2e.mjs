@@ -30,6 +30,8 @@ async function dene(lang) {
   p.on('request', (r) => { if (/Hazirlar-.*\.js/.test(r.url())) parca.push(r.url()); });
   const cek = async (ad, tam = false) => { if (ekran) { await p.waitForTimeout(400); await p.screenshot({ path: join(ekran, `${lang}-${ad}.png`), fullPage: tam }); } };
   const tasma = async (ad) => bekle(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.hazir-kart, .hazir-secilen, .hazir-ust, .wiz-card')].every((x) => x.scrollWidth <= x.clientWidth + 1)), `${lang} ${ad}: yatay taşma`);
+  /** Uzun tanıtım kesilmez: metnin tamamı kartın içinde, kart uzar. */
+  const metinTam = async (ad) => bekle(await p.evaluate(() => [...document.querySelectorAll('.hazir-kart .hazir-tanitim, .hazir-secilen .hazir-metin > span')].every((x) => { const r = document.createRange(); r.selectNodeContents(x); const m = r.getBoundingClientRect(), k = x.closest('.hazir-kart, .hazir-secilen').getBoundingClientRect(); return m.height > 0 && m.top >= k.top && m.bottom <= k.bottom && m.left >= k.left && m.right <= k.right && x.scrollHeight <= x.clientHeight + 1; })), `${lang} ${ad}: tanıtım kesik`);
   const kart = () => p.locator('[data-hazir]');
   const dugme = (a, b) => p.getByRole('button', { name: tr ? a : b, exact: true });
   const kayit = () => p.evaluate(() => Object.entries(localStorage).filter(([k]) => /karakter|character/.test(k)).map(([, v]) => { try { return JSON.parse(v); } catch { return []; } }).flat().filter((x) => x?.sheet));
@@ -45,6 +47,7 @@ async function dene(lang) {
   await hazir();
   bekle(await kart().count() === 30 && parca.length === 1, `${await kart().count()} kart, ${parca.length} parça`);
   await tasma('kartlar');
+  await metinTam('kartlar');
   for (const k of await kart().all()) await k.scrollIntoViewIfNeeded();
   await p.waitForFunction(() => [...document.querySelectorAll('[data-hazir] .avatar img')].filter((g) => g.complete && g.naturalWidth > 0).length === 30);
   await p.evaluate(() => scrollTo(0, 0));
@@ -59,9 +62,17 @@ async function dene(lang) {
   await p.selectOption('[data-testid="hazir-seviye"]', '11');
 
   // Kaydet: karttan doğrudan.
+  // En uzun tanıtım seçilen ekranında da tam.
+  await p.locator('[data-hazir="neseli-usta"]').tap();
+  await p.waitForSelector('.hazir-secilen');
+  await metinTam('uzun tanıtım');
+  await cek('4-uzun');
+  await p.goBack();
+  await kart().first().waitFor();
   await p.locator('[data-hazir="dagin-baltasi"]').tap();
   await p.waitForSelector('.hazir-secilen');
   await tasma('seçilen');
+  await metinTam('seçilen');
   await cek('4-secilen', true);
   await p.goBack();
   await kart().first().waitFor();
