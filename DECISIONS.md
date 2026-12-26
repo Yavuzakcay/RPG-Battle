@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
+
+- **Kapsam (kullanıcı kararı):** İngilizcesi olmayan 1.084 güç (67 ayrı oyuncu notuyla) ve 492 tanıtım yazısı çevrildi; katalogun bütün güçleri (1.165) artık iki dilde. Türkçe metinlere dokunulmadı.
+- **Yer:** İngilizce metin `data/katalog-en.json`'da (eşya kimliği → `ozet`, `gucler`: Türkçe güç adı → ad, metin, oyuncu notu). PR F–H'nin `items-katalog.json` içine yazdığı İngilizceler de buraya taşındı: eşya verisi hafifler, yapay zekâ işçisi bu metni indirmez.
+- **Terimler SRD'deki gibi:** saving throw, Advantage, Bonus Action, "has the … condition", hasar türleri büyük harfle; UD → LR, KD → SR, yük → charge.
+- **Görünen yerler:** Dungeondex kartı ve prospektüsü, savaşta ⓘ kartı (İngilizcede artık güçler de yazılır), Akın ödülü.
+- **Kilit:** `src/dungeondex/gucEn.test.ts` her gücü ve tanıtımı sınar: kayıt eksiksiz, sayılar iki dilde aynı, Türkçe harf yok (özel ad Bükrek hariç).
+
 ## METIN-DUZELT PR G: kalkanla saldırı, koşarken vurma, tepkide ikinci etki, kritiğe çevirme, başkasını ışınlama (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun kalan 12 satırı (11 eşya). Tabloda yalnız "beklesin" satırları kaldı.

@@ -1057,7 +1057,7 @@ export interface ItemEffects {
 /** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
 export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
 export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string; oyuncuNotu?: string;
-  /** METIN-DUZELT PR F: gücün İngilizce adı ve metni (EN arayüzde; yoksa Türkçesi "yalnız Türkçe" notuyla görünür). */ en?: { ad: string; metin: string } }
+  /** METIN-DUZELT PR F, PR I: gücün İngilizce adı, metni ve (varsa) oyuncu notu (EN arayüzde). Her güçte zorunlu, test `src/dungeondex/gucEn.test.ts`; `data/katalog-en.json`'dan bağlanır. */ en?: { ad: string; metin: string; oyuncuNotu?: string } }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
   /** Kaynak katalog ve sıra (`harita/belgeler/KATALOG-1-ENVANTER.md`): S1#1, S2#41, KY#3, ZK#5, GY#7, YT#9, TK#12, BOSS#… */
@@ -1086,6 +1086,8 @@ export interface KatalogEsya {
   bonus?: string;
   /** PDF "Ne işe yarar" paragrafı (birebir). */
   ozet?: string;
+  /** METIN-DUZELT PR I: tanıtım yazısının İngilizcesi (`data/katalog-en.json`'dan bağlanır). */
+  ozetEn?: string;
   ozellikler: KatalogOzellik[];
   riskler?: string;
   kimlerKullanamaz?: string;

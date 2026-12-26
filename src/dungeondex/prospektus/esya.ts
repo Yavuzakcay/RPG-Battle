@@ -144,7 +144,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     const it = hit.item;
     const k = it.katalog!;
     const T = true;
-    S.ne.push(...par(k.ozet));
+    S.ne.push(...(tr && k.ozetEn ? [{ text: k.ozetEn }] : par(k.ozet)));
     // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı = taşa hapsedilmiş Mühür Ruhu (yalnız bilgi). Ruh ve kademe tek kaynaktan
     // (`data/bosslar-muhur.json` `ganimet`; `loadMonsters` doldurur), paragraf `aciklamalar-tr/en.json` `muhurTasi`.
     const ruh = muhurRuhu(id);

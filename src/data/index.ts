@@ -11,7 +11,7 @@ import conditionsJson from '../../data/conditions.json';
 import { betimlemeOf, descriptionShown, type Lang, type SpellDescriptions } from './betimleme';
 import { setMcImpl } from '../rules/mcHook';
 import type {
-  Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
+  Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, KatalogOzellik, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
 } from './types';
 
 export * from './types';
@@ -201,6 +201,21 @@ export function loadEnMonsterDescriptions(): Promise<void> {
   });
   return enMonsterLoading;
 }
+/**
+ * Görev METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (`data/katalog-en.json`; tanıtım yazısı ve güçler). Yalnız ekran metni:
+ * ayrı parça, yapay zekâ işçisi indirmez. Eşyalar ile metin hangi sırayla gelirse gelsin bağlanır.
+ */
+let katalogEn: Record<string, { ozet?: string; gucler: Record<string, NonNullable<KatalogOzellik['en']>> }> | null = null;
+function katalogEnBagla(): void {
+  if (!katalogEn) return;
+  for (const { id, katalog: k } of items) {
+    const e = k && katalogEn[id];
+    if (!k || !e) continue;
+    if (e.ozet) k.ozetEn = e.ozet;
+    for (const o of k.ozellikler) if (e.gucler[o.ad]) o.en = e.gucler[o.ad];
+  }
+}
+const loadKatalogEn = (): Promise<void> => import('../../data/katalog-en.json').then((m) => { katalogEn = m.default.esyalar as unknown as typeof katalogEn; katalogEnBagla(); });
 let classLoading: Promise<void> | null = null;
 export const classDataLoaded = () => classData.progression.length > 0;
 /** `aciklamalar: false` (Görev YZ-ARKA-PLAN, yapay zekâ işçisi): yalnız ekranda gösterilen açıklama metinleri indirilmez. */
@@ -217,6 +232,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/sockets'),
     // Görev KUSANMA: büyülü silah ve zırhın kuşanılması (tembel parça).
     import('../rules/kusanma'),
+    aciklamalar ? loadKatalogEn() : null,
   ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock, kus]) => {
     setMcImpl(mci.MC_IMPL);
     setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, yukAdi: sock.yukAdi });
@@ -236,6 +252,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     // Görev KATALOG-1: Dice & Hex özgün eşya kataloğu (SRD dışı; `kaynak: 'katalog-1'`, PDF birebir; tembel, ana parçaya girmez).
     const katalog = ((ikat.default as unknown as { esyalar: Item[] }).esyalar ?? []).filter((x) => !items.some((y) => y.id === x.id));
     items.push(...katalog);
+    katalogEnBagla();
     // Kuyruk 40: 4.–5. seviye büyüler (yalnızca 7+ seviye karakterler; ana parça sınırı) sınıf verisiyle gelir.
     // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (`data/spells-69.json`, scripts/k19-buyu-69.py).
     // Kuyruk K57: 0–3. seviye büyüler önce (sıra eskisi gibi: 0–3, 4–5, 6–9).
