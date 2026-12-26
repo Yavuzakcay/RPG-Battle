@@ -7,7 +7,7 @@ import enJson from '../../data/katalog-en.json';
 import { items } from '../data';
 import { setLang, t } from '../i18n';
 import { esyaAciklamasi } from '../ui/bilgi/aciklama';
-import { gucYazisi, kisaYazi } from '../ui/trDesc';
+import { gucYazisi, kisaYazi, paragrafYazi } from '../ui/trDesc';
 import { esyaProspektus } from './prospektus';
 
 const EN = enJson.esyalar as unknown as Record<string, { ozet?: string; gucler: Record<string, unknown> }>;
@@ -57,6 +57,37 @@ it('İngilizce kartta kısa alanlar "yalnız Türkçe" işareti taşımaz; taban
     const L = t().dex.pro, alan = new Set([L.l.category, L.l.attune, L.l.bonus, L.l.damage, L.l.range, L.l.base, L.l.baseDiff]);
     for (const x of KATALOG) for (const r of esyaProspektus(x.id, L, 'en')!.flatMap((s) => s.rows)) if (r.label && alan.has(r.label)) { expect(r.trOnly, `${x.id} ${r.label}`).toBeFalsy(); expect(turkce(r.text), `${x.id}: ${r.text}`).toBe(false); }
     expect(esyaProspektus('starcleave', L, 'en')!.flatMap((s) => s.rows).find((r) => r.label === L.l.base)?.text).toBe('Greatsword');
+  } finally { setLang('tr'); }
+});
+/**
+ * Görev KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz". Kaltakkıran ve Hex'in Paladin Zırhı'nın metinleri başka bir işte değişiyor;
+ * o iş birleşince çevrilir ve bu istisna kalkar.
+ */
+const RISK_TR = new Set(['kaltakkirans-maw-chain-greatsword', 'kaltakkirans-paladin-armor']);
+const PARAGRAF = [...new Set(KATALOG.filter((x) => !RISK_TR.has(x.id)).flatMap(({ katalog: k }) => [k!.riskler, k!.kimlerKullanamaz]).filter((s): s is string => !!s))];
+/** Türkçesi PDF'ten bozuk gelmiş tek metin: araya karışan "3 tur Haste" çevrilmedi. */
+const SAYI_FARKI = PARAGRAF.filter((s) => s.startsWith('Bonus eylem 3 tur Haste DEX 13 altında'));
+it('Riskler ve Kimler kullanamaz paragrafları İngilizcede İngilizce, sayılar aynı, fazladan kayıt yok', () => {
+  expect(PARAGRAF.length).toBeGreaterThan(650);
+  for (const s of PARAGRAF) {
+    const en = paragrafYazi(s, 'en');
+    expect(en.tr, `İngilizcesi yok: ${s}`).toBe(false);
+    expect(turkce(en.metin), en.metin).toBe(false);
+    expect(en.metin, 'çevrilmemiş sözcük').not.toMatch(/(?<!\p{L})(ve|veya|ile|bir|olan|olmayan|karakter|uyum|yapmayan|silah|hasar|zarar|dost|dezavantaj|avantaj|kalkan|kullanamaz|tur|yok|Maliyet)(?!\p{L})/iu);
+    // SRD terimi "D20 Test": Türkçesi yalnız "test" der.
+    if (!SAYI_FARKI.includes(s)) expect(sayilar(en.metin.replace(/D20 Tests/g, '')), s).toEqual(sayilar(s.replace(/d20 test/g, '')));
+    expect(paragrafYazi(s, 'tr').metin).toBe(s);
+  }
+  expect(SAYI_FARKI).toHaveLength(1);
+  expect(Object.keys(enJson.paragraf).filter((s) => !PARAGRAF.includes(s))).toEqual([]);
+});
+it('İngilizce kartta bu iki bölüm "yalnız Türkçe" işareti taşımaz ve Türkçe metin göstermez', () => {
+  setLang('en');
+  try {
+    for (const x of KATALOG) if (!RISK_TR.has(x.id)) for (const s of esyaProspektus(x.id, t().dex.pro, 'en')!) if (s.key === 'risk' || s.key === 'kimler') for (const r of s.rows) {
+      expect(r.trOnly, `${x.id}: ${r.text}`).toBeFalsy();
+      expect(turkce(r.text), `${x.id}: ${r.text}`).toBe(false);
+    }
   } finally { setLang('tr'); }
 });
 it('İngilizce açıklama kartı tanıtımı ve güçleri İngilizce yazar', () => {
