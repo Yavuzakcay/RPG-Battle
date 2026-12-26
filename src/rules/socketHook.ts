@@ -4,7 +4,8 @@
  * olduğundan kayıt öncesinde taş yoktur. Yaprak modül.
  */
 export interface SocketImpl { isStone: (id: string) => boolean; socketItemNames: (s: { itemNames: string[]; armorName?: string | null; shield?: boolean; yuvalar?: Record<string, string[]> }) => string[];
-  /** Görev METIN-DUZELT PR B: özel konaktaki Seviye 3 taşlar (Boss Savaş Sanatı). */ socketPowerNames: SocketImpl['socketItemNames'] }
+  /** Görev METIN-DUZELT PR B: özel konaktaki Seviye 3 taşlar (Boss Savaş Sanatı). */ socketPowerNames: SocketImpl['socketItemNames'];
+  /** Görev KUSANMA PR 2: konağı kalmayan taşlar. */ orphanStones: (s: Parameters<SocketImpl['socketItemNames']>[0]) => Array<{ key: string; stones: string[] }> }
 let impl: SocketImpl | null = null;
 export const setSocketImpl = (x: SocketImpl): void => { impl = x; };
 export const socketImpl = (): SocketImpl | null => impl;

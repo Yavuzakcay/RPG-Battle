@@ -22,7 +22,7 @@ import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
 import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
-import { KUSANMA_VERSION } from './kusanmaSurum';
+import { KUSANMA_VERSION, TEK_YUVA_VERSION } from './kusanmaSurum';
 import { SINIF97_VERSION } from './sinif97Surum';
 import { TE99_VERSION, te99On } from './te99Surum';
 import { KANCA122_VERSION } from './kanca122Surum';
@@ -252,7 +252,7 @@ function combatantFromSheetSide(
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
-  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(raw);
+  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
   const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus, uyumEski: true as const } : kus);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;

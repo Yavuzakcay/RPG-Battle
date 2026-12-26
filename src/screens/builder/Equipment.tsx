@@ -28,6 +28,7 @@ import { armorDetail, armorSummary, itemDetail, itemSummary, weaponDetail } from
 import { getLang, t } from '../../i18n';
 import { EsyaIkonu } from '../../ui/EsyaIkonu';
 import { satirDegeri } from '../../ui/kusanmaMetni';
+import { useTasNotu } from '../../ui/tasNotu';
 import { BuyuluListe } from './Buyulu';
 import { Fold, InfoPop, toggle } from './shared';
 import { GlyphBadges, GlyphText } from '../../ui/glyph/Glyph';
@@ -138,6 +139,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i && !kusanmaTuru(i));
   const eklenebilir = items.filter((it) => !kusanmaTuru(it) && !isStone(it.id) && !it.gizli);
   const satirlar = kusanmaSatirlari(s);
+  const taslar = useTasNotu(s);
   const buyuluSilah = satirlar.ustunde.filter((x) => x.tur === 'silah' && x.it);
   const [itemQ, setItemQ] = useState('');
   const [kindF, setKindF] = useState<ItemKind | null>(null);
@@ -355,8 +357,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                 return (
                   <li key={`${n}:${i}`} className="eq-row" data-esya={x?.id}>
                     {x && <EsyaIkonu id={x.id} />}
-                    <span className="eq-main"><b>{x?.gorunen ?? n}</b>{x && <small>{satirDegeri(x)}</small>}<small>{dolu ? W.attuneFull(attuneMax) : W.bagNote}</small></span>
-                    <button type="button" disabled={dolu} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>
+                    <span className="eq-main"><b>{x?.gorunen ?? n}</b>{x && <small>{satirDegeri(x)}</small>}{x?.tur !== 'tas' && <small>{dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
+                    {x?.tur !== 'tas' && <button type="button" disabled={dolu} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
                     <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>
                   </li>
                 );
@@ -364,6 +366,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             </ul></>}
           {attuneFull && <p className="mute limit-note">{W.attuneFull(attuneMax)}</p>}
           {/* Görev KATALOG-GUC-TAM D: mühür taşı yuvaları. */}
+          {taslar.length > 0 && <p className="limit-note" role="status">{W.tasDondu(taslar.join(', '))}</p>}
           <SocketPanel sheet={s} set={set} />
           <Fold title={W.addItem} summary={`(${eklenebilir.length})`} className="eq-add">
             <input className="item-filter" type="search" placeholder={W.itemFilter} value={itemQ} onChange={(e: { target: { value: string } }) => setItemQ(e.target.value)} />

@@ -17,6 +17,7 @@ export function kusanmaDegeri(it: Item, taban: string | null): string {
   return k ? hasar(k.zar, k.bonus, k.tur, k.silah.ranged) : it.bonus?.weapon ? `+${it.bonus.weapon}` : '';
 }
 export function satirDegeri(x: KusanmaSatiri): string {
+  if (x.tur === 'tas') return t().builder.wiz.stoneInBag;
   if (x.it) return kusanmaDegeri(x.it, x.taban);
   if (x.tur === 'kalkan') return t().equip.shield;
   const a = armor.find((y) => y.name === x.ad), w = weapons.find((y) => y.name === x.ad);

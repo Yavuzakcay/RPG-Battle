@@ -459,6 +459,7 @@ export const TR_EXTRA = {
       magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
       weaponGroups: { kilic: 'Kılıç', hancer: 'Hançer ve orak', balta: 'Balta ve sırıklı', cekic: 'Topuz ve çekiç', mizrak: 'Mızrak', asa: 'Asa', yay: 'Yay ve arbalet', diger: 'Diğer' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: ` : ''}yuvası giyilmediği için çantaya döndü: ${list}.`, stoneInBag: 'Mühür taşı: "Yuvalar"dan bir zırha ya da kalkana takılır',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: çantada: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: ${esya} giyildi${canta ? `, çantada: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: ${zirh} üstünde kaldı, çantada: ${canta}.`,
