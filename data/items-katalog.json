@@ -15007,9 +15007,9 @@
      {
       "ad": "Kaya Duruşu",
       "metin": "İraden dışında 10 ft veya daha kısa mesafeli itme ve çekme etkilerine (Shove, Push, Thunderwave vb.) karşı STR kurtarma zarlarında avantaj alırsın ve başarısız olsan bile itilme mesafen 5 ft azalır.",
-      "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): zorla itme/çekmeye avantajlı STR kurtarma zarı (geçersen kımıldamazsın), geçemezsen mesafe 5 ft kısalır (her mesafede).",
-      "oyuncuNotu": "Oyunda 10 ft'ten uzun itme ve çekmelere karşı da işler."
+      "durum": "kismi",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): zorla itme/çekmeye avantajlı STR kurtarma zarı (geçersen kımıldamazsın), geçemezsen mesafe 5 ft kısalır (her mesafede). METIN-DUZELT PR D (kural sürümü 204): Shove komutu (`executeShove`) itilme direncine bakmıyor; motor işi, yapılmadı.",
+      "oyuncuNotu": "Oyunda Shove hamlesine karşı işlemez; 10 ft'ten uzun itme ve çekmelere karşı ise işler."
      }
     ],
     "riskler": "STR 15 altındaki kullanıcıların yürüme hızı 10 ft düşer; 65 lb ağırlığı derin su ve batak kurallarında ağır zırh risklerini taşır.",
@@ -18143,8 +18143,8 @@
       "ad": "Kaya Kütlesi",
       "metin": "Yerde ayakta durduğun sürece zorla itilme/çekilme ve Prone etkilerine karşı tam bağışıklık kazanırsın; ancak bu zırh giyiliyken yürüme hızın 5 ft azalır ve uzun atlama yapamazsın.",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): yerdeyken zorla harekete ve Prone'a bağışıklık, hız −5 ft; uzun atlama yasağı uygulanmaz (bedelin yalnız hız kısmı).",
-      "oyuncuNotu": "Oyunda uzun atlama yapabilirsin."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): yerdeyken zorla harekete ve Prone'a bağışıklık, hız −5 ft; uzun atlama yasağı uygulanmaz (bedelin yalnız hız kısmı). METIN-DUZELT PR D (kural sürümü 204): Shove komutu (`executeShove`) itilme bağışıklığına bakmıyor; motor işi, yapılmadı.",
+      "oyuncuNotu": "Oyunda Shove hamlesi seni yine itebilir ve uzun atlama yapabilirsin."
      }
     ],
     "riskler": "75 lb ağırlığı taşıma sınırını zorlar; −5 ft hız ve derin su batma kurallarında yüksek hareket dezavantajı doğurur.",
