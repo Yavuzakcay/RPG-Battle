@@ -203,7 +203,8 @@ export function coverPoints(hexes: Offset[], r: number, max = 12): { points: Off
 
 /** EFEKT-KESIM-1: nefes tablosu (data/efekt-baglama.json `nefes`): canavar kimliği → eylem adı → sprite kimliği. */
 /** EFEKT-KESIM-2: iki kipli nefes (çizgi ışın, koni nefes) alanın şekline göre iki sprite. */
-export type BreathLook = string | { cizgi?: string; koni?: string };
+/** METIN-DUZELT PR C: `sutun` gökten inen sütun kipi (alan şekli `sphere`). */
+export type BreathLook = string | { cizgi?: string; koni?: string; sutun?: string };
 export interface BreathTable { satirlar: Array<{ kimlikler: string[]; eylemler: Record<string, BreathLook> }> }
 export const NEFES = (baglama as unknown as { nefes: BreathTable }).nefes;
 const BREATH = new Map(NEFES.satirlar.flatMap((r) => r.kimlikler.map((id) => [id, r.eylemler] as const)));
@@ -212,7 +213,7 @@ export function breathSprite(c: Pick<Combatant, 'monsterId' | 'shape' | 'tabanId
   const id = c && formMonsterId(c);
   const x = (id && label && BREATH.get(id)?.[label]) || undefined;
   // Şekil verilmediyse (yalnız "bağlı mı" sorusu) eldeki görsel.
-  return sp(typeof x === 'object' ? (shape === 'cone' ? x.koni : shape === 'line' ? x.cizgi : x.cizgi ?? x.koni) : x);
+  return sp(typeof x === 'object' ? (shape === 'cone' ? x.koni : shape === 'line' ? x.cizgi : shape === 'sphere' ? x.sutun : x.cizgi ?? x.koni) : shape === 'sphere' ? undefined : x);
 }
 
 /** Bu olaylardaki tek seferlik efektler (sırayla; `stagger` ms aralıkla). `before`: olaylardan önceki durum (konumlar). */
@@ -287,6 +288,7 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
             : { from, to: e.aim ?? centroid(e.hexes), breath: true, cone: true, scale: coneLen(from, e.hexes) });
           break;
         }
+        if (s && e.shape === 'sphere') { push(s, areaSpot(s, e.hexes, e.aim, e.shape, before)); break; }
         area(e.actorId, e.hexes, e.damageType, e.shape, e.aim);
         break;
       }

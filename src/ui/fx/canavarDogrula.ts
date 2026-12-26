@@ -207,8 +207,8 @@ const SPECIAL: Special[] = [
   ['zemin:yeni:curut', 'hullworm', 'Deck Breaker', ['zemin:zemin-deprem-yarigi'], (s, seed) => cmd(s, { type: 'move', actorId: 'D', to: o(11, 10) }, seed), [{ tile: 'p' }]],
 ];
 
-/** EFEKT-KESIM-2: şekle göre bağlı nefesler (`nefes` tablosundaki { cizgi, koni } satırları). */
-const SEKIL = { cizgi: 'line', koni: 'cone' } as const;
+/** EFEKT-KESIM-2: şekle göre bağlı nefesler (`nefes` tablosundaki { cizgi, koni, sutun } satırları). */
+const SEKIL = { cizgi: 'line', koni: 'cone', sutun: 'sphere' } as const;
 export const breathRows = NEFES.satirlar.flatMap((r) => r.kimlikler.flatMap((id) => Object.entries(r.eylemler).flatMap(([ad, x]) => (typeof x === 'string' ? []
   : (Object.keys(SEKIL) as Array<keyof typeof SEKIL>).flatMap((sekil) => (x[sekil] ? [{ id, ad, sekil, sprite: x[sekil]!, key: `nefes:${id}:${ad}:${sekil}` }] : []))))));
 /** Elle kurulan `area_used` (yalnız çizim): eylemi ya da kipi henüz oyunda olmayan nefes. */

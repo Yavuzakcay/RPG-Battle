@@ -2,6 +2,25 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR C (2026-12-25, kural sürümü 203) — 26 efsanevi düşman büyüye karşı biraz dayanıklı; ölçülmedi
+
+**Ne değişti:** Magic Resistance (ya da başka bir avantaj) ile Legendary Resistance'ı birlikte taşıyan yaratık önce avantajlı zarını atıyor, o da tutmazsa hakkını harcıyor. 202 ve altında avantaj ancak haklar bitince geliyordu.
+
+**Beklenen etki:** aynı büyüler bossun haklarını daha yavaş bitirir. Örnek: +5 kurtarma, DC 17. Hak harcanan kurtarma %55'ten %30'a iner (ikinci d20). Haklar bitince değişen bir şey yok. Silah ve kurtarmasız hasar aynı; büyücüsü ve Monk'u çok olan partiye daha çok dokunur.
+
+| Kim | Avantajı neye karşı |
+|---|---|
+| SRD: Balor, Mummy Lord, Pit Fiend, Solar, Tarrasque, Unicorn | büyüler |
+| Chained Colossus | büyüler |
+| Mahşer kadrosunun 16 düşmanı | büyüler |
+| Ak Malek | büyüler |
+| Yeşim Malek | Blinded, Deafened, Frightened |
+| Mora | Charmed |
+
+**Küçük bir etki daha:** Dragon of Hexonia, Judgment Breath'i ve Ten Seals Breath'i gökten 60 ft yarıçaplı sütun olarak da indirebiliyor (menzil 300 ft). Hasar aynı; uzağa ve dağılmış partiye daha kolay ulaşır.
+
+Ölçüm yapılmadı (kullanıcı kararı); Mahşer ve Malek satırları bir sonraki boss ölçümünde yeniden okunmalı.
+
 ## Not: KUCUK-MOTOR — güçlenen ve zayıflayan alt sınıflar (ölçülmedi; toplu ölçüm sonra)
 
 Kart metnine uydurma işinin beklenen etkisi; ölçüm ve sayı ayarı yapılmadı (kullanıcı kararı). Liste PR'larla büyür.

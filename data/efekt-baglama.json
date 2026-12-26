@@ -278,7 +278,7 @@
       { "kimlikler": ["deltlet", "deltyr", "deltadrake", "deltawyrm"], "eylemler": { "Jade Beam": "delta-gem-dragon-beam", "Psychic Breath": "delta-gem-dragon-beam" } },
       { "kimlikler": ["sigmlet", "sigmyr", "sigmadrake", "sigmawyrm"], "eylemler": { "Rainbow Burst": "sigma-gem-dragon-rainbow", "Radiant Breath": "sigma-gem-dragon-rainbow" } },
       { "kimlikler": ["gamlet", "gammyr", "gammadrake", "gammawyrm"], "eylemler": { "Violet Soundwave": "gamma-gem-dragon-sound", "Force Breath": "gamma-gem-dragon-sound" } },
-      { "kimlikler": ["dragon-of-hexonia-a", "dragon-of-hexonia-b"], "eylemler": { "Judgment Breath": { "cizgi": "ejder-isin-hexonia", "koni": "ejder-nefes-hexonia" }, "Ten Seals Breath": { "cizgi": "ejder-isin-muhur", "koni": "ejder-nefes-muhur" } } },
+      { "kimlikler": ["dragon-of-hexonia-a", "dragon-of-hexonia-b"], "eylemler": { "Judgment Breath": { "cizgi": "ejder-isin-hexonia", "koni": "ejder-nefes-hexonia", "sutun": "gokten-sutun" }, "Ten Seals Breath": { "cizgi": "ejder-isin-muhur", "koni": "ejder-nefes-muhur", "sutun": "gokten-sutun" } } },
       { "kimlikler": ["tutsak-dragon"], "eylemler": { "Continent Roar Breath": { "cizgi": "ejder-isin-tutsak", "koni": "ejder-nefes-tutsak" } } },
       { "kimlikler": ["kozmik-anka", "kozmik-anka-savas"], "eylemler": { "Celestial Glide": { "cizgi": "isin-kozmik-alev" }, "Star Flame Breath": { "cizgi": "anka-isin", "koni": "anka-nefes" } } }
     ]

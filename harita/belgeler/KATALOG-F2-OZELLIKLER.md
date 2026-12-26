@@ -79,14 +79,15 @@ Kaynak: "Kadim Yaratıklar ve Mücevher Ejderhası Kataloğu" PDF'i. İsimler bi
 8. **World-Breaker Bite:** +25, 6d12+13 delici + 6d10 kuvvet + 6d10 ışıltı.
 9. **Shaper Claw:** +25, 5d10+13 kesici + 4d10 kuvvet; hedefe 1 tur AC −3.
 10. **Landslide Tail:** +25, 5d12+13 ezici + 15 ft yarıçapta 40 ft savurma ve Prone.
-11. **Judgment Breath (Recharge 5–6):** İki kip, ortak şarj (NEFES-IKI-KIP, kural sürümü 171). DC 32 CON; başarısızsa hasar, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.** Alandaki dostlar iyileşir (0 HP'deki de; ölü iyileşmez, kurtarma yok).
-   - **Işın:** 300×30 ft hat (ya da gökten 60 ft yarıçaplı dikey sütun), 30d10 kuvvet + 20d10 ışıltı; dosta 100 HP.
+11. **Judgment Breath (Recharge 5–6):** Üç kip, ortak şarj (NEFES-IKI-KIP, kural sürümü 171; sütun METIN-DUZELT PR C, 203). DC 32 CON; başarısızsa hasar, 0 HP'ye inen düşman atomlarına ayrılır; başarıda yarı. **Dost birimlere ve şehirlere sıfır zarar.** Alandaki dostlar iyileşir (0 HP'deki de; ölü iyileşmez, kurtarma yok).
+   - **Işın:** 300×30 ft hat, 30d10 kuvvet + 20d10 ışıltı; dosta 100 HP.
+   - **Sütun:** 300 ft içinde gördüğü noktaya gökten iner, 60 ft yarıçap (irtifa sorulmaz); hasarı ve iyileştirmesi Işınınki.
    - **Nefes:** 225 ft koni, 22d10 kuvvet + 15d10 ışıltı; dosta 75 HP.
    - **Ten Seals Breath (On Mühür Nefesi):** Kipleri, alanı, DC'si, kurtarması, hasarı ve 0 HP eki Judgment Breath ile aynı; dostları iyileştirmez. Şarjı Judgment Breath ile **ortak** (şarj başına ikisinden biri). Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki kat (birden çok zayıflık olsa da bir kez), herhangi bir türe bağlı kurtarma dezavantajı bu kurtarmada da işler. Direnç ve bağışıklık nefesin gerçek türüne göre; önce direnç, sonra zayıflık.
 12. **Seal That Strips Darkness (1/Uzun Dinlenme):** 300 ft içindeki bir eserin ya da hedefin tüm lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi yapar, partiye Koruyucu Ejderha Mührü verir.
 
 **Efsanevi Eylemler (5 puan/tur)**
-13. **Tectonic Shift (1):** 60 ft alanı ±30 ft yükseltir/çökertir + Prone.
+13. **Tectonic Shift (1):** Yanında düşman yoksa hızı kadar yaklaşır; 60 ft içinde havada olmayan herkes konsantrasyonunu kaybeder, Medium ve küçükler Prone (kurtarma yok). Zemini yükseltme/çökertme oyunda yok, kartta da yazmaz (METIN-DUZELT PR C, kullanıcı kararı).
 14. **Lightning Spear Rain (2):** 4 altıgene DC 32 DEX; 8d10 yıldırım + 8d10 kuvvet.
 15. **Ten Seals Burst (3):** 60 ft, DC 32 CON; 12d10 kuvvet + 12d10 ışıltı + Dispel; dostlara 100 HP iyileşme.
 

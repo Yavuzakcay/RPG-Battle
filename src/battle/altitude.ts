@@ -99,7 +99,8 @@ export function altitudeInZone(state: Pick<BattleState, 'kuralSurumu'> & Partial
  * yüksekliği (`areaOriginFt`); fark = yaratığın K9 yüksekliği − çıkış. Yukarıdaki için eski kural (silindir yüksekliği, çizgi
  * 5 ft, diğerleri boyut); aşağıdaki için mutlak fark: küre/küp/koni boyutu, çizgi 5 ft, silindir tabanının altına inmez.
  */
-export function areaReachesAltitude(state: Pick<BattleState, 'kuralSurumu' | 'map'>, area: { shape: string; sizeFt: number; heightFt?: number }, c: Combatant, fromFt?: number): boolean {
+export function areaReachesAltitude(state: Pick<BattleState, 'kuralSurumu' | 'map'>, area: { shape: string; sizeFt: number; heightFt?: number; gokten?: true }, c: Combatant, fromFt?: number): boolean {
+  if (area.gokten) return true;
   if (fromFt !== undefined && katmanOn(state)) {
     const off = k9Ft(state, c) - fromFt;
     if (off >= 0) return areaReachesOffset(area, off);
