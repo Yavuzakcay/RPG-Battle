@@ -38,6 +38,13 @@ export function gerekenSeviye(id: string): number {
   return Object.values(DUDUKLER).some((d) => d.canavar === id) ? data.tekSeviye : 0;
 }
 
+/** Taş ejderha düdüğünü taşımanın (dinlenme ve zafer gücü) evresi: sahibin seviyesinin yettiği en büyük evre, yoksa −1. */
+export function tasinanEvre(hat: string, c: Pick<CagiranBilgisi, 'dudukler' | 'seviye' | 'muaf'>): { evre: number; duduk: string } {
+  const duduk = c.dudukler.find((d) => DUDUKLER[d]?.hat === hat);
+  if (!duduk) return { evre: -1, duduk: '' };
+  return { duduk, evre: ozelYaratiklar(duduk).reduce((e, id, i) => (c.seviye >= (EVRE_SEVIYE[i] as number) || c.muaf?.includes(id) ? i : e), -1) };
+}
+
 /** Game Master bu yaratığı verdi mi (tek tek, hattıyla, rengiyle ya da "bütün hayvanlar ve füzyonlar" ile). */
 export function izinli(izin: YoldasIzni | undefined, y: Pick<YaratikBilgisi, 'id' | 'genel'>): boolean {
   if (izinBos(izin)) return false;

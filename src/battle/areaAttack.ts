@@ -101,7 +101,7 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
   const hexes = edge ? edge.hexes : areaHexes(spec, actor.pos, aim, size, state);
   // Görev A6: çok altıgenli yaratık gövdesinin bir altıgeni alandaysa etkilenir.
   // Görev V2-YZ-HIZ: altıgen kümesi (aynı sonuç, dizi taraması yerine).
-  const inHexes = new Set(hexes.map((h) => (h.col + 1024) * 4096 + (h.row + 1024)));
+  const inHexes = edge ? edge.kume : alanKumesi(hexes);
   const inArea = (c: Combatant) => c.pos !== null && bodyOf(state, c).some((b) => inHexes.has((b.col + 1024) * 4096 + (b.row + 1024)));
   // Görev V2-YZ-HIZ: yaratıktan çıkan alanda görüş/siper çıkıştan (yaratığın kendisi) ve nişandan bağımsız: `bestAim` aynı
   // çağrıdaki yönler arasında hedef başına bir kez hesaplar (`lofMemo`; noktadan çıkan alanda kullanılmaz).
@@ -130,10 +130,27 @@ export function pickArea(state: BattleState, actor: Combatant, spec: AreaTargetS
  * altıgenleri alanda değil. Nişan yalnızca yöndür (gövdenin içinde de olabilir; çapanın kendisi değil).
  */
 function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTargetSpec, aim: Offset | null,
-  size: { cols: number; rows: number }): { origin: Offset; hexes: Offset[] } | null {
+  size: { cols: number; rows: number }): GovdeAlani | null {
   const anchor = actor.pos;
   if (!anchor) return null;
   const body = bodyOf(state, actor);
+  const exit = spec.shape === 'emanation' ? { origin: anchor, far: anchor } : bodyExit(state, actor, body, aim);
+  if (!exit) return null;
+  // Görev YOLDAS-DUDUK: alan yalnız geometridir (gövde, biçim, çıkış ve yön, ızgara): nişanların çoğu aynı alanı verir, yapay zekâ da aynı
+  // alanı defalarca sorar.
+  const k = `${anchor.col},${anchor.row}|${body.length}|${spec.shape}|${spec.sizeFt}|${spec.widthFt ?? ''}|${exit.origin.col},${exit.origin.row}|${exit.far.col},${exit.far.row}|${size.cols}x${size.rows}|${state.hexFeet ?? 5}`;
+  let r = govdeAlanlari.get(k);
+  if (!r) {
+    if (govdeAlanlari.size > 3000) govdeAlanlari.clear();
+    r = govdeAlani(state, spec, exit, size, anchor, body);
+    govdeAlanlari.set(k, r);
+  }
+  return r;
+}
+interface GovdeAlani { origin: Offset; hexes: Offset[]; kume: ReadonlySet<number> }
+const govdeAlanlari = new Map<string, GovdeAlani>();
+const alanKumesi = (hexes: readonly Offset[]): Set<number> => new Set(hexes.map((h) => (h.col + 1024) * 4096 + (h.row + 1024)));
+function govdeAlani(state: BattleState, spec: AreaTargetSpec, exit: { origin: Offset; far: Offset }, size: { cols: number; rows: number }, anchor: Offset, body: readonly Offset[]): GovdeAlani {
   const keyOf = (h: Offset) => (h.col + 1024) * 4096 + (h.row + 1024);
   const inBody = new Set(body.map(keyOf));
   if (spec.shape === 'emanation') {
@@ -150,12 +167,10 @@ function selfAreaFromBody(state: BattleState, actor: Combatant, spec: AreaTarget
         out.push(h);
       }
     }
-    return { origin: anchor, hexes: out };
+    return { origin: anchor, hexes: out, kume: alanKumesi(out) };
   }
-  const exit = bodyExit(state, actor, body, aim);
-  if (!exit) return null;
   const hexes = areaHexes(spec, exit.origin, exit.far, size, state).filter((h) => !inBody.has(keyOf(h)));
-  return { origin: exit.origin, hexes };
+  return { origin: exit.origin, hexes, kume: alanKumesi(hexes) };
 }
 
 /**

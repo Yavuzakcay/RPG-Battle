@@ -12,7 +12,7 @@ import { demoCharacters } from './fixtures';
 
 const CH = demoCharacters()[0] as SavedCharacter;
 const ile = (level: number, ...d: string[]): SavedCharacter => ({ ...CH, sheet: d.reduce((s, id) => dudukVer(s, id), { ...CH.sheet, level }) });
-const pencere = (c: SavedCharacter, izinGerek = false, yer?: (m: { id: string }) => string | null) => renderToStaticMarkup(
+const pencere = (c: SavedCharacter, izinGerek = false, yer?: (m: { id: string }) => { neden?: string; boy?: string }) => renderToStaticMarkup(
   <DudukPenceresi kim="Bor" cagiran={cagiranBilgisi(c, izinGerek)} sik={c.sikYoldas ?? []} {...(yer ? { yer } : {})} onSec={() => {}} onSik={() => {}} onKapat={() => {}} />);
 const kart = (html: string, id: string): string => new RegExp(`<li class="duduk-kart[^>]*>(?:(?!</li>).)*data-yoldas="${id}".*?</li>`).exec(html)?.[0] ?? '';
 

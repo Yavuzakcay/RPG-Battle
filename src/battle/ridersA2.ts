@@ -7,6 +7,7 @@
  * (`swallowedBy`, monsterAbilities.ts) ve Corrosive Form cezası (`corroded`). Çağrı yeri `riderConditionEvents` (isabet,
  * tek hedefli save ve alan save'i yolları) ve hasar eklentisi için `withA2Extras`/`a2AreaDamage`. Saf.
  */
+import { cagriliYoldas } from './dudukSurum';
 import { nefesKipOn } from './nefesKipSurum';
 import { imzaSilahEvents } from './imzaSilahEtki';
 import { imzaSilahOfKey } from './imzaSilah';
@@ -304,7 +305,9 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
   if (a.splash && target.pos && actor.pos) {
     const sp = a.splash;
     const center = target.pos;
-    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && o.hp > 0 && o.pos && !o.summon?.gone && hexToFt(uzak166(state, o, center), state) <= sp.radiusFt);
+    // Görev YOLDAS-DUDUK: çağrılan yoldaşın savuruşu dosta değmez.
+    const dost = cagriliYoldas(actor);
+    const hit = Object.values(state.combatants).filter((o) => o.id !== actor.id && !(dost && o.side === actor.side) && o.hp > 0 && o.pos && !o.summon?.gone && hexToFt(uzak166(state, o, center), state) <= sp.radiusFt);
     for (const o of hit) {
       const cur = applyEvents(state, out);
       out.push(...forcedMove(cur, o.id, 'push', sp.pushFt, actor.id, rng, { origin: actor.pos }));

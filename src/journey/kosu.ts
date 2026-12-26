@@ -8,24 +8,24 @@ import { classesOf } from '../rules/mcHook';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
 import { fullStatus, longRestStatus, type CharacterStatus } from '../rules/characterRest';
 import { dirilenDurum } from '../rules/kadro';
-import { dirilenYoldas, type Yoldas } from '../rules/yoldas';
-import { yoldasDinlenmesi } from '../rules/yoldasDinlenme';
+import type { DudukDurumu } from '../rules/duduk';
+import { dudukDinlenmesi } from '../rules/yoldasDinlenme';
 import type { JourneyMember, JourneyPrize, JourneyState } from './types';
 
 const olu = (m: JourneyMember) => !!m.status.dead;
-/** Diriltme ödülünün döndürebileceği biri var mı (üye ya da yoldaşı). */
-export const dirilecekVar = (party: readonly JourneyMember[]): boolean => party.some((m) => olu(m) || !!m.yoldas?.olu);
+/** Diriltme ödülünün döndürebileceği biri var mı. */
+export const dirilecekVar = (party: readonly JourneyMember[]): boolean => party.some(olu);
 
-type Dinlenen = { statuses: Record<string, CharacterStatus>; yoldaslar?: Record<string, Yoldas> };
+type Dinlenen = { statuses: Record<string, CharacterStatus>; dudukler?: Record<string, Record<string, DudukDurumu>> };
 /**
- * Görev AKIN-YOLDAS: dinlenmeye yoldaşlar da katılır, savaşlar arasındaki kuralla (`yoldasDinlenmesi`; Delta'nın ek Exhaustion azalması dahil).
- * Yoldaşı olmayan partide `statuses` aynen döner.
+ * Görev YOLDAS-DUDUK: dinlenmeye düdüklerin yaratıkları da katılır, savaşlar arasındaki kuralla (`dudukDinlenmesi`; Delta düdüğünün ek
+ * Exhaustion azalması dahil). Değişmeyen üyenin düdükleri yazılmaz.
  */
-export function yoldaslaDinlen(party: readonly JourneyMember[], statuses: Record<string, CharacterStatus>, tur: 'kisa' | 'uzun'): Dinlenen {
-  if (!party.some((m) => m.yoldas)) return { statuses };
-  const l = party.map((m) => ({ id: m.id, sheet: m.sheet, status: statuses[m.id] ?? m.status, ...(m.yoldas ? { yoldaslar: [m.yoldas], yoldasSecili: m.yoldas.no } : {}) }));
-  const d = l.map((c) => yoldasDinlenmesi(c, tur, l));
-  return { statuses: Object.fromEntries(d.flatMap((c) => (statuses[c.id] ? [[c.id, c.status]] : []))), yoldaslar: Object.fromEntries(d.flatMap((c) => (c.yoldaslar?.[0] ? [[c.id, c.yoldaslar[0]]] : []))) };
+export function duduklerleDinlen(party: readonly JourneyMember[], statuses: Record<string, CharacterStatus>, tur: 'kisa' | 'uzun'): Dinlenen {
+  const l = party.map((m) => ({ id: m.id, sheet: m.sheet, status: statuses[m.id] ?? m.status, ...(m.dudukDurum ? { dudukDurum: m.dudukDurum } : {}), ...(m.evreMuaf ? { evreMuaf: m.evreMuaf } : {}) }));
+  const d = l.map((c) => dudukDinlenmesi(c, tur, l));
+  const dudukler = Object.fromEntries(d.flatMap((c, i) => (c.dudukDurum !== l[i]!.dudukDurum ? [[c.id, c.dudukDurum ?? {}]] : [])));
+  return { statuses: Object.fromEntries(d.flatMap((c) => (statuses[c.id] ? [[c.id, c.status]] : []))), ...(Object.keys(dudukler).length ? { dudukler } : {}) };
 }
 
 const savaslar = (j: JourneyState, son = j.route.stops.length) => j.route.stops.slice(0, son).filter((s) => s.kind === 'battle').length;
@@ -44,8 +44,7 @@ export function dirilterekDinlen(party: readonly JourneyMember[]): Dinlenen & { 
     const { dinlenmeLaneti: _l, ...s } = olu(m) ? dirilenDurum(m.status) : m.status;
     return [m.id, longRestStatus(m.sheet, { ...s, hp: Math.max(1, s.hp) })];
   }));
-  const kalkan = party.map((m) => (m.yoldas ? { ...m, yoldas: dirilenYoldas(m.yoldas) } : m));
-  return { ...yoldaslaDinlen(kalkan, statuses, 'uzun'), dirilen: party.filter(olu).map((m) => m.id) };
+  return { ...duduklerleDinlen(party, statuses, 'uzun'), dirilen: party.filter(olu).map((m) => m.id) };
 }
 
 /** Kalan kısa dinlenme (güzergâh hakkı + ödülden gelen ek; uzun dinlenme yenilemez). */
@@ -54,7 +53,7 @@ export const kosuKisaKalan = (s: JourneyState): number => Math.max(0, (s.route.k
 export const kosuUzunKalan = (s: JourneyState): number => Math.max(0, (s.route.kosu?.uzun ?? 0) - (s.kosu?.uzun ?? 0));
 
 /**
- * Zaferden sonra sunulan ödüller: partide ölü (üye ya da yoldaş) varsa biri mutlaka Diriltme (verilmemişse sonuncunun yerine), ölü yoksa Diriltme
+ * Zaferden sonra sunulan ödüller: partide ölü varsa biri mutlaka Diriltme (verilmemişse sonuncunun yerine), ölü yoksa Diriltme
  * sunulmaz.
  */
 export function kosuOdulleri(teklif: readonly JourneyPrize[], party: readonly JourneyMember[]): JourneyPrize[] {

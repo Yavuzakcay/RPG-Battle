@@ -9,6 +9,7 @@
  *   geçip in. Eşitlikte iner.
  * Alanlar tek çağrıda bir kez (düşmana yürüyüş alanı: çok kaynaklı, ters yönlü Dijkstra), duruma bağlı önbellek.
  */
+import { cagriliYoldas } from '../dudukSurum';
 import { neighbors, hexKey, findPath, type Offset } from '../../rules/hex';
 import { dikeyFtWithin, dikeyHexes } from '../../rules/hexScale';
 import { altitudeOf, climbingAloft } from '../altitude';
@@ -103,7 +104,7 @@ const cache = new WeakMap<BattleState, Map<string, Command | null>>();
 
 /** YZ tırmanma kararı (sürüm 57+; Çeviklik tırmanıcısı; 144+ olasılık Athletics ile, `climbOdds`): komut ya da null. */
 export function wallClimbCommand(state: BattleState, actor: Combatant, foes: Combatant[], tryCmd: Try): Command | null {
-  if (!actor.pos || !state.map || !dexClimber(state, actor) || actor.summon) return null;
+  if (!actor.pos || !state.map || !dexClimber(state, actor) || (actor.summon && !cagriliYoldas(actor))) return null;
   const alt = altitudeOf(actor);
   const aloft = climbingAloft(actor);
   if (alt < 0 || (alt > 0 && !aloft)) return null;

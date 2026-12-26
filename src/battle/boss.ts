@@ -40,6 +40,7 @@ import { korumaliVurus } from './korumaVurus';
 import { formMonsterId } from './shapeMonsterCore';
 import { ftToHex, hexToFt, adjacentFt } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
+import { cagriliYoldas } from './dudukSurum';
 import { buyuleriDagit } from './yaratik201';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { uzak166 } from './mesafe166';
@@ -168,6 +169,16 @@ function rayEvents(state: BattleState, boss: Combatant, a: LegendaryAction, targ
 const doubled = (dice: string) => dice.replace(/^(\d+)d/, (_, n: string) => `${Number(n) * 2}d`);
 
 /**
+ * Görev YOLDAS-DUDUK: çağrılan yoldaşın dost tarafa zarar verecek efsanevi eylemi (yeri sarsan yürüyüş: menzildeki herkes yere düşer ve
+ * konsantrasyonunu kaybeder; çevresini yakan ışınlanma) dost menzildeyken yapılmaz. Alanlı öbür eylemler dostu zaten almaz (`bestAim`).
+ */
+function dostaDeger(s: BattleState, b: Combatant, a: LegendaryAction): boolean {
+  const ft = a.kind === 'quake' ? (a.radiusFt ?? 60) + (speedHexes(b, s) > 0 ? hexToFt(speedHexes(b, s), s) : 0) : a.kind === 'teleport' && a.burst ? a.burst.radiusFt : null;
+  return ft !== null && Object.values(s.combatants).some((c) => c.id !== b.id && c.side === b.side && c.hp > 0 && !!c.pos && !isAirborne(c) && hexToFt(uzak166(s, c, b), s) <= ft
+    && (a.kind === 'teleport' || !!c.concentration || !['L', 'H', 'G'].includes(c.size ?? 'M')));
+}
+
+/**
  * Bir yaratığın turu bitti: her boss (başka biri, uyanık, kullanımı kalan) bir efsanevi eylem dener. Sıra: kullanılabilir
  * ışın (görüş + menzil), sonra erişimdeki düşmana tek saldırı. Kuralsız ya da eski savaşta boş.
  */
@@ -192,6 +203,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
     const order = spec.actions.filter((a) => a.kind !== 'buff' || hurt).sort((x, y) => Number(y.kind === 'buff') - Number(x.kind === 'buff') || Number(y.id === first) - Number(x.id === first));
     for (const a of order) {
       if (a.oncePerTurn && b.legendaryUsed?.includes(a.id)) continue;
+      if (cagriliYoldas(b) && dostaDeger(cur, b, a)) continue;
       if (a.kind === 'rays') {
         const pool = a.target === 'far' ? [...foes].reverse() : foes;
         const t = pool.find((f) => hexToFt(uzak166(cur, f, b), cur) <= (a.rangeFt ?? 120) && canSee(cur, b, f));
@@ -304,7 +316,8 @@ function commandEvents(state: BattleState, b: Combatant, a: LegendaryAction, foe
 export function lairEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const r = ruleOf(state, 'lairEruption');
   if (!r || state.status !== 'active') return [];
-  const boss = bosses(state).map((x) => x.c).find(awake);
+  // Görev YOLDAS-DUDUK: çağrılan yoldaş haritanın in olayını başlatmaz.
+  const boss = bosses(state).map((x) => x.c).find((c) => awake(c) && !cagriliYoldas(c));
   if (!boss) return [];
   const victims = foesOf(state, boss).filter((f) => !isAirborne(f))
     .sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id)).slice(0, typeof r.count === 'number' ? r.count : 2);

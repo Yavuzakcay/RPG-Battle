@@ -38,24 +38,29 @@ export const kosuDereceAnahtari = (j: JourneyState): string => {
   return biyom && bant && zorluk ? tabloDereceAnahtari(biyom, bant, zorluk) : dereceAnahtari(j.difficulty, j.route.stops.length, biyom);
 };
 
-/** Koşuda sahibine göre güçlü yoldaş var mı (ölmüş olsa da): koşu oynanır ve eşya verir, en iyi dereceye yazılmaz. */
-export const gucluYoldasli = (j: JourneyState): boolean => j.party.some((m) => { const c = m.yoldas && yoldasCanavari(m.yoldas); return !!c && yoldasGuclu(c, m.sheet.level); });
+/** Savaşta sahibine göre güçlü yoldaş çağrıldı mı: koşu oynanır ve eşya verir, en iyi dereceye yazılmaz. */
+const gucluCagrildi = (s: BattleState): boolean => Object.values(s.combatants).some((c) => {
+  const m = c.yoldas && c.side !== 'enemies' && c.monsterId ? yoldasCanavari({ canavar: c.monsterId }) : undefined;
+  const sahip = m && Object.values(s.combatants).find((x) => x.ownerId === c.ownerId && !x.yoldas && !x.summon);
+  return !!m && !!sahip && yoldasGuclu(m, sahip.level);
+});
 
 /** Henüz açılmamış zar temaları (Ayarlar'da ya da oyunda açılmış olanlar ve hep açık olanlar hariç). */
 export const kapaliZarlar = (s: DiceStore = loadDiceStore()): string[] => (data.themes as { id: string }[]).map((x) => x.id).filter((id) => !isUnlocked(s, id));
 
 /**
- * Biten savaş koşuya bir kez işlenir (durak zaten bittiyse kayıt aynen döner). Her zaferde en iyi derece yazılır (güçlü yoldaşlı koşuda yazılmaz); koşu kazanılınca
+ * Biten savaş koşuya bir kez işlenir (durak zaten bittiyse kayıt aynen döner). Her zaferde en iyi derece yazılır (güçlü yoldaş çağrılan koşuda yazılmaz); koşu kazanılınca
  * açılmamış bir zar teması açılır.
  */
 export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit {
   const stop = currentStop(k.state);
   if (final.status !== 'finished' || k.state.result || k.state.stopDone || stop?.kind !== 'battle') return k;
-  const { savas: _savas, ...ek } = k.ek;
+  const { savas: _savas, ...ek0 } = k.ek;
+  const ek: AkinEk = ek0.guclu || !gucluCagrildi(final) ? ek0 : { ...ek0, guclu: true };
   const r = akinKomut(k, akinSonucu(k.state, final), rng, ek);
   if (!r.ok) return k;
   const j = r.kayit.state;
-  const yeni = gucluYoldasli(j) ? false : j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(kosuDereceAnahtari(j), kazanilan(j));
+  const yeni = ek.guclu ? false : j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(kosuDereceAnahtari(j), kazanilan(j));
   const rekor = yeni || ek.rekor;
   let zar: string | undefined;
   if (j.result === 'won') {

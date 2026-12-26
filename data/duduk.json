@@ -8,6 +8,13 @@
   20
  ],
  "tekSeviye": 20,
+ "yz": {
+  "_not": "Yapay zekânın çağırması: en geç bu turda; düşmanların toplam canı partinin toplam canının bu katına ulaşıyorsa (ya da efsanevi düşman varsa); CR sırasında ilk bu kadar sığan yaratık; havadaki düşmana uçan, sudakine yüzen bu kadar CR öne geçer.",
+  "turEnCok": 2,
+  "ciddiCanOrani": 0.75,
+  "aday": 6,
+  "uyumPuani": 4
+ },
  "dudukler": {
   "wooden-whistle": {
    "ad": "Wooden Whistle",

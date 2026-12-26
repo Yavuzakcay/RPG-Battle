@@ -18,6 +18,8 @@ export function gemYoldasOf(monsterId: string): { hat: Hat; evre: number; ad: st
   }
   return undefined;
 }
+/** Hattın yoldaş gücünün adı. */
+export const hatGucu = (hat: Hat): string => D.yoldas[hat].ad;
 /** Sigma "Radiant Mending": zaferden sonra bir kez partideki herkese iyileştirme zarı. */
 export const radiantMendingDice = (evre: number): string => (D.yoldas.sigma.zafer as string[])[evre] ?? '2d8';
 /** Gamma "Force Bulwark": savaş başında partideki herkese geçici can. */

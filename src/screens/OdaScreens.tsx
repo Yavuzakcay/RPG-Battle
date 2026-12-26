@@ -9,6 +9,7 @@ import { useState, useEffect } from 'react';
 import { useGeri } from '../app/geriTusu';
 import { t, getLang } from '../i18n';
 import { classes } from '../data';
+import { yoldasGecisi } from '../app/duduk';
 import { GmScreen } from './GmScreen';
 import { RoomRules } from '../ui/settings/RoomRules';
 import { SegRow } from '../ui/settings/SegRow';
@@ -163,7 +164,7 @@ export function OdaKur(props: {
     // Görev ODA-1: çevrimiçi oyuncuların karakter kopyaları kurulumda partiye girer (aynı kimlikli yerel karakterin yerine);
     // kopyalar GM'in karakter deposuna yazılmaz.
     const copyIds = new Set(room.cevrimici.map((g) => g.karakterId));
-    const characters = copyIds.size ? [...props.characters.filter((c) => !copyIds.has(c.id)), ...room.cevrimici.map((g) => g.kopya)] : props.characters;
+    const characters = copyIds.size ? [...props.characters.filter((c) => !copyIds.has(c.id)), ...room.cevrimici.map((g) => yoldasGecisi(g.kopya))] : props.characters;
     const onUpdate = props.onUpdateCharacters;
     // Görev ODA-6a: GM'in kopyadaki değişikliği (seviye, ilham, Alignment, dinlenme) host'a ve sahibine; host yoksa yalnız oda kaydına.
     const updateCharacters = (list: SavedCharacter[]) => {

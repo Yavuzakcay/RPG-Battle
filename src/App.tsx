@@ -1,5 +1,5 @@
 import { kusanmaImpl } from './rules/kusanmaHook';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { Home } from './screens/Screens';
 import { KARAKTER_KEY, alanBirlestir, karakterleriAc, newId, saveCharacters, sekmeleriBirlestir } from './app/storage';
 import { SAVE_KEY, clearSavedBattle, savedBattleCheck } from './app/saveKey';
@@ -265,6 +265,12 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   // Görev ODA-6a: oda istemcisi Game Master'ın değişikliğini ekran açık olmasa da yazar (güncel listeyle).
   const charsRef = useRef(characters);
   charsRef.current = characters;
+  // Görev YOLDAS-DUDUK: çağırma penceresindeki yıldız kayıtlı karaktere yazılır (Akın'da koşudaki kopyanın aslına).
+  const asilKimlik = (id: string) => id.replace(/^akin:/, '');
+  const sik: ComponentProps<typeof Battle>['sik'] = {
+    liste: (id) => { const c = charsRef.current.find((x) => x.id === asilKimlik(id)); return c ? c.sikYoldas ?? [] : null; },
+    yaz: (id, canavar, ekle) => store(charsRef.current.map((c) => (c.id !== asilKimlik(id) ? c : ekle ? hazirIsler().sikEkle(c, canavar) : hazirIsler().sikCikar(c, (c.sikYoldas ?? []).findIndex((x) => x.canavar === canavar))))),
+  };
   const store = (yeni: SavedCharacter[]): void => {
     // Giriş ekranında, kural parçası ya da metinler inmeden gelen değişiklik onları bekler.
     if (!isler || !(t().player as unknown)) { void Promise.all([loadIsler(), loadLang(getLang())]).then(() => store(yeni)); return; }
@@ -356,6 +362,17 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     ].filter(Boolean).join(' '));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classInfo.ready]);
+  // Görev YOLDAS-DUDUK: eski yoldaş kaydı (açılışta, dosyadan ya da başka sekmeden) düdüğe çevrilir; canavar verisi gerekir.
+  const eskiYoldas = classInfo.ready && characters.some((c) => c.yoldaslar !== undefined || c.yoldasSecili !== undefined);
+  useEffect(() => {
+    if (!eskiYoldas) return;
+    void Promise.all([import('./app/duduk'), hazirIsler().loadMonsters()]).then(([m]) => {
+      const once = charsRef.current, kimler = once.filter((c) => c.yoldaslar?.length).map((c) => c.sheet.name || t().common.unnamed);
+      store(once.map(m.yoldasGecisi));
+      if (kimler.length) setSubclassNotice((x) => [x, t().duduk.gecis(kimler.join(', '))].filter(Boolean).join(' '));
+    }, () => { /* Veri inmedi: bir sonraki açılışta denenir. */ });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eskiYoldas]);
   useEffect(() => {
     canliYaziciAyarla((fn, bildirim) => {
       const once = charsRef.current;
@@ -444,17 +461,17 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       // Kuyruk 31: Serüven savaşı; sonuç (zafer/bozgun) Serüven'e döner.
       if (screen.seruven) {
         const node = screen.seruven;
-        return <Battle initial={screen.session} restored={screen.restored === true} exitLabel={t().seruven.title} mapFilter={screen.mapFilter}
+        return <Battle sik={sik} initial={screen.session} restored={screen.restored === true} exitLabel={t().seruven.title} mapFilter={screen.mapFilter}
           onExit={(final) => { teslimYaz(final); setScreen({ name: 'seruven', result: final && (final.status === 'finished' || node.startsWith('link:') || node.startsWith('yer:') || node.startsWith('hapis:')) ? { final, node } : null }); }} />;
       }
       // Görev AKIN: savaş koşuya döner; asıl karakterlere yazılmaz.
-      if (screen.akin) return <Battle initial={screen.session} restored={screen.restored === true} exitLabel={t().akin.title} solo onExit={(_son, _olaylar, oturum) => setScreen({ name: 'akin', ...(oturum ? { donen: oturum } : {}) })} />;
-      if (screen.watch) return <Battle initial={screen.session} watch={screen.watch} restored onExit={() => setScreen({ name: 'katil' })} />;
-      if (screen.journey) return <Battle initial={screen.session} restored={screen.restored === true} exitLabel={t().journey.title}
+      if (screen.akin) return <Battle sik={sik} initial={screen.session} restored={screen.restored === true} exitLabel={t().akin.title} solo onExit={(_son, _olaylar, oturum) => setScreen({ name: 'akin', ...(oturum ? { donen: oturum } : {}) })} />;
+      if (screen.watch) return <Battle sik={sik} initial={screen.session} watch={screen.watch} restored onExit={() => setScreen({ name: 'katil' })} />;
+      if (screen.journey) return <Battle sik={sik} initial={screen.session} restored={screen.restored === true} exitLabel={t().journey.title}
         onExit={(final) => { teslimYaz(final); setScreen({ name: 'journey', result: final?.status === 'finished' ? final : null }); }} />;
       if (screen.oda) {
         const oda = screen.oda;
-        return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().oda.back}
+        return <Battle sik={sik} initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().oda.back}
           onEvents={(ev) => { if (odaCanli) odaCanli.hostYayinla(oda, ev); else void import('./screens/odaCanli').then((m) => { odaCanli = m; m.hostYayinla(oda, ev); }); }}
           odaId={oda}
           onExit={(final, olaylar) => {
@@ -464,7 +481,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
             setScreen({ name: 'oda', roomId: oda });
           }} />;
       }
-      return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().battle.toSetup}
+      return <Battle sik={sik} initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().battle.toSetup}
         onExit={(final, olaylar) => {
           // Biten savaşta karakterlerin kalan HP'si, kaynakları ve slotları kaydedilir (dinlenmezse yaralı başlarlar).
           if (final?.status === 'finished') { store(hazirIsler().applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }

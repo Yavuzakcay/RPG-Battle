@@ -17,6 +17,8 @@ export interface AkinEk {
   hazir?: true;
   /** Savaşı süren durak (savaş kaydı bu durağın). */
   savas?: number;
+  /** Sahibine göre güçlü yoldaş çağrıldı: en iyi derece yazılmaz. */
+  guclu?: true;
   /** Bu koşuda en iyi derece geçildi. */
   rekor?: true;
   /** Boss yenilince açılan zar teması. */

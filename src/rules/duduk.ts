@@ -131,8 +131,17 @@ export function dudukKilidi<T extends DudukAlanlari & { sheet: CharacterSheet }>
   const sheet = tasidigiDudukler(gelen.sheet).filter((id) => !var0.includes(id)).reduce((s, id) => dudukAl(s, id), gelen.sheet);
   return yaz({ ...gelen, sheet }, { yoldasIzni: odadaki.yoldasIzni, evreMuaf: odadaki.evreMuaf });
 }
-/** Odaya katılan karakter: izin yalnız odanın defterinden (yoksa hiç). */
-export const dudukGirisi = <T extends DudukAlanlari>(gelen: T, defter: YoldasIzni | undefined): T => izinYaz(gelen, defter);
+/** Oda defterinde karakterin son izni ve düdükleri (yeniden katılınca geri yazılır). `dudukler` yoksa eski defter: karakterinki kalır. */
+export interface DudukDefteri { yoldasIzni?: YoldasIzni; dudukler?: string[] }
+export const dudukDefteri = (c: DudukAlanlari & { sheet: CharacterSheet }): DudukDefteri => ({ ...(c.yoldasIzni ? { yoldasIzni: c.yoldasIzni } : {}), dudukler: tasidigiDudukler(c.sheet) });
+/** Odaya katılan karakter: izin yalnız odanın defterinden (yoksa hiç), düdükler odadaki son hâliyle. */
+export function dudukGirisi<T extends DudukAlanlari & { sheet: CharacterSheet }>(gelen: T, defter: DudukDefteri | undefined): T {
+  const d = defter?.dudukler, eldeki = tasidigiDudukler(gelen.sheet);
+  const sheet = d ? DUDUK_IDS.reduce((s, id) => (d.includes(id) === eldeki.includes(id) ? s : d.includes(id) ? dudukVer(s, id) : dudukAl(s, id)), gelen.sheet) : gelen.sheet;
+  return izinYaz(sheet === gelen.sheet ? gelen : { ...gelen, sheet }, defter?.yoldasIzni);
+}
+/** Eski yoldaş listesinin izni: hepsini Game Master vermiş sayılır. */
+export const eskiIzin = (l: readonly { canavar: string }[]): YoldasIzni | undefined => (l.length ? { canavarlar: [...new Set(l.map((y) => y.canavar))] } : undefined);
 
 // ---------------------------------------------------------------- kayıt doğrulama
 

@@ -1,7 +1,7 @@
 /**
  * Görev YOLDAS-DUDUK: çağırma penceresi (tembel). Önce düdük, sonra süzgeçler ve yaratık kartları; karta dokununca seçilir, yer haritadan
  * seçilir. Çağrılamayan kart soluk ve nedeniyle durur; Game Master'ın vermediği yaratık hiç görünmez. Kural `rules/dudukKural.ts`:
- * ekran yalnız gösterir, denetim komutta yeniden yapılır. `yer`: yaratığın buraya sığmama nedeni (savaş ekranı verir).
+ * ekran yalnız gösterir, denetim komutta yeniden yapılır. `yer`: yaratık buraya sığmıyorsa nedeni, sığıyorsa hangi boyda (savaş ekranı verir).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cagriHali, cagriKartlari, dudukRenkleri, type CagriKarti } from '../app/duduk';
@@ -11,11 +11,10 @@ import type { Monster } from '../data';
 import { t } from '../i18n';
 import { DUDUKLER, girisCani, type SikYoldas } from '../rules/duduk';
 import type { CagiranBilgisi } from '../rules/dudukKural';
-import { Cip, CrSecimi, crSuzgeci, YaratikOzeti } from './dudukOrtak';
+import { Cip, CrSecimi, crSuzgeci, YaratikOzeti, useCanavarlar } from './dudukOrtak';
 import { dudukSiniri, engelMetni } from './dudukMetni';
 import './duduk.css';
 import { EsyaIkonu } from './EsyaIkonu';
-import { useCanavarlar } from './YoldasPanel';
 
 const SAYFA = 24;
 /** Bu kadar yaratıktan azında arama ve süzgeç çizilmez. */
@@ -25,8 +24,9 @@ export interface DudukPenceresiProps {
   kim: string;
   cagiran: CagiranBilgisi;
   sik: readonly SikYoldas[];
-  yer?: (m: Monster) => string | null;
-  onSec: (duduk: string, canavar: string, ad?: string) => void;
+  yer?: (m: Monster) => { neden?: string; boy?: string };
+  /** `gorunen`: ekrandaki ad (yer seçme ipucu). */
+  onSec: (duduk: string, canavar: string, ad: string | undefined, gorunen: string) => void;
   /** Sık çağrılanlara ekle/çıkar (izleyen ekranda yok). */
   onSik?: (canavar: string, ekle: boolean) => void;
   onKapat: () => void;
@@ -96,13 +96,14 @@ function Icerik(props: DudukPenceresiProps) {
 
 function Kart(props: DudukPenceresiProps & { k: CagriKarti; duduk: string }) {
   const D = t().duduk, { k, duduk } = props, m = yoldasKarti(k.m), durum = props.cagiran.durum?.[duduk];
-  const neden = k.engel ? engelMetni(k.engel) : props.yer?.(k.m) ?? null, ad = k.ad ?? m.name, sikta = props.sik.some((x) => x.canavar === k.m.id);
+  const yer = k.engel ? undefined : props.yer?.(k.m), neden = k.engel ? engelMetni(k.engel) : yer?.neden ?? null, ad = k.ad ?? m.name, sikta = props.sik.some((x) => x.canavar === k.m.id);
   return (
     <li className={`duduk-kart${neden ? ' kapali' : ''}`}>
-      <button type="button" className="duduk-sec" data-yoldas={k.m.id} data-testid="duduk-kart" aria-disabled={!!neden} onClick={() => { if (!neden) props.onSec(duduk, k.m.id, k.ad); }}>
+      <button type="button" className="duduk-sec" data-yoldas={k.m.id} data-testid="duduk-kart" aria-disabled={!!neden} onClick={() => { if (!neden) props.onSec(duduk, k.m.id, k.ad, ad); }}>
         <YaratikOzeti m={k.m} ad={k.ad} {...(durum && !durum.dustu ? { hp: girisCani(durum, k.m.id, m.hp) } : {})}
           ek={[k.renk ? D.renk[k.renk] : '', k.evre !== undefined ? D.evre[k.evre] : '', k.ucar && D.suz.ucar, k.yuzer && D.suz.yuzer, durum?.bitkinlik && !durum.dustu ? D.bitkinlik(durum.bitkinlik) : '']}>
           {neden && <small className="duduk-neden">{neden}</small>}
+          {yer?.boy && yer.boy !== (m.size ?? 'M') && <small className="duduk-boy" data-testid="duduk-boy">⤡ {D.boyda(t().atolyeUi.sizes[yer.boy] ?? yer.boy)}</small>}
         </YaratikOzeti>
       </button>
       {props.onSik && k.tur && <button type="button" className={`duduk-yildiz${sikta ? ' on' : ''}`} aria-pressed={sikta} aria-label={sikta ? D.sikCikar(ad) : D.sikEkle(ad)} onClick={() => props.onSik?.(k.m.id, !sikta)}>{sikta ? '★' : '☆'}</button>}

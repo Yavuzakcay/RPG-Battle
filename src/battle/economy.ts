@@ -280,6 +280,11 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
         if (swap && !e.action) return spend(actor, 'action', 'Attack', { attacksLeft: actionAttacks(actor, false) - 1, beast: swap });
       }
       return spend(actor, 'action', ACTION_NAMES[cmd.type] ?? cmd.type);
+    // Görev YOLDAS-DUDUK (214): düdük Magic eylemidir.
+    case 'call_companion':
+    case 'recall_companion':
+      if (e.surged) return fail('Action Surge\'ün ek eylemiyle Magic eylemi yapılamaz.');
+      return spend(actor, 'action', 'Magic', { magic: true });
     case 'multiattack':
     case 'search':
     case 'stabilize':

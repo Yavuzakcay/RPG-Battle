@@ -6,22 +6,22 @@
 import { useState } from 'react';
 import { izinSatirlari, izinSayisi, type IzinSuzgecTuru } from '../../app/duduk';
 import { yoldasCanavari } from '../../app/yoldas';
+import type { Combatant } from '../../battle';
 import { t } from '../../i18n';
 import type { SavedCharacter } from '../../rules/builder';
-import { dudukAl, dudukVer, DUDUKLER, DUDUK_IDS, izinBos, izinDegistir, izinHepsi, izinYaz, tasidigiDudukler, type IzinTuru } from '../../rules/duduk';
+import { dudukAl, dudukVer, DUDUKLER, DUDUK_IDS, izinBos, izinDegistir, izinHepsi, izinYaz, tasidigiDudukler, type IzinTuru, type YoldasIzni } from '../../rules/duduk';
 import { EJDER_RENKLERI } from '../../rules/dudukKural';
 import { HATLAR } from '../../rules/gemYoldas';
 import { dudukSiniri, engelMetni, hatAdi } from '../dudukMetni';
-import { Cip, CrSecimi, crSuzgeci, YaratikOzeti } from '../dudukOrtak';
+import { Cip, CrSecimi, crSuzgeci, YaratikOzeti, useCanavarlar } from '../dudukOrtak';
 import '../duduk.css';
 import { EsyaIkonu } from '../EsyaIkonu';
-import { useCanavarlar } from '../YoldasPanel';
 
 const SAYFA = 16;
 const TURLER: readonly IzinSuzgecTuru[] = ['hayvan', 'fuzyon', 'tas', 'ejder', 'tek'];
 
-/** `dudukler: false`: yalnız izin (savaş sürerken eşya değişmez). */
-export function DudukIzni(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; dudukler?: boolean }) {
+/** `dudukler: false`: yalnız izin (savaş sürerken eşya değişmez). `seviyesiz`: bu savaşta seviye şartı yok. */
+export function DudukIzni(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; dudukler?: boolean; seviyesiz?: boolean }) {
   const D = t().duduk, G = D.gm, { c } = props, izin = c.yoldasIzni, tasinan = tasidigiDudukler(c.sheet);
   const [tekTek, setTekTek] = useState(false);
   if (!useCanavarlar()) return null;
@@ -54,16 +54,24 @@ export function DudukIzni(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
       {izinBos(izin) && <small className="mute" data-testid="izin-hicbiri">{G.hicbiri}</small>}
       <details className="duduk-tektek" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setTekTek(true); }}>
         <summary>{G.tekTek}</summary>
-        {tekTek && <TekTek c={c} onDegis={(id, ver) => degis('canavarlar', id, ver)} />}
+        {tekTek && <TekTek c={c} seviyesiz={!!props.seviyesiz} onDegis={(id, ver) => degis('canavarlar', id, ver)} />}
       </details>
     </div>
   );
 }
 
-export function TekTek(props: { c: SavedCharacter; onDegis: (id: string, ver: boolean) => void }) {
+/** Savaş sürerken Game Master'ın izni: savaşçının kendi bilgisinden; değişiklik `companion_permission` komutuyla gider. */
+export function SavasIzni(props: { c: Combatant; onIzin: (izin: YoldasIzni) => void }) {
+  const d = props.c.duduk;
+  if (!d) return null;
+  const c = { id: props.c.id, sheet: { itemNames: d.dudukler.map((id) => DUDUKLER[id]!.ad), level: d.seviye }, ...(d.izin ? { yoldasIzni: d.izin } : {}), ...(d.muaf ? { evreMuaf: d.muaf } : {}) } as unknown as SavedCharacter;
+  return <DudukIzni c={c} dudukler={false} seviyesiz={!!d.seviyesiz} onUpdate={(x) => props.onIzin(x.yoldasIzni ?? {})} />;
+}
+
+export function TekTek(props: { c: SavedCharacter; seviyesiz?: boolean; onDegis: (id: string, ver: boolean) => void }) {
   const D = t().duduk, G = D.gm;
   const [ara, setAra] = useState(''), [cr, setCr] = useState(''), [tur, setTur] = useState<IzinSuzgecTuru | null>(null), [yeten, setYeten] = useState(tasidigiDudukler(props.c.sheet).length > 0), [kac, setKac] = useState(SAYFA);
-  const l = izinSatirlari(props.c, { ara, tur, yalnizYeten: yeten, ...crSuzgeci(cr) });
+  const l = izinSatirlari(props.c, { seviyesiz: !!props.seviyesiz, ara, tur, yalnizYeten: yeten, ...crSuzgeci(cr) });
   return (
     <>
       <input type="search" className="duduk-ara" value={ara} placeholder={D.ara} aria-label={D.ara} data-testid="izin-ara" onChange={(e: { target: { value: string } }) => { setAra(e.target.value); setKac(SAYFA); }} />
@@ -87,22 +95,22 @@ export function TekTek(props: { c: SavedCharacter; onDegis: (id: string, ver: bo
 }
 
 /** Game Master kurulumu: karakter başına kat. */
-export function DudukIzinleri(props: { characters: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void }) {
+export function DudukIzinleri(props: { characters: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void; /** Savaş sürerken eşya değişmez. */ savas?: boolean; /** Bu cihazdan değişmemesinin nedeni. */ kilit?: (c: SavedCharacter) => string | null }) {
   const G = t().duduk.gm;
   return (
     <details className="gm-duduk" data-testid="gm-duduk">
       <summary>{G.title}</summary>
       <small className="mute">{G.help}</small>
-      {props.characters.map((c) => <Karakter key={c.id} c={c} onUpdate={props.onUpdate} />)}
+      {props.characters.map((c) => <Karakter key={c.id} c={c} onUpdate={props.onUpdate} savas={!!props.savas} kilit={props.kilit?.(c) ?? null} />)}
     </details>
   );
 }
-function Karakter(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+function Karakter(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean; kilit: string | null }) {
   const [acik, setAcik] = useState(false), { c } = props;
   return (
     <details data-testid="gm-duduk-satir" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
       <summary>{c.sheet.name || t().common.unnamed} <small className="mute">{t().duduk.gm.ozet(tasidigiDudukler(c.sheet).length, izinSayisi(c.yoldasIzni))}</small></summary>
-      {acik && <DudukIzni c={c} onUpdate={props.onUpdate} />}
+      {acik && (props.kilit ? <small className="mute">🔒 {props.kilit}</small> : <DudukIzni c={c} onUpdate={props.onUpdate} dudukler={!props.savas} />)}
     </details>
   );
 }

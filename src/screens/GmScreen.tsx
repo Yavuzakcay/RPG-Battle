@@ -69,11 +69,10 @@ import type { Oda } from '../oda/model';
 import { joinRoom, leaveRoom, partiAktif } from '../oda/store';
 import { aktifMi, aktifYerVar, kadroIslemi, kadroOf, kadroSay, type KadroIslemi } from '../rules/kadro';
 import { uyelikleriOf } from '../rules/odaUyeligi';
-import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
-import { yoldasDinlenmesi } from '../rules/yoldasDinlenme';
-import { gidenYoldas, yoldasAdi } from '../app/yoldas';
-import { YoldasDugmesi } from '../ui/YoldasDugmesi';
-import { YoldasPanel, YoldasUyarisi } from '../ui/YoldasPanel';
+import { dudukYorgun, tasidigiDudukler } from '../rules/duduk';
+import { dudukDinlenmesi } from '../rules/yoldasDinlenme';
+import { DudukDugmesi } from '../ui/DudukDugmesi';
+import { DudukIzinleri } from '../ui/gm/DudukIzni';
 import { savedBattleActive } from '../app/saveKey';
 import { olumMetni } from '../ui/olumText';
 import { houseRuleDefaults, type HouseRuleId } from '../battle/houseRules';
@@ -151,8 +150,10 @@ export function GmScreen(props: {
   // Görev KADRO-YEDEK: partiye yalnız Aktif karakterler; Yedek ve Ölü alttaki kadro katında.
   const ready = valid.filter((c) => aktifMi(c) && statusBlock(c) === null);
   const blocked = valid.filter((c) => aktifMi(c) && statusBlock(c) !== null);
-  const tired = valid.filter((c) => aktifMi(c) && (!isRested(c.sheet, c.status) || yoldaslarOf(c).some(yoldasYorgun)));
+  const tired = valid.filter((c) => aktifMi(c) && (!isRested(c.sheet, c.status) || dudukYorgun(c)));
   const kopyalar = new Set(room?.cevrimici.map((g) => g.karakterId));
+  /** Görev YOLDAS-DUDUK: bu savaşta ejderha evresi ve özel yaratıkta seviye aranmaz. */
+  const [seviyesiz, setSeviyesiz] = useState(false);
   const yoldasYaz = (c: SavedCharacter) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? c : x)));
   // Seçim yapılana kadar ilk dört hazır karakter (sonradan eklenenler de) partide.
   const [chosen, setParty] = useState<string[] | null>(null);
@@ -340,7 +341,9 @@ export function GmScreen(props: {
   });
   const plan = {
     party: ready.filter((c) => party.includes(c.id)).map((c) => ({ id: c.id, sheet: c.sheet, ...(c.status ? { status: c.status } : {}),
-      ...(c.yoldaslar ? { yoldaslar: c.yoldaslar } : {}), ...(c.yoldasSecili ? { yoldasSecili: c.yoldasSecili } : {}) })),
+      ...(c.dudukDurum ? { dudukDurum: c.dudukDurum } : {}), ...(c.sikYoldas ? { sikYoldas: c.sikYoldas } : {}), ...(c.yoldasIzni ? { yoldasIzni: c.yoldasIzni } : {}), ...(c.evreMuaf ? { evreMuaf: c.evreMuaf } : {}) })),
+    // Görev YOLDAS-DUDUK: Game Master'lı savaşta yalnız izin verilen yoldaş çağrılır; odasız (Game Master'sız) hazır savaşta izin aranmaz.
+    ...(room || !hazir ? { yoldasIzinGerek: true } : {}), ...(seviyesiz ? { yoldasSeviyesiz: true } : {}),
     carryRule: storedCarryRule(),
     ...dusmanPlani({ canavar: counts, kagit: foeChars }),
     // Aynalama kaldırıldı (Görev G arayüz, Kuyruk 19 motor: kural sürümü 16); eski aynalı kayıtlar açılır.
@@ -364,14 +367,12 @@ export function GmScreen(props: {
   };
   // Kuyruk K69: çok altıgen açıkken Gargantuan yalnız orta/geniş haritada (5 ft'te en az 21×11, 3 ft'te 35×18); klasik haritada red.
   const smallMap = gargantuanTooBig(map?.size, [{ monster: { size: 'G' } }], true, map?.hexFeet);
-  // Görev YOLDAS-SAVAS: Gargantuan yoldaş da aynı yer denetiminden geçer.
-  const yerIsteyen = [...plan.enemies, ...plan.party.flatMap((p) => { const g = gidenYoldas(p); return g ? [{ monster: g.m }] : []; })];
-  const gargSmall = gargantuanTooBig(map?.size, yerIsteyen, multiHex, map?.hexFeet);
+  const gargSmall = gargantuanTooBig(map?.size, plan.enemies, multiHex, map?.hexFeet);
   // GARGANTUAN-UCUS: ret metni haritanın ölçeğinden (3 ft: 37 altıgen, en az 35×18); boyut yetse de açık alan yoksa uyarı.
   const gargHex = hexCountAt('G', map?.hexFeet ?? 5), gargMin = gargantuanMinGrid({ hexFeet: map?.hexFeet });
   const gargSmallText = t().gm.multiHex.gargantuanSmall(gargHex, gargMin.cols, gargMin.rows);
   const noRoomMap = !smallMap && gargantuanNoRoom(map?.id, variant?.id, [{ monster: { size: 'G' } }], true);
-  const gargNoRoom = !gargSmall && gargantuanNoRoom(map?.id, variant?.id, yerIsteyen, multiHex);
+  const gargNoRoom = !gargSmall && gargantuanNoRoom(map?.id, variant?.id, plan.enemies, multiHex);
   const gargNoRoomText = t().gm.multiHex.gargantuanNoRoom(gargHex);
   const problems = [...planProblems(plan), ...(gargSmall ? [gargSmallText] : []), ...(gargNoRoom ? [gargNoRoomText] : [])];
   // Denge turu (madde 6): yenilenen düşman (Troll) varken partide ateş/asit kaynağı yoksa uyarı.
@@ -484,16 +485,14 @@ export function GmScreen(props: {
                     : setParty(e.target.checked ? (partyFull ? party : [...party, c.id]) : party.filter((x) => x !== c.id)))} />
                 {c.sheet.name} ({sheetClassLevel(c.sheet)}){c.status ? ` · ${hpText(c)}` : ''}{heroicOf(c) ? ' ✦' : ''}
               </label>
-              {/* Görev AKIN-YOLDAS: savaşa götürdüğü yoldaş karakterin yanında. */}
-              {props.onUpdateCharacters && <YoldasDugmesi c={c} gm onUpdate={yoldasYaz} kapali={roomLocked ? t().yoldas.savas : null} kilit={yoldasKilitNedeni(c, kopyalar)} />}
+              {/* Görev YOLDAS-DUDUK: karakterin düdükleri ve yoldaş izni yanında. */}
+              {props.onUpdateCharacters && <DudukDugmesi c={c} gm onUpdate={yoldasYaz} savas={roomLocked} kilit={dudukKilitNedeni(c, kopyalar)} />}
               </span>
             ))}
             {blocked.map((c) => (
               <span key={c.id} className="chip off">{c.sheet.name} · {G.blocked[statusBlock(c) ?? ''] ?? ''}</span>
             ))}
           </div>
-          {/* Görev YOLDAS-SAVAS: güçlü yoldaş uyarısı (yalnız bilgi). */}
-          {ready.filter((c) => party.includes(c.id)).map((c) => <YoldasUyarisi key={c.id} c={c} />)}
           {/* Kuyruk K49: Game Master seviye değiştirir (yükseltme: ortalama HP, yeni özellik ve slotlar; düşürme onaylı). */}
           {props.onUpdateCharacters && ready.length > 0 && (
             <details className="gm-levels">
@@ -525,7 +524,12 @@ export function GmScreen(props: {
               onIslem={(c, islem) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? kadroIslemi(x, islem) : x)))} />
           )}
           {props.onUpdateCharacters && valid.some((c) => kadroOf(c) !== 'olu') && (
-            <YoldaslarPanel characters={valid.filter((c) => kadroOf(c) !== 'olu')} kopyalar={kopyalar} kilitli={roomLocked} onUpdate={yoldasYaz} />
+            <>
+              <DudukIzinleri characters={valid.filter((c) => kadroOf(c) !== 'olu')} onUpdate={yoldasYaz} savas={roomLocked} kilit={(c) => dudukKilitNedeni(c, kopyalar)} />
+              {valid.some((c) => party.includes(c.id) && tasidigiDudukler(c.sheet).length > 0) && (
+                <label className="gm-row gm-seviyesiz" data-testid="gm-seviyesiz"><input type="checkbox" checked={seviyesiz} onChange={(e: { target: { checked: boolean } }) => setSeviyesiz(e.target.checked)} /> {t().duduk.gm.seviyesiz} <small className="mute">{t().duduk.gm.seviyesizNot}</small></label>
+              )}
+            </>
           )}
           {/* Kuyruk K51: hizalanma paneli (ev kuralı açıkken). Ölü kâğıt salt okunur. */}
           {props.onUpdateCharacters && alignmentEnabled() && props.characters.some((c) => kadroOf(c) !== 'olu') && (
@@ -537,7 +541,7 @@ export function GmScreen(props: {
               <small className="mute">{G.restNote}</small>
               {/* Görev METIN-DUZELT: toplu uzun dinlenme kamp sayılır (Gece Şiiri, Gök Rehberi: `kampMorali`). */}
               <button className="ghost" onClick={() => props.onUpdateCharacters?.(kampMorali(props.characters.map((c) =>
-                (tired.includes(c) ? yoldasDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)), !indoorMap))}>{G.restAll}</button>
+                (tired.includes(c) ? dudukDinlenmesi(alignmentLongRest({ ...c, status: longRestStatus(c.sheet, c.status) }), 'uzun', tired) : c)), !indoorMap))}>{G.restAll}</button>
             </div>
           )}
         </section>
@@ -924,30 +928,11 @@ export function KadroPanel(props: { characters: SavedCharacter[]; kopyalar: Read
   );
 }
 
-/** Başka bir odanın üyesi olan karakterde yoldaş kilidi (odadaki kopyada kilit yok). */
-const yoldasKilitNedeni = (c: SavedCharacter, kopyalar: ReadonlySet<string>): string | null => {
+/** Başka bir odanın üyesi olan karakterde düdük ve izin kilidi (odadaki kopyada kilit yok). */
+const dudukKilitNedeni = (c: SavedCharacter, kopyalar: ReadonlySet<string>): string | null => {
   const odalar = kopyalar.has(c.id) ? [] : uyelikleriOf(c);
-  return odalar.length ? t().yoldas.oda(odalar.map((x) => x.ad).join(', ')) : null;
+  return odalar.length ? t().duduk.oda(odalar.map((x) => x.ad).join(', ')) : null;
 };
-/** Görev YOLDAS-SAVAS: Game Master'ın yoldaş katı: her karakterin yoldaşları (odadaki kopyada yalnız buradan verilir, alınır, geri getirilir). */
-export function YoldaslarPanel(props: { characters: SavedCharacter[]; kopyalar: ReadonlySet<string>; kilitli: boolean; onUpdate: (c: SavedCharacter) => void }) {
-  const Y = t().yoldas;
-  return (
-    <details className="gm-yoldas" data-testid="gm-yoldas">
-      <summary>{Y.gmTitle}</summary>
-      <small className="mute">{Y.gmHelp}</small>
-      {props.characters.map((c) => {
-        const giden = savasYoldasi(c);
-        return (
-          <details key={c.id} data-testid="gm-yoldas-satir">
-            <summary>{c.sheet.name} <small className="mute">({sheetClassLevel(c.sheet)}){giden ? ` · ${yoldasAdi(giden)}` : ''}</small></summary>
-            <YoldasPanel c={c} gm onUpdate={props.onUpdate} kapali={props.kilitli ? Y.savas : null} kilit={yoldasKilitNedeni(c, props.kopyalar)} />
-          </details>
-        );
-      })}
-    </details>
-  );
-}
 
 /**
  * ARAYUZ-SADE-3: yeni kurulan odada parti boşsa hazır karakterler (en çok `MAX_PARTY`) partiye girer; kilitli odada, çevrimiçi
