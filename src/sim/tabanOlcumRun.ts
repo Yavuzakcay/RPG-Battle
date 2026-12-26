@@ -7,7 +7,7 @@
  * Çıktı: bossun karar süresi (telefon bütçesi `data/yapay-zeka.json` `butce`), kullandığı eylemler ve Elmas Kabuk "zırh" satırı.
  */
 import { smiteOlayi } from '../battle/elmasKabuk';
-import simBoss from '../../data/sim-boss.json';
+import simBoss from './bossSatir';
 import { isKagitKey, kagitSheet } from '../app/sheetFoe';
 import { aiStats, previewCommand, resetAiStats } from '../battle/ai/preview';
 import aiData from '../../data/yapay-zeka.json';

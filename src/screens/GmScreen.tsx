@@ -24,7 +24,8 @@ import type { CharacterSheet } from '../rules/stats';
 import { currentStatus, fullStatus, isRested, longRestStatus } from '../rules/characterRest';
 import { MAX_LEVEL, changeLevel } from '../app/levelChange';
 import { statusBlock } from '../app/partyStatus';
-import { bossMapsOf, mapBosses, sheetFoeCr } from '../app/sheetFoe';
+import { bossMapsOf, KAGIT_GRUPLARI, kagitBosslar, sheetFoeCr } from '../app/sheetFoe';
+import { kadroHayvanlari, kadroSayaclari, kadroSecimi, mahserKadrosu, tekBasina, VARSAYILAN_KAGIT, VARSAYILAN_SECIM } from '../app/kadro';
 import { bossSirasi, finalHaritasi } from '../app/bossSirasi';
 import { regenWarning } from '../battle/encounterWarn';
 import { planDifficulty } from '../app/karsilasmaZorluk';
@@ -156,12 +157,17 @@ export function GmScreen(props: {
     const ids = ready.map((c) => c.id);
     if (autoPartyRoom(room, ids, roomLocked)) rm((o) => autoPartyRoom(o, ids, roomLocked) ?? o);
   }, []);
-  const [counts, setCounts] = useState<Record<string, number>>({ wolf: 2 });
+  const [counts, setCounts] = useState<Record<string, number>>(VARSAYILAN_SECIM);
   // Görev DUSMAN-KAGIT-1: düşman olarak seçilen kayıtlı karakterler (karakter kimliği → adet).
-  const [foeChars, setFoeChars] = useState<Record<string, number>>({});
-  /** Görev MALEK-HARITA-V2: kendi haritası olan hazır kâğıt bosslar (Malek'in yedi hâli); var olan karakter düşman yoluyla seçilir. */
-  const bossFoes = useMemo(() => mapBosses(maps), []);
-  const foeCrs = useMemo(() => Object.fromEntries([...valid, ...bossFoes].map((c) => [c.id, foeCr(c.sheet)])), [props.characters]);
+  const [foeChars, setFoeChars] = useState<Record<string, number>>(VARSAYILAN_KAGIT);
+  /** Hazır kâğıt bossların hepsi (`data/kagit-dusmanlar.json`), veri `grup`una göre katlarda; var olan karakter düşman yoluyla seçilir. */
+  const bossFoes = useMemo(kagitBosslar, []);
+  const bossCrs = useMemo(() => Object.fromEntries(bossFoes.map((c) => [c.id, foeCr(c.sheet)])), []);
+  const foeCrs = useMemo(() => Object.fromEntries(valid.map((c) => [c.id, foeCr(c.sheet)])), [props.characters]);
+  /** Mahşer kadrolarının hayvanları: "Kadrosuyla ekle" ile gelir; canavar listesinde yer almaz. */
+  const hayvanlar = useMemo(() => kadroHayvanlari(monsters), []);
+  /** Kadrosu eklenen bosslar (boss listeden çıkınca düğme yeniden açılır). */
+  const [kadrolu, setKadrolu] = useState<string[]>([]);
   // Görev BOSS-ATOLYESI (B3): Game Master'ın kayıtlı canavarları (kalıcı; eski "sıfırdan" formu da buraya yazar).
   const [customs, setCustoms] = useState<Monster[]>([]);
   const [showAtolye, setShowAtolye] = useState(false);
@@ -290,7 +296,10 @@ export function GmScreen(props: {
     party: ready.filter((c) => party.includes(c.id)).map((c) => ({ id: c.id, sheet: c.sheet, ...(c.status ? { status: c.status } : {}),
       ...(c.yoldaslar ? { yoldaslar: c.yoldaslar } : {}), ...(c.yoldasSecili ? { yoldasSecili: c.yoldasSecili } : {}) })),
     carryRule: storedCarryRule(),
-    enemies: all.filter((m) => (counts[m.id] ?? 0) > 0).map((m) => ({ monster: m, count: counts[m.id] ?? 0 })),
+    enemies: [
+      ...all.filter((m) => (counts[m.id] ?? 0) > 0).map((m) => ({ monster: m, count: counts[m.id] ?? 0 })),
+      ...hayvanlar.filter((h) => (counts[h.key] ?? 0) > 0).map((h) => ({ monster: h.monster, count: counts[h.key] ?? 0, name: h.ad.tr })),
+    ],
     sheetEnemies: [...valid, ...bossFoes].filter((c) => (foeChars[c.id] ?? 0) > 0).map((c) => ({ id: c.id, sheet: c.sheet, count: foeChars[c.id] ?? 0 })),
     // Aynalama kaldırıldı (Görev G arayüz, Kuyruk 19 motor: kural sürümü 16); eski aynalı kayıtlar açılır.
     mapId: map.id, variantId: variant.id,
@@ -362,6 +371,42 @@ export function GmScreen(props: {
   );
   const picked = all.filter((m) => (counts[m.id] ?? 0) > 0);
   const searching = query.trim() !== '' || tierFilter.length > 0;
+  const stepper = (name: string, n: number, set: (n: number) => void, L2: { dec: (n: string) => string; inc: (n: string) => string }) => (
+    <span className="stepper">
+      <button aria-label={L2.dec(name)} onClick={() => set(n - 1)}>−</button>
+      <b>{n}</b>
+      <button aria-label={L2.inc(name)} onClick={() => set(n + 1)}>+</button>
+    </span>
+  );
+  const setFoe = (id: string, n: number) => setFoeChars((f) => ({ ...f, [id]: Math.max(0, Math.min(12, n)) }));
+  // Hazır kâğıt bosslar: arama (ad ya da "CR 21") ve kademe süzgeci canavarlarla aynı; seçilen üstte.
+  const bossGorunur = (b: (typeof bossFoes)[number]) => {
+    const q = query.trim().toLowerCase(), cr = /^cr\s*(\S+)$/.exec(q)?.[1], own = bossCrs[b.id] ?? '';
+    return (!q || (cr ? own === cr : b.sheet.name.toLowerCase().includes(q))) && (tierFilter.length === 0 || tierFilter.includes(tierOf(own).id));
+  };
+  const pickedBosses = bossFoes.filter((b) => (foeChars[b.id] ?? 0) > 0);
+  const pickedAnimals = hayvanlar.filter((h) => (counts[h.key] ?? 0) > 0);
+  const kadroEkle = (id: string, k: NonNullable<ReturnType<typeof mahserKadrosu>>) => {
+    const yeni = kadroSecimi({ canavar: counts, kagit: foeChars }, k, id);
+    setCounts(yeni.canavar);
+    setFoeChars(yeni.kagit);
+    setKadrolu((x) => [...x.filter((y) => y !== id), id]);
+  };
+  const bossRow = (b: (typeof bossFoes)[number]) => {
+    const kadro = mahserKadrosu(b.id);
+    const eslik = kadro ? Object.keys(kadroSayaclari(kadro, b.id).canavar).map((x) => hayvanlar.find((h) => h.key === x)?.ad[getLang()] ?? all.find((m) => m.id === x)?.name ?? x) : [];
+    return (
+      <div className="monster-row" key={b.id} data-boss={b.id}>
+        <span><b>{b.sheet.name}</b> <small>{b.sheet.bossProfili?.cr ? G.sheetFoes.lineCr(sheetClassLevel(b.sheet), b.sheet.bossProfili.cr) : G.sheetFoes.lineLv(sheetClassLevel(b.sheet), b.sheet.level)}{kadro && tekBasina(kadro) ? ` · ${G.sheetFoes.alone}` : ''}</small>
+          {b.uyari && <span className="warn"> ⚠ {G.sheetFoes.warn[b.uyari] ?? b.uyari}</span>}</span>
+        {kadro && !tekBasina(kadro) && (
+          <button className="ghost roster-add" title={G.sheetFoes.rosterOf(b.sheet.name, eslik.join(', '))} aria-label={G.sheetFoes.rosterOf(b.sheet.name, eslik.join(', '))}
+            disabled={(foeChars[b.id] ?? 0) > 0 && kadrolu.includes(b.id)} onClick={() => kadroEkle(b.id, kadro)}>{G.sheetFoes.roster}</button>
+        )}
+        {stepper(b.sheet.name, foeChars[b.id] ?? 0, (n) => setFoe(b.id, n), G.sheetFoes)}
+      </div>
+    );
+  };
 
   return (
     <div className="menu-screen">
@@ -591,7 +636,18 @@ export function GmScreen(props: {
             onPlace={(enemies) => setCounts(enemies)} />
           {/* ARAYUZ-SADE-3: seçilen düşmanlar üstte; kademeler katlı (arama ya da kademe süzgeci varken açık). */}
           <div className="monster-list">
-            {picked.length > 0 && <h3 className="monster-picked">{L.oda.pickedFoes(picked.length)}</h3>}
+            {picked.length + pickedBosses.length + pickedAnimals.length > 0 && <h3 className="monster-picked">{L.oda.pickedFoes(picked.length + pickedBosses.length + pickedAnimals.length)}</h3>}
+            {pickedBosses.map(bossRow)}
+            {bossMaps.map((m) => (
+              <p className="boss-map-hint" role="note" key={m.id}>{G.sheetFoes.ownMap(haritaAdi(m))}{' '}
+                <button className="ghost" onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>{G.sheetFoes.ownMapGo}</button></p>
+            ))}
+            {pickedAnimals.map((h) => (
+              <div className="monster-row" key={h.key}>
+                <span><b>{h.ad[getLang()]}</b> <small>CR {h.monster.cr} · HP {h.monster.hp} · AC {h.monster.ac}</small></span>
+                {stepper(h.ad[getLang()], counts[h.key] ?? 0, (n) => setCount(h.key, n), G)}
+              </div>
+            ))}
             {picked.map((m) => monsterRow(m))}
             {tiers.map(({ tier, list }) => ({ tier, list: list.filter((m) => !picked.includes(m)) })).filter((g) => g.list.length > 0).map(({ tier, list }) => (
               <details key={`k-${tier.id}`} className="tier-fold" open={searching}>
@@ -611,25 +667,23 @@ export function GmScreen(props: {
                 {bl.map((m) => monsterRow(m))}
               </details>
             ))(bosses.filter((m) => !picked.includes(m)))}
+            {KAGIT_GRUPLARI.map((g) => ({ g, list: bossFoes.filter((b) => b.grup === g && !pickedBosses.includes(b) && bossGorunur(b)) })).filter((x) => x.list.length > 0).map(({ g, list }) => (
+              <details key={`k-kagit-${g}`} className="tier-fold sheet-boss-fold" data-grup={g} open={searching}>
+                <summary><h3 className="monster-tier">{G.sheetFoes.groups[g] ?? g} <small>· {list.length}</small></h3></summary>
+                {list.map(bossRow)}
+              </details>
+            ))}
           </div>
-          {valid.length + bossFoes.length > 0 && (
-            <details className="sheet-foes" open={plan.sheetEnemies.length > 0}>
-              <summary>{G.sheetFoes.title(plan.sheetEnemies.reduce((n, e) => n + e.count, 0))}</summary>
+          {valid.length > 0 && (
+            <details className="sheet-foes" open={valid.some((c) => (foeChars[c.id] ?? 0) > 0)}>
+              <summary>{G.sheetFoes.title(valid.reduce((n, c) => n + (foeChars[c.id] ?? 0), 0))}</summary>
               <p className="mute">{G.sheetFoes.hint}</p>
-              {bossMaps.map((m) => (
-                <p className="boss-map-hint" role="note" key={m.id}>{G.sheetFoes.ownMap(haritaAdi(m))}{' '}
-                  <button className="ghost" onClick={() => { setMapId(m.id); setVariantId(m.variants[0]?.id ?? ''); setOptions([]); }}>{G.sheetFoes.ownMapGo}</button></p>
-              ))}
               <div className="monster-list">
-                {[...valid, ...bossFoes].map((c) => (
+                {valid.map((c) => (
                   <div className="monster-row" key={c.id}>
                     <span><b>{c.sheet.name}</b> <small>{G.sheetFoes.line(sheetClassLevel(c.sheet), foeCrs[c.id] ?? '?')}</small>
                       {party.includes(c.id) && <span className="warn" title={G.sheetFoes.inParty}> ⚠ {G.sheetFoes.inParty}</span>}</span>
-                    <span className="stepper">
-                      <button aria-label={G.sheetFoes.dec(c.sheet.name)} onClick={() => setFoeChars((f) => ({ ...f, [c.id]: Math.max(0, (f[c.id] ?? 0) - 1) }))}>−</button>
-                      <b>{foeChars[c.id] ?? 0}</b>
-                      <button aria-label={G.sheetFoes.inc(c.sheet.name)} onClick={() => setFoeChars((f) => ({ ...f, [c.id]: Math.min(12, (f[c.id] ?? 0) + 1) }))}>+</button>
-                    </span>
+                    {stepper(c.sheet.name, foeChars[c.id] ?? 0, (n) => setFoe(c.id, n), G.sheetFoes)}
                   </div>
                 ))}
               </div>

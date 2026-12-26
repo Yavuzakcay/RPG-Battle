@@ -53,13 +53,16 @@ describe('Dungeondex görsel eşlemesi', () => {
     for (const w of weapons) has('esya', w.id);
     for (const a of armor as Array<{ srd?: string }>) if (a.srd) has('esya', a.srd.split(':')[1]!);
     // Görev KATALOG-1 A: 449 SRD/oyun eşyası + 125 özgün katalog silahı (yedek ikon); B: + 66 zırh/cübbe/kalkan/imza eşyası; C: + 55 giyilebilir; D: + 76 yüzük, tılsım, taş; E: + 45 tüketilebilir (ikonlu).
-    expect(Object.keys(E.kategoriler.esya)).toHaveLength(920); // Görev SILAH-AILELERI 3b: + 77 sınıf silahı; 3a: + 7 bumerang evresi + 10 İlkel taş (ikonsuz, yedek); Görev BUMERANG PR 1: + Boomerang (ikon yok, yedek); Görev BOSS-IMZA-GORSEL: + iki yumurta; IKON-KUCUK-TUR: + Phoenix Flame Torch (özgün); KESIM-VE-EKLEME C: + beş silah (Twins iki kayıt)
+    expect(Object.keys(E.kategoriler.esya)).toHaveLength(941); // Görev CANAVAR-ESYA PR 1: + 21 canavar eşyası // Görev SILAH-AILELERI 3b: + 77 sınıf silahı; 3a: + 7 bumerang evresi + 10 İlkel taş (ikonsuz, yedek); Görev BUMERANG PR 1: + Boomerang (ikon yok, yedek); Görev BOSS-IMZA-GORSEL: + iki yumurta; IKON-KUCUK-TUR: + Phoenix Flame Torch (özgün); KESIM-VE-EKLEME C: + beş silah (Twins iki kayıt)
     for (const id of Object.keys((srdMonsters as unknown as { monsters: Record<string, unknown> }).monsters)) has('canavar', id);
     // Görev KATALOG-F2: + Dungeondex'teki kadim yaratıklar (görsel hazırlanıyor: yedek glifi).
     // KATALOG-DEX-DENGE-HAZIRLIK: + Mühür Ruhu (30).
     // Görev BOSS-ADLARI-DEX: + 3 kâğıt boss (portre data/boss-gorsel.json ana); KARA-MALEK-KAGIT: + Malek'in yedi hâli.
     const boss = new Set(['hex', 'tarvok', 'mora', 'malek-azurit', 'malek-kizil', 'malek-yesim', 'malek-altin', 'malek-ak', 'malek-mor', 'malek-kara']);
-    expect(Object.keys(E.kategoriler.canavar)).toHaveLength(monsters.length + dex.canavar.filter((e) => katalogMonsters.some((m) => m.id === e.id) || boss.has(e.id)).length);
+    // UNUTULANLAR-1: sekiz iblis ve sekiz melek (portre data/boss-gorsel.json mahser).
+    const mahser = ['hodbin', 'haris', 'hasid', 'gazab', 'atalet', 'semiz', 'fettan', 'cebin', 'yavuz', 'yalin', 'armagan', 'candan', 'rafet', 'mahir', 'mutedil', 'duru'];
+    expect(Object.keys(E.kategoriler.canavar)).toHaveLength(monsters.length + dex.canavar.filter((e) => katalogMonsters.some((m) => m.id === e.id) || boss.has(e.id) || mahser.includes(e.id)).length);
+    for (const id of mahser) expect(E.kategoriler.canavar[id], id).toMatchObject({ kaynak: 'jeton', ref: expect.stringMatching(/^boss\/(iblis|melek)-.+\.webp$/), durum: 'var' });
     for (const id of boss) expect(E.kategoriler.canavar[id], id).toMatchObject({ kaynak: 'jeton', ref: `boss/${id}.webp`, durum: 'var' });
     for (const id of srdIds((srdFeats as unknown as { feats: Array<{ id: string }> }).feats)) has('feat', id);
     for (const s of (srdSpecies as unknown as { species: Array<{ id: string }> }).species) has('tur', s.id);

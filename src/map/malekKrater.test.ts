@@ -17,7 +17,7 @@ import { isSafeStart, isStandable, terrainOf } from './terrain';
 import { neighbors, type Offset } from '../rules/hex';
 import { SCENARIOS, seeded, setPartyKind, setupBattle } from '../sim/balance';
 import { maps, setVarsayilanIzgara } from './maps';
-import { bossMapsOf, kagitSheet, mapBosses } from '../app/sheetFoe';
+import { bossMapsOf, kagitSheet, kagitBosslar } from '../app/sheetFoe';
 import { execute, type BattleState } from '../battle';
 import { winnerOf } from '../battle/common';
 import { advanceTo } from '../battle/fixtures';
@@ -266,7 +266,7 @@ describe('Kara Malek Krateri', () => {
     for (const c of parti) expect(alan.has(key(c.pos!)), c.name).toBe(true);
   });
   it('kurulum önerisi: Malek hâli seçilince kendi haritası çıkar; o haritadayken ve başka karakterde çıkmaz', () => {
-    expect(mapBosses(maps).map((b) => b.id).sort()).toEqual(IDS.map((id) => `kagit:${id}`).sort());
+    expect(kagitBosslar().filter((b) => b.grup === 'malek').map((b) => b.id).sort()).toEqual(IDS.map((id) => `kagit:${id}`).sort());
     for (const id of IDS) {
       const s = kagitSheet(`kagit:${id}`)!;
       expect(bossMapsOf([s], maps, 'orman').map((m) => m.id), id).toEqual([id]);

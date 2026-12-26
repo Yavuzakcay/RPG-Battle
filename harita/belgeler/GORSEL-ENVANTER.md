@@ -9,8 +9,8 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
-| Eşya | 920 | 920 | 0 | 0 | ikon 920 |
-| Canavar | 515 | 515 | 0 | 0 | jeton 515 |
+| Eşya | 941 | 941 | 0 | 0 | ikon 941 |
+| Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2205** | **2009** | **15** | **181** | |
+| **Toplam** | **2242** | **2046** | **15** | **181** | |
 
-Dungeondex denetimi: Dungeondex'in 2031 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
+Dungeondex denetimi: Dungeondex'in 2052 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,7 +34,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 920/920 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 941/941 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 0 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 0 büyü () | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
@@ -102,13 +102,13 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 
 | Tür | Kayıt |
 |---|---|
-| sihirli eşya (nadir) | 264 |
-| sihirli eşya (olağandışı) | 234 |
-| sihirli eşya (çok nadir) | 160 |
-| sihirli eşya (efsanevi) | 117 |
+| sihirli eşya (nadir) | 273 |
+| sihirli eşya (olağandışı) | 240 |
+| sihirli eşya (çok nadir) | 164 |
+| sihirli eşya (efsanevi) | 118 |
 | donanım | 80 |
 | silah | 38 |
-| sihirli eşya (sıradan) | 15 |
+| sihirli eşya (sıradan) | 16 |
 | zırh | 12 |
 
 | Tür yedeği (eşleme `ref`) | Glif | Kayıt |
@@ -889,6 +889,27 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/bukrek-fang.webp` |  | 1 |
 | `esya/bukrek-blade.webp` |  | 1 |
 | `esya/boomerang.webp` |  | 1 |
+| `esya/khopesh.webp` |  | 1 |
+| `esya/pharaohs-nemes.webp` |  | 1 |
+| `esya/kanabo.webp` |  | 1 |
+| `esya/samurai-armor.webp` |  | 1 |
+| `esya/roped-harpoon.webp` |  | 1 |
+| `esya/war-scythe.webp` |  | 1 |
+| `esya/gladiators-helm.webp` |  | 1 |
+| `esya/captains-tricorn.webp` |  | 1 |
+| `esya/frost-giants-axe.webp` |  | 1 |
+| `esya/horned-helm.webp` |  | 1 |
+| `esya/ice-devils-spear.webp` |  | 1 |
+| `esya/antler-crown.webp` |  | 1 |
+| `esya/bone-fiend-mask.webp` |  | 1 |
+| `esya/bear-pelt-cloak.webp` |  | 1 |
+| `esya/marksmans-eyepatch.webp` |  | 1 |
+| `esya/soul-sack.webp` |  | 1 |
+| `esya/lich-crown.webp` |  | 1 |
+| `esya/floating-grimoire.webp` |  | 1 |
+| `esya/goblin-kings-crown.webp` |  | 1 |
+| `esya/barding.webp` |  | 1 |
+| `esya/salamander-spear.webp` |  | 1 |
 | `esya/oath-greatsword-l1.webp` |  | 1 |
 | `esya/oath-greatsword-l2.webp` |  | 1 |
 | `esya/oath-greatsword-l3.webp` |  | 1 |
@@ -1038,7 +1059,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **515/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **531/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 346 farklı görüntü.
 
 **Genel (0):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 0 renk: . Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 
@@ -1171,7 +1192,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (920; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (941; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 0): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).
