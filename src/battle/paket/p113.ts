@@ -235,7 +235,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
         if (fx136.length) { local.push(...fx136); s1 = applyEvents(s1, fx136); }
       }
     }
-    // METIN-DUZELT PR H (210 verisi): kurtulmayı geçene hafif etki (Sülfür Tufanı: AC −1).
+    // METIN-DUZELT PR H (211 verisi): kurtulmayı geçene hafif etki (Sülfür Tufanı: AC −1).
     const iyi = p.basariliEtki as { acBonusu?: unknown; hizFt?: unknown; sure?: number } | undefined;
     if (iyi && r.success && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
       const ev: BattleEvent = { type: 'effect_added', targetId: t0.id, effect: { id: `${idBase}:etki:${t0.id}`, name, sourceId: a.id,
@@ -331,7 +331,7 @@ registerDamageReduceHook((target, applied, rng, damageType) => {
     // YAKINDA-SIFIR Tur 4 (yalnız 136 verisi `turler` taşır): yalnız bu hasar türlerinde.
     const turler = r.p.turler as string[] | undefined;
     if (turler?.length && !(damageType && turler.includes(damageType))) continue;
-    // METIN-DUZELT PR G (211 verisi, Ayna Yansıtması): yalnız `menzilFt` içindeki düşmanın büyüsünden.
+    // METIN-DUZELT PR G (212 verisi, Ayna Yansıtması): yalnız `menzilFt` içindeki düşmanın büyüsünden.
     if (r.p.buyudan === true) {
       const b = suregidenBuyu();
       if (!b || b.yapan === target.id || !b.yer || !target.pos || distance(b.yer, target.pos) * (b.hexFt ?? 5) > Number(r.p.menzilFt ?? 60)) continue;
@@ -472,7 +472,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
   if (hasP113) for (const e of events0) {
     const d = damageFx(e);
     if (!d) continue;
-    // METIN-DUZELT PR G (211): isabet tepkisiyle (Uncanny Dodge, Deflect Attacks…) azaltılan hasarın yankısı.
+    // METIN-DUZELT PR G (212): isabet tepkisiyle (Uncanny Dodge, Deflect Attacks…) azaltılan hasarın yankısı.
     const azalan = metinDuzelt7On(next) && e.type === 'attack_resolved' ? e.reacted?.reduced ?? 0 : 0;
     const yanan = azalan > 0 ? cur.combatants[d.targetId] : undefined;
     if (yanan && yanan.hp > 0) yankila(yanan, d.sourceId, azalan);

@@ -3,8 +3,8 @@
  "version": 1,
  "id": "m211-ilkeller",
  "name": {
-  "tr": "METIN-DUZELT PR G ilkelleri (kurgusal)",
-  "en": "METIN-DUZELT PR G primitives (fictional)"
+  "tr": "METIN-DUZELT PR H ilkelleri (kurgusal)",
+  "en": "METIN-DUZELT PR H primitives (fictional)"
  },
  "author": "Test",
  "subclasses": [
@@ -34,40 +34,9 @@
      "status": "calisir",
      "ilkeller": [
       {
-       "tur": "hucum",
-       "tetik": "eylem",
-       "mesafeFt": 20,
-       "save": {
-        "yetenek": "str",
-        "dc": 15
-       },
-       "hasarlar": [
-        {
-         "zar": "3d6",
-         "hasarTuru": "bludgeoning"
-        }
-       ]
-      },
-      {
-       "tur": "sicrayisSaldirisi",
-       "tetik": "eylem",
-       "mesafeFt": 20
-      },
-      {
-       "tur": "kritikYap",
-       "saldiri": "hepsi",
-       "kaynak": {
-        "id": "rage",
-        "maliyet": 1
-       }
-      },
-      {
-       "tur": "ilkDarbe",
-       "kalkan": "ornek-kalkan",
-       "miktar": 4,
-       "turler": [
-        "slashing"
-       ]
+       "tur": "buyuKaldir",
+       "tetik": "isabet",
+       "enCokSeviye": 3
       }
      ]
     }

@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR H (210 eşya verisi; yalnız yapay zekâ kararı, saf): eylemsiz takılan özel oklar. Puanlama oku takmanın sonraki
+ * Görev METIN-DUZELT PR H (211 eşya verisi; yalnız yapay zekâ kararı, saf): eylemsiz takılan özel oklar. Puanlama oku takmanın sonraki
  * atıştaki kazancını göremediği için yeri burada:
  * - Büyükıran Ok: vurabileceği bir düşmanın üstünde ona yarayan 1–3. seviye büyü varsa takar, takılıyken önce ona atar.
  * - Ağ Kesesi Bombası (`agAdimi`): ağ herkesi kendi tur başında tutar; en az iki düşmanı alan, dosta değmeyen yere atar.
@@ -9,7 +9,7 @@ import { hexToFt } from '../../rules/hexScale';
 import { bodyOf } from '../body';
 import { gap64 } from '../adjacency';
 import { dugmeler, formId, within, type Dugme } from '../paket/core';
-import { kalkabilen } from '../paket/p210';
+import { kalkabilen } from '../paket/p211';
 import type { Offset } from '../../rules/hex';
 import type { AttackOption, BattleState, Combatant, Command } from '../types';
 

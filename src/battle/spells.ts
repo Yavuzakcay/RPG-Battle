@@ -1,6 +1,6 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
 import { alanHasar209 } from './etki209';
-import { durumluDcEk, hedefDcEk } from './etki210';
+import { durumluDcEk, hedefDcEk } from './etki211';
 import { konsantreEngeli } from './yaratik201';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri201';
 import { dirilisYeri } from './dirilis';
@@ -375,7 +375,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   for (const { c, lof } of reached) {
     const t = current.combatants[c.id];
     if (!t) continue;
-    // METIN-DUZELT PR H (210 eşya verisi): hedefin durumuna bağlı DC eki (Filakteri Sarkacı).
+    // METIN-DUZELT PR H (211 eşya verisi): hedefin durumuna bağlı DC eki (Filakteri Sarkacı).
     const dc = (actor.spellSaveDc ?? 0) + hedefDcEk(actor, t);
     const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
     const dexCover = ability === 'dex' ? lof.cover : 0;
@@ -1312,7 +1312,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
       if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
-      // METIN-DUZELT PR G (211 verisi, Ayna Yansıtması): isabette kullanılan tepki hasarda bir kez daha sorulmaz.
+      // METIN-DUZELT PR G (212 verisi, Ayna Yansıtması): isabette kullanılan tepki hasarda bir kez daha sorulmaz.
       const ayna = !!hr?.events.length && !!dT.reactions?.some((q) => q.buyu);
       const fx = damageEffects(ayna ? { ...dT, economy: { ...dT.economy, reaction: true } } : dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
       ev = {

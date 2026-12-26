@@ -1,5 +1,5 @@
 /**
- * Görev METIN-DUZELT PR H (kural sürümü 210): hasar türü seçilen eşya direnci (Koruyucu Ejderha Mührü: on türden ikisi). Seçim
+ * Görev METIN-DUZELT PR H (kural sürümü 211): hasar türü seçilen eşya direnci (Koruyucu Ejderha Mührü: on türden ikisi). Seçim
  * karakterde `esyaDirenc` (eşya kimliği → türler), donanım adımında yapılır; seçilmeyen yer listedeki ilk boş türle dolar (eski kayıt,
  * yapay zekânın karakteri). Yaprak modül, saf.
  */

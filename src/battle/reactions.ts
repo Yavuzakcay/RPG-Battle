@@ -48,7 +48,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 import { tepki183On } from './tepki183Surum';
 import { tepki184On } from './tepki184Surum';
-import { buyuEk, hedefDcEk } from './etki210';
+import { buyuEk, hedefDcEk } from './etki211';
 import { hazirla186On } from './hazirla186Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
@@ -265,7 +265,7 @@ export interface HitContext {
   critical: boolean;
   melee: boolean;
   ranged: boolean;
-  /** METIN-DUZELT PR G (211): büyü saldırısı. */ spell?: boolean;
+  /** METIN-DUZELT PR G (212): büyü saldırısı. */ spell?: boolean;
   /** Hedefe uygulanacak hasar (direnç sonrası, ek hasarlar dahil). */
   damage: number;
   damageType: string;
@@ -419,7 +419,7 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
     const hit = ctx.critical || ctx.total >= ac;
     // Kuyruk 19 (srdK19): Whirlwind of Sand: AC'nin ardından ışınlanma ve varışta kör etme.
     if (spec.teleportFt && globalRule(state, 'srdK19')) events.push(...whirlwindEvents(state, t, spec));
-    // METIN-DUZELT PR G (211, Ayna Yansıtması): AC yetmezse büyünün hasarı yarıya iner.
+    // METIN-DUZELT PR G (212, Ayna Yansıtması): AC yetmezse büyünün hasarı yarıya iner.
     const yari = hit && spec.yariya ? ctx.damage - halfDamage(ctx.damage) : 0;
     return { events, hit, ac, damage: hit ? ctx.damage - yari : 0, reacted: { name: spec.name, ac: bonus, ...(yari ? { reduced: yari } : {}) },
       ...(!hit && spec.counterAttack ? { counter: spec.counterAttack } : {}) };
@@ -443,7 +443,7 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
   if (spec.kind === 'reduce' && spec.dice) {
     reduced = Math.min(ctx.damage, rollDice(spec.dice, rollTag(rng, { kind: 'damage', by: t.id })).total);
   }
-  // METIN-DUZELT PR G (211): Kaya Yankısı tepkiyle azaltılan her hasarda +1d12 (yankısı komut sonunda, `paket/p113.ts`).
+  // METIN-DUZELT PR G (212): Kaya Yankısı tepkiyle azaltılan her hasarda +1d12 (yankısı komut sonunda, `paket/p113.ts`).
   const yanki = reduced > 0 && metinDuzelt7On(state) ? t.paket?.ozellikler.flatMap((f) => f.ilkeller).find((p) => p.tur === 'tasYankisi') : undefined;
   if (yanki) { reduced = Math.min(ctx.damage, reduced + rollDice(yanki.ekZar as string, rollTag(rng, { kind: 'damage', by: t.id })).total); if (deflected !== undefined) { deflected = reduced; redirect = reduced >= ctx.damage && !!t.deflect?.redirect; } }
   const back = spec.redirectSave && reduced >= ctx.damage && globalRule(state, 'srdK19') ? spec.redirectSave : undefined;

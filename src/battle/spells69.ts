@@ -11,7 +11,7 @@
  * - `spellGlobe` / `antimagic` (Globe of Invulnerability, Antimagic Field: içerideki yaratıklar dışarıdan gelen büyüden
  *   etkilenmez; Antimagic içinde büyü yapılamaz).
  */
-import { hedefDcEk } from './etki210';
+import { hedefDcEk } from './etki211';
 import { korumaliVurus } from './korumaVurus';
 import { nefesKipOn } from './nefesKipSurum';
 import { cagirOn } from './cagirSurum';

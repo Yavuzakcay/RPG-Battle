@@ -33,9 +33,9 @@ export interface ExtraDie {
      * bozacaksa), `forceFail` başarılı test başarısız sayılır (zorla sonuç). */
     | 'set' | 'natFloor' | 'setSpoil' | 'forceFail'
     /** Görev KUCUK-MOTOR 1 (198): düşmanın tutan zarı yeniden atılır, yeni zar geçerli (sahibine sorulur). */ | 'rerollSpoil'
-    /** Görev METIN-DUZELT PR G (211): tutan, kritik olmayan saldırı kritiğe çevrilir (sahibine sorulur; yük harcar). */ | 'kritik';
-  /** 211 `kritik`: çevrilen vuruşa ek zar (dirençleri yok sayar) ve ardından kırılan silahın kimliği. */
-  kritikEk?: { zar: string; tur: string }; kirilan?: string; /** 211 `kritik`: öneri "çevirme" (tek kullanımlık güç, hedef az canlı). */ onerme?: true;
+    /** Görev METIN-DUZELT PR G (212): tutan, kritik olmayan saldırı kritiğe çevrilir (sahibine sorulur; yük harcar). */ | 'kritik';
+  /** 212 `kritik`: çevrilen vuruşa ek zar (dirençleri yok sayar) ve ardından kırılan silahın kimliği. */
+  kritikEk?: { zar: string; tur: string }; kirilan?: string; /** 212 `kritik`: öneri "çevirme" (tek kullanımlık güç, hedef az canlı). */ onerme?: true;
   /** Kuyruk 19 (`plus`): sahibinin tepki havuzu ve kalan (kullanılınca bir azalır). */
   pool?: { id: string; remaining: number };
   /** Kuyruk 19 (Halfling Luck): yalnızca doğal 1'de. */
@@ -71,7 +71,7 @@ export interface ExtraDie {
 export interface RolledExtra { label: string; die: string; value: number; effectId?: string; holderId?: string; single?: boolean; resource?: string; /** Kuyruk 18 H3: sahibinin tepkisi harcandı. */ reaction?: boolean;
   /** Kuyruk 19: sahibinin tepki havuzu (Burst of Ingenuity 2/Day): kalan. */ pool?: { id: string; remaining: number };
   /** Kuyruk P11: başarısız ilham zarı Bard'a iade (kaynak +1). */ refund?: { holderId: string; resource: string };
-  /** METIN-DUZELT PR G (211): kritiğe çevrilen vuruşun ek zarı ve kırılan silah. */ kritikEk?: { zar: string; tur: string }; kirilan?: string }
+  /** METIN-DUZELT PR G (212): kritiğe çevrilen vuruşun ek zarı ve kırılan silah. */ kritikEk?: { zar: string; tur: string }; kirilan?: string }
 
 /** Eklenti zarlarını atar (d20'nin ardından, aynı türde zar isteğiyle). */
 export function rollExtras(extra: ExtraDie[] | undefined, kind: RollKind, rng: Rng): RolledExtra[] {
@@ -236,7 +236,7 @@ export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
     const yeni = yenidenAttir(input.extra, { total, natural, bonus: input.attackBonus, need: input.targetAc, kind: 'attack', mode: input.mode }, rng);
     if (yeni) { natural = yeni.natural; total = yeni.total; extra.push(yeni.entry); hit = crit(natural) || (natural !== 1 && total >= input.targetAc); }
   }
-  // Görev METIN-DUZELT PR G (211): tutan vuruş kritiğe çevrilir.
+  // Görev METIN-DUZELT PR G (212): tutan vuruş kritiğe çevrilir.
   const cevir = hit && !input.noCrit && !crit(natural) && !input.autoCritical ? kritigeCevir(input.extra, { total, need: input.targetAc }, rng) : null;
   if (cevir) extra.push(cevir);
   const critical = !input.noCrit && (crit(natural) || (hit && !!input.autoCritical) || !!cevir);
@@ -252,7 +252,7 @@ export function resolveAttack(input: AttackInput, rng: Rng): AttackResult {
   };
 }
 
-/** METIN-DUZELT PR G (211): yük harcayarak kritiğe çevirme; sahibine sorulur (öneri: çevir). */
+/** METIN-DUZELT PR G (212): yük harcayarak kritiğe çevirme; sahibine sorulur (öneri: çevir). */
 function kritigeCevir(extra: ExtraDie[] | undefined, ok: { total: number; need: number }, rng: Rng): RolledExtra | null {
   for (const x of extra ?? []) {
     if (x.reroll !== 'kritik' || !x.holderId) continue;

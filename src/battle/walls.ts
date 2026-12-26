@@ -8,7 +8,7 @@
  * - Wall of Fire: hasar veren yüz (büyücünün seçtiği yan, 10 ft) `endHexes`.
  */
 import { nesneEkHasari } from './hitHooks';
-import { hedefDcEk } from './etki210';
+import { hedefDcEk } from './etki211';
 import { barriersOn } from './barriers';
 import { resolveAttack } from '../rules/attack';
 import { formatDice, parseDice, rollTag, type Rng } from '../rules/dice';
