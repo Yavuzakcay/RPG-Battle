@@ -251,6 +251,8 @@ input[type='number'] { width: 90px; }
 /* Altıgen bilgisi sağ üstte (sıra şeridinin altında): alttaki "Düşmanı oynat", balon ve menü
    düğmelerini kapatmaz; gövdesi tıklamayı yutmaz, yalnızca ✕ tıklanır. */
 .hud-corner.tr { top: 64px; right: 6px; }
+/* Görev UNUTULANLAR-1 PR 2: yan tutulan telefonda altıgen bilgisi nişan ipucunun üstüne binmez, altına iner. */
+@media (max-height: 520px) and (orientation: landscape) { .mb-screen:not(.portrait):has(.hud-hint) .hud-corner.tr.info-box { top: 106px; } }
 .info-box { pointer-events: none; }
 .info-box button { pointer-events: auto; }
 .hud-pop { display: flex; flex-direction: column; gap: 4px; background: rgba(15, 20, 26, 0.92); padding: 6px; border-radius: 12px; }

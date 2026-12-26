@@ -321,6 +321,16 @@ export function fxShots(events: BattleEvent[], before: BattleState, stagger = 12
         else if (C[e.rule]) push(sp(C[e.rule]), { targetId: e.targetId });
         break;
       }
+      // UNUTULANLAR-1 PR 2: ele geçirme: sis ele geçirenden bedene uçar, bedende ruh eli belirir; bitince sis bedenden çıkar.
+      case 'possessed': {
+        const from = posOf(e.possessorId), to = posOf(e.hostId);
+        if (from && to && distance(from, to) > 0) push(sp(ELE.gecis), { from, to, travel: true });
+        push(sp(ELE.varis), { targetId: e.hostId, delay: from && to ? 200 : 0 });
+        break;
+      }
+      case 'possession_ended':
+        push(sp(ELE.gecis), { targetId: e.hostId });
+        break;
       case 'moral_changed':
         push(sp((B.moral as Record<string, string>)[e.reason]), { targetId: e.targetId });
         break;
@@ -583,6 +593,9 @@ function coversMap(state: BattleState, a: GroundAura): boolean {
   return tiles.every((row, r) => { for (let col = 0; col < row.length; col++) if (distance(at, { col, row: r }) > a.radius) return false; return true; });
 }
 
+/** UNUTULANLAR-1 PR 2: ele geçirme görseli (veri `eleGecirme`). */
+const ELE = (baglama as unknown as { eleGecirme: { gecis: string; varis: string; halka: string; olcek: number } }).eleGecirme;
+
 export function groundFx(state: BattleState): { auras: GroundAura[]; walls: GroundWall[]; patches: GroundPatch[] } {
   const auras: GroundAura[] = []; const walls: GroundWall[] = []; const patches: GroundPatch[] = [];
   const AB = (B as unknown as { auraBuyu?: Record<string, { sprite: string; ft: number }> }).auraBuyu ?? {};
@@ -604,6 +617,8 @@ export function groundFx(state: BattleState): { auras: GroundAura[]; walls: Grou
       const rs = H[cond] && sp(H[cond]);
       if (rs) auras.push({ key: `${c.id}:durum:${cond}`, ownerId: c.id, radius: 0, sprite: rs, ring: tokenScaleAt(c, state) });
     }
+    const ele = c.effects?.some((e) => e.possessed && !e.dormant) ? sp(ELE.halka) : null;
+    if (ele) auras.push({ key: `${c.id}:ele-gecirme`, ownerId: c.id, radius: 0, sprite: ele, ring: tokenScaleAt(c, state) * ELE.olcek });
     // Kuyruk E5: süren etkiye bağlı döngü (Irresistible Dance: etki sürdükçe jetonun üstünde döner; `etkiHalka[büyü kimliği]` → sprite).
     const EH = (B as unknown as { etkiHalka?: Record<string, { sprite: string; olcek: number }> }).etkiHalka ?? {};
     for (const e of c.effects ?? []) {
