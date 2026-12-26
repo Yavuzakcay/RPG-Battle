@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## DERLEME-HIZI: derleme 8,5 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Neden:** `src/battle/reduce.ts` `applyEventCore` 20 çağrıyı iç içe yazıyordu. Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlıyor: en içteki çağrı 8.388.610 kez ziyaret ediliyordu, 422 sn'lik paketlemenin 400 sn'si bu tek satırdı.
+- **Düzeltme:** zincir aynı sırayla alt alta 18 adım oldu; oyun davranışı aynı. Yeni eşitleme ayrı satır olarak eklenir, iç içe yazılmaz.
+- **Öbür zincirler değişmedi:** ikinci en derin zincir (`create.ts`, 9 düzey) ve öbür bütün çağrılar toplam 1 sn'nin altında.
+- **Rollup ayarı değişmedi**, ağaç ayıklama açık; ana parça aynı boyda.
+- **Süre iş özetinde:** `yayin.yml` "Derleme" adımının süresini özete yazar; sınır yok, uzaması işi düşürmez.
+
 ## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
 
 - **Savaşta görünüm değişimi tek yoldan:** `data/gorunum-degisim.json` (canavar → koşul + görsel), çizen `src/ui/gorunumDegisim.ts` `gorunumluDurum`: savaş ekranı çizdiği durumu bundan geçirir, kayıt, komut ve motor değişmez. Koşullar: `yariCan` (Mora Bölüğü, Boğulmuş Tayfa, Yosun Devi; can yarıda ya da faz 2, iyileşse de faz 2'de kalır), `maskeDustu` (Yâr-ı Kadim: savaş başlamış ve dost kılığı kalmamış), `ilkHamleyeDek` (Han-ı Yağma, Taht-ı Yağma: ilk turu gelene ya da hasar alana dek masum). Biçim değiştirende biçimin jetonu kalır.
