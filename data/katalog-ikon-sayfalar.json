@@ -3657,6 +3657,20 @@
   "homing-forge-hammer": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)",
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
+ "hepsiniTut": [
+  "phoenix-whistle"
+ ],
+ "boslukZorla": [
+  "wooden-whistle",
+  "steel-whistle",
+  "silver-whistle",
+  "golden-whistle",
+  "diamond-whistle",
+  "sapphire-whistle",
+  "ruby-whistle",
+  "amethyst-whistle"
+ ],
+ "dudukNot": "Görev YOLDAS-DUDUK: Phoenix'in gövdeden ayrı kıvılcımları tutulur (hepsiniTut); yeşil sayfada ip ve halka arasındaki gölgeli zemin saydam (boslukZorla).",
  "cepTemizle": [
   "spellstrike-ring",
   "springvault-boots",
