@@ -435,10 +435,15 @@ Tür: mermi, ışın, koni, küre/alan, duvar, zemin, aura, çağırma, dönüş
 
 ### İçe aktarılmamış E2 ham sayfaları
 
-`assets-ham/efekt/` içinde `data/efekt-kesim.json`’da kaydı olmayan 0 sayfa (Gemini’den gelmiş, `npm run sprite-ice -- --efekt` ile içe aktarılmamış). Satırlar görsel incelemeyle; hepsi siyah zeminli (ikon sayfaları macenta zeminli). Bu sayfalar efekt sayılmadı (hazır değil).
+`assets-ham/efekt/` içinde `data/efekt-kesim.json`’da kaydı olmayan 5 sayfa (Gemini’den gelmiş, `npm run sprite-ice -- --efekt` ile içe aktarılmamış). Satırlar görsel incelemeyle; hepsi siyah zeminli (ikon sayfaları macenta zeminli). Bu sayfalar efekt sayılmadı (hazır değil).
 
-Kuyruk E2: 12 sayfanın hepsi içe aktarıldı (`data/efekt-kesim.json` `klasor: efekt` → `public/efekt/`, kayıt `data/efekt-e2.json`).
-
+| Sayfa | Satırlar | Karşıladığı aileler |
+|---|---|---|
+| anka-alev-zemin-dusman.png | (incelenmedi) | — |
+| duvar-ek.jpg | (incelenmedi) | — |
+| efekt-canavar-3-hexonia.png | (incelenmedi) | — |
+| efekt-canavar-3-tutsak.png | (incelenmedi) | — |
+| kaynak-ikonlari.jpg | (incelenmedi) | — |
 
 ## 4. Önerilen Gemini sayfaları
 
@@ -451,8 +456,9 @@ Toplam 0 Gemini sayfası, 0 hücre.
 
 ## 5. Kodla çözülecekler (CC işi)
 
-0 madde. Hepsi yalnız görsel (fxPlan / efekt-baglama / CSS); kural, sayı ve kural sürümü değişmez.
+1 madde. Hepsi yalnız görsel (fxPlan / efekt-baglama / CSS); kural, sayı ve kural sürümü değişmez.
 
+1. **E2 sayfalarının içe aktarılması** — `data/efekt-kesim.json`’a 5 sayfa kaydı (satır/sütun, kesim, tür, boyut) + `npm run sprite-ice -- --efekt`; ardından ailelere bağlama (mermi, koni, gökten düşen, patlama-ek, zemin kutuları, duman/kafes, dönüşüm/kanat, iptal, zaman, silah, işaret/ikon). (5: anka-alev-zemin-dusman.png, duvar-ek.jpg, efekt-canavar-3-hexonia.png, efekt-canavar-3-tutsak.png, kaynak-ikonlari.jpg)
 
 ## 6. Savaş dışı büyüler (114)
 
