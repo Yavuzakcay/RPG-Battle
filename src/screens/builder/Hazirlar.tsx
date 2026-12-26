@@ -16,6 +16,8 @@ import { kusanmaSatirlari } from '../../rules/kusanma';
 import { deriveStats } from '../../rules/stats';
 import { findSubclass, subclassForGender, subclassPlainName } from '../../rules/subclasses';
 import { suggestedName } from '../builderDefaults';
+import { esyaSahibi } from '../../rules/altSinifEsya';
+import { satirGorunumu } from '../../ui/esyaGorunumu';
 import { HAZIRLAR, HAZIR_SEVIYE, altSinifSeviyesi, hazirKarakter, kartSatirlari, type HazirPlan } from './hazir';
 import { hazirCinsiyet } from './hazirDuzen';
 import './hazirlar.css';
@@ -45,12 +47,12 @@ function Secilen({ p, c, setAd, setCinsiyet, onSave, onEdit }: { p: HazirPlan; c
   const k = kartSatirlari(p, lang);
   const s = c.sheet;
   const d = useMemo(() => deriveStats(withSkills(c).sheet), [c]);
-  const kusanilan = kusanmaSatirlari(s).ustunde;
+  const kusanilan = kusanmaSatirlari(s).ustunde, sahip = esyaSahibi(s);
   const uyari = s.gender && s.gender !== p.cinsiyet ? subclassForGender(p.sinif, p.altSinif, s.gender) : null;
   const altAd = (id: string) => subclassPlainName(findSubclass(p.sinif, id)?.name ?? { tr: id, en: id }, lang, p.sinif);
   const satirlar: Array<[string, string]> = [
-    [H.silah, kusanilan.filter((x) => x.tur === 'silah').map((x) => x.gorunen).join(', ')],
-    [H.esya, [...kusanilan.filter((x) => x.tur !== 'silah').map((x) => x.gorunen), ...s.itemNames.filter((n) => !kusanilan.some((x) => x.ad === n))].join(', ')],
+    [H.silah, kusanilan.filter((x) => x.tur === 'silah').map((x) => satirGorunumu(sahip, x).ad).join(', ')],
+    [H.esya, [...kusanilan.filter((x) => x.tur !== 'silah').map((x) => satirGorunumu(sahip, x).ad), ...s.itemNames.filter((n) => !kusanilan.some((x) => x.ad === n))].join(', ')],
     [H.buyu, (s.spellNames ?? []).join(', ')],
   ];
   return (

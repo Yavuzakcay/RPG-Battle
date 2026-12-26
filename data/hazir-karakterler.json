@@ -1,12 +1,6 @@
 {
- "_aciklama": "Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.",
+ "_aciklama": "Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı data/alt-sinif-esya.json `esyaTablosu` (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.",
  "seviye": 3,
- "esyaTablosu": [
-  { "enAz": 2, "siradan": 1, "olagandisi": 0, "nadir": 0, "cokNadir": 0 },
-  { "enAz": 5, "siradan": 1, "olagandisi": 1, "nadir": 0, "cokNadir": 0 },
-  { "enAz": 11, "siradan": 2, "olagandisi": 3, "nadir": 1, "cokNadir": 0 },
-  { "enAz": 17, "siradan": 2, "olagandisi": 4, "nadir": 3, "cokNadir": 1 }
- ],
  "karakterler": [
   {
    "id": "dagin-baltasi",
@@ -214,6 +208,7 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Light crossbow"],
+   "sinifSilahi": "Dagger",
    "ustalik": [],
    "ilerleme": [
     {
@@ -301,8 +296,7 @@
     ],
     "nadir": [
      { "ad": "Glamoured Studded Leather" },
-     { "ad": "Cape of the Mountebank" },
-     { "ad": "Potion of Invisibility" }
+     { "ad": "Cape of the Mountebank" }
     ],
     "cokNadir": [
      { "ad": "Tome of Leadership and Influence" }
@@ -344,6 +338,7 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Light crossbow"],
+   "sinifSilahi": "",
    "ustalik": [],
    "ilerleme": [
     {
@@ -414,14 +409,13 @@
     ],
     "olagandisi": [
      { "ad": "Slippers of Spider Climbing" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Boots of Elvenkind" },
      { "ad": "Dust of Disappearance" },
      { "ad": "Eversmoking Bottle" }
     ],
     "nadir": [
      { "ad": "Dagger of Venom" },
-     { "ad": "Glamoured Studded Leather" },
-     { "ad": "Cape of the Mountebank" }
+     { "ad": "Glamoured Studded Leather" }
     ],
     "cokNadir": [
      { "ad": "Quarterstaff of the Acrobat" }
@@ -690,6 +684,7 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Sickle"],
+   "sinifSilahi": "Sickle",
    "ustalik": [],
    "ilerleme": [
     {
@@ -784,7 +779,6 @@
     ],
     "nadir": [
      { "ad": "Ring of Animal Influence" },
-     { "ad": "Staff of the Woodlands" },
      { "ad": "Potion of Superior Healing" }
     ],
     "cokNadir": [
@@ -817,6 +811,7 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Sickle"],
+   "sinifSilahi": "Sickle",
    "ustalik": [],
    "ilerleme": [
     {
@@ -908,14 +903,13 @@
     ],
     "olagandisi": [
      { "ad": "Pearl of Power" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Potion of Greater Healing" },
      { "ad": "Potion of Resistance (cold)" },
      { "ad": "Elemental Gem" }
     ],
     "nadir": [
      { "ad": "Necklace of Fireballs" },
-     { "ad": "Brazier of Commanding Fire Elementals" },
-     { "ad": "Elixir of Health" }
+     { "ad": "Brazier of Commanding Fire Elementals" }
     ],
     "cokNadir": [
      { "ad": "Staff of Fire" }
@@ -1134,6 +1128,7 @@
    ],
    "kalkan": false,
    "silah": ["Shortsword", "Dagger"],
+   "sinifSilahi": "Shortsword",
    "ustalik": [],
    "ilerleme": [
     {
@@ -1173,15 +1168,14 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Shortsword" },
      { "ad": "Cloak of Elvenkind" },
-     { "ad": "Slippers of Spider Climbing" },
-     { "ad": "Dust of Disappearance" }
+     { "ad": "Boots of Elvenkind" },
+     { "ad": "Dust of Disappearance" },
+     { "ad": "Potion of Greater Healing" }
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Dagger of Venom" },
-     { "ad": "Potion of Invisibility" }
+     { "ad": "Dagger of Venom" }
     ],
     "cokNadir": [
      { "ad": "Oil of Sharpness" }
@@ -1212,6 +1206,7 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
+   "sinifSilahi": "Dart",
    "ustalik": [],
    "ilerleme": [
     {
@@ -1257,15 +1252,14 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Goggles of Night" },
      { "ad": "Gem of Brightness" },
-     { "ad": "Potion of Greater Healing" }
+     { "ad": "Potion of Greater Healing" },
+     { "ad": "Lantern of Revealing" }
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Elixir of Health" },
-     { "ad": "Potion of Superior Healing" }
+     { "ad": "Elixir of Health" }
     ],
     "cokNadir": [
      { "ad": "Staff of Striking" }
@@ -1303,8 +1297,8 @@
    "kalkan": true,
    "silah": ["Longsword", "Javelin"],
    "ustalik": [
-    ["javelin", 1],
-    ["longsword", 1]
+    ["longsword", 1],
+    ["javelin", 1]
    ],
    "ilerleme": [
     { "level": 2, "featId": "defense" },
@@ -1403,8 +1397,8 @@
    "kalkan": false,
    "silah": ["Greatsword", "Javelin"],
    "ustalik": [
-    ["javelin", 1],
-    ["greatsword", 1]
+    ["greatsword", 1],
+    ["javelin", 1]
    ],
    "ilerleme": [
     { "level": 2, "featId": "great-weapon-fighting" },
@@ -1816,8 +1810,9 @@
    ],
    "kalkan": false,
    "silah": ["Rapier", "Shortbow"],
+   "sinifSilahi": "Rapier",
    "ustalik": [
-    ["rapier", 1],
+    ["whip", 1],
     ["shortbow", 1]
    ],
    "ilerleme": [
@@ -1863,14 +1858,13 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Rapier" },
      { "ad": "Eyes of the Eagle" },
      { "ad": "Goggles of Night" },
-     { "ad": "Lantern of Revealing" }
+     { "ad": "Lantern of Revealing" },
+     { "ad": "Potion of Greater Healing" }
     ],
     "nadir": [
      { "ad": "Cloak of Displacement" },
-     { "ad": "Gem of Seeing" },
      { "ad": "Glamoured Studded Leather" }
     ],
     "cokNadir": [
@@ -1906,6 +1900,7 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Quarterstaff"],
+   "sinifSilahi": "",
    "ustalik": [],
    "ilerleme": [
     {
@@ -1981,15 +1976,14 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Gem of Brightness" },
      { "ad": "Helm of Telepathy" },
      { "ad": "Goggles of Night" },
      { "ad": "Potion of Greater Healing" }
     ],
     "nadir": [
      { "ad": "Cape of the Mountebank" },
-     { "ad": "Bead of Force" },
-     { "ad": "Potion of Superior Healing" }
+     { "ad": "Bead of Force" }
     ],
     "cokNadir": [
      { "ad": "Ring of Telekinesis" }
@@ -2024,6 +2018,7 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Quarterstaff"],
+   "sinifSilahi": "",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2106,14 +2101,13 @@
     ],
     "olagandisi": [
      { "ad": "Wand of the War Mage, +1" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Potion of Greater Healing" },
      { "ad": "Circlet of Blasting" },
      { "ad": "Elemental Gem" }
     ],
     "nadir": [
      { "ad": "Necklace of Fireballs" },
-     { "ad": "Cape of the Mountebank" },
-     { "ad": "Potion of Superior Healing" }
+     { "ad": "Cape of the Mountebank" }
     ],
     "cokNadir": [
      { "ad": "Helm of Brilliance" }
@@ -2384,6 +2378,7 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dagger"],
+   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2511,7 +2506,6 @@
      { "ad": "Potion of Resistance (fire)" }
     ],
     "nadir": [
-     { "ad": "Ring of Protection" },
      { "ad": "Cape of the Mountebank" },
      { "ad": "Potion of Superior Healing" }
     ],
@@ -2546,6 +2540,7 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dagger"],
+   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2680,7 +2675,6 @@
      { "ad": "Goggles of Night" }
     ],
     "nadir": [
-     { "ad": "Ring of Protection" },
      { "ad": "Bead of Force" },
      { "ad": "Potion of Superior Healing" }
     ],
@@ -2713,6 +2707,7 @@
    ],
    "kalkan": false,
    "silah": ["Shortsword", "Dart"],
+   "sinifSilahi": "Shortsword",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2759,8 +2754,7 @@
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Necklace of Fireballs" },
-     { "ad": "Boots of Speed" }
+     { "ad": "Necklace of Fireballs" }
     ],
     "cokNadir": [
      { "ad": "Potion of Speed" }
@@ -2791,6 +2785,7 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
+   "sinifSilahi": "Dart",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2836,15 +2831,14 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Gem of Brightness" },
      { "ad": "Lantern of Revealing" },
-     { "ad": "Decanter of Endless Water" }
+     { "ad": "Decanter of Endless Water" },
+     { "ad": "Potion of Greater Healing" }
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Potion of Heroism" },
-     { "ad": "Potion of Superior Healing" }
+     { "ad": "Potion of Heroism" }
     ],
     "cokNadir": [
      { "ad": "Quarterstaff of the Acrobat" }
@@ -2876,6 +2870,7 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
+   "sinifSilahi": "Dart",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2916,14 +2911,13 @@
     ],
     "olagandisi": [
      { "ad": "Cloak of Protection" },
-     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
      { "ad": "Gem of Brightness" },
-     { "ad": "Stone of Good Luck (Luckstone)" }
+     { "ad": "Potion of Greater Healing" },
+     { "ad": "Goggles of Night" }
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Potion of Superior Healing" },
-     { "ad": "Elixir of Health" }
+     { "ad": "Potion of Superior Healing" }
     ],
     "cokNadir": [
      { "ad": "Tome of Understanding" }
@@ -2961,8 +2955,8 @@
    "kalkan": false,
    "silah": ["Longsword", "Javelin"],
    "ustalik": [
-    ["javelin", 1],
-    ["longsword", 1]
+    ["longsword", 1],
+    ["javelin", 1]
    ],
    "ilerleme": [
     { "level": 2, "featId": "great-weapon-fighting" },
@@ -3059,6 +3053,7 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Dagger"],
+   "sinifSilahi": "Dagger",
    "ustalik": [],
    "ilerleme": [
     {
@@ -3146,14 +3141,13 @@
     ],
     "olagandisi": [
      { "ad": "Eyes of Charming" },
-     { "ad": "Cloak of Protection" },
+     { "ad": "Dust of Disappearance" },
      { "ad": "Potion of Animal Friendship" },
      { "ad": "Potion of Resistance (poison)" }
     ],
     "nadir": [
      { "ad": "Periapt of Proof against Poison" },
-     { "ad": "Glamoured Studded Leather" },
-     { "ad": "Potion of Superior Healing" }
+     { "ad": "Glamoured Studded Leather" }
     ],
     "cokNadir": [
      { "ad": "Tome of Leadership and Influence" }

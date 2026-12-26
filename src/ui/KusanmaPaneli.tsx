@@ -8,7 +8,9 @@ import { cikar, kusan, kusanmaSatirlari, kusanmaTuruAd, kusanmaYetkin, uyumDolu,
 import type { SavedCharacter } from '../rules/builder';
 import { t } from '../i18n';
 import { EsyaIkonu } from './EsyaIkonu';
-import { satirDegeri } from './kusanmaMetni';
+import { esyaSahibi } from '../rules/altSinifEsya';
+import { cuppeGorunumu, satirGorunumu } from './esyaGorunumu';
+import { AltSinifEsyan } from './YadigarKarti';
 import { useTasNotu } from './tasNotu';
 
 /** Karta işlenecek yeni sayfa (düz zırh da çantada saklanır). */
@@ -17,26 +19,31 @@ export const kusanmaIsle = (s: CharacterSheet, ad: string, giy: boolean): Charac
 export function KusanmaPaneli(props: { sheet: CharacterSheet; onIslem: (ad: string, giy: boolean) => void; kapali?: string | null }) {
   const W = t().builder.wiz, { sheet: s } = props;
   const { ustunde, canta } = kusanmaSatirlari(s);
-  const taslar = useTasNotu(s);
+  const taslar = useTasNotu(s), sahip = esyaSahibi(s), cuppe = cuppeGorunumu(sahip);
   const satir = (x: KusanmaSatiri, i: number, giy: boolean) => {
+    const g = satirGorunumu(sahip, x);
     const dolu = giy && uyumDolu(s, x.ad);
     // Eğitimi olmayan zırh ve kalkanda düğme çalışır, cezası yazar (oluşturucudaki kural).
     const egitimsiz = giy && !!x.it && kusanmaTuruAd(x.ad) !== 'silah' && !kusanmaYetkin(s, x.it);
     return (
       <li key={`${x.ad}:${i}`} className={`eq-row${giy ? '' : ' on'}`} data-esya={x.id}>
-        <EsyaIkonu id={x.id} />
-        <span className="eq-main"><b>{x.gorunen}</b><small>{satirDegeri(x)}</small>
+        {g.ikon && <EsyaIkonu id={g.ikon} />}
+        <span className="eq-main"><b>{g.ad}</b><small>{g.deger}</small>
           {dolu && <small className="error">{W.attuneFull(maxAttuned(s))}</small>}
           {egitimsiz && <small className="error">{x.tur === 'kalkan' ? W.shieldConfirm : W.armorConfirm}</small>}</span>
         {x.tur !== 'tas' && <button type="button" className="ghost" data-testid={giy ? 'kusan' : 'cikar'} disabled={dolu || !!props.kapali} title={props.kapali ?? undefined}
-          aria-label={giy ? W.equipNamed(x.gorunen) : W.toBag(x.gorunen)} onClick={() => props.onIslem(x.ad, giy)}>{giy ? W.equip : W.unequip}</button>}
+          aria-label={giy ? W.equipNamed(g.ad) : W.toBag(g.ad)} onClick={() => props.onIslem(x.ad, giy)}>{giy ? W.equip : W.unequip}</button>}
       </li>
     );
   };
   return (
     <div className="kusanma-paneli" data-testid="kusanma-paneli">
       {taslar.length > 0 && <p className="limit-note" role="status">{W.tasDondu(taslar.join(', '))}</p>}
-      {ustunde.length ? <ul className="eq-list">{ustunde.map((x, i) => satir(x, i, false))}</ul> : <p className="mute">{W.nothingWorn}</p>}
+      <AltSinifEsyan sheet={s} />
+      <ul className="eq-list">
+        {!ustunde.some((x) => x.tur === 'zirh') && <li className="eq-row" data-esya="cuppe">{cuppe.ikon && <EsyaIkonu id={cuppe.ikon} />}<span className="eq-main"><b>{cuppe.ad}</b></span></li>}
+        {ustunde.map((x, i) => satir(x, i, false))}
+      </ul>
       {canta.length > 0 && <><p className="counters"><b>{W.bag}</b> <span>{canta.length}</span></p><ul className="eq-list eq-bag">{canta.map((x, i) => satir(x, i, true))}</ul></>}
       {props.kapali && <p className="mute">{props.kapali}</p>}
     </div>

@@ -73,7 +73,7 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
             {m.attacks.length === 0 ? <p className="sheet-sub">—</p> : (
               <table className="sheet-table">
                 <thead><tr><th>{S.attacks}</th><th>{S.atk}</th><th>{S.dmg}</th></tr></thead>
-                <tbody>{m.attacks.map((a, i) => <tr key={i}><td>{a.name}</td><td>{signed(a.attack)}</td><td>{a.damage} {a.type}</td></tr>)}</tbody>
+                <tbody>{m.attacks.map((a, i) => <tr key={i}><td>{a.name}{a.real && <small className="sheet-sub"> {a.real}</small>}</td><td>{signed(a.attack)}</td><td>{a.damage} {a.type}</td></tr>)}</tbody>
               </table>
             )}
           </div>
@@ -115,7 +115,8 @@ export function SheetView(props: { c: SavedCharacter; model?: SheetModel }) {
           </>
         )}
         <h2>{S.gear}</h2>
-        <p>{[m.gear.armor, m.gear.shield ? 'Shield' : '', ...m.gear.weapons, ...m.gear.items].filter(Boolean).join(', ') || '—'}</p>
+        <p>{[m.gear.armor, m.gear.shield, ...m.gear.weapons, ...m.gear.items].filter(Boolean).join(', ') || '—'}</p>
+        {m.gear.relics.length > 0 && <p className="sheet-sub">{t().dex.yadigar.own}: {m.gear.relics.join(', ')}</p>}
         <p className="sheet-sub">{t().dex.fact.armorTraining}: {m.gear.training.map((x) => t().dex.armorType[x]).join(', ') || t().dex.none}</p>
         <p className="sheet-sub">{S.carry(Math.round(m.gear.weight * 10) / 10, Math.round(m.gear.capacity))}</p>
         {m.story.length > 0 && (

@@ -7,6 +7,10 @@ import { useEffect, useState } from 'react';
 import { GERI, useGeri } from '../../app/geriTusu';
 import { t } from '../../i18n';
 import { items } from '../../data';
+import { esyaSahibi } from '../../rules/altSinifEsya';
+import { kusanmaSatirlari } from '../../rules/kusanma';
+import { EsyaIkonu } from '../../ui/EsyaIkonu';
+import { gorunenKusam, satirGorunumu } from '../../ui/esyaGorunumu';
 import type { SavedCharacter } from '../../rules/builder';
 import type { BattleState } from '../../battle/types';
 import { sheetClassLevel, resourceLabel } from '../../ui/classLabel';
@@ -23,6 +27,8 @@ function OzetKarti(props: { r: OzetSatiri; onEdit?: () => void }) {
   const kaynak = r.kaynaklar.map((k): [string, number, number] => [k.id, k.kalan, k.enCok]);
   const ikonlu = iconed(kaynak);
   const ortak = sharedIcons(ikonlu.map(([id]) => id));
+  // ALT-SINIF-ESYA: yadigâr silahı ve gövde çizimi ortak işlevden.
+  const sahip = esyaSahibi(r.sheet), kusam = gorunenKusam(sahip, { armor: r.esya.zirh, shield: r.esya.kalkan, weapons: r.esya.silahlar });
   const hpOran = r.hpMax > 0 ? Math.max(0, Math.min(1, r.hp / r.hpMax)) : 0;
   const yasam = r.yasam === 'ayakta' ? null : M.life[r.yasam];
   return (
@@ -52,8 +58,9 @@ function OzetKarti(props: { r: OzetSatiri; onEdit?: () => void }) {
       {plain(kaynak).length > 0 && <small>{M.resources}: {plain(kaynak).map(([id, n, max]) => `${resourceLabel(id)} ${n}/${max}`).join(', ')}</small>}
       <details className="help-fold masa-ozet-esya">
         <summary>{M.gearFold(r.sarf.reduce((n, s) => n + s.kalan, 0), r.esya.esyalar.length + r.esya.silahlar.length)}</summary>
-        <small>{M.armor(r.esya.zirh, r.esya.kalkan)}</small>
-        {r.esya.silahlar.length > 0 && <small>{M.weapons}: {r.esya.silahlar.join(', ')}</small>}
+        <small>{M.armor(r.esya.zirh, r.esya.kalkan && !sahip.kalkan)}{r.esya.kalkan && sahip.kalkan ? ` + ${kusam.shield}` : ''}</small>
+        {r.esya.silahlar.length > 0 && <small>{M.weapons}: {kusam.weapons.join(', ')}</small>}
+        <span className="masa-ozet-ikonlar" aria-hidden="true">{kusanmaSatirlari(r.sheet).ustunde.map((x) => ((ikon) => ikon && <EsyaIkonu key={x.ad} id={ikon} size={28} />)(satirGorunumu(sahip, x).ikon))}</span>
         <small>{M.consumables}: {r.sarf.length ? r.sarf.map((s) => `${itemName(s.id)} ${s.kalan}`).join(', ') : M.none}</small>
         {r.esya.esyalar.length > 0 && <small>{M.items}: {r.esya.esyalar.join(', ')}</small>}
       </details>

@@ -12,6 +12,9 @@ export interface RecoValue { c: SavedCharacter; setC: (f: (x: SavedCharacter) =>
 const Ctx = createContext<RecoValue | null>(null);
 export function RecoProvider(props: { value: RecoValue; children: ReactNode }) { return <Ctx.Provider value={props.value}>{props.children}</Ctx.Provider>; }
 
+/** Yeni karakter oturumunun bağlamı (yoksa null). */
+export const useReco = (): RecoValue | null => useContext(Ctx);
+
 /** Önerilen kümeler (etiket için); bağlam yoksa boş. */
 export function useRecoSets() {
   const v = useContext(Ctx);

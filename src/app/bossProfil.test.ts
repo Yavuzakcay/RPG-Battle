@@ -89,7 +89,7 @@ describe('boss profili: şema ve kurulum', () => {
     const plain = combatantFromSheet(fighter, { id: 'a', ownerId: 'p' });
     expect(JSON.stringify(combatantFromSheet(boss, { id: 'a', ownerId: 'p' }))).toBe(JSON.stringify({ ...plain, name: 'Kâğıt Boss' }));
     const foe = combatantFromSheet(fighter, { id: 'a', ownerId: 'p', side: 'enemies' });
-    expect(JSON.stringify(foe)).toBe(JSON.stringify({ ...plain, side: 'enemies', ownerId: null }));
+    expect(JSON.stringify(foe)).toBe(JSON.stringify({ ...plain, avatar: { ...plain.avatar, esya: undefined }, side: 'enemies', ownerId: null })); // ALT-SINIF-ESYA: eşya görünümü yalnız partide
     expect(foe.bossProfil).toBeUndefined();
   });
 
@@ -123,7 +123,7 @@ describe('katalog eşya kancaları kâğıt düşmanda', () => {
     const foe = combatantFromSheet(armed, { id: 'a', ownerId: 'p', side: 'enemies' });
     expect(pc.paket).toBeDefined();
     expect(JSON.stringify(pc.paket)).not.toBe(JSON.stringify(combatantFromSheet(fighter, { id: 'a', ownerId: 'p' }).paket));
-    expect(JSON.stringify(foe)).toBe(JSON.stringify({ ...pc, side: 'enemies', ownerId: null }));
+    expect(JSON.stringify(foe)).toBe(JSON.stringify({ ...pc, avatar: { ...pc.avatar, esya: undefined }, side: 'enemies', ownerId: null }));
   });
 });
 

@@ -18,6 +18,7 @@ import { zeminHarfAdi } from './zeminAdi';
 import { activeRules } from '../battle/maprules';
 import { getLang, t } from '../i18n';
 import { eventAttackName } from './attackLabel';
+import { savasciSahibi, savasSilahAdi } from './esyaGorunumu';
 import { spells } from '../data';
 import hazirla from '../../data/hazirla.json';
 import { SECENEK_ADI } from '../battle/girdapSurum';
@@ -131,6 +132,19 @@ function cevrilenOlay<T>(o: T, metin: (x: string) => string): T {
   return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, METIN_ALANI.has(k) ? (typeof v === 'string' ? metin(v) : cevrilenOlay(v, metin)) : IC_ALAN.has(k) ? cevrilenOlay(v, metin) : v])) as T;
 }
 
+/** ALT-SINIF-ESYA: silah etiketi yapanın yadigârının adıyla (yalnız gösterim; olay değişmez). */
+function silahAdiyla(e: BattleEvent, state: BattleState): BattleEvent {
+  const c = 'actorId' in e && e.actorId ? state.combatants[e.actorId] : e.type === 'grappled' ? state.combatants[e.by] : undefined;
+  if (!savasciSahibi(c)?.silah) return e;
+  const o = e as BattleEvent & { label?: string };
+  const out = { ...o, ...(typeof o.label === 'string' ? { label: savasSilahAdi(c, o.label) } : {}) } as BattleEvent;
+  if (out.type === 'readied' && out.readied.response.kind === 'attack' && out.readied.response.option) {
+    const r = out.readied.response;
+    return { ...out, readied: { ...out.readied, response: { ...r, option: { ...r.option!, label: savasSilahAdi(c, r.option!.label) } } } };
+  }
+  return out;
+}
+
 export function describeEvent(olay: BattleEvent, state: BattleState): string {
   const L = t().log;
   let event = olay;
@@ -138,6 +152,7 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     adlariKoru(state.combatants);
     event = cevrilenOlay(olay, (x) => { const z = zeminMetni(state, x); return z === x ? motorText(x) : z; });
   }
+  event = silahAdiyla(event, state);
   // Görev K13B: Game Master'ın yerleştirdiği yüzey/nesne kaynağı `gm`.
   const ad = (c: Combatant | undefined) => (c ? gorunenAd(c) : undefined);
   const n = (id: string) => ad(state.combatants[id]) ?? (id === 'gm' ? 'Game Master' : id);
@@ -546,7 +561,7 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     case 'altitude_changed':
       return event.objectId ? L.altitudeObject(event.label, event.altitudeFt) : L.altitude(n(event.targetId ?? ''), event.altitudeFt, event.label);
     case 'item_dropped':
-      return L.itemDropped(n(event.actorId), heldItemName(event.item, event.options ?? []), event.label);
+      return L.itemDropped(n(event.actorId), savasSilahAdi(state.combatants[event.actorId], heldItemName(event.item, event.options ?? [])), event.label);
     case 'item_picked':
       return L.itemPicked(n(event.actorId));
     case 'zone_spotted':

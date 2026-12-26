@@ -550,7 +550,8 @@ export const en: Strings = {
     sec: { features: 'Features', traits: 'Species traits', links: 'Related entries', places: 'Environments', desc: 'Description', buff: 'Boon', debuff: 'Drawback', classFeatures: 'Class features, levels 1–20', classOptions: 'Class options', monsterFeatures: 'Traits and actions' },
     status: { calisir: 'works', kismi: 'partial', planli: 'planned', hikaye: 'story', calismiyor: 'not working' } as Record<string, string>,
     govde: { title: 'Body appearance', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} body icon` },
-    yadigar: { title: 'Relic', note: 'This item\'s effect will unlock in Adventure.', staff: 'The staff of this doctrine. In its final stage the Wizard\'s staff will turn into this form in Adventure.' },
+    yadigar: { title: 'Relic', own: 'Your subclass items', note: 'Grants no power; it has no weight and uses no attunement or item allowance.', staff: 'The staff of this doctrine.',
+      shape: (w) => `The ${w} you carry appears with this name and icon.`, sword: 'first one-handed sword' },
     noDesc: 'No Turkish description yet.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: catalog monster speed kinds and map footprint (hexes). */

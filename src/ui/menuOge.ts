@@ -14,6 +14,7 @@ import { placeOf, type MenuItem } from './actionMenu';
 import { attackLabel } from './attackLabel';
 import { areaAttacksOf } from './hud';
 import { motorText } from './motorText';
+import { savasSilahAdi } from './esyaGorunumu';
 import { komutOzeti, silahOzeti, type MenuOzet } from './menuOzet';
 import { gucMetni, hakMetni, kaynakMetni, saldiriMetni } from './menuOzetMetin';
 
@@ -124,7 +125,7 @@ export function saldiriSatirlari(state: BattleState, c: Combatant): SaldiriSatir
   };
   const alan = new Set(areaAttacksOf(c).map((x) => x.index));
   return [
-    ...c.weaponOptions.map((o) => satir(motorText(o.label), o, silahOzeti(state, c.id, (targetId) => ({ type: 'attack', actorId: c.id, targetId, option: o }), !!o.range), { silah: o })),
+    ...c.weaponOptions.map((o) => satir(savasSilahAdi(c, motorText(o.label)), o, silahOzeti(state, c.id, (targetId) => ({ type: 'attack', actorId: c.id, targetId, option: o }), !!o.range), { silah: o })),
     ...c.attacks.flatMap((a, i) => (alan.has(i) ? [] : [satir(attackLabel(a), a.ranged && a.range ? { range: a.range } : { reachFt: a.reachFt }, silahOzeti(state, c.id, (targetId) => ({ type: 'monster_attack', actorId: c.id, targetId, attackIndex: i }), !!a.ranged), { saldiri: i })])),
   ];
 }

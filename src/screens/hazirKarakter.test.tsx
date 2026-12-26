@@ -86,6 +86,8 @@ const DEGISKEN: Record<string, string> = {
 };
 const nadirlikOf = (ad: string): string | undefined => {
   const it = items.find((i) => i.name === ad), srd = (srdEsya as { items?: Array<{ id: string; rarity: string }> }).items?.find((x) => `magic-items:${x.id}` === it?.srd);
+  // ALT-SINIF-ESYA: sınıf silahının nadirliği katalog kaydında.
+  if (it?.katalog) return ({ siradan: 'Common', olagandisi: 'Uncommon', nadir: 'Rare' } as Record<string, string>)[it.katalog.nadirlik];
   return !srd ? undefined : /^(Common|Uncommon|Rare|Very Rare|Legendary)$/.test(srd.rarity) ? srd.rarity : DEGISKEN[ad];
 };
 
@@ -134,7 +136,7 @@ describe('600 hâl', () => {
           expect(attunementCount(s.itemNames), `${ad}: uyum`).toBeLessThanOrEqual(maxAttuned(s));
           for (const e of liste) {
             const it = items.find((i) => i.name === e.ad)!;
-            expect([itemTone(it), itemHasMechanic(it), takmaEngeli(s, it)], `${ad}: ${e.ad}`).toEqual(['ok', true, null]);
+            expect([itemTone(it), itemHasMechanic(it) || !!it.aile, takmaEngeli(s, it)], `${ad}: ${e.ad}`).toEqual(['ok', true, null]);
             if (kusanmaEsyasi(e.ad)) expect(kusanmaUygun(withSkills(c).sheet, it), `${ad}: ${e.ad} kuşanılır`).toBe(true);
           }
           expect(deriveStats(withSkills(c).sheet).ac, `${ad}: AC`).toBeGreaterThanOrEqual(deriveStats(withSkills(hazirKarakter(p, { seviye: L, esyali: false })).sheet).ac);
@@ -186,7 +188,8 @@ describe('düzenleme', () => {
     const degis = (list: string[], a: string, b: string) => { expect(list).toContain(a); return list.map((x) => (x === a ? b : x)); };
     c = { ...c, sheet: { ...c.sheet, name: 'Benim Adım', spellNames: degis(c.sheet.spellNames!, 'Fireball', 'Lightning Bolt'), metamagic: degis(c.sheet.metamagic!, 'quickened', 'distant'),
       advancements: c.sheet.advancements!.map((a) => (a.level === 4 ? { level: 4, featId: 'savage-attacker' } : a)), weapons: degis((c.sheet.weapons ?? []).map((w) => w.name), 'Quarterstaff', 'Light crossbow').map((name) => ({ name })),
-      itemNames: degis(c.sheet.itemNames, 'Wand of the War Mage, +1', 'Goggles of Night') } };
+      // ALT-SINIF-ESYA: 5. seviyenin olağandışı eşyası sınıf silahı; oyuncu onu gözlükle değiştirir, hiçbir evresi geri gelmez.
+      itemNames: degis(c.sheet.itemNames, 'Steel Eye Medallion', 'Goggles of Night') } };
     for (const L of [12, 20, 3, 1, 5, 17, 11]) {
       c = hazirSeviye(c, L)!;
       const s = c.sheet, ad = `${L}. seviye`;
@@ -199,8 +202,9 @@ describe('düzenleme', () => {
       if (L >= 19) expect(s.advancements!.find((a) => a.level === 19)?.featId, ad).toBe('boon-of-spell-recall');
       expect((s.weapons ?? []).map((w) => w.name).sort(), ad).toEqual(['Dagger', 'Light crossbow']);
       expect(s.itemNames, ad).toContain('Goggles of Night');
-      expect(s.itemNames, ad).not.toContain('Wand of the War Mage, +1');
-      expect(s.itemNames.includes('Necklace of Fireballs'), ad).toBe(L >= 11);
+      expect(s.itemNames.filter((n) => items.find((i) => i.name === n)?.aile), ad).toEqual([]);
+      expect(s.itemNames.includes('Wand of the War Mage, +1'), ad).toBe(L >= 11);
+      expect(s.itemNames.includes('Necklace of Fireballs'), ad).toBe(L >= 17);
       expect(sorunlar(c), ad).toEqual([]);
       expect(bosHaklar(c), ad).toEqual([]);
     }

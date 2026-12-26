@@ -5,7 +5,7 @@
  * `dolgu` boş hakkı dolduran öneri, `dusen` yer kalmadığı için gelmeyen plan seçimi. Sınıf değişince dokunulmamış her şey öneri yolundan.
  * Plan ve şablon değişmez; kayda iz yazılmaz. Saf; tembel parça.
  */
-import { getClass, monsters, spells } from '../../data';
+import { getClass, monsters, spells, weapons } from '../../data';
 import { altSinifSekli, eligibleForms, shapeLimits } from '../../battle/druid';
 import { ABILITIES, type Ability } from '../../rules/abilities';
 import { ASI_FEAT, isStyleChoice, type Advancement } from '../../rules/advancement';
@@ -13,7 +13,8 @@ import { backgroundSkills, bonusesOf, originFeatOf } from '../../rules/backgroun
 import { classSkillTotal, expertiseKit, newCharacter, spellCounts, spellLimits, spellOptions, suggestedScores, withSkills, type SavedCharacter } from '../../rules/builder';
 import { classKit } from '../../rules/classFeatures';
 import { invocationSlots, parseInvocation } from '../../rules/invocations';
-import { esyaKazan, kusan, kusanmaTuruAd } from '../../rules/kusanma';
+import { sinifSilahiMi, yadigarDonanimi } from '../../rules/altSinifEsya';
+import { esyaKazan, kusan, kusanmaTuruAd, silahGirdileri } from '../../rules/kusanma';
 import { masteryRight } from '../../rules/mastery';
 import { isMulticlass } from '../../rules/multiclass';
 import { attunementCount, maxAttuned, proficientSkills, type CharacterSheet } from '../../rules/stats';
@@ -61,6 +62,8 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     ekle[f] = [...new Set([...now.filter((x) => !was.includes(x) && !a.dolgu?.includes(x)), ...(a.ekle ?? []).filter((x) => was.includes(x) && now.includes(x)), ...(a.bekleyen ?? [])])];
     cikar[f] = [...new Set([...was.filter((x) => !now.includes(x) && !a.dusen?.includes(x)), ...(a.cikar ?? []).filter((x) => !was.includes(x))])];
   }
+  // ALT-SINIF-ESYA: oyuncunun çıkardığı sınıf silahı öbür evresiyle de geri gelmez.
+  if (cikar.esya!.some((n) => sinifSilahiMi(c.sheet, n))) cikar.esya = [...new Set([...cikar.esya!, ...hedef.esya!.filter((n) => sinifSilahiMi(c.sheet, n))])];
   /** Planın yeni hâli + oyuncunun değişiklikleri; bu seviyede uymayan seçim bekler, fazlası plandan düşer. */
   const birlestir = (f: string, uyar: (x: string) => boolean = () => true, hak = Infinity): string[] => {
     bekleyen[f] = ekle[f]!.filter((x) => !uyar(x));
@@ -191,19 +194,28 @@ export function hazirSinif(c: SavedCharacter, classId: string, takenNames: reado
   // Oyuncunun puanı: planınkinden (başka sınıftayken o sınıfın önerisinden) farklıysa kalır.
   const onceki = s.classId === p.sinif ? a.baseScores : suggestedScores(s.classId);
   const puan = ABILITIES.some((k) => s.baseScores[k] !== onceki[k]) ? s.baseScores : null;
-  const { classDrafts: _d, looseAdvancements: _l, ...ortak } = c;
+  const { classDrafts: _d, looseAdvancements: _l, buyuluOneri: _b, ...ortak } = c;
   const iz = { id: p.id, esyali: c.hazirIz!.esyali };
   if (classId === p.sinif) return { ...ortak, classSkills: ilk.classSkills, otherSkills: s.raceId === p.tur ? ilk.otherSkills : c.otherSkills, featSkills: ilk.featSkills, sheet: { ...a, ...kimlik, ...(puan ? { baseScores: puan } : {}) }, hazirIz: iz };
   const gecmis = s.backgroundId && s.backgroundId !== a.backgroundId && s.classId === p.sinif ? { backgroundId: s.backgroundId, backgroundBonuses: s.backgroundBonuses } : {};
-  const taban: SavedCharacter = { ...ortak, classSkills: [], otherSkills: [], featSkills: undefined, sheet: { ...bos.sheet, ...kimlik, ...gecmis, classId, baseScores: puan ?? suggestedScores(classId) }, hazirIz: iz };
+  const taban: SavedCharacter = { ...ortak, classSkills: [], otherSkills: [], featSkills: undefined, sheet: { ...bos.sheet, ...kimlik, ...gecmis, classId, baseScores: puan ?? suggestedScores(classId) }, hazirIz: iz, buyuluOneri: iz.esyali };
   let out = withSuggestions(taban, takenNames);
   // Boş kültür boş kalır (öneri doldurmaz).
   if (!s.lineageId && out.sheet.lineageId) { const { lineageId: _x, exileCulture: _e, skinTone: _k, ...rest } = out.sheet; out = { ...out, sheet: { ...rest, ...(s.skinTone ? { skinTone: s.skinTone } : {}) } }; }
-  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n));
+  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n) && !sinifSilahiMi(s, n));
   return { ...out, sheet: benim.reduce((x, n) => esyaKazan(x, n, s.esyaTaban?.[n]), out.sheet) };
 }
 
 const kapali = (p: HazirPlan, g: string | undefined): boolean => { const x = findSubclass(p.sinif, p.altSinif)?.cinsiyet; return !!x && x !== (g ?? 'erkek'); };
+
+/** ALT-SINIF-ESYA: önceki alt sınıfın önerilen silahı (planda yoksa) yerini yenisininkine bırakır; kalkan yalnız eli boş olana eklenir. */
+function yadigarDegis(p: HazirPlan, once: CharacterSheet, s: CharacterSheet): CharacterSheet {
+  const eski = yadigarDonanimi(once).silahlar.filter((n) => !p.silah.includes(n)), y = yadigarDonanimi(s);
+  const kalan = (s.weapons ?? []).filter((w) => !eski.includes(w.name));
+  const out = { ...s, weapons: [...kalan, ...y.silahlar.filter((n) => !kalan.some((w) => w.name === n)).map((name) => ({ name }))] };
+  const ikiElli = silahGirdileri(out).some((w) => w.ikiEl || weapons.find((x) => x.name === w.name)?.twoHanded);
+  return y.kalkan && !out.shield && !out.offHand && !ikiElli ? { ...out, shield: true } : out;
+}
 
 /** Saklanan hâl, şimdiki ad, tür, görünüm ve seviyeyle. */
 function geriGetir(sakli: SavedCharacter, y: SavedCharacter): SavedCharacter {
@@ -229,7 +241,7 @@ export function hazirAltSinif(x: SavedCharacter, y: SavedCharacter): SavedCharac
     while (fazla() > 0) { const at = sheet.spellNames!.filter((n) => (seviyeOf(n) === 0) === cantrip).sort((a, b) => seviyeOf(a) - seviyeOf(b))[0]!; sheet = { ...sheet, spellNames: sheet.spellNames!.filter((n) => n !== at) }; }
   }
   const once: SavedCharacter = { ...x, sheet, hazirIz: { ...iz, sakli: sakli ?? x } };
-  return afterStep(once, reSuggestAfterSubclass(once, { ...once, sheet: { ...sheet, subclassId: yeni } }), true);
+  return afterStep(once, reSuggestAfterSubclass(once, { ...once, sheet: yadigarDegis(p, sheet, { ...sheet, subclassId: yeni }) }), true);
 }
 
 /**

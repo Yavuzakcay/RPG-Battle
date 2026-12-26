@@ -7,6 +7,21 @@
       "silahlar": [
         "Greataxe",
         "Handaxe"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "varis-yolu"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": true,
+          "silahlar": [
+            "Battleaxe",
+            "Handaxe"
+          ]
+        }
       ]
     },
     "bard": {

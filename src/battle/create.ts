@@ -94,6 +94,7 @@ import { controlState, defaultRuleToggles } from './ruleControl';
 import { applyForestStart } from './forestStart';
 import monsterReactions from '../../data/monster-reactions.json';
 import { monsterAvatar, sheetAvatar } from './avatar';
+import { savasSahibi } from '../rules/altSinifEsya';
 import { monsterAttackArea } from '../rules/areaParse';
 import { hasBonusUnarmed, kalkanSilahlari, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
 import { METIN_DUZELT7_VERSION } from './metinDuzelt7Surum';
@@ -240,7 +241,8 @@ export function combatantFromSheet(
   // Görev DUSMAN-KAGIT-1: karakter kâğıdından düşman (Game Master'ın tarafı: sahibi yok, ölüm save'i yok, savaş sonu
   // karaktere yazılmaz). Varsayılan parti: savaşçı aynen.
   // Görev DUSMAN-KAGIT-2 (A): boss profili yalnız düşman tarafında (partide yok sayılır; savaşçı profilsiz kâğıtla aynı).
-  return opts.side === 'enemies' ? withBossProfil({ ...c, side: 'enemies', ownerId: null }, bossProfili, defaultRuleVersion()) : c;
+  // Görev ALT-SINIF-ESYA: oyuncu karakterinin eşya görünümü (yalnız çizim).
+  return opts.side === 'enemies' ? withBossProfil({ ...c, side: 'enemies', ownerId: null }, bossProfili, defaultRuleVersion()) : { ...c, avatar: { ...c.avatar, esya: savasSahibi(sheet) } };
 }
 
 /**

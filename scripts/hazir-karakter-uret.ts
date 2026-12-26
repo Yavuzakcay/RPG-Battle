@@ -184,7 +184,7 @@ function plan(t: Tip): HazirPlan {
     ...(t.soyYetenek ? { soyYetenek: t.soyYetenek } : {}), ...(s.speciesFeat ? { turFeat: s.speciesFeat } : {}),
     puan: Object.fromEntries(ABILITIES.map((a) => [a, s.baseScores[a]])) as HazirPlan['puan'], bonus: t.bonus,
     sinifBeceri: p.sinifBeceri, turBeceri: c.otherSkills, featBeceri: p.featBeceri, uzmanlik: p.uzmanlik,
-    zirh: t.zirh, kalkan: !!t.kalkan, silah: t.silah, ...(t.yanEl ? { yanEl: t.yanEl } : {}), ustalik: p.ustalik,
+    zirh: t.zirh, kalkan: !!t.kalkan, silah: t.silah, ...(t.sinifSilahi !== undefined ? { sinifSilahi: t.sinifSilahi } : {}), ...(t.yanEl ? { yanEl: t.yanEl } : {}), ustalik: p.ustalik,
     ilerleme: (s.advancements ?? []).map((a) => (a.abilities ? { ...a, abilities: Object.fromEntries(ABILITIES.filter((k) => a.abilities![k]).map((k) => [k, a.abilities![k]])) } : a)), secim: p.secim, metamagic: p.metamagic, invocation: p.invocation, bicim: p.bicim,
     buyu: p.buyu, ...(p.kitap.length ? { kitap: p.kitap } : {}), ...(s.magicInitiate && Object.keys(s.magicInitiate).length ? { magicInitiate: s.magicInitiate } : {}),
     esya: { siradan: [{ ad: 'Potion of Healing' }, { ad: 'Potion of Climbing' }], olagandisi: t.esya.olagandisi.map(esya), nadir: t.esya.nadir.map(esya), cokNadir: t.esya.cokNadir.map(esya) },
@@ -193,9 +193,8 @@ function plan(t: Tip): HazirPlan {
 
 const karakterler = TIPLER.map(plan);
 const cikti = {
-  _aciklama: 'Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.',
+  _aciklama: 'Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı data/alt-sinif-esya.json `esyaTablosu` (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.',
   seviye: 3,
-  esyaTablosu: [{ enAz: 2, siradan: 1, olagandisi: 0, nadir: 0, cokNadir: 0 }, { enAz: 5, siradan: 1, olagandisi: 1, nadir: 0, cokNadir: 0 }, { enAz: 11, siradan: 2, olagandisi: 3, nadir: 1, cokNadir: 0 }, { enAz: 17, siradan: 2, olagandisi: 4, nadir: 3, cokNadir: 1 }],
   karakterler,
 };
 /** Kısa diziler tek satırda. */

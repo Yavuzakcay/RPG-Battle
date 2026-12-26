@@ -182,7 +182,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
     const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: yuvaDuzelt(eskidenKusan(classScoped(b.character.sheet)).sheet).sheet }));
-    return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
+    return { ...b, character: props.suggest ? withSuggestions({ ...scoped, buyuluOneri: true }, props.takenNames) : scoped };
   });
   const [c, setC0] = useState<SavedCharacter>(props.taslak?.c ?? boot.character);
   // Görev OLUSTURUCU-YUVA-HATASI: her adımdan sonra seçimler yuvalara oturur (`afterStep`); yuvasız seçim sayfada kalmaz.
