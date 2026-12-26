@@ -2858,6 +2858,68 @@
    ]
   },
   {
+   "dosya": "duduk-1.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "ogeler": [
+    {
+     "id": "wooden-whistle"
+    },
+    {
+     "id": "steel-whistle"
+    },
+    {
+     "id": "silver-whistle"
+    },
+    {
+     "id": "golden-whistle"
+    },
+    {
+     "id": "diamond-whistle"
+    },
+    {
+     "id": "sapphire-whistle"
+    },
+    {
+     "id": "ruby-whistle"
+    },
+    {
+     "id": "amethyst-whistle"
+    }
+   ]
+  },
+  {
+   "dosya": "duduk-2.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "ogeler": [
+    {
+     "id": "emerald-whistle"
+    },
+    {
+     "id": "crystal-whistle"
+    },
+    {
+     "id": "chromatic-whistle"
+    },
+    {
+     "id": "metallic-whistle"
+    },
+    {
+     "id": "whistle-of-hexonia"
+    },
+    {
+     "id": "phoenix-whistle"
+    },
+    {
+     "id": "bukrek-whistle"
+    },
+    {
+     "id": "tarrasque-whistle"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,

@@ -243,7 +243,8 @@
   "zar 1d8 (1d10)≠1d6 (1d8), +Finesse": "die 1d8 (1d10)≠1d6 (1d8), +Finesse",
   "zırhsız": "Unarmored",
   "çalgı": "Musical instrument",
-  "özel ok": "Special arrow"
+  "özel ok": "Special arrow",
+  "harikulade eşya": "Wondrous item"
  },
  "paragraf": {
   "+2 AC kritik vuruşları ıskaya çeviremez; oluşan buhar senin de uzağı görmeni kısıtlar.": "The +2 AC can't turn a Critical Hit into a miss; the steam also limits how far you can see.",
@@ -914,7 +915,10 @@
   "Mevcut geçici canla üst üste birikmez.": "It doesn't stack with Temporary Hit Points you already have.",
   "Alan büyülerinin kurtarma zarlarını engellemez.": "It doesn't spare you the saving throws of area spells.",
   "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.": "Faint Presence: it gives Disadvantage on Persuasion checks with NPCs who aren't friendly (and Advantage on Stealth and Intimidation).",
-  "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't unlock Ancient Lightning Shot; without Simple weapon proficiency, you don't add your Proficiency Bonus to attack rolls."
+  "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't unlock Ancient Lightning Shot; without Simple weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
+  "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.": "A companion doesn't keep the party standing: if every character falls, the battle ends. If there isn't enough room for the companion, you can't call it.",
+  "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
+  "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement; it requires level 20. In a game run by a Game Master, you can call only the creatures the Game Master has granted you."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -8315,6 +8319,242 @@
     "Ezgi": {
      "ad": "Tune",
      "metin": "If you are proficient with the instrument, you can use the Utilize action to play a known tune (DC 10) or improvise a song (DC 15). It has no effect in battle."
+    }
+   }
+  },
+  "wooden-whistle": {
+   "ozet": "When you blow it, a Beast or fusion of CR 1/2 or lower comes to your side.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a Beast or fusion of CR 1/2 or lower to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. It arrives rested for the next battle."
+    }
+   }
+  },
+  "steel-whistle": {
+   "ozet": "When you blow it, a Beast or fusion of CR 2 or lower comes to your side.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a Beast or fusion of CR 2 or lower to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. It arrives rested for the next battle."
+    }
+   }
+  },
+  "silver-whistle": {
+   "ozet": "When you blow it, a Beast or fusion of CR 4 or lower comes to your side.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a Beast or fusion of CR 4 or lower to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. It arrives rested for the next battle."
+    }
+   }
+  },
+  "golden-whistle": {
+   "ozet": "When you blow it, a Beast or fusion of CR 6 or lower comes to your side.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a Beast or fusion of CR 6 or lower to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. It arrives rested for the next battle."
+    }
+   }
+  },
+  "diamond-whistle": {
+   "ozet": "When you blow it, any Beast or fusion you like comes to your side, with no CR limit.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call any Beast or fusion to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. It arrives rested for the next battle."
+    }
+   }
+  },
+  "sapphire-whistle": {
+   "ozet": "A whistle that calls a gem dragon of the Alpha line (blue sea dragon). Whoever carries the whistle owns the dragon.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the Alpha line to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Tide Passage": {
+     "ad": "Tide Passage",
+     "metin": "Once the Alpha dragon is called, the party breathes water, swims, and has Advantage on Athletics and Acrobatics checks in water for that battle."
+    }
+   }
+  },
+  "ruby-whistle": {
+   "ozet": "A whistle that calls a gem dragon of the Omega line (red land dragon). Whoever carries the whistle owns the dragon.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the Omega line to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Earthen Path": {
+     "ad": "Earthen Path",
+     "metin": "Within 30 ft of the Omega dragon, the party ignores difficult terrain, and hidden objects and passages are easier to find."
+    }
+   }
+  },
+  "emerald-whistle": {
+   "ozet": "A whistle that calls a gem dragon of the Delta line (green eastern dragon). Whoever carries the whistle owns the dragon.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the Delta line to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Serene Presence": {
+     "ad": "Serene Presence",
+     "metin": "While you carry the whistle, resting removes 1 extra Exhaustion level from the party. At the wyrmling age it works only on a long rest."
+    }
+   }
+  },
+  "crystal-whistle": {
+   "ozet": "A whistle that calls a gem dragon of the Sigma line (feather-winged crystal dragon). Whoever carries the whistle owns the dragon.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the Sigma line to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Radiant Mending": {
+     "ad": "Radiant Mending",
+     "metin": "While you carry the whistle, everyone in the party heals at the end of a won battle: wyrmling 2d8, young 4d8, adult 6d8, ancient 8d8."
+    }
+   }
+  },
+  "amethyst-whistle": {
+   "ozet": "A whistle that calls a gem dragon of the Gamma line (amethyst serpent dragon). Whoever carries the whistle owns the dragon.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the Gamma line to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Force Bulwark": {
+     "ad": "Force Bulwark",
+     "metin": "When the Gamma dragon is called, everyone in the party gains Temporary Hit Points: wyrmling 5, young 10, adult 20, ancient 40."
+    }
+   }
+  },
+  "chromatic-whistle": {
+   "ozet": "A whistle that calls a chromatic dragon: black, blue, green, red, or white. You choose the color when you call it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the color you choose (black, blue, green, red, or white) to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    }
+   }
+  },
+  "metallic-whistle": {
+   "ozet": "A whistle that calls a metallic dragon: brass, bronze, copper, gold, or silver. You choose the color when you call it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call a dragon of the color you choose (brass, bronze, copper, gold, or silver) to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. You choose its age when you call it: wyrmling opens at level 5, young at level 10, adult at level 15, ancient at level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    }
+   }
+  },
+  "whistle-of-hexonia": {
+   "ozet": "Only the sound of this whistle calls the Dragon of Hexonia. Whoever carries the whistle owns it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call the Dragon of Hexonia to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. It requires level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Sığan Boy": {
+     "ad": "Fitting Size",
+     "metin": "In a tight space, the Dragon of Hexonia arrives in the largest size that fits."
+    }
+   }
+  },
+  "phoenix-whistle": {
+   "ozet": "Only the sound of this whistle calls the Cosmic Phoenix. Whoever carries the whistle owns it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call the Cosmic Phoenix to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. It requires level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    },
+    "Küllerden Doğuş": {
+     "ad": "Rebirth from Ashes",
+     "metin": "When the Cosmic Phoenix drops to 0 HP, it first leaves its egg; if the egg isn't destroyed, it is reborn in the same battle. If the egg is destroyed, it returns to the whistle."
+    }
+   }
+  },
+  "bukrek-whistle": {
+   "ozet": "Only the sound of this whistle calls Gonca-i Bükrek. Whoever carries the whistle owns it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call Gonca-i Bükrek to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. It requires level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
+    }
+   }
+  },
+  "tarrasque-whistle": {
+   "ozet": "Only the sound of this whistle calls the Tarrasque. Whoever carries the whistle owns it.",
+   "gucler": {
+    "Yoldaş Çağır": {
+     "ad": "Call Companion",
+     "metin": "As a Magic action, you blow the whistle and call the Tarrasque to an unoccupied space you can see within 60 ft. The companion acts right after you, and you control it. No matter how many whistles you carry, you can call a companion only once per battle. It requires level 20."
+    },
+    "Düdüğe Dönüş": {
+     "ad": "Return to the Whistle",
+     "metin": "A companion that drops to 0 HP doesn't die; it returns to the whistle. You can also send it back yourself with a Magic action. Either way, it can't be called again in that battle. Its Hit Points and daily uses carry over between battles, and a long rest restores them. If it dropped to 0 HP, it can't be called until you finish a long rest."
     }
    }
   }

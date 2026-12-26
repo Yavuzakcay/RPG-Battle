@@ -1118,6 +1118,8 @@ export interface Item {
   direncSecimi?: { adet: number; turler: string[] };
   /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */
   cerceve?: true;
+  /** Görev YOLDAS-DUDUK: yoldaş düdüğü (sınırı `data/duduk.json`, kural `src/rules/dudukKural.ts`). */
+  duduk?: true;
   /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
   uyumGrubu?: string;
   /**
