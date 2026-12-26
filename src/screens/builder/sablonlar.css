@@ -1,0 +1,11 @@
+/* Görev KARAKTER-SABLON: hazır karakter kartları (tembel parça). */
+.sablonlar .sablon-ara { width: 100%; min-height: 44px; box-sizing: border-box; font-size: 16px; }
+.sablon-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 8px; margin: 8px 0; }
+.pick-card.sablon-kart { flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.sablon-kart .avatar { flex: none; }
+.sablon-metin { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.sablon-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sablon-tanitim { font-size: 13px; line-height: 1.3; font-weight: 400; }
+.pick-card .sablon-zorluk { --zor: #3f9d4e; flex: none; padding: 1px 8px; color: var(--ink); border: 1px solid var(--zor); border-radius: 999px; background: color-mix(in srgb, var(--zor) 22%, transparent); }
+.pick-card .sablon-zorluk.orta { --zor: #d08a12; }
+.sablon-sifirdan { width: 100%; }

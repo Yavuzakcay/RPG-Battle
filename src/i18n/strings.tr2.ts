@@ -545,6 +545,10 @@ export const TR_EXTRA = {
   },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
+    // Görev KARAKTER-SABLON: hazır karakter şablonları (başlık ve tanıtımlar data/karakter-sablonlari.json'da).
+    sablon: { dugme: 'Hazır karakterden başla', baslik: 'Hazır karakterler', aciklama: 'Birini seç: karakter kaydetmeye hazır gelir. Adını, seviyesini ve her adımı sonra değiştirebilirsin.',
+      ara: 'Hazır karakter ara', araOrnek: 'Ara: cüce, balta, gizli, okçu…', sayi: (n: number) => `${n} karakter`, yok: 'Tam uyan karakter yok. En yakın üçü:', sifirdan: 'Sıfırdan yarat',
+      hazir: 'Karakterin hazır. Adını ve seviyesini değiştir, kaydet ya da ayrıntılı düzenle.', zorluk: { kolay: 'Kolay', orta: 'Orta' } },
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
     limitNote: (max: number) => `Partiye en fazla ${max} karakter katılır.`,
     identity: 'Kimlik', name: 'Ad', level: 'Seviye', avatar: 'Görünüm', male: 'Erkek', female: 'Kadın',

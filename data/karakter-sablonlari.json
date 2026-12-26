@@ -1,0 +1,1239 @@
+{
+ "_aciklama": "Görev KARAKTER-SABLON: oluşturucunun hazır karakter şablonları (sınıf başına iki). Yalnız kimlik: tür, soy, sınıf, alt sınıf, cinsiyet önerisi, geçmiş, donanım tercihi (zırh, kalkan, silahlar, yan el; adlar data/armor.json ve data/weapons.json) ve arama etiketleri. Yetenek, beceri, büyü ve kalan her seçim builderDefaults.ts withSuggestions'tan gelir; ad ad havuzundan. baslik/tanitim özgün metindir: film, kitap ve oyunlardan ad, yer ya da kişi yazılmaz. seviye: seçilince gelen seviye (alt sınıf ve kart jetonu 3'te açılır). sozluk: sınıf ve türün iki dildeki arama sözcükleri (her şablona eklenir).",
+ "seviye": 3,
+ "sozluk": {
+  "sinif": {
+   "barbarian": [
+    "barbar",
+    "savaşçı",
+    "warrior"
+   ],
+   "bard": [
+    "ozan"
+   ],
+   "cleric": [
+    "rahip",
+    "ruhban",
+    "priest"
+   ],
+   "druid": [
+    "druid",
+    "doğa"
+   ],
+   "fighter": [
+    "savaşçı",
+    "asker",
+    "warrior"
+   ],
+   "monk": [
+    "keşiş",
+    "dövüşçü"
+   ],
+   "paladin": [
+    "şövalye",
+    "kutsal savaşçı",
+    "knight"
+   ],
+   "ranger": [
+    "korucu",
+    "avcı",
+    "okçu"
+   ],
+   "rogue": [
+    "hırsız",
+    "düzenbaz",
+    "gizli",
+    "thief"
+   ],
+   "sorcerer": [
+    "büyücü",
+    "sihirbaz",
+    "mage"
+   ],
+   "warlock": [
+    "büyücü",
+    "cadı",
+    "mage"
+   ],
+   "wizard": [
+    "büyücü",
+    "sihirbaz",
+    "mage"
+   ]
+  },
+  "tur": {
+   "celestial": [
+    "göksel",
+    "melek",
+    "angel"
+   ],
+   "dragonborn": [
+    "ejderha",
+    "ejder soylu",
+    "dragon"
+   ],
+   "dwarf": [
+    "cüce"
+   ],
+   "elf": [
+    "elf"
+   ],
+   "gnome": [
+    "gnom",
+    "küçük",
+    "small"
+   ],
+   "goliath": [
+    "dev",
+    "iri",
+    "giant"
+   ],
+   "halfling": [
+    "buçukluk",
+    "küçük",
+    "small"
+   ],
+   "human": [
+    "insan"
+   ],
+   "orc": [
+    "ork"
+   ],
+   "tiefling": [
+    "iblis soylu",
+    "boynuzlu",
+    "horned"
+   ]
+  }
+ },
+ "sablonlar": [
+  {
+   "id": "dagin-baltasi",
+   "baslik": {
+    "tr": "Dağın Baltası",
+    "en": "Axe of the Mountain"
+   },
+   "tanitim": {
+    "tr": "Atalarının ruhuyla dövüşür, vurduğu düşmanı kendi üstüne çeker.",
+    "en": "Fights beside an ancestral spirit and draws every struck foe in."
+   },
+   "zorluk": "kolay",
+   "tur": "dwarf",
+   "soy": "crag",
+   "sinif": "barbarian",
+   "altSinif": "varis-yolu",
+   "cinsiyet": "erkek",
+   "gecmis": "buz-madencisi",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": true,
+    "silahlar": [
+     "Battleaxe",
+     "Handaxe"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "balta",
+     "kalkan",
+     "dağ",
+     "sakallı",
+     "ata",
+     "ruh",
+     "koruyucu",
+     "öfke"
+    ],
+    "en": [
+     "axe",
+     "shield",
+     "mountain",
+     "bearded",
+     "ancestor",
+     "spirit",
+     "protector",
+     "rage"
+    ]
+   }
+  },
+  {
+   "id": "bozkir-kasirgasi",
+   "baslik": {
+    "tr": "Bozkır Kasırgası",
+    "en": "Whirlwind of the Steppe"
+   },
+   "tanitim": {
+    "tr": "Öfkelenince durmaz: koca baltasıyla sıranın en önünde savaşır.",
+    "en": "Never stops once enraged, swinging a huge axe at the very front of the line."
+   },
+   "zorluk": "kolay",
+   "tur": "orc",
+   "soy": "wildwood",
+   "sinif": "barbarian",
+   "altSinif": "path-of-the-berserker",
+   "cinsiyet": "kadin",
+   "gecmis": "soldier",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Greataxe",
+     "Handaxe"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "balta",
+     "öfke",
+     "çift balta",
+     "bozkır",
+     "vahşi",
+     "güçlü"
+    ],
+    "en": [
+     "axe",
+     "greataxe",
+     "rage",
+     "fury",
+     "steppe",
+     "wild",
+     "strong"
+    ]
+   }
+  },
+  {
+   "id": "gezgin-ozan",
+   "baslik": {
+    "tr": "Gezgin Ozan",
+    "en": "Wandering Bard"
+   },
+   "tanitim": {
+    "tr": "Udu ve kalemiyle dostlarını coşturur, iyileştirir, düşmanın aklını karıştırır.",
+    "en": "Rallies and heals friends with lute and quill while muddling enemy minds."
+   },
+   "zorluk": "orta",
+   "tur": "halfling",
+   "soy": "slender",
+   "sinif": "bard",
+   "altSinif": "imza_sair",
+   "cinsiyet": "kadin",
+   "gecmis": "gezgin-ozan",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger",
+     "Light crossbow"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "ozan",
+     "müzik",
+     "şarkı",
+     "ut",
+     "şair",
+     "şiir",
+     "destek",
+     "şifa",
+     "yolcu"
+    ],
+    "en": [
+     "bard",
+     "music",
+     "song",
+     "lute",
+     "poet",
+     "support",
+     "healing",
+     "traveller"
+    ]
+   }
+  },
+  {
+   "id": "hucum-davulcusu",
+   "baslik": {
+    "tr": "Hücum Davulcusu",
+    "en": "Charge Drummer"
+   },
+   "tanitim": {
+    "tr": "Davulu gürledikçe dostları daha sert vurur; kendisi de kalkanıyla öne çıkar.",
+    "en": "Every drumbeat makes allies hit harder, and the drummer steps up with a shield too."
+   },
+   "zorluk": "orta",
+   "tur": "human",
+   "soy": "khadyrga",
+   "sinif": "bard",
+   "altSinif": "harp-koleji",
+   "cinsiyet": "erkek",
+   "gecmis": "sanatkar",
+   "donanim": {
+    "zirh": "Chain Shirt",
+    "kalkan": true,
+    "silahlar": [
+     "Rapier",
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "davul",
+     "müzik",
+     "ordu",
+     "komutan",
+     "destek",
+     "kalkan",
+     "marş"
+    ],
+    "en": [
+     "drum",
+     "music",
+     "army",
+     "commander",
+     "support",
+     "shield",
+     "march"
+    ]
+   }
+  },
+  {
+   "id": "isikli-sifaci",
+   "baslik": {
+    "tr": "Işıklı Şifacı",
+    "en": "Radiant Healer"
+   },
+   "tanitim": {
+    "tr": "Düşeni kaldırır, yarayı kapatır; partinin ayakta kalmasını sağlar.",
+    "en": "Lifts the fallen, closes wounds and keeps the whole party standing."
+   },
+   "zorluk": "kolay",
+   "tur": "halfling",
+   "soy": "sturdy",
+   "sinif": "cleric",
+   "altSinif": "life-domain",
+   "cinsiyet": "erkek",
+   "gecmis": "sifaci-yardimcisi",
+   "donanim": {
+    "zirh": "Chain Shirt",
+    "kalkan": true,
+    "silahlar": [
+     "Mace"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "şifa",
+     "şifacı",
+     "iyileştirme",
+     "ışık",
+     "kanat",
+     "rahip",
+     "destek"
+    ],
+    "en": [
+     "healer",
+     "healing",
+     "light",
+     "wings",
+     "priest",
+     "support"
+    ]
+   }
+  },
+  {
+   "id": "ors-rahibi",
+   "baslik": {
+    "tr": "Örs Rahibi",
+    "en": "Priest of the Anvil"
+   },
+   "tanitim": {
+    "tr": "Zırhını kendi döver: ağır vurur, zor devrilir, dostlarını da korur.",
+    "en": "Wears self-forged armor: hits hard, falls slowly and shields friends."
+   },
+   "zorluk": "kolay",
+   "tur": "dwarf",
+   "soy": "undervault",
+   "sinif": "cleric",
+   "altSinif": "demirci-alani",
+   "cinsiyet": "kadin",
+   "gecmis": "buz-madencisi",
+   "donanim": {
+    "zirh": "Scale Mail",
+    "kalkan": true,
+    "silahlar": [
+     "Warhammer",
+     "Light hammer"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "çekiç",
+     "demirci",
+     "örs",
+     "ateş",
+     "zırh",
+     "kalkan",
+     "rahip",
+     "dayanıklı"
+    ],
+    "en": [
+     "hammer",
+     "smith",
+     "anvil",
+     "forge",
+     "fire",
+     "armor",
+     "shield",
+     "priest",
+     "tough"
+    ]
+   }
+  },
+  {
+   "id": "orman-bekcisi",
+   "baslik": {
+    "tr": "Orman Bekçisi",
+    "en": "Keeper of the Woods"
+   },
+   "tanitim": {
+    "tr": "Kökleri ve hayvanları yanına çağırır, ormana gireni pişman eder.",
+    "en": "Calls on roots and beasts and makes trespassers regret entering the forest."
+   },
+   "zorluk": "orta",
+   "tur": "gnome",
+   "soy": "forest-gnome",
+   "sinif": "druid",
+   "altSinif": "circle-of-the-land",
+   "cinsiyet": "erkek",
+   "gecmis": "ciftci",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": true,
+    "silahlar": [
+     "Quarterstaff",
+     "Sickle"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "orman",
+     "doğa",
+     "ağaç",
+     "hayvan",
+     "asa",
+     "büyücü",
+     "şekil değiştiren"
+    ],
+    "en": [
+     "forest",
+     "nature",
+     "tree",
+     "animal",
+     "staff",
+     "caster",
+     "shapeshifter"
+    ]
+   }
+  },
+  {
+   "id": "yildiz-okuyan",
+   "baslik": {
+    "tr": "Yıldız Okuyan",
+    "en": "Reader of Stars"
+   },
+   "tanitim": {
+    "tr": "Takımyıldızların biçimine girer; uzaktan ışık yağdırır ya da şifa dağıtır.",
+    "en": "Takes the shape of constellations to rain light from afar or hand out healing."
+   },
+   "zorluk": "orta",
+   "tur": "celestial",
+   "sinif": "druid",
+   "altSinif": "feza-cemberi",
+   "cinsiyet": "erkek",
+   "gecmis": "munzevi",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": true,
+    "silahlar": [
+     "Quarterstaff"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "yıldız",
+     "gökyüzü",
+     "gece",
+     "ışık",
+     "kahin",
+     "asa",
+     "büyücü",
+     "şifa"
+    ],
+    "en": [
+     "star",
+     "sky",
+     "night",
+     "light",
+     "seer",
+     "staff",
+     "caster",
+     "healing"
+    ]
+   }
+  },
+  {
+   "id": "gururlu-gladyator",
+   "baslik": {
+    "tr": "Gururlu Gladyatör",
+    "en": "Proud Gladiator"
+   },
+   "tanitim": {
+    "tr": "Arenanın gözdesi: kılıç, kalkan ve sık gelen kritik vuruşlar.",
+    "en": "Darling of the arena: sword, shield and plenty of critical hits."
+   },
+   "zorluk": "kolay",
+   "tur": "dragonborn",
+   "soy": "bronze",
+   "sinif": "fighter",
+   "altSinif": "champion",
+   "cinsiyet": "kadin",
+   "gecmis": "soldier",
+   "donanim": {
+    "zirh": "Chain Mail",
+    "kalkan": true,
+    "silahlar": [
+     "Longsword",
+     "Trident"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "arena",
+     "gladyatör",
+     "kılıç",
+     "kalkan",
+     "ejderha",
+     "seyirci",
+     "şampiyon"
+    ],
+    "en": [
+     "arena",
+     "gladiator",
+     "sword",
+     "shield",
+     "dragon",
+     "crowd",
+     "champion"
+    ]
+   }
+  },
+  {
+   "id": "sarsilmaz-sancak",
+   "baslik": {
+    "tr": "Sarsılmaz Sancak",
+    "en": "Unbroken Banner"
+   },
+   "tanitim": {
+    "tr": "Sancağı düşmedikçe birlik dağılmaz; soluklandığında dostları da toparlanır.",
+    "en": "While the banner stands the line holds, and a second wind steadies allies too."
+   },
+   "zorluk": "kolay",
+   "tur": "goliath",
+   "soy": "stone",
+   "sinif": "fighter",
+   "altSinif": "sancaktar",
+   "cinsiyet": "kadin",
+   "gecmis": "soldier",
+   "donanim": {
+    "zirh": "Chain Mail",
+    "kalkan": false,
+    "silahlar": [
+     "Halberd",
+     "Javelin"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "sancak",
+     "bayrak",
+     "komutan",
+     "dev",
+     "teber",
+     "destek",
+     "asker"
+    ],
+    "en": [
+     "banner",
+     "flag",
+     "commander",
+     "giant",
+     "halberd",
+     "support",
+     "soldier"
+    ]
+   }
+  },
+  {
+   "id": "yumruk-ustasi",
+   "baslik": {
+    "tr": "Yumruk Ustası",
+    "en": "Master of Fists"
+   },
+   "tanitim": {
+    "tr": "Silaha ihtiyacı yok: art arda yumruklarla düşmanı devirir, iter, sersemletir.",
+    "en": "Needs no weapon: a flurry of fists that topples, pushes and stuns."
+   },
+   "zorluk": "kolay",
+   "tur": "orc",
+   "soy": "fen",
+   "sinif": "monk",
+   "altSinif": "warrior-of-the-open-hand",
+   "cinsiyet": "erkek",
+   "gecmis": "soldier",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Spear",
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "yumruk",
+     "dövüş",
+     "silahsız",
+     "tekme",
+     "keşiş",
+     "hızlı"
+    ],
+    "en": [
+     "fist",
+     "punch",
+     "unarmed",
+     "martial arts",
+     "kick",
+     "monk",
+     "fast"
+    ]
+   }
+  },
+  {
+   "id": "gece-kesisi",
+   "baslik": {
+    "tr": "Gece Keşişi",
+    "en": "Monk of the Night"
+   },
+   "tanitim": {
+    "tr": "Karanlıkta görünmeden yürür, gölgeden çıkıp tek nefeste vurur.",
+    "en": "Walks unseen through the dark and strikes from the shadows in a single breath."
+   },
+   "zorluk": "orta",
+   "tur": "elf",
+   "soy": "drow",
+   "sinif": "monk",
+   "altSinif": "karanlik-disiplini",
+   "cinsiyet": "erkek",
+   "gecmis": "criminal",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Shortsword",
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "gizli",
+     "gizlenme",
+     "gece",
+     "gölge",
+     "karanlık",
+     "sessiz",
+     "keşiş",
+     "hızlı"
+    ],
+    "en": [
+     "stealth",
+     "hidden",
+     "sneaky",
+     "night",
+     "shadow",
+     "dark",
+     "silent",
+     "monk",
+     "fast"
+    ]
+   }
+  },
+  {
+   "id": "kutsal-sovalye",
+   "baslik": {
+    "tr": "Kutsal Şövalye",
+    "en": "Holy Knight"
+   },
+   "tanitim": {
+    "tr": "Kalkanını dostlarına siper eder, kılıcını ışıkla vurur.",
+    "en": "Shields friends and strikes with a blade full of light."
+   },
+   "zorluk": "kolay",
+   "tur": "celestial",
+   "sinif": "paladin",
+   "altSinif": "biat-yemini",
+   "cinsiyet": "kadin",
+   "gecmis": "soldier",
+   "donanim": {
+    "zirh": "Chain Mail",
+    "kalkan": true,
+    "silahlar": [
+     "Longsword",
+     "Javelin"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "şövalye",
+     "kutsal",
+     "ışık",
+     "kılıç",
+     "kalkan",
+     "koruyucu",
+     "şifa"
+    ],
+    "en": [
+     "knight",
+     "holy",
+     "light",
+     "sword",
+     "shield",
+     "protector",
+     "healing"
+    ]
+   }
+  },
+  {
+   "id": "surgun-prens",
+   "baslik": {
+    "tr": "Sürgün Prens",
+    "en": "Exiled Prince"
+   },
+   "tanitim": {
+    "tr": "Tahtını yitirdi, sözünü yitirmedi: yeminiyle dostlarını ayakta tutar.",
+    "en": "Lost a throne but never broke a vow: a holy oath keeps companions standing."
+   },
+   "zorluk": "orta",
+   "tur": "human",
+   "soy": "outwall",
+   "surgun": "tenhausser",
+   "sinif": "paladin",
+   "altSinif": "oath-of-devotion",
+   "cinsiyet": "erkek",
+   "gecmis": "soylu",
+   "donanim": {
+    "zirh": "Chain Mail",
+    "kalkan": true,
+    "silahlar": [
+     "Longsword",
+     "Javelin"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "prens",
+     "sürgün",
+     "taç",
+     "soylu",
+     "kral",
+     "kılıç",
+     "kalkan",
+     "yemin",
+     "şövalye"
+    ],
+    "en": [
+     "prince",
+     "exile",
+     "crown",
+     "noble",
+     "king",
+     "sword",
+     "shield",
+     "oath",
+     "knight"
+    ]
+   }
+  },
+  {
+   "id": "sessiz-okcu",
+   "baslik": {
+    "tr": "Sessiz Okçu",
+    "en": "Silent Archer"
+   },
+   "tanitim": {
+    "tr": "Uzaktan, görülmeden vurur; ilk oku her zaman en ağırıdır.",
+    "en": "Strikes from afar and unseen, and the first arrow always hits hardest."
+   },
+   "zorluk": "kolay",
+   "tur": "elf",
+   "soy": "wood-elf",
+   "sinif": "ranger",
+   "altSinif": "izci",
+   "cinsiyet": "kadin",
+   "gecmis": "avci-izci",
+   "donanim": {
+    "zirh": "Studded Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Longbow",
+     "Shortsword"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "okçu",
+     "ok",
+     "yay",
+     "orman",
+     "gizli",
+     "gizlenme",
+     "sessiz",
+     "pusu",
+     "izci"
+    ],
+    "en": [
+     "archer",
+     "arrow",
+     "bow",
+     "forest",
+     "stealth",
+     "hidden",
+     "silent",
+     "ambush",
+     "scout"
+    ]
+   }
+  },
+  {
+   "id": "canavar-avcisi",
+   "baslik": {
+    "tr": "Canavar Avcısı",
+    "en": "Monster Hunter"
+   },
+   "tanitim": {
+    "tr": "İz sürer, zayıf yeri bulur, ağır arbaletiyle canavarı yere serer.",
+    "en": "Tracks the beast, finds the weak spot and drops it with a heavy crossbow."
+   },
+   "zorluk": "orta",
+   "tur": "goliath",
+   "soy": "hill",
+   "sinif": "ranger",
+   "altSinif": "avare",
+   "cinsiyet": "erkek",
+   "gecmis": "avci-izci",
+   "donanim": {
+    "zirh": "Chain Shirt",
+    "kalkan": false,
+    "silahlar": [
+     "Heavy crossbow",
+     "Morningstar"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "avcı",
+     "canavar",
+     "iz sürücü",
+     "arbalet",
+     "okçu",
+     "topuz",
+     "ödül avcısı"
+    ],
+    "en": [
+     "hunter",
+     "monster",
+     "tracker",
+     "crossbow",
+     "archer",
+     "morningstar",
+     "bounty hunter"
+    ]
+   }
+  },
+  {
+   "id": "golge-suikastci",
+   "baslik": {
+    "tr": "Gölge Suikastçı",
+    "en": "Shadow Assassin"
+   },
+   "tanitim": {
+    "tr": "Zihniyle bıçaklar yaratır, gölgeden çıkıp en zayıf yere saplar.",
+    "en": "Shapes blades out of thought and plants them where it hurts most."
+   },
+   "zorluk": "orta",
+   "tur": "tiefling",
+   "soy": "chthonic",
+   "sinif": "rogue",
+   "altSinif": "psisik-hancerler-kirpi",
+   "cinsiyet": "kadin",
+   "gecmis": "criminal",
+   "donanim": {
+    "zirh": "Studded Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Shortsword",
+     "Dagger"
+    ],
+    "yanEl": "Dagger"
+   },
+   "etiketler": {
+    "tr": [
+     "gizli",
+     "gizlenme",
+     "gölge",
+     "suikastçı",
+     "hançer",
+     "bıçak",
+     "zihin",
+     "hırsız"
+    ],
+    "en": [
+     "stealth",
+     "hidden",
+     "sneaky",
+     "shadow",
+     "assassin",
+     "dagger",
+     "knife",
+     "mind",
+     "thief"
+    ]
+   }
+  },
+  {
+   "id": "korsan-kaptan",
+   "baslik": {
+    "tr": "Korsan Kaptan",
+    "en": "Pirate Captain"
+   },
+   "tanitim": {
+    "tr": "Haritası, palası ve bir planı var; mürettebatına doğru anı gösterir.",
+    "en": "Has a map, a cutlass and a plan, and shows the crew exactly when to strike."
+   },
+   "zorluk": "kolay",
+   "tur": "human",
+   "soy": "khadyrga",
+   "sinif": "rogue",
+   "altSinif": "taktisyen",
+   "cinsiyet": "kadin",
+   "gecmis": "akhalat-korsani",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Scimitar",
+     "Shortsword",
+     "Hand crossbow"
+    ],
+    "yanEl": "Shortsword"
+   },
+   "etiketler": {
+    "tr": [
+     "korsan",
+     "kaptan",
+     "deniz",
+     "gemi",
+     "pala",
+     "harita",
+     "hazine",
+     "hırsız",
+     "kılıç"
+    ],
+    "en": [
+     "pirate",
+     "captain",
+     "sea",
+     "ship",
+     "cutlass",
+     "scimitar",
+     "map",
+     "treasure",
+     "thief",
+     "sword"
+    ]
+   }
+  },
+  {
+   "id": "ejderha-kanli",
+   "baslik": {
+    "tr": "Ejderha Kanlı",
+    "en": "Dragon-Blooded"
+   },
+   "tanitim": {
+    "tr": "Damarında ejderha kanı akar: ateş püskürtür, avucundan alev fırlatır.",
+    "en": "Dragon blood runs hot: breathes fire and hurls flame."
+   },
+   "zorluk": "kolay",
+   "tur": "dragonborn",
+   "soy": "red",
+   "sinif": "sorcerer",
+   "altSinif": "draconic-sorcery",
+   "cinsiyet": "erkek",
+   "gecmis": "acolyte",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "ejderha",
+     "ateş",
+     "alev",
+     "nefes",
+     "büyücü",
+     "kan",
+     "pul"
+    ],
+    "en": [
+     "dragon",
+     "fire",
+     "flame",
+     "breath",
+     "sorcerer",
+     "blood",
+     "scales"
+    ]
+   }
+  },
+  {
+   "id": "yildirim-avuclu",
+   "baslik": {
+    "tr": "Yıldırım Avuçlu",
+    "en": "Lightning-Handed"
+   },
+   "tanitim": {
+    "tr": "Küçük ama gürültülü: rüzgârla kayar, avucundaki şimşeği salar.",
+    "en": "Small but loud: rides the wind and lets lightning loose from bare palms."
+   },
+   "zorluk": "orta",
+   "tur": "gnome",
+   "soy": "rock-gnome",
+   "sinif": "sorcerer",
+   "altSinif": "paratoner",
+   "cinsiyet": "kadin",
+   "gecmis": "yetim",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "şimşek",
+     "yıldırım",
+     "fırtına",
+     "rüzgâr",
+     "elektrik",
+     "büyücü"
+    ],
+    "en": [
+     "lightning",
+     "thunder",
+     "storm",
+     "wind",
+     "electric",
+     "sorcerer"
+    ]
+   }
+  },
+  {
+   "id": "karanlik-anlasma",
+   "baslik": {
+    "tr": "Karanlık Anlaşma",
+    "en": "Dark Bargain"
+   },
+   "tanitim": {
+    "tr": "Gücünü karanlık bir efendiden ödünç aldı; her düşen düşman ona can verir.",
+    "en": "Borrowed power from a dark patron, and every fallen foe feeds new life."
+   },
+   "zorluk": "kolay",
+   "tur": "tiefling",
+   "soy": "infernal",
+   "sinif": "warlock",
+   "altSinif": "fiend-patron",
+   "cinsiyet": "erkek",
+   "gecmis": "tuccar",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "karanlık",
+     "anlaşma",
+     "zebani",
+     "lanet",
+     "ateş",
+     "büyücü",
+     "boynuz"
+    ],
+    "en": [
+     "dark",
+     "bargain",
+     "pact",
+     "fiend",
+     "curse",
+     "fire",
+     "warlock",
+     "horns"
+    ]
+   }
+  },
+  {
+   "id": "derinlerin-sesi",
+   "baslik": {
+    "tr": "Derinlerin Sesi",
+    "en": "Voice of the Deep"
+   },
+   "tanitim": {
+    "tr": "Denizin dibinden çağırdığı dokunaçla düşmanı yavaşlatır, dostunu korur.",
+    "en": "Calls a tentacle from the sea floor to slow foes and guard friends."
+   },
+   "zorluk": "orta",
+   "tur": "human",
+   "soy": "pure-city",
+   "sinif": "warlock",
+   "altSinif": "kraken",
+   "cinsiyet": "kadin",
+   "gecmis": "yetim",
+   "donanim": {
+    "zirh": "Leather Armor",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "deniz",
+     "dokunaç",
+     "soğuk",
+     "su",
+     "derin",
+     "büyücü",
+     "lanet"
+    ],
+    "en": [
+     "sea",
+     "tentacle",
+     "cold",
+     "water",
+     "deep",
+     "warlock",
+     "curse"
+    ]
+   }
+  },
+  {
+   "id": "yasli-bilge",
+   "baslik": {
+    "tr": "Yaşlı Bilge",
+    "en": "Old Sage"
+   },
+   "tanitim": {
+    "tr": "Olacakları önceden görür; kritik anda zarı şansa bırakmaz.",
+    "en": "Sees what is coming and never leaves the crucial roll to fate."
+   },
+   "zorluk": "orta",
+   "tur": "dwarf",
+   "soy": "knoll",
+   "sinif": "wizard",
+   "altSinif": "kehanet-ogretisi",
+   "cinsiyet": "erkek",
+   "gecmis": "sage",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Quarterstaff"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "büyücü",
+     "bilge",
+     "yaşlı",
+     "sakallı",
+     "kitap",
+     "asa",
+     "kahin",
+     "kader"
+    ],
+    "en": [
+     "wizard",
+     "sage",
+     "old",
+     "bearded",
+     "book",
+     "staff",
+     "seer",
+     "fate"
+    ]
+   }
+  },
+  {
+   "id": "ezgili-hancer",
+   "baslik": {
+    "tr": "Ezgili Hançer",
+    "en": "Singing Blade"
+   },
+   "tanitim": {
+    "tr": "Büyüyü hançerine mırıldanır: hem dans eder gibi dövüşür hem büyü yapar.",
+    "en": "Hums magic into the blade, fighting like a dancer and casting all the while."
+   },
+   "zorluk": "orta",
+   "tur": "elf",
+   "soy": "high-elf",
+   "sinif": "wizard",
+   "altSinif": "kilic-sarkisi-ogretisi",
+   "cinsiyet": "kadin",
+   "gecmis": "soylu",
+   "donanim": {
+    "zirh": "Zırhsız",
+    "kalkan": false,
+    "silahlar": [
+     "Dagger",
+     "Light crossbow"
+    ]
+   },
+   "etiketler": {
+    "tr": [
+     "büyücü",
+     "hançer",
+     "bıçak",
+     "dans",
+     "ezgi",
+     "şarkı",
+     "düello",
+     "zarif"
+    ],
+    "en": [
+     "wizard",
+     "dagger",
+     "blade",
+     "dance",
+     "melody",
+     "song",
+     "duel",
+     "graceful"
+    ]
+   }
+  }
+ ]
+}

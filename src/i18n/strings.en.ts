@@ -859,6 +859,9 @@ export const en: Strings = {
     },
   },
   builder: {
+    sablon: { dugme: 'Start from a ready-made character', baslik: 'Ready-made characters', aciklama: 'Pick one: the character arrives ready to save. You can still change the name, level and every step.',
+      ara: 'Search ready-made characters', araOrnek: 'Search: dwarf, axe, stealth, archer…', sayi: (n: number) => (n === 1 ? '1 character' : `${n} characters`), yok: 'No exact match. The three closest:', sifirdan: 'Create from scratch',
+      hazir: 'Your character is ready. Change the name and level, then save or customize in detail.', zorluk: { kolay: 'Easy', orta: 'Medium' } },
     editing: (name: string) => `Editing ${name}`, newTitle: 'New character',
     limitNote: (max: number) => `At most ${max} characters join a party.`,
     identity: 'Identity', name: 'Name', level: 'Level', avatar: 'Look', male: 'Male', female: 'Female',

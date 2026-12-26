@@ -4,6 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
+import { fold } from '../ui/fold';
 import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, loadDescriptions, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import { lineageName } from '../rules/lineage';
 import type { BuyusuzSilah, FazBlock, Item, Lineage, Monster, Spell, SubclassDef, Weapon } from '../data';
@@ -301,8 +302,7 @@ async function loadKatalogExtras(): Promise<Pick<DexExtras, 'legendary' | 'abili
   };
 }
 
-/** Türkçe aksan ve büyük/küçük harf duyarsız arama anahtarı. */
-export const fold = (s: string): string => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+export { fold };
 
 /** Gösterilecek açıklama: EN arayüzde `en` yoksa Türkçe metin + "yalnız Türkçe" notu. */
 export function shownText(d: DexText | undefined, lang: Lang): { text: string; trOnly: boolean } | null {

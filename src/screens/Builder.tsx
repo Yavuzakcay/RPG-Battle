@@ -82,6 +82,8 @@ import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTie
 
 // Kuyruk KQ4 CK1: karakter kâğıdı tembel parça.
 const SheetOverlay = lazy(() => import('./sheet/SheetOverlay'));
+// Görev KARAKTER-SABLON: hazır karakter şablonları (veri ve ekran) tembel parça.
+const Sablonlar = lazy(() => import('./builder/Sablonlar'));
 
 /** SD3: ilk sırada görünen tür ve sınıf kartları (kalanı "Diğer" altında; `data/onerilen-baslangic.json`). */
 const RACE_FEATURED = onerilen.ozelTurler;
@@ -219,6 +221,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const [stepId, setStepId] = useState<BuilderStep>(props.taslak?.adim ?? props.step ?? 'character');
   // ARAYUZ-SADE-2 (kullanıcı kararı 2026-11-29): yeni karakter Hızlı kur tek ekranıyla açılır; "Ayrıntılı düzenle" sihirbaza geçer.
   const [quick, setQuick] = useState(() => props.taslak?.hizli ?? (!!props.suggest && !props.step && !props.choices));
+  // Görev KARAKTER-SABLON: Hızlı kurdan açılan şablon ekranı.
+  const [sablonlar, setSablonlar] = useState(false);
   const taslakRef = useRef<BuilderTaslak>({ c, adim: stepId, hizli: quick });
   useEffect(() => { taslakRef.current = { c, adim: stepId, hizli: quick }; });
   useEffect(() => kurtarmaKaynagi('taslak', () => ({ taslak: taslakRef.current })), []);
@@ -244,6 +248,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   // Görev DOKUNMA: geri tuşu bir önceki adıma döner; ilk adımdan Hızlı kura, oradan (ya da doğrudan sihirbazdan) çıkışa.
   useGeri(true, () => {
     if (missingOpen) setMissingOpen(false);
+    else if (sablonlar) setSablonlar(false);
     else if (!quick && index > 0) go(steps[index - 1]!);
     else if (!quick && props.suggest && !props.step && !props.choices) setQuick(true);
     else cik();
@@ -281,12 +286,20 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     </ul>
   );
 
+  if (quick && sablonlar) {
+    return (
+      <Suspense fallback={<div className="menu-screen"><p className="mute" role="status">{L.common.loading}</p></div>}>
+        <Sablonlar takenNames={props.takenNames} onClose={() => setSablonlar(false)} onPick={(f) => { setC(f); setSaveHint(false); setSablonlar(false); }} />
+      </Suspense>
+    );
+  }
   if (quick) {
+    const hazir = seviyeSecilir(s);
     return (
       <>
-      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onCancel={cik}
+      <QuickBuild title={W.quickTitle} intro={hazir ? T.sablon.hazir : W.quickIntro} onTemplates={() => setSablonlar(true)} onCancel={cik}
         preview={<TokenPreview sheet={s} size={160} className="quick-preview" />}
-        identity={<QuickIdentity c={c} set={set} />}
+        identity={<QuickIdentity c={c} set={set} setLevel={hazir ? (n) => setC((x) => withLevel(x, n, true)) : undefined} />}
         races={<div className="card-grid race-grid">{races.map((r) => (
           <button key={r.id} className={`pick-card race-card-small${r.id === s.raceId ? ' on' : ''}`} aria-pressed={r.id === s.raceId} onClick={() => set(racePatch(r, s))}><b>{r.name}</b></button>
         ))}</div>}
@@ -533,13 +546,54 @@ function chooseClass(setC: StepProps['setC'], id: string, suggest?: boolean, tak
   });
 }
 
-/** ARAYUZ-SADE-2: Hızlı kurun kimlik satırı (ad ve görünüm; seviye 1, ayrıntılı düzenlemede değişir). */
-function QuickIdentity({ c, set }: { c: SavedCharacter; set: StepProps['set'] }) {
+/** Görev KARAKTER-SABLON: Hızlı kurda seviye yalnız hazır karakterde (alt sınıfı seçili ya da seviyesi yükselmiş) sorulur. */
+const seviyeSecilir = (s: CharacterSheet): boolean => !!s.subclassId || s.level > 1;
+
+/** Seviye değişimi (sihirbaz ve Hızlı kur ortak); `suggest`: dokunulmamış öneriler yeni seviyeye göre yenilenir. */
+export function withLevel(x: SavedCharacter, level: number, suggest?: boolean): SavedCharacter {
+  const nextKit = classKit(x.sheet.classId, level, x.sheet.subclassId);
+  const next: SavedCharacter = {
+    ...x,
+    // Seviye düşünce ek sınıf becerisi (Primal Knowledge) de düşer.
+    classSkills: x.classSkills.slice(0, getClass(x.sheet.classId).skillChoices.count + nextKit.extraClassSkills),
+    sheet: {
+      ...x.sheet, level,
+      // Görev K6: seviye düşünce fazla büyüler ayıklanmaz; Özet'te eksik olarak görünür.
+      // Görev OLUSTURUCU-YUVA-HATASI: yuvası kalmayan seviye seçimleri `afterStep`'te iner, seviye geri çıkınca döner.
+      expertise: (x.sheet.expertise ?? []).slice(0, nextKit.expertise),
+      weaponMasteries: (x.sheet.weaponMasteries ?? []).slice(0, nextKit.weaponMastery?.count ?? 0),
+    },
+  };
+  // SD3: dokunulmamış öneriler (büyüler, yetenek artışı) yeni seviyeye göre yenilenir.
+  return suggest ? reSuggestAfterLevel(x, next) : next;
+}
+
+/** Seviye seçimi (sihirbazın kimlik bölümü ve Hızlı kur). */
+function LevelSelect({ s, setLevel }: { s: CharacterSheet; setLevel: (level: number) => void }) {
+  const T = t().builder;
+  return (
+    <label>{T.level}
+      <select value={s.level} onChange={(e: { target: { value: string } }) => setLevel(Number(e.target.value))}>
+        {/* 2026-11-19: seviye sınırı her yerde 1–20 (Üst seviye anahtarı kalktı). ARAYUZ-SADE-8 (S10): iki grup, 1–5 ve 6–20; ikinci
+            grubun "(deneysel)" eki yalnız veri bu sınıf/alt sınıfta deneysel seviye gösterdiğinde (uyarı satırıyla aynı kaynak). */}
+        {((top: number, exp: boolean) => [[1, EXPERIMENTAL_FROM - 1], [EXPERIMENTAL_FROM, top]].map(([a = 1, b = 1], gi) => (
+          <optgroup key={gi} label={gi === 0 ? T.wiz.levelRange(a, b) : T.wiz.levelRangeHigh(a, b, exp)}>
+            {Array.from({ length: b - a + 1 }, (_, i) => <option key={a + i} value={a + i}>{a + i}</option>)}
+          </optgroup>
+        )))(Math.max(LEVEL_CAP, s.level), experimentalFrom(s.classId, s.subclassId) <= Math.max(LEVEL_CAP, s.level))}
+      </select>
+    </label>
+  );
+}
+
+/** ARAYUZ-SADE-2: Hızlı kurun kimlik satırı (ad ve görünüm; seviye 1, ayrıntılı düzenlemede ya da hazır karakterde burada değişir). */
+function QuickIdentity({ c, set, setLevel }: { c: SavedCharacter; set: StepProps['set']; setLevel?: ((level: number) => void) | undefined }) {
   const T = t().builder;
   const s = c.sheet;
   return (
     <div className="form-row wiz-identity">
       <label>{T.name} <input value={s.name} maxLength={40} onChange={(e: { target: { value: string } }) => set({ name: e.target.value })} /></label>
+      {setLevel && <LevelSelect s={s} setLevel={setLevel} />}
       <span className="seg" role="radiogroup" aria-label={T.avatar}>
         {(['erkek', 'kadin'] as const).map((g) => (
           <button key={g} role="radio" aria-checked={(s.gender ?? 'erkek') === g} className={(s.gender ?? 'erkek') === g ? 'on' : ''}
@@ -600,38 +654,12 @@ function IdentityStep({ c, setC, set, suggest }: StepProps) {
     set({ gender: g, ...(r ? { subclassId: r.to } : {}) });
     setGenderNote(r ? T.genderSubclass(subName(r.from), r.to ? subName(r.to) : null) : null);
   };
-  const setLevel = (level: number) => setC((x) => {
-    const nextKit = classKit(x.sheet.classId, level, x.sheet.subclassId);
-    const next: SavedCharacter = {
-      ...x,
-      // Seviye düşünce ek sınıf becerisi (Primal Knowledge) de düşer.
-      classSkills: x.classSkills.slice(0, getClass(x.sheet.classId).skillChoices.count + nextKit.extraClassSkills),
-      sheet: {
-        ...x.sheet, level,
-        // Görev K6: seviye düşünce fazla büyüler ayıklanmaz; Özet'te eksik olarak görünür.
-        // Görev OLUSTURUCU-YUVA-HATASI: yuvası kalmayan seviye seçimleri `afterStep`'te iner, seviye geri çıkınca döner.
-        expertise: (x.sheet.expertise ?? []).slice(0, nextKit.expertise),
-        weaponMasteries: (x.sheet.weaponMasteries ?? []).slice(0, nextKit.weaponMastery?.count ?? 0),
-      },
-    };
-    // SD3: dokunulmamış öneriler (büyüler, yetenek artışı) yeni seviyeye göre yenilenir.
-    return suggest ? reSuggestAfterLevel(x, next) : next;
-  });
+  const setLevel = (level: number) => setC((x) => withLevel(x, level, suggest));
   return (
     <div className="form-row wiz-identity">
       <label>{T.name} <input value={s.name} maxLength={40} onChange={(e: { target: { value: string } }) => set({ name: e.target.value })} /></label>
       {/* Görev MC5: çoklu sınıfta seviye sınıf başına (Sınıflar paneli); burada toplam. */}
-      {isMultiSheet(s) ? <span className="mute">{T.mc.total(s.level)}</span> : <label>{T.level}
-        <select value={s.level} onChange={(e: { target: { value: string } }) => setLevel(Number(e.target.value))}>
-          {/* 2026-11-19: seviye sınırı her yerde 1–20 (Üst seviye anahtarı kalktı). ARAYUZ-SADE-8 (S10): iki grup, 1–5 ve 6–20; ikinci
-              grubun "(deneysel)" eki yalnız veri bu sınıf/alt sınıfta deneysel seviye gösterdiğinde (uyarı satırıyla aynı kaynak). */}
-          {((top: number, exp: boolean) => [[1, EXPERIMENTAL_FROM - 1], [EXPERIMENTAL_FROM, top]].map(([a = 1, b = 1], gi) => (
-            <optgroup key={gi} label={gi === 0 ? T.wiz.levelRange(a, b) : T.wiz.levelRangeHigh(a, b, exp)}>
-              {Array.from({ length: b - a + 1 }, (_, i) => <option key={a + i} value={a + i}>{a + i}</option>)}
-            </optgroup>
-          )))(Math.max(LEVEL_CAP, s.level), experimentalFrom(s.classId, s.subclassId) <= Math.max(LEVEL_CAP, s.level))}
-        </select>
-      </label>}
+      {isMultiSheet(s) ? <span className="mute">{T.mc.total(s.level)}</span> : <LevelSelect s={s} setLevel={setLevel} />}
       <span className="seg" role="radiogroup" aria-label={T.avatar}>
         {(['erkek', 'kadin'] as const).map((g) => (
           <button key={g} role="radio" aria-checked={(s.gender ?? 'erkek') === g} className={(s.gender ?? 'erkek') === g ? 'on' : ''}

@@ -7,7 +7,7 @@
 import type { ReactNode } from 'react';
 import { t } from '../../i18n';
 
-export function QuickBuild(props: { title: string; intro: string; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
+export function QuickBuild(props: { title: string; intro: string; /** Görev KARAKTER-SABLON: "Hazır karakterden başla". */ onTemplates: () => void; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
   classes: ReactNode; summary: ReactNode; problems: ReactNode; actions: ReactNode }) {
   const L = t();
   const W = L.builder.wiz;
@@ -20,6 +20,7 @@ export function QuickBuild(props: { title: string; intro: string; onCancel: () =
           <button className="ghost wiz-cancel" onClick={props.onCancel}>{L.common.cancel}</button>
         </header>
         <section className="panel wiz-card quick-card">
+          <button type="button" className="cta quick-sablon" onClick={props.onTemplates}>{L.builder.sablon.dugme}</button>
           <p className="mute">{props.intro}</p>
           <div className="quick-top">
             {props.preview}
