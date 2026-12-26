@@ -144,7 +144,8 @@ describe('AKIN-YOLDAS', () => {
     for (const c of [ile('wolf'), KADRO]) { const k = kazan(basla(c)); saveAkin(k); expect(loadAkin()).toEqual(k); }
   });
   it('gövdesi haritaya sığmayan Gargantuan o savaşta bekler, savaş yine başlar; öbür yoldaş gelir', () => {
-    const chars = ile('dragon-of-hexonia-a').map((c, i) => (i === 1 ? yoldasEkle(c, 'wolf', 'Kurt') : c));
+    // YOLDAS-SIGMA: Dragon of Hexonia artık küçülerek girer; bekleyen, boyu değişmeyen Gammawyrm.
+    const chars = ile('gammawyrm').map((c, i) => (i === 1 ? yoldasEkle(c, 'wolf', 'Kurt') : c));
     const j = basla(chars).state;
     const s = akinOturumu({ ...j, route: { ...j.route, stops: j.route.stops.map((x, i) => (i ? x : { ...x, harita: { mapId: 'orman-ork-kampi', variantId: 'gunduz' }, enemies: { wolf: 2 } })) } })!.state;
     expect(s.status).toBe('active');

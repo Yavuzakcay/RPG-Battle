@@ -13,7 +13,7 @@ import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, partiSeviyesi, type AkinUzunluk, type 
 import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, referansSeviyesi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
 import { deneme, diriltenler, kazanilan, kosuUzunKalan, savasNo, savasSayisi } from '../journey/kosu';
 import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState, JourneyStop } from '../journey/types';
-import { akinBaslat, akinOturumu, type KosuSecimi } from '../app/akinBattle';
+import { akinBaslat, akinOturumu, yoldasYerleri, type KosuSecimi } from '../app/akinBattle';
 import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
 import { KARISIK, akinDereceleri, dereceAnahtari, malekDerecesi, tabloDereceAnahtari } from '../app/akinDerece';
 import { MALEK, MALEK_SIRA, MALEK_TEKLIF_HARITA } from '../app/malekKosusu';
@@ -23,7 +23,6 @@ import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { ayirAkin, clearAkin, clearAkinSavas, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
-import { gargantuanNoRoom } from '../app/setup';
 import { savedBattleActive } from '../app/saveKey';
 import { yoldasAdi, yoldasCanavari, yoldasGuclu, yoldasKarti } from '../app/yoldas';
 import { monsterAvatar, sheetAvatar } from '../battle/avatar';
@@ -108,7 +107,10 @@ export function AkinScreen(props: {
         ) : !kayit ? (
           <Kurulum characters={props.characters.filter(aktifMi)} {...(props.secim ? { secim: props.secim } : {})} {...(props.onYeni && props.characters.length < MAX_ROSTER ? { onYeni: props.onYeni } : {})} onUpdate={(c) => props.onUpdateCharacters(props.characters.map((x) => (x.id === c.id ? c : x)))} onStart={(party, secim, hazir) => {
             const r = akinKomut(null, akinBaslat(party, secim, yeniTohum()), Math.random, hazir ? { hazir: true } : {});
-            if (r.ok) savasa(r.kayit); else setError(r.error);
+            // Görev YOLDAS-SIGMA: ilk haritaya sığmayan yoldaş varsa savaştan önce partinin ekranı (uyarı üyenin yanında).
+            if (!r.ok) setError(r.error);
+            else if (Object.values(yoldasYerleri(r.kayit.state)).includes('bekler')) yaz(r.kayit);
+            else savasa(r.kayit);
           }} />
         ) : kayit.state.result ? (
           <Sonuc kayit={kayit} characters={props.characters} onAgain={sifirla} onBack={props.onBack} onGive={(itemId, karakterId) => {
@@ -277,6 +279,10 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
   const sonraki = j.route.stops[j.stop + 1];
   const teklif = !!stop?.teklif && !j.stopDone;
   const G = t().goals.mission;
+  // Görev YOLDAS-SIGMA: sıradaki savaşın gerçek kurulumundan (ekran çizildikten sonra); süren savaşta yok.
+  const [yerler, setYerler] = useState<ReturnType<typeof yoldasYerleri>>({});
+  const suruyor = props.kayit.ek.savas === j.stop && !j.stopDone;
+  useEffect(() => { setYerler({}); if (suruyor || !j.party.some((m) => m.yoldas)) return; const z = window.setTimeout(() => setYerler(yoldasYerleri(j)), 0); return () => window.clearTimeout(z); }, [j, suruyor]);
   const gorev = gorevAdi(stop);
   const gorevi = stop && j.stopDone ? j.kosu?.gorevler?.[stop.id] : undefined;
   const sonrakiGorev = gorevAdi(sonraki);
@@ -299,7 +305,7 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
       {j.stopDone && oduller.length > 0 && <Oduller key={j.stop} j={j} oduller={oduller} onPick={(index, memberId, yoldas) => props.run({ type: 'pick_prize', index, ...(memberId ? { memberId } : {}), ...(yoldas ? { yoldas } : {}) })} />}
       <section className="panel">
         <h2>{A.partyTitle}</h2>
-        <div className="akin-parti">{j.party.map((m) => <Uye key={m.id} j={j} m={m} run={props.run} />)}</div>
+        <div className="akin-parti">{j.party.map((m) => <Uye key={m.id} j={j} m={m} yer={yerler[m.id]} run={props.run} />)}</div>
         {j.stopDone && !malek && (
           <div className="akin-dinlen">
             <button type="button" disabled={!shortRestsLeft(j)} onClick={() => props.run({ type: 'short_rest', dice: autoShortRestDice(j) })}>{A.shortRest(shortRestsLeft(j) ?? 0)}</button>
@@ -417,7 +423,7 @@ function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (ind
   );
 }
 
-function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand) => AkinKayit | null }) {
+function Uye(props: { j: JourneyState; m: JourneyMember; /** Yoldaşının sıradaki savaştaki yeri. */ yer?: YoldasYeri; run: (c: JourneyCommand) => AkinKayit | null }) {
   const A = t().akin;
   const { j, m } = props;
   const [acik, setAcik] = useState(false);
@@ -436,7 +442,7 @@ function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand
         {olu && j.stopDone && diriltenler(j.party).map((d) => (
           <button key={`${d.casterId}${d.spell}`} type="button" className="akin-kucuk" data-testid="akin-dirilt" onClick={() => props.run({ type: 'revive_spell', casterId: d.casterId, memberId: m.id, spell: d.spell })}>{A.revive(d.name, d.spell, d.slot)}</button>
         ))}
-        {m.yoldas && <UyeYoldasi y={m.yoldas} sahipsiz={olu || m.status.hp <= 0} harita={(j.stopDone ? j.route.stops[j.stop + 1] : currentStop(j))?.harita} />}
+        {m.yoldas && <UyeYoldasi y={m.yoldas} sahipsiz={olu || m.status.hp <= 0} yer={props.yer} />}
         {/* Görev KUSANMA PR 2: savaş arasında kuşan / çıkar (savaş sürerken yalnız bakılır). */}
         <details className="akin-kusanma" data-testid="akin-kusanma" onToggle={(e: { currentTarget: { open: boolean } }) => setAcik(e.currentTarget.open)}>
           <summary>{t().builder.wiz.gearFold}</summary>
@@ -448,7 +454,8 @@ function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand
 }
 
 /** Üyenin yoldaşı: jeton, ad, can; ölü ya da bekliyor (sahibi savaşamıyor, gövdesi sıradaki haritaya sığmıyor). */
-function UyeYoldasi({ y, sahipsiz, harita }: { y: NonNullable<JourneyMember['yoldas']>; sahipsiz: boolean; harita?: JourneyStop['harita'] }) {
+type YoldasYeri = ReturnType<typeof yoldasYerleri>[string];
+function UyeYoldasi({ y, sahipsiz, yer }: { y: NonNullable<JourneyMember['yoldas']>; sahipsiz: boolean; yer?: YoldasYeri }) {
   const A = t().akin, m0 = yoldasCanavari(y);
   if (!m0) return null;
   const m = yoldasKarti(m0), hp = Math.min(m.hp, y.hp ?? m.hp);
@@ -458,7 +465,8 @@ function UyeYoldasi({ y, sahipsiz, harita }: { y: NonNullable<JourneyMember['yol
       <div>
         <strong>{yoldasAdi(y)}</strong>
         <div className="akin-can" role="img" aria-label={y.olu ? A.dead : A.hp(hp, m.hp)}><span style={{ width: `${y.olu ? 0 : Math.round((100 * hp) / Math.max(1, m.hp))}%` }} /></div>
-        <small>{y.olu ? A.dead : [A.hp(hp, m.hp), y.bitkinlik ? t().yoldas.bitkinlik(y.bitkinlik) : '', y.kaynak ? t().yoldas.hak : '', sahipsiz ? A.companionWaits : gargantuanNoRoom(harita?.mapId, harita?.variantId, [{ monster: m }], true) ? A.companionNoRoom(haritaAdi(harita?.mapId)) : ''].filter(Boolean).join(' · ')}</small>
+        <small>{y.olu ? A.dead : [A.hp(hp, m.hp), y.bitkinlik ? t().yoldas.bitkinlik(y.bitkinlik) : '', y.kaynak ? t().yoldas.hak : '', sahipsiz ? A.companionWaits : yer && yer !== 'bekler' ? A.companionTight(t().atolyeUi.sizes[yer] ?? yer) : ''].filter(Boolean).join(' · ')}</small>
+        {!y.olu && !sahipsiz && yer === 'bekler' && <small className="warn yoldas-uyari" role="status" data-testid="akin-yoldas-bekler">⚠ {A.companionNoRoom(yoldasAdi(y))}</small>}
       </div>
     </div>
   );

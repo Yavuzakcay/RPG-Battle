@@ -6,7 +6,7 @@
 import yoldasData from '../../data/yoldas.json';
 import { combatantFromMonster, type Combatant } from '../battle';
 import { gemTam3Monster } from '../battle/gemTam3Core';
-import { allyOnlyMonster } from '../battle/katalog109Data';
+import { allyOnlyMonster, k109Abilities } from '../battle/katalog109Data';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { creatureTypeAt } from '../battle/srdD1';
 import { getMonster, gizliIkizler, isFusionMonster, katalogMonsters, monsters, type Monster } from '../data';
@@ -52,5 +52,8 @@ export function yoldasSavascisi(ch: Sahip, id: string): Combatant | undefined {
   return { ...c, side: 'party', ownerId: ch.id, hp: Math.max(1, Math.min(c.maxHp, g.y.hp ?? c.maxHp)), ...(g.y.bitkinlik ? { exhaustion: g.y.bitkinlik } : {}),
     yoldas: { no: g.y.no, ...(g.y.kaynak ? { kaynak: g.y.kaynak } : {}) } };
 }
+/** Dar haritada ne olur: Gargantuan yoldaş sığmayabilir; Size Shift'i olan (`resize`) küçülerek girer; öbürleri null. */
+export const darHarita = (m: Pick<Monster, 'id' | 'size'>): 'sigmaz' | 'kuculur' | null =>
+  (m.size !== 'G' ? null : k109Abilities({ kuralSurumu: CURRENT_RULES }, m.id, [] as Array<{ id: string; kind?: string }>).some((a) => a.kind === 'resize') ? 'kuculur' : 'sigmaz');
 /** Güçlü yoldaş: CR'si sahibinin seviyesinin `uyariCrOrani` katını aşıyor (yalnız Game Master'a uyarı). */
 export const yoldasGuclu = (m: Pick<Monster, 'cr'>, seviye: number): boolean => crNumber(m.cr) > seviye * yoldasData.uyariCrOrani;
