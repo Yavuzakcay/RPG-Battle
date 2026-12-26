@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEX-TAKIM E: üç ikonun kesimi (2026-12-26; yalnız görsel, sürümler aynı)
+
+- **nine-lives-stealer:** kılıcın üstündeki tırpan ucu silindi, mor parıltı sürüyor. Parça komşu hücreden taşmamış, ham sayfada bu hücrenin içine çizilmişti; kullanıcı kararıyla silindi. Yeni öğe alanı `kopya` (`data/esya-ikon-sayfalar.json`): çokgenin içi sayfanın kaydırılmış yerinden dolar.
+- **dawnmender-circlet:** arkadaki parıltı lekesi silindi, taç ve taş aynı. Yeni öğe alanı `pariltiSil` (`data/katalog-ikon-sayfalar.json`).
+- **silent-needle-blowgun:** değişmedi. Gri şerit komşudan kopuk ve bu hücrenin içinde, çizimin parçası.
+- Düzeltmeler kesim verisinde olduğundan yeniden kesimde geri gelmez. Aynı sayfalardaki öteki ikonların dosyaları değişmedi.
+
 ## HEX-TAKIM D: kullanamayacağın silahı seçemezsin (2026-12-26; yalnız seçim ve gösterim, sürümler aynı)
 
 - **Tek kapı:** `takmaEngeli` (`src/rules/takmaKosulu.ts`) artık 12 silah ailesinin sınıf kilidini ve pakt kılıcının Pact of the Blade koşulunu da denetler. Oluşturucu, Akın ödülü, çantadan kuşanma (panel ve `equip_item`) ve kazanılan eşya aynı kapıdan geçer. Çoklu sınıfta sınıflardan biri yeter. Oda'da ayrı bir eşya verme yolu yok: Game Master oda kopyasını aynı oluşturucuda düzenler.

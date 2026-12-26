@@ -1064,6 +1064,7 @@
     {
      "id": "dawnmender-circlet",
      "ad": "Dawnmender Circlet",
+     "pariltiSil": true,
      "gorunum": "Healer's circlet wrapped in gold wire with a pale warm sunrise-orange gem at the front."
     },
     {

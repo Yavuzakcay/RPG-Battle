@@ -92,7 +92,17 @@
     },
     {
      "id": "nine-lives-stealer",
-     "ad": "Nine Lives Stealer"
+     "ad": "Nine Lives Stealer",
+     "kopya": [
+      {
+       "alan": [[1829, 179], [1872, 136], [1754, 18], [1711, 61]],
+       "kaydir": [-60, 60]
+      },
+      {
+       "alan": [[1872, 136], [1917, 91], [1813, -13], [1768, 32]],
+       "kaydir": [-100, 100]
+      }
+     ]
     },
     {
      "id": "oathbow",
