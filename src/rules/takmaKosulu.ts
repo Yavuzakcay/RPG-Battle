@@ -13,6 +13,7 @@ import { CELESTIAL } from './celestialData';
 import { classKit } from './classFeatures';
 import { lineageSpells } from './lineage';
 import { classesOf } from './mcHook';
+import { findSubclass } from './subclasses';
 import { activeItemNames, classLockMet, type CharacterSheet } from './stats';
 
 /** `sinif`: sınıflardan biri; `buyu`: Spellcasting / Pact Magic özelliği ya da (SRD Spellcaster) herhangi bir büyü; `tur`: tür ya da o eşyaya uyumlu. */
@@ -21,7 +22,7 @@ export const TAKMA_KOSULLARI = data.esyalar as Record<string, Kosul>;
 
 /** Koşul karşılanmıyorsa nedeni (metin arayüzde: `wiz.takma`). */
 export type TakmaEngeli =
-  | { neden: 'sinif'; siniflar: string[] }
+  | { neden: 'sinif'; siniflar: string[]; /** Sınıfın yalnız bu alt sınıfları (aynı sıra). */ altSiniflar?: Array<Array<{ tr: string; en: string }> | null> }
   | { neden: 'pakt' }
   | { neden: 'ozellik' }
   | { neden: 'yapan' }
@@ -38,19 +39,22 @@ function buyuYapan(s: CharacterSheet): boolean {
     || classesOf(s).some((e) => classKit(e.classId, e.level, e.subclassId, s.featureChoices).alwaysPrepared.length > 0);
 }
 
-type KilitliEsya = Pick<Item, 'id' | 'uyumSinif' | 'uyumKosul'>;
+type KilitliEsya = Pick<Item, 'id' | 'uyumSinif' | 'uyumAltSinif' | 'uyumKosul'>;
 const sinifAdlari = (ids: readonly string[]): string[] => ids.map((id) => getClass(id).name);
+const aileKilidi = (it: KilitliEsya): Extract<TakmaEngeli, { neden: 'sinif' }> => ({ neden: 'sinif', siniflar: sinifAdlari(it.uyumSinif ?? []),
+  ...(it.uyumAltSinif ? { altSiniflar: (it.uyumSinif ?? []).map((id) => it.uyumAltSinif?.[id]?.map((a) => findSubclass(id, a)?.name ?? { tr: a, en: a }) ?? null) } : {}) });
 
 /** Sınıf silahı ailesinin kilidi (pakt kılıcında ayrıca Pact of the Blade); kilitsiz ya da kilidi açık eşyada null. */
 export function sinifKilidi(s: CharacterSheet, it: KilitliEsya): TakmaEngeli | null {
   if (classLockMet(it, s)) return null;
-  return classLockMet({ ...it, uyumKosul: undefined }, s) ? { neden: 'pakt' } : { neden: 'sinif', siniflar: sinifAdlari(it.uyumSinif ?? []) };
+  return classLockMet({ ...it, uyumKosul: undefined }, s) ? { neden: 'pakt' } : aileKilidi(it);
 }
 
 /** Eşya kimin için (kart satırı): kilidi ya da koşulu; koşulsuz eşyada null. */
 export function takmaKapsami(it: KilitliEsya): TakmaEngeli | null {
   if (it.uyumKosul === 'pact-of-the-blade') return { neden: 'pakt' };
-  const k: Kosul | undefined = it.uyumSinif?.length ? { sinif: it.uyumSinif } : TAKMA_KOSULLARI[it.id];
+  if (it.uyumSinif?.length) return aileKilidi(it);
+  const k: Kosul | undefined = TAKMA_KOSULLARI[it.id];
   if (!k) return null;
   return k.sinif ? { neden: 'sinif', siniflar: sinifAdlari(k.sinif) } : k.buyu ? { neden: k.buyu } : turKosulu(k);
 }

@@ -16,7 +16,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
 import { esyaSil, girdiAdi, kusan, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
-import { acikAltSiniflar, kalkanlari, oneriEsyalari, sinifKalkani, sinifKalkaniOnerisi, sinifSilahiMi, sinifSilahi, sinifSilahiOnerisi, sinifSilahiSigar, sinifSilahlari, yadigarDonanimi } from '../rules/altSinifEsya';
+import { acikAltSiniflar, gucluYetenek, kalkanlari, kolKalkani, kolKalkaniMi, oneriEsyalari, sinifKalkani, sinifKalkaniMi, sinifKalkaniOnerisi, sinifSilahiMi, sinifSilahi, sinifSilahiOnerisi, sinifSilahiSigar, sinifSilahlari, yadigarDonanimi } from '../rules/altSinifEsya';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
@@ -60,13 +60,7 @@ const ownLevel = (s: CharacterSheet): number => (isMultiSheet(s) ? classesOf(s).
 function bodyScores(s: CharacterSheet): { str: number; dex: number } {
   try { return bareScores(s); } catch { return s.baseScores; }
 }
-/** STR ve DEX'in yükseği; eşitlikte sınıfın yetenek önceliğinde önce gelen. */
-const strongAbility = (s: CharacterSheet): 'str' | 'dex' => {
-  const x = bodyScores(s);
-  if (x.dex !== x.str) return x.dex > x.str ? 'dex' : 'str';
-  const order = getClass(s.classId).abilityPriority;
-  return order.indexOf('dex') < order.indexOf('str') ? 'dex' : 'str';
-};
+const strongAbility = (s: CharacterSheet): 'str' | 'dex' => gucluYetenek(s) ?? 'str';
 
 /**
  * Sınıfın önerilen başlangıç donanımı (verideki ad armor/weapons listesinde yoksa Zırhsız ve silahsız). Görev ONERI-ROL:
@@ -551,7 +545,7 @@ export function isAutoKit(c: SavedCharacter): boolean {
   return blank || kitKey(gearOf(s)) === kitKey(recommendedKit(s.classId, s, c.buyuluOneri));
 }
 /** Sayfadaki donanım, önerilen donanımla aynı biçimde (karşılaştırma için). */
-const gearOf = (s: CharacterSheet): RecommendedKit => ({ armorName: s.armorName, shield: !!s.shield || kalkanlari(s).length > 0, weapons: s.weapons ?? [], ...((l) => (l.length ? { esya: l.join() } : {}))(sinifSilahlari(s)), ...((l) => (l.length ? { kalkanEsya: l.join() } : {}))(kalkanlari(s)) });
+const gearOf = (s: CharacterSheet): RecommendedKit => ({ armorName: s.armorName, shield: !!s.shield || kalkanlari(s).some(sinifKalkaniMi), weapons: s.weapons ?? [], ...((l) => (l.length ? { esya: l.join() } : {}))(sinifSilahlari(s)), ...((l) => (l.length ? { kalkanEsya: l.join() } : {}))(kalkanlari(s)) });
 const kitKey = (k: RecommendedKit): string => JSON.stringify([k.armorName, !!k.shield, k.weapons.map((w) => w.name).sort(), k.esya ?? null, k.kalkanEsya ?? null]);
 /** Sınıf silahı bütünüyle çıkar; `duz`: yerine aynı türden düz silah kalır. Pact silahı ve yan el yenisini gösterir. */
 function silahDegis(s: CharacterSheet, eski: string, yeni: string | null, duz?: string): CharacterSheet {
@@ -839,12 +833,12 @@ function refitKit(before: SavedCharacter, after: SavedCharacter): SavedCharacter
 function sinifSilahiYenile(before: SavedCharacter, after: SavedCharacter): SavedCharacter {
   const [a, b] = [before.sheet, after.sheet];
   if (!after.buyuluOneri || a.level === b.level) return after;
-  const silahli = silahYenile(after, a, b), eskiK = sinifKalkani(a), s = silahli.sheet;
+  const silahli = silahYenile(after, a, b), s = silahli.sheet, kol = s.itemNames.some(kolKalkaniMi), eskiK = kol ? kolKalkani(a) : sinifKalkani(a);
   if (!eskiK || !s.itemNames.includes(eskiK.name)) return silahli;
-  const yeniK = sinifKalkani(s), ad = yeniK && sinifSilahiSigar(s, yeniK, sinifSilahlari(s)) ? yeniK.name : null;
+  const yeniK = kol ? kolKalkani(s) : sinifKalkani(s), ad = yeniK && sinifSilahiSigar(s, yeniK, sinifSilahlari(s)) ? yeniK.name : null;
   if (ad === eskiK.name) return silahli;
   const x = esyaSil(s, eskiK.name);
-  return { ...silahli, sheet: ad ? kusan(x, ad) : { ...x, shield: true } };
+  return { ...silahli, sheet: ad ? kusan(x, ad) : kol ? x : { ...x, shield: true } };
 }
 function silahYenile(after: SavedCharacter, a: CharacterSheet, b: CharacterSheet): SavedCharacter {
   const eski = sinifSilahi(a);
@@ -862,7 +856,8 @@ export function buyuluOneriSec(c: SavedCharacter, acik: boolean): SavedCharacter
   if (acik) return next;
   const x = sinifSilahi(c.sheet), k = sinifKalkani(c.sheet)?.name;
   const s = x && c.sheet.itemNames.includes(x.it.name) ? silahDegis(c.sheet, x.it.name, null, x.taban.name) : c.sheet;
-  return { ...next, sheet: k && s.itemNames.includes(k) ? { ...esyaSil(s, k), shield: true } : s };
+  const kol = kolKalkani(s)?.name, s1 = kol && s.itemNames.includes(kol) ? esyaSil(s, kol) : s;
+  return { ...next, sheet: k && s1.itemNames.includes(k) ? { ...esyaSil(s1, k), shield: true } : s1 };
 }
 
 /** Zırh ya da puan değişince dokunulmamış büyü önerisi yenilenir (ör. zırh giyilince Mage Armor yerine başkası). */

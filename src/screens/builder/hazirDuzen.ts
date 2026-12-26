@@ -21,7 +21,7 @@ import { attunementCount, maxAttuned, proficientSkills, type CharacterSheet } fr
 import type { Skill } from '../../rules/skills';
 import { findSubclass, subclassForGender } from '../../rules/subclasses';
 import { afterStep, reSuggestAfterSubclass, recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMasteries, withRecommendedAsi, withSpeciesSkills, withSuggestions } from '../builderDefaults';
-import { HAZIRLAR, esyalarAt, esyayiVer, hazirKarakter, type HazirPlan } from './hazir';
+import { silahlarAt, HAZIRLAR, esyalarAt, esyayiVer, hazirKarakter, type HazirPlan } from './hazir';
 
 type Iz = NonNullable<SavedCharacter['hazirIz']>;
 const planOf = (iz: Iz | undefined): HazirPlan | undefined => HAZIRLAR.find((p) => p.id === iz?.id);
@@ -141,7 +141,7 @@ function donat(p: HazirPlan, c: SavedCharacter, once: SavedCharacter, yeni: Save
   const s0 = c.sheet, a = once.sheet, b = yeni.sheet;
   const zirhBenim = s0.armorName !== a.armorName, kalkanBenim = !!s0.shield !== !!a.shield;
   const silah = birlestir('silah'), esya = birlestir('esya');
-  const planSilah = p.silah.filter((n) => silah.includes(n) || !oku(yeni).silah!.includes(n));
+  const planSilah = silahlarAt(p, level).filter((n) => silah.includes(n) || !oku(yeni).silah!.includes(n));
   const { canta: _c, esyaTaban: _t, offHand: _o, ...rest } = s0;
   let s: CharacterSheet = { ...rest, itemNames: [], armorName: zirhBenim ? s0.armorName : b.armorName, shield: kalkanBenim ? s0.shield : b.shield, weapons: planSilah.map((name) => ({ name })), ...(p.yanEl && planSilah.includes(p.yanEl) ? { offHand: p.yanEl } : {}) };
   const benimEsya = ekle.esya!, uyum = (list: string[]) => attunementCount([...list, ...benimEsya.filter((x) => !x.startsWith('canta/'))]);
@@ -210,7 +210,7 @@ const kapali = (p: HazirPlan, g: string | undefined): boolean => { const x = fin
 
 /** ALT-SINIF-ESYA: önceki alt sınıfın önerilen silahı (planda yoksa) yerini yenisininkine bırakır; kalkan yalnız eli boş olana eklenir. */
 function yadigarDegis(p: HazirPlan, once: CharacterSheet, s: CharacterSheet): CharacterSheet {
-  const eski = yadigarDonanimi(once).silahlar.filter((n) => !p.silah.includes(n)), y = yadigarDonanimi(s);
+  const eski = yadigarDonanimi(once).silahlar.filter((n) => !silahlarAt(p, once.level).includes(n)), y = yadigarDonanimi(s);
   const kalan = (s.weapons ?? []).filter((w) => !eski.includes(w.name));
   const out = { ...s, weapons: [...kalan, ...y.silahlar.filter((n) => !kalan.some((w) => w.name === n)).map((name) => ({ name }))] };
   const ikiElli = silahGirdileri(out).some((w) => w.ikiEl || weapons.find((x) => x.name === w.name)?.twoHanded);

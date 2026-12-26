@@ -1,5 +1,5 @@
 {
- "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre). `zirh`: kalkan ailesi (Görev ALT-SINIF-ESYA; evre, kademe, fiyat ve yuva silahlarınkiyle aynı).",
+ "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre). `altSinif`: sınıfın yalnız bu alt sınıfları (`Item.uyumAltSinif`); `turMetni`: kartta taban adı yerine yazılan tür. `zirh`: kalkan ailesi (Görev ALT-SINIF-ESYA; evre, kademe, fiyat ve yuva silahlarınkiyle aynı). `kol`: kola takılan, kalkan sayılmayan Katlanır Kalkan (`Item.kolKalkani`, `src/rules/kusanma.ts`).",
  "surum": 154,
  "evreler": [
   {
@@ -1036,6 +1036,25 @@
    "id": "duelist-rapier",
    "sinif": "rogue",
    "sinifAd": "Rogue",
+   "siniflar": [
+    [
+     "rogue",
+     "Rogue"
+    ],
+    [
+     "ranger",
+     "Ranger"
+    ],
+    [
+     "wizard",
+     "Wizard (Keskin Ezgi Öğretisi)"
+    ]
+   ],
+   "altSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "grup": "hibrit",
    "taban": "rapier",
    "buyuSilahi": false,
@@ -1076,6 +1095,409 @@
     {
      "en": "The Final Riposte",
      "tr": "Son Karşılık"
+    }
+   ]
+  },
+  {
+   "id": "war-axe",
+   "sinif": "barbarian",
+   "sinifAd": "Barbarian",
+   "grup": "yakin",
+   "taban": "battleaxe",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 kesici (iki elle 1d10)",
+   "ustalik": "Topple",
+   "silahOzellikleri": [
+    "Versatile"
+   ],
+   "agirlik": 4,
+   "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Raider's Battleaxe",
+     "tr": "Akıncı Baltası"
+    },
+    {
+     "en": "Steel Battleaxe",
+     "tr": "Çelik Savaş Baltası"
+    },
+    {
+     "en": "Wolfpack Battleaxe",
+     "tr": "Kurt Sürüsü Baltası"
+    },
+    {
+     "en": "Warchief's Battleaxe",
+     "tr": "Savaş Şefi Baltası"
+    },
+    {
+     "en": "Blood Moon Battleaxe",
+     "tr": "Kanlı Ay Baltası"
+    },
+    {
+     "en": "Ironrage Battleaxe",
+     "tr": "Demir Öfke Baltası"
+    },
+    {
+     "en": "Axe of the Last Howl",
+     "tr": "Son Uluma Baltası"
+    }
+   ]
+  },
+  {
+   "id": "war-bow",
+   "sinif": "ranger",
+   "sinifAd": "Ranger",
+   "siniflar": [
+    [
+     "ranger",
+     "Ranger"
+    ],
+    [
+     "fighter",
+     "Fighter"
+    ]
+   ],
+   "grup": "menzilli",
+   "taban": "longbow",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (menzilli, iki elli)",
+   "hasar": "1d8 delici",
+   "ustalik": "Slow",
+   "silahOzellikleri": [
+    "Ammunition",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "menzil": "150/600 ft",
+   "agirlik": 2,
+   "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Trapper's Longbow",
+     "tr": "Tuzakçı Yayı"
+    },
+    {
+     "en": "Steelbound Longbow",
+     "tr": "Çelik Kuşaklı Yay"
+    },
+    {
+     "en": "Falconer's Longbow",
+     "tr": "Doğancı Yayı"
+    },
+    {
+     "en": "Windsong Longbow",
+     "tr": "Rüzgâr Ezgisi Yayı"
+    },
+    {
+     "en": "Moonstring Longbow",
+     "tr": "Ay Kirişi Yayı"
+    },
+    {
+     "en": "Skypiercer Longbow",
+     "tr": "Gök Delen Yayı"
+    },
+    {
+     "en": "Bow of the Unerring Star",
+     "tr": "Şaşmaz Yıldızın Yayı"
+    }
+   ]
+  },
+  {
+   "id": "war-yataghan",
+   "sinif": "fighter",
+   "sinifAd": "Fighter",
+   "siniflar": [
+    [
+     "fighter",
+     "Fighter"
+    ],
+    [
+     "paladin",
+     "Paladin"
+    ],
+    [
+     "ranger",
+     "Ranger"
+    ]
+   ],
+   "grup": "yakin",
+   "taban": "longsword",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 kesici (iki elle 1d10)",
+   "ustalik": "Sap",
+   "silahOzellikleri": [
+    "Finesse",
+    "Versatile"
+   ],
+   "agirlik": 3,
+   "guc": {
+    "ad": "Kavisli Ağız",
+    "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "yetenek": "strDex"
+    }
+   ],
+   "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Recruit's Yataghan",
+     "tr": "Acemi Yatağanı"
+    },
+    {
+     "en": "Steel Yataghan",
+     "tr": "Çelik Yatağan"
+    },
+    {
+     "en": "Vanguard Yataghan",
+     "tr": "Öncü Yatağanı"
+    },
+    {
+     "en": "Horsetail Yataghan",
+     "tr": "Tuğlu Yatağan"
+    },
+    {
+     "en": "Crescent Yataghan",
+     "tr": "Hilal Yatağanı"
+    },
+    {
+     "en": "Conqueror's Yataghan",
+     "tr": "Fatih Yatağanı"
+    },
+    {
+     "en": "Yataghan of the Last Charge",
+     "tr": "Son Hücumun Yatağanı"
+    }
+   ]
+  },
+  {
+   "id": "siege-hammer",
+   "sinif": "barbarian",
+   "sinifAd": "Barbarian",
+   "siniflar": [
+    [
+     "barbarian",
+     "Barbarian"
+    ],
+    [
+     "cleric",
+     "Cleric"
+    ]
+   ],
+   "grup": "yakin",
+   "taban": "warhammer",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 ezici (iki elle 1d10)",
+   "ustalik": "Push",
+   "silahOzellikleri": [
+    "Versatile"
+   ],
+   "agirlik": 5,
+   "yetkinlikMetni": "Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.",
+   "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Mason's Warhammer",
+     "tr": "Taşçı Çekici"
+    },
+    {
+     "en": "Steel Warhammer",
+     "tr": "Çelik Savaş Çekici"
+    },
+    {
+     "en": "Stonebreaker Warhammer",
+     "tr": "Taş Kıran Çekici"
+    },
+    {
+     "en": "Rampart Warhammer",
+     "tr": "Sur Döven Çekici"
+    },
+    {
+     "en": "Thunderhead Warhammer",
+     "tr": "Gök Gürültüsü Çekici"
+    },
+    {
+     "en": "Mountainheart Warhammer",
+     "tr": "Dağ Yüreği Çekici"
+    },
+    {
+     "en": "Hammer of the First Forge",
+     "tr": "İlk Ocağın Çekici"
+    }
+   ]
+  },
+  {
+   "id": "headsman-axe",
+   "sinif": "rogue",
+   "sinifAd": "Rogue",
+   "grup": "yakin",
+   "taban": "rapier",
+   "buyuSilahi": false,
+   "yuvaMetni": "Harp silahı (yakın dövüş)",
+   "hasar": "1d8 kesici",
+   "ustalik": "Vex",
+   "silahOzellikleri": [
+    "Finesse"
+   ],
+   "agirlik": 3,
+   "turMetni": "Tek elli balta",
+   "guc": {
+    "ad": "Cellat Dengesi",
+    "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "hasarTuru": "slashing"
+    }
+   ],
+   "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Novice Headsman's Axe",
+     "tr": "Çırak Cellat Baltası"
+    },
+    {
+     "en": "Steel Headsman's Axe",
+     "tr": "Çelik Cellat Baltası"
+    },
+    {
+     "en": "Hooded Headsman's Axe",
+     "tr": "Kukuletalı Cellat Baltası"
+    },
+    {
+     "en": "Gallows Axe",
+     "tr": "Darağacı Baltası"
+    },
+    {
+     "en": "Duskfall Axe",
+     "tr": "Gün Batımı Baltası"
+    },
+    {
+     "en": "Verdict Axe",
+     "tr": "Hüküm Baltası"
+    },
+    {
+     "en": "Axe of the Final Sentence",
+     "tr": "Son Hükmün Baltası"
+    }
+   ]
+  },
+  {
+   "id": "harpoon-gun",
+   "sinif": "ranger",
+   "sinifAd": "Ranger",
+   "grup": "menzilli",
+   "taban": "dart",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (menzilli, halatlı)",
+   "hasar": "1d8 delici",
+   "ustalik": "Vex",
+   "silahOzellikleri": [
+    "Finesse",
+    "Thrown"
+   ],
+   "menzil": "30/90 ft (geri döner)",
+   "agirlik": 3,
+   "turMetni": "Zıpkın tabancası",
+   "guc": {
+    "ad": "Halatlı Zıpkın",
+    "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+    "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+   },
+   "ilkeller": [
+    {
+     "tur": "silahOzelligi",
+     "zar": "1d8",
+     "menzil": [
+      30,
+      90
+     ]
+    }
+   ],
+   "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Diver's Harpoon Gun",
+     "tr": "Dalgıç Zıpkın Tabancası"
+    },
+    {
+     "en": "Steel Harpoon Gun",
+     "tr": "Çelik Zıpkın Tabancası"
+    },
+    {
+     "en": "Reefhunter Harpoon Gun",
+     "tr": "Resif Avcısı Zıpkın Tabancası"
+    },
+    {
+     "en": "Tidewinch Harpoon Gun",
+     "tr": "Gelgit Makaralı Zıpkın Tabancası"
+    },
+    {
+     "en": "Stormline Harpoon Gun",
+     "tr": "Fırtına Halatlı Zıpkın Tabancası"
+    },
+    {
+     "en": "Deepwarden Harpoon Gun",
+     "tr": "Derin Su Bekçisi Zıpkın Tabancası"
+    },
+    {
+     "en": "Harpoon of the Lightless Deep",
+     "tr": "Işıksız Derinliğin Zıpkını"
+    }
+   ]
+  },
+  {
+   "id": "wayfarer-staff",
+   "sinif": "monk",
+   "sinifAd": "Monk",
+   "grup": "yakin",
+   "taban": "quarterstaff",
+   "buyuSilahi": false,
+   "yuvaMetni": "Basit silah (yakın dövüş)",
+   "hasar": "1d6 ezici (iki elle 1d8)",
+   "ustalik": "Topple",
+   "silahOzellikleri": [
+    "Versatile"
+   ],
+   "agirlik": 4,
+   "ikonAile": "arcane-staff",
+   "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Traveler's Staff",
+     "tr": "Yolcu Değneği"
+    },
+    {
+     "en": "Ironshod Staff",
+     "tr": "Demir Uçlu Değnek"
+    },
+    {
+     "en": "Mountain Path Staff",
+     "tr": "Dağ Yolu Değneği"
+    },
+    {
+     "en": "Flowing River Staff",
+     "tr": "Akan Irmak Değneği"
+    },
+    {
+     "en": "Still Mind Staff",
+     "tr": "Dingin Zihin Değneği"
+    },
+    {
+     "en": "Thousand Steps Staff",
+     "tr": "Bin Adım Değneği"
+    },
+    {
+     "en": "Staff of the Endless Road",
+     "tr": "Bitmeyen Yolun Değneği"
     }
    ]
   }
@@ -1244,6 +1666,54 @@
     {
      "en": "Shield of the Last Stand",
      "tr": "Son Direniş Kalkanı"
+    }
+   ]
+  },
+  {
+   "id": "folding-buckler",
+   "taban": "Kol Kalkanı",
+   "kol": true,
+   "agirlik": 2,
+   "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "ac": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "uyumEvre": 5,
+   "gucler": [],
+   "evreler": [
+    {
+     "en": "Tinker's Folding Buckler",
+     "tr": "Tamirci Katlanır Kalkanı"
+    },
+    {
+     "en": "Steel Folding Buckler",
+     "tr": "Çelik Katlanır Kalkan"
+    },
+    {
+     "en": "Spring-Latched Folding Buckler",
+     "tr": "Yaylı Katlanır Kalkan"
+    },
+    {
+     "en": "Gearwork Folding Buckler",
+     "tr": "Dişlili Katlanır Kalkan"
+    },
+    {
+     "en": "Fanleaf Folding Buckler",
+     "tr": "Yelpaze Yapraklı Katlanır Kalkan"
+    },
+    {
+     "en": "Dragonscale Folding Buckler",
+     "tr": "Ejder Pullu Katlanır Kalkan"
+    },
+    {
+     "en": "Buckler of the Unfolding Dawn",
+     "tr": "Açılan Şafağın Kalkanı"
     }
    ]
   }

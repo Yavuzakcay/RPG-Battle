@@ -19,13 +19,13 @@ import type { AttackOption, BattleState, Combatant } from './types';
 
 type Aile = { id: string; sinif: string; siniflar?: Array<[string, string]>; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
 const AILELER = aileler.silah as unknown as Aile[];
-/** Sınıf başına ilk on iki aile; ALT-SINIF-ESYA alt sınıflar için beş aile daha ekledi. */
-const EK = ['knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier'];
+/** Sınıf başına ilk on iki aile; ALT-SINIF-ESYA alt sınıflar için on iki aile daha ekledi. */
+const EK = ['knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier', 'war-axe', 'war-bow', 'war-yataghan', 'siege-hammer', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff'];
 const ILK = AILELER.filter((f) => !EK.includes(f.id));
 const nm = (id: string) => (items.find((i) => i.id === id) as { name: string }).name;
-const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow' };
+const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow', Push: 'push' };
 
-describe('SILAH-AILELERI 3b: 17 aile × 7 evre', () => {
+describe('SILAH-AILELERI 3b: 24 aile × 7 evre', () => {
   it('kullanıcının sınıf eşlemesi; 4 yakın, 4 menzilli, 4 hibrit; menzilli olanlar Asa, Göz Madalyonu, Yelpaze, Bumerang', () => {
     const sinif = Object.fromEntries(ILK.map((f) => [f.sinif, f.id]));
     expect(sinif).toEqual({ paladin: 'oath-greatsword', fighter: 'war-halberd', barbarian: 'rage-flail', cleric: 'censer-mace', wizard: 'arcane-staff',

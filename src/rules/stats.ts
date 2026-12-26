@@ -77,6 +77,8 @@ export interface CharacterSheet {
   soyKapali?: true;
   /** Görev HARIS-ESYA: savaş sürümü < 180'de kurulan savaşçıda uyum sınırı 3 (yalnız motor yazar; kayda girmez). */
   uyumEski?: true;
+  /** Görev ALT-SINIF-ESYA: savaş sürümü < 216'da kurulan savaşçıda alt sınıfın yeni silah yetkinliği yok (yalnız motor yazar; kayda girmez). */
+  silahEgitimiEski?: true;
   /** Görev HEX-TAKIM: savaş sürümü < 214'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
   uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
@@ -284,11 +286,11 @@ export function effectItemNames(sheet: Parameters<typeof activeItemNames>[0] & P
  * (yalnız eşya listesi) denetlenmez. Çoklu sınıfta sınıflardan biri yeter. `uyumKosul: pact-of-the-blade` ayrıca Warlock'un
  * Pact of the Blade Invocation'ını ister.
  */
-export function classLockMet(it: Pick<Item, 'uyumSinif' | 'uyumKosul'> | undefined, sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): boolean {
+export function classLockMet(it: Pick<Item, 'uyumSinif' | 'uyumAltSinif' | 'uyumKosul'> | undefined, sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): boolean {
   const lock = it?.uyumSinif;
   if (!lock?.length || !sheet.classId) return true;
   const cls = classesOf({ classId: sheet.classId, level: sheet.level ?? 1, subclassId: sheet.subclassId, classes: sheet.classes });
-  if (!cls.some((c) => lock.includes(c.classId))) return false;
+  if (!cls.some((c) => { const alt = it?.uyumAltSinif?.[c.classId]; return lock.includes(c.classId) && (!alt || (!!c.subclassId && alt.includes(c.subclassId))); })) return false;
   if (it?.uyumKosul === 'pact-of-the-blade') return (sheet.invocations ?? []).some((x) => x.split(':')[0] === 'pact-of-the-blade');
   return true;
 }

@@ -75,7 +75,7 @@ function aileEsyalari(f) {
     const taban = SILAH_ADI[f.taban] ?? f.taban;
     const ozellikler = [{
       ad: 'Silah',
-      metin: `Taban ${taban}: ${[f.hasar, f.silahOzellikleri.join(', '), f.menzil ? `menzil ${f.menzil}` : ''].filter(Boolean).join('; ')}; ustalığı ${f.ustalik}.${ustalikNotu(f)}${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
+      metin: `${f.turMetni ?? `Taban ${taban}`}: ${[f.hasar, f.silahOzellikleri.join(', '), f.menzil ? `menzil ${f.menzil}` : ''].filter(Boolean).join('; ')}; ustalığı ${f.ustalik}.${ustalikNotu(f)}${bonus ? ` Saldırı ve hasar zarlarına +${bonus} (yalnız bu silahla).` : ''}`,
       durum: 'calisir',
       not: `SILAH-AILELERI (kural sürümü ${SURUM}): taban silah \`${f.taban}\` (data/esya-silah-bagi.json)${bonus ? ', büyülü bonus `bonus.weapon`' : ''}.`,
     }];
@@ -108,7 +108,7 @@ function aileEsyalari(f) {
     return {
       id, name: ad.en, kaynak: 'katalog-1', attunement: true, text: f.ozet, weight: f.agirlik, effects: {},
       ...(bonus ? { bonus: { weapon: bonus } } : {}),
-      aile: f.id, evre: e.evre, uyumSinif: siniflar(f).map(([id]) => id), ...(f.uyumKosul ? { uyumKosul: f.uyumKosul } : {}),
+      aile: f.id, evre: e.evre, uyumSinif: siniflar(f).map(([id]) => id), ...(f.altSinif ? { uyumAltSinif: f.altSinif } : {}), ...(f.uyumKosul ? { uyumKosul: f.uyumKosul } : {}),
       katalog, ...(paket ? { paket } : {}),
     };
   });
@@ -119,12 +119,14 @@ function aileEsyalari(f) {
 function kalkanYuvasiSatiri(kademe, tur) {
   const turTr = EL[tur].tr.toLocaleLowerCase('tr');
   const [evre, etki] = kademe === 1 ? ['L3 ve üstü', `aldığın her ${turTr} hasarı 3 azalır`] : kademe === 2 ? ['L5 ve üstü', `${turTr} hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ${turTr} hasarı verir`] : ['L7', `${turTr} hasarına bağışık olursun`];
-  return { ad: 'Kalkan yuvasında', metin: `Kalkan ailesinin ${evre} evresindeki element yuvasına takılabilir: ${etki}.`, durum: 'calisir', not: 'ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts).' };
+  return { ad: 'Kalkan yuvasında', metin: `Kalkan ailesinin ve Katlanır Kalkan'ın ${evre} evresindeki element yuvasına takılabilir: ${etki}.`, durum: 'calisir', not: 'ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts).' };
 }
 function kalkanEsyalari(f) {
   return A.evreler.map((e) => {
     const n = e.evre, ad = f.evreler[n - 1], id = evreKimlik(f.id, n), ac = f.ac[n - 1], uyum = n >= f.uyumEvre, guc = f.gucler.filter((g) => g.evreler.includes(n));
-    const ozellikler = [
+    const ozellikler = f.kol ? [
+      { ad: 'Kol kalkanı', metin: `Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz.${ac ? ` AC'ne +${ac} ekler.` : ' Bu evre AC vermez.'}`, durum: 'calisir', not: 'ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`.' },
+    ] : [
       { ad: 'Kalkan', metin: ac ? `Kalkanın kendi +2'sine ek olarak +${ac} AC sağlar (toplam +${2 + ac}).` : 'Kalkanın kendi +2 AC değerini sağlar; ek bonusu yoktur.', durum: 'calisir', not: 'ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`.' },
       ...guc.map((g) => ({ ad: g.ad, metin: g.metin, durum: 'calisir', not: 'ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`).' })),
     ];
@@ -134,11 +136,11 @@ function kalkanEsyalari(f) {
       ozellikler.push({ ad: 'Element yuvası', metin: `Savaş dışında bir element taşı takılır ya da çıkarılır: ${izin}. ${etki.join('; ')}.`, durum: 'calisir', not: `ALT-SINIF-ESYA: aile konağı (yuva anahtarı \`${f.id}\`, kademe evreden), src/rules/sockets.ts.` });
     }
     return {
-      id, name: ad.en, kaynak: 'katalog-1', attunement: uyum, text: f.ozet, weight: f.agirlik, effects: ac ? { shieldAcBonus: ac } : {}, aile: f.id, evre: n,
+      id, name: ad.en, kaynak: 'katalog-1', attunement: uyum, text: f.ozet, weight: f.agirlik, effects: ac ? { [f.kol ? 'acBonus' : 'shieldAcBonus']: ac } : {}, aile: f.id, evre: n, ...(f.kol ? { kolKalkani: true } : {}),
       katalog: {
-        ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'kalkan', yuva: 'kalkan', fiyatGp: e.fiyatGp, taban: f.taban, ...(ac ? { bonus: `AC: +${ac}` } : {}), ozet: `${f.ozet} Evre ${n}/7.`, ozellikler,
-        riskler: uyum ? 'Uyum gerektirir (en çok 3 uyumlu eşya).' : 'Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.',
-        kimlerKullanamaz: `Kalkan eğitimi olmayan kalkanın AC'sini alamaz${uyum ? '; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz' : ''}.`,
+        ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'kalkan', yuva: f.kol ? 'kol' : 'kalkan', fiyatGp: e.fiyatGp, taban: f.taban, ...(ac ? { bonus: `AC: +${ac}` } : {}), ozet: `${f.ozet} Evre ${n}/7.`, ozellikler,
+        riskler: uyum ? 'Uyum gerektirir (en çok 3 uyumlu eşya).' : f.kol ? 'Kalkanla birlikte takılmaz.' : 'Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.',
+        kimlerKullanamaz: f.kol ? `Herkes takabilir; eğitim ya da sınıf istemez${uyum ? '; uyum yapmayan AC ekini alamaz' : ''}.` : `Kalkan eğitimi olmayan kalkanın AC'sini alamaz${uyum ? '; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz' : ''}.`,
       },
       // `o<n>` katalog gücünün sırası (data/yuk-koruma.json üreticisi okur).
       ...(guc.length ? { paket: { s136: { ozellikler: guc.map((g, k) => ({ id: `o${k + 1}`, ad: g.ad, ilkeller: g.ilkeller })) } } } : {}),
@@ -157,7 +159,7 @@ function ilkelTas(tur) {
       ref: `AILE#ilkel-${tur}`, tr: `${t.tr} (${EL[tur].tr})`, nadirlik: 'efsanevi', tur: 'sihirli', yuva: 'Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)', fiyatGp: A.ilkelTaslar.fiyatGp,
       ozet: `Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.`,
       ozellikler: [silahYuvasiSatiri(3, tur), kalkanYuvasiSatiri(3, tur)],
-      riskler: "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+      riskler: "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
       kimlerKullanamaz: 'L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz.',
     },
   };

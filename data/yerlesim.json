@@ -719,6 +719,258 @@
    "fiyat": 5000
   },
   {
+   "id": "war-axe-l1",
+   "tr": "Akıncı Baltası",
+   "en": "Raider's Battleaxe",
+   "fiyat": 10
+  },
+  {
+   "id": "war-axe-l2",
+   "tr": "Çelik Savaş Baltası",
+   "en": "Steel Battleaxe",
+   "fiyat": 400
+  },
+  {
+   "id": "war-axe-l3",
+   "tr": "Kurt Sürüsü Baltası",
+   "en": "Wolfpack Battleaxe",
+   "fiyat": 450
+  },
+  {
+   "id": "war-axe-l4",
+   "tr": "Savaş Şefi Baltası",
+   "en": "Warchief's Battleaxe",
+   "fiyat": 500
+  },
+  {
+   "id": "war-axe-l5",
+   "tr": "Kanlı Ay Baltası",
+   "en": "Blood Moon Battleaxe",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-axe-l6",
+   "tr": "Demir Öfke Baltası",
+   "en": "Ironrage Battleaxe",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-bow-l1",
+   "tr": "Tuzakçı Yayı",
+   "en": "Trapper's Longbow",
+   "fiyat": 10
+  },
+  {
+   "id": "war-bow-l2",
+   "tr": "Çelik Kuşaklı Yay",
+   "en": "Steelbound Longbow",
+   "fiyat": 400
+  },
+  {
+   "id": "war-bow-l3",
+   "tr": "Doğancı Yayı",
+   "en": "Falconer's Longbow",
+   "fiyat": 450
+  },
+  {
+   "id": "war-bow-l4",
+   "tr": "Rüzgâr Ezgisi Yayı",
+   "en": "Windsong Longbow",
+   "fiyat": 500
+  },
+  {
+   "id": "war-bow-l5",
+   "tr": "Ay Kirişi Yayı",
+   "en": "Moonstring Longbow",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-bow-l6",
+   "tr": "Gök Delen Yayı",
+   "en": "Skypiercer Longbow",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-yataghan-l1",
+   "tr": "Acemi Yatağanı",
+   "en": "Recruit's Yataghan",
+   "fiyat": 10
+  },
+  {
+   "id": "war-yataghan-l2",
+   "tr": "Çelik Yatağan",
+   "en": "Steel Yataghan",
+   "fiyat": 400
+  },
+  {
+   "id": "war-yataghan-l3",
+   "tr": "Öncü Yatağanı",
+   "en": "Vanguard Yataghan",
+   "fiyat": 450
+  },
+  {
+   "id": "war-yataghan-l4",
+   "tr": "Tuğlu Yatağan",
+   "en": "Horsetail Yataghan",
+   "fiyat": 500
+  },
+  {
+   "id": "war-yataghan-l5",
+   "tr": "Hilal Yatağanı",
+   "en": "Crescent Yataghan",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-yataghan-l6",
+   "tr": "Fatih Yatağanı",
+   "en": "Conqueror's Yataghan",
+   "fiyat": 5000
+  },
+  {
+   "id": "siege-hammer-l1",
+   "tr": "Taşçı Çekici",
+   "en": "Mason's Warhammer",
+   "fiyat": 10
+  },
+  {
+   "id": "siege-hammer-l2",
+   "tr": "Çelik Savaş Çekici",
+   "en": "Steel Warhammer",
+   "fiyat": 400
+  },
+  {
+   "id": "siege-hammer-l3",
+   "tr": "Taş Kıran Çekici",
+   "en": "Stonebreaker Warhammer",
+   "fiyat": 450
+  },
+  {
+   "id": "siege-hammer-l4",
+   "tr": "Sur Döven Çekici",
+   "en": "Rampart Warhammer",
+   "fiyat": 500
+  },
+  {
+   "id": "siege-hammer-l5",
+   "tr": "Gök Gürültüsü Çekici",
+   "en": "Thunderhead Warhammer",
+   "fiyat": 4000
+  },
+  {
+   "id": "siege-hammer-l6",
+   "tr": "Dağ Yüreği Çekici",
+   "en": "Mountainheart Warhammer",
+   "fiyat": 5000
+  },
+  {
+   "id": "headsman-axe-l1",
+   "tr": "Çırak Cellat Baltası",
+   "en": "Novice Headsman's Axe",
+   "fiyat": 10
+  },
+  {
+   "id": "headsman-axe-l2",
+   "tr": "Çelik Cellat Baltası",
+   "en": "Steel Headsman's Axe",
+   "fiyat": 400
+  },
+  {
+   "id": "headsman-axe-l3",
+   "tr": "Kukuletalı Cellat Baltası",
+   "en": "Hooded Headsman's Axe",
+   "fiyat": 450
+  },
+  {
+   "id": "headsman-axe-l4",
+   "tr": "Darağacı Baltası",
+   "en": "Gallows Axe",
+   "fiyat": 500
+  },
+  {
+   "id": "headsman-axe-l5",
+   "tr": "Gün Batımı Baltası",
+   "en": "Duskfall Axe",
+   "fiyat": 4000
+  },
+  {
+   "id": "headsman-axe-l6",
+   "tr": "Hüküm Baltası",
+   "en": "Verdict Axe",
+   "fiyat": 5000
+  },
+  {
+   "id": "harpoon-gun-l1",
+   "tr": "Dalgıç Zıpkın Tabancası",
+   "en": "Diver's Harpoon Gun",
+   "fiyat": 10
+  },
+  {
+   "id": "harpoon-gun-l2",
+   "tr": "Çelik Zıpkın Tabancası",
+   "en": "Steel Harpoon Gun",
+   "fiyat": 400
+  },
+  {
+   "id": "harpoon-gun-l3",
+   "tr": "Resif Avcısı Zıpkın Tabancası",
+   "en": "Reefhunter Harpoon Gun",
+   "fiyat": 450
+  },
+  {
+   "id": "harpoon-gun-l4",
+   "tr": "Gelgit Makaralı Zıpkın Tabancası",
+   "en": "Tidewinch Harpoon Gun",
+   "fiyat": 500
+  },
+  {
+   "id": "harpoon-gun-l5",
+   "tr": "Fırtına Halatlı Zıpkın Tabancası",
+   "en": "Stormline Harpoon Gun",
+   "fiyat": 4000
+  },
+  {
+   "id": "harpoon-gun-l6",
+   "tr": "Derin Su Bekçisi Zıpkın Tabancası",
+   "en": "Deepwarden Harpoon Gun",
+   "fiyat": 5000
+  },
+  {
+   "id": "wayfarer-staff-l1",
+   "tr": "Yolcu Değneği",
+   "en": "Traveler's Staff",
+   "fiyat": 10
+  },
+  {
+   "id": "wayfarer-staff-l2",
+   "tr": "Demir Uçlu Değnek",
+   "en": "Ironshod Staff",
+   "fiyat": 400
+  },
+  {
+   "id": "wayfarer-staff-l3",
+   "tr": "Dağ Yolu Değneği",
+   "en": "Mountain Path Staff",
+   "fiyat": 450
+  },
+  {
+   "id": "wayfarer-staff-l4",
+   "tr": "Akan Irmak Değneği",
+   "en": "Flowing River Staff",
+   "fiyat": 500
+  },
+  {
+   "id": "wayfarer-staff-l5",
+   "tr": "Dingin Zihin Değneği",
+   "en": "Still Mind Staff",
+   "fiyat": 4000
+  },
+  {
+   "id": "wayfarer-staff-l6",
+   "tr": "Bin Adım Değneği",
+   "en": "Thousand Steps Staff",
+   "fiyat": 5000
+  },
+  {
    "id": "knight-shield-l1",
    "tr": "Milis Kalkanı",
    "en": "Militia Shield",
@@ -752,6 +1004,42 @@
    "id": "knight-shield-l6",
    "tr": "Savaş Ustası Kalkanı",
    "en": "Warmaster's Shield",
+   "fiyat": 5000
+  },
+  {
+   "id": "folding-buckler-l1",
+   "tr": "Tamirci Katlanır Kalkanı",
+   "en": "Tinker's Folding Buckler",
+   "fiyat": 10
+  },
+  {
+   "id": "folding-buckler-l2",
+   "tr": "Çelik Katlanır Kalkan",
+   "en": "Steel Folding Buckler",
+   "fiyat": 400
+  },
+  {
+   "id": "folding-buckler-l3",
+   "tr": "Yaylı Katlanır Kalkan",
+   "en": "Spring-Latched Folding Buckler",
+   "fiyat": 450
+  },
+  {
+   "id": "folding-buckler-l4",
+   "tr": "Dişlili Katlanır Kalkan",
+   "en": "Gearwork Folding Buckler",
+   "fiyat": 500
+  },
+  {
+   "id": "folding-buckler-l5",
+   "tr": "Yelpaze Yapraklı Katlanır Kalkan",
+   "en": "Fanleaf Folding Buckler",
+   "fiyat": 4000
+  },
+  {
+   "id": "folding-buckler-l6",
+   "tr": "Ejder Pullu Katlanır Kalkan",
+   "en": "Dragonscale Folding Buckler",
    "fiyat": 5000
   }
  ],

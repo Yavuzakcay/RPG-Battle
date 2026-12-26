@@ -21,6 +21,7 @@ import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
 import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
+import { SILAH_EGITIMI_VERSION } from './silahEgitimiSurum';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
 import { KUSANMA_VERSION, TEK_YUVA_VERSION } from './kusanmaSurum';
@@ -263,7 +264,9 @@ function combatantFromSheetSide(
   const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
   // Görev HEX-TAKIM (214+): kaynaşmış taş sayısına göre uyum bedeli; 213 ve altında her uyumlu eşya bir yuva.
   const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
-  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus1, uyumEski: true as const } : kus1);
+  // Görev ALT-SINIF-ESYA (216+): Keskin Ezgi Öğretisi ve Keskinlik Disiplini'nin silah yetkinliği.
+  const kus2 = v0 < SILAH_EGITIMI_VERSION ? { ...kus1, silahEgitimiEski: true as const } : kus1;
+  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus2, uyumEski: true as const } : kus2);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
   const c = withSockets(sheet, ((): Combatant => {

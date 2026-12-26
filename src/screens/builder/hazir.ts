@@ -32,7 +32,7 @@ export interface HazirPlan {
   soyYetenek?: 'int' | 'wis' | 'cha'; turFeat?: string;
   puan: Record<Ability, number>; bonus: Partial<Record<Ability, number>>;
   sinifBeceri: Array<Zamanli<Skill>>; turBeceri: Skill[]; featBeceri: Array<Zamanli<Skill>>; uzmanlik: Array<Zamanli<Skill>>;
-  zirh: Zamanli[]; kalkan: boolean; silah: string[]; yanEl?: string; ustalik: Zamanli[];
+  zirh: Zamanli[]; kalkan: boolean; silah: string[]; /** Alt sınıf gelince birincinin yerine ikinci (Kılıç Ustası: Longsword yetkinliği alt sınıftan). */ altSilah?: [string, string]; yanEl?: string; ustalik: Zamanli[];
   ilerleme: Advancement[]; secim: Array<[string, string, number]>;
   metamagic: Zamanli[]; invocation: Zamanli[]; bicim: Zamanli[];
   buyu: Zamanli[]; kitap?: Zamanli[]; magicInitiate?: Record<string, MagicInitiatePick>;
@@ -49,6 +49,8 @@ export { esyaSayisi };
 export const suren = <T>(list: ReadonlyArray<Zamanli<T>>, level: number): T[] => list.filter(([, a, b]) => a <= level && (b === undefined || level < b)).map(([x]) => x);
 /** O seviyede giyilen (en son gelen) düz zırh. */
 export const zirhAt = (p: HazirPlan, level: number): string => suren(p.zirh, level).pop() ?? 'Zırhsız';
+/** Bu seviyenin düz silahları. */
+export const silahlarAt = (p: HazirPlan, level: number): string[] => (p.altSilah && level >= altSinifSeviyesi(p) ? p.silah.map((n) => (n === p.altSilah![0] ? p.altSilah![1] : n)) : p.silah);
 /** Bu seviyenin büyülü eşyaları (taban çözülmüş). */
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
@@ -78,7 +80,7 @@ export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacte
   const alt = level >= (subclassLevel(p.sinif) ?? 3);
   let s: CharacterSheet = {
     ...c.sheet, raceId: p.tur, classId: p.sinif, gender: p.cinsiyet, level, baseScores: { ...p.puan }, backgroundId: p.gecmis, backgroundBonuses: { ...p.bonus },
-    armorName: zirhAt(p, level), shield: p.kalkan, weapons: p.silah.map((name) => ({ name })),
+    armorName: zirhAt(p, level), shield: p.kalkan, weapons: silahlarAt(p, level).map((name) => ({ name })),
     advancements: p.ilerleme.filter((a) => a.level <= level), spellNames: suren(p.buyu, level), expertise: suren(p.uzmanlik, level),
   };
   if (alt) s.subclassId = p.altSinif;

@@ -9,7 +9,7 @@ import sihirli from '../../data/prospektus/esya-sihirli.json';
 import donanim from '../../data/prospektus/esya-donanim.json';
 import { srdEsyaEn, weapons } from '../data';
 import { itemHasMechanic } from '../rules/itemWorks';
-import { gucYeri, metinYeter, ozelTurAdi } from '../rules/turAdi';
+import { gucYeri, metinYeter, ozelTurAdi, tabanGizli } from '../rules/turAdi';
 
 export { itemHasMechanic };
 
@@ -154,7 +154,7 @@ export function itemDetail(it: Item): string {
   const e = t().equip, dil = getLang();
   const guc = (it.katalog?.ozellikler ?? []).map((o) => gucYazisi(o, dil)).map((g) => `${g.ad}: ${g.metin}`);
   const aciklama = guc.length ? '' : esyaMetni(it);
-  const taban = ozelTurAdi(it) && weapons.find((w) => w.id === it.katalog?.taban)?.name;
+  const taban = ozelTurAdi(it) && !tabanGizli(it) && weapons.find((w) => w.id === it.katalog?.taban)?.name;
   const ilk = [...etkiler(it, false), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
   const bas = ilk || !aciklama ? [`${it.name}${ilk ? `: ${ilk}` : ''}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}.`, aciklama] : [`${it.name}: ${aciklama}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}`];
   return [...bas, taban ? e.tabanla(taban) : '', ...guc].filter(Boolean).join('\n');

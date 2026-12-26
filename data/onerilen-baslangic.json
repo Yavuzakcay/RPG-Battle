@@ -44,6 +44,19 @@
             "Longsword",
             "Dagger"
           ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "akrobat-koleji"
+            ]
+          },
+          "zirh": "Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Dagger",
+            "Shortbow"
+          ]
         }
       ]
     },
@@ -63,7 +76,8 @@
           "zirh": "Chain Mail",
           "kalkan": true,
           "silahlar": [
-            "Longsword"
+            "Mace",
+            "Javelin"
           ]
         },
         {
@@ -75,7 +89,8 @@
           "zirh": "Chain Shirt",
           "kalkan": true,
           "silahlar": [
-            "Longsword"
+            "Mace",
+            "Javelin"
           ]
         },
         {
@@ -134,7 +149,6 @@
         {
           "kosul": {
             "altSinif": [
-              "samuray",
               "sancaktar",
               "hissi-kablel"
             ],
@@ -150,7 +164,8 @@
         {
           "kosul": {
             "altSinif": [
-              "pehlivan"
+              "pehlivan",
+              "samuray"
             ],
             "yetenek": "str"
           },
@@ -164,6 +179,20 @@
         {
           "kosul": {
             "altSinif": [
+              "samuray"
+            ],
+            "yetenek": "dex"
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
               "ninja"
             ],
             "yetenek": "str"
@@ -200,19 +229,21 @@
           "zirh": "Chain Mail",
           "kalkan": true,
           "silahlar": [
-            "Dagger",
-            "Javelin"
+            "Longsword",
+            "Dagger"
           ]
         },
         {
           "kosul": {
             "altSinif": [
               "hokkabaz"
-            ]
+            ],
+            "yetenek": "dex"
           },
           "zirh": "Studded Leather Armor",
           "kalkan": true,
           "silahlar": [
+            "Rapier",
             "Dagger"
           ]
         },
@@ -289,6 +320,21 @@
             "Scimitar",
             "Dagger"
           ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ayyaslik-disiplini",
+              "isik-disiplini",
+              "imza_bilge"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": false,
+          "silahlar": [
+            "Quarterstaff",
+            "Dagger"
+          ]
         }
       ]
     },
@@ -318,7 +364,6 @@
             "altSinif": [
               "asi-yemin-bozan",
               "intikam-yemini",
-              "fetih-yemini",
               "kefaret-yemini"
             ],
             "yetenek": "str"
@@ -360,9 +405,49 @@
           "zirh": "Chain Shirt",
           "kalkan": false,
           "silahlar": [
-            "Spear",
+            "Longbow",
+            "Spear"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "hunter",
+              "izci"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
             "Longbow",
             "Shortsword"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "seyyah"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Scimitar",
+            "Longbow"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ibliskiran",
+              "ejder-muhafizi"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Rapier",
+            "Longbow"
           ]
         },
         {
@@ -390,7 +475,8 @@
           "kosul": {
             "altSinif": [
               "suikastci",
-              "psisik-hancerler-kirpi"
+              "psisik-hancerler-kirpi",
+              "kamufle"
             ]
           },
           "zirh": "Studded Leather Armor",
@@ -411,19 +497,6 @@
           "silahlar": [
             "Quarterstaff",
             "Shortsword",
-            "Shortbow"
-          ]
-        },
-        {
-          "kosul": {
-            "altSinif": [
-              "imza_infazci"
-            ]
-          },
-          "zirh": "Studded Leather Armor",
-          "kalkan": false,
-          "silahlar": [
-            "Scimitar",
             "Shortbow"
           ]
         }

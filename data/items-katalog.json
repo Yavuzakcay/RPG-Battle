@@ -27201,9 +27201,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ateş hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ateş hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27241,9 +27241,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her soğuk hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her soğuk hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27281,9 +27281,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her yıldırım hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her yıldırım hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27321,9 +27321,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her gürültü hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her gürültü hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27361,9 +27361,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her asit hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her asit hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27401,9 +27401,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her zehir hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her zehir hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27441,9 +27441,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ışıltı hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ışıltı hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27481,9 +27481,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her nekrotik hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her nekrotik hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27521,9 +27521,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her psişik hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her psişik hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27561,9 +27561,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her kuvvet hasarı 3 azalır.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her kuvvet hasarı 3 azalır.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27618,9 +27618,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: ateş hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ateş hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: ateş hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ateş hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27675,9 +27675,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: soğuk hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 soğuk hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: soğuk hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 soğuk hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27732,9 +27732,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: yıldırım hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 yıldırım hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: yıldırım hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 yıldırım hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27789,9 +27789,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: gürültü hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 gürültü hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: gürültü hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 gürültü hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27846,9 +27846,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: asit hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 asit hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: asit hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 asit hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27903,9 +27903,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: zehir hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 zehir hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: zehir hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 zehir hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27960,9 +27960,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: ışıltı hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ışıltı hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: ışıltı hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ışıltı hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -28017,9 +28017,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: nekrotik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 nekrotik hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: nekrotik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 nekrotik hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -28074,9 +28074,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: psişik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 psişik hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: psişik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 psişik hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -28131,9 +28131,9 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: kuvvet hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 kuvvet hasarı verir.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: kuvvet hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 kuvvet hasarı verir.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -42935,15 +42935,22 @@
    "aile": "duelist-rapier",
    "evre": 1,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l1",
     "tr": "Eskrimci Meçi",
     "nadirlik": "siradan",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 10,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -42955,19 +42962,19 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex.",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json)."
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -42984,15 +42991,22 @@
    "aile": "duelist-rapier",
    "evre": 2,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l2",
     "tr": "Çelik Meç",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 400,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43005,19 +43019,19 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43034,15 +43048,22 @@
    "aile": "duelist-rapier",
    "evre": 3,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l3",
     "tr": "Meydan Okuyan Meç",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 450,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43055,7 +43076,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -43067,13 +43088,13 @@
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43090,15 +43111,22 @@
    "aile": "duelist-rapier",
    "evre": 4,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l4",
     "tr": "Çevik Adım Meçi",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 500,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43111,7 +43139,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -43123,13 +43151,13 @@
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43146,15 +43174,22 @@
    "aile": "duelist-rapier",
    "evre": 5,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l5",
     "tr": "Mehtap Meçi",
     "nadirlik": "nadir",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 4000,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43167,7 +43202,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -43179,13 +43214,13 @@
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43202,15 +43237,22 @@
    "aile": "duelist-rapier",
    "evre": 6,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l6",
     "tr": "Düello Ustası Meçi",
     "nadirlik": "nadir",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": 5000,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43223,7 +43265,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -43235,13 +43277,13 @@
      },
      {
       "ad": "Sınıf uyumu",
-      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
-    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43258,15 +43300,22 @@
    "aile": "duelist-rapier",
    "evre": 7,
    "uyumSinif": [
-    "rogue"
+    "rogue",
+    "ranger",
+    "wizard"
    ],
+   "uyumAltSinif": {
+    "wizard": [
+     "kilic-sarkisi-ogretisi"
+    ]
+   },
    "katalog": {
     "ref": "AILE#duelist-rapier-l7",
     "tr": "Son Karşılık",
     "nadirlik": "efsanevi",
     "tur": "silah",
     "yuva": "Harp silahı (yakın dövüş)",
-    "uyumKosulu": "Rogue",
+    "uyumKosulu": "Rogue, Ranger, Wizard (Keskin Ezgi Öğretisi)",
     "fiyatGp": null,
     "taban": "rapier",
     "hasar": "1d8 delici",
@@ -43279,7 +43328,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -43291,6 +43340,1772 @@
      },
      {
       "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue, Ranger ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l1",
+   "name": "Raider's Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "aile": "war-axe",
+   "evre": 1,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l1",
+    "tr": "Akıncı Baltası",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 10,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l2",
+   "name": "Steel Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-axe",
+   "evre": 2,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l2",
+    "tr": "Çelik Savaş Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 400,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l3",
+   "name": "Wolfpack Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-axe",
+   "evre": 3,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l3",
+    "tr": "Kurt Sürüsü Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 450,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l4",
+   "name": "Warchief's Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-axe",
+   "evre": 4,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l4",
+    "tr": "Savaş Şefi Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 500,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l5",
+   "name": "Blood Moon Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-axe",
+   "evre": 5,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l5",
+    "tr": "Kanlı Ay Baltası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 4000,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l6",
+   "name": "Ironrage Battleaxe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-axe",
+   "evre": 6,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l6",
+    "tr": "Demir Öfke Baltası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": 5000,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-axe-l7",
+   "name": "Axe of the Last Howl",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "war-axe",
+   "evre": 7,
+   "uyumSinif": [
+    "barbarian"
+   ],
+   "katalog": {
+    "ref": "AILE#war-axe-l7",
+    "tr": "Son Uluma Baltası",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian",
+    "fiyatGp": null,
+    "taban": "battleaxe",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+3",
+    "ozet": "Barbarian'ların savaş baltası: geniş ağızlı, tek elle de iki elle de savrulan balta. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian uyumlanabilir (çoklu sınıfta Barbarian sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l1",
+   "name": "Trapper's Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "aile": "war-bow",
+   "evre": 1,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l1",
+    "tr": "Tuzakçı Yayı",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 10,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l2",
+   "name": "Steelbound Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-bow",
+   "evre": 2,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l2",
+    "tr": "Çelik Kuşaklı Yay",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 400,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+1",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l3",
+   "name": "Falconer's Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-bow",
+   "evre": 3,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l3",
+    "tr": "Doğancı Yayı",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 450,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+1",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l4",
+   "name": "Windsong Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-bow",
+   "evre": 4,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l4",
+    "tr": "Rüzgâr Ezgisi Yayı",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 500,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+1",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l5",
+   "name": "Moonstring Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-bow",
+   "evre": 5,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l5",
+    "tr": "Ay Kirişi Yayı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 4000,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+2",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l6",
+   "name": "Skypiercer Longbow",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-bow",
+   "evre": 6,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l6",
+    "tr": "Gök Delen Yayı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": 5000,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+2",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-bow-l7",
+   "name": "Bow of the Unerring Star",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "war-bow",
+   "evre": 7,
+   "uyumSinif": [
+    "ranger",
+    "fighter"
+   ],
+   "katalog": {
+    "ref": "AILE#war-bow-l7",
+    "tr": "Şaşmaz Yıldızın Yayı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (menzilli, iki elli)",
+    "uyumKosulu": "Ranger, Fighter",
+    "fiyatGp": null,
+    "taban": "longbow",
+    "hasar": "1d8 delici",
+    "ustalik": "Slow",
+    "silahOzellikleri": [
+     "Ammunition",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "menzil": "150/600 ft",
+    "bonus": "+3",
+    "ozet": "Okçuların uzun yayı: iki elle gerilen, uzaktan vuran harp yayı. Evre yükseldikçe kolları, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger ya da Fighter uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger ya da Fighter sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "war-yataghan-l1",
+   "name": "Recruit's Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "aile": "war-yataghan",
+   "evre": 1,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l1",
+    "tr": "Acemi Yatağanı",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 10,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l2",
+   "name": "Steel Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-yataghan",
+   "evre": 2,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l2",
+    "tr": "Çelik Yatağan",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 400,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l3",
+   "name": "Vanguard Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-yataghan",
+   "evre": 3,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l3",
+    "tr": "Öncü Yatağanı",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 450,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l4",
+   "name": "Horsetail Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "war-yataghan",
+   "evre": 4,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l4",
+    "tr": "Tuğlu Yatağan",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 500,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l5",
+   "name": "Crescent Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-yataghan",
+   "evre": 5,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l5",
+    "tr": "Hilal Yatağanı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 4000,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l6",
+   "name": "Conqueror's Yataghan",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "war-yataghan",
+   "evre": 6,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l6",
+    "tr": "Fatih Yatağanı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": 5000,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-yataghan-l7",
+   "name": "Yataghan of the Last Charge",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "war-yataghan",
+   "evre": 7,
+   "uyumSinif": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#war-yataghan-l7",
+    "tr": "Son Hücumun Yatağanı",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Fighter, Paladin, Ranger",
+    "fiyatGp": null,
+    "taban": "longsword",
+    "hasar": "1d8 kesici (iki elle 1d10)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Finesse",
+     "Versatile"
+    ],
+    "bonus": "+3",
+    "ozet": "İçe kavisli, dengeli savaş yatağanı: gücünle de çevikliğinle de savrulur. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Finesse, Versatile; ustalığı Sap. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Kavisli Ağız",
+      "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Fighter, Paladin ya da Ranger uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Fighter, Paladin ya da Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kavisli Ağız",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "yetenek": "strDex"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "siege-hammer-l1",
+   "name": "Mason's Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "aile": "siege-hammer",
+   "evre": 1,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l1",
+    "tr": "Taşçı Çekici",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 10,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l2",
+   "name": "Steel Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "siege-hammer",
+   "evre": 2,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l2",
+    "tr": "Çelik Savaş Çekici",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 400,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l3",
+   "name": "Stonebreaker Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "siege-hammer",
+   "evre": 3,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l3",
+    "tr": "Taş Kıran Çekici",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 450,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l4",
+   "name": "Rampart Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "siege-hammer",
+   "evre": 4,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l4",
+    "tr": "Sur Döven Çekici",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 500,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l5",
+   "name": "Thunderhead Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "siege-hammer",
+   "evre": 5,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l5",
+    "tr": "Gök Gürültüsü Çekici",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 4000,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l6",
+   "name": "Mountainheart Warhammer",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "siege-hammer",
+   "evre": 6,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l6",
+    "tr": "Dağ Yüreği Çekici",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": 5000,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "siege-hammer-l7",
+   "name": "Hammer of the First Forge",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 5,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "siege-hammer",
+   "evre": 7,
+   "uyumSinif": [
+    "barbarian",
+    "cleric"
+   ],
+   "katalog": {
+    "ref": "AILE#siege-hammer-l7",
+    "tr": "İlk Ocağın Çekici",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Barbarian, Cleric",
+    "fiyatGp": null,
+    "taban": "warhammer",
+    "hasar": "1d8 ezici (iki elle 1d10)",
+    "ustalik": "Push",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+3",
+    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Barbarian ya da Cleric uyumlanabilir (çoklu sınıfta bu sınıflardan biri yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter uyumlanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+   }
+  },
+  {
+   "id": "headsman-axe-l1",
+   "name": "Novice Headsman's Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "aile": "headsman-axe",
+   "evre": 1,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l1",
+    "tr": "Çırak Cellat Baltası",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 10,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Sınıf uyumu",
       "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
@@ -43298,6 +45113,1432 @@
     ],
     "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
     "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l2",
+   "name": "Steel Headsman's Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "headsman-axe",
+   "evre": 2,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l2",
+    "tr": "Çelik Cellat Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 400,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+1",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l3",
+   "name": "Hooded Headsman's Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "headsman-axe",
+   "evre": 3,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l3",
+    "tr": "Kukuletalı Cellat Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 450,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+1",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l4",
+   "name": "Gallows Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "headsman-axe",
+   "evre": 4,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l4",
+    "tr": "Darağacı Baltası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 500,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+1",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l5",
+   "name": "Duskfall Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "headsman-axe",
+   "evre": 5,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l5",
+    "tr": "Gün Batımı Baltası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 4000,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+2",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l6",
+   "name": "Verdict Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "headsman-axe",
+   "evre": 6,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l6",
+    "tr": "Hüküm Baltası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": 5000,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+2",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "headsman-axe-l7",
+   "name": "Axe of the Final Sentence",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "headsman-axe",
+   "evre": 7,
+   "uyumSinif": [
+    "rogue"
+   ],
+   "katalog": {
+    "ref": "AILE#headsman-axe-l7",
+    "tr": "Son Hükmün Baltası",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Harp silahı (yakın dövüş)",
+    "uyumKosulu": "Rogue",
+    "fiyatGp": null,
+    "taban": "rapier",
+    "hasar": "1d8 kesici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse"
+    ],
+    "bonus": "+3",
+    "ozet": "Cellatların tek elli baltası: ince saplı, dengesi bileğe göre ayarlanmış hafif balta; tek temiz darbe için. Evre yükseldikçe ağzı, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Tek elli balta: 1d8 kesici; Finesse; ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Cellat Dengesi",
+      "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Rogue uyumlanabilir (çoklu sınıfta Rogue sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Rogue sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Cellat Dengesi",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "hasarTuru": "slashing"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l1",
+   "name": "Diver's Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "aile": "harpoon-gun",
+   "evre": 1,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l1",
+    "tr": "Dalgıç Zıpkın Tabancası",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 10,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l2",
+   "name": "Steel Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "harpoon-gun",
+   "evre": 2,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l2",
+    "tr": "Çelik Zıpkın Tabancası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 400,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l3",
+   "name": "Reefhunter Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "harpoon-gun",
+   "evre": 3,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l3",
+    "tr": "Resif Avcısı Zıpkın Tabancası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 450,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l4",
+   "name": "Tidewinch Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "harpoon-gun",
+   "evre": 4,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l4",
+    "tr": "Gelgit Makaralı Zıpkın Tabancası",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 500,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+1",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l5",
+   "name": "Stormline Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "harpoon-gun",
+   "evre": 5,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l5",
+    "tr": "Fırtına Halatlı Zıpkın Tabancası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 4000,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l6",
+   "name": "Deepwarden Harpoon Gun",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "harpoon-gun",
+   "evre": 6,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l6",
+    "tr": "Derin Su Bekçisi Zıpkın Tabancası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": 5000,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "harpoon-gun-l7",
+   "name": "Harpoon of the Lightless Deep",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "harpoon-gun",
+   "evre": 7,
+   "uyumSinif": [
+    "ranger"
+   ],
+   "katalog": {
+    "ref": "AILE#harpoon-gun-l7",
+    "tr": "Işıksız Derinliğin Zıpkını",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Basit silah (menzilli, halatlı)",
+    "uyumKosulu": "Ranger",
+    "fiyatGp": null,
+    "taban": "dart",
+    "hasar": "1d8 delici",
+    "ustalik": "Vex",
+    "silahOzellikleri": [
+     "Finesse",
+     "Thrown"
+    ],
+    "menzil": "30/90 ft (geri döner)",
+    "bonus": "+3",
+    "ozet": "Dalgıçların zıpkın tabancası: yayla fırlayan zıpkın halatıyla geri çekilir. Evre yükseldikçe yayı ve zıpkını, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Zıpkın tabancası: 1d8 delici; Finesse, Thrown; menzil 30/90 ft (geri döner); ustalığı Vex. Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Halatlı Zıpkın",
+      "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Ranger uyumlanabilir (çoklu sınıfta Ranger sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Ranger sınıfı olmayan karakter uyumlanamaz."
+   },
+   "paket": {
+    "s154": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halatlı Zıpkın",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "1d8",
+         "menzil": [
+          30,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wayfarer-staff-l1",
+   "name": "Traveler's Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "aile": "wayfarer-staff",
+   "evre": 1,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l1",
+    "tr": "Yolcu Değneği",
+    "nadirlik": "siradan",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 10,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json)."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l2",
+   "name": "Ironshod Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "wayfarer-staff",
+   "evre": 2,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l2",
+    "tr": "Demir Uçlu Değnek",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 400,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l3",
+   "name": "Mountain Path Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "wayfarer-staff",
+   "evre": 3,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l3",
+    "tr": "Dağ Yolu Değneği",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 450,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l4",
+   "name": "Flowing River Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "aile": "wayfarer-staff",
+   "evre": 4,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l4",
+    "tr": "Akan Irmak Değneği",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 500,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+1",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l5",
+   "name": "Still Mind Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "wayfarer-staff",
+   "evre": 5,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l5",
+    "tr": "Dingin Zihin Değneği",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 4000,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l6",
+   "name": "Thousand Steps Staff",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "aile": "wayfarer-staff",
+   "evre": 6,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l6",
+    "tr": "Bin Adım Değneği",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": 5000,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+2",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
+   }
+  },
+  {
+   "id": "wayfarer-staff-l7",
+   "name": "Staff of the Endless Road",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 4,
+   "effects": {},
+   "bonus": {
+    "weapon": 3
+   },
+   "aile": "wayfarer-staff",
+   "evre": 7,
+   "uyumSinif": [
+    "monk"
+   ],
+   "katalog": {
+    "ref": "AILE#wayfarer-staff-l7",
+    "tr": "Bitmeyen Yolun Değneği",
+    "nadirlik": "efsanevi",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın dövüş)",
+    "uyumKosulu": "Monk",
+    "fiyatGp": null,
+    "taban": "quarterstaff",
+    "hasar": "1d6 ezici (iki elle 1d8)",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Versatile"
+    ],
+    "bonus": "+3",
+    "ozet": "Gezgin keşişlerin değneği: yolda dayanak, dövüşte silah. Monk silahıdır (DEX ve Martial Arts zarı işler). Evre yükseldikçe başlığı, büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Taş bu silahın isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8 (turda bir kez); kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf uyumu",
+      "metin": "Yalnız Monk uyumlanabilir (çoklu sınıfta Monk sınıfı yeter). Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Monk sınıfı olmayan karakter uyumlanamaz."
    }
   },
   {
@@ -43780,6 +47021,269 @@
    }
   },
   {
+   "id": "folding-buckler-l1",
+   "name": "Tinker's Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "aile": "folding-buckler",
+   "evre": 1,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l1",
+    "tr": "Tamirci Katlanır Kalkanı",
+    "nadirlik": "siradan",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 10,
+    "taban": "Kol Kalkanı",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     }
+    ],
+    "riskler": "Kalkanla birlikte takılmaz.",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez."
+   }
+  },
+  {
+   "id": "folding-buckler-l2",
+   "name": "Steel Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "aile": "folding-buckler",
+   "evre": 2,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l2",
+    "tr": "Çelik Katlanır Kalkan",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 400,
+    "taban": "Kol Kalkanı",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     }
+    ],
+    "riskler": "Kalkanla birlikte takılmaz.",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez."
+   }
+  },
+  {
+   "id": "folding-buckler-l3",
+   "name": "Spring-Latched Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "aile": "folding-buckler",
+   "evre": 3,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l3",
+    "tr": "Yaylı Katlanır Kalkan",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 450,
+    "taban": "Kol Kalkanı",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Kalkanla birlikte takılmaz.",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez."
+   }
+  },
+  {
+   "id": "folding-buckler-l4",
+   "name": "Gearwork Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {},
+   "aile": "folding-buckler",
+   "evre": 4,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l4",
+    "tr": "Dişlili Katlanır Kalkan",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 500,
+    "taban": "Kol Kalkanı",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Kalkanla birlikte takılmaz.",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez."
+   }
+  },
+  {
+   "id": "folding-buckler-l5",
+   "name": "Fanleaf Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {
+    "acBonus": 1
+   },
+   "aile": "folding-buckler",
+   "evre": 5,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l5",
+    "tr": "Yelpaze Yapraklı Katlanır Kalkan",
+    "nadirlik": "nadir",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 4000,
+    "taban": "Kol Kalkanı",
+    "bonus": "AC: +1",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. AC'ne +1 ekler.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez; uyum yapmayan AC ekini alamaz."
+   }
+  },
+  {
+   "id": "folding-buckler-l6",
+   "name": "Dragonscale Folding Buckler",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {
+    "acBonus": 1
+   },
+   "aile": "folding-buckler",
+   "evre": 6,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l6",
+    "tr": "Ejder Pullu Katlanır Kalkan",
+    "nadirlik": "nadir",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": 5000,
+    "taban": "Kol Kalkanı",
+    "bonus": "AC: +1",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. AC'ne +1 ekler.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez; uyum yapmayan AC ekini alamaz."
+   }
+  },
+  {
+   "id": "folding-buckler-l7",
+   "name": "Buckler of the Unfolding Dawn",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür.",
+   "weight": 2,
+   "effects": {
+    "acBonus": 2
+   },
+   "aile": "folding-buckler",
+   "evre": 7,
+   "kolKalkani": true,
+   "katalog": {
+    "ref": "AILE#folding-buckler-l7",
+    "tr": "Açılan Şafağın Kalkanı",
+    "nadirlik": "efsanevi",
+    "tur": "kalkan",
+    "yuva": "kol",
+    "fiyatGp": null,
+    "taban": "Kol Kalkanı",
+    "bonus": "AC: +2",
+    "ozet": "Kola bağlanan katlanır kalkan: tokası çekilince yaprakları açılır, takılı değilken avuç içi kadar kapanır. Evre yükseldikçe yaprakları, koruması ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Kol kalkanı",
+      "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. AC'ne +2 ekler.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir; Sv.3 o türe bağışıklık verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Herkes takabilir; eğitim ya da sınıf istemez; uyum yapmayan AC ekini alamaz."
+   }
+  },
+  {
    "id": "primal-elemental-stone-fire",
    "name": "Primal Elemental Stone (Fire)",
    "kaynak": "katalog-1",
@@ -43804,12 +47308,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: ateş hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: ateş hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -43838,12 +47342,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: soğuk hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: soğuk hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -43872,12 +47376,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: yıldırım hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: yıldırım hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -43906,12 +47410,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: gürültü hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: gürültü hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -43940,12 +47444,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: asit hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: asit hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -43974,12 +47478,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: zehir hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: zehir hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -44008,12 +47512,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: ışıltı hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: ışıltı hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -44042,12 +47546,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: nekrotik hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: nekrotik hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -44076,12 +47580,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: psişik hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: psişik hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
@@ -44110,12 +47614,12 @@
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: kuvvet hasarına bağışık olursun.",
+      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: kuvvet hasarına bağışık olursun.",
       "durum": "calisir",
-      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "riskler": "Yalnız sınıf silahının, kalkan ailesinin ya da Katlanır Kalkan'ın L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },

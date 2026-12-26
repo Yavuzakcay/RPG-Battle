@@ -823,7 +823,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   yetkinlik: {
     not: 'Alt sınıfın verdiği zırh/kalkan ve silah eğitimi (oluşturucu ve savaş: AC, yetkin saldırı, eğitimsiz zırh cezası yok).', tetikler: ['pasif'],
     alanlar: { zirhlar: { tip: 'enumListe', degerler: ['hafif', 'orta', 'agir', 'kalkan'], not: 'Zırh eğitimi.' },
-      silahlar: { tip: 'enumListe', degerler: ['basit', 'harp'], not: 'Silah yetkinliği (harp: bütün harp silahları).' },
+      silahlar: { tip: 'enumListe', degerler: ['basit', 'harp', 'cevikHarp'], not: 'Silah yetkinliği (harp: bütün harp silahları; cevikHarp, 216+: Finesse özellikli yakın dövüş harp silahları).' },
+      silahKimlikleri: OBJ('ALT-SINIF-ESYA (216+ savaşta): adıyla yetkin olunan silahlar (`data/weapons.json` kimlikleri; o tabandan büyülü silahlar da): `["longsword"]`.', (v) => !Array.isArray(v) || !v.length || v.some((x) => typeof x !== 'string' || !/^[a-z][a-z-]*$/.test(x))),
+      monkSilahi: B('ALT-SINIF-ESYA (216+ savaşta): `silahKimlikleri` Monk silahı da sayılır (Martial Arts: DEX ve zarı).'),
       yakinSilah: E(['cha'], 'KUCUK-MOTOR 3: yakın dövüş silahıyla (fırlatma ve yan el dahil) saldırı ve hasarda bu yetenek, yüksekse (karakter kâğıdı ve savaş).', { varsayilan: undefined }),
       kontrolEki: OBJ('KUCUK-MOTOR 2: bir yeteneğin bütün beceri kontrollerine başka bir yetenek değiştiricisi (en az 0) eklenir: `{ "yetenek": "cha", "ek": "wis" }` (karakter kâğıdı ve savaş).', kontrolEkiHata) },
     sistem: '`rules/classFeatures.ts` `packTraining` → `armorProficient` / `weaponProficient` (karakter sayfasının alt sınıf ve seviyesiyle). Oluşturucu ve savaş kuruluşu; kural sürümünden bağımsız (karakter verisi).',

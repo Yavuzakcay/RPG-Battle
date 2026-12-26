@@ -5,7 +5,7 @@
  */
 import { classes, getClass, spellSlots, spells, type Weapon } from '../data';
 import type { Ability } from './abilities';
-import { classKit, classResources, gainedFeatures, optionTraining, packTraining, resourceDef, speedBonus, type ClassKit } from './classFeatures';
+import { classKit, classResources, gainedFeatures, optionTraining, packTraining, paketSilahi, resourceDef, speedBonus, type ClassKit } from './classFeatures';
 import { invocationKit, invocationSlots, type InvocationKit } from './invocations';
 import { armorProficient, finalScores, spellSlotsFor, type CharacterSheet, type DerivedStats, type Scores } from './stats';
 import { weaponProficient } from './mastery';
@@ -19,7 +19,7 @@ import { advancementSlots, casterCtx, type AdvancementSlot, type FeatCtx } from 
 import { SKILLS, type Skill } from './skills';
 import { I, IMc } from './issueText';
 
-type Sheet = Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>;
+type Sheet = Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices' | 'silahEgitimiEski'>;
 type Die = 6 | 8 | 10 | 12;
 
 /** Çoklu sınıfın büyü yapısı (SRD 5.2.1 s. 25–26). */
@@ -54,9 +54,9 @@ export const MC_IMPL = {
   /** Silah yetkinliği: ilk sınıfın tamamı; sonrakilerden kutudaki Martial silahlar + o sınıfın özellikleri. */
   weaponProficient(sheet: Sheet, weapon: Weapon): boolean {
     return classesOf(sheet).some((e, i) => i === 0
-      ? weaponProficient(e.classId, weapon, sheet.featureChoices, { subclassId: e.subclassId, level: e.level })
+      ? weaponProficient(e.classId, weapon, sheet.featureChoices, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}) })
       : weapon.category === 'simple' || ((multiclassInfo(e.classId)?.ek.silah ?? []).includes('martial') && weapon.category === 'martial')
-        || optionTraining(e.classId, sheet.featureChoices).martialWeapons || packTraining(e.classId, { subclassId: e.subclassId, level: e.level }).martialWeapons);
+        || optionTraining(e.classId, sheet.featureChoices).martialWeapons || paketSilahi(packTraining(e.classId, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}) }), weapon));
   },
 
   /** Sınıf özelliğinden yetenek artışları, her sınıfın kendi seviyesiyle. */

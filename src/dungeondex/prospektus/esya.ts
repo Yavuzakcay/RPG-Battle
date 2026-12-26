@@ -7,7 +7,7 @@
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
 import { itemTone } from '../../rules/itemWorks';
-import { ozelTurAdi } from '../../rules/turAdi';
+import { ozelTurAdi, tabanGizli } from '../../rules/turAdi';
 import { gucYazisi, kisaYazi, paragrafYazi } from '../../ui/trDesc';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
@@ -181,7 +181,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.etken.push(...row(L.l.mastery, k.ustalik));
     // HEX-TAKIM C: kendi tür adı olan silahta (Boomerang, Katana…) önce o, taban ayrıntı.
     S.etken.push(...row(L.l.kind, ozelTurAdi(it)));
-    S.etken.push(...row(L.l.base, taban));
+    if (!tabanGizli(it)) S.etken.push(...row(L.l.base, taban));
     S.etken.push(...row(L.l.baseDiff, kisa(k.tabanFarki)));
     if (it.charges) S.etken.push(...row(L.l.charges, String(it.charges)));
     S.risk.push(...paragraf(k.riskler));

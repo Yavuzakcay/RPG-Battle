@@ -5,8 +5,11 @@
     "eye-medallion": "Medallion",
     "war-fan": "War Fan",
     "chakram": "Chakram",
-    "censer-mace": "Censer", "throwing-star": "Throwing Star", "wrist-blade": "Wrist Blade", "crystal-dagger": "Crystal Dagger"
+    "censer-mace": "Censer", "throwing-star": "Throwing Star", "wrist-blade": "Wrist Blade", "crystal-dagger": "Crystal Dagger",
+    "war-yataghan": "Yataghan", "headsman-axe": "Axe", "harpoon-gun": "Harpoon Gun", "wayfarer-staff": "Staff"
   },
+  "_tabanGizli": "ALT-SINIF-ESYA: kuralı tabanından, ama kartta tabanın adı yazılmayan aileler.",
+  "tabanGizli": ["headsman-axe"],
   "esya": {
     "boomerang": "Boomerang",
     "ember-perfume-bottle": "Perfume Bottle",

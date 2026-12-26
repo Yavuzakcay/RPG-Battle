@@ -27,7 +27,7 @@ describe('kuşanma türü ve taban', () => {
     for (const it of items) {
       const t = it.katalog?.tur;
       if (it.muhur || it.cerceve) expect(kusanmaTuru(it), it.id).toBeNull();
-      else if (t === 'kalkan') expect(kusanmaTuru(it), it.id).toBe('kalkan');
+      else if (t === 'kalkan') expect(kusanmaTuru(it), it.id).toBe(it.kolKalkani ? 'kol' : 'kalkan');
       else if (t === 'zirh') expect(kusanmaTuru(it), it.id).toBe(it.gizli || it.katalog?.taban === 'Zırhsız' ? null : 'zirh');
     }
     expect(kusanmaTuru(items.find((i) => i.id.startsWith('ammunition-1')))).toBeNull();

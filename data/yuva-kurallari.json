@@ -104,7 +104,15 @@
    "wrist-blade": true,
    "crystal-dagger": true,
    "duelist-rapier": true,
-   "knight-shield": "zirh"
+   "war-axe": true,
+   "war-bow": true,
+   "war-yataghan": true,
+   "siege-hammer": true,
+   "headsman-axe": true,
+   "harpoon-gun": true,
+   "wayfarer-staff": true,
+   "knight-shield": "zirh",
+   "folding-buckler": "zirh"
   }
  },
  "taslar": {

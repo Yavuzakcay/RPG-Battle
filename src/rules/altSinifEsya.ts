@@ -4,13 +4,13 @@
  * kayıt değişmez: ad ve ikonu `src/ui/esyaGorunumu.ts` çizer, öneriyi oluşturucu (`builderDefaults.ts`, `hazir.ts`) kullanır.
  */
 import data from '../../data/alt-sinif-esya.json';
-import { items, weapons, type Item, type Weapon } from '../data';
+import { getClass, items, weapons, type Item, type Weapon } from '../data';
 import { subclassLevel } from './classFeatures';
 import { itemTier } from './itemCategory';
 import { giyilenler, kusanmaEsyasi, kusanmaGorunumu } from './kusanma';
 import { sheetWeaponProficient } from './mastery';
 import { classesOf } from './mcHook';
-import { attunementCount, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
+import { attunementCount, bareScores, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
 import { takmaEngeli } from './takmaKosulu';
 
 interface YadigarSilahi { sinif: string; altSinif: string; ikon: string; taban: string[]; oner?: boolean; buyur?: boolean; aile?: string }
@@ -22,6 +22,8 @@ const D = data as unknown as {
   aile: Record<string, { kimlik: string; yer: Yer; altSinifla?: boolean }>;
   kalkanCizimi: boolean;
   kalkanli: { kimlik: string } & Record<KalkanSirasi, Record<'silah' | 'kalkan', Array<[number, number]>>>;
+  /** Katlanır Kalkan: kalkansız karakterde evreler. */ kolKalkani: { kimlik: string; evre: Array<[number, number]> };
+  /** DEX'i yüksek karakterde ailenin yerine gelen: sınıf → aile → aile. */ cevikEs: Record<string, Record<string, string>>;
   ozel: Record<string, { kimlik?: string; sira?: string[]; kalkan?: true } | null>;
   esyaTablosu: Array<{ enAz: number } & Record<EsyaNadirligi, number>>;
 };
@@ -94,16 +96,30 @@ export function yadigarDonanimi(s: CharacterSheet, aile?: string): { silahlar: s
 }
 
 /** Sınıfın önerebildiği bütün silahlar: kendi ailesi, alt sınıflarının aileleri ve sıralı eşyaları. */
-const SINIF_SILAHLARI = new Map(Object.entries(D.aile).map(([c, a]) => { const l = Object.entries(D.ozel).filter(([k]) => k.startsWith(`${c}/`)).map(([, x]) => x); return [c, { aile: new Set([a.kimlik, ...l.flatMap((x) => x?.kimlik ?? [])]), esya: new Set(l.flatMap((x) => x?.sira ?? [])) }]; }));
+const SINIF_SILAHLARI = new Map(Object.entries(D.aile).map(([c, a]) => { const l = Object.entries(D.ozel).filter(([k]) => k.startsWith(`${c}/`)).map(([, x]) => x); return [c, { aile: new Set([a.kimlik, ...l.flatMap((x) => x?.kimlik ?? []), ...Object.values(D.cevikEs[c] ?? {})]), esya: new Set(l.flatMap((x) => x?.sira ?? [])) }]; }));
 /** Eşya karakterin sınıfının önerilen silahlarından mı. */
 export const sinifSilahiMi = (s: Pick<CharacterSheet, 'classId'>, ad: string): boolean => { const a = SINIF_SILAHLARI.get(s.classId), it = kusanmaEsyasi(ad); return !!a && !!it && (a.aile.has(it.aile ?? '') || a.esya.has(it.id)); };
 /** Sayfada taşınan sınıf silahı (kuşanılan ya da çantada). */
 export const sinifSilahlari = (s: Pick<CharacterSheet, 'classId' | 'itemNames' | 'canta'>): string[] => [...s.itemNames, ...(s.canta ?? [])].filter((n) => sinifSilahiMi(s, n));
 
-/** Sayfada taşınan önerilebilir eşyalar: sınıf silahı ve kalkan ailesi. */
+/** Sayfada taşınan önerilebilir eşyalar: sınıf silahı, kalkan ailesi ve Katlanır Kalkan. */
 export const oneriEsyalari = (s: Pick<CharacterSheet, 'classId' | 'itemNames' | 'canta'>): string[] => [...sinifSilahlari(s), ...kalkanlari(s)];
-export const kalkanlari = (s: Pick<CharacterSheet, 'itemNames' | 'canta'>): string[] => [...s.itemNames, ...(s.canta ?? [])].filter(sinifKalkaniMi);
+/** Taşınan kalkan ailesi ve Katlanır Kalkan eşyaları. */
+export const kalkanlari = (s: Pick<CharacterSheet, 'itemNames' | 'canta'>): string[] => [...s.itemNames, ...(s.canta ?? [])].filter((n) => sinifKalkaniMi(n) || kolKalkaniMi(n));
 
+/** STR ve DEX'in yükseği (eşitlikte sınıfın yetenek önceliğinde önce gelen); puanı olmayan sayfada `null`. */
+export function gucluYetenek(s: Pick<CharacterSheet, 'classId'> & Partial<CharacterSheet>): 'str' | 'dex' | null {
+  if (!s.baseScores) return null;
+  let x = s.baseScores;
+  try { x = bareScores(s as CharacterSheet); } catch { /* taban puanlar */ }
+  if (x.dex !== x.str) return x.dex > x.str ? 'dex' : 'str';
+  const order = getClass(s.classId).abilityPriority;
+  return order.indexOf('dex') < order.indexOf('str') ? 'dex' : 'str';
+}
+/** DEX'i yüksek karakterde ailenin Finesse eşi (`cevikEs`). */
+const aileOf = (s: Kimlik & Partial<CharacterSheet>, aile: string): string => { const es = D.cevikEs[s.classId]?.[aile]; return es && gucluYetenek(s) === 'dex' ? es : aile; };
+/** Silahın kendisi ya da tabanı Finesse mi (yatağan: tabanı Longsword). */
+const cevikMi = (x: SinifSilahi): boolean => !!x.taban.finesse || !!x.it.katalog?.silahOzellikleri?.includes('Finesse');
 export interface SinifSilahi { it: Item; taban: Weapon; yer: Yer }
 const ozelOf = (s: Kimlik) => { const alt = acikAltSiniflar(s).find((e) => e.classId === s.classId)?.subclassId; return { alt, ozel: alt ? D.ozel[`${s.classId}/${alt}`] : undefined }; };
 /** Alt sınıfın önerilen donanımında kalkan ailesi varsa evre sırası. */
@@ -113,22 +129,25 @@ export function sinifKalkani(s: Kimlik, sira = kalkanSirasi(s)): Item | null {
   const evre = sira ? evreOf(D.kalkanli[sira].kalkan, s.level) : 0;
   return (evre && items.find((i) => i.id === `${D.kalkanli.kimlik}-l${evre}`)) || null;
 }
+/** Kalkansız karakterin bu seviyedeki Katlanır Kalkan'ı (sınır denetimi olmadan); 11. seviyenin altında yok. */
+export const kolKalkani = (s: Pick<Kimlik, 'level'>): Item | null => { const evre = evreOf(D.kolKalkani.evre, s.level); return (evre && items.find((i) => i.id === `${D.kolKalkani.kimlik}-l${evre}`)) || null; };
+export const kolKalkaniMi = (ad: string): boolean => kusanmaEsyasi(ad)?.aile === D.kolKalkani.kimlik;
 /** Eşya kalkan ailesinden mi. */
 export const sinifKalkaniMi = (ad: string): boolean => kusanmaEsyasi(ad)?.aile === D.kalkanli.kimlik;
 
 /** Karakterin bu seviyedeki silahı (yetkinlik ve sınır denetimi olmadan): alt sınıfınınki (`ozel`), yoksa sınıf ailesinin evresi; 1. seviyede yok. */
-export function sinifSilahi(s: Kimlik, sira = kalkanSirasi(s)): SinifSilahi | null {
+export function sinifSilahi(s: Kimlik & Partial<CharacterSheet>, sira = kalkanSirasi(s)): SinifSilahi | null {
   const a = D.aile[s.classId], { alt, ozel } = ozelOf(s);
   if (!a || ozel === null || (a.altSinifla && !alt)) return null;
   const evre = sira ? evreOf(D.kalkanli[sira].silah, s.level) : silahEvresi(s.level), hak = esyaSayisi(s.level);
-  const id = ozel?.sira ? ozel.sira.filter((x) => { const it = items.find((i) => i.id === x); return !!it && hak[itemTier(it) as EsyaNadirligi] > 0; }).pop() : evre ? `${ozel?.kimlik ?? a.kimlik}-l${evre}` : undefined;
+  const id = ozel?.sira ? ozel.sira.filter((x) => { const it = items.find((i) => i.id === x); return !!it && hak[itemTier(it) as EsyaNadirligi] > 0; }).pop() : evre ? `${aileOf(s, ozel?.kimlik ?? a.kimlik)}-l${evre}` : undefined;
   const it = items.find((i) => i.id === id), taban = weapons.find((w) => w.id === it?.katalog?.taban);
   return it && taban ? { it, taban, yer: ozel ? 'ana' : a.yer } : null;
 }
 
 /** Eşya sayı ve uyum sınırını aşmadan eklenebilir mi (sınıfın öbür evreleri ve kalkan ailesi sayılmaz: yerine geçer); `yaninda`: onunla birlikte önerilen. */
 export function sinifSilahiSigar(s: CharacterSheet, it: Item, yaninda: readonly string[] = []): boolean {
-  const oburleri = [...s.itemNames.filter((n) => !sinifSilahiMi(s, n) && !sinifKalkaniMi(n)), ...yaninda];
+  const oburleri = [...s.itemNames.filter((n) => !sinifSilahiMi(s, n) && !sinifKalkaniMi(n) && !kolKalkaniMi(n)), ...yaninda];
   const tier = itemTier(it) as EsyaNadirligi;
   const ayni = oburleri.filter((n) => { const x = items.find((i) => i.name === n); return !!x && (x.katalog?.nadirlik || x.srd?.startsWith('magic-items')) && itemTier(x) === tier; }).length;
   return ayni < (esyaSayisi(s.level)[tier] ?? 0) && (!it.attunement || attunementCount(oburleri) < maxAttuned(s));
@@ -141,15 +160,15 @@ export function sinifSilahiSigar(s: CharacterSheet, it: Item, yaninda: readonly 
 export function sinifSilahiOnerisi(s: CharacterSheet, kit: { shield: boolean; weapons: readonly string[]; dex?: boolean }): { ad: string; aile?: string; kalan: string[] } | null {
   const x = sinifSilahi(s);
   // Pact of the Blade pact silahında yetkinlik verir (koşulu kapı denetler).
-  if (!x || takmaEngeli(s, x.it) || !(x.it.uyumKosul || sheetWeaponProficient(s, x.taban)) || (kit.shield && x.taban.twoHanded) || (kit.dex && !x.taban.finesse && !x.taban.ranged) || !sinifSilahiSigar(s, x.it)) return null;
+  if (!x || takmaEngeli(s, x.it) || !(x.it.uyumKosul || sheetWeaponProficient(s, x.taban)) || (kit.shield && x.taban.twoHanded) || (kit.dex && !cevikMi(x) && !x.taban.ranged) || !sinifSilahiSigar(s, x.it)) return null;
   const ana = weapons.find((w) => w.name === kit.weapons[0]);
   if (x.yer === 'ana' && ana?.ranged && !x.taban.ranged) return null;
   const cikan = x.yer === 'ana' ? ana?.name : x.yer === 'taban' ? x.taban.name : undefined;
   return { ad: x.it.name, ...(x.it.aile ? { aile: x.it.aile } : {}), kalan: kit.weapons.filter((n) => n !== cikan) };
 }
 
-/** Önerilen donanımın kalkanı: kalkan ailesinin evresi (`silah`: birlikte önerilen sınıf silahı); kalkansız sette, sınır doluysa ya da öneri yoksa null (sıradan Shield kalır). */
+/** Önerilen donanımın kalkanı: kalkansız sette Katlanır Kalkan; kalkanlıda kalkan ailesinin evresi (`silah`: birlikte önerilen sınıf silahı); kalkansız sette, sınır doluysa ya da öneri yoksa null (sıradan Shield kalır). */
 export function sinifKalkaniOnerisi(s: CharacterSheet, kit: { shield: boolean }, silah?: string): string | null {
-  const it = kit.shield ? sinifKalkani(s) : null;
+  const it = kit.shield ? sinifKalkani(s) : kolKalkani(s);
   return it && sinifSilahiSigar(s, it, silah ? [silah] : []) ? it.name : null;
 }

@@ -867,8 +867,8 @@
             "en": "Keen Resonance"
           },
           "description": {
-            "tr": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar.",
-            "en": "When you enter the mode, you add Int to your AC and concentration saves, and your walking speed increases by 10 ft."
+            "tr": "Moda geçince AC'ye ve Konsantrasyona Int ekler, yürüme hızı +10 ft artar. Longsword'da ve Finesse özellikli yakın dövüş harp silahlarında yetkinsin.",
+            "en": "When you enter the mode, you add Int to your AC and concentration saves, and your walking speed increases by 10 ft. You are proficient with the Longsword and with Martial Melee weapons that have the Finesse property."
           },
           "status": "calisir",
           "ilkeller": [
@@ -942,6 +942,15 @@
                 "kendiMod:int:7"
               ],
               "surumMin": 197
+            },
+            {
+              "tur": "yetkinlik",
+              "silahlar": [
+                "cevikHarp"
+              ],
+              "silahKimlikleri": [
+                "longsword"
+              ]
             }
           ]
         },

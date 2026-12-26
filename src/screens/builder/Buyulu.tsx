@@ -17,7 +17,7 @@ import { Fold, InfoPop } from './shared';
 /** Bir seferde çizilen kart (telefonda 250 kart birden çizilmesin). */
 export const BUYULU_SAYFA = 24;
 const ZIRH_GRUPLARI = ['light', 'medium', 'heavy', 'shield'] as const;
-const zirhGrubunda = (it: Item, g: string): boolean => (g === 'shield' ? kusanmaTuru(it) === 'kalkan' : tabanAdaylari(it).some((n) => armor.find((a) => a.name === n)?.type === g));
+const zirhGrubunda = (it: Item, g: string): boolean => (g === 'shield' ? kusanmaTuru(it) === 'kalkan' || kusanmaTuru(it) === 'kol' : tabanAdaylari(it).some((n) => armor.find((a) => a.name === n)?.type === g));
 
 export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh'; /** "Kullanabildiklerim": sınıfı, koşulu, şartı ve yetkinliği tutanlar. */ yalnizYetkin: boolean; engel: (it: Item) => string | null; onSec: (it: Item) => void; /** Bu aramayla açık başlar (boş metin: süzgeçsiz). */ ilkArama?: string }) {
   const L = t(), W = L.builder.wiz, { sheet: s, tur } = props;
@@ -28,7 +28,7 @@ export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh
   // Kartlar kat açılınca çizilir (sihirbazın her tuşunda yüzlerce eşya hesaplanmasın).
   const [acik, setAcik] = useState(props.ilkArama !== undefined);
   const q = ara.trim().toLocaleLowerCase(getLang());
-  const hepsi = items.filter((it) => { const k = kusanmaTuru(it); return !it.gizli && (tur === 'silah' ? k === 'silah' : k === 'zirh' || k === 'kalkan') && !esyasiVar(s, it.name); });
+  const hepsi = items.filter((it) => { const k = kusanmaTuru(it); return !it.gizli && (tur === 'silah' ? k === 'silah' : k === 'zirh' || k === 'kalkan' || k === 'kol') && !esyasiVar(s, it.name); });
   const uyan = !acik ? [] : hepsi.filter((it) => (!props.yalnizYetkin || kullanabilir(s, it, !!props.engel(it))) && (!tier || itemTier(it) === tier)
     && (!grup || (tur === 'silah' ? tabanGrubunda(it, grup) : zirhGrubunda(it, grup)))
     && (!q || it.name.toLowerCase().includes(ara.trim().toLowerCase()) || !!it.katalog?.tr.toLocaleLowerCase('tr').includes(q)));

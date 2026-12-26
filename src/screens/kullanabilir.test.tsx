@@ -26,19 +26,19 @@ const kartlar = (h: string) => [...h.matchAll(/<button[^>]*class="pick-card buyu
 afterEach(() => setLang('tr'));
 
 describe('tek kapı', () => {
-  it('12 sınıf × 17 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
-    expect(aileler).toHaveLength(17); expect(classes).toHaveLength(12);
+  it('12 sınıf × 24 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
+    expect(aileler).toHaveLength(24); expect(classes).toHaveLength(12);
     const acik: string[] = [];
     for (const k of classes) for (const a of aileler) {
       const evreler = items.filter((i) => i.aile === a);
       const s = kayit(k.id === 'warlock' ? PAKT : { classId: k.id }).sheet;
       const sonuc = new Set(evreler.map((it) => !takmaEngeli(s, it)));
       expect(sonuc.size, `${k.id}/${a}`).toBe(1);
-      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id));
+      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id) && !evreler[0]!.uyumAltSinif?.[k.id]);
       if ([...sonuc][0]) acik.push(`${k.id}/${a}`);
     }
-    // ALT-SINIF-ESYA: tek elli kılıç dört sınıfa açık.
-    expect(acik).toHaveLength(20);
+    // ALT-SINIF-ESYA: 12 aile daha, kimi birkaç sınıfa açık; meç Wizard'da yalnız Kılıç Şarkısı'na.
+    expect(acik).toHaveLength(32);
     expect(takmaEngeli(kayit({ classId: 'warlock' }).sheet, esya('pact-blade-l1'))).toEqual({ neden: 'pakt' });
     expect(takmaEngeli(kayit({ classId: 'bard' }).sheet, esya('pact-blade-l1'))).toMatchObject({ neden: 'sinif', siniflar: ['Warlock'] });
   });

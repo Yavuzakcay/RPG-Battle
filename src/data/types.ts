@@ -1130,6 +1130,10 @@ export interface Item {
   evre?: number;
   /** SILAH-AILELERI: uyum sınıfa kilitli (sınıf kimlikleri; çoklu sınıfta biri yeter). Karşılanmazsa eşya etkisiz (`activeItemNames`, sürümsüz). */
   uyumSinif?: string[];
+  /** ALT-SINIF-ESYA: kilitli sınıfın yalnız bu alt sınıfları (sınıf kimliği → alt sınıf kimlikleri). */
+  uyumAltSinif?: Record<string, string[]>;
+  /** ALT-SINIF-ESYA: kola takılan Katlanır Kalkan: kalkanın yerine geçer, kalkan sayılmaz (`src/rules/kusanma.ts` `kol`). */
+  kolKalkani?: true;
   /** SILAH-AILELERI (3b): ek uyum koşulu (`pact-of-the-blade`: Warlock'un Pact of the Blade Invocation'ı). */
   uyumKosul?: string;
   /** Tur 5 (136): çerçevenin taşa göre +1 yetenek artışı (taş kimliği → yetenek; tavan 20). */

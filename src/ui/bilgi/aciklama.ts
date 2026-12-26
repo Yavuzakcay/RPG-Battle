@@ -10,6 +10,7 @@ import { dugmeOf } from '../../battle/paket/core';
 import { formMonsterId } from '../../battle/shapeMonsterCore';
 import type { MonsterAbility } from '../../battle/monsterAbilities';
 import { silahTabani } from '../../rules/silahKimlik';
+import { tabanGizli } from '../../rules/turAdi';
 import { findSubclass } from '../../rules/subclasses';
 import { ESYA_DATA } from '../../dungeondex/prospektus/esya';
 import { BUYU_DATA } from '../../dungeondex/prospektus/buyu';
@@ -128,7 +129,7 @@ export function silahAciklamasi(o: AttackOption): string[] {
   const id = o.weaponId ?? '';
   if (/^unarmed/i.test(id)) return [t().battle.menuKart.silahsiz];
   const esya = id.includes('#') ? id.slice(id.indexOf('#') + 1) : '';
-  return dolu([...(esya ? esyaAciklamasi(esya) : []), yalnizTr(ESYA_DATA.silah.kayitlar[silahTabani(id)]?.ne)]);
+  return dolu([...(esya ? esyaAciklamasi(esya) : []), ...(esya && items.some((i) => i.id === esya && tabanGizli(i)) ? [] : [yalnizTr(ESYA_DATA.silah.kayitlar[silahTabani(id)]?.ne)])]);
 }
 /** Silahın özellikleri ve ustalığı, açıklamalarıyla. */
 export function silahOzellikleri(o: AttackOption): { ozellik: string[]; ustalik: string } {

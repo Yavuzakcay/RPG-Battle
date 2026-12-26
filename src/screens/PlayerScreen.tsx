@@ -15,6 +15,7 @@ import { newCharacter, characterIssues, type CharacterIssue, type SavedCharacter
 import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
 import { subclassMissing } from '../rules/subclasses';
+import { ustalikSilahi } from '../rules/turAdi';
 import { masteryOptions, masteryRight, masterySwapLimit, masterySwapProblem, masteryText, weaponMasteryId } from '../rules/mastery';
 import { newId } from '../app/storage';
 import { alignmentEnabled } from '../app/features';
@@ -49,7 +50,7 @@ function masteryList(sheet: SavedCharacter['sheet']): string {
   return (sheet.weaponMasteries ?? []).map((id) => {
     const m = weaponMasteryId(id);
     const w = weapons.find((x) => x.id === id);
-    const name = w?.name ?? id;
+    const name = ustalikSilahi(sheet, id);
     const label = m ? masteryText(m)?.name ?? m : '?';
     return `${name}: ${label}${w && !obtainable(w) ? ` (${t().equip.noLongerObtainable})` : ''}`;
   }).join(', ');
@@ -245,7 +246,7 @@ function MasteryDrills(props: { c: SavedCharacter; before: string[]; onUpdate: (
             <option value="">—</option>
             {options.map((w) => {
               const m = weaponMasteryId(w.id);
-              return <option key={w.id} value={w.id}>{w.name} ({m ? masteryText(m)?.name ?? m : ''})</option>;
+              return <option key={w.id} value={w.id}>{ustalikSilahi(sheet, w.id)} ({m ? masteryText(m)?.name ?? m : ''})</option>;
             })}
           </select>
         ))}
