@@ -16,7 +16,7 @@ const LISTE = /dungeondex-gorsel-esleme|sprite-mevcut|efekt-kesim|-sayfalar|\/ap
 /** Adı parçalardan kurulan dosyalar: [klasör, silinen parça]. */
 const KURULAN: Array<[RegExp, RegExp]> = [
   [/^(kaynak)\//, /^kaynak-|-(64|96)$/g], [/^binek\//, /-(celestial|fey|fiend)$/], [/^monsters\//, /-uyku$/], [/^son\//, /-poster$/],
-  [/^sprites\//, /-(open|locked|tipped|out|spent|read|burning)$/], [/^efekt\//, /^efekt-/],
+  [/^sprites\//, /-(open|locked|tipped|out|spent|read|burning)$/], [/^efekt\//, /^efekt-/], [/^acilis\//, /-(pc|mobil)-(light|dark)$/],
 ];
 /** Bilerek bekleyenler: çalgı ikonlarının eşyaları eklenecek (kullanıcı kararı 2026-12-26). */
 const BEKLEYEN = /^esya\/calgi\//;
