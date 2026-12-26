@@ -1,5 +1,5 @@
 /**
- * Görev HAZIR-24: hazır karakterler (`data/hazir-karakterler.json` ← `npx vite-node scripts/hazir-24-uret.ts`; yalnız tembel ekranda).
+ * Görev HAZIR-24: hazır karakterler (`data/hazir-karakterler.json` ← `npx vite-node scripts/hazir-karakter-uret.ts`; yalnız tembel ekranda).
  * Karakter başına 20. seviyeye kadar TEK plan: her seçim geldiği seviyeyle yazılır (`[seçim, seviye]`, bırakılan büyüde
  * `[seçim, seviye, bırakıldığı seviye]`); N. seviye hâli plandan süzülür. Kaydedilen karakter bildiğimiz karakterdir, plana bağlı kalmaz.
  */
@@ -27,7 +27,7 @@ export interface HazirEsya { ad: string; taban?: string }
 export interface HazirPlan {
   id: string; baslik: IkiDil; tanitim: IkiDil;
   tur: string; /** Yoksa soysuz: düz Human'da kültür bilerek boş. */ soy?: string; sinif: string; altSinif: string; cinsiyet: 'erkek' | 'kadin'; gecmis: string;
-  uyanis?: string; soyYetenek?: 'int' | 'wis' | 'cha'; turFeat?: string;
+  soyYetenek?: 'int' | 'wis' | 'cha'; turFeat?: string;
   puan: Record<Ability, number>; bonus: Partial<Record<Ability, number>>;
   sinifBeceri: Array<Zamanli<Skill>>; turBeceri: Skill[]; featBeceri: Array<Zamanli<Skill>>; uzmanlik: Array<Zamanli<Skill>>;
   zirh: Zamanli[]; kalkan: boolean; silah: string[]; yanEl?: string; ustalik: Zamanli[];
@@ -80,7 +80,6 @@ export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacte
   if (p.yanEl) s.offHand = p.yanEl;
   if (p.turFeat) s.speciesFeat = p.turFeat;
   if (p.soyYetenek) s.lineageAbility = p.soyYetenek;
-  if (p.uyanis) s.celestialAwakening = p.uyanis;
   if (p.magicInitiate) s.magicInitiate = p.magicInitiate;
   if (p.kitap) s.spellbook = suren(p.kitap, level);
   const secim = p.secim.filter(([, , a]) => a <= level);

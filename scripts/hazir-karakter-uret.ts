@@ -1,10 +1,10 @@
 /**
- * Görev HAZIR-24: 24 hazır karakterin 1–20. seviye planı → `data/hazir-karakterler.json`.
- * Her karakter 1. seviyeden 20'ye adım adım yükseltilir: açılan her hak önce tip tablosundan (`scripts/hazir-24-tip.ts`), kalanı
+ * Görev HAZIR-24: 30 hazır karakterin 1–20. seviye planı → `data/hazir-karakterler.json`.
+ * Her karakter 1. seviyeden 20'ye adım adım yükseltilir: açılan her hak önce tip tablosundan (`scripts/hazir-karakter-tip.ts`), kalanı
  * oluşturucunun öneri yolundan (`src/screens/builderDefaults.ts`) dolar; önceki seçimler kalır. Büyüde her yeni seviyede en çok bir eski
- * büyü yerini yenisine bırakır. Üretimden sonra `npx vitest run src/screens/hazir24.test.tsx` 480 hâli denetler.
+ * büyü yerini yenisine bırakır. Üretimden sonra `npx vitest run src/screens/hazirKarakter.test.tsx` 600 hâli denetler.
  *
- * `npx vite-node scripts/hazir-24-uret.ts`
+ * `npx vite-node scripts/hazir-karakter-uret.ts`
  */
 import { writeFileSync } from 'node:fs';
 import { items, loadClassData, loadMonsters, monsters, spells } from '../src/data';
@@ -22,7 +22,7 @@ import type { Skill } from '../src/rules/skills';
 import { proficientSkills } from '../src/rules/stats';
 import { recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMagicInitiate, withMasteries, withRecommendedAsi, withSpeciesSkills } from '../src/screens/builderDefaults';
 import type { HazirEsya, HazirPlan, Zamanli } from '../src/screens/builder/hazir';
-import { TIPLER, type Tip } from './hazir-24-tip';
+import { TIPLER, type Tip } from './hazir-karakter-tip';
 
 await Promise.all([loadMonsters(), loadClassData()]);
 await loadSimContent();
@@ -112,6 +112,10 @@ function plan(t: Tip): HazirPlan {
       const sira = [...(t.bicim ?? []).filter((id) => uygun.some((m) => m.id === id)), ...[...uygun].sort((a, b) => Number(b.cr) - Number(a.cr) || b.hp - a.hp || (a.id < b.id ? -1 : 1)).map((m) => m.id)];
       for (const id of sira) if (now.length < shapeLimits({ ...ws }, L, ek).known && !now.includes(id)) now.push(id);
       put({ wildShapeForms: now });
+    } else if (p.bicim.length) {
+      // Alt sınıf Wild Shape'i değiştirince biçimler düşer.
+      for (const x of p.bicim) x[2] ??= L;
+      put({ wildShapeForms: undefined });
     }
     yaz(p.sinifBeceri, c.classSkills, L); yaz(p.featBeceri, c.featSkills, L); yaz(p.uzmanlik, c.sheet.expertise, L); yaz(p.ustalik, c.sheet.weaponMasteries, L);
     yaz(p.metamagic, c.sheet.metamagic, L); yaz(p.invocation, c.sheet.invocations, L); yaz(p.bicim, c.sheet.wildShapeForms, L);
@@ -177,11 +181,11 @@ function plan(t: Tip): HazirPlan {
   return {
     id: t.id, baslik: { tr: t.baslik[0], en: t.baslik[1] }, tanitim: { tr: t.tanitim[0], en: t.tanitim[1] },
     tur: t.tur, ...(t.soy ? { soy: t.soy } : {}), sinif: t.sinif, altSinif: t.altSinif, cinsiyet: t.cinsiyet, gecmis: t.gecmis,
-    ...(t.uyanis ? { uyanis: t.uyanis } : {}), ...(t.soyYetenek ? { soyYetenek: t.soyYetenek } : {}), ...(s.speciesFeat ? { turFeat: s.speciesFeat } : {}),
+    ...(t.soyYetenek ? { soyYetenek: t.soyYetenek } : {}), ...(s.speciesFeat ? { turFeat: s.speciesFeat } : {}),
     puan: Object.fromEntries(ABILITIES.map((a) => [a, s.baseScores[a]])) as HazirPlan['puan'], bonus: t.bonus,
     sinifBeceri: p.sinifBeceri, turBeceri: c.otherSkills, featBeceri: p.featBeceri, uzmanlik: p.uzmanlik,
     zirh: t.zirh, kalkan: !!t.kalkan, silah: t.silah, ...(t.yanEl ? { yanEl: t.yanEl } : {}), ustalik: p.ustalik,
-    ilerleme: s.advancements ?? [], secim: p.secim, metamagic: p.metamagic, invocation: p.invocation, bicim: p.bicim,
+    ilerleme: (s.advancements ?? []).map((a) => (a.abilities ? { ...a, abilities: Object.fromEntries(ABILITIES.filter((k) => a.abilities![k]).map((k) => [k, a.abilities![k]])) } : a)), secim: p.secim, metamagic: p.metamagic, invocation: p.invocation, bicim: p.bicim,
     buyu: p.buyu, ...(p.kitap.length ? { kitap: p.kitap } : {}), ...(s.magicInitiate && Object.keys(s.magicInitiate).length ? { magicInitiate: s.magicInitiate } : {}),
     esya: { siradan: [{ ad: 'Potion of Healing' }, { ad: 'Potion of Climbing' }], olagandisi: t.esya.olagandisi.map(esya), nadir: t.esya.nadir.map(esya), cokNadir: t.esya.cokNadir.map(esya) },
   };
@@ -189,7 +193,7 @@ function plan(t: Tip): HazirPlan {
 
 const karakterler = TIPLER.map(plan);
 const cikti = {
-  _aciklama: 'Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-24-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-24-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.',
+  _aciklama: 'Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.',
   seviye: 3,
   esyaTablosu: [{ enAz: 2, siradan: 1, olagandisi: 0, nadir: 0, cokNadir: 0 }, { enAz: 5, siradan: 1, olagandisi: 1, nadir: 0, cokNadir: 0 }, { enAz: 11, siradan: 2, olagandisi: 3, nadir: 1, cokNadir: 0 }, { enAz: 17, siradan: 2, olagandisi: 4, nadir: 3, cokNadir: 1 }],
   karakterler,

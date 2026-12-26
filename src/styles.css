@@ -952,7 +952,7 @@ main.app h1, main.app section.panel > h2, .home-card-text > strong,
 /* ARAYUZ-SADE-2: eksik yokken ara adımda Kaydet (Devam'ın solunda); Hızlı kur tek ekranı. */
 .wiz-nav .wiz-save-early { margin-left: auto; }
 .ilk-secim-kartlar { max-width: 640px; margin: 0 auto; width: 100%; box-sizing: border-box; display: grid; gap: 12px; }
-.hazir-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hazir-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; margin: 8px 0; }
 .hazir-not button { min-height: 44px; }
 .ilk-secim-kartlar .pick-card { min-height: 88px; justify-content: center; }
 .quick-build .quick-card { max-width: 920px; margin: 0 auto; width: 100%; box-sizing: border-box; }

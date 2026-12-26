@@ -1,6 +1,6 @@
 /**
  * Görev HAZIR-24: "Hazır karakter" ekranı (tembel parça; yeni karakterin ilk seçiminden açılır). Üstte sınıf süzgeci, seviye ve
- * "Büyülü eşyalarla"; 24 kart. Kart seçilince ad ve görünüm değişir, karakter kaydedilir ya da sihirbazda düzenlenir.
+ * "Büyülü eşyalarla"; 30 kart. Kart seçilince ad ve görünüm değişir, karakter kaydedilir ya da sihirbazda düzenlenir.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { getLang, t } from '../../i18n';
@@ -14,8 +14,10 @@ import type { SavedCharacter } from '../../rules/builder';
 import { withSkills } from '../../rules/builder';
 import { kusanmaSatirlari } from '../../rules/kusanma';
 import { deriveStats } from '../../rules/stats';
+import { findSubclass, subclassForGender, subclassPlainName } from '../../rules/subclasses';
 import { suggestedName } from '../builderDefaults';
 import { HAZIRLAR, HAZIR_SEVIYE, altSinifSeviyesi, hazirKarakter, kartSatirlari, type HazirPlan } from './hazir';
+import { hazirCinsiyet } from './hazirDuzen';
 import './hazirlar.css';
 
 function Kart({ p, c, onPick }: { p: HazirPlan; c: SavedCharacter; onPick: () => void }) {
@@ -44,8 +46,10 @@ function Secilen({ p, c, setAd, setCinsiyet, onSave, onEdit }: { p: HazirPlan; c
   const s = c.sheet;
   const d = useMemo(() => deriveStats(withSkills(c).sheet), [c]);
   const kusanilan = kusanmaSatirlari(s).ustunde;
+  const uyari = s.gender && s.gender !== p.cinsiyet ? subclassForGender(p.sinif, p.altSinif, s.gender) : null;
+  const altAd = (id: string) => subclassPlainName(findSubclass(p.sinif, id)?.name ?? { tr: id, en: id }, lang, p.sinif);
   const satirlar: Array<[string, string]> = [
-    [H.silah, [...(s.weapons ?? []).filter((w) => !w.esya).map((w) => w.name), ...kusanilan.filter((x) => x.tur === 'silah').map((x) => x.gorunen)].join(', ')],
+    [H.silah, kusanilan.filter((x) => x.tur === 'silah').map((x) => x.gorunen).join(', ')],
     [H.esya, [...kusanilan.filter((x) => x.tur !== 'silah').map((x) => x.gorunen), ...s.itemNames.filter((n) => !kusanilan.some((x) => x.ad === n))].join(', ')],
     [H.buyu, (s.spellNames ?? []).join(', ')],
   ];
@@ -53,7 +57,7 @@ function Secilen({ p, c, setAd, setCinsiyet, onSave, onEdit }: { p: HazirPlan; c
     <section className="panel wiz-card hazir-secilen" data-secilen={p.id}>
       <div className="hazir-bas">
         <LookFrame sheet={s} size={120} ability><AvatarBadge avatar={sheetAvatar(s)} size={120} /></LookFrame>
-        <div className="hazir-metin"><h2>{p.baslik[lang]}</h2><span>{p.tanitim[lang]}</span><small className="mute">{k.tur} · {k.sinif} · {T.level} {s.level}</small>
+        <div className="hazir-metin"><h2>{p.baslik[lang]}</h2><span>{p.tanitim[lang]}</span><small className="mute">{[k.tur, getClass(p.sinif).name, altAd(s.subclassId ?? p.altSinif)].join(' · ')} · {T.level} {s.level}</small>
           {!s.subclassId && <small className="hazir-alt">{H.altSinif(altSinifSeviyesi(p))}</small>}</div>
       </div>
       <div className="form-row wiz-identity">
@@ -62,6 +66,7 @@ function Secilen({ p, c, setAd, setCinsiyet, onSave, onEdit }: { p: HazirPlan; c
           {(['erkek', 'kadin'] as const).map((g) => <button key={g} type="button" role="radio" aria-checked={s.gender === g} className={s.gender === g ? 'on' : ''} onClick={() => setCinsiyet(g)}>{g === 'erkek' ? T.male : T.female}</button>)}
         </span>
       </div>
+      {uyari && <p className="warn" role="status">{T.genderSubclass(altAd(uyari.from), uyari.to ? altAd(uyari.to) : null)}</p>}
       <div className="stat-tiles">
         <span><small>{W.sumHp}</small><b>{d.maxHp}</b></span><span><small>{W.sumAc}</small><b>{d.ac}</b></span><span><small>{W.sumSpeed}</small><b>{d.speed}</b></span>
       </div>
@@ -91,7 +96,9 @@ export default function Hazirlar(props: { /** Kaydedilecek karakterin kimliği. 
   const son = useMemo(() => {
     if (!sec) return null;
     const sheet = { ...sec.c.sheet, gender: cinsiyet ?? sec.p.cinsiyet };
-    return { ...sec.c, sheet: { ...sheet, name: ad ?? suggestedName(sec.c.id, sheet, props.takenNames) } };
+    const y = { ...sec.c, sheet: { ...sheet, name: ad ?? suggestedName(sec.c.id, sheet, props.takenNames) } };
+    // Karadul Çemberi yalnız kadın: erkek yapılınca alt sınıf ve ona bağlı seçimler sınıfın önerisine döner.
+    return hazirCinsiyet(sec.c, y) ?? y;
   }, [sec, ad, cinsiyet]);
   return (
     <div className="menu-screen">

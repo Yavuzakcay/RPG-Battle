@@ -265,6 +265,7 @@ const SAHNELER = {
     await y.ac();
     await y.tikla('.home-card.player');
     await y.tikla('button', 'Yeni karakter');
+    await y.tikla('[data-testid="sifirdan"]');
     await y.tikla('.race-card-small[aria-pressed="false"]');
     const tur = await secili();
     await y.tikla('button', 'Ayrıntılı düzenle');

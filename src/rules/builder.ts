@@ -80,7 +80,7 @@ export interface SavedCharacter {
    * Görev HAZIR-24: oluşturucu taslağı; hazır karakterden düzenleniyorsa planın kimliği ve oyuncunun değiştirdikleri (seviye değişince
    * dokunulmamış seçimler plandan gelir). Kayıtlı karaktere yazılmaz (`savableCharacter`); okuyan `src/screens/builder/hazirDuzen.ts`.
    */
-  hazirIz?: { id: string; esyali: boolean; alan?: Record<string, Partial<Record<'ekle' | 'cikar' | 'bekleyen' | 'dolgu' | 'dusen', string[]>>> };
+  hazirIz?: { id: string; esyali: boolean; /** Cinsiyete kapalı alt sınıftan önceki hâl (cinsiyet dönünce gelir). */ sakli?: SavedCharacter; alan?: Record<string, Partial<Record<'ekle' | 'cikar' | 'bekleyen' | 'dolgu' | 'dusen', string[]>>> };
   /**
    * Görev OLUSTURUCU-YUVA-HATASI: oluşturucu taslağı; yuvası kalmayan seviye seçimleri (sınıflarıyla). Yuva geri gelince ve boşsa
    * yerine döner. Kayıtlı karaktere yazılmaz (`savableCharacter`).

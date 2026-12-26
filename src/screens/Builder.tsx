@@ -192,7 +192,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const setC = (f: (x: SavedCharacter) => SavedCharacter) => setC0((x) => {
     const y = f(x);
     if (x.hazirIz && duzen && !isMultiSheet(x.sheet) && !isMultiSheet(y.sheet)) {
-      const h = y.sheet.classId !== x.sheet.classId ? duzen.hazirSinif(x, y.sheet.classId, props.takenNames) : y.sheet.level !== x.sheet.level ? duzen.hazirSeviye(x, y.sheet.level) : null;
+      const h = y.sheet.classId !== x.sheet.classId ? duzen.hazirSinif(x, y.sheet.classId, props.takenNames) : y.sheet.level !== x.sheet.level ? duzen.hazirSeviye(x, y.sheet.level) : duzen.hazirCinsiyet(x, y) ?? duzen.hazirAltSinif(x, y);
       if (h) return h;
     }
     return afterStep(x, y, !!props.suggest);
@@ -236,6 +236,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   // Görev HAZIR-24: yeni karakterde ilk seçim ("Hazır karakter" / "Sıfırdan yarat").
   const [acilis, setAcilis] = useState<'secim' | 'hazir' | null>(() => (props.taslak ? props.taslak.acilis ?? null : quick ? 'secim' : null));
   const [donSor, setDonSor] = useState(false);
+  const acilisli = !!props.suggest && !props.step && !props.choices;
   const taslakRef = useRef<BuilderTaslak>({ c, adim: stepId, hizli: quick });
   useEffect(() => { taslakRef.current = { c, adim: stepId, hizli: quick, ...(acilis ? { acilis } : {}) }; });
   useEffect(() => kurtarmaKaynagi('taslak', () => ({ taslak: taslakRef.current })), []);
@@ -258,6 +259,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const cik = () => (degisti(boot.character, c, !!props.taslak) ? setCikisSor(true) : props.onCancel());
   const cikisKutusu = cikisSor
     ? <CikisKutusu title={W.exitTitle} text={W.exitText} stay={W.exitStay} go={W.exitGo} onCancel={() => setCikisSor(false)} onGo={props.onCancel} /> : null;
+  // Görev HAZIR-24: Hızlı kurdan (‹ ve geri tuşu) değişiklik yoksa ilk seçime dönülür.
+  const hizliGeri = () => (acilisli && !degisti(boot.character, c, !!props.taslak) ? setAcilis('secim') : cik());
   // Görev DOKUNMA: geri tuşu bir önceki adıma döner; ilk adımdan Hızlı kura, oradan (ya da doğrudan sihirbazdan) çıkışa.
   useGeri(true, () => {
     if (acilis) { if (acilis === 'hazir') setAcilis('secim'); else cik(); }
@@ -265,7 +268,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     else if (!quick && index > 0) go(steps[index - 1]!);
     else if (c.hazirIz) { if (hazirHali && !degisti(hazirHali, c)) setAcilis('hazir'); else cik(); }
     else if (!quick && props.suggest && !props.step && !props.choices) setQuick(true);
-    else if (quick) setAcilis('secim');
+    else if (quick) hizliGeri();
     else cik();
   });
   const issuesOf = (id: BuilderStep) => issues.filter((x) => x.step === id);
@@ -314,7 +317,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   if (quick) {
     return (
       <>
-      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onCancel={cik}
+      <QuickBuild title={W.quickTitle} intro={W.quickIntro} onBack={hizliGeri} onCancel={cik}
         preview={<TokenPreview sheet={s} size={160} className="quick-preview" />}
         identity={<QuickIdentity c={c} set={set} />}
         races={<div className="card-grid race-grid">{races.map((r) => (
@@ -355,7 +358,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
         <div className="wiz-progress" aria-hidden="true">{steps.map((id, i) => <span key={id} className={i <= index ? 'on' : ''} />)}</div>
         {bar}
         {hazirHali && (
-          <p className="wiz-note hazir-not"><span className="mute">{T.hazir.duzenNot}</span>{degisti(hazirHali, c) && <button type="button" className="ghost" onClick={() => setDonSor(true)}>{T.hazir.don}</button>}</p>
+          <p className="panel hazir-not"><span className="mute">{T.hazir.duzenNot}</span>{degisti(hazirHali, c) && <button type="button" className="ghost" onClick={() => setDonSor(true)}>{T.hazir.don}</button>}</p>
         )}
         {donSor && hazirHali && <CikisKutusu title={T.hazir.donSor} text={T.hazir.donMetin} stay={W.exitStay} go={T.hazir.don} onCancel={() => setDonSor(false)} onGo={() => { setC0(hazirHali); setDonSor(false); }} />}
         {boot.cleared && <p className="mute wiz-note">{W.subclassCleared(boot.cleared)}</p>}

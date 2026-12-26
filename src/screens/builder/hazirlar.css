@@ -17,3 +17,5 @@
 .hazir-dokum { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
 .hazir-dokum dt { font-weight: 700; font-size: 13px; }
 .hazir-dokum dd { margin: 0; overflow-wrap: anywhere; }
+.hazir-secilen .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0; }
+.hazir-secilen .stat-tiles span { display: flex; flex-direction: column; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }

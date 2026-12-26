@@ -440,12 +440,12 @@ function withPactWeapon(s: CharacterSheet): CharacterSheet {
   return best ? { ...s, pactWeapon: best.ad } : s;
 }
 
-/** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır. */
+/** Sınıf becerileri hakka göre: dokunulmamış öneri yenilenir, oyuncunun seçimleri kalır ve eksiği önerilenle tamamlanır; hak azaldıysa sondakiler düşer. */
 function fillSkills(before: SavedCharacter, c: SavedCharacter): Skill[] {
   const s = c.sheet;
   const rec = recommendedSkills(s.classId, s.level, s.subclassId, backgroundSkills(s));
   if (isAutoSkills(before)) return rec;
-  return [...c.classSkills, ...rec.filter((k) => !c.classSkills.includes(k)).slice(0, Math.max(0, rec.length - c.classSkills.length))];
+  return [...c.classSkills, ...rec.filter((k) => !c.classSkills.includes(k))].slice(0, rec.length);
 }
 
 /** Boş alt sınıf önerilir (yalnız boşken). Çoklu sınıfta alt sınıf sınıf başına (Sınıflar paneli); `subclassId` tek başına yazılmaz. */

@@ -18,7 +18,8 @@ import { masteryRight } from '../../rules/mastery';
 import { isMulticlass } from '../../rules/multiclass';
 import { attunementCount, maxAttuned, proficientSkills, type CharacterSheet } from '../../rules/stats';
 import type { Skill } from '../../rules/skills';
-import { recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMasteries, withRecommendedAsi, withSpeciesSkills, withSuggestions } from '../builderDefaults';
+import { findSubclass, subclassForGender } from '../../rules/subclasses';
+import { afterStep, reSuggestAfterSubclass, recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMasteries, withRecommendedAsi, withSpeciesSkills, withSuggestions } from '../builderDefaults';
 import { HAZIRLAR, esyalarAt, esyayiVer, hazirKarakter, type HazirPlan } from './hazir';
 
 type Iz = NonNullable<SavedCharacter['hazirIz']>;
@@ -50,6 +51,8 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
   if (!p || isMulticlass(c.sheet)) return null;
   const once = ilkHal(p, c, c.sheet.level), yeni = ilkHal(p, c, level);
   if (c.sheet.classId !== p.sinif || (c.sheet.subclassId ?? '') !== (once.sheet.subclassId ?? '')) return null;
+  // Planın alt sınıfı bu cinsiyete kapalı (Karadul): öneri yolu.
+  if (kapali(p, c.sheet.gender)) return null;
   const cur = oku(c), eski = oku(once), hedef = oku(yeni);
   const iz0 = c.hazirIz!.alan ?? {};
   const ekle: Record<string, string[]> = {}, cikar: Record<string, string[]> = {}, bekleyen: Record<string, string[]> = {};
@@ -65,6 +68,9 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     const kalan = plan.slice(0, Math.max(0, hak - benim.length));
     return [...kalan, ...benim].slice(0, hak);
   };
+
+  /** Bu seviyede hakkı olmayan alan: oyuncunun seçimi bekler. */
+  const bekle = (f: string): undefined => { birlestir(f, () => false, 0); return undefined; };
 
   let out: SavedCharacter = { ...c, sheet: { ...c.sheet, level } };
   const put = (patch: Partial<CharacterSheet>) => { out = { ...out, sheet: { ...out.sheet, ...patch } }; };
@@ -89,17 +95,17 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
   out = withMasteries(out);
 
   const kit = classKit(p.sinif, level, out.sheet.subclassId, out.sheet.featureChoices);
-  if (kit.metamagic) put({ metamagic: birlestir('metamagic', undefined, kit.metamagic.count) });
+  put({ metamagic: kit.metamagic ? birlestir('metamagic', undefined, kit.metamagic.count) : bekle('metamagic') });
   const inv = invocationSlots(p.sinif, level);
-  if (inv) put({ invocations: birlestir('invocation', (x) => (inv.list.find((v) => v.id === parseInvocation(x)[0])?.minLevel ?? 99) <= level, inv.count) });
+  put({ invocations: inv ? birlestir('invocation', (x) => (inv.list.find((v) => v.id === parseInvocation(x)[0])?.minLevel ?? 99) <= level, inv.count) : bekle('invocation') });
   buyuler(p, () => out.sheet, level, birlestir, put);
   if (kit.metamagic || inv) out = withCountedChoices(out);
   const ws = kit.usable.find((u) => u.effect.kind === 'wildShape');
   if (ws) {
-    const ek = altSinifSekli(p.sinif, out.sheet.subclassId, level), uygun = eligibleForms(monsters, ws, level, undefined, ek).map((m) => m.id), hak = shapeLimits({ ...ws }, level, ek).known;
+    const ek = altSinifSekli(p.sinif, out.sheet.subclassId, level), uygun = eligibleForms(monsters, ws, level, undefined, ek).map((m) => m.id), hak = shapeLimits(ws, level, ek)!.known;
     const bicim = birlestir('bicim', (x) => uygun.includes(x), hak);
     put({ wildShapeForms: [...bicim, ...uygun.filter((x) => !bicim.includes(x))].slice(0, hak) });
-  } else birlestir('bicim', () => false, 0);
+  } else put({ wildShapeForms: bekle('bicim') });
 
   const son = oku(out), alan: NonNullable<Iz['alan']> = {};
   for (const f of Object.keys(cur)) {
@@ -181,8 +187,10 @@ export function hazirSinif(c: SavedCharacter, classId: string, takenNames: reado
   if (!p || !getClass(classId)) return null;
   const s = c.sheet, ilk = ilkHal(p, c, s.level), a = ilk.sheet, bos = newCharacter(c.id);
   const kimlik: Partial<CharacterSheet> = { name: s.name, raceId: s.raceId, level: s.level, ...(s.gender ? { gender: s.gender } : {}), ...(s.skinTone ? { skinTone: s.skinTone } : {}), ...(s.exileCulture ? { exileCulture: s.exileCulture } : {}), ...(s.lineageId ? { lineageId: s.lineageId } : {}),
-    ...(s.celestialAwakening ? { celestialAwakening: s.celestialAwakening } : {}), ...(s.speciesFeat && s.speciesFeat !== a.speciesFeat ? { speciesFeat: s.speciesFeat } : {}) };
-  const puan = ABILITIES.some((k) => s.baseScores[k] !== a.baseScores[k]) ? s.baseScores : null;
+    ...(s.celestialAwakening ? { celestialAwakening: s.celestialAwakening } : {}), ...(s.classId === p.sinif && s.speciesFeat && s.speciesFeat !== a.speciesFeat ? { speciesFeat: s.speciesFeat } : {}) };
+  // Oyuncunun puanı: planınkinden (başka sınıftayken o sınıfın önerisinden) farklıysa kalır.
+  const onceki = s.classId === p.sinif ? a.baseScores : suggestedScores(s.classId);
+  const puan = ABILITIES.some((k) => s.baseScores[k] !== onceki[k]) ? s.baseScores : null;
   const { classDrafts: _d, looseAdvancements: _l, ...ortak } = c;
   const iz = { id: p.id, esyali: c.hazirIz!.esyali };
   if (classId === p.sinif) return { ...ortak, classSkills: ilk.classSkills, otherSkills: s.raceId === p.tur ? ilk.otherSkills : c.otherSkills, featSkills: ilk.featSkills, sheet: { ...a, ...kimlik, ...(puan ? { baseScores: puan } : {}) }, hazirIz: iz };
@@ -193,4 +201,53 @@ export function hazirSinif(c: SavedCharacter, classId: string, takenNames: reado
   if (!s.lineageId && out.sheet.lineageId) { const { lineageId: _x, exileCulture: _e, skinTone: _k, ...rest } = out.sheet; out = { ...out, sheet: { ...rest, ...(s.skinTone ? { skinTone: s.skinTone } : {}) } }; }
   const benim = s.itemNames.filter((n) => !a.itemNames.includes(n));
   return { ...out, sheet: benim.reduce((x, n) => esyaKazan(x, n, s.esyaTaban?.[n]), out.sheet) };
+}
+
+const kapali = (p: HazirPlan, g: string | undefined): boolean => { const x = findSubclass(p.sinif, p.altSinif)?.cinsiyet; return !!x && x !== (g ?? 'erkek'); };
+
+/** Saklanan hâl, şimdiki ad, tür, görünüm ve seviyeyle. */
+function geriGetir(sakli: SavedCharacter, y: SavedCharacter): SavedCharacter {
+  const s = y.sheet, { lineageId: _l, exileCulture: _e, skinTone: _t, ...rest } = sakli.sheet;
+  const geri: SavedCharacter = { ...sakli, sheet: { ...rest, name: s.name, ...(s.gender ? { gender: s.gender } : {}), raceId: s.raceId, ...(s.lineageId ? { lineageId: s.lineageId } : {}), ...(s.exileCulture ? { exileCulture: s.exileCulture } : {}), ...(s.skinTone ? { skinTone: s.skinTone } : {}) } };
+  return s.level === geri.sheet.level ? geri : hazirSeviye(geri, s.level) ?? geri;
+}
+
+/**
+ * Oyuncu başka alt sınıf seçti: yeni alt sınıfta geçersiz kalan seçimler (başka listeden büyü, fazla hazır büyü, eski alt sınıfın
+ * seçenekleri) düşer, boşluğu var olan öneri yolu doldurur. Planın alt sınıfına dönünce saklanan hâl gelir. Başka durumda `null`.
+ */
+export function hazirAltSinif(x: SavedCharacter, y: SavedCharacter): SavedCharacter | null {
+  const p = planOf(x.hazirIz), yeni = y.sheet.subclassId, eski = x.sheet.subclassId;
+  if (!p || yeni === eski || !yeni || x.sheet.classId !== p.sinif || y.sheet.classId !== p.sinif || x.sheet.level !== y.sheet.level) return null;
+  const { sakli, ...iz } = x.hazirIz!;
+  if (yeni === p.altSinif && sakli) return geriGetir(sakli, y);
+  const L = x.sheet.level, secim = Object.fromEntries(Object.entries(x.sheet.featureChoices ?? {}).filter(([k]) => !k.startsWith(`${p.sinif}/${eski}:`)));
+  const lim = spellLimits(p.sinif, L, secim, x.sheet.invocations, yeni), liste = new Set(spellOptions(p.sinif, L, yeni));
+  let sheet: CharacterSheet = { ...x.sheet, featureChoices: Object.keys(secim).length ? secim : undefined, spellNames: (x.sheet.spellNames ?? []).filter((n) => liste.has(n)) };
+  for (const cantrip of [true, false]) {
+    const fazla = () => { const n = spellCounts({ ...sheet, subclassId: yeni }); return cantrip ? n.cantrips - lim.cantrips : n.prepared - lim.prepared; };
+    while (fazla() > 0) { const at = sheet.spellNames!.filter((n) => (seviyeOf(n) === 0) === cantrip).sort((a, b) => seviyeOf(a) - seviyeOf(b))[0]!; sheet = { ...sheet, spellNames: sheet.spellNames!.filter((n) => n !== at) }; }
+  }
+  const once: SavedCharacter = { ...x, sheet, hazirIz: { ...iz, sakli: sakli ?? x } };
+  return afterStep(once, reSuggestAfterSubclass(once, { ...once, sheet: { ...sheet, subclassId: yeni } }), true);
+}
+
+/**
+ * Cinsiyet değişti ve planın alt sınıfı yeni cinsiyete kapalı (Karadul Çemberi): alt sınıf ve ona bağlı seçimler (büyü, biçim, seçenek)
+ * sınıfın önerisine döner; önceki hâl izde saklanır, cinsiyet geri dönünce gelir (ad, tür ve bu arada değişen seviye korunur). Başka
+ * durumda `null`. `y`: cinsiyeti (ve adı) değişmiş hâli.
+ */
+export function hazirCinsiyet(x: SavedCharacter, y: SavedCharacter): SavedCharacter | null {
+  const p = planOf(x.hazirIz), g = y.sheet.gender ?? 'erkek';
+  if (!p || (x.sheet.gender ?? 'erkek') === g || x.sheet.classId !== p.sinif || y.sheet.classId !== p.sinif) return null;
+  const sakli = x.hazirIz!.sakli;
+  if (!kapali(p, g)) return sakli && !y.sheet.subclassId === !sakli.sheet.subclassId ? geriGetir(sakli, y) : null;
+  const { subclassId, featureChoices: _f, wildShapeForms: _w, ...kalan } = y.sheet;
+  const to = subclassId ? subclassForGender(p.sinif, p.altSinif, g)?.to : undefined;
+  const { sakli: _s, ...iz } = x.hazirIz!;
+  // Büyüler boşalır ki alt sınıfın önerisi dolsun; seçenekler (Primal Order gibi) sınıfın kendi varsayılanıyla gelir.
+  const secim = Object.fromEntries(Object.entries(y.sheet.featureChoices ?? {}).filter(([k]) => !k.startsWith(`${p.sinif}/${p.altSinif}:`)));
+  const bos: SavedCharacter = { ...y, sheet: { ...kalan, spellNames: [], ...(Object.keys(secim).length ? { featureChoices: secim } : {}) }, hazirIz: { ...iz, sakli: x } };
+  const next: SavedCharacter = { ...bos, sheet: { ...bos.sheet, ...(to ? { subclassId: to } : {}) } };
+  return reSuggestAfterSubclass(bos, next);
 }

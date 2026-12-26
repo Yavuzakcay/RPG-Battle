@@ -27,7 +27,7 @@ export function IlkSecim(props: { onHazir: () => void; onSifirdan: () => void; o
   );
 }
 
-export function QuickBuild(props: { title: string; intro: string; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
+export function QuickBuild(props: { title: string; intro: string; onBack: () => void; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
   classes: ReactNode; summary: ReactNode; problems: ReactNode; actions: ReactNode }) {
   const L = t();
   const W = L.builder.wiz;
@@ -35,7 +35,7 @@ export function QuickBuild(props: { title: string; intro: string; onCancel: () =
     <div className="menu-screen">
       <main className="app wide builder wizard quick-build">
         <header className="wiz-head">
-          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onCancel}>‹</button>
+          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onBack}>‹</button>
           <h1>{props.title}</h1>
           <button className="ghost wiz-cancel" onClick={props.onCancel}>{L.common.cancel}</button>
         </header>

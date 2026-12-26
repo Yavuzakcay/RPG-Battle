@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-24-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-24-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.",
+ "_aciklama": "Görev HAZIR-24: ÜRETİLİR (`npx vite-node scripts/hazir-karakter-uret.ts`), elle düzenlenmez; tip düzeltmeleri scripts/hazir-karakter-tip.ts içinde. Karakter başına tek plan: [seçim, geldiği seviye, (değişen büyüde) bırakıldığı seviye]; ilerleme yuvanın seviyesiyle; secim [özellik anahtarı, seçenek, seviye]; esya nadirlik başına sıralı, sayısı esyaTablosu (SRD 5.2.1 s. 24 Starting Equipment at Higher Levels) kadar. Okuyan src/screens/builder/hazir.ts.",
  "seviye": 3,
  "esyaTablosu": [
   { "enAz": 2, "siradan": 1, "olagandisi": 0, "nadir": 0, "cokNadir": 0 },
@@ -9,13 +9,13 @@
  ],
  "karakterler": [
   {
-   "id": "ofkeyle-buyuyen-dev",
-   "baslik": { "tr": "Öfkeyle Büyüyen Dev", "en": "The Growing Giant" },
-   "tanitim": { "tr": "Sinirlendikçe boyu uzar; eline ne geçerse, kaya bile olsa düşmana fırlatır.", "en": "Every insult adds another foot of height, and whatever is within reach, boulders included, goes flying." },
-   "tur": "goliath",
-   "soy": "hill",
+   "id": "dagin-baltasi",
+   "baslik": { "tr": "Dağın Baltası", "en": "Axe of the Mountain" },
+   "tanitim": { "tr": "Söz verdi mi dağ yerinden oynar, o oynamaz; dostunun önünde baltasıyla dikilir.", "en": "Mountains move sooner than this one breaks a promise or steps aside from a friend." },
+   "tur": "dwarf",
+   "soy": "crag",
    "sinif": "barbarian",
-   "altSinif": "heybet-yolu",
+   "altSinif": "varis-yolu",
    "cinsiyet": "erkek",
    "gecmis": "soldier",
    "puan": { "str": 15, "dex": 13, "con": 14, "int": 8, "wis": 12, "cha": 10 },
@@ -31,19 +31,19 @@
    "zirh": [
     ["Zırhsız", 1]
    ],
-   "kalkan": false,
-   "silah": ["Maul", "Javelin"],
+   "kalkan": true,
+   "silah": ["Battleaxe", "Handaxe"],
    "ustalik": [
-    ["maul", 1],
-    ["javelin", 1],
-    ["greatclub", 4],
-    ["warhammer", 10]
+    ["battleaxe", 1],
+    ["handaxe", 1],
+    ["warhammer", 4],
+    ["greataxe", 10]
    ],
    "ilerleme": [
     {
      "level": 4,
-     "featId": "grappler",
-     "abilities": { "str": 1 }
+     "featId": "ability-score-improvement",
+     "abilities": { "str": 1, "con": 1 }
     },
     {
      "level": 8,
@@ -53,7 +53,7 @@
     {
      "level": 12,
      "featId": "ability-score-improvement",
-     "abilities": { "con": 1, "dex": 1 }
+     "abilities": { "con": 2 }
     },
     {
      "level": 16,
@@ -62,7 +62,7 @@
     },
     {
      "level": 19,
-     "featId": "boon-of-irresistible-offense",
+     "featId": "boon-of-combat-prowess",
      "abilities": { "str": 1 }
     }
    ],
@@ -77,30 +77,30 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Maul" },
+     { "ad": "Weapon, +1", "taban": "Battleaxe" },
+     { "ad": "Shield, +1" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Potion of Growth" },
-     { "ad": "Javelin of Lightning" }
+     { "ad": "Potion of Resistance (fire)" }
     ],
     "nadir": [
-     { "ad": "Bracers of Defense" },
-     { "ad": "Potion of Superior Healing" },
-     { "ad": "Horn of Blasting" }
+     { "ad": "Ring of Protection" },
+     { "ad": "Belt of Dwarvenkind" },
+     { "ad": "Potion of Heroism" }
     ],
     "cokNadir": [
-     { "ad": "Ring of Regeneration" }
+     { "ad": "Weapon, +3", "taban": "Battleaxe" }
     ]
    }
   },
   {
    "id": "buzul-akincisi",
    "baslik": { "tr": "Buzul Akıncısı", "en": "Glacier Raider" },
-   "tanitim": { "tr": "Karın içinden bağırarak gelir, çift ağızlı baltası konuşmayı bitirir.", "en": "Comes howling out of the snow, and a double-bitted axe ends the conversation." },
+   "tanitim": { "tr": "Karın içinden bağırarak gelir; baltalarından biri elindedir, öbürü çoktan havada.", "en": "Comes howling out of the snow with one axe in hand and the other already in the air." },
    "tur": "orc",
    "soy": "glacier",
    "sinif": "barbarian",
    "altSinif": "path-of-the-berserker",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "buz-madencisi",
    "puan": { "str": 15, "dex": 13, "con": 14, "int": 8, "wis": 12, "cha": 10 },
    "bonus": { "str": 2, "con": 1 },
@@ -219,7 +219,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "cha": 1, "con": 1 }
+     "abilities": { "con": 1, "cha": 1 }
     },
     {
      "level": 8,
@@ -310,13 +310,13 @@
    }
   },
   {
-   "id": "maskeli-akrobat",
-   "baslik": { "tr": "Maskeli Akrobat", "en": "Masked Acrobat" },
+   "id": "cati-akrobati",
+   "baslik": { "tr": "Çatı Akrobatı", "en": "Rooftop Acrobat" },
    "tanitim": { "tr": "Kiremitlerin üstünde takla atarken laf da atar; hançerleri şakalarından önce varır.", "en": "Trades jokes mid-somersault across the rooftops, and the daggers land before the punchline." },
    "tur": "human",
    "sinif": "bard",
    "altSinif": "akrobat-koleji",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "yetim",
    "turFeat": "alert",
    "puan": { "str": 10, "dex": 14, "con": 13, "int": 8, "wis": 12, "cha": 15 },
@@ -326,7 +326,7 @@
     ["performance", 1],
     ["perception", 1]
    ],
-   "turBeceri": ["survival"],
+   "turBeceri": ["intimidation"],
    "featBeceri": [
     ["sleightOfHand", 1],
     ["athletics", 1],
@@ -429,13 +429,13 @@
    }
   },
   {
-   "id": "firtina-cekici",
-   "baslik": { "tr": "Fırtına Çekici", "en": "Storm Hammer" },
+   "id": "firtina-cagiran",
+   "baslik": { "tr": "Fırtına Çağıran", "en": "Stormcaller" },
    "tanitim": { "tr": "Çekicini göğe kaldırınca bulutlar toplanır, indirince yer sarsılır.", "en": "Raise the hammer and clouds gather; bring it down and the ground shakes." },
    "tur": "human",
    "sinif": "cleric",
    "altSinif": "firtina-alani",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "munzevi",
    "turFeat": "savage-attacker",
    "puan": { "str": 14, "dex": 8, "con": 13, "int": 10, "wis": 15, "cha": 12 },
@@ -459,7 +459,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "str": 1 }
+     "abilities": { "str": 1, "wis": 1 }
     },
     {
      "level": 8,
@@ -584,7 +584,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "str": 1 }
+     "abilities": { "str": 1, "wis": 1 }
     },
     {
      "level": 8,
@@ -661,7 +661,7 @@
      { "ad": "Potion of Superior Healing" }
     ],
     "cokNadir": [
-     { "ad": "Dwarven Thrower" }
+     { "ad": "Weapon, +3", "taban": "Warhammer" }
     ]
    }
   },
@@ -672,7 +672,7 @@
    "tur": "human",
    "sinif": "druid",
    "altSinif": "cagri-cemberi",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "ciftci",
    "turFeat": "alert",
    "puan": { "str": 8, "dex": 13, "con": 14, "int": 12, "wis": 15, "cha": 10 },
@@ -695,7 +695,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "con": 1 }
+     "abilities": { "con": 1, "wis": 1 }
     },
     {
      "level": 8,
@@ -799,7 +799,7 @@
    "tur": "human",
    "sinif": "druid",
    "altSinif": "anka-cemberi",
-   "cinsiyet": "erkek",
+   "cinsiyet": "kadin",
    "gecmis": "sifaci-yardimcisi",
    "turFeat": "alert",
    "puan": { "str": 8, "dex": 13, "con": 14, "int": 10, "wis": 15, "cha": 12 },
@@ -822,7 +822,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "con": 1 }
+     "abilities": { "con": 1, "wis": 1 }
     },
     {
      "level": 8,
@@ -923,16 +923,16 @@
    }
   },
   {
-   "id": "dagin-baltasi",
-   "baslik": { "tr": "Dağın Baltası", "en": "Axe of the Mountain" },
-   "tanitim": { "tr": "Söz verdi mi dağ yerinden oynar, o oynamaz; dostunun önünde baltasıyla dikilir.", "en": "Mountains move sooner than this one breaks a promise or steps aside from a friend." },
-   "tur": "dwarf",
-   "soy": "crag",
+   "id": "buyuyen-dev",
+   "baslik": { "tr": "Büyüyen Dev", "en": "The Growing Giant" },
+   "tanitim": { "tr": "Kavga kızıştıkça boyu uzar; sonunda rakibiyle göz göze gelmek için eğilmesi gerekir.", "en": "The hotter the fight, the taller the fighter, until meeting an opponent eye to eye means bending down." },
+   "tur": "goliath",
+   "soy": "hill",
    "sinif": "fighter",
-   "altSinif": "champion",
+   "altSinif": "pehlivan",
    "cinsiyet": "erkek",
    "gecmis": "soldier",
-   "puan": { "str": 15, "dex": 12, "con": 14, "int": 8, "wis": 13, "cha": 10 },
+   "puan": { "str": 15, "dex": 13, "con": 14, "int": 8, "wis": 12, "cha": 10 },
    "bonus": { "str": 2, "con": 1 },
    "sinifBeceri": [
     ["perception", 1],
@@ -947,32 +947,31 @@
     ["Plate Armor", 11]
    ],
    "kalkan": false,
-   "silah": ["Greataxe", "Handaxe"],
+   "silah": ["Maul", "Javelin"],
    "ustalik": [
-    ["greataxe", 1],
-    ["handaxe", 1],
-    ["battleaxe", 1],
-    ["halberd", 4],
-    ["warhammer", 10],
+    ["maul", 1],
+    ["javelin", 1],
+    ["greatclub", 1],
+    ["warhammer", 4],
+    ["greatsword", 10],
     ["light-hammer", 16]
    ],
    "ilerleme": [
     { "level": 1, "featId": "great-weapon-fighting" },
     {
      "level": 4,
-     "featId": "ability-score-improvement",
-     "abilities": { "str": 1, "con": 1 }
+     "featId": "grappler",
+     "abilities": { "str": 1 }
     },
     {
      "level": 6,
      "featId": "ability-score-improvement",
      "abilities": { "str": 2 }
     },
-    { "level": 7, "featId": "defense" },
     {
      "level": 8,
      "featId": "ability-score-improvement",
-     "abilities": { "con": 2 }
+     "abilities": { "con": 1, "wis": 1 }
     },
     {
      "level": 12,
@@ -983,11 +982,11 @@
     {
      "level": 16,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "dex": 1 }
+     "abilities": { "con": 2 }
     },
     {
      "level": 19,
-     "featId": "boon-of-combat-prowess",
+     "featId": "boon-of-irresistible-offense",
      "abilities": { "str": 1 }
     }
    ],
@@ -1002,18 +1001,18 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Greataxe" },
+     { "ad": "Weapon, +1", "taban": "Maul" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Potion of Resistance (fire)" },
-     { "ad": "Potion of Growth" }
+     { "ad": "Potion of Growth" },
+     { "ad": "Javelin of Lightning" }
     ],
     "nadir": [
-     { "ad": "Ring of Protection" },
-     { "ad": "Belt of Dwarvenkind" },
-     { "ad": "Potion of Heroism" }
+     { "ad": "Armor, +1", "taban": "zirh" },
+     { "ad": "Potion of Superior Healing" },
+     { "ad": "Horn of Blasting" }
     ],
     "cokNadir": [
-     { "ad": "Dwarven Plate", "taban": "Plate Armor" }
+     { "ad": "Ring of Regeneration" }
     ]
    }
   },
@@ -1025,7 +1024,7 @@
    "soy": "wood-elf",
    "sinif": "fighter",
    "altSinif": "sahin-gozlu",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "avci-izci",
    "soyYetenek": "wis",
    "puan": { "str": 10, "dex": 15, "con": 14, "int": 12, "wis": 13, "cha": 8 },
@@ -1071,7 +1070,7 @@
     {
      "level": 14,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "con": 1 }
+     "abilities": { "con": 1, "wis": 1 }
     },
     {
      "level": 16,
@@ -1118,7 +1117,7 @@
    "soy": "drow",
    "sinif": "monk",
    "altSinif": "karanlik-disiplini",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "criminal",
    "soyYetenek": "wis",
    "puan": { "str": 10, "dex": 15, "con": 13, "int": 12, "wis": 14, "cha": 8 },
@@ -1150,7 +1149,7 @@
     {
      "level": 12,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 1, "con": 1 }
+     "abilities": { "con": 1, "wis": 1 }
     },
     {
      "level": 16,
@@ -1190,22 +1189,22 @@
    }
   },
   {
-   "id": "dort-element-ustasi",
-   "baslik": { "tr": "Dört Element Ustası", "en": "Adept of Four Elements" },
-   "tanitim": { "tr": "Yumruğu taş, tekmesi rüzgâr; öfkesi alev, sabrı su gibidir.", "en": "Fists of stone, kicks of wind, a temper of flame and the patience of water." },
+   "id": "yasli-bilge",
+   "baslik": { "tr": "Yaşlı Bilge", "en": "Old Sage of the Road" },
+   "tanitim": { "tr": "Asasına yaslanıp yürür, soruya soruyla karşılık verir; kaybolanlar yolu hep onun yanında bulur.", "en": "Leans on a staff, answers questions with questions, and the lost always seem to find the road again." },
    "tur": "human",
    "sinif": "monk",
-   "altSinif": "element-disiplini",
+   "altSinif": "imza_bilge",
    "cinsiyet": "erkek",
-   "gecmis": "denizci",
+   "gecmis": "munzevi",
    "turFeat": "alert",
-   "puan": { "str": 12, "dex": 15, "con": 13, "int": 10, "wis": 14, "cha": 8 },
-   "bonus": { "dex": 2, "wis": 1 },
+   "puan": { "str": 10, "dex": 15, "con": 13, "int": 12, "wis": 14, "cha": 8 },
+   "bonus": { "wis": 2, "int": 1 },
    "sinifBeceri": [
-    ["insight", 1],
-    ["athletics", 1]
+    ["history", 1],
+    ["acrobatics", 1]
    ],
-   "turBeceri": ["nature"],
+   "turBeceri": ["perception"],
    "featBeceri": [],
    "uzmanlik": [],
    "zirh": [
@@ -1218,7 +1217,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "dex": 1, "wis": 1 }
+     "abilities": { "dex": 1, "con": 1 }
     },
     {
      "level": 8,
@@ -1233,12 +1232,12 @@
     {
      "level": 16,
      "featId": "ability-score-improvement",
-     "abilities": { "wis": 2 }
+     "abilities": { "dex": 2 }
     },
     {
      "level": 19,
-     "featId": "boon-of-irresistible-offense",
-     "abilities": { "dex": 1 }
+     "featId": "boon-of-fate",
+     "abilities": { "wis": 1 }
     }
    ],
    "secim": [],
@@ -1246,21 +1245,27 @@
    "invocation": [],
    "bicim": [],
    "buyu": [],
+   "magicInitiate": {
+    "druid": {
+     "cantrips": ["Shillelagh", "Guidance"],
+     "spell": "Healing Word"
+    }
+   },
    "esya": {
     "siradan": [
      { "ad": "Potion of Healing" },
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
+     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Decanter of Endless Water" },
-     { "ad": "Elemental Gem" },
-     { "ad": "Wind Fan" }
+     { "ad": "Gem of Brightness" },
+     { "ad": "Potion of Greater Healing" }
     ],
     "nadir": [
      { "ad": "Bracers of Defense" },
-     { "ad": "Necklace of Fireballs" },
-     { "ad": "Stone of Controlling Earth Elementals" }
+     { "ad": "Elixir of Health" },
+     { "ad": "Potion of Superior Healing" }
     ],
     "cokNadir": [
      { "ad": "Staff of Striking" }
@@ -1274,7 +1279,7 @@
    "tur": "human",
    "sinif": "paladin",
    "altSinif": "biat-yemini",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "soylu",
    "turFeat": "alert",
    "puan": { "str": 15, "dex": 10, "con": 13, "int": 8, "wis": 12, "cha": 14 },
@@ -1367,17 +1372,17 @@
      { "ad": "Potion of Heroism" }
     ],
     "cokNadir": [
-     { "ad": "Shield of the Cavalier" }
+     { "ad": "Manual of Bodily Health" }
     ]
    }
   },
   {
    "id": "kara-sovalye",
-   "baslik": { "tr": "Kara Şövalye", "en": "Fallen Knight" },
-   "tanitim": { "tr": "Bir gecede yeminini bozdu; o geceden beri zırhı da adı da karanlık.", "en": "One broken oath, one long night, and neither the armor nor the name was ever bright again." },
+   "baslik": { "tr": "Kara Şövalye", "en": "Black Knight" },
+   "tanitim": { "tr": "Kaybettiklerini unutmadı; hesap kapanana dek ne kılıcını bırakır ne kara zırhını.", "en": "Forgets no loss; the sword stays drawn and the black armor stays on until the debt is settled." },
    "tur": "human",
    "sinif": "paladin",
-   "altSinif": "asi-yemin-bozan",
+   "altSinif": "intikam-yemini",
    "cinsiyet": "erkek",
    "gecmis": "soldier",
    "turFeat": "alert",
@@ -1477,7 +1482,7 @@
    "tanitim": { "tr": "Tacını değil yolunu seçti: iz sürer, yayını gerer ve döneceği günü bekler.", "en": "Left the crown behind, not the duty: tracks by day, strings the bow by night, and waits to return." },
    "tur": "human",
    "sinif": "ranger",
-   "altSinif": "hunter",
+   "altSinif": "izci",
    "cinsiyet": "erkek",
    "gecmis": "soldier",
    "turFeat": "alert",
@@ -1532,10 +1537,7 @@
      "abilities": { "dex": 1 }
     }
    ],
-   "secim": [
-    ["ranger/hunter:hunters-prey", "colossus-slayer", 3],
-    ["ranger/hunter:defensive-tactics", "multiattack-defense", 7]
-   ],
+   "secim": [],
    "metamagic": [],
    "invocation": [],
    "bicim": [],
@@ -1581,11 +1583,11 @@
   {
    "id": "canavar-avcisi",
    "baslik": { "tr": "Canavar Avcısı", "en": "Hired Monster Slayer" },
-   "tanitim": { "tr": "Önce ücretini konuşur, sonra ine tek başına girer; pazarlık sevmez, kalabalık hiç sevmez.", "en": "Names a price, walks into the lair alone, and dislikes haggling almost as much as company." },
+   "tanitim": { "tr": "İzi okur, ini bulur, gece gider; sabah köy uyandığında kapıda çamurlu çizmeler durur.", "en": "Reads the tracks, finds the lair and goes at night; by morning there are muddy boots at the door." },
    "tur": "human",
    "sinif": "ranger",
-   "altSinif": "ibliskiran",
-   "cinsiyet": "kadin",
+   "altSinif": "avare",
+   "cinsiyet": "erkek",
    "gecmis": "avci-izci",
    "turFeat": "savage-attacker",
    "puan": { "str": 12, "dex": 15, "con": 13, "int": 10, "wis": 14, "cha": 8 },
@@ -1686,12 +1688,12 @@
   {
    "id": "kucuk-hirsiz",
    "baslik": { "tr": "Küçük Hırsız", "en": "Little Thief" },
-   "tanitim": { "tr": "Yanlış kapıyı açtı, yanlış sandığı aldı; nasılsa herkesi o kurtardı.", "en": "Opened the wrong door, took the wrong chest, and somehow ended up saving everyone." },
+   "tanitim": { "tr": "Kapıyı çalar, özür diler, kasayı öyle açar; işler sarpa sarınca da herkesi o kurtarır.", "en": "Knocks first, apologizes, then opens the safe, and somehow saves everyone when it all goes wrong." },
    "tur": "halfling",
    "soy": "sturdy",
    "sinif": "rogue",
    "altSinif": "thief",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "yetim",
    "puan": { "str": 8, "dex": 15, "con": 14, "int": 10, "wis": 13, "cha": 12 },
    "bonus": { "dex": 2, "con": 1 },
@@ -1785,11 +1787,11 @@
   {
    "id": "gece-dedektifi",
    "baslik": { "tr": "Gece Dedektifi", "en": "Night Detective" },
-   "tanitim": { "tr": "Ne büyüsü var ne kanadı; ipucunu okur, tuzağı kurar, geceyi sabaha o çıkarır.", "en": "No magic and no wings: just a clue well read, a trap well set, and a city that wakes up safe." },
+   "tanitim": { "tr": "Ne büyüsü var ne kanadı; ipucunu okur, tuzağı kurar, şehri sabaha o çıkarır.", "en": "No magic and no wings: just a clue well read, a trap well set, and a city that wakes up safe." },
    "tur": "human",
    "sinif": "rogue",
    "altSinif": "dedektif",
-   "cinsiyet": "kadin",
+   "cinsiyet": "erkek",
    "gecmis": "criminal",
    "turFeat": "savage-attacker",
    "puan": { "str": 8, "dex": 15, "con": 13, "int": 14, "wis": 12, "cha": 10 },
@@ -1877,9 +1879,9 @@
    }
   },
   {
-   "id": "col-kahini",
-   "baslik": { "tr": "Çöl Kâhini", "en": "Desert Seer" },
-   "tanitim": { "tr": "Sen soruyu sormadan cevabını verir; istemezse sorduğunu da unutursun.", "en": "Answers before you ask, and if it suits the seer, you forget you ever wondered." },
+   "id": "zihin-gucu",
+   "baslik": { "tr": "Zihin Gücü", "en": "Mind Over Matter" },
+   "tanitim": { "tr": "Elini bile kaldırmaz; masa uçar, kapı açılır, düşman kendini duvarda bulur.", "en": "Never lifts a finger: the table flies, the door opens, and the enemy meets the wall." },
    "tur": "human",
    "sinif": "sorcerer",
    "altSinif": "ceren-urperten",
@@ -1949,29 +1951,29 @@
     ["Chill Touch", 1],
     ["Dancing Lights", 1],
     ["Mage Armor", 1],
-    ["Sleep", 1],
+    ["Thunderwave", 1],
     ["Shield", 2],
-    ["Charm Person", 2],
+    ["Magic Missile", 2],
     ["Mind Spike", 3],
-    ["Suggestion", 3],
+    ["Levitate", 3],
     ["Shocking Grasp", 4],
     ["Hold Person", 4],
-    ["Hypnotic Pattern", 5],
+    ["Slow", 5],
     ["Counterspell", 5],
-    ["Fear", 6],
+    ["Fly", 6],
     ["Confusion", 7],
     ["Banishment", 8],
     ["Telekinesis", 9],
-    ["Dominate Person", 9],
+    ["Arcane Hand", 9],
     ["Fire Bolt", 10],
-    ["Hold Monster", 10],
-    ["Mass Suggestion", 11],
+    ["Animate Objects", 10],
+    ["Disintegrate", 11],
     ["Reverse Gravity", 13],
     ["Dominate Monster", 15],
     ["Time Stop", 17],
     ["Wish", 18],
     ["Power Word Stun", 19],
-    ["Eyebite", 20]
+    ["Mass Suggestion", 20]
    ],
    "esya": {
     "siradan": [
@@ -2027,7 +2029,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "cha": 1, "dex": 1 }
+     "abilities": { "dex": 1, "cha": 1 }
     },
     {
      "level": 8,
@@ -2134,11 +2136,11 @@
     ["arcana", 1],
     ["investigation", 1]
    ],
-   "turBeceri": ["insight"],
+   "turBeceri": ["deception"],
    "featBeceri": [
     ["history", 1],
-    ["sleightOfHand", 1],
-    ["intimidation", 1]
+    ["insight", 1],
+    ["sleightOfHand", 1]
    ],
    "uzmanlik": [],
    "zirh": [
@@ -2152,7 +2154,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "cha": 1, "con": 1 }
+     "abilities": { "con": 1, "cha": 1 }
     },
     {
      "level": 8,
@@ -2267,7 +2269,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "cha": 1, "con": 1 }
+     "abilities": { "con": 1, "cha": 1 }
     },
     {
      "level": 8,
@@ -2277,7 +2279,7 @@
     {
      "level": 12,
      "featId": "ability-score-improvement",
-     "abilities": { "con": 1, "dex": 1 }
+     "abilities": { "dex": 1, "con": 1 }
     },
     {
      "level": 16,
@@ -2353,23 +2355,27 @@
    }
   },
   {
-   "id": "yasli-bilge",
-   "baslik": { "tr": "Yaşlı Bilge", "en": "Old Sage of the Road" },
-   "tanitim": { "tr": "Asasına yaslanıp yürür, karanlık yolunu kesince de o asayla karanlığın önünde durur.", "en": "Leans on a staff along the road, and when the dark bars the way, plants that same staff before it." },
-   "tur": "celestial",
+   "id": "col-kahini",
+   "baslik": { "tr": "Çöl Kâhini", "en": "Desert Seer" },
+   "tanitim": { "tr": "Yarını yıldızlardan okur; kum fırtınası daha ufukta yokken çadırını çoktan toplamıştır.", "en": "Reads tomorrow in the stars, and has the tent packed before the sandstorm reaches the horizon." },
+   "tur": "human",
    "sinif": "wizard",
-   "altSinif": "evoker",
+   "altSinif": "kehanet-ogretisi",
    "cinsiyet": "erkek",
-   "gecmis": "sage",
-   "uyanis": "parlayan-ruh",
+   "gecmis": "tuccar",
+   "turFeat": "alert",
    "puan": { "str": 8, "dex": 13, "con": 14, "int": 15, "wis": 12, "cha": 10 },
-   "bonus": { "int": 2, "con": 1 },
+   "bonus": { "int": 2, "dex": 1 },
    "sinifBeceri": [
-    ["investigation", 1],
-    ["insight", 1]
+    ["arcana", 1],
+    ["history", 1]
    ],
-   "turBeceri": [],
-   "featBeceri": [],
+   "turBeceri": ["perception"],
+   "featBeceri": [
+    ["survival", 1],
+    ["religion", 1],
+    ["investigation", 1]
+   ],
    "uzmanlik": [
     ["arcana", 2]
    ],
@@ -2383,7 +2389,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "int": 1, "con": 1 }
+     "abilities": { "con": 1, "int": 1 }
     },
     {
      "level": 8,
@@ -2398,19 +2404,19 @@
     {
      "level": 16,
      "featId": "ability-score-improvement",
-     "abilities": { "dex": 1, "con": 1 }
+     "abilities": { "dex": 2 }
     },
     {
      "level": 19,
-     "featId": "boon-of-spell-recall",
+     "featId": "boon-of-fate",
      "abilities": { "int": 1 }
     }
    ],
    "secim": [
-    ["wizard:spell-mastery/1", "Magic Missile", 18],
-    ["wizard:spell-mastery/2", "Scorching Ray", 18],
-    ["wizard:signature-spells/a", "Fireball", 20],
-    ["wizard:signature-spells/b", "Lightning Bolt", 20]
+    ["wizard:spell-mastery/1", "Sleep", 18],
+    ["wizard:spell-mastery/2", "Mind Spike", 18],
+    ["wizard:signature-spells/a", "Hypnotic Pattern", 20],
+    ["wizard:signature-spells/b", "Slow", 20]
    ],
    "metamagic": [],
    "invocation": [],
@@ -2418,96 +2424,81 @@
    "buyu": [
     ["Fire Bolt", 1],
     ["Ray of Frost", 1],
-    ["Shocking Grasp", 1],
+    ["Light", 1],
     ["Mage Armor", 1],
     ["Shield", 1],
+    ["Sleep", 1],
     ["Magic Missile", 1],
-    ["Thunderwave", 1],
-    ["Burning Hands", 2],
-    ["Scorching Ray", 3],
-    ["Acid Splash", 4],
-    ["Shatter", 4],
-    ["Fireball", 5],
+    ["Protection from Evil and Good", 2],
+    ["Mind Spike", 3],
+    ["Chill Touch", 4],
+    ["See Invisibility", 4],
+    ["Hypnotic Pattern", 5],
     ["Counterspell", 5],
-    ["Lightning Bolt", 6],
-    ["Wall of Fire", 7],
-    ["Ice Storm", 8],
-    ["Cone of Cold", 9],
-    ["Wall of Force", 9],
-    ["Hold Monster", 10],
-    ["Chain Lightning", 11],
-    ["Delayed Blast Fireball", 13],
+    ["Fireball", 6],
+    ["Banishment", 7],
+    ["Confusion", 8],
+    ["Hold Monster", 9],
+    ["Dominate Person", 9],
+    ["Shocking Grasp", 10],
+    ["Wall of Force", 10],
+    ["True Seeing", 11],
+    ["Forcecage", 13],
     ["Prismatic Spray", 14],
-    ["Sunburst", 15],
-    ["Maze", 16],
-    ["Sunbeam", 16],
-    ["Meteor Swarm", 17],
-    ["Time Stop", 18],
-    ["Disintegrate", 19],
-    ["Banishment", 20]
+    ["Maze", 15],
+    ["Mind Blank", 16],
+    ["Mass Suggestion", 16],
+    ["Time Stop", 17],
+    ["Wish", 18],
+    ["Chain Lightning", 19],
+    ["Greater Invisibility", 20]
    ],
    "kitap": [
     ["Mage Armor", 1],
     ["Shield", 1],
+    ["Sleep", 1],
     ["Magic Missile", 1],
-    ["Thunderwave", 1],
-    ["Burning Hands", 1],
-    ["Feather Fall", 1],
+    ["Protection from Evil and Good", 1],
+    ["Grease", 1],
+    ["Burning Hands", 2],
     ["Find Familiar", 2],
-    ["Chromatic Orb", 2],
-    ["Scorching Ray", 3],
-    ["Shatter", 3],
-    ["Misty Step", 3],
-    ["Web", 3],
-    ["Hold Person", 4],
-    ["Invisibility", 4],
-    ["Fireball", 5],
+    ["Mind Spike", 3],
+    ["See Invisibility", 3],
+    ["Suggestion", 4],
+    ["Web", 4],
+    ["Hypnotic Pattern", 5],
     ["Counterspell", 5],
-    ["Lightning Bolt", 5],
-    ["Haste", 6],
-    ["Dispel Magic", 6],
-    ["Wall of Fire", 7],
-    ["Ice Storm", 7],
+    ["Fireball", 6],
+    ["Slow", 6],
     ["Banishment", 7],
-    ["Slow", 8],
-    ["Dimension Door", 8],
-    ["Cone of Cold", 9],
-    ["Wall of Force", 9],
+    ["Confusion", 7],
+    ["Greater Invisibility", 8],
+    ["Misty Step", 8],
     ["Hold Monster", 9],
-    ["Animate Objects", 10],
-    ["Conjure Minor Elementals", 10],
-    ["Chain Lightning", 11],
-    ["Sunbeam", 11],
-    ["Disintegrate", 11],
-    ["Greater Invisibility", 12],
-    ["Fly", 12],
-    ["Delayed Blast Fireball", 13],
+    ["Dominate Person", 9],
+    ["Wall of Force", 10],
+    ["Dimension Door", 10],
+    ["True Seeing", 11],
+    ["Mass Suggestion", 11],
+    ["Chain Lightning", 12],
+    ["Haste", 12],
+    ["Forcecage", 13],
     ["Prismatic Spray", 13],
-    ["Summon Dragon", 13],
-    ["Globe of Invulnerability", 14],
-    ["Conjure Elemental", 14],
-    ["Sunburst", 15],
+    ["Animate Objects", 14],
+    ["Disintegrate", 14],
     ["Maze", 15],
     ["Mind Blank", 15],
-    ["Befuddlement", 16],
-    ["Arcane Hand", 16],
-    ["Meteor Swarm", 17],
+    ["Conjure Minor Elementals", 16],
+    ["Dispel Magic", 16],
     ["Time Stop", 17],
-    ["Shapechange", 17],
-    ["Wish", 18],
-    ["Fire Shield", 18],
+    ["Wish", 17],
+    ["Fly", 18],
+    ["Summon Dragon", 18],
+    ["Shapechange", 19],
     ["Power Word Kill", 19],
-    ["Dominate Monster", 19],
-    ["Stoneskin", 20],
-    ["Finger of Death", 20]
+    ["Conjure Elemental", 20],
+    ["Sunburst", 20]
    ],
-   "magicInitiate": {
-    "wizard": {
-     "cantrips": ["Light", "Chill Touch"],
-     "spell": "Sleep",
-     "ability": "int"
-    }
-   },
    "esya": {
     "siradan": [
      { "ad": "Potion of Healing" },
@@ -2516,27 +2507,27 @@
     "olagandisi": [
      { "ad": "Wand of the War Mage, +1" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Gem of Brightness" },
-     { "ad": "Potion of Greater Healing" }
+     { "ad": "Goggles of Night" },
+     { "ad": "Potion of Resistance (fire)" }
     ],
     "nadir": [
-     { "ad": "Necklace of Fireballs" },
-     { "ad": "Bead of Force" },
+     { "ad": "Ring of Protection" },
+     { "ad": "Cape of the Mountebank" },
      { "ad": "Potion of Superior Healing" }
     ],
     "cokNadir": [
-     { "ad": "Staff of Power" }
+     { "ad": "Tome of Clear Thought" }
     ]
    }
   },
   {
-   "id": "buyu-okulu-ogrencisi",
-   "baslik": { "tr": "Büyü Okulu Öğrencisi", "en": "Magic School Student" },
-   "tanitim": { "tr": "Derslerin çoğunu kaçırdı ama kalkan büyüsünde hocasını geçti; ödevi hâlâ eksik.", "en": "Skipped half the lectures, outshone the teacher at shielding spells, and still owes the homework." },
+   "id": "buyu-ogrencisi",
+   "baslik": { "tr": "Büyü Öğrencisi", "en": "Student of Magic" },
+   "tanitim": { "tr": "Kitaplarıyla konuşur; tuhaf olan, kitapların da ona cevap vermesi.", "en": "Talks to the books, which is odd enough; odder still, the books talk back." },
    "tur": "human",
    "sinif": "wizard",
-   "altSinif": "siginak-ogretisi",
-   "cinsiyet": "kadin",
+   "altSinif": "hattat-ogretisi",
+   "cinsiyet": "erkek",
    "gecmis": "sage",
    "turFeat": "alert",
    "puan": { "str": 8, "dex": 13, "con": 14, "int": 15, "wis": 12, "cha": 10 },
@@ -2560,7 +2551,7 @@
     {
      "level": 4,
      "featId": "ability-score-improvement",
-     "abilities": { "int": 1, "con": 1 }
+     "abilities": { "con": 1, "int": 1 }
     },
     {
      "level": 8,
@@ -2585,9 +2576,9 @@
    ],
    "secim": [
     ["wizard:spell-mastery/1", "Magic Missile", 18],
-    ["wizard:spell-mastery/2", "Mirror Image", 18],
-    ["wizard:signature-spells/a", "Counterspell", 20],
-    ["wizard:signature-spells/b", "Dispel Magic", 20]
+    ["wizard:spell-mastery/2", "Scorching Ray", 18],
+    ["wizard:signature-spells/a", "Fireball", 20],
+    ["wizard:signature-spells/b", "Lightning Bolt", 20]
    ],
    "metamagic": [],
    "invocation": [],
@@ -2598,76 +2589,77 @@
     ["Shocking Grasp", 1],
     ["Mage Armor", 1],
     ["Shield", 1],
-    ["Protection from Evil and Good", 1],
     ["Magic Missile", 1],
+    ["Burning Hands", 1],
     ["Sleep", 2],
-    ["Mirror Image", 3],
-    ["True Strike", 4],
-    ["Misty Step", 4],
-    ["Counterspell", 5],
-    ["Dispel Magic", 5],
-    ["Protection from Energy", 6],
-    ["Resilient Sphere", 7],
-    ["Stoneskin", 8],
+    ["Scorching Ray", 3],
+    ["Acid Splash", 4],
+    ["Shatter", 4],
+    ["Fireball", 5],
+    ["Lightning Bolt", 5],
+    ["Counterspell", 6],
+    ["Ice Storm", 7],
+    ["Vitriolic Sphere", 8],
+    ["Cone of Cold", 9],
     ["Wall of Force", 9],
-    ["Hold Monster", 9],
-    ["Banishment", 10],
-    ["Globe of Invulnerability", 11],
-    ["Forcecage", 13],
+    ["True Strike", 10],
+    ["Animate Objects", 10],
+    ["Chain Lightning", 11],
+    ["Delayed Blast Fireball", 13],
     ["Reverse Gravity", 14],
-    ["Mind Blank", 15],
-    ["Antimagic Field", 16],
+    ["Sunburst", 15],
+    ["Incendiary Cloud", 16],
     ["Disintegrate", 16],
-    ["Prismatic Wall", 17],
+    ["Meteor Swarm", 17],
     ["Time Stop", 18],
-    ["Polymorph", 19],
-    ["Fireball", 20]
+    ["Globe of Invulnerability", 19],
+    ["Polymorph", 20]
    ],
    "kitap": [
     ["Mage Armor", 1],
     ["Shield", 1],
-    ["Protection from Evil and Good", 1],
     ["Magic Missile", 1],
+    ["Burning Hands", 1],
     ["Sleep", 1],
-    ["Feather Fall", 1],
-    ["Burning Hands", 2],
+    ["Chromatic Orb", 1],
+    ["Ice Knife", 2],
     ["Find Familiar", 2],
-    ["Mirror Image", 3],
-    ["Misty Step", 3],
+    ["Scorching Ray", 3],
+    ["Shatter", 3],
+    ["Misty Step", 4],
     ["Web", 4],
-    ["Shatter", 4],
-    ["Counterspell", 5],
-    ["Dispel Magic", 5],
-    ["Protection from Energy", 6],
-    ["Fireball", 6],
-    ["Resilient Sphere", 7],
-    ["Stoneskin", 7],
-    ["Banishment", 8],
+    ["Fireball", 5],
+    ["Lightning Bolt", 5],
+    ["Counterspell", 6],
+    ["Dispel Magic", 6],
+    ["Ice Storm", 7],
+    ["Vitriolic Sphere", 7],
     ["Polymorph", 8],
+    ["Haste", 8],
+    ["Cone of Cold", 9],
     ["Wall of Force", 9],
-    ["Hold Monster", 9],
-    ["Haste", 10],
+    ["Animate Objects", 10],
     ["Slow", 10],
-    ["Globe of Invulnerability", 11],
+    ["Chain Lightning", 11],
     ["Disintegrate", 11],
+    ["Globe of Invulnerability", 12],
     ["Dimension Door", 12],
-    ["Animate Objects", 12],
-    ["Forcecage", 13],
+    ["Delayed Blast Fireball", 13],
     ["Reverse Gravity", 13],
-    ["Finger of Death", 14],
-    ["Chain Lightning", 14],
-    ["Mind Blank", 15],
-    ["Antimagic Field", 15],
-    ["Conjure Minor Elementals", 16],
-    ["Befuddlement", 16],
-    ["Prismatic Wall", 17],
+    ["Conjure Minor Elementals", 14],
+    ["Greater Invisibility", 14],
+    ["Sunburst", 15],
+    ["Incendiary Cloud", 15],
+    ["Fly", 16],
+    ["Summon Dragon", 16],
+    ["Meteor Swarm", 17],
     ["Time Stop", 17],
-    ["Fly", 18],
-    ["Summon Dragon", 18],
-    ["Shapechange", 19],
-    ["Wish", 19],
-    ["Conjure Elemental", 20],
-    ["Sunburst", 20]
+    ["Shapechange", 18],
+    ["Wish", 18],
+    ["Mind Blank", 19],
+    ["Conjure Elemental", 19],
+    ["Fire Shield", 20],
+    ["Arcane Hand", 20]
    ],
    "magicInitiate": {
     "wizard": {
@@ -2694,6 +2686,555 @@
     ],
     "cokNadir": [
      { "ad": "Tome of Clear Thought" }
+    ]
+   }
+  },
+  {
+   "id": "alev-yumruk",
+   "baslik": { "tr": "Alev Yumruk", "en": "Blazing Fist" },
+   "tanitim": { "tr": "Öfkesi yumruğundan önce tutuşur; sakinleşmeyi öğreniyor ama bugün o gün değil.", "en": "The temper catches fire before the fist does; calm is a work in progress, and today is not the day." },
+   "tur": "human",
+   "sinif": "monk",
+   "altSinif": "ejderha-disiplini",
+   "cinsiyet": "erkek",
+   "gecmis": "soldier",
+   "turFeat": "alert",
+   "puan": { "str": 12, "dex": 15, "con": 13, "int": 8, "wis": 14, "cha": 10 },
+   "bonus": { "dex": 2, "con": 1 },
+   "sinifBeceri": [
+    ["acrobatics", 1],
+    ["stealth", 1]
+   ],
+   "turBeceri": ["perception"],
+   "featBeceri": [],
+   "uzmanlik": [],
+   "zirh": [
+    ["Zırhsız", 1]
+   ],
+   "kalkan": false,
+   "silah": ["Shortsword", "Dart"],
+   "ustalik": [],
+   "ilerleme": [
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 1, "con": 1 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-irresistible-offense",
+     "abilities": { "dex": 1 }
+    }
+   ],
+   "secim": [],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [],
+   "buyu": [],
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Cloak of Protection" },
+     { "ad": "Potion of Resistance (fire)" },
+     { "ad": "Elemental Gem" },
+     { "ad": "Potion of Greater Healing" }
+    ],
+    "nadir": [
+     { "ad": "Bracers of Defense" },
+     { "ad": "Necklace of Fireballs" },
+     { "ad": "Boots of Speed" }
+    ],
+    "cokNadir": [
+     { "ad": "Potion of Speed" }
+    ]
+   }
+  },
+  {
+   "id": "neseli-usta",
+   "baslik": { "tr": "Neşeli Usta", "en": "Merry Master" },
+   "tanitim": { "tr": "Yalpalar, güler, sendeler; vurduğunu sanan kendini yerde bulur, usta ise hâlâ gülüyordur.", "en": "Sways, chuckles, stumbles; whoever swings ends up on the floor, and the old master is still laughing." },
+   "tur": "human",
+   "sinif": "monk",
+   "altSinif": "ayyaslik-disiplini",
+   "cinsiyet": "erkek",
+   "gecmis": "sanatkar",
+   "turFeat": "savage-attacker",
+   "puan": { "str": 10, "dex": 15, "con": 13, "int": 8, "wis": 14, "cha": 12 },
+   "bonus": { "dex": 2, "wis": 1 },
+   "sinifBeceri": [
+    ["acrobatics", 1],
+    ["insight", 1]
+   ],
+   "turBeceri": ["deception"],
+   "featBeceri": [],
+   "uzmanlik": [],
+   "zirh": [
+    ["Zırhsız", 1]
+   ],
+   "kalkan": false,
+   "silah": ["Quarterstaff", "Dart"],
+   "ustalik": [],
+   "ilerleme": [
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 1, "wis": 1 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-fate",
+     "abilities": { "wis": 1 }
+    }
+   ],
+   "secim": [],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [],
+   "buyu": [],
+   "magicInitiate": {
+    "bard": {
+     "cantrips": ["Vicious Mockery", "Starry Wisp"],
+     "spell": "Hideous Laughter"
+    }
+   },
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
+     { "ad": "Cloak of Protection" },
+     { "ad": "Lantern of Revealing" },
+     { "ad": "Decanter of Endless Water" }
+    ],
+    "nadir": [
+     { "ad": "Bracers of Defense" },
+     { "ad": "Potion of Heroism" },
+     { "ad": "Potion of Superior Healing" }
+    ],
+    "cokNadir": [
+     { "ad": "Quarterstaff of the Acrobat" }
+    ]
+   }
+  },
+  {
+   "id": "kucuk-usta",
+   "baslik": { "tr": "Küçük Usta", "en": "Small Master" },
+   "tanitim": { "tr": "Boyuna bakıp gülen olur; ustanın tek cümlesi hepsini oturtup düşündürür.", "en": "Some laugh at the height; one quiet sentence later they are all sitting down and thinking it over." },
+   "tur": "gnome",
+   "soy": "forest-gnome",
+   "sinif": "monk",
+   "altSinif": "isik-disiplini",
+   "cinsiyet": "erkek",
+   "gecmis": "avci-izci",
+   "soyYetenek": "wis",
+   "puan": { "str": 8, "dex": 15, "con": 13, "int": 12, "wis": 14, "cha": 10 },
+   "bonus": { "dex": 1, "wis": 2 },
+   "sinifBeceri": [
+    ["insight", 1],
+    ["history", 1]
+   ],
+   "turBeceri": [],
+   "featBeceri": [],
+   "uzmanlik": [],
+   "zirh": [
+    ["Zırhsız", 1]
+   ],
+   "kalkan": false,
+   "silah": ["Quarterstaff", "Dart"],
+   "ustalik": [],
+   "ilerleme": [
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 2 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-truesight",
+     "abilities": { "wis": 1 }
+    }
+   ],
+   "secim": [],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [],
+   "buyu": [],
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Cloak of Protection" },
+     { "ad": "Weapon, +1", "taban": "Quarterstaff" },
+     { "ad": "Gem of Brightness" },
+     { "ad": "Stone of Good Luck (Luckstone)" }
+    ],
+    "nadir": [
+     { "ad": "Bracers of Defense" },
+     { "ad": "Potion of Superior Healing" },
+     { "ad": "Elixir of Health" }
+    ],
+    "cokNadir": [
+     { "ad": "Tome of Understanding" }
+    ]
+   }
+  },
+  {
+   "id": "zaferin-kizi",
+   "baslik": { "tr": "Zaferin Kızı", "en": "Daughter of Victory" },
+   "tanitim": { "tr": "Defne tacını savaştan önce takar; kazanacağından değil, geri dönmeyeceğinden emindir.", "en": "Puts the laurel on before the battle, not out of certainty of winning but for having no plan to turn back." },
+   "tur": "human",
+   "sinif": "paladin",
+   "altSinif": "zafer-yemini",
+   "cinsiyet": "kadin",
+   "gecmis": "soylu",
+   "turFeat": "savage-attacker",
+   "puan": { "str": 15, "dex": 12, "con": 13, "int": 8, "wis": 10, "cha": 14 },
+   "bonus": { "str": 2, "cha": 1 },
+   "sinifBeceri": [
+    ["athletics", 1],
+    ["intimidation", 1]
+   ],
+   "turBeceri": ["acrobatics"],
+   "featBeceri": [
+    ["perception", 1],
+    ["performance", 1],
+    ["survival", 1]
+   ],
+   "uzmanlik": [],
+   "zirh": [
+    ["Chain Mail", 1],
+    ["Splint Armor", 5],
+    ["Plate Armor", 11]
+   ],
+   "kalkan": false,
+   "silah": ["Longsword", "Javelin"],
+   "ustalik": [
+    ["javelin", 1],
+    ["longsword", 1]
+   ],
+   "ilerleme": [
+    { "level": 2, "featId": "great-weapon-fighting" },
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "str": 1, "cha": 1 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "str": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "cha": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "cha": 2 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-combat-prowess",
+     "abilities": { "str": 1 }
+    }
+   ],
+   "secim": [],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [],
+   "buyu": [
+    ["Divine Favor", 1],
+    ["Heroism", 1],
+    ["Bless", 2],
+    ["Searing Smite", 3],
+    ["Cure Wounds", 4],
+    ["Shining Smite", 5],
+    ["Aid", 7],
+    ["Dispel Magic", 9],
+    ["Revivify", 9],
+    ["Magic Weapon", 11],
+    ["Death Ward", 13],
+    ["Aura of Life", 15],
+    ["Greater Restoration", 17],
+    ["Dispel Evil and Good", 17],
+    ["Banishment", 19]
+   ],
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Weapon, +1", "taban": "Longsword" },
+     { "ad": "Cloak of Protection" },
+     { "ad": "Potion of Growth" },
+     { "ad": "Potion of Greater Healing" }
+    ],
+    "nadir": [
+     { "ad": "Armor, +1", "taban": "zirh" },
+     { "ad": "Potion of Heroism" },
+     { "ad": "Ring of Protection" }
+    ],
+    "cokNadir": [
+     { "ad": "Weapon, +3", "taban": "Longsword" }
+    ]
+   }
+  },
+  {
+   "id": "zehirli-cicek",
+   "baslik": { "tr": "Zehirli Çiçek", "en": "Poison Blossom" },
+   "tanitim": { "tr": "Bir gülüşle yanına çağırır; dikenini fark ettiğinde zehir çoktan işlemiştir.", "en": "One smile draws you closer, and by the time you notice the thorn the venom is already at work." },
+   "tur": "human",
+   "sinif": "druid",
+   "altSinif": "karadul-cemberi",
+   "cinsiyet": "kadin",
+   "gecmis": "sanatkar",
+   "turFeat": "alert",
+   "puan": { "str": 8, "dex": 12, "con": 13, "int": 10, "wis": 15, "cha": 14 },
+   "bonus": { "wis": 2, "cha": 1 },
+   "sinifBeceri": [
+    ["insight", 1],
+    ["nature", 1]
+   ],
+   "turBeceri": ["stealth"],
+   "featBeceri": [],
+   "uzmanlik": [],
+   "zirh": [
+    ["Leather Armor", 1],
+    ["Studded Leather Armor", 5]
+   ],
+   "kalkan": true,
+   "silah": ["Quarterstaff", "Dagger"],
+   "ustalik": [],
+   "ilerleme": [
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 1, "cha": 1 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "cha": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "con": 1, "cha": 1 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-fate",
+     "abilities": { "wis": 1 }
+    }
+   ],
+   "secim": [
+    ["druid:primal-order", "magician", 1],
+    ["druid:elemental-fury", "potent-spellcasting", 7]
+   ],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [
+    ["giant-lizard", 2, 3],
+    ["giant-frog", 2, 3],
+    ["camel", 2, 3],
+    ["draft-horse", 2, 3]
+   ],
+   "buyu": [
+    ["Poison Spray", 1],
+    ["Produce Flame", 1],
+    ["Guidance", 1],
+    ["Charm Person", 1],
+    ["Entangle", 1],
+    ["Healing Word", 1],
+    ["Faerie Fire", 1],
+    ["Thunderwave", 2, 3],
+    ["Hold Person", 3],
+    ["Barkskin", 3],
+    ["Resistance", 4],
+    ["Spike Growth", 4, 7],
+    ["Plant Growth", 5],
+    ["Dispel Magic", 5],
+    ["Aid", 6, 9],
+    ["Charm Monster", 7],
+    ["Confusion", 7],
+    ["Conjure Woodland Beings", 8],
+    ["Contagion", 9],
+    ["Insect Plague", 9],
+    ["Mass Cure Wounds", 9],
+    ["Spare the Dying", 10],
+    ["Call Lightning", 10, 11],
+    ["Wall of Thorns", 11],
+    ["Heal", 11],
+    ["Reverse Gravity", 13],
+    ["Befuddlement", 15],
+    ["Storm of Vengeance", 17],
+    ["Spike Growth", 18],
+    ["Aid", 19],
+    ["Call Lightning", 20]
+   ],
+   "magicInitiate": {
+    "bard": {
+     "cantrips": ["Vicious Mockery", "Starry Wisp"],
+     "spell": "Dissonant Whispers",
+     "ability": "wis"
+    }
+   },
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Eyes of Charming" },
+     { "ad": "Cloak of Protection" },
+     { "ad": "Potion of Animal Friendship" },
+     { "ad": "Potion of Resistance (poison)" }
+    ],
+    "nadir": [
+     { "ad": "Periapt of Proof against Poison" },
+     { "ad": "Glamoured Studded Leather" },
+     { "ad": "Potion of Superior Healing" }
+    ],
+    "cokNadir": [
+     { "ad": "Tome of Leadership and Influence" }
+    ]
+   }
+  },
+  {
+   "id": "kilic-ustasi",
+   "baslik": { "tr": "Kılıç Ustası", "en": "Sword Master" },
+   "tanitim": { "tr": "Saatlerce kıpırdamadan bekler; kılıç kınına döndüğünde dövüş çoktan bitmiştir.", "en": "Waits for hours without moving; by the time the blade is back in its sheath, the fight is long over." },
+   "tur": "human",
+   "sinif": "monk",
+   "altSinif": "keskinlik-disiplini",
+   "cinsiyet": "kadin",
+   "gecmis": "avci-izci",
+   "turFeat": "savage-attacker",
+   "puan": { "str": 12, "dex": 15, "con": 13, "int": 10, "wis": 14, "cha": 8 },
+   "bonus": { "dex": 2, "wis": 1 },
+   "sinifBeceri": [
+    ["acrobatics", 1],
+    ["insight", 1]
+   ],
+   "turBeceri": ["history"],
+   "featBeceri": [],
+   "uzmanlik": [],
+   "zirh": [
+    ["Zırhsız", 1]
+   ],
+   "kalkan": false,
+   "silah": ["Shortsword", "Dart"],
+   "ustalik": [],
+   "ilerleme": [
+    {
+     "level": 4,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 1, "wis": 1 }
+    },
+    {
+     "level": 8,
+     "featId": "ability-score-improvement",
+     "abilities": { "dex": 2 }
+    },
+    {
+     "level": 12,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 16,
+     "featId": "ability-score-improvement",
+     "abilities": { "wis": 2 }
+    },
+    {
+     "level": 19,
+     "featId": "boon-of-combat-prowess",
+     "abilities": { "dex": 1 }
+    }
+   ],
+   "secim": [],
+   "metamagic": [],
+   "invocation": [],
+   "bicim": [],
+   "buyu": [],
+   "esya": {
+    "siradan": [
+     { "ad": "Potion of Healing" },
+     { "ad": "Potion of Climbing" }
+    ],
+    "olagandisi": [
+     { "ad": "Weapon, +1", "taban": "Shortsword" },
+     { "ad": "Cloak of Protection" },
+     { "ad": "Eyes of the Eagle" },
+     { "ad": "Goggles of Night" }
+    ],
+    "nadir": [
+     { "ad": "Bracers of Defense" },
+     { "ad": "Potion of Superior Healing" },
+     { "ad": "Potion of Heroism" }
+    ],
+    "cokNadir": [
+     { "ad": "Weapon, +3", "taban": "Shortsword" }
     ]
    }
   }

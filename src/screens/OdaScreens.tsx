@@ -248,7 +248,7 @@ function RulesReadOnly(props: { rules: OdaKurallar }) {
 }
 
 /** Odaya katıl: oda seç, kendi karakterini seç ("Hazır"); oda kuralları yalnız okunur. */
-export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => void; roomId?: string; /** Odanın kurallarıyla karakter oluşturucuyu aç. */ onBuild?: (roomId: string, overlay: RoomOverlay) => void;
+export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => void; roomId?: string; /** Odanın kurallarıyla karakter oluşturucuyu aç. */ onBuild?: (roomId: string, overlay: RoomOverlay, /** Görev HAZIR-24: odadaki partinin seviyesi (varsa). */ seviye?: number) => void;
   /** Görev ODA-1: çevrimiçi odada savaşı izle (salt izleme oturumu). */ onWatch?: (w: SessionWatch) => void;
   /** Görev ODA-4: çevrimiçi savaşın sonucunu karakter deposuna yaz. */ onCharacters?: (list: SavedCharacter[]) => void;
   /** Görev SAGLAMLIK: sayfa yenilenmeden önce bağlı olunan çevrimiçi oda. */ katil?: { kod: string; ad: string } }) {
@@ -262,6 +262,8 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
   // Görev KADRO-YEDEK: partiye yalnız Aktif karakterler; partide kalmış Yedek/Ölü kimlikler yer tutmaz.
   const aktif = valid.filter(aktifMi);
   const partide = room ? partiAktif(room, [...props.characters, ...room.cevrimici.map((g) => g.kopya)]) : null;
+  const uyeler = partide ? [...props.characters, ...partide.cevrimici.map((g) => g.kopya)].filter((c, i, l) => partide.parti.includes(c.id) && l.findIndex((x) => x.id === c.id) === i).map((c) => c.sheet.level) : [];
+  const partiSeviyesi = uyeler.length ? Math.round(uyeler.reduce((a, b) => a + b, 0) / uyeler.length) : undefined;
   const full = !!partide && partide.parti.length >= MAX_PARTY;
   return (
     <div className="menu-screen">
@@ -294,7 +296,7 @@ export function OdaKatil(props: { characters: SavedCharacter[]; onBack: () => vo
             </section>
             <section className="panel">
               <h2>{O.joinChars} <small className="mute">{O.joinCount(room.parti.filter((id) => aktif.some((c) => c.id === id)).length, MAX_PARTY)}</small></h2>
-              {props.onBuild && <div className="set-btns"><button type="button" className="cta" onClick={() => props.onBuild?.(room.id, overlayOf(room))}>{O.joinBuild}</button><small className="mute">{O.joinBuildHelp}</small></div>}
+              {props.onBuild && <div className="set-btns"><button type="button" className="cta" onClick={() => props.onBuild?.(room.id, overlayOf(room), partiSeviyesi)}>{O.joinBuild}</button><small className="mute">{O.joinBuildHelp}</small></div>}
               {aktif.length === 0 && <p className="empty-state">{O.joinNoChars}</p>}
               {full && <p className="mute">{O.joinFull(MAX_PARTY)}</p>}
               <ul className="oda-list">
