@@ -84,13 +84,14 @@ export const TR_EXTRA = {
       strength: (n: number) => `Güç ${n}: Güç skoru daha düşükse hız 10 ft azalır.`,
       stealth: 'Gizlenme (Dexterity/Stealth) zarlarında dezavantaj.',
     },
+    /** Küçük asa. */ odak: (n: number): string => (n ? `büyü saldırısı +${n} · yan silah yeri` : 'yan silah yeri'),
     /** Katlanır Kalkan. */ kol: (ac: number): string => (ac ? `AC +${ac} · iki el boş` : 'iki el boş'),
     shield: '+2 AC', shieldDetail: 'Kalkan: AC +2. Bir elini kullanır; Monk zırhsız savunmasını kapatır.',
     category: { simple: 'basit', martial: 'savaş' },
     damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıltı', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
     melee: 'yakın dövüş', ranged: 'menzilli',
     /** HEX-TAKIM C: büyülü silahın kart satırı ve güç özeti. */
-    doner: 'geri döner', veya: 'ya da', erisim: (ft: number): string => `erişim ${ft} ft`, saldiriYetenegi: { strDex: 'STR ya da DEX', strInt: 'STR ya da INT', buyu: 'büyü yeteneğiyle' } as Record<string, string>,
+    doner: 'geri döner', veya: 'ya da', erisim: (ft: number): string => `erişim ${ft} ft`, saldiriYetenegi: { strDex: 'STR ya da DEX', strInt: 'STR ya da INT', buyu: 'büyü yeteneğiyle', sinif: 'büyü yeteneğiyle' } as Record<string, string>,
     gucFazla: (n: number): string => `+${n} güç`, turOlabilir: (ty: string): string => `hasar türü ${ty} olabilir`, isabetKosulu: { ranged: 'menzilli', melee: 'yakın dövüşte', critOnly: 'kritikte' },
     kosulluHasar: (d: string, ty: string, k: string): string => `+${d} ${ty} (${k})`, tabanla: (taban: string): string => `${taban} yetkinliği ve ustalığıyla kullanılır.`,
     prop: {
@@ -736,8 +737,8 @@ export const TR_EXTRA = {
         gorunum: 'Gösterilen silah ve zırhlar', benim: 'Kullanabildiklerim', hepsi: 'Hepsi',
       },
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
-      sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
-      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir. Kalkan ailesinde ve Katlanır Kalkan\'da (L3 ve üstü) taş savunma verir. Hepsinin L7\'si İlkel Element Taşı alır. Bir taş tek yuvada durur.',
+      sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'taş takılabilir', socketNoItem: 'eşya yok', socketLater: 'yuvası henüz yok', socketOwn: 'kendi yuvaları aşağıda', tasYeri: { govde: 'Zırh', kalkan: 'Kalkan', ana: 'Ana silah', yan: 'Yan silah' } as Record<string, string>, socketSlot: (i: number) => `Yuva ${i}`,
+      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketNone: 'henüz yuva yok', socketInfo: 'Dört yerin her birine bir taş takılır: zırh (cübbe ya da kıyafet), kalkan, ana silah, yan silah. Savunma yerinde taş seni o hasar türünden korur; silahta her isabete kendi türünden ek hasar verir. Küçük asada ek hasar, turda bir kez büyü saldırısı isabetine gelir. Yuva eşyanın evresiyle büyür: 3. evrede Sv.1, 5. evrede Sv.2, 7. evrede Sv.3 taş alır; zırhınki seviyenle büyür (3, 8 ve 17. seviye). Bir taş tek yerde durur, savaş dışında sökülür.',
       itemResist: (n: number) => `${n}. direnç`, itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
       equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
       // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
@@ -2350,7 +2351,7 @@ export const TR_EXTRA = {
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
     /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
     yadigar: { title: 'Yadigâr', own: 'Alt sınıf eşyan', note: 'Güç vermez; ağırlığı yok, uyum ve eşya hakkı harcamaz.', staff: 'Öğretinin asası.',
-      /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, buyur: (w: string) => `Taşıdığın ${w} bu adla görünür; çizimi seviyeyle büyür, 17. seviyede bu hâlini alır.`, aile: (w: string) => `Taşıdığın ${w} 17. seviyede bu adı alır; ailenin 7. evresi de budur.` },
+      /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, /** TAS-VE-DORT-YER: ailesinin her evresi bu ad ve çizimle. */ hep: (w: string) => `Taşıdığın ${w} her evresinde bu adla ve bu ikonla görünür.`, aile: (w: string) => `Taşıdığın ${w} 17. seviyede bu adı alır; ailenin 7. evresi de budur.` },
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */
@@ -2409,7 +2410,7 @@ export const TR_EXTRA = {
       katDurum: { calisir: 'çalışır', kismi: 'kısmen çalışır', hikaye: 'hikâye (Serüven / Game Master)', 'savas-disi': 'savaş dışı' } as Record<string, string>,
       katKaynak: (ref: string) => `Dice & Hex özgün eşya kataloğu (${ref})`, priceless: 'Satılamaz / paha biçilemez',
       // Görev MUHUR-TASI-PROSPEKTUS: Mühür taşı bilgi satırları (kademe PDF Kaltakkıran §4 tablosundan; ruh data/bosslar-muhur.json `ganimet`).
-      muhur: { kademe: 'Kademe', ruh: 'Mühür Ruhu', ganimetEk: 'Ganimet (sonraki zaferler)', socket: 'Takılabilir', hosts: { zirh: 'zırh', kalkan: 'kalkan', cubbe: 'cübbe (nadir ve üstü)', ozel: "Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü", silah: 'sınıf silahı yuvası' } as Record<string, string>, tier: { 1: 'Seviye 1 · Çatlak Taş', 2: 'Seviye 2 · Uyanmış Taş', 3: 'Seviye 3 · Boss Taşı' } as Record<number, string> },
+      muhur: { kademe: 'Kademe', ruh: 'Mühür Ruhu', socket: 'Takılabilir', hosts: { zirh: 'zırh', kalkan: 'kalkan', cubbe: 'cübbe ya da kıyafet', ozel: "Hex'in Paladin Zırhı, Koruyucu Ejderha Mührü", silah: 'aile silahı', odak: 'küçük asa' } as Record<string, string>, tier: { 1: 'Seviye 1 · Çatlak Taş', 2: 'Seviye 2 · Uyanmış Taş', 3: 'Seviye 3 · Boss Taşı' } as Record<number, string> },
       // Görev BOSS-IMZA-GORSEL: üç ana boss (görsel data/boss-gorsel.json `ana`) ve eşya görsel varyantları (data/esya-gorsel-varyant.json).
       anaBoss: {
         hex: { ad: 'Hex', unvan: 'Princeps Tenebrarum', tam: 'Hex, Princeps Tenebrarum' },

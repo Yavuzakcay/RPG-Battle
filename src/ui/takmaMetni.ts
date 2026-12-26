@@ -23,7 +23,7 @@ export function kapsamMetni(it: Item): string | null {
   if (!tur) return null;
   const ad = tabanAdaylari(it);
   if (tur === 'silah') return ad.length === 1 ? K.silah(ad[0] as string) : K.secilen;
-  if (tur === 'kol') return K.herkes;
+  if (tur === 'kol' || tur === 'odak') return K.herkes;
   if (tur === 'kalkan') return K.zirh.shield;
   const turler = new Set(ad.map((n) => armor.find((a) => a.name === n)?.type ?? 'none')), ilk = [...turler][0];
   if (egitimIstemez(it) || turler.has('none')) return K.herkes;
@@ -33,6 +33,6 @@ export function kapsamMetni(it: Item): string | null {
 /** Seçimi engellemeyen uyarı: yetkinlik ya da eğitim yok (SRD: yine de kullanılır), giyme şartı tutmuyor. */
 export function kullanimUyarisi(s: CharacterSheet, it: Item): string | null {
   const T = t().builder.wiz.takma, tur = kusanmaTuru(it);
-  if (tur && tur !== 'kol' && !kusanmaYetkin(s, it)) return T.yetkinDegil[tur];
+  if (tur && tur !== 'kol' && tur !== 'odak' && !kusanmaYetkin(s, it)) return T.yetkinDegil[tur];
   return it.requires && !requirementMet(it, bareScores(s)) ? T.sart(it.requires.ability.toUpperCase(), it.requires.min) : null;
 }

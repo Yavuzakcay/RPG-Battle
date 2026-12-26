@@ -10,7 +10,7 @@ import { subclassLevel } from '../../rules/classFeatures';
 import type { Advancement } from '../../rules/advancement';
 import type { MagicInitiatePick } from '../../rules/backgrounds';
 import { newCharacter, type SavedCharacter } from '../../rules/builder';
-import { esyaSayisi, kalkanSirasi, sinifKalkani, sinifSilahi } from '../../rules/altSinifEsya';
+import { aileKalkaniMi, aileTabani, esyaSayisi, onerilenTakim, takimAdlari, yerineGectigi } from '../../rules/altSinifEsya';
 import { itemTier } from '../../rules/itemCategory';
 import { kusan, kusanmaEsyasi, tabanAdaylari } from '../../rules/kusanma';
 import type { Skill } from '../../rules/skills';
@@ -25,7 +25,7 @@ export type Zamanli<T = string> = [T, number, number?];
 type IkiDil = { tr: string; en: string };
 export type Nadirlik = 'siradan' | 'olagandisi' | 'nadir' | 'cokNadir';
 /** Büyülü eşya; `taban`: türü seçilen eşyanın tabanı (`zirh`: karakterin o seviyedeki zırhı). */
-export interface HazirEsya { ad: string; taban?: string; /** ALT-SINIF-ESYA: sınıf silahının yerini aldığı düz silah (boş: hiçbiri). */ yerine?: string; /** Bu seviyede plandan çıkar (yerine daha iyisi gelir), hakkı sıradaki eşyaya kalır. */ birak?: number }
+export interface HazirEsya { ad: string; taban?: string; /** ALT-SINIF-ESYA: aile silahının yerini aldığı düz silah (boş: hiçbiri). */ yerine?: string; /** Bu seviyede plandan çıkar (yerine daha iyisi gelir), hakkı sıradaki eşyaya kalır. */ birak?: number }
 export interface HazirPlan {
   id: string; baslik: IkiDil; tanitim: IkiDil;
   tur: string; /** Yoksa soysuz: düz Human'da kültür bilerek boş. */ soy?: string; sinif: string; altSinif: string; cinsiyet: 'erkek' | 'kadin'; gecmis: string;
@@ -37,7 +37,6 @@ export interface HazirPlan {
   metamagic: Zamanli[]; invocation: Zamanli[]; bicim: Zamanli[];
   buyu: Zamanli[]; kitap?: Zamanli[]; magicInitiate?: Record<string, MagicInitiatePick>;
   esya: Record<Nadirlik, HazirEsya[]>;
-  /** ALT-SINIF-ESYA: silahı sınıfın kendi ailesinden (seviyenin evresi, nadirliğinin ilk eşyası); yerini aldığı düz silah (yoksa boş ad). Kalkanlı planda kalkan ailesi de (nadirliğinin sırasında silahtan sonra). */ sinifSilahi?: string; /** Kalkan silahtan önce büyür. */ kalkanOnce?: true;
 }
 export const HAZIRLAR = veri.karakterler as unknown as HazirPlan[];
 /** Seviye seçicinin ilk değeri. */
@@ -54,12 +53,13 @@ export const silahlarAt = (p: HazirPlan, level: number): string[] => (p.altSilah
 /** Bu seviyenin büyülü eşyaları (taban çözülmüş). */
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
-  // ALT-SINIF-ESYA: sınıf silahı kendi nadirliğinin ilk eşyasıdır, sayı aynı kalır.
-  const kim = { classId: p.sinif, level, subclassId: p.altSinif }, sira = p.kalkan && kalkanSirasi(kim) ? (p.kalkanOnce ? 'kalkanOnce' as const : 'silahOnce' as const) : null;
-  const x = p.sinifSilahi !== undefined ? sinifSilahi(kim, sira)?.it : undefined, k = x ? sinifKalkani(kim, sira) : null;
-  const kendi = (t: Nadirlik): HazirEsya[] => [...(x && itemTier(x) === t ? [{ ad: x.name, yerine: p.sinifSilahi! }] : []), ...(k && itemTier(k) === t ? [{ ad: k.name }] : [])];
+  // TAS-VE-DORT-YER: ana silah, kalkan ve yan silah eşlemeden; kendi nadirliklerinin ilk eşyalarıdır, sayı aynı kalır (1. evre sayılmaz).
+  const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz), silah = silahlarAt(p, level);
+  const aile = takimAdlari(takim).map((ad) => { const it = kusanmaEsyasi(ad)!; return { it, e: { ad, ...(aileTabani(it) ? { yerine: yerineGectigi(it, silah) ?? '' } : {}) } as HazirEsya }; });
+  const kendi = (t: Nadirlik): HazirEsya[] => aile.filter((x) => x.it.evre !== 1 && itemTier(x.it) === t).map((x) => x.e);
   const plan = (k: Nadirlik): HazirEsya[] => p.esya[k].filter((e) => !e.birak || level < e.birak);
-  return NADIRLIKLER.flatMap((t) => [...kendi(t), ...plan(t)].slice(0, n[t])).map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
+  const l = [...aile.filter((x) => x.it.evre === 1).map((x) => x.e), ...NADIRLIKLER.flatMap((t) => [...kendi(t), ...plan(t)].slice(0, n[t]))];
+  return l.map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
 }
 
 /** Eşya kuşanılır ya da takılır: büyülü silah aynı türden düz silahın yerine geçer (yan elde de); zırh ve kalkan öncekinin yerine. */
@@ -73,10 +73,9 @@ export function esyayiVer(s: CharacterSheet, e: HazirEsya): CharacterSheet {
 }
 
 export interface HazirSecenek { seviye?: number; /** Büyülü eşyalarla (varsayılan). */ esyali?: boolean; id?: string; takenNames?: readonly string[] }
-/** Planın bu seviyedeki hâli: kaydetmeye hazır karakter (`hazirIz` yalnız oluşturucuda; kayda yazılmaz). */
-export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacter {
-  const level = o.seviye ?? HAZIR_SEVIYE;
-  const c = newCharacter(o.id ?? p.id);
+/** Planın bu seviyedeki eşyasız hâli. */
+function duzKarakter(p: HazirPlan, level: number, id = p.id): SavedCharacter {
+  const c = newCharacter(id);
   const alt = level >= (subclassLevel(p.sinif) ?? 3);
   let s: CharacterSheet = {
     ...c.sheet, raceId: p.tur, classId: p.sinif, gender: p.cinsiyet, level, baseScores: { ...p.puan }, backgroundId: p.gecmis, backgroundBonuses: { ...p.bonus },
@@ -96,7 +95,13 @@ export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacte
     if (x.length) s[alan] = x;
   }
   if (p.soy) s.lineageId = p.soy;
-  if (o.esyali !== false) s = esyalarAt(p, level).reduce(esyayiVer, s);
+  return { ...c, sheet: s };
+}
+
+/** Planın bu seviyedeki hâli: kaydetmeye hazır karakter (`hazirIz` yalnız oluşturucuda; kayda yazılmaz). */
+export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacter {
+  const level = o.seviye ?? HAZIR_SEVIYE, c = duzKarakter(p, level, o.id);
+  const s = o.esyali === false ? { ...c.sheet } : esyalarAt(p, level).reduce(esyayiVer, c.sheet.shield && !esyalarAt(p, level).some((e) => aileKalkaniMi(e.ad)) ? { ...c.sheet, shield: false } : c.sheet);
   s.name = suggestedName(c.id, s, o.takenNames);
   const feat = suren(p.featBeceri, level);
   return { ...c, hazirIz: { id: p.id, esyali: o.esyali !== false }, classSkills: suren(p.sinifBeceri, level), otherSkills: [...p.turBeceri], ...(feat.length ? { featSkills: feat } : {}), sheet: s };

@@ -27,7 +27,6 @@
    ],
    "kalkan": true,
    "silah": ["Battleaxe", "Handaxe"],
-   "sinifSilahi": "Battleaxe",
    "ustalik": [
     ["battleaxe", 1],
     ["handaxe", 1],
@@ -72,10 +71,10 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Shield, +1" },
      { "ad": "Cloak of Protection" },
      { "ad": "Potion of Resistance (fire)" },
-     { "ad": "Potion of Greater Healing" }
+     { "ad": "Potion of Greater Healing" },
+     { "ad": "Potion of Growth" }
     ],
     "nadir": [
      { "ad": "Belt of Dwarvenkind" },
@@ -111,7 +110,6 @@
    ],
    "kalkan": false,
    "silah": ["Battleaxe", "Handaxe"],
-   "sinifSilahi": "Battleaxe",
    "ustalik": [
     ["battleaxe", 1],
     ["handaxe", 1],
@@ -208,7 +206,6 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Light crossbow"],
-   "sinifSilahi": "Dagger",
    "ustalik": [],
    "ilerleme": [
     {
@@ -338,7 +335,6 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Light crossbow"],
-   "sinifSilahi": "Dagger",
    "ustalik": [],
    "ilerleme": [
     {
@@ -447,7 +443,6 @@
    ],
    "kalkan": true,
    "silah": ["Warhammer", "Javelin"],
-   "sinifSilahi": "Warhammer",
    "ustalik": [],
    "ilerleme": [
     {
@@ -528,10 +523,10 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Shield, +1" },
      { "ad": "Javelin of Lightning" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Potion of Greater Healing" }
+     { "ad": "Potion of Greater Healing" },
+     { "ad": "Gem of Brightness" }
     ],
     "nadir": [
      { "ad": "Ring of Resistance (lightning)" },
@@ -572,7 +567,6 @@
    ],
    "kalkan": true,
    "silah": ["Warhammer", "Light hammer"],
-   "sinifSilahi": "Warhammer",
    "ustalik": [],
    "ilerleme": [
     {
@@ -645,9 +639,9 @@
     ],
     "olagandisi": [
      { "ad": "Adamantine Armor", "taban": "zirh" },
-     { "ad": "Shield, +1" },
      { "ad": "Cloak of Protection" },
-     { "ad": "Potion of Greater Healing" }
+     { "ad": "Potion of Greater Healing" },
+     { "ad": "Potion of Resistance (fire)" }
     ],
     "nadir": [
      { "ad": "Necklace of Prayer Beads" },
@@ -683,7 +677,6 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Sickle"],
-   "sinifSilahi": "Sickle",
    "ustalik": [],
    "ilerleme": [
     {
@@ -810,7 +803,6 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Sickle"],
-   "sinifSilahi": "Sickle",
    "ustalik": [],
    "ilerleme": [
     {
@@ -994,10 +986,10 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Maul" },
      { "ad": "Cloak of Protection" },
      { "ad": "Potion of Growth" },
-     { "ad": "Javelin of Lightning" }
+     { "ad": "Javelin of Lightning" },
+     { "ad": "Boots of Striding and Springing" }
     ],
     "nadir": [
      { "ad": "Armor, +1", "taban": "zirh" },
@@ -1034,7 +1026,6 @@
    ],
    "kalkan": false,
    "silah": ["Longbow", "Shortsword"],
-   "sinifSilahi": "Longbow",
    "ustalik": [
     ["longbow", 1],
     ["shortsword", 1],
@@ -1127,7 +1118,6 @@
    ],
    "kalkan": false,
    "silah": ["Shortsword", "Dagger"],
-   "sinifSilahi": "Shortsword",
    "ustalik": [],
    "ilerleme": [
     {
@@ -1205,7 +1195,6 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
-   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -1295,8 +1284,6 @@
    ],
    "kalkan": true,
    "silah": ["Longsword", "Javelin"],
-   "sinifSilahi": "Longsword",
-   "kalkanOnce": true,
    "ustalik": [
     ["longsword", 1],
     ["javelin", 1]
@@ -1396,7 +1383,6 @@
    ],
    "kalkan": false,
    "silah": ["Greatsword", "Javelin"],
-   "sinifSilahi": "Greatsword",
    "ustalik": [
     ["greatsword", 1],
     ["javelin", 1]
@@ -1466,7 +1452,7 @@
      { "ad": "Potion of Invulnerability" }
     ],
     "cokNadir": [
-     { "ad": "Nine Lives Stealer", "taban": "Greatsword" }
+     { "ad": "Manual of Bodily Health" }
     ]
    }
   },
@@ -1499,7 +1485,6 @@
    ],
    "kalkan": false,
    "silah": ["Longbow", "Rapier"],
-   "sinifSilahi": "Longbow",
    "ustalik": [
     ["longbow", 1],
     ["rapier", 1]
@@ -1602,14 +1587,13 @@
     ["Studded Leather Armor", 1]
    ],
    "kalkan": false,
-   "silah": ["Shortsword", "Scimitar", "Light crossbow"],
-   "yanEl": "Scimitar",
+   "silah": ["Longbow", "Shortsword"],
    "ustalik": [
-    ["shortsword", 1],
-    ["scimitar", 1]
+    ["longbow", 1],
+    ["shortsword", 1]
    ],
    "ilerleme": [
-    { "level": 2, "featId": "two-weapon-fighting" },
+    { "level": 2, "featId": "archery" },
     {
      "level": 4,
      "featId": "ability-score-improvement",
@@ -1664,10 +1648,10 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Shortsword" },
      { "ad": "Cloak of Protection" },
      { "ad": "Lantern of Revealing" },
-     { "ad": "Potion of Resistance (poison)" }
+     { "ad": "Potion of Resistance (poison)" },
+     { "ad": "Eyes of the Eagle" }
     ],
     "nadir": [
      { "ad": "Periapt of Proof against Poison" },
@@ -1675,7 +1659,7 @@
      { "ad": "Iron Bands" }
     ],
     "cokNadir": [
-     { "ad": "Scimitar of Speed" }
+     { "ad": "Manual of Quickness of Action" }
     ]
    }
   },
@@ -1714,10 +1698,9 @@
     ["Studded Leather Armor", 5]
    ],
    "kalkan": false,
-   "silah": ["Shortsword", "Dagger", "Shortbow"],
-   "yanEl": "Dagger",
+   "silah": ["Rapier", "Dagger", "Shortbow"],
    "ustalik": [
-    ["shortsword", 1],
+    ["rapier", 1],
     ["dagger", 1]
    ],
    "ilerleme": [
@@ -1763,10 +1746,10 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Weapon, +1", "taban": "Shortsword" },
      { "ad": "Stone of Good Luck (Luckstone)" },
      { "ad": "Cloak of Elvenkind" },
-     { "ad": "Boots of Elvenkind" }
+     { "ad": "Boots of Elvenkind" },
+     { "ad": "Goggles of Night" }
     ],
     "nadir": [
      { "ad": "Glamoured Studded Leather" },
@@ -1810,7 +1793,6 @@
    ],
    "kalkan": false,
    "silah": ["Rapier", "Shortbow"],
-   "sinifSilahi": "Rapier",
    "ustalik": [
     ["rapier", 1],
     ["shortbow", 1]
@@ -1900,7 +1882,6 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Quarterstaff"],
-   "sinifSilahi": "",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2018,7 +1999,6 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Quarterstaff"],
-   "sinifSilahi": "",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2100,7 +2080,7 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Pearl of Power" },
      { "ad": "Potion of Greater Healing" },
      { "ad": "Circlet of Blasting" },
      { "ad": "Elemental Gem" }
@@ -2218,7 +2198,7 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Pearl of Power" },
      { "ad": "Cloak of Protection" },
      { "ad": "Gem of Brightness" },
      { "ad": "Potion of Greater Healing" }
@@ -2294,16 +2274,16 @@
    ],
    "metamagic": [],
    "invocation": [
-    ["eldritch-mind", 1],
+    ["pact-of-the-blade", 1],
+    ["eldritch-mind", 2],
     ["agonizing-blast:Eldritch Blast", 2],
-    ["repelling-blast:Eldritch Blast", 2],
+    ["repelling-blast:Eldritch Blast", 5],
     ["gift-of-the-depths", 5],
-    ["devils-sight", 5],
-    ["master-of-myriad-forms", 7],
-    ["one-with-shadows", 9],
-    ["fiendish-vigor", 12],
-    ["witch-sight", 15],
-    ["otherworldly-leap", 18]
+    ["devils-sight", 7],
+    ["master-of-myriad-forms", 9],
+    ["one-with-shadows", 12],
+    ["fiendish-vigor", 15],
+    ["witch-sight", 18]
    ],
    "bicim": [],
    "buyu": [
@@ -2333,7 +2313,7 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Pearl of Power" },
      { "ad": "Cloak of the Manta Ray" },
      { "ad": "Decanter of Endless Water" },
      { "ad": "Ring of Water Walking" }
@@ -2378,7 +2358,6 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dagger"],
-   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2500,7 +2479,7 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Pearl of Power" },
      { "ad": "Cloak of Protection" },
      { "ad": "Goggles of Night" },
      { "ad": "Potion of Resistance (fire)" }
@@ -2540,7 +2519,6 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dagger"],
-   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2670,7 +2648,7 @@
     ],
     "olagandisi": [
      { "ad": "Cloak of Protection" },
-     { "ad": "Wand of the War Mage, +1" },
+     { "ad": "Pearl of Power" },
      { "ad": "Wand of Magic Missiles" },
      { "ad": "Goggles of Night" }
     ],
@@ -2707,7 +2685,6 @@
    ],
    "kalkan": false,
    "silah": ["Shortsword", "Dart"],
-   "sinifSilahi": "Shortsword",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2785,7 +2762,6 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
-   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2870,7 +2846,6 @@
    ],
    "kalkan": false,
    "silah": ["Quarterstaff", "Dart"],
-   "sinifSilahi": "Quarterstaff",
    "ustalik": [],
    "ilerleme": [
     {
@@ -2952,9 +2927,8 @@
     ["Splint Armor", 5],
     ["Plate Armor", 11]
    ],
-   "kalkan": false,
+   "kalkan": true,
    "silah": ["Longsword", "Javelin"],
-   "sinifSilahi": "Longsword",
    "ustalik": [
     ["longsword", 1],
     ["javelin", 1]
@@ -3053,7 +3027,6 @@
    ],
    "kalkan": true,
    "silah": ["Quarterstaff", "Dagger"],
-   "sinifSilahi": "Dagger",
    "ustalik": [],
    "ilerleme": [
     {
@@ -3179,7 +3152,6 @@
    "kalkan": false,
    "silah": ["Shortsword", "Dart"],
    "altSilah": ["Shortsword", "Longsword"],
-   "sinifSilahi": "Longsword",
    "ustalik": [],
    "ilerleme": [
     {
@@ -3265,7 +3237,6 @@
    ],
    "kalkan": false,
    "silah": ["Dagger", "Shortbow"],
-   "sinifSilahi": "Dagger",
    "ustalik": [
     ["dagger", 1],
     ["shortbow", 1]
@@ -3353,7 +3324,6 @@
    ],
    "kalkan": false,
    "silah": ["Longsword", "Javelin"],
-   "sinifSilahi": "Longsword",
    "ustalik": [
     ["longsword", 1],
     ["javelin", 1],
