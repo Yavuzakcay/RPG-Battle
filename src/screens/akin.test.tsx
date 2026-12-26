@@ -9,6 +9,7 @@ import { setLang, t } from '../i18n';
 import { AKINLAR, AKIN_BIYOMLAR, oynananSavaslar, temaAdi, yenilmezMi, type AkinTanimi } from '../journey/akinTablo';
 import { seededRng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
+import { yoldasEkle } from '../rules/yoldas';
 import type { JourneyCommand } from '../journey/types';
 import { setVarsayilanIzgara } from '../map/maps';
 import { partyAt } from '../sim/balance';
@@ -46,6 +47,40 @@ describe('ana menü', () => {
     expect(menu()).toContain('Koşu bitti');
     setLang('en');
     expect(menu()).toContain('Onslaught');
+  });
+});
+
+describe('AKIN-YOLDAS', () => {
+  const ile = (canavar: string) => KADRO.map((c, i) => (i ? c : yoldasEkle(c, canavar, 'Boz')));
+  it('kurulum: üyenin yanında yoldaşı, yoksa "+ Yoldaş"; güçlü yoldaşta başlamadan derece uyarısı; hazır partide düğme yok', () => {
+    for (const lang of ['tr', 'en'] as const) {
+      setLang(lang);
+      const A = t().akin, h = ekran(ile('wolf'));
+      expect(h.match(/data-testid="yoldas-dugme"/g)).toHaveLength(4);
+      expect(h.match(/class="yoldas-dugme dolu"/g)).toHaveLength(1);
+      expect(h).toContain('Boz');
+      expect(h.split(`+ ${t().yoldas.tek}`)).toHaveLength(4);
+      expect(h).toContain(A.companionNote);
+      expect(h).not.toContain('data-testid="akin-guclu-yoldas"');
+      const g = ekran(ile('gammawyrm'));
+      expect(g).toContain(A.companionStrong);
+      expect(g.indexOf('data-testid="akin-guclu-yoldas"')).toBeLessThan(g.indexOf('data-testid="akin-basla"'));
+      expect(ekran([])).not.toContain('data-testid="yoldas-dugme"');
+      expect(ekran()).not.toContain(A.companionNote);
+    }
+  });
+  it('savaş arası: yoldaşın canı ve ölümü üyenin kartında; Diriltme kapalıyken adı yok; sonuçta derece notu yalnız güçlü yoldaşta', () => {
+    const y = (d: object) => (k: AkinKayit): JourneyCommand => ({ ...(kazan()(k) as Extract<JourneyCommand, { type: 'battle_result' }>), yoldaslar: { 'akin:kar1': { no: 'y1', canavar: 'wolf', ad: 'Boz', ...d } } });
+    saveAkin(kosu([y({ hp: 4 })], ile('wolf')));
+    expect(ekran()).toMatch(/data-testid="akin-yoldas".*?Boz.*?4\/11 HP/);
+    saveAkin(kosu([y({ hp: 0, olu: true })], ile('wolf')));
+    const h = ekran();
+    expect(h).toContain('class="akin-yoldas olu"');
+    expect(h).toContain('data-testid="akin-odul-diriltme"');
+    saveAkin(kosu([kaybet], ile('gammawyrm')));
+    expect(ekran()).toContain(t().akin.companionStrongEnd);
+    saveAkin(kosu([kaybet], ile('wolf')));
+    expect(ekran()).not.toContain(t().akin.companionStrongEnd);
   });
 });
 

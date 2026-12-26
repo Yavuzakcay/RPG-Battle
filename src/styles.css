@@ -438,7 +438,20 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .gm-kadro .gm-row { justify-content: space-between; }
 /* Görev YOLDAS-SAVAS: "Yoldaşlarım" katı ve Game Master'ın yoldaş katı. */
 .card-more.yoldas-kati { display: block; margin-top: 4px; }
-.yoldas-kati > summary { display: inline-block; }
+.card-more.yoldas-kati > summary, .yoldas-dugme { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 6px; border: 1.5px dashed var(--party); border-radius: 12px; background: color-mix(in srgb, var(--party) 10%, transparent); color: var(--ink); font-weight: 600; text-align: left; cursor: pointer; }
+.card-more.yoldas-kati > summary { justify-self: start; width: fit-content; max-width: 100%; box-sizing: border-box; list-style: none; }
+.card-more.yoldas-kati > summary::-webkit-details-marker { display: none; }
+.card-more.yoldas-kati > summary::after { content: '▾'; margin-left: auto; color: var(--mute); }
+.card-more.yoldas-kati[open] > summary::after { content: '▴'; }
+.card-more.yoldas-kati > summary > b { width: 32px; font-size: 22px; line-height: 1; text-align: center; color: var(--party); }
+.yoldas-ozet, .yoldas-dugme > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.yoldas-dugme.dolu, .card-more.yoldas-kati > summary:has(.avatar) { border-style: solid; }
+.yoldas-dugme:not(.dolu) { padding-left: 12px; font-weight: 500; }
+.yoldas-pencere { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(0, 0, 0, 0.55); }
+.yoldas-pencere > .panel { width: min(560px, 100%); max-height: 100%; margin: 0; padding-top: 0; box-sizing: border-box; overflow-y: auto; background: var(--bg); }
+.yoldas-pencere header { position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0; background: var(--bg); border-radius: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.yoldas-pencere header h2 { margin: 0; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+.gm-parti-uye { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
 .yoldas-panel { display: grid; gap: 8px; margin: 8px 0; }
 .yoldas-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .yoldas-ekle .yoldas-liste { max-height: 46vh; overflow-y: auto; }
