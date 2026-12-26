@@ -6,6 +6,7 @@
  * - `spells` + `charges`: yüklü büyüler slotsuz yapılır (kaynak `item:<id>`, DC/saldırı eşyanınki).
  * Hepsi `srdK19` anahtarına bağlı (kapalıyken savaş başında kaldırılır: `create.ts` `stripItemsWhenOff`).
  */
+import { silahTabani } from '../rules/silahKimlik';
 import { items, type Item } from '../data';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
 
@@ -25,7 +26,7 @@ export function itemHitsFor(actor: Combatant, option: AttackOption, target: Comb
   // `altDamageType`), cephane eki yalnız cephaneli silahta (Ammunition of Slaying), silah eki yalnız o silahta.
   const t99 = !!actor.te99;
   return (actor.itemHits ?? []).filter((h) => (!h.critOnly || natural20) && (!h.vs || h.vs.includes(type)) && (!h.ranged || option.ranged) && (!h.melee || !option.ranged)
-    && !(t99 && (h.replaceType || (h.ammo && !option.ammo) || (h.weaponId && option.weaponId !== h.weaponId)))
+    && !(t99 && (h.replaceType || (h.ammo && !option.ammo) || (h.weaponId && silahTabani(option.weaponId ?? '') !== h.weaponId)))
     // Görev KARAR104 (A10, 104+): silah eşyasının eki yalnız bağlı silahla (SRD "made with this magic weapon").
     && !(actor.k104 && h.bound !== undefined && option.weaponId !== h.bound));
 }

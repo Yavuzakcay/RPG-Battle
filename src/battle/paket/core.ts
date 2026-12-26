@@ -3,6 +3,7 @@
  * düğme gruplama ve savaş başı kurulumu (`withPaket`). Ağır bağımlılık yok (oluşturucu `create.ts` buradan içe aktarır).
  * Saf; zar `rng` ile.
  */
+import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { levelIn } from '../classLevel';
 import { gap64 } from '../adjacency';
 import { isTargetable } from '../common';
@@ -408,17 +409,18 @@ export function reactionOf(p: Ilkel, c: Combatant, key: string, i: number, name:
 }
 
 /** Kuyruk S2: eldeki silah kimlikleri (yakın dövüş süzgeci isteğe bağlı; silahsız ve büyü saldırısı hariç). */
-function weaponIdsFor(c: Combatant, only: string | undefined, meleeOnly: boolean): string[] {
+/** `feat`: Görev KUSANMA: büyülü silahın gücü yalnız kendi silahına (aynı tabandan düz silaha değil). */
+function weaponIdsFor(c: Combatant, only: string | undefined, meleeOnly: boolean, feat?: string | null): string[] {
   const ids = c.weaponOptions.filter((o) => o.weaponId && o.weaponId !== 'unarmed-strike' && o.weaponId !== 'improvised' && !o.spell && (!meleeOnly || !o.ranged))
     .map((o) => o.weaponId as string);
-  return [...new Set(ids)].filter((id) => !only || id === only);
+  return [...new Set(ids)].filter((id) => (!only || silahTabani(id) === only) && (!feat || !silahEsyasi(feat) || id === feat));
 }
 
 /** Kuyruk S2 `silahFirlat`: Thrown seçeneği olmayan yakın dövüş silahına fırlatma seçeneği (SRD Thrown; ele döner). */
-function thrownOptions(c: Combatant, p: Ilkel, already: Combatant['weaponOptions']): Combatant['weaponOptions'] {
+function thrownOptions(c: Combatant, p: Ilkel, already: Combatant['weaponOptions'], feat?: string | null): Combatant['weaponOptions'] {
   const normal = typeof p.normalFt === 'number' ? p.normalFt : 20;
   const long = typeof p.uzunFt === 'number' ? p.uzunFt : 60;
-  return weaponIdsFor(c, p.silah as string | undefined, true).flatMap((id) => {
+  return weaponIdsFor(c, p.silah as string | undefined, true, feat).flatMap((id) => {
     if ([...c.weaponOptions, ...already].some((o) => o.weaponId === id && o.ranged)) return [];
     const base = c.weaponOptions.find((o) => o.weaponId === id && !o.ranged && !o.offhand);
     if (!base) return [];
@@ -472,8 +474,8 @@ export function withPaket(state: BattleState): BattleState {
         const k = costOf(c, p);
         if (k) poolMin[k.id] = Math.max(poolMin[k.id] ?? c.resources[k.id] ?? 0, flatNum(p.savasBasiEnAz, c));
       }
-      if (p.tur === 'silahBagi' && ruleVersion(state) >= 41) bonded.push(...weaponIdsFor(c, p.silah as string | undefined, false));
-      if (p.tur === 'silahFirlat' && ruleVersion(state) >= 41) thrownAdd.push(...thrownOptions(c, p, thrownAdd));
+      if (p.tur === 'silahBagi' && ruleVersion(state) >= 41) bonded.push(...weaponIdsFor(c, p.silah as string | undefined, false, f.silah));
+      if (p.tur === 'silahFirlat' && ruleVersion(state) >= 41) thrownAdd.push(...thrownOptions(c, p, thrownAdd, f.silah));
       if (p.tur === 'tepki') { const r = reactionOf(p, c, f.key, i, (p.ad as string | undefined) ?? f.ad); if (r) reactions.push(r); }
       if (tetikOf(p) !== 'pasif' || p.kosul) return;
       // P6: ikinci saldırı (Saldırı eylemindeki saldırı sayısı en az bu).

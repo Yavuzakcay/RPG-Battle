@@ -51,6 +51,6 @@ export const dragBack = (sheet: CharacterSheet, st: CharacterStatus): CharacterS
  * oturumda savaşçının büyülerini kaldırır (`app/seruvenBattle.ts`).
  */
 export function confiscated(sheet: CharacterSheet): CharacterSheet {
-  const { offHand: _o, pactWeapon: _p, ...rest } = sheet;
+  const { offHand: _o, pactWeapon: _p, canta: _c, ...rest } = sheet;
   return { ...rest, armorName: 'Zırhsız', shield: false, weapons: [], itemNames: [], weaponMasteries: [] };
 }

@@ -2,6 +2,7 @@
  * Görev YAKINDA-SIFIR Tur 6 (kural sürümü 136): "savaş dışı" (`offCombat`) etiketli SRD eşyalarından savaşta etkisi olanlar
  * gerçek mekanikle (`scripts/yakinda_esya_srd.py`); eşya büyüsünün yük bedeli ve yapım seviyesi (`spells[].cost`/`level`).
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import itemsSrd from '../../data/items-srd.json';
 import { execute } from './commands';
@@ -136,7 +137,7 @@ void GM;
 describe('YAKINDA-SIFIR kilit turu: katalog silahının taban farkı (silahOzelligi zar/ustalık/menzil)', () => {
   const opts = (item: string, weapon: string, extra: Partial<CharacterSheet> = {}) => {
     const c = combatantFromSheet({ ...sheet([item], extra), weapons: [{ name: weapon }] } as CharacterSheet, { id: 'A', ownerId: 'p1' });
-    return c.weaponOptions.filter((o) => o.weaponId === weapon.toLowerCase().replace(/ /g, '-'));
+    return satirlar(c.weaponOptions, weapon.toLowerCase().replace(/ /g, '-'));
   };
   it('Skybolt Spear: tek el 1d8, iki el 1d10, Finesse', () => {
     const list = opts('Skybolt Spear', 'Spear');

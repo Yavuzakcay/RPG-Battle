@@ -3,6 +3,7 @@
  * Tur N atılır, N + 1 uçuşta, N + 2 hazır; aynı turda ikinci atış yok; fırsat saldırısı / Hazırla / Haste aynı kapıdan
  * (`weaponAttackEvents`); nesne saldırısı da; bayılınca düşmez; 146 ve altında eşya düz Dart.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import { execute } from './commands';
 import { combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
@@ -33,7 +34,7 @@ function arena(v = CURRENT_RULES, itemNames = ['Boomerang'], weapons = ['Dart', 
   return { ...s0, status: 'active', round: 2, order: ['A', 'B'], turnIndex: 0, combatants,
     map: { ...(s0.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 7 }, () => '.'.repeat(15)) } } as BattleState;
 }
-const dartOf = (s: BattleState): AttackOption => s.combatants.A!.weaponOptions.find((o) => o.weaponId === 'dart' && o.ranged) as AttackOption;
+const dartOf = (s: BattleState): AttackOption => satirlar(s.combatants.A!.weaponOptions, 'dart').find((o) => o.ranged) as AttackOption;
 const throwAt = (s: BattleState, round: number) => execute({ ...s, round }, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...dartOf(s), attackBonus: 30 } }, P1, () => 0.5);
 const thrown = (evs: BattleEvent[]) => evs.find((e) => e.type === 'boomerang_thrown') as Extract<BattleEvent, { type: 'boomerang_thrown' }> | undefined;
 
@@ -66,8 +67,8 @@ describe('BUMERANG PR 1: düz Boomerang', () => {
     const r = throwAt(s, 2);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(thrown(r.events)).toEqual({ type: 'boomerang_thrown', actorId: 'A', weaponId: 'dart', donus: 4 });
-    expect(r.state.combatants.A!.bumerangUcusta).toEqual({ dart: 4 });
+    expect(thrown(r.events)).toEqual({ type: 'boomerang_thrown', actorId: 'A', weaponId: 'dart#boomerang', donus: 4 });
+    expect(r.state.combatants.A!.bumerangUcusta).toEqual({ 'dart#boomerang': 4 });
     // Extra Attack: aynı eylemin ikinci saldırısı.
     const again = throwAt(r.state, 2);
     expect(again.ok).toBe(false);
@@ -109,7 +110,7 @@ describe('BUMERANG PR 1: düz Boomerang', () => {
     const s = arena();
     const after = { ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, conditions: ['Unconscious'] } } } as BattleState;
     const drops = unconsciousDropEvents(s, after).filter((e) => e.type === 'item_dropped') as Array<Extract<BattleEvent, { type: 'item_dropped' }>>;
-    expect(drops.some((e) => JSON.stringify(e).includes('"dart"'))).toBe(false);
+    expect(drops.some((e) => JSON.stringify(e).includes('dart#boomerang'))).toBe(false);
     expect(drops.some((e) => JSON.stringify(e).includes('shortsword'))).toBe(true);
   });
 
@@ -119,9 +120,9 @@ describe('BUMERANG PR 1: düz Boomerang', () => {
     const r = throwAt(arena(), 2);
     if (!r.ok) throw new Error(r.error);
     const hurt = applyEvents(r.state, [{ type: 'hp_adjusted', targetId: 'A', hpAfter: r.state.combatants.A!.hp - 1 } as BattleEvent]);
-    expect(hurt.combatants.A!.bumerangUcusta).toEqual({ dart: 4 });
+    expect(hurt.combatants.A!.bumerangUcusta).toEqual({ 'dart#boomerang': 4 });
     const mid = applyEvents({ ...r.state, round: 3 }, [{ type: 'turn_ended', actorId: 'B', nextActorId: 'A', round: 3 } as BattleEvent]);
-    expect(mid.combatants.A!.bumerangUcusta).toEqual({ dart: 4 });
+    expect(mid.combatants.A!.bumerangUcusta).toEqual({ 'dart#boomerang': 4 });
     const ended = applyEvents({ ...r.state, round: 3 }, [{ type: 'turn_ended', actorId: 'B', nextActorId: 'A', round: 4 } as BattleEvent]);
     expect(ended.combatants.A!.bumerangUcusta).toBeUndefined();
   });

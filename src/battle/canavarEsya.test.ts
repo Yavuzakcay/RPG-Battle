@@ -17,6 +17,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { execute } from './commands';
 import { combatantFromSheet, startBattle } from './create';
 import { GM, P1, mk } from './fixtures';
+import { satirlar } from './silahTestKit';
 import type { Ilkel } from './paket/bag';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './types';
 
@@ -45,7 +46,7 @@ const run = (s: BattleState, cmd: Command, rng: () => number = () => 0.7) => {
 };
 type Res = Extract<BattleEvent, { type: 'attack_resolved' }>;
 const attack = (s: BattleState, weaponId: string, ranged = false, rng: () => number = () => 0.7, bonus: number | null = 30) => {
-  const o = s.combatants.A!.weaponOptions.find((x) => x.weaponId === weaponId && x.ranged === ranged) as AttackOption;
+  const o = satirlar(s.combatants.A!.weaponOptions, weaponId).find((x) => x.ranged === ranged) as AttackOption;
   const r = run(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, ...(bonus === null ? {} : { attackBonus: bonus }) } }, rng);
   return { ...r, res: r.events.find((e) => e.type === 'attack_resolved') as Res };
 };
@@ -54,7 +55,7 @@ const use = (s: BattleState, part: string, targetId?: string, rng: () => number 
   run(s, { type: 'use_feature', actorId: 'A', feature: button(s, part), ...(targetId ? { targetId } : {}) } as Command, rng);
 const ek = (r: Res, type: string) => (r.extra ?? []).filter((x) => x.type === type);
 const weaponPlus = (name: string, weapon: string, id: string, ranged = false) => {
-  const of = (names: string[]) => arena(names, [weapon]).combatants.A!.weaponOptions.find((o) => o.weaponId === id && o.ranged === ranged)!.attackBonus;
+  const of = (names: string[]) => satirlar(arena(names, [weapon]).combatants.A!.weaponOptions, id).find((o) => o.ranged === ranged)!.attackBonus;
   return of([name]) - of([]);
 };
 
@@ -128,7 +129,7 @@ describe('CANAVAR-ESYA PR 1: silahlar', () => {
     const bir = attack(buz, 'spear', true);
     expect(ek(bir.res, 'cold')).toHaveLength(1);
     // Fırlatılan mızrak elde kalır (döner): seçenek savaşçıda durur.
-    expect(bir.state.combatants.A!.weaponOptions.some((o) => o.weaponId === 'spear' && o.ranged)).toBe(true);
+    expect(satirlar(bir.state.combatants.A!.weaponOptions, 'spear').some((o) => !!o.weaponId?.includes('#') && o.ranged)).toBe(true);
     const ates = arena(['Salamander Spear'], ['Spear']);
     expect(ek(attack(ates, 'spear').res, 'fire')).toHaveLength(1);
     expect(ates.combatants.A!.effects?.find((e) => e.id === 'item:salamander-spear')).toMatchObject({ light: 2, lightDim: 2 });

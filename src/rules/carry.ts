@@ -10,6 +10,7 @@ import { armor, getRace, items, weapons } from '../data';
 import carry from '../../data/tasima.json';
 import { finalScores, type CharacterSheet } from './stats';
 import { lineageEtki } from './lineage';
+import { kusanmaAgirligi } from './kusanmaHook';
 
 export type CarryRule = 'off' | 'srd' | 'tiered';
 export const CARRY_RULES: CarryRule[] = ['off', 'srd', 'tiered'];
@@ -18,6 +19,9 @@ export type LoadLevel = 'ok' | 'encumbered' | 'heavy' | 'over';
 
 /** Taşınan toplam ağırlık (lb). Bilinmeyen ad 0 sayılır (oluşturucu ayrıca uyarır). */
 export function carriedWeight(sheet: Pick<CharacterSheet, 'armorName' | 'shield' | 'weapons' | 'itemNames'>): number {
+  // Görev KUSANMA: büyülü silah ve zırh bir kez (tabanı ayrıca sayılmaz), çantadakiler dahil.
+  const yeni = kusanmaAgirligi(sheet);
+  if (yeni !== null) return Math.round(yeni * 100) / 100;
   const ar = armor.find((a) => a.name === sheet.armorName)?.weight ?? 0;
   const sh = sheet.shield ? carry.shieldLb : 0;
   const ws = (sheet.weapons ?? []).reduce((n, w) => n + (weapons.find((x) => x.name === w.name)?.weight ?? 0), 0);

@@ -1,3 +1,4 @@
+import { kusanmaImpl } from './rules/kusanmaHook';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { classDataLoaded, loadClassData, loadMonsters, monstersLoaded } from './data';
 import { loadWingData } from './ui/wingData';
@@ -317,15 +318,19 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     // Görev BOSS-IMZA-GORSEL: adı değişen eşyalar (Kaltakkıran → Hex'in zırhı, kılıç Kaltakkıran) eski kayıtta yeni ada çevrilir.
     const m = { list: migrateItemNames(characters) };
     // Görev K3: soyu boş (ya da bulunmayan) Elf/Gnome/Goliath/Tiefling/Dragonborn karakterlere ilk soy (bir kerelik not).
-    const g = migrateLineages(m.list);
+    // Görev KUSANMA: büyülü zırh giyilen zırhın yerine geçer, büyülü silah kendi başına silah (hiçbir eşya silinmez; bir kerelik not).
+    const kus = kusanmaImpl()?.gecis(m.list) ?? { list: m.list, notlar: [] };
+    const g = migrateLineages(kus.list);
     // H-SLOT: eski kayıtlı durumda (slot en çoğu yok) slotlar sınıf ve seviyenin tablosuna tamamlanır.
     const r = repairSlots(g.list);
     // Kuyruk AS1a: soyu isteğe bağlı türdeki eski kayıtlar soysuz kalır; her karakter için yalnızca bir kez bildirilir.
     const pick = newPendingLineages(g.pending);
-    if (m.list === characters && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
+    if (kus.list === characters && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
     store(r.list);
-    if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0) return;
+    if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0 && kus.notlar.length === 0) return;
+    const W = t().builder.wiz;
     setSubclassNotice([
+      kus.notlar.length ? W.kusanmaGecis(kus.notlar.map(({ ad, not }) => { const c = not.canta.join(', '); return not.giyilen ? W.kusanmaGiydi(ad, not.giyilen, c) : not.kalan ? W.kusanmaKaldi(ad, not.kalan, c) : W.kusanmaCanta(ad, c); }).join(' ')) : '',
       g.assigned.length ? t().common.lineageAssigned(g.assigned.map((a) => `${a.name}: ${a.lineage}`).join(', ')) : '',
       r.repaired.length ? t().common.slotsRepaired(r.repaired.join(', ')) : '',
       pick.length ? t().common.lineagePick(pick.map((p) => `${p.name} (${p.race})`).join(', ')) : '',

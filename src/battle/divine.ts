@@ -9,6 +9,7 @@
  *   Protection from Evil and Good (belli türlerin saldırıları dezavantajlı).
  * - Süren güçlendirmeler (`buffs`): Divine Favor (+1d4 radiant), Magic Weapon (+1), Sacred Weapon.
  */
+import { silahTabani } from '../rules/silahKimlik';
 import { vurusaEkle } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
@@ -270,7 +271,7 @@ export function withBuffs(state: BattleState, actor: Combatant, option0: AttackO
  * etkinin zarı + büyü yeteneği değiştiricisiyle; hasar Force olabilir.
  */
 function withWeaponOverride(actor: Combatant, option: AttackOption): AttackOption {
-  const e = (actor.effects ?? []).find((x) => x.weaponOverride && !option.ranged && option.weaponId && x.weaponOverride.weapons.includes(option.weaponId));
+  const e = (actor.effects ?? []).find((x) => x.weaponOverride && !option.ranged && option.weaponId && x.weaponOverride.weapons.includes(silahTabani(option.weaponId)));
   const w = e?.weaponOverride;
   if (!w) return option;
   const dmg = `${w.die}${w.mod === 0 ? '' : w.mod > 0 ? `+${w.mod}` : w.mod}`;

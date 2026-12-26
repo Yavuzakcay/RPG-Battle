@@ -6,7 +6,9 @@
 import data from '../../data/akin.json';
 import { armor, items, type Item } from '../data';
 import { seededRng, type Rng } from '../rules/dice';
-import { bindableItem, eligibleWeaponsOf } from '../rules/itemBinding';
+import { bindableItem } from '../rules/itemBinding';
+import { esyaSil, esyasiVar, kusan, kusanmaTuru, kusanmaUygun } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
 import { ITEM_TIERS, itemKind, itemTier, type ItemTier } from '../rules/itemCategory';
 import { itemHasMechanic, itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
@@ -38,15 +40,15 @@ export function odulHavuzu(): Item[] {
 
 /** Karakter bu eşyayı alınca işler mi: yok, uyum hakkı, sınıf kilidi ve uyum koşulu, giyme şartı, uygun silah / zırh / kalkan, büyücülük. */
 export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
-  if (sheet.itemNames.includes(it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
-  if (it.attunement && attunementCount([...sheet.itemNames, it.name]) > maxAttuned(sheet)) return false;
+  if (esyasiVar(sheet, it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
+  // Görev KUSANMA: büyülü silah, zırh ve kalkan kuşanılınca işlemeli (yetkinlik, eğitim, AC düşmemesi, boş el); yerinden çıkanın uyumu boşalır.
+  const tur = kusanmaTuru(it);
+  if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name]) > maxAttuned(sheet)) return false;
   if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
-  if (bindableItem(it.name) && eligibleWeaponsOf(sheet, it.name).length === 0) return false;
-  const kind = itemKind(it);
-  if (kind === 'kalkan' && !sheet.shield) return false;
-  if (kind === 'zirh') {
-    const giyilen = armor.find((a) => a.name === sheet.armorName)?.type ?? 'none';
+  if (tur && !kusanmaUygun(sheet, it)) return false;
+  if (!tur && itemKind(it) === 'zirh') {
+    const giyilen = armor.find((a) => a.name === kusanili(sheet).armorName)?.type ?? 'none';
     const tur = it.katalog ? YUVA_TUR[it.katalog.yuva] : undefined;
     if (it.katalog ? tur !== giyilen : giyilen === 'none') return false;
   }
@@ -89,7 +91,7 @@ function iksirSec(party: readonly JourneyMember[], level: number, rng: Rng, hari
 export function akinEkOdulleri(j: JourneyState): string[] {
   const rng = seededRng((j.seed ^ ((j.route.stops.length + 1) * 0x9e3779b1)) >>> 0);
   const alinan = new Set(items.filter((it) => j.items?.includes(it.id)).map((it) => it.name));
-  const party = j.party.map((m) => ({ ...m, status: { ...m.status, dead: false }, sheet: { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !alinan.has(n)) } }));
+  const party = j.party.map((m) => ({ ...m, status: { ...m.status, dead: false }, sheet: [...alinan].reduce((s, n) => (esyasiVar(s, n) ? esyaSil(s, n) : s), m.sheet) }));
   const out: string[] = [];
   for (let i = 0; i < data.kosuSonu.ekOdulTeklif; i++) {
     const p = esyaSec(party, j.level, [...(j.items ?? []), ...out], rng);
