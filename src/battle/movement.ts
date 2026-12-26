@@ -228,6 +228,18 @@ export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'na
   return null;
 }
 
+/** Görev A6: çok altıgenli yaratığın bütün gövdesi geçerli altıgenlerde olmalı. */
+const govdeYeriSorunu = (state: BattleState, c: Combatant, at: Offset): string | null => {
+  for (const h of bodyAt(state, c, at)) { const why = placeProblem(state, h, c); if (why) return why; }
+  return null;
+};
+const govdeDoluSorunu = (state: BattleState, c: Combatant, at: Offset): string | null => {
+  for (const h of bodyAt(state, c, at)) { const other = arrivalOccupant(state, c, h); if (other) return `${hexLabel(h)} dolu (${other.name}).`; }
+  return null;
+};
+/** Yaratık bu çapaya konabilir mi (kurulum yerleştirmesinin denetimi; savaşın aşamasına bakmaz). Olmazsa nedeni. */
+export const yerlesmeSorunu = (state: BattleState, c: Combatant, at: Offset): string | null => govdeYeriSorunu(state, c, at) ?? govdeDoluSorunu(state, c, at);
+
 /**
  * Kurulumda yerleştirme. GM herkesi (karakterler dahil) haritanın herhangi bir geçerli altıgenine
  * koyar; oyuncu yalnızca kendi karakterini kendi başlangıç bölgesine. Varsayılan yerleşim
@@ -238,11 +250,8 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
   const actor = state.combatants[actorId];
   if (!actor) return fail('Savaşçı bulunamadı.');
   if (!ctx.isGm && !canControl(actor, ctx)) return fail('Bu savaşçıyı yönetme yetkin yok.');
-  // Görev A6: çok altıgenli yaratığın bütün gövdesi geçerli altıgenlerde olmalı.
-  for (const h of bodyAt(state, actor, at)) {
-    const why = placeProblem(state, h, actor);
-    if (why) return fail(why);
-  }
+  const yer = govdeYeriSorunu(state, actor, at);
+  if (yer) return fail(yer);
   if (!ctx.isGm) {
     const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, ...haritaSecimi(state.map) });
     const zone = actor.side === 'party' ? map.startZones.players : map.startZones.enemies;
@@ -250,10 +259,8 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
     const swimNear = !!actor.swimFt && yuzmeOn(state) && waterHexAt(state, at) && zone.some((h) => adjacentFt(distance(h, at), state));
     if (!zone.some((h) => sameHex(h, at)) && !swimNear) return fail(`${hexLabel(at)} kendi başlangıç bölgende değil.`);
   }
-  for (const h of bodyAt(state, actor, at)) {
-    const other = arrivalOccupant(state, actor, h);
-    if (other) return fail(`${hexLabel(h)} dolu (${other.name}).`);
-  }
+  const dolu = govdeDoluSorunu(state, actor, at);
+  if (dolu) return fail(dolu);
   const events: BattleEvent[] = [{ type: 'placed', actorId: actor.id, at }];
   return { ok: true, state: applyEvents(state, events), events };
 }

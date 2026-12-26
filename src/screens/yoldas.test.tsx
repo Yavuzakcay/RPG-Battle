@@ -6,7 +6,10 @@ import { newRoom } from '../oda/model';
 import { addOnlineCopy } from '../oda/store';
 import type { SavedCharacter } from '../rules/builder';
 import { yoldasDurumYaz, yoldasEkle, yoldasSec } from '../rules/yoldas';
+import { statusIcons } from '../ui/damageFloats';
+import { YoldasNotu } from '../ui/YoldasNotu';
 import { YoldasPanel, yoldasGucu } from '../ui/YoldasPanel';
+import type { BattleState, Combatant } from '../battle/types';
 import { GmScreen } from './GmScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { demoCharacters } from './fixtures';
@@ -56,6 +59,22 @@ describe('YOLDAS-SAVAS arayüz', () => {
     }
     expect(yoldasGucu('wolf')).toBeNull();
     for (const id of ['alphlet', 'deltlet', 'gamlet', 'omeglet', 'sigmlet']) expect(yoldasGucu(id), id).toMatch(/^\S+.*: \S/);
+  });
+  it('YOLDAS-SIGMA: Gargantuan seçiminde dar harita notu; savaş başında bekleyen ve küçülen yoldaşın notu, jetonda rozet (TR ve EN)', () => {
+    const d = { id: 'yol1', name: 'Hex', size: 'L', conditions: [], mapStatus: {}, yoldas: { no: 'y1' }, effects: [{ id: 'k109:size:yol1', k109: { sizeTo: 'L', darGiris: true } }] } as unknown as Combatant;
+    const s = { status: 'active', round: 1, combatants: { yol1: d }, yoldasBekleyen: ['Gam'] } as unknown as BattleState;
+    for (const [lang, sigmaz, bekler, dar] of [['tr', 'Dar haritalara sığmayabilir', 'Gam bu haritaya sığmıyor, bu savaşta bekliyor.', 'Hex: Dar yer: Large boyda girdi, Size Shift ile büyüyebilir.'],
+      ['en', 'May not fit on narrow maps', 'Gam does not fit on this map and waits out this battle.', 'Hex: Tight space: entered at Large size, can grow with Size Shift.']] as const) {
+      setLang(lang);
+      expect(panel(yoldasEkle(CH, 'gammawyrm'))).toContain(sigmaz);
+      expect(panel(yoldasEkle(CH, 'dragon-of-hexonia-a')).match(/yoldas-satir"[^]*?card-actions/)![0]).toContain(t().yoldas.darKuculur);
+      expect(panel(yoldasEkle(CH, 'wolf')).match(/yoldas-satir"[^]*?card-actions/)![0]).not.toContain('yoldas-dar');
+      const m = renderToStaticMarkup(<YoldasNotu state={s} />);
+      expect(m).toContain(bekler);
+      expect(m).toContain(dar);
+      expect(statusIcons(d).find((x) => x.key === 'dar')?.title).toBe(dar.slice(5, -1));
+    }
+    expect(renderToStaticMarkup(<YoldasNotu state={{ ...s, round: 2 }} />)).toBe('');
   });
   it('ölü yoldaş nedeniyle yazar ve "Geri getir" var; oda üyesinde ekleme/çıkarma/geri getirme kapalı, seçim açık; savaşta hepsi kapalı', () => {
     const m = panel(olu);

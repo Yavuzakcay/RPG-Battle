@@ -122,18 +122,27 @@ function yerlesenDuraklar(j: JourneyState): JourneyStop[] {
 
 /**
  * Durağın savaşı: herkes otomatik yerleşir ve savaş başlar. Kurulum tohumlu; savaşın zarları ekranın kendi zarı. Harita ve düşmanlar
- * yoldaşsız kurulumdan gelir (yoldaş ölçeği ve güzergâhı değiştirmez); haritaya sığmayan yoldaş, en irisi önce, o savaşta bekler.
+ * yoldaşsız kurulumdan gelir (yoldaş ölçeği ve güzergâhı değiştirmez); haritaya sığmayan yoldaş o savaşta bekler (`createMapBattle`).
  */
 export function akinOturumu(j: JourneyState, rng: Rng = kurulumRng(j)): Session | null {
-  const s = savasKur(j, rng);
-  if (s && s.session.state.status !== 'setup') for (let l = iriSonda(durakYoldaslari(j)); l.length; l = l.slice(0, -1)) {
-    const o = s.yoldasla(l);
-    if (o.state.status !== 'setup') return o;
-  }
-  return s?.session ?? null;
+  const s = savasKur(j, rng), yoldaslar = durakYoldaslari(j);
+  if (!s || !yoldaslar.length || s.session.state.status === 'setup') return s?.session ?? null;
+  const o = s.yoldasla(yoldaslar);
+  return o.state.status !== 'setup' ? o : s.session;
 }
-const BOY = 'TSMLHG';
-const iriSonda = (l: readonly Combatant[]): Combatant[] => [...l].sort((a, b) => BOY.indexOf(a.size ?? 'M') - BOY.indexOf(b.size ?? 'M'));
+
+/**
+ * Görev YOLDAS-SIGMA: sıradaki savaşın kurulumundan (tahmin değil) üyelerin yoldaşlarının hâli: haritaya sığmayan `bekler`, dar yere
+ * küçülerek giren girdiği boy; sorunsuz giren yazılmaz. Durak bittiyse sonraki durak kurulur.
+ */
+export function yoldasYerleri(j: JourneyState): Record<string, 'bekler' | Combatant['size']> {
+  const st: JourneyState = j.stopDone ? { ...j, stop: j.stop + 1, stopDone: false } : j;
+  const l = st.route.stops[st.stop] ? durakYoldaslari(st) : [];
+  const s = l.length ? akinOturumu(st)?.state : undefined;
+  const out: Record<string, 'bekler' | Combatant['size']> = {};
+  for (const c of s ? l : []) { const o = s?.combatants[c.id]; if (!o) out[c.ownerId ?? ''] = 'bekler'; else if (o.size !== c.size) out[c.ownerId ?? ''] = o.size; }
+  return out;
+}
 
 /** Savaşta biten tek kullanımlık eşyalar (üye → adlar). */
 function harcananlar(j: JourneyState, final: BattleState): Record<string, string[]> {

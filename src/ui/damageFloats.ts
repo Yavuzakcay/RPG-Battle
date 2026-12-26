@@ -60,7 +60,7 @@ const ICON_OF: Record<string, string> = { poison: 'poisoned', exhaustion: 'exhau
 export interface StatusIcon { key: string; icon: string; title: string; img?: string; count?: number }
 
 /** Süren durumların jetondaki kalıcı simgeleri (yanıyor, zehirli, donmuş, yakalandı, yerde). */
-export function statusIcons(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<Pick<Combatant, 'exhaustion' | 'effects' | 'riding' | 'rider'>>): StatusIcon[] {
+export function statusIcons(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<Pick<Combatant, 'exhaustion' | 'effects' | 'riding' | 'rider' | 'size'>>): StatusIcon[] {
   const out = statusBadges(c);
   return out.map((s) => {
     const name = ICONS[ICON_OF[s.key] ?? ''];
@@ -78,7 +78,7 @@ export function spellBadgeImg(name: string): string | undefined {
   return ad ? `${okSimge(ad)}.webp` : undefined;
 }
 
-function statusBadges(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<Pick<Combatant, 'exhaustion' | 'effects' | 'riding' | 'rider'>>): StatusIcon[] {
+function statusBadges(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<Pick<Combatant, 'exhaustion' | 'effects' | 'riding' | 'rider' | 'size'>>): StatusIcon[] {
   const out: StatusIcon[] = [];
   const S = t().view.status;
   if (c.conditions.includes('Burning')) out.push({ key: 'burning', icon: '🔥', title: S.burning });
@@ -95,6 +95,8 @@ function statusBadges(c: Pick<Combatant, 'conditions' | 'mapStatus'> & Partial<P
   // Kuyruk U1a: süzülen (yere değmez) ayrı simgeyle.
   if (hovers(c)) out.push({ key: 'flying', icon: '〰', title: S.hovering });
   else if (c.effects?.some((e) => e.fly || e.airborne)) out.push({ key: 'flying', icon: '🪽', title: S.flying });
+  // Görev YOLDAS-SIGMA: yoldaş dar yere küçülerek girdi (Size Shift kullanılınca kalkar).
+  if (c.effects?.some((e) => e.k109?.darGiris)) out.push({ key: 'dar', icon: '⤡', title: S.dar(t().atolyeUi.sizes[c.size ?? 'M'] ?? '') });
   if (c.conditions.includes('Invisible')) out.push({ key: 'invisible', icon: '👁', title: S.invisible });
   // Kuyruk K73c (sürüm 64+): yer altında (kazarak).
   if ((c as { burrowed?: true }).burrowed) out.push({ key: 'burrowed', icon: '⛏', title: S.burrowed });
