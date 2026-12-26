@@ -268,6 +268,7 @@ describe('npm run check:icerik', () => {
     const { execFileSync } = (await import(/* @vite-ignore */ mod)) as { execFileSync: (cmd: string, args: string[], o: { encoding: 'utf8' }) => string };
     const node = (globalThis as unknown as { process: { execPath: string } }).process.execPath;
     const out = execFileSync(node, ['node_modules/vite-node/vite-node.mjs', 'scripts/icerik-kontrol.ts', 'src/content/fixtures'], { encoding: 'utf8' });
+    expect(out).toContain('tamam büyü betimlemeleri: 339 büyü, 0 hata'); // iki dil de kendi dosyasında
     expect(out).toContain('tamam ornek-paket.json');
     // Görev P0: kısmi sütunu ve "deneysel" işareti eklendi.
     expect(out).toContain('fighter/kehribar-muhafizi: 4 özellik · çalışır 1, kısmi 0, çalışmıyor 1, planlı 1, hikâye 1 · deneysel');

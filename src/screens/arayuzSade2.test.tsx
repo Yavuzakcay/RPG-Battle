@@ -85,8 +85,9 @@ describe('ARAYUZ-SADE-2 arayüz', () => {
     expect(wizardSteps(fresh('fighter').sheet)).toEqual(['character', 'scores', 'skills', 'progress', 'equipment', 'summary']);
     expect(wizardSteps(fresh('wizard').sheet)).toHaveLength(7);
   });
-  it('yeni karakter Hızlı kur ile açılır: ad, tür, sınıf, Kaydet ve Ayrıntılı düzenle', () => {
-    const html = renderToStaticMarkup(<Builder initial={newCharacter('q')} suggest onSave={() => {}} onCancel={() => {}} />);
+  // Görev HAZIR-24: Hızlı kur, yeni karakterin ilk seçiminde "Sıfırdan yarat" denince açılır (burada taslakla o hâlinde).
+  it('Sıfırdan yarat Hızlı kuru açar: ad, tür, sınıf, Kaydet ve Ayrıntılı düzenle', () => {
+    const html = renderToStaticMarkup(<Builder initial={newCharacter('q')} suggest taslak={{ c: fresh('fighter'), adim: 'character', hizli: true }} onSave={() => {}} onCancel={() => {}} />);
     expect(html).toContain(W.quickTitle);
     expect(html).toContain(W.quickDetail);
     expect(html).toContain('race-grid');

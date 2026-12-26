@@ -7,7 +7,27 @@
 import type { ReactNode } from 'react';
 import { t } from '../../i18n';
 
-export function QuickBuild(props: { title: string; intro: string; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
+/** Görev HAZIR-24: yeni karakterin ilk seçimi. */
+export function IlkSecim(props: { onHazir: () => void; onSifirdan: () => void; onCancel: () => void }) {
+  const L = t();
+  const H = L.builder.hazir;
+  return (
+    <div className="menu-screen">
+      <main className="app wide builder wizard ilk-secim">
+        <header className="wiz-head">
+          <button type="button" className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onCancel}>‹</button>
+          <h1>{L.builder.newTitle}</h1>
+        </header>
+        <section className="panel wiz-card ilk-secim-kartlar">
+          <button type="button" className="pick-card" data-testid="hazir-karakter" onClick={props.onHazir}><b>{H.dugme}</b><small>{H.dugmeAlt}</small></button>
+          <button type="button" className="pick-card" data-testid="sifirdan" onClick={props.onSifirdan}><b>{H.sifirdan}</b><small>{H.sifirdanAlt}</small></button>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export function QuickBuild(props: { title: string; intro: string; onBack: () => void; onCancel: () => void; preview: ReactNode; identity: ReactNode; races: ReactNode;
   classes: ReactNode; summary: ReactNode; problems: ReactNode; actions: ReactNode }) {
   const L = t();
   const W = L.builder.wiz;
@@ -15,7 +35,7 @@ export function QuickBuild(props: { title: string; intro: string; onCancel: () =
     <div className="menu-screen">
       <main className="app wide builder wizard quick-build">
         <header className="wiz-head">
-          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onCancel}>‹</button>
+          <button className="ghost wiz-back" aria-label={L.common.cancel} onClick={props.onBack}>‹</button>
           <h1>{props.title}</h1>
           <button className="ghost wiz-cancel" onClick={props.onCancel}>{L.common.cancel}</button>
         </header>

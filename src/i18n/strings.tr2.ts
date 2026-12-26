@@ -403,7 +403,7 @@ export const TR_EXTRA = {
     equipLater: 'Savaş bitince değiştirebilirsin.',
     title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
-    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
+    noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', yeniKarakter: (n: number) => `Yeni karakter (${n}. seviye önerilir)`, level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
     difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
     where: 'Nerede?', biome: { karisik: 'Karışık', orman: 'Orman', buzul: 'Buzul', dag: 'Dağ', bataklik: 'Bataklık', col: 'Çöl', yeralti: 'Yeraltı', volkan: 'Volkan', kale: 'Kale', sehir: 'Şehir', deniz: 'Deniz', yerlesim: 'Yerleşimler', malek: 'Malek Koşusu' } as Record<string, string>,
     mixedNote: 'Haritalar ve düşmanlar her bölgeden.', 
@@ -545,6 +545,11 @@ export const TR_EXTRA = {
   },
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
+    // Görev HAZIR-24: yeni karakterin ilk seçimi ve hazır karakterler (başlık ve tanıtımlar data/hazir-karakterler.json'da).
+    hazir: { dugme: 'Hazır karakter', dugmeAlt: '30 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
+      baslik: 'Hazır karakterler', sinif: 'Sınıf', hepsi: 'Bütün sınıflar', esyali: 'Büyülü eşyalarla', esyaYok: '(1. seviyede eşya yok)', altSinif: (n: number) => `Alt sınıf ${n}. seviyede gelir`,
+      oneri: (n: number) => `Burada ${n}. seviye öneriliyor.`, silah: 'Silahlar', esya: 'Eşyalar', buyu: 'Büyüler', duzenle: 'Düzenle',
+      duzenNot: 'Hazır karakteri düzenliyorsun: dokunmadığın seçimler seviyeyle birlikte değişir.', don: 'Hazır hâline dön', donSor: 'Hazır hâline dönülsün mü?', donMetin: 'Bu karakterde yaptığın bütün değişiklikler silinir.' },
     editing: (name: string) => `${name} düzenleniyor`, newTitle: 'Yeni karakter',
     limitNote: (max: number) => `Partiye en fazla ${max} karakter katılır.`,
     identity: 'Kimlik', name: 'Ad', level: 'Seviye', avatar: 'Görünüm', male: 'Erkek', female: 'Kadın',

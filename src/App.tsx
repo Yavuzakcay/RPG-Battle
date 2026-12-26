@@ -12,6 +12,7 @@ import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from './app/apk';
 import type { BattleState } from './battle/types';
 import type { CharacterIssue, SavedCharacter } from './rules/builder';
 import { newPendingLineages } from './app/lineageNotice';
+import type { AkinSecimi } from './screens/AkinScreen';
 import type { Session, SessionWatch } from './ui/session';
 import { MenuBackground } from './ui/MenuBackground';
 import { removeStaticSplash, splashEnabled, watchResume, type SplashKind } from './ui/splashBoot';
@@ -95,7 +96,7 @@ const Galeri = lazy(stilli(() => (DEV_PAGES_AVAILABLE ? import('./ui/galeri/Gale
 type Screen =
   | { name: 'home' }
   | { name: 'player' }
-  | { name: 'builder'; character: SavedCharacter; /** Görev SAGLAMLIK: yenilemeden önce yarım kalan düzenleme. */ taslak?: BuilderTaslak; /** Görev OLUSTURUCU-YUVA-HATASI: karttaki "Düzelt". */ fix?: CharacterIssue; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay }; /** Görev ODA-6a: Game Master çevrimiçi kopyayı düzenliyor (oda kimliği; kayıt kopyaya ve oyuncuya). */ kopyaOda?: string }
+  | { name: 'builder'; character: SavedCharacter; /** Görev HAZIR-24: açan ekranın istediği seviye (Akın, oda). */ seviye?: number; /** Akın kurulumundan açıldı; oradaki seçimle geri dönülür. */ akin?: AkinSecimi; /** Görev SAGLAMLIK: yenilemeden önce yarım kalan düzenleme. */ taslak?: BuilderTaslak; /** Görev OLUSTURUCU-YUVA-HATASI: karttaki "Düzelt". */ fix?: CharacterIssue; /** Görev OD1B: odaya katıl ekranından açıldı (oda kuralları oluşturucuda geçerli). */ oda?: { id: string; overlay: RoomOverlay }; /** Görev ODA-6a: Game Master çevrimiçi kopyayı düzenliyor (oda kimliği; kayıt kopyaya ve oyuncuya). */ kopyaOda?: string }
   | { name: 'gm' }
   | { name: 'notes'; character: SavedCharacter }
   | { name: 'oda'; roomId?: string }
@@ -103,7 +104,7 @@ type Screen =
   | { name: 'battle'; session: Session; restored?: boolean; journey?: boolean; seruven?: string; mapFilter?: string; /** Görev OD1: odadan kurulan savaş (oda kimliği). */ oda?: string; /** Görev OD1B: kayıttan devam eden savaşın HP görünürlüğü. */ hp?: HpVis; /** Görev OD1C: haritada tamamlanacak bekleyen hedefler. */ goalDraft?: GoalsDraft; /** Görev ODA-1: çevrimiçi odada salt izleme. */ watch?: SessionWatch; /** Görev AKIN: koşunun savaşı (kendi kaydı, Game Master araçları yok). */ akin?: true }
   | { name: 'seruven'; result?: { final: BattleState; node: string } | null }
   | { name: 'journey'; result?: BattleState | null; preset?: string }
-  | { name: 'akin'; /** Savaş ekranından dönen oturum. */ donen?: Session }
+  | { name: 'akin'; /** Savaş ekranından dönen oturum. */ donen?: Session; /** Görev HAZIR-24: karakter yaratmadan önceki kurulum. */ secim?: AkinSecimi }
   | { name: 'status' }
   | { name: 'settings' }
   /** Görev ILK-SAVAS: eğitim savaşı (kayda ve karakterlere dokunmaz); `ayardan`: Ayarlar'dan açıldı, oraya döner. */
@@ -298,7 +299,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   useGeri(screen.name !== 'home', () => {
     switch (screen.name) {
       case 'battle': case 'ilk-savas': return;
-      case 'builder': return setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
+      case 'builder': return setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : screen.akin ? { name: 'akin', secim: screen.akin } : { name: 'player' });
       case 'notes': return setScreen({ name: 'player' });
       default: return home();
     }
@@ -400,12 +401,13 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       // Kuyruk KQ4 CK1: kısa notlar ekranı.
       return <NotesScreen character={screen.character} onCancel={() => setScreen({ name: 'player' })}
         onSave={(c) => { store(characters.map((x) => (x.id === c.id ? uyelikKoru(alanBirlestir(screen.character, c, x), x) : x))); setScreen({ name: 'player' }); }} />;
-    case 'builder':
+    case 'builder': {
+      const geri = (): Screen => (screen.oda ? { name: 'katil', roomId: screen.oda.id } : screen.akin ? { name: 'akin', secim: screen.akin } : { name: 'player' });
       // Görev SD3: yeni karakter (adsız, becerisiz) önerilen başlangıç değerleriyle açılır.
       return <Builder initial={screen.character} {...(screen.taslak ? { taslak: screen.taslak } : {})} {...(screen.fix ? { step: screen.fix.step, slot: screen.fix.slot } : {})} suggest={screen.character.sheet.name === '' && screen.character.classSkills.length === 0}
-        gmCopy={!!screen.kopyaOda}
+        gmCopy={!!screen.kopyaOda} {...(screen.seviye ? { seviyeOnerisi: screen.seviye } : {})}
         takenNames={screen.kopyaOda ? [] : characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
-        onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' })}
+        onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : geri())}
         onSave={(c) => {
           const kopyaOda = screen.kopyaOda;
           if (kopyaOda) {
@@ -415,8 +417,11 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
           }
           // Sihirbaz açıkken karakter başka sekmede değiştiyse (savaş sonu canı) yalnız burada değişen alanlar yazılır.
           store(characters.some((x) => x.id === c.id) ? characters.map((x) => (x.id === c.id ? uyelikKoru(alanBirlestir(screen.character, c, x), x) : x)) : [...characters, c]);
-          setScreen(screen.oda ? { name: 'katil', roomId: screen.oda.id } : { name: 'player' });
+          // Kültürü bilerek boş bırakılan yeni karakter için açılışta "alt soy seç" bildirimi çıkmaz.
+          newPendingLineages(hazirIsler().migrateLineages([c]).pending);
+          setScreen(geri());
         }} />;
+    }
     case 'gm':
       if (!data.ready) return <Loading error={data.error} />;
       return <GmScreen characters={characters} onBack={home} onStart={(session, goalDraft) => setScreen({ name: 'battle', session, ...(goalDraft ? { goalDraft } : {}) })}
@@ -432,7 +437,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'katil':
       return <OdaKatil characters={characters} onBack={home} roomId={screen.roomId} onCharacters={store} {...(screen.katil ? { katil: screen.katil } : {})}
         onWatch={(watch) => { const s = watch.current(); if (s) setScreen({ name: 'battle', session: s, watch, restored: true }); }}
-        onBuild={(id, overlay) => setScreen({ name: 'builder', character: hazirIsler().newCharacter(newId()), oda: { id, overlay } })} />;
+        onBuild={(id, overlay, seviye) => setScreen({ name: 'builder', character: hazirIsler().newCharacter(newId()), oda: { id, overlay }, ...(seviye ? { seviye } : {}) })} />;
     case 'battle':
       if (!data.ready) return <Loading error={data.error} />;
       // Kuyruk 14 Y1: yolculuk savaşı biter; sonuç yolculuğa döner (karakter deposu değişmez).
@@ -478,7 +483,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       return <IlkSavas onExit={() => setScreen({ name: screen.ayardan ? 'settings' : 'home' })} />;
     case 'akin':
       if (!data.ready) return <Loading error={data.error} />;
-      return <AkinScreen characters={characters} onBack={home} donen={screen.donen ?? null} onUpdateCharacters={store}
+      return <AkinScreen characters={characters} onBack={home} donen={screen.donen ?? null} onUpdateCharacters={store} {...(screen.secim ? { secim: screen.secim } : {})}
+        onYeni={(seviye, secim) => setScreen({ name: 'builder', character: hazirIsler().newCharacter(newId()), seviye, akin: secim })}
         onBattle={(session, restored) => setScreen({ name: 'battle', session, akin: true, restored })} />;
     case 'status':
       return <StatusScreen onBack={home} />;
