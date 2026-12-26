@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KUSANMA PR 2: kuşanma arayüzü ve tek Mühür Taşı yuvası (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
+
+- **Oluşturucu:** büyülü silah, zırh ve kalkan "Silah ekle" ve "Zırhı değiştir" katlarının "Büyülü" bölümünde (arama, taban türü, nadirlik; ilk 24 kart, şu an takılabilenler önce). "Eşya ekle"de yalnız aksesuar, tüketilebilir, sihirli ve araç; zırhsız cüppeler aksesuarda, büyülü cephane tüketilebilirde. Yetkinlik süzgeci, uyum sayacı ve uyum koşulu ortak.
+- **Kuşan / Çıkar:** karakter kartında "Kuşandıkları" katı, oluşturucuda çanta satırı, Akın'da yalnız savaş arasında (yolculuk komutu `equip_item`, olay `item_equipped`).
+- **Tek yuva (kullanıcı kararı):** Mühür Taşı yuvası yalnız gerçekten giyilen gövde zırhında ve tutulan kalkanda. Büyülü zırh giyiliyorsa taban zırhınki, zırhsızken hiçbiri sayılmaz (eskiden "Zırhsız" da yuva taşıyordu). SRD'nin büyülü zırhında yuva düz zırhınki gibi kademe 1. Cüppe, Koruyucu Ejderha Mührü ve sınıf silahı yuvaları aynen.
+- **Açıkta kalan taş:** silinmez, çantaya döner ve not çıkar (eski karakterde açılışta bir kez, zırh ya da kalkan değişince ekranda). Kaltakkıran'ın kaynaşmış taşları zırhıyla kalır; sınıf silahı ailesinin taşı eskisi gibi ailesini bekler. Düz zırhtan düz zırha geçince taş yeni zırhta kalır.
+- **Eski kayıt:** 206 ve altında kurulan savaşçı iki yuvayla; kayıtlı savaş savaşçıyı içinde taşır. Hazır kâğıtlar ve sim partileri 207'de aynı.
+- **Hasar türleri** oyuncunun dilinde: kart, eşya özeti ve savaş çekmecesi (`equipmentText.ts` `hasarAdi`; canavar saldırısının SRD metni `hasarMetni`). Rapor görüntüsü depoya girmez, sohbette gösterilir (kullanıcı kuralı).
+
 ## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
 
 - **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.
