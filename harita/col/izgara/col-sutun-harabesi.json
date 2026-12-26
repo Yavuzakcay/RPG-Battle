@@ -70,5 +70,8 @@
     {"ad": "kuzeybati", "hedef": null, "poligon": [[0, 100], [60, 100], [60, 410], [0, 410]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 1080], [2576, 1080], [2576, 1400], [2510, 1400]]}
   ],
-  "not": "Gecenin iki hâli var: kemerde açık portal (gece) ve kapalı kemer (gece-kapali). Portalın mekaniği yok, yalnız görsel."
+  "not": "Gecenin iki hâli var: kemerde açık portal (gece) ve kapalı kemer (gece-kapali). Portalın mekaniği yok, yalnız görsel.",
+  "gorevler": {
+    "sandik": {"ad": {"tr": "Harabedeki sandığı al", "en": "Take the chest from the ruins"}, "list": [{"id": "al", "kind": "retrieve", "objectId": "harabe-sandigi", "hexes": [[5, 9], [5, 7], [6, 8], [4, 10], [6, 9], [5, 10], [6, 7], [3, 10], [4, 6], [5, 6]]}], "nesneler": [{"id": "harabe-sandigi", "kind": "chest", "at": [18, 10]}]}
+  }
 }

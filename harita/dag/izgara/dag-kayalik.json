@@ -59,5 +59,8 @@
     {"ad": "kuzeydogu", "hedef": null, "poligon": [[2000, 0], [2260, 0], [2260, 70], [2000, 70]]},
     {"ad": "guney", "hedef": null, "poligon": [[1030, 1490], [1320, 1490], [1320, 1571], [1030, 1571]]}
   ],
-  "not": "v1’in iç içe basamaklı terasları v2 görselinde yok: yükseklik görselden (kuzeybatı terası ve güneybatı seti 1 seviye, kalan düz). Kaya yığını nesneleri görseldeki iki gri kaya yığınına alındı."
+  "not": "v1’in iç içe basamaklı terasları v2 görselinde yok: yükseklik görselden (kuzeybatı terası ve güneybatı seti 1 seviye, kalan düz). Kaya yığını nesneleri görseldeki iki gri kaya yığınına alındı.",
+  "gorevler": {
+    "gecit": {"ad": {"tr": "Kayalık geçidini aş", "en": "Get through the rocky pass"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[30, 14], [30, 13], [29, 14], [31, 14], [29, 15], [31, 15], [30, 12], [28, 13], [29, 13], [31, 13], [32, 13], [28, 14], [32, 14], [28, 15], [32, 15], [30, 11], [28, 12], [29, 12], [31, 12], [32, 12], [27, 13], [33, 13], [27, 14], [33, 14]]}]}
+  }
 }

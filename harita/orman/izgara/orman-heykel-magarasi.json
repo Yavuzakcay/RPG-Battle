@@ -49,5 +49,8 @@
   "cikis": [
     {"ad": "magara-agzi", "hedef": "orman-heykel-golu", "poligon": [[1930, 330], [2060, 330], [2060, 440], [1930, 440]]}
   ],
-  "not": "Görselde tek açık geçit kuzeydoğudaki karanlık ağız (1930–2060, 330–440): göle çıkış orada. Parti, v1'deki gibi batı kristal odasında başlar."
+  "not": "Görselde tek açık geçit kuzeydoğudaki karanlık ağız (1930–2060, 330–440): göle çıkış orada. Parti, v1'deki gibi batı kristal odasında başlar.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Heykelin önünde 6 tur dayan", "en": "Hold before the statue for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

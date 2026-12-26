@@ -6,9 +6,8 @@
 import { fullStatus } from '../rules/characterRest';
 import { autoShortRestDice, executeJourney, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { diriltenler } from '../journey/kosu';
-import type { AkinUzunluk, AkinZorluk } from '../journey/akin';
-import type { JourneyCommand, JourneyState } from '../journey/types';
-import { akinBaslat, akinOturumu, akinSonucu } from '../app/akinBattle';
+import type { GorevDurumu, JourneyCommand, JourneyState } from '../journey/types';
+import { akinBaslat, akinOturumu, akinSonucu, type KosuSecimi } from '../app/akinBattle';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { items } from '../data';
 import type { SavedCharacter } from '../rules/builder';
@@ -18,7 +17,7 @@ import { playBattle, seeded } from './balance';
 /** Oyunda tur sınırı yok; ölçümde yalnız kilitlenen savaşı kesmek için geniş tutulur (bu sınıra takılan koşu kayıp sayılır, ayrı sütunda). */
 const TUR_SINIRI = 40;
 
-export interface AkinOlcum { bitti: boolean; kazanilan: number; /** Savaş sınırında (tur) kalan koşu. */ berabere: boolean; olum: number; dirilen: number; turlar: number[]; kaybedilen?: { durak: number; dusman: string; harita: string } }
+export interface AkinOlcum { bitti: boolean; kazanilan: number; /** Savaş sınırında (tur) kalan koşu. */ berabere: boolean; olum: number; dirilen: number; turlar: number[]; /** AKIN-20: görevli savaşların sonucu, bittiği tur ve düşmanların hepsi yenilmeden mi bitti. */ gorevler: { gorev: string; harita: string; sonuc: GorevDurumu | 'yenildi'; tur: number; erken: boolean }[]; kaybedilen?: { durak: number; dusman: string; harita: string } }
 
 const frac = (a: number, b: number) => (b > 0 ? a / b : 1);
 const canli = (j: JourneyState) => j.party.filter((m) => !m.status.dead);
@@ -55,12 +54,12 @@ export function akinAra(j0: JourneyState, run: (c: JourneyCommand) => JourneySta
   else if ((shortRestsLeft(j) ?? 0) > 0 && hpOrani(j) < 0.65) run({ type: 'short_rest', dice: autoShortRestDice(j) });
 }
 
-export function akinKosusu(sheets: readonly CharacterSheet[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, seed: number, biyom?: string): AkinOlcum {
+export function akinKosusu(sheets: readonly CharacterSheet[], secim: KosuSecimi, seed: number): AkinOlcum {
   const rng = seeded(seed);
   let j = null as JourneyState | null;
   const run = (c: JourneyCommand): JourneyState => { const r = executeJourney(j, c, rng); if (r.ok) j = r.state; return j as JourneyState; };
-  run(akinBaslat(sheets.map((sheet, i) => ({ id: `p${i + 1}`, sheet }) as SavedCharacter), zorluk, uzunluk, seed, biyom));
-  const out: AkinOlcum = { bitti: false, kazanilan: 0, berabere: false, olum: 0, dirilen: 0, turlar: [] };
+  run(akinBaslat(sheets.map((sheet, i) => ({ id: `p${i + 1}`, sheet }) as SavedCharacter), secim, seed));
+  const out: AkinOlcum = { bitti: false, kazanilan: 0, berabere: false, olum: 0, dirilen: 0, turlar: [], gorevler: [] };
   for (let guard = 0; guard < 20 && j && !j.result; guard++) {
     const s = akinOturumu(j, rng);
     if (!s) break;
@@ -69,8 +68,10 @@ export function akinKosusu(sheets: readonly CharacterSheet[], zorluk: AkinZorluk
     const son = playBattle(s.state, rng, TUR_SINIRI);
     out.turlar.push(son.round);
     const stop = j.route.stops[j.stop];
-    if (son.winner !== 'party') { out.berabere = son.status !== 'finished'; out.kaybedilen = { durak: j.stop + 1, harita: stop?.harita?.mapId ?? '', dusman: Object.entries(stop?.enemies ?? {}).map(([k, n]) => `${n}×${k}`).join('+') }; run({ ...akinSonucu(j, son), outcome: 'lost' } as JourneyCommand); break; }
-    run(akinSonucu(j, son));
+    const komut = akinSonucu(j, son) as Extract<JourneyCommand, { type: 'battle_result' }>;
+    if (stop?.gorev) out.gorevler.push({ gorev: stop.gorev, harita: stop.harita?.mapId ?? '', sonuc: komut.gorev ?? 'yenildi', tur: son.round, erken: Object.values(son.combatants).some((c) => c.side === 'enemies' && !c.summon && c.hp > 0) });
+    if (komut.outcome !== 'won') { out.berabere = son.status !== 'finished'; out.kaybedilen = { durak: j.stop + 1, harita: stop?.harita?.mapId ?? '', dusman: Object.entries(stop?.enemies ?? {}).map(([k, n]) => `${n}×${k}`).join('+') }; run(komut); break; }
+    run(komut);
     out.kazanilan++;
     out.olum += once - canli(j).length;
     if (j.result || isFinalStop(j)) break;

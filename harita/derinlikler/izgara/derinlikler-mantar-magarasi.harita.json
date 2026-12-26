@@ -103,5 +103,17 @@
  "kenar": {
   "ft": 30,
   "pay": {"23,10":75,"25,10":86,"22,11":41,"26,11":70,"27,11":94,"21,13":93,"22,13":34,"27,13":41,"21,14":93,"27,14":55,"22,15":62,"23,15":45,"24,16":40,"25,16":53}
+ },
+ "gorevler": {
+  "sandik": {
+   "ad": {"tr":"Sandığa ulaş","en":"Reach the chest"},
+   "hazir": true
+  },
+  "dayan": {
+   "ad": {"tr":"Mantarların arasında 6 tur dayan","en":"Hold among the mushrooms for 6 rounds"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
  }
 }

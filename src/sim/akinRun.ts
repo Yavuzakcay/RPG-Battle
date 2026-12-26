@@ -1,11 +1,14 @@
 /**
  * Görev AKIN ölçümü: `npm run sim:akin -- [koşu] [--seviye 5,9] [--zorluk kolay,normal,zor] [--uzunluk 5] [--parti boss-hedef]
- * [--biyom karisik,orman] [--ilk 1] [--satir] [--ayrinti]`. Bitirme oranı; `--satir`: her koşu bir JSON satırı (paralel düzenleyici).
+ * [--ilk 1] [--satir] [--ayrinti]`: Karışık koşu. `--akin orman:2:zor,…` (AKIN-20): tablo akınları, seviye verilmezse bandın
+ * referans seviyesi. Bitirme oranı; `--satir`: her koşu bir JSON satırı (paralel düzenleyici).
  * Parti `boss-hedef`: 9. seviyeye dek `a2-klasik` ile aynı dört kişi, 10–20. seviye verisi de tam.
  */
 import { loadTrExtra } from '../i18n';
 import { loadClassData, loadMonsters } from '../data';
+import type { KosuSecimi } from '../app/akinBattle';
 import type { AkinUzunluk, AkinZorluk } from '../journey/akin';
+import { referansSeviyesi, type TabloZorluk } from '../journey/akinTablo';
 import { akinKosusu, type AkinOlcum } from './akin';
 import { partyAt, type PartyKind } from './balance';
 
@@ -18,15 +21,22 @@ const n = Number(argv.find((a, i) => /^\d+$/.test(a) && !argv[i - 1]?.startsWith
 const ilk = Number(opt('ilk', '1'));
 const satir = argv.includes('--satir');
 const ort = (l: number[]) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0);
-if (!satir) console.log('| Biyom | Seviye | Uzunluk | Zorluk | Koşu | Bitirme | Ort. kazanılan | Ölüm/koşu | Dirilen/koşu | Boss’ta kayıp | Tur sınırı | Süre |\n|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|');
-for (const biyom of opt('biyom', 'karisik').split(',')) for (const seviye of opt('seviye', '5,9').split(',').map(Number)) for (const uz of opt('uzunluk', '5').split(',').map(Number) as AkinUzunluk[]) for (const zorluk of opt('zorluk', 'kolay,normal,zor').split(',') as AkinZorluk[]) {
+interface Is { ad: string; seviye: number; secim: KosuSecimi }
+const isler: Is[] = opt('akin', '') ? opt('akin', '').split(',').flatMap((ad) => {
+  const [biyom, bant, zorluk] = ad.split(':') as [string, string, TabloZorluk];
+  return opt('seviye', String(referansSeviyesi(Number(bant), zorluk))).split(',').map((lv): Is => ({ ad, seviye: Number(lv), secim: { tur: 'tablo', biyom, bant: Number(bant), zorluk } }));
+}) : opt('seviye', '5,9').split(',').flatMap((lv) => (opt('uzunluk', '5').split(',').map(Number) as AkinUzunluk[]).flatMap((uzunluk) => (opt('zorluk', 'kolay,normal,zor').split(',') as AkinZorluk[]).map((zorluk): Is =>
+  ({ ad: `karisik:${uzunluk}:${zorluk}`, seviye: Number(lv), secim: { tur: 'karisik', zorluk, uzunluk } }))));
+if (!satir) console.log('| Akın | Seviye | Koşu | Bitirme | Ort. kazanılan | Ölüm/koşu | Dirilen/koşu | Tur sınırı | Görev tamam/yapılmadı/başarısız/yenildi | Süre |\n|---|---:|---:|---:|---:|---:|---:|---:|---|---:|');
+for (const x of isler) {
   const t0 = Date.now();
   const r: AkinOlcum[] = [];
   for (let i = 0; i < n; i++) {
-    const x = akinKosusu(partyAt(seviye, opt('parti', 'boss-hedef') as PartyKind), zorluk, uz, ilk + i, biyom);
-    r.push(x);
-    if (satir) console.log(JSON.stringify({ biyom, seviye, uz, zorluk, tohum: ilk + i, ...x }));
+    const o = akinKosusu(partyAt(x.seviye, opt('parti', 'boss-hedef') as PartyKind), x.secim, ilk + i);
+    r.push(o);
+    if (satir) console.log(JSON.stringify({ akin: x.ad, seviye: x.seviye, tohum: ilk + i, ...o }));
   }
-  if (!satir) console.log(`| ${biyom} | ${seviye} | ${uz} | ${zorluk} | ${n} | %${Math.round((100 * r.filter((x) => x.bitti).length) / n)} | ${ort(r.map((x) => x.kazanilan)).toFixed(1)} | ${ort(r.map((x) => x.olum)).toFixed(2)} | ${ort(r.map((x) => x.dirilen)).toFixed(2)} | ${r.filter((x) => x.kaybedilen?.durak === uz).length} | ${r.filter((x) => x.berabere).length} | ${Math.round((Date.now() - t0) / 1000)} sn |`);
-  if (argv.includes('--ayrinti')) for (const x of r) if (x.kaybedilen) console.log(JSON.stringify(x));
+  const g = (s: string) => r.flatMap((o) => o.gorevler).filter((y) => y.sonuc === s).length;
+  if (!satir) console.log(`| ${x.ad} | ${x.seviye} | ${n} | %${Math.round((100 * r.filter((o) => o.bitti).length) / n)} | ${ort(r.map((o) => o.kazanilan)).toFixed(1)} | ${ort(r.map((o) => o.olum)).toFixed(2)} | ${ort(r.map((o) => o.dirilen)).toFixed(2)} | ${r.filter((o) => o.berabere).length} | ${g('tamam')}/${g('yapilmadi')}/${g('basarisiz')}/${g('yenildi')} | ${Math.round((Date.now() - t0) / 1000)} sn |`);
+  if (argv.includes('--ayrinti')) for (const o of r) console.log(JSON.stringify(o));
 }

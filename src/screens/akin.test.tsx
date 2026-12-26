@@ -6,7 +6,7 @@ import { akinKomut } from '../app/akinKosu';
 import { dereceYaz, malekDereceYaz } from '../app/akinDerece';
 import { saveAkin, type AkinKayit } from '../app/akinSave';
 import { setLang, t } from '../i18n';
-import { AKIN_BIYOMLAR } from '../journey/akinBiyom';
+import { AKIN_BIYOMLAR } from '../journey/akinTablo';
 import { seededRng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
 import type { JourneyCommand } from '../journey/types';
@@ -23,7 +23,7 @@ const menu = () => renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}
 const ekran = (list = KADRO) => renderToStaticMarkup(<AkinScreen characters={list} onBack={() => {}} onBattle={() => {}} onUpdateCharacters={() => {}} />).replaceAll('&#x27;', "'");
 const kosu = (cmds: ((k: AkinKayit) => JourneyCommand)[] = [], chars = KADRO, uzunluk: 5 | 7 = 5, biyom?: string): AkinKayit => {
   let k: AkinKayit | null = null;
-  for (const c of [() => akinBaslat(chars, 'normal', uzunluk, 7, biyom), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+  for (const c of [() => akinBaslat(chars, biyom === 'malek' ? { tur: 'malek' } : biyom ? { tur: 'tablo', biyom, bant: 3, zorluk: 'normal' } : { tur: 'karisik', zorluk: 'normal', uzunluk }, 7), ...cmds]) { const r = akinKomut(k, c(k as unknown as AkinKayit), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
   return k as unknown as AkinKayit;
 };
 const kazan = (olu = false) => (k: AkinKayit): JourneyCommand => ({ type: 'battle_result', outcome: 'won', xp: 0, statuses: Object.fromEntries(k.state.party.map((m, i) => [m.id, i === 0 && olu ? { ...m.status, hp: 0, dead: true } : { ...m.status, hp: 5 }])),
@@ -49,7 +49,7 @@ describe('ana menü', () => {
 
 describe('Akın ekranı', () => {
   it('kurulum: aktif kadro seçili gelir, tek dokunuşla başlar; yedek görünmez; en iyi derece', () => {
-    dereceYaz('normal', 5, 3);
+    dereceYaz('normal:5', 3);
     const h = ekran([...KADRO, { ...KADRO[0]!, id: 'y', kadro: 'yedek', sheet: { ...KADRO[0]!.sheet, name: 'Yedekteki' } }]);
     expect(h.match(/class="akin-uye on"/g)?.length).toBe(4);
     expect(h).not.toContain('Yedekteki');
@@ -64,8 +64,8 @@ describe('Akın ekranı', () => {
     for (const n of [1, 3, 5, 9]) expect(h).toContain(`>${n}</button>`);
     expect(h).not.toMatch(/data-testid="akin-basla" disabled/);
   });
-  it('"Nerede?": Karışık seçili, sekiz biyom kartı görseliyle; biyomun derecesi kendi kartında; EN adlar', () => {
-    dereceYaz('normal', 5, 3, 'dag');
+  it('"Nerede?": Karışık seçili, on biyom kartı görseliyle; biyomun derecesi kendi kartında; EN adlar', () => {
+    dereceYaz('dag:3:normal', 3);
     const h = ekran();
     const kart = (id: string, x = h) => new RegExp(`<button[^>]*data-testid="akin-biyom-${id}".*?</button>`).exec(x)?.[0] ?? '';
     const idler = ['karisik', ...AKIN_BIYOMLAR.map((b) => b.id), 'malek'];
@@ -88,9 +88,9 @@ describe('Akın ekranı', () => {
     saveAkin(kosu([], KADRO, 5, 'col'));
     expect(baslik()).toContain('Çöl');
     expect(baslik()).not.toContain('Karışık');
-    dereceYaz('normal', 5, 4);
+    dereceYaz('normal:5', 4);
     saveAkin(kosu([...ilerle(2), kaybet], KADRO, 5, 'col'));
-    dereceYaz('normal', 5, 1, 'col');
+    dereceYaz('col:3:normal', 1);
     const h = ekran();
     expect(h).toContain('>1/5<');
     expect(h).not.toContain('>4/5<');
@@ -115,7 +115,7 @@ describe('Akın ekranı', () => {
   });
   it('sonuç: savaş sayısı, dereceler, eşya seçimi; odaya üye karaktere verilmez; EN', () => {
     const son = kosu([...ilerle(0), ...ilerle(2), ...ilerle(2), kaybet]);
-    dereceYaz('normal', 5, 1);
+    dereceYaz('normal:5', 1);
     saveAkin({ ...son, ek: { rekor: true } });
     let h = ekran();
     for (const x of [t().akin.fallen, t().akin.result(3, 5), t().akin.record, 'Ring of Protection', t().akin.keep, '>1/5<']) expect(h).toContain(x);

@@ -56,5 +56,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 1370], [60, 1370], [60, 1571], [0, 1571]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 310], [2576, 310], [2576, 550], [2510, 550]]}
   ],
-  "not": "Gece ışıkları görseldeki iki kamp ateşinde; kazan nesnesi görseldeki kazanın yerinde (v1’de kuzey ateşinin üstündeydi)."
+  "not": "Gece ışıkları görseldeki iki kamp ateşinde; kazan nesnesi görseldeki kazanın yerinde (v1’de kuzey ateşinin üstündeydi).",
+  "gorevler": {
+    "safak": {"ad": {"tr": "Gün doğana dek dayan (6 tur)", "en": "Hold until dawn (6 rounds)"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }
