@@ -2,6 +2,7 @@
  * Görev YAKINDA-SIFIR (kural sürümü 136): katalog eşyalarının "planlı" güçleri `paket.s136.ozellikler` ile bağlandı
  * (`scripts/yakinda-esya.py`). Şema, sürüm kapısı ve örnek mekanikler.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { execute } from './commands';
@@ -49,7 +50,7 @@ const run = (s: BattleState, cmd: Command, rng: () => number = () => 0.7) => {
   return r;
 };
 const hit = (s: BattleState, weaponId: string, rng: () => number = () => 0.7) => {
-  const o = s.combatants.A!.weaponOptions.find((x) => x.weaponId === weaponId && !x.ranged) as AttackOption;
+  const o = satirlar(s.combatants.A!.weaponOptions, weaponId).find((x) => !x.ranged) as AttackOption;
   return run(s, { type: 'attack', actorId: 'A', targetId: 'B', option: { ...o, attackBonus: 30 } }, rng);
 };
 const featKey = (c: Combatant, part: string) => (c.features ?? []).find((f) => f.key.includes(part))?.key as string;

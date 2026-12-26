@@ -10,6 +10,26 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
 - **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
 - **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## KUSANMA PR 1: büyülü silah, asa, zırh ve kalkan gerçek silah ve zırh gibi (2026-12-26; kural sürümü 204, kayıt sürümü aynı)
+
+- **Silah:** tabanı belli büyülü silah ve asa taban silah almadan kendi saldırı satırını üretir. Ad, bonus ve güç eşyadan; zar, tür, özellik, menzil, yetkinlik ve Weapon Mastery tabandan. Kimliği `<taban>#<eşya>`: aynı tabandan düz silahla ayrı satır, bonus ve isabet eki yalnız kendisinde, artık yan eldeki saldırıda da.
+- **Türü seçilen eşya** (Weapon, +1; Flame Tongue; Armor, +1; Armor of Resistance…): seçim sayfada `esyaTaban`. Oluşturucu öneriyle doldurur, oyuncu değiştirir; seçilmemişse eksik satırı çıkar. Akın ödülünde öneri kullanılır (eldeki uygun silah ya da üstündeki zırhın türü, yoksa yetkin olunanların en iyisi).
+- **Zırh ve kalkan:** giyilen büyülü zırh öncekinin yerine geçer: AC, DEX sınırı, Güç şartı, gizlenme ve eğitim tabandan, bonus kendinden. Bir gövde zırhı, bir kalkan. "Zırhsız" cüppe, Mühür Taşı, efsun, çerçeve ve cephane eski kurallarında. Kartında yazan muafiyetler artık işler: Elven Chain (eğitim), Mithral Armor (Güç), Hellforge Plate (ikisi).
+- **Çanta** (`canta`): taşınan ama kuşanılmayan zırh, silah ve kalkan; etkisi ve uyumu yok, ağırlığı sayılır. Ağırlık eşya başına bir kez: büyülünün kendi ağırlığı, yoksa tabanınki.
+- **Eski karakter** (App'te bir kez): hiçbir eşya silinmez. En yüksek AC'li büyülü zırh giyilir, öbürleri ve türü farklı düz zırh çantaya; eğitim yoksa ya da AC düz zırhınkinden düşükse bugünkü zırh kalır. Türü seçilen zırh, üstündeki zırhın türünü alır: o düz zırh büyülünün kendisidir, ayrıca çantaya konmaz (ağırlık iki kez sayılmasın). ⚠ Eskiden iki zırhın bonusu toplanıyordu: böyle karakterin AC'si düşebilir. Kalkan eşyası, elinde kalkan yoksa yalnız eğitimliyse ve iki elli silahı, yayı, yan el silahı yoksa eline verilir. Taban silah olduğu gibi kalır; pact silahı, yan el ve silah yuvasındaki Mühür Taşı o taban silahı gösteriyorsa büyülü olanı gösterir.
+- **Asalar:** SRD s. 204 gereği asa Quarterstaff olarak kullanılır; kendi silah bonusu olmayan altısı (Charming, Fire, Frost, Healing, Swarming Insects, Python) büyülü silah saldırısı sayılmaz.
+- **Eski kayıt:** kural sürümü 203 ve altında kurulan savaşçı eski bağ kuralıyla (`kusanmaKapali`); kayıtlı savaşlar savaşçıyı içinde taşıdığı için hiç değişmez. Karakter ve savaş kayıt sürümleri aynı (alanlar isteğe bağlı).
+- **Sayılar:** hazır karakterlerin, kâğıt düşmanların, bossların ve sim partilerinin AC'si ve en iyi saldırısı aynı; büyülü silah ayrı satır oldu (`harita/belgeler/KUSANMA-RAPOR.md`). Akın ödülünde silah ve zırh artık taban silah ya da aynı tür zırh istemez: yetkinlik, eğitim ve AC'nin düşmemesi yeter; havuz sınıf başına genişledi, dengesi ölçülmedi.
+- **#293'ün eşyaları:** silah ve zırhları (Khopesh, Kanabo, Samurai Armor…) aynı kuralla kuşanılır, tablo testindedir; Barding binek zırhıdır, karakter kuşanmaz. Samurai Armor'ın oyuncu notu "Oyunda Half Plate Armor kuralları geçerlidir." (kullanıcı kararı).
+- **Sürü parçacığı** (`swarmView.ts` `moteKindOf`): yaratık kimliği ortak kapıdan (`formMonsterId`) okunur, kâğıt bossun tabanını da görür; bugün sürü tabanlı kâğıt boss yok, görünüm aynı.
+- **AC'si düşen eski karakter örnekleri** (Fighter 9, DEX 14): Plate Armor + Shadowknight Half Plate 20 → 18, Plate Armor + Armor, +1 + Plate of Endurance 20 → 19, Chain Mail + Shield + iki büyülü kalkan 21 → 20; hepsinde birden çok zırhın ya da kalkanın değeri toplanıyordu.
+## DERLEME-HIZI: derleme 8 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Neden:** `src/battle/reduce.ts` `applyEventCore` 20 çağrıyı iç içe yazıyordu. Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlıyor: en içteki çağrı 8.388.610 kez ziyaret ediliyordu, 422 sn'lik paketlemenin 400 sn'si bu tek satırdı.
+- **Düzeltme:** zincir aynı sırayla alt alta 18 adım oldu; oyun davranışı aynı. Yeni eşitleme ayrı satır olarak eklenir, iç içe yazılmaz.
+- **Öbür zincirler değişmedi:** ikinci en derin zincir (`create.ts`, 9 düzey) ve öbür bütün çağrılar toplam 1 sn'nin altında.
+- **Rollup ayarı değişmedi**, ağaç ayıklama açık; ana parça aynı boyda.
+- **Süre iş özetinde:** `yayin.yml` "Derleme" adımının süresini özete yazar; sınır yok, uzaması işi düşürmez.
 
 ## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
 
