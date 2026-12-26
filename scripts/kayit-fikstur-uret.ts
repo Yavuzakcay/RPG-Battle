@@ -24,7 +24,7 @@ const izgara = args[3] ? Number(args[3]) : undefined;
 const d = data as unknown as Record<string, unknown>;
 const yukle: Promise<unknown>[] = [];
 for (const ad of ['loadMonsters', 'loadClassData']) if (typeof d[ad] === 'function') yukle.push((d[ad] as () => Promise<unknown>)());
-try { const i18n = await import('../src/i18n') as Record<string, unknown>; if (typeof i18n.loadLang === 'function') yukle.push((i18n.loadLang as (l: string) => Promise<unknown>)('en')); } catch { /* yok */ }
+try { const i18n = await import('../src/i18n') as Record<string, unknown>; for (const ad of ['loadTrExtra', 'ensureLang']) if (typeof i18n[ad] === 'function') yukle.push((i18n[ad] as () => Promise<unknown>)()); if (typeof i18n.loadLang === 'function') yukle.push((i18n.loadLang as (l: string) => Promise<unknown>)('en')); } catch { /* yok */ }
 await Promise.all(yukle);
 if (izgara !== undefined) {
   const maps = await import('../src/map/maps') as Record<string, unknown>;
