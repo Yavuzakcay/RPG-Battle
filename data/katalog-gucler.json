@@ -2104,7 +2104,8 @@
     "Continent Roar Breath": {
      "push": {
       "mode": "push",
-      "ft": 30
+      "ft": 30,
+      "ses": true
      },
      "tur": "itme"
     }
@@ -2661,7 +2662,8 @@
      "push": {
       "mode": "pull",
       "ft": 10,
-      "adjacent": false
+      "adjacent": false,
+      "ses": true
      },
      "tur": "nefes"
     }
@@ -2675,7 +2677,8 @@
     "Violet Soundwave": {
      "push": {
       "mode": "pull",
-      "ft": 15
+      "ft": 15,
+      "ses": true
      },
      "effect": {
       "name": "Yerçekimi",
@@ -2719,7 +2722,8 @@
     "Violet Soundwave": {
      "push": {
       "mode": "pull",
-      "ft": 30
+      "ft": 30,
+      "ses": true
      },
      "effect": {
       "name": "Yerçekimi",
@@ -2796,7 +2800,8 @@
     "Violet Soundwave": {
      "push": {
       "mode": "pull",
-      "ft": 30
+      "ft": 30,
+      "ses": true
      },
      "effect": {
       "name": "Yerçekimi",

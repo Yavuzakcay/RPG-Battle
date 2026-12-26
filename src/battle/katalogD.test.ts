@@ -62,9 +62,9 @@ describe('KATALOG-1 D: yüzük, tılsım, mühür taşı', () => {
     expect(prims(a).find((x) => x.tur === 'ekHasar')).toEqual(expect.objectContaining({ zar: '1d4', hasarTuru: 'fire', turdaBir: true }));
     // Yuva sistemiyle: Sv.1 temel etki çalışır, Sv.3 temel etki kısmi (bağışıklık); Savaş Sanatları YAKINDA-SIFIR Tur 5'ten (136)
     // beri paket gücüyle (`s136`, 1/UD eylem) çalışır ya da kısmi. METIN-DUZELT PR D: Güneş Parçası ve Vesvese Kristali'nin temel etkisi 205'te tamam.
-    const TAMAM = ['blinding-sun-shard', 'whisper-crystal'];
+    // PR F: kalan temel etkiler 209'de tamam.
     for (const x of TAS.filter((t) => /^BOSS#(7[a-j]|9|1[0-8])$/.test(t.katalog.ref))) for (const f of x.katalog.ozellikler) {
-      if (f.ad === 'Temel etki') expect(f.durum, `${x.id}/${f.ad}`).toBe(x.katalog.ref.startsWith('BOSS#7') || TAMAM.includes(x.id) ? 'calisir' : 'kismi');
+      if (f.ad === 'Temel etki') expect(f.durum, `${x.id}/${f.ad}`).toBe('calisir');
       else expect(['calisir', 'kismi'], `${x.id}/${f.ad}`).toContain(f.durum);
     }
     expect(make(sheet(['Guardian Dragon Sigil'])).saves.dex - make(sheet([])).saves.dex).toBe(1);

@@ -2,6 +2,25 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 209, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosundaki önerilerin hepsi onaylandı, üç PR'a bölündü. F: "kartı düzelt" 24 satır ve "küçük" "oyunu düzelt" 28 satır (74 hariç). G ve H ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
+- **28 güç (209):** kaymama, Burning bağışıklığı, sonraki ilk büyüde biten odak, en yüksek canın düşmesi ve buna bağışıklık, direnç delme, silahta kalan kaplama, serbest içilen çay ve tek tek küçük parçalar. 208 ve altında başlamış savaş, kayıt ve replay aynen.
+- **Yorumlar (kart açık değildi):**
+  - *Buzda kaymaz:* haritanın buzu, buz yüzeyi ve Sleet Storm'un devirmesi. Sleet Storm konsantrasyonu yine bozabilir.
+  - *AC düşüren aşındırma:* süren AC düşüşü. Slow ve tek saldırılık açıklar aşındırma sayılmaz.
+  - *Ses dalgası:* gürültü hasarı verip iten güçler (Thunderwave, Tarvok ve Rezonans güçleri, Continent Roar, Violet Soundwave). Shove ve öbür itmeler iter.
+  - *İsteğin dışında ışınlanma:* bugün tek örneği Magic Circle'ın ışınlanmayı geri çevirmesi. Banishment ve Maze başka düzleme gönderir, ışınlama sayılmadı.
+  - *Yapacağın ilk büyü:* cantrip de sayılır; süren büyünün yinelenmesi (Call Lightning gibi) sayılmaz.
+  - *Alan büyüsünde +2:* zara eklenir, kurtulan hedefte hasarla birlikte yarılanır.
+  - *Buzul Kaplama Yağı:* süresi boyunca ilk isabet eden silahta kalır, başka silaha geçmez.
+- **Üç kısalma:** Odak Kıvılcımı Miğferi, Alev Yutan Başlık ve Gök Gürültüsü Şapkası karttan fazlasını yapıyordu, artık yalnız ilk büyüye işler. Yeşil Bakır Hisar Plakası uzun atlatmaz.
+- **Kartlar (sürümsüz):** 52 gücün metni oyundaki hâlini söylüyor, "Oyunda …" notu kalktı. İngilizcesi de yazıldı (`KatalogOzellik.en`); öbür katalog güçlerinin İngilizcesi hâlâ yok, onlarda "yalnız Türkçe" notu duruyor.
+- **Akın:** kartı oyunla birebir aynı olan eşya ödül havuzuna girdiği için 39 eşya daha girdi (386 → 425).
+- **CLAUDE.md:** `tabanTarama` testi her PR'da koşulur.
+- **PR D'den kalan kırmızı kapandı:** `bossAtolyeRegresyon` testinde Mora ve Tarvok #306'dan beri kırmızıydı. Savaşın bütün olayları aynı; fark yalnız eşya kopyasına yazılan dinlenme bilgisiydi, test onu artık süzüyor (`yukBilgisi`).
+- **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Hex, Tarvok) DENGE.md'de.
+- Testler `src/battle/metinDuzelt209.test.ts`, `src/dungeondex/gucEn.test.ts`, regresyon `src/sim/metinDuzelt209Regresyon.test.ts` (bu eşyalar yoksa 209 = 208; dört harita 5 ft, Orman 3 ft).
 ## CANAVAR-ESYA PR 2: canavarların üstündeki eşyalar; yuva geri veren eşyalar (2026-12-26; kural sürümü 208, kayıt ve oda protokolü sürümü aynı)
 
 - **Tek tablo** `data/canavar-esya.json`: jetonunda eşya görünen 109 canavar, 190 eşya. Seçim 508 jetona bakılarak yapıldı; yeni eşya yok. Canavarların savaş değerleri buradan okunmaz.

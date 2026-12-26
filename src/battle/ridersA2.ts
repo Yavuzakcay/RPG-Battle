@@ -49,7 +49,7 @@ export interface A2Spec {
   conditions?: Array<Spec & { condition: string }>;
   conditionSave?: { ability: Ability; dc: number };
   /** `charge` (YAKINDA-SIFIR Tur 7, 136+): yalnız en az bu kadar ft düz hücumla vurunca (Battering Ram: Push); 135 ve altında hiç. */
-  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number };
+  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number; /** Ses dalgası (METIN-DUZELT PR F, 209: `sesItmez` olan kımıldamaz). */ ses?: true };
   effect?: EffectSpec;
   self?: EffectSpec;
   extra?: Part[];
@@ -317,7 +317,7 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
     const cur = applyEvents(state, out);
     const p = a.push;
     const feet = p.adjacent ? Math.max(0, hexToFt(distance(actor.pos, target.pos as Offset) - 1, state)) : p.ft;
-    if (feet > 0) out.push(...forcedMove(cur, target.id, p.mode, feet, actor.id, rng, { origin: actor.pos }));
+    if (feet > 0) out.push(...forcedMove(cur, target.id, p.mode, feet, actor.id, rng, { origin: actor.pos, ...(p.ses ? { ses: true } : {}) }));
     if (a.inis && metinDuzelt2On(state)) out.push(...inisEvents(applyEvents(state, out), actor, target.id, a.inis, label, rng));
   }
   return out;

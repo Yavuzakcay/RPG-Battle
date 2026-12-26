@@ -19,4 +19,7 @@ export function describeTr(tur: AciklamaTuru, id: string): string | undefined {
  * Görev METIN-DUZELT PR C: katalog eşyasının gücü kartta (Dungeondex prospektüsü, Akın ödülü): verideki metin ve varsa oyundaki farkı
  * düz dille söyleyen oyuncu notu. Geliştirici notu (`not`) hiçbir yerde gösterilmez.
  */
+/** Gücün adı ve metni, arayüz dilinde; İngilizcesi yazılmamışsa Türkçesi (`tr`: yalnız Türkçe). */
+export const gucYazisi = (o: KatalogOzellik, lang: string): { ad: string; metin: string; tr: boolean } =>
+  (lang === 'en' && o.en ? { ...o.en, tr: false } : { ad: o.ad, metin: gucMetni(o), tr: true });
 export const gucMetni = (o: KatalogOzellik): string => (o.oyuncuNotu ? `${o.metin} (${o.oyuncuNotu})` : o.metin);

@@ -92,6 +92,8 @@ export interface ActiveEffect {
   auras?: import('./auraCore').AuraSpec[];
   /** Görev KATALOG-GUC-TAM (sürüm 109): katalog güçlerinin alanları (`katalog109.ts`). */
   k109?: import('./katalog109Types').K109Fx;
+  /** Görev METIN-DUZELT PR F (209+ eşya verisi): eşyanın "sana işlemez" güçleri ve küçük parçaları (`etki209.ts`). */
+  e209?: import('./etki209').Etki209;
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -193,7 +195,8 @@ export interface ActiveEffect {
   weaponPlus?: number;
   strFloor?: number;
   /** Kuyruk 19 (Basic Poison): silah isabetlerine ek hasar (süre ya da ilk hasara dek). */
-  coated?: { dice: string; type: string };
+  coated?: { dice: string; type: string;
+    /** METIN-DUZELT PR F (209+, `kaplama209.ts`): süresi boyunca kalır; ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyeni yavaşlatır. */ kalici?: true; silah?: string; yavas?: { dc: number; ft: number } };
   /** Kuyruk 19 (11–20): bu savaşçının turu bitince biter (Superior Hunter's Defense: "geçerli turun sonuna dek"). */
   turnEndOf?: string;
   /** Kuyruk 19 (11–20): en az yarım siper (Smite of Protection). */
@@ -1129,7 +1132,7 @@ export interface Combatant {
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
-    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[] }>;
+    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (209+) */ direncYokSay?: true }>;
   itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
   buyuluSilahlar?: string[];
