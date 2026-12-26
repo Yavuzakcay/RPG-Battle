@@ -377,6 +377,8 @@ export interface SpellMechanics {
   b102?: Partial<SpellMechanics>;
   /** Görev KARAR104 (kural sürümü 104): bekleyen kararlar (Storm of Vengeance tur aşamaları); mekaniğin üstüne yazılır. */
   k104?: Partial<SpellMechanics>;
+  /** Görev METIN-DUZELT PR D (kural sürümü 204): kartında yazdığı hâlde eksik kalan etki (Ray of Sickness: Poisoned); mekaniğin üstüne yazılır. */
+  m204?: Partial<SpellMechanics>;
   /** BUYU-TAM (102): çok hedefli iyileştirmede hedefler menzil içinde merkezli bu yarıçaplı kürede (Mass Cure Wounds 30 ft). */
   healSphereFt?: number;
   /** BUYU-TAM (102): büyünün menzili (ft) bu değerle değişir (Etherealness yukarı slot hedefleri "within 10 feet"). */

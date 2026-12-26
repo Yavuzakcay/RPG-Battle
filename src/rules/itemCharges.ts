@@ -21,9 +21,11 @@ function itemRules(sheet: Pick<CharacterSheet, 'itemNames'>): Map<string, { max:
     if (it.spells?.length) out.set(`item:${it.id}`, { max: it.charges ?? 1, rule: it.recharge ? { long: it.recharge } : {} });
     // Görev YAKINDA-SIFIR (136): katalog güçlerinin kaynakları (`paket.s136`); `uzunZar` uzun dinlenmede zarla dolum.
     // Görev METIN-DUZELT PR B: 110 katmanının yükleri de (eskiden kural yoktu, her savaşta kendiliğinden doluyordu); yerini yenisi alan ilkel (`surumMax`) sayılmaz.
-    const pk = it.paket as { s110?: { ilkeller?: Array<Record<string, unknown>> }; s136?: { ozellikler?: Array<{ ilkeller: Array<Record<string, unknown>> }> } } | undefined;
-    const s136 = (pk?.s136?.ozellikler ?? []).flatMap((o) => o.ilkeller);
-    for (const q of [...(it.paket?.ilkeller ?? []), ...(pk?.s110?.ilkeller ?? []), ...s136]) {
+    // Görev METIN-DUZELT PR D: üç boss eşyasının 113 katmanındaki yükler de (Filakteri Sarkacı, Kör Nokta Cübbesi, Zincirli Dikilitaş).
+    type Katman = { ilkeller?: Array<Record<string, unknown>>; ozellikler?: Array<{ ilkeller: Array<Record<string, unknown>> }> };
+    const pk = it.paket as { s110?: Katman; s113?: Katman; s136?: Katman } | undefined;
+    const hepsi = (k: Katman | undefined) => [...(k?.ilkeller ?? []), ...(k?.ozellikler ?? []).flatMap((o) => o.ilkeller)];
+    for (const q of [...(it.paket?.ilkeller ?? []), ...hepsi(pk?.s110), ...hepsi(pk?.s113), ...hepsi(pk?.s136)]) {
       if (q.tur !== 'kaynak' || typeof q.id !== 'string' || q.surumMax !== undefined) continue;
       const y = q.yenilenme;
       // Görev YAKINDA-SIFIR (136): depo kaynağı savaşa özel (her savaş boş başlar), karakter durumunda tutulmaz.

@@ -7,6 +7,7 @@ import { spells } from '../data';
 import type { Spell, SpellMechanics } from '../data/types';
 import { ruleVersion } from './ruleVersion';
 import { girdapOn } from './girdapSurum';
+import { METIN_DUZELT4_VERSION } from './metinDuzelt4Surum';
 import type { BattleState, Combatant } from './types';
 
 export function mechanicsAt(state: Pick<BattleState, 'kuralSurumu'>, spell: Spell): SpellMechanics {
@@ -35,6 +36,8 @@ export function mechanicsAt(state: Pick<BattleState, 'kuralSurumu'>, spell: Spel
   if (m.b102 && ruleVersion(state) >= 102) m = { ...m, ...m.b102, b102: undefined };
   // Görev KARAR104 (sürüm 104): bekleyen kararlar (Storm of Vengeance tur aşamaları).
   if (m.k104 && ruleVersion(state) >= 104) m = { ...m, ...m.k104, k104: undefined };
+  // Görev METIN-DUZELT PR D (sürüm 204): kartında yazdığı hâlde eksik kalan etki (Ray of Sickness).
+  if (m.m204 && ruleVersion(state) >= METIN_DUZELT4_VERSION) m = { ...m, ...m.m204, m204: undefined };
   // Control Water girdabı (sürüm 84): yalnız Game Master anahtarı açıkken (`girdapOn`; haritasız okumada kapalı sayılır).
   if (m.k84 && ruleVersion(state) >= 84 && 'map' in state && girdapOn(state as Pick<BattleState, 'kuralSurumu' | 'map'>)) m = { ...m, ...m.k84, k84: undefined };
   return m;

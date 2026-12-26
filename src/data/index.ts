@@ -213,7 +213,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/sockets'),
   ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock]) => {
     setMcImpl(mci.MC_IMPL);
-    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames });
+    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, yukAdi: sock.yukAdi });
     if (classDataLoaded()) return;
     // Kuyruk B2: büyü betimlemeleri (yalnız görünüm; ana parçaya girmez, sınıf verisiyle tembel gelir).
     const { _aciklama: _a, ...descriptions } = (bet?.default ?? {}) as unknown as SpellDescriptions & { _aciklama?: unknown };
