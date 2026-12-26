@@ -12,6 +12,8 @@ import { newRoom } from '../oda/model';
 import { addOnlineCopy } from '../oda/store';
 import { GmScreen } from './GmScreen';
 import { PlayerScreen } from './PlayerScreen';
+import { tokenFilters } from '../ui/statusFx';
+import { tokenScale } from '../ui/tokenSize';
 import { demoCharacters } from './fixtures';
 
 const CH = demoCharacters()[0] as SavedCharacter;
@@ -126,4 +128,12 @@ describe('YOLDAS-DUDUK ekran bağlantıları', () => {
       expect(yok).not.toContain('data-testid="gm-seviyesiz"');
     }
   });
+});
+
+it('YOLDAS-DUDUK: yoldaşın jetonu canavar boyunda ve kendi renginde (öbür çağrılar gibi soluk değil)', () => {
+  const y = { side: 'party' as const, size: 'L' as const, yoldas: { duduk: 'steel-whistle' } as never, conditions: [], life: 'alive' as const, summon: { by: 'pc1' } as never };
+  expect(tokenScale(y)).toBe(1.5);
+  expect(tokenScale({ ...y, size: 'H', boyutAsil: 'G' })).toBe(2);
+  expect(tokenFilters(y)).not.toContain('spirit');
+  expect(tokenFilters({ ...y, yoldas: undefined as never })).toContain('spirit');
 });

@@ -518,6 +518,11 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
     r = monsterAttackEvents(s, fake, t, 0, rng);
   }
   if (!r.ok) return [];
+  // Görev YOLDAS-DUDUK: çağrılan yoldaş yalnız düşmana değen, kendine ve dostuna değmeyen alanı kullanır.
+  if (cagriliYoldas(b) && a.area) {
+    const degen = r.events.flatMap((e) => (e.type === 'save_resolved' ? [s.combatants[e.targetId]?.side] : []));
+    if (!degen.length || (!dostlu && degen.includes(b.side))) return [];
+  }
   const out = [...r.events];
   for (const e of r.events) {
     if (e.type !== 'save_resolved' || e.success) continue;

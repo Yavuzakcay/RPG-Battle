@@ -26,13 +26,14 @@ const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).
  * BOYUT-GERCEK: Large Form ya da Enlarge/Reduce sürerken (`boyutAsil`) ölçek boyut sınıflarının oranıyla değişir (oyuncu jetonu ve kendi
  * ölçeği olan görsel de). BOYUT-GERCEK-2: büyüyen Halfling, Gnome ve Dwarf `irkKademe` ölçeğiyle; uzayan kılıkta (`uzunOf`) ırk ölçeği.
  */
-export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } } & Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape'>>): number {
+export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } } & Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape' | 'yoldas'>>): number {
   // Görev BOYUT-ALT-SINIF: Wild Shape ve Polymorph biçiminin jetonu kendi boyunda (Large elemental, küçük fare), ırk ölçeğinde değil.
   if (c.shape?.monster && !c.shape.possession && !c.shape.spider) return SCALE[c.size] ?? 1;
   // Görev BINEK-GORSEL: çağrılan binek hep o anki boyunda (parti tarafında da; ırkı olmadığından ırk ölçeği Medium sayardı).
   if (c.avatar?.src?.startsWith(BINEK_KLASOR)) return SCALE[c.size] ?? 1;
   const asil = c.boyutAsil ?? c.size, oran = asil === c.size || uzunOf(c) ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
-  if (c.side === 'party') {
+  // Görev YOLDAS-DUDUK: yoldaş partide de canavar ölçeğinde (Large ayı, Gargantuan ejderha).
+  if (c.side === 'party' && !c.yoldas) {
     const irk = (c.raceId ? RACE[c.raceId] : undefined) ?? 1, kademe = SIRA.indexOf(c.size) - SIRA.indexOf(asil);
     return (oran !== 1 && kademe > 0 && c.raceId ? KADEME[c.raceId]?.[kademe] : undefined) ?? irk * oran;
   }

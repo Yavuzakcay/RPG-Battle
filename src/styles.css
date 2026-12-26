@@ -458,7 +458,6 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .yoldas-pencere header { position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0; background: var(--bg); border-radius: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .yoldas-pencere header h2 { margin: 0; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
 .gm-parti-uye { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
-.gm-yoldas details { margin: 6px 0 6px 8px; }
 .char-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .char-card > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* ARAYUZ-SADE-4: eylemler kartın altında tam genişlikte; bilgi sütunu sıkışmaz. */

@@ -238,6 +238,7 @@ describe('boss olarak yazılmış yaratıklar ve taş ejderha güçleri', () => 
       }
       expect(ev.some((e) => e.type === 'phase_changed' || (e.type === 'summoned' && e.combatant.side === 'party')), id).toBe(false);
       expect(ev.some((e) => e.type === 'legendary_used' && e.actorId === y.id), id).toBe(true);
+      expect(ev.some((e) => e.type === 'save_resolved' && e.actorId === y.id && e.targetId === y.id), id).toBe(false);
       expect(['pc1', 'pc2'].some((p) => s.combatants[p]!.conditions.includes('Prone')), id).toBe(false);
     }
   }, 60_000);

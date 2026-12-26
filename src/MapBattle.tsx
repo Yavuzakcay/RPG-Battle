@@ -1733,9 +1733,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Görev H1: hedef/nişan seçerken seçili yaratık ve hedef ekranda kalsın (geniş haritada).
   useEffect(() => {
     const ps = [actor?.pos, targetId ? state.combatants[targetId]?.pos : null, aimHex].filter((x): x is Offset => !!x);
-    if (mode !== 'idle') cam.keepVisible(ps);
+    // Görev YOLDAS-DUDUK: yoldaşın gelebileceği en yakın yer ekran dışındaysa kamera onu da gösterir (ikisi sığmıyorsa yeri).
+    const yer = mode === 'pickHex' ? pickHexCmd?.yerler?.[0] : undefined;
+    if (mode !== 'idle') cam.keepVisible(yer ? [yer, ...ps] : ps);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetId, aimHex?.col, aimHex?.row, mode]);
+  }, [targetId, aimHex?.col, aimHex?.row, mode, pickHexCmd]);
   // Görev D: dikeyde çekmece açılıp harita alanı değişince sıradaki yaratık ve hedef görünür kalsın.
   useEffect(() => {
     if (!portrait) return;
@@ -4159,8 +4161,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
           </>, ptBody)}
 
-          {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet. */}
-          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep).map(({ c, spec }) => (
+          {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet; düdükle çağrılan yoldaş boss değildir. */}
+          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep && !c.yoldas?.duduk).map(({ c, spec }) => (
             <div key={`boss-${c.id}`} className="goals-strip boss-card" aria-label={B.boss.title}>
               <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec), spec.uses, spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
               {c.resources.legendaryResistance !== undefined && <span className="goal">🛡 {B.boss.resistance(c.resources.legendaryResistance)}</span>}
@@ -4730,7 +4732,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
+        {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cagirPenceresi}{cikisSorusu}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4742,7 +4744,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const canCancel = mode !== 'idle' || walkAim || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
+      {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cagirPenceresi}{cikisSorusu}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       {!bitti && <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}
