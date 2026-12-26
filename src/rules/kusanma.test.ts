@@ -28,9 +28,17 @@ describe('kuşanma türü ve taban', () => {
       const t = it.katalog?.tur;
       if (it.muhur || it.cerceve) expect(kusanmaTuru(it), it.id).toBeNull();
       else if (t === 'kalkan') expect(kusanmaTuru(it), it.id).toBe('kalkan');
-      else if (t === 'zirh') expect(kusanmaTuru(it), it.id).toBe(it.katalog?.taban === 'Zırhsız' ? null : 'zirh');
+      else if (t === 'zirh') expect(kusanmaTuru(it), it.id).toBe(it.gizli || it.katalog?.taban === 'Zırhsız' ? null : 'zirh');
     }
     expect(kusanmaTuru(items.find((i) => i.id.startsWith('ammunition-1')))).toBeNull();
+  });
+  it('CANAVAR-ESYA (#293): silahları ve zırhı tablolarda, tabanı kartındaki; Barding\'i karakter giyemez', () => {
+    const yeni = items.filter((i) => /^OZGUN#8\d\d$/.test(i.katalog?.ref ?? '') && kusanmaTuru(i));
+    expect(Object.fromEntries(yeni.map((i) => [i.id, tabanAdaylari(i)]))).toEqual({
+      khopesh: ['Scimitar'], kanabo: ['Maul'], 'samurai-armor': ['Half Plate Armor'], 'roped-harpoon': ['Spear'], 'war-scythe': ['Glaive'],
+      'frost-giants-axe': ['Greataxe'], 'ice-devils-spear': ['Spear'], 'salamander-spear': ['Spear'],
+    });
+    expect(kusanmaTuru(items.find((i) => i.id === 'barding'))).toBeNull();
   });
   it('SRD zırhı ve kalkanı (adında Armor/Shield/Mail/Plate geçen, bonuslu ya da dirençli) unutulmamış', () => {
     const kacan = items.filter((i) => !i.katalog && (i.effects.armorAcBonus || i.effects.shieldAcBonus) && !kusanmaTuru(i)).map((i) => i.id);

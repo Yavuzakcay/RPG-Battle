@@ -40,21 +40,31 @@ Sayısı değişen yok.
 | Mira (boss-hedef-legendary) | Quarterstaff → Archmage's Conduit Staff | 1–20 |
 | Sela (boss-hedef-legendary) | Rapier → Duelist's Signet | 1–20 |
 
+## Eski karakterler: AC'si düşenler
+
+Fighter, 9. seviye, DEX 14. Hiçbir eşya silinmez; giyilmeyen çantada.
+
+| Eski donanım | AC | Neden | Kuşanılan (taban, eşya) | Çanta |
+|---|---|---|---|---|
+| Plate Armor + Shadowknight Half Plate | 20 → 18 | İki zırh toplanıyordu (18 + 2); artık yalnız Shadowknight giyilir (16 + DEX 2) | Breastplate, Shadowknight Half Plate | Plate Armor |
+| Plate Armor + Armor, +1 + Plate of Endurance | 20 → 19 | İki büyülü zırhın +1'i birden sayılıyordu; artık biri giyilir (18 + 1) | Plate Armor, Armor, +1 | Plate of Endurance |
+| Chain Mail + Shield + Deflector Knight Shield + Walking Bastion Shield | 21 → 20 | İki büyülü kalkanın bonusu birden sayılıyordu; artık tek kalkan (2 + 2) | Chain Mail, Deflector Knight Shield | Walking Bastion Shield |
+
 ## Akın ödülü uygunluğu
 
-Havuz 370 eşya; 9. seviye sim üyesinin alabildikleri (203 kuralı → 204).
+Havuz 389 eşya; 9. seviye sim üyesinin alabildikleri (203 kuralı → 204).
 
 | Sınıf | Toplam | Silah | Zırh | Kalkan |
 |---|---|---|---|---|
-| barbarian | 127 → 249 | 12 → 109 | 1 → 23 | 0 → 0 |
-| bard | 192 → 219 | 26 → 49 | 18 → 18 | 0 → 0 |
-| cleric | 202 → 275 | 19 → 83 | 20 → 26 | 14 → 14 |
-| druid | 195 → 272 | 12 → 84 | 18 → 22 | 14 → 14 |
-| fighter | 174 → 230 | 25 → 75 | 23 → 26 | 12 → 12 |
-| monk | 131 → 179 | 16 → 61 | 1 → 1 | 0 → 0 |
-| paladin | 210 → 267 | 25 → 78 | 23 → 23 | 14 → 14 |
-| ranger | 190 → 288 | 22 → 114 | 20 → 22 | 0 → 0 |
-| rogue | 151 → 199 | 19 → 64 | 18 → 18 | 0 → 0 |
-| sorcerer | 166 → 202 | 17 → 49 | 1 → 1 | 0 → 0 |
-| warlock | 166 → 214 | 17 → 43 | 1 → 19 | 0 → 0 |
-| wizard | 170 → 202 | 18 → 49 | 1 → 1 | 0 → 0 |
+| barbarian | 135 → 264 | 13 → 116 | 1 → 24 | 0 → 0 |
+| bard | 203 → 233 | 26 → 52 | 18 → 18 | 0 → 0 |
+| cleric | 214 → 291 | 19 → 87 | 21 → 27 | 14 → 14 |
+| druid | 206 → 288 | 12 → 88 | 18 → 23 | 14 → 14 |
+| fighter | 181 → 242 | 25 → 79 | 23 → 27 | 12 → 12 |
+| monk | 141 → 190 | 19 → 65 | 1 → 1 | 0 → 0 |
+| paladin | 221 → 282 | 25 → 82 | 23 → 23 | 14 → 14 |
+| ranger | 202 → 307 | 22 → 121 | 21 → 23 | 0 → 0 |
+| rogue | 158 → 210 | 19 → 68 | 18 → 18 | 0 → 0 |
+| sorcerer | 177 → 216 | 17 → 52 | 1 → 1 | 0 → 0 |
+| warlock | 177 → 228 | 17 → 46 | 1 → 19 | 0 → 0 |
+| wizard | 181 → 216 | 18 → 52 | 1 → 1 | 0 → 0 |

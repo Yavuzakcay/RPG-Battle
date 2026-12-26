@@ -17,6 +17,8 @@ const { partyAt, PARTY_KINDS } = await import('../src/sim/balance');
 const { demoCharacters } = await import('../src/screens/fixtures');
 const { esyaUygun, odulHavuzu } = await import('../src/app/akinOdul');
 const { eligibleWeaponsOf, bindableItem } = await import('../src/rules/itemBinding');
+const { eskidenKusan } = await import('../src/rules/kusanma');
+const { blankCharacter } = await import('../src/rules/builder');
 const { itemKind } = await import('../src/rules/itemCategory');
 const { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet } = await import('../src/rules/stats');
 const { takmaEngeli } = await import('../src/rules/takmaKosulu');
@@ -104,11 +106,26 @@ const akin = [...siniflar].sort(([a], [b]) => (a < b ? -1 : 1)).map(([cls, s]) =
   return `| ${cls} | ${a[0]} → ${b[0]} | ${a[1]} → ${b[1]} | ${a[2]} → ${b[2]} | ${a[3]} → ${b[3]} |`;
 });
 
+// Eski karakterler (App'in bir kerelik geçişi `eskidenKusan`): AC'si düşen örnekler.
+const ornek = (p: Partial<Sheet>): Sheet => ({ ...blankCharacter('x').sheet, name: 'Örnek', raceId: 'human', classId: 'fighter', level: 9, weapons: [], itemNames: [], shield: false,
+  baseScores: { str: 16, dex: 14, con: 14, int: 10, wis: 10, cha: 10 }, ...p });
+const ESKI: Array<[string, Sheet, string]> = [
+  ['Plate Armor + Shadowknight Half Plate', ornek({ armorName: 'Plate Armor', itemNames: ['Shadowknight Half Plate'] }), 'İki zırh toplanıyordu (18 + 2); artık yalnız Shadowknight giyilir (16 + DEX 2)'],
+  ['Plate Armor + Armor, +1 + Plate of Endurance', ornek({ armorName: 'Plate Armor', itemNames: ['Armor, +1', 'Plate of Endurance'] }), 'İki büyülü zırhın +1\'i birden sayılıyordu; artık biri giyilir (18 + 1)'],
+  ['Chain Mail + Shield + Deflector Knight Shield + Walking Bastion Shield', ornek({ armorName: 'Chain Mail', shield: true, itemNames: ['Deflector Knight Shield', 'Walking Bastion Shield'] }), 'İki büyülü kalkanın bonusu birden sayılıyordu; artık tek kalkan (2 + 2)'],
+];
+const eskiler = ESKI.map(([ad, s, neden]) => {
+  const eski = deriveStats({ ...s, kusanmaKapali: true }).ac, g = eskidenKusan(s);
+  return `| ${ad} | ${eski} → ${deriveStats(g.sheet).ac} | ${neden} | ${[g.sheet.armorName, ...g.sheet.itemNames].join(', ')} | ${(g.sheet.canta ?? []).join(', ') || '—'} |`;
+});
+
 const md = ['# KUSANMA: sayısı değişenler (203 → 204)', '',
   'Üreten: `npx vite-node scripts/kusanma-rapor.ts`. Saldırı satırı: saldırı bonusu, hasar ve o silahın isabet ekleri. Denge ayarı yapılmadı.', '',
   ...bolum('Kâğıt düşmanlar ve bosslar', kagitBosslar().map((k) => [k.id.replace('kagit:', ''), k.sheet, true] as [string, Sheet, boolean])),
   ...bolum('Hazır karakterler', [['İlk savaş eğitimi', (ilk as unknown as { karakter: Sheet }).karakter], ...demoCharacters().map((c) => [`Örnek: ${c.sheet.name}`, c.sheet] as [string, Sheet])]),
   ...bolum('Sim partileri (1–20. seviye)', sim),
+  '## Eski karakterler: AC\'si düşenler', '', 'Fighter, 9. seviye, DEX 14. Hiçbir eşya silinmez; giyilmeyen çantada.', '',
+  '| Eski donanım | AC | Neden | Kuşanılan (taban, eşya) | Çanta |', '|---|---|---|---|---|', ...eskiler, '',
   '## Akın ödülü uygunluğu', '', `Havuz ${havuz.length} eşya; 9. seviye sim üyesinin alabildikleri (203 kuralı → 204).`, '',
   '| Sınıf | Toplam | Silah | Zırh | Kalkan |', '|---|---|---|---|---|', ...akin, ''].join('\n');
 if (process.argv.includes('--kuru')) console.log(md); else { fs.writeFileSync('harita/belgeler/KUSANMA-RAPOR.md', md); console.log(md.split('\n').length, 'satır'); }
