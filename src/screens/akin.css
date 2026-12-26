@@ -55,6 +55,8 @@
 .akin-tkart strong { font-size: 17px; }
 .akin-tkart small { color: var(--mute); }
 .akin-yenilmez { font-weight: 600; color: #d2402f; }
+/* Game Master kurulumundaki hazır savaş: öbür panellerle aynı ende. */
+.akin.hazir-savas { max-width: none; }
 /* Görev: savaş arasında sonucu ya da sıradaki, koşu sonunda liste. */
 .akin-gorev { display: block; padding: 8px 10px; border-left: 3px solid #e8781e; border-radius: 6px; background: var(--card); }
 .akin-gorev[data-hal="tamam"] { border-color: #2f9d62; }
