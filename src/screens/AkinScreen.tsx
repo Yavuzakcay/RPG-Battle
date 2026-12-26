@@ -41,6 +41,7 @@ import { reducedMotion } from '../ui/effectsSetting';
 import { IconCrown, IconOnslaught } from '../ui/icons';
 import type { Session } from '../ui/session';
 import { AkinKarti } from './akin/AkinKarti';
+import { BantSecimi, Secim } from './akin/BantSecimi';
 import './akin.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -147,8 +148,6 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
   // Bant partinin seviyesiyle gelir; dokunulursa seçilen kalır.
   const [seciliBant, setBant] = useState<number | null>(null);
   const bant = seciliBant ?? partininki;
-  const [alt, ust] = AKIN_BANTLAR[bant - 1] as readonly [number, number];
-  const lv = partiSeviyesi(seviyeler);
   const kartlar = useRef<HTMLDivElement>(null);
   /** Biyom seçilince kartlar ekranın altında kalmasın (telefon). */
   const biyomSec = (id: string) => {
@@ -211,8 +210,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       {akini && (
         <div className="akin-tablolar" ref={kartlar}>
           <h2>{biyomAdi(biyom)}</h2>
-          <Secim label={A.band} value={bant} options={AKIN_BANTLAR.map(([a, b], i) => [i + 1, `${a}–${b}`])} onPick={setBant} show />
-          {party.length > 0 && bant !== partininki && <p className="akin-uyari" role="status" data-testid="akin-bant-uyari">{lv < alt ? A.under(lv, alt, ust) : A.over(lv, alt, ust)}</p>}
+          <BantSecimi bant={bant} seviyeler={seviyeler} onPick={setBant} />
           <div className="akin-kartlar" role="radiogroup" aria-label={A.pickRun}>
             {TABLO_ZORLUKLAR.map((z) => {
               const a = akinBul(biyom, bant, z);
@@ -229,17 +227,6 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece) : A.noBest}</p>
       <p className="mute">{malek ? A.malek.rules : A.rules(ayar.kisa, ayar.uzun)}{malek ? !hazir && ` ${A.malek.itemRule}` : !hazir && ` ${A.itemRule(ayar.yenilgiEnAzZafer, ayar.ekOdul ? ayar.uzunluk : 0)}`}</p>
     </section>
-  );
-}
-
-function Secim<T extends string | number | boolean>(props: { label: string; value: T; options: (readonly [T, string])[]; onPick: (v: T) => void; show?: boolean }) {
-  return (
-    <div className="akin-secim">
-      {props.show && <span className="akin-etiket">{props.label}</span>}
-      <div className="akin-seg" role="radiogroup" aria-label={props.label}>
-        {props.options.map(([v, ad]) => <button key={String(v)} type="button" role="radio" aria-checked={props.value === v} className={props.value === v ? 'on' : ''} onClick={() => props.onPick(v)}>{ad}</button>)}
-      </div>
-    </div>
   );
 }
 
