@@ -209,3 +209,4 @@ button.off[aria-checked="true"], button.off[aria-pressed="true"], .sound-row but
 .kok-metin { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .home2 .home2-yeni { margin: 0; text-align: center; font-size: 14px; }
 .home2 .home2-yeni button { min-height: 36px; padding: 4px 6px; background: none; border: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; }
+.giyilen { display: flex; flex-wrap: wrap; gap: 4px 12px; }

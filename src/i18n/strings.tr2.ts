@@ -86,7 +86,7 @@ export const TR_EXTRA = {
     },
     shield: '+2 AC', shieldDetail: 'Kalkan: AC +2. Bir elini kullanır; Monk zırhsız savunmasını kapatır.',
     category: { simple: 'basit', martial: 'savaş' },
-    damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici' } as Record<string, string>,
+    damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıl', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
     melee: 'yakın dövüş', ranged: 'menzilli',
     prop: {
       finesse: 'Finesse', light: 'Light', heavy: 'Heavy', twoHanded: 'Two-Handed', reach: 'Reach', thrown: 'Thrown', loading: 'Loading',
@@ -400,6 +400,7 @@ export const TR_EXTRA = {
   },
   /** Görev AKIN: savaş zinciri ekranı. Ana menü satırları `home`'da. */
   akin: {
+    equipLater: 'Savaş bitince değiştirebilirsin.',
     title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
@@ -718,8 +719,13 @@ export const TR_EXTRA = {
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
-      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan',
+      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
+      equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
+      // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
+      magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
+      weaponGroups: { kilic: 'Kılıç', hancer: 'Hançer ve orak', balta: 'Balta ve sırıklı', cekic: 'Topuz ve çekiç', mizrak: 'Mızrak', asa: 'Asa', yay: 'Yay ve arbalet', diger: 'Diğer' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: y` : 'Y'}uvası giyilmediği için çantaya döndü: ${list}.`, stoneInBag: 'Mühür taşı: "Yuvalar"dan bir zırha ya da kalkana takılır',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: çantada: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: ${esya} giyildi${canta ? `, çantada: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: ${zirh} üstünde kaldı, çantada: ${canta}.`,
@@ -1733,6 +1739,8 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Hasar türü söz içinde: "ateş hasarı", "kesici hasar" (canavar saldırısı, çekmece). */
+    hasarSoz,
     /** Görev ILK-SAVAS: eğitim şeridi (adım başına tek cümle). */
     egitim: {
       atla: 'Atla', bitir: 'Bitir', tekrar: 'Yeniden dene', ilerleme: (n: number, top: number) => `Adım ${n}/${top}`,
@@ -1789,7 +1797,7 @@ export const TR_EXTRA = {
     why: whyTable('tr'),
     label: {
       move: 'Hareket', walk: 'Yürü', dash: 'Koş', disengage: 'Geri Çekil', back: '‹ Geri', jump: 'Atla', attack: 'Saldır', spell: 'Büyü',
-      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', helpCheck: (skill: string) => `Yardım: ${skill} kontrolü`, stabilize: 'Stabilize et', distract: 'Dikkat dağıt', item: (name: string, n: number) => `${name} (${n})`, search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
+      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', helpCheck: (skill: string) => `Yardım: ${skill} kontrolü`, stabilize: 'Stabilize et', distract: 'Dikkat dağıt', search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
       escape: 'Çık', escapeSpell: 'Kurtul', extinguish: 'Ateşi söndür (Prone)', pull: 'Çek', surge: 'Action Surge', haste: 'Hızlı eylem', steer: 'Çağrıyı taşı', wind: 'Second Wind', mark: 'İşaret', weapon: 'Silah', repeat: 'Büyüyü sürdür', moveHex: 'Büyüyle taşı', commandSummons: 'Yaratıklara emret', famStrike: 'Yoldaş saldırsın', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful (it)', hamstring: 'Hamstring (yavaşlat)', staggering: 'Staggering (sarsıt)', sundering: 'Sundering (yar)' } as Record<string, string>, water: { whirlpool: 'Girdap', flood: 'Taşkın', part: 'Yarma', box: 'Kutu (10 ft, katı)', cage: 'Kafes (20 ft, parmaklık)' } as Record<string, string>, steed: { 'fell-glare': 'Korkunç Bakış (korkut)', 'fey-step': 'Peri Adımı (ışınlan)', 'healing-touch': 'Şifa Eli (iyileştir)' } as Record<string, string>, iswap: 'Sırayı değiş', shift: (ft: number) => `Serbest kay (${ft} ft)`, famOrder: 'Yoldaşa saldırı emri', gaze: 'İki Zihin Bakışı', sphereRoll: 'Küreyi yuvarla', sphereCarry: 'Küreyi kaldır', sphereDrop: 'Küreyi bırak', end: 'Turu bitir',
       rage: 'Rage', rageExtend: 'Rage\'i sürdür', reckless: 'Reckless Attack', offhand: 'Yan el', offhandNick: 'Yan el',
       // SD2: menüde çıkan her özellik için kısa düz Türkçe ad (ayrıntı üstüne gelince / ipucunda).
@@ -1862,6 +1870,18 @@ export const TR_EXTRA = {
     spriteAnim: (on: boolean): string => (on ? 'Efekt animasyonu (yüzeyler): Açık' : 'Efekt animasyonu (yüzeyler): Kapalı'),
     mapTint: (on: boolean): string => (on ? 'Yerleşim görünümü: Açık' : 'Yerleşim görünümü: Kapalı'),
     fxDensity: (d: string): string => `Efekt yoğunluğu: ${({ low: 'düşük', medium: 'orta', high: 'yüksek' } as Record<string, string>)[d] ?? d}`, changeMap: 'Harita değiştir', toSetup: 'Kuruluma dön', newBattle: 'Yeni savaş', endVideoSkip: 'Sonuca geç (dokun)', bossIntroSkip: 'Haritaya geç (dokun)',
+    /** Görev MENU-HASAR-HAK: menü satırının özeti ve kalan hak. */
+    menuOzet: {
+      ort: (n: string): string => `ort. ${n}`, can: 'can', gecici: 'geçici can', herTur: 'her tur',
+      kosullu: (s: string, ad?: string): string => `${s} koşullu${ad ? ` (${ad})` : ''}`,
+      isabet: (s: string): string => `isabet ${s}`, dc: (yetenek: string, dc: number): string => `${yetenek} DC ${dc}`, alan: (ft: number, sekil: string): string => `${ft} ft ${sekil}`,
+      sinirsiz: 'sınırsız', kaldi: (n: number): string => `${n} kaldı`, hakTam: (s: string): string => `${s} hak`,
+      pact: (sv?: number): string => (sv ? `Pact (${sv}. sv)` : 'Pact'), arcanum: 'Arcanum',
+      bedava: (h: string): string => `bedava ${h}`, yuk: (h: string, bedel: number): string => `yük ${h}${bedel > 1 ? ` (bedeli ${bedel})` : ''}`,
+      dolum: (kisa?: 'hepsi' | number, uzun?: 'hepsi' | number): string => (kisa === 'hepsi' ? 'kısa dinlenmede dolar' : kisa !== undefined ? `kısa dinlenme +${kisa}${uzun === 'hepsi' ? ', uzun hepsi' : ''}`
+        : uzun === 'hepsi' ? 'uzun dinlenmede dolar' : uzun !== undefined ? `uzun dinlenme +${uzun}` : 'dinlenmeyle dolmaz'),
+      menzil: (a: number, b: number): string => (a === b ? `${a} ft` : `${a}/${b} ft`), erisim: (ft: number): string => `erişim ${ft} ft`, hakYok: 'Hak kalmadı', vurus: (n: number): string => `Bu tur kalan vuruş: ${n}`, adet: (n: number): string => `${n} adet`, havuz: 'havuzdan seçtiğin kadar can', dahaSilah: (n: number): string => `+${n} silah daha: çekmeceyi aç (▴)`,
+    },
     spellNote: { barred: { armor: 'eğitimsiz zırh: büyü yapılamaz', silence: 'V: sözlü, Sessizlik alanındasın', form: 'bu biçimde büyü yapılamaz' }, onceFree: 'bir kez, slotsuz', noSlot: 'slot yok', unavailable: 'şu an yapılamaz', bonus: 'hızlı eylem', reaction: 'tepki', area: (ft: number) => `${ft} ft alan`, self: 'elle uygulanır', offCombat: 'savaş dışı · etkisi yok, Game Master anlatır', gmNote: 'Game Master notu (bir parça savaşa sığmıyor)', range: (ft: number) => `${ft} ft` },
     targetHead: (name: string, hp: number, max: number, ac: number) => `${name} · HP ${hp}/${max} · AC ${ac}`, cast: 'Yap', hit: 'Vur',
     shove: { head: (name: string, ab: string, dc: number) => `${name} · ${ab} kurtarma zarı / DC ${dc}`, push: 'İt (5 ft)', cantPush: (r: string) => `İtilemez: ${r}`, noPos: 'Konum yok',

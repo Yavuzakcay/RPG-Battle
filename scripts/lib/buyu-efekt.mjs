@@ -471,6 +471,15 @@ export const ILKEL_GORSEL = {
   // Kuyruk P12 (K73c tabanında): vertigo satırı patlama/ışık/ışınlanma mevcut alan ve ışınlanma efektini kullanır; kontrol ilkeli görünümsüz.
   vertigo: { durum: 'genel', aile: null, anahtar: 'alan-kuvvet / isinlan (satıra göre)' },
   vertigoKontrol: { durum: 'gerekmez', aile: null, anahtar: '' },
+  // Kural sürümü 113–199 ilkelleri. `saldiriEtkisi` pasif saldırı zarı kipi/bonusu (`paket/p136.ts` `attackMods136`): olay ve süren etki yok.
+  alanKurtulma: { durum: 'eksik', aile: 'alan-turu', anahtar: '' },
+  canCal: { durum: 'hazır', aile: null, anahtar: 'iyilestir-kucuk/buyuk' },
+  surekliHasar: { durum: 'genel', aile: 'tek-hedef', anahtar: 'hasar şeridi (ateş/soğuk/asit/zehir)' },
+  vahsiSekil: { durum: 'genel', aile: 'donusum', anahtar: 'jeton biçime döner (geçiş yok)' },
+  saldiriEtkisi: { durum: 'gerekmez', aile: null, anahtar: '' },
+  sonrakiIsabet: { durum: 'gerekmez', aile: null, anahtar: '' },
+  elementSec: { durum: 'gerekmez', aile: null, anahtar: '' },
+  beceriBonusu: { durum: 'gerekmez', aile: null, anahtar: '' },
   kritik: { durum: 'hazır', aile: null, anahtar: 'kritik-vurus' },
   duvarCizili: { durum: 'hazır', aile: null, anahtar: 'duvar-cizili' },
   zeminAlan: { durum: 'genel', aile: 'zemin-kutu', anahtar: 'yer-tutucu (.spell-zone)' },

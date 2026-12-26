@@ -68,7 +68,7 @@ import { degisti } from './builder/degisti';
 import { CikisKutusu } from '../ui/CikisSorusu';
 import { EquipmentStep, takmaMetni } from './builder/Equipment';
 import { takmaSorunlari } from '../rules/takmaKosulu';
-import { eskidenKusan, girdiAdi, silahGirdileri } from '../rules/kusanma';
+import { eskidenKusan, girdiAdi, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
@@ -178,7 +178,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     const b = clearInvalidSubclass(props.initial);
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
-    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: eskidenKusan(classScoped(b.character.sheet)).sheet }));
+    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: yuvaDuzelt(eskidenKusan(classScoped(b.character.sheet)).sheet).sheet }));
     return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
   const [c, setC0] = useState<SavedCharacter>(props.taslak?.c ?? boot.character);
