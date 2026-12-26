@@ -1381,7 +1381,7 @@ export const en: Strings = {
     xpTier: (tier: string, xp: number, budget: number) => `SRD difficulty: ${tier} (enemy XP ${xp}; party High budget ${budget}).`,
     xpTiers: { low: 'Low', moderate: 'Moderate', high: 'High', over: 'above the High budget' } as Record<string, string>,
     hazirSavas: {
-      title: 'Ready-made battle', own: 'Build my own', mission: "This battle's mission",
+      title: 'Preset battle', own: 'Build my own', mission: "This battle's mission",
       hint: 'Pick a difficulty: the enemies and the mission, if any, are set up. Below you can add or remove enemies and turn the mission off.',
       placed: 'Set up; the enemies are in the list below.', scaled: (yuzde: number) => `Their HP is at ${yuzde}% for your party.`,
     },

@@ -191,7 +191,7 @@ async function senaryo(ad, viewport) {
   await p.click('[data-testid="home-room-create"]');
   await p.click('[data-testid="oda-create"]');
   await harita('sehir-meydani');
-  await dugme('Ready-made battle').click();
+  await dugme('Preset battle').click();
   await dugme('1–4').click();
   await p.click('[data-testid="akin-kart-normal"]');
   await resimler();
