@@ -11,6 +11,7 @@
  *   Zorlu arazi birikmez: altıgen maliyeti alanların ve zeminin en büyüğü.
  * - Dokunulamaz çağrılar (Flaming Sphere, ruh sürüsü) alanlardan etkilenmez.
  */
+import { alanHasar209, direncsiz209, zeminYok209 } from './etki209';
 import { zoneSpellImmune } from './bossSavunma';
 import { gemHatOf } from './gemTam2Core';
 import { formMonsterId } from './shapeMonsterCore';
@@ -143,6 +144,8 @@ export function zonesAt(state: BattleState, at: Offset | null): SpellZone[] {
 /** Alan bu yaratığı etkiler mi: ayakta, dokunulabilir, uçan değil (zemin), düşman koşulu, büyücü hariç koşulu. */
 export function affects(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Combatant): boolean {
   if (isWebZone(z) && c.effects?.some((e) => e.webWalker)) return false;
+  // METIN-DUZELT PR F (209 eşya verisi): bu yüzey sana işlemez (kaymaz, tutmaz).
+  if (zeminYok209(c, z.surface, z.spellId)) return false;
   if (!isTargetable(c) || c.hp <= 0 || isIntangible(c) || c.id === z.anchorId) return false;
   // Kuyruk U1a (sürüm 61+): süzülen (`hover`) zemin alanlarından etkilenir (lav, derin su, zemin alanı listesi).
   if (spec.ground && !groundBound(c)) return false;
@@ -157,6 +160,9 @@ export function affects(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Com
   if (zoneSpellImmune(state, z, c)) return false;
   return true;
 }
+
+/** Buzla kaplı zemin (yüzey ya da Sleet Storm). */
+const buzMu = (z: SpellZone): 'ice' | undefined => (z.surface === 'ice' || z.spellId === 'sleet-storm' ? 'ice' : undefined);
 
 /** Aynı büyünün üst üste binen alanlarından yalnızca en yüksek DC'li olanı (kimlik sırasıyla eşitlik bozulur). */
 function strongestPerSpell(zones: SpellZone[]): SpellZone[] {
@@ -231,10 +237,15 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   }
   const expr = zoneDamage(z, spec);
   const dtype = z.damageType ?? spec.damageType;
+  const buyuAlani = spells.some((x) => x.id === z.spellId);
+  const gelen0 = profileIn(state, victim, buyuAlani, state.combatants[z.casterId]);
+  // METIN-DUZELT PR F (209 eşya verisi, Kızıl Bedel): büyü alanının hasarına hedef başına ek.
+  const alanEk = buyuAlani ? alanHasar209(state.combatants[z.casterId]) : 0;
+  const gelenProfil = spec.direncYokSay ? direncsiz209(gelen0, dtype) : gelen0;
   if (!spec.save) {
     if (!expr) return events;
     const d = opts?.rolled ?? rollDice(expr, rollTag(rng, { kind: 'damage', by: z.casterId }));
-    const adj = adjustDamage(d.total, dtype, profileIn(state, victim, spells.some((x) => x.id === z.spellId), state.combatants[z.casterId]));
+    const adj = adjustDamage(d.total + alanEk, dtype, gelenProfil);
     const fx = damageEffects(victim, adj.amount, dtype ?? '', false, rng);
     events.push({ type: 'effect_tick', targetId: victim.id, effectId: z.spellId, name: z.name, damageRolls: d.rolls, appliedDamage: adj.amount,
       damageType: dtype ?? '', targetHpAfter: fx.hpAfter, effects: fx.effects, ...(matrisOn(state) ? { zoneId: z.id } : {}) });
@@ -248,11 +259,12 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
     ...(b94On(state) && spec.conditions?.length ? { against: spec.conditions } : {}) },
     rollTag(rng, { by: victim.id }));
   const d = expr ? opts?.rolled ?? rollDice(expr, rollTag(rng, { kind: 'damage', by: z.casterId })) : { rolls: [] as number[], total: 0 };
-  const amount = expr ? saveDamage(victim, ability, save.success, d.total, !!spec.half) : 0;
-  const adj = amount > 0 ? adjustDamage(amount, dtype, profileIn(state, victim, spells.some((x) => x.id === z.spellId), state.combatants[z.casterId])) : { amount: 0, note: null };
+  const amount = expr ? saveDamage(victim, ability, save.success, d.total + alanEk, !!spec.half) : 0;
+  const adj = amount > 0 ? adjustDamage(amount, dtype, gelenProfil) : { amount: 0, note: null };
   const fx = damageEffects(victim, adj.amount, dtype ?? '', false, rng);
   const failed = !save.success;
-  const plain = failed && !spec.hold ? (spec.conditions ?? []).filter((x) => !victim.conditions.includes(x)) : [];
+  // METIN-DUZELT PR F (209 eşya verisi): sulu kar (Sleet Storm) buzdur: buzda kaymayan düşmez (konsantrasyon kaybı sürer).
+  const plain = failed && !spec.hold ? (spec.conditions ?? []).filter((x) => !victim.conditions.includes(x) && !(x === 'Prone' && buzMu(z) && zeminYok209(victim, 'ice'))) : [];
   // Sleet Storm: başarısız save'de konsantrasyon biter (hasar save'i gibi `effects` içinde).
   const lose = failed && spec.dropConcentration && victim.concentration
     ? [{ kind: 'concentration' as const, spell: victim.concentration.spell, dc: z.dc, natural: 0, total: 0, success: false }] : [];
@@ -507,7 +519,7 @@ export function zoneMoveCost(state: BattleState, mover: Combatant): (h: Offset, 
       if (spec.windWall && ((flying && small) || gaseous)) return null;
       // Kuyruk 19: yalnızca düşmanlar için zorlu arazi (Conjure Minor Elementals).
       if (spec.difficultFor === 'enemies' && mover.side === z.side) continue;
-      if ((web && isWebZone(z)) || (ice && z.surface === 'ice') || (plant && isPlantZone(z.spellId))) continue;
+      if ((web && isWebZone(z)) || (ice && z.surface === 'ice') || (plant && isPlantZone(z.spellId)) || zeminYok209(mover, z.surface, z.spellId, buzMu(z))) continue;
       if (spec.difficult && grounded) cost = Math.max(cost, spec.difficult);
       // Kuyruk A6 (Gust of Wind): hatta büyücüye (başlangıç yerinden) yaklaşan adım iki kat.
       const src = spec.costToward ? state.combatants[z.casterId]?.pos : undefined;

@@ -54,7 +54,8 @@ describe('KATALOG-1 E: tüketilebilirler', () => {
     const kul = TK.filter((x) => x.use).map((x) => x.id);
     expect(kul).toEqual(['hoarfrost-coating', 'ironhide-armour-potion', 'spellward-armour-potion', 'nimble-tumble-potion', 'stoneskin-draught', 'strong-will-draught', 'emerald-tea-brew']);
     // METIN-DUZELT PR D: üç iksirin eksik parçası 205'te geldi.
-    const TAMAM = ['ironhide-armour-potion', 'spellward-armour-potion', 'strong-will-draught'];
+    // PR F: ötekilerin eksiği 209'de; Çevik Takla İksiri kısmi kaldı.
+    const TAMAM = ['ironhide-armour-potion', 'spellward-armour-potion', 'strong-will-draught', 'hoarfrost-coating', 'stoneskin-draught', 'emerald-tea-brew'];
     for (const x of TK) for (const f of x.katalog.ozellikler) {
       if (x.use) expect(f.durum, x.id).toBe(TAMAM.includes(x.id) ? 'calisir' : 'kismi');
       else expect(['calisir', 'kismi'], x.id).toContain(f.durum);

@@ -55,7 +55,8 @@
      },
      {
       "enAz": 10,
-      "zar": "2d6"
+      "zar": "2d6",
+      "direncYokSay": true
      }
     ],
     "parcalaninca": {

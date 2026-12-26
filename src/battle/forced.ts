@@ -270,9 +270,9 @@ export function forcedMoveEvents(state: BattleState, targetId: string, out: Extr
  * Bir noktadan uzağa itme (Thunderwave 10 ft gibi): her 5 ft'te hedefin, çıkış noktasından en
  * uzak komşusuna (eşitse eksen sırasıyla ilki); engelde durur.
  */
-export function pushAwayEvents(state: BattleState, origin: Offset, targetId: string, feet: number, by: string, rng: Rng): BattleEvent[] {
+export function pushAwayEvents(state: BattleState, origin: Offset, targetId: string, feet: number, by: string, rng: Rng, /** Ses dalgası mı. */ ses = false): BattleEvent[] {
   // Kuyruk K53: tek zorla hareket girişi (`motion.ts` `forcedMove`, itme kipi); sürüm 24+ çarpma kuralı orada.
-  return forcedMove(state, targetId, 'push', feet, by, rng, { origin });
+  return forcedMove(state, targetId, 'push', feet, by, rng, { origin, ...(ses ? { ses } : {}) });
 }
 
 /** Görev ITME-DUVAR (178+): yakalama ve itme, yakın dövüş saldırısı gibi, arada engel ya da büyü duvarı varken yapılamaz (duvarın adı). */
