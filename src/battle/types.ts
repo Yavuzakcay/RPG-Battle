@@ -1727,7 +1727,7 @@ export interface Goal {
 export type GoalFailKind = 'rounds' | 'civilians' | 'object' | 'down' | 'alarm';
 export interface GoalFail { kind: GoalFailKind; rounds?: number; needed?: number; objectId?: string; ids?: string[] }
 export type GoalStatus = 'open' | 'done' | 'failed';
-export interface Goals { mode: 'all' | 'any'; list: Goal[]; fail?: GoalFail[]; /** Kilitlenen sonuçlar (`goal_changed`). */ status?: Record<string, GoalStatus> }
+export interface Goals { mode: 'all' | 'any'; list: Goal[]; fail?: GoalFail[]; /** Kilitlenen sonuçlar (`goal_changed`). */ status?: Record<string, GoalStatus>; /** Görev AKIN-20: adı olan görev (yalnız gösterim; motor okumaz). */ ad?: { tr: string; en: string } }
 /** Görev S2: nesne kullanımı (kapı aç/kapa/kilit aç, masayı devir, mangalı bitişik altıgene dök). */
 export type ObjectAction = 'open' | 'close' | 'unlock' | 'tip' | 'knock' | 'take' | 'pull'
   /** Kuyruk P12 (sürüm 43): taşınan büyü kitabını kendi altıgenine bırak. */

@@ -6,18 +6,20 @@ import { akinKomut } from '../app/akinKosu';
 import { dereceYaz, malekDereceYaz } from '../app/akinDerece';
 import { saveAkin, type AkinKayit } from '../app/akinSave';
 import { setLang, t } from '../i18n';
-import { AKIN_BIYOMLAR } from '../journey/akinTablo';
+import { AKINLAR, AKIN_BIYOMLAR, oynananSavaslar, temaAdi, yenilmezMi, type AkinTanimi } from '../journey/akinTablo';
 import { seededRng } from '../rules/dice';
 import type { SavedCharacter } from '../rules/builder';
 import type { JourneyCommand } from '../journey/types';
+import { setVarsayilanIzgara } from '../map/maps';
 import { partyAt } from '../sim/balance';
 import { AkinScreen } from './AkinScreen';
+import { AkinKarti, savasGorevi, yaratik } from './akin/AkinKarti';
 import { demoCharacters } from './fixtures';
 import { Home } from './Screens';
 
 const KADRO: SavedCharacter[] = partyAt(9, 'a2-klasik').map((sheet, i) => ({ ...(demoCharacters()[0] as SavedCharacter), id: `kar${i + 1}`, sheet }));
-beforeEach(() => { const m = new Map<string, string>(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); setLang('tr'); });
-afterEach(() => { setLang('tr'); vi.unstubAllGlobals(); });
+beforeEach(() => { const m = new Map<string, string>(); vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); setLang('tr'); setVarsayilanIzgara(2); });
+afterEach(() => { setLang('tr'); setVarsayilanIzgara(1); vi.unstubAllGlobals(); });
 
 const menu = () => renderToStaticMarkup(<Home onPlayer={() => {}} onGm={() => {}} onAkin={() => {}} />);
 const ekran = (list = KADRO) => renderToStaticMarkup(<AkinScreen characters={list} onBack={() => {}} onBattle={() => {}} onUpdateCharacters={() => {}} />).replaceAll('&#x27;', "'");
@@ -80,6 +82,42 @@ describe('Akın ekranı', () => {
     expect(h).toContain(t().akin.mixedNote);
     setLang('en');
     expect([kart('yeralti', ekran()), kart('karisik', ekran())].map((x) => /<strong>(.*?)</.exec(x)?.[1])).toEqual(['Underground', 'Mixed']);
+  });
+  it('akın kartı: ad, tema, final, savaş sayısı, görev, derece, "Neredeyse yenilmez"; EN', () => {
+    const kart = (a: AkinTanimi, derece = 0) => renderToStaticMarkup(<AkinKarti akin={a} secili={false} derece={derece} onPick={() => {}} />).replaceAll('&#x27;', "'");
+    for (const dil of ['tr', 'en'] as const) {
+      setLang(dil);
+      for (const a of AKINLAR) {
+        const h = kart(a, 2), E = `${dil} ${a.biyom} ${a.bant} ${a.zorluk}`;
+        expect(h, E).toContain(a.ad[dil]);
+        expect(temaAdi(a, dil), E).not.toBe('');
+        expect(h, E).toContain(temaAdi(a, dil));
+        expect(h, E).toContain(t().akin.battles(oynananSavaslar(a).length));
+        expect(h, E).toContain(t().akin.best(`2/${oynananSavaslar(a).length}`));
+        expect(h.includes(t().akin.deadly), E).toBe(yenilmezMi(a));
+        for (const id of a.final) expect(yaratik(id), E).toEqual({ ad: expect.stringMatching(/\S/), avatar: expect.anything() });
+        const gorevli = oynananSavaslar(a).filter((s) => s.gorev);
+        expect(gorevli.every((s) => savasGorevi(s) !== ''), E).toBe(true);
+        expect((h.match(dil === 'tr' ? /\d\. savaş: / : /Battle \d: /g)?.length ?? 0) > 0, E).toBe(gorevli.length > 0);
+      }
+    }
+  });
+  it('görev: savaş arasında sonucu ve ödül etkisi, koşu sonunda liste', () => {
+    let k = kosu([], KADRO, 5, 'col');
+    const i = k.state.route.stops.findIndex((x) => x.gorev);
+    for (let n = 0; n < i; n++) for (const c of ilerle(2)) { const r = akinKomut(k, c(k), seededRng(3)); if (!r.ok) throw new Error(r.error); k = r.kayit; }
+    saveAkin(k);
+    expect(ekran()).toContain(t().akin.missionNote);
+    for (const [hal, baslik] of [['tamam', 'done'], ['yapilmadi', 'notDone'], ['basarisiz', 'failed']] as const) {
+      const cmd = { ...kazan()(k), gorev: hal } as JourneyCommand;
+      const r = akinKomut(k, cmd, seededRng(3)); if (!r.ok) throw new Error(r.error);
+      saveAkin(r.kayit);
+      const h = ekran();
+      expect(h).toContain(t().goals.mission[baslik]);
+      expect(h).toContain(t().goals.mission.reward[hal]);
+      expect(h.includes(t().akin.passed(i + 1))).toBe(hal === 'basarisiz');
+      expect(h.includes('data-testid="akin-odul-esya"')).toBe(hal !== 'basarisiz');
+    }
   });
   it('koşu başlığında ve sonuçta biyomun adı; biyomsuz koşu Karışık', () => {
     const baslik = () => /<h1>.*?<\/h1>/.exec(ekran())?.[0];

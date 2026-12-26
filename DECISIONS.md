@@ -16,6 +16,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kalan güçler:** 87 güç ve bu iki parça tek tabloda (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu; METIN-DENETIM-3'ün yerine geçer, yeniden sayım yok). Öneriler kullanıcının kararını bekliyor, hiçbirine başlanmadı.
 - **Denge ölçülmedi:** Hex (Boşluk Kırığı) artık Shove ile de itilmiyor.
 - Testler `src/battle/itmeKoruma206.test.ts`, regresyon `src/sim/itmeKoruma206Regresyon.test.ts` (koruması olan yaratık yoksa 206 = 205; dört harita, 5 ft ve 3 ft).
+## AKIN-20 PR 2: Akın ekranı ve savaşta görev (2026-12-26; yalnız arayüz; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kurulum:** "Nerede?" → seviye bandı → dört zorluk kartı. Kartta ad, tema, final bossu ve çizimi, savaş sayısı, görevler (kaçıncı savaşta olduğuyla), bu cihazdaki en iyi derece. Biyoma dokununca ekran kartlara iner.
+- **Seviye bandı** partinin seviyesiyle seçili gelir, dokunulursa seçilen kalır. Bandın dışındaki parti oynayabilir; uyarı düşmanların bandın hangi ucuna göre geldiğini yazar.
+- **Uzunluk seçimi** biyomlu akınlarda yok. Karışık koşu ve Malek Koşusu aynı kaldığı için Karışık'ta duruyor.
+- **☠** kartta "Neredeyse yenilmez". Tema adları iki dilde tabloda (`temalar`); belge de oradan okur.
+- **Savaşta görev:** şeritte görevin adı, ilerlemesi (kaçıncı tur, kalan masum) ve kaybettiren koşul. Taşınacak eşya kırılırsa "artık yapılamaz; düşmanları yenersen savaş yine kazanılır". Ad savaş durumunda `Goals.ad`: motor okumaz, bu alanı olmayan eski yarım savaş eski şeritle açılır.
+- **Sonuç** üç yerde: savaşın sonuç kartı, savaş arası ve koşu sonu. Tamamlandı: ödüllere bir eşya daha. Tamamlanmadı: savaşın ödülü duruyor. Başarısız: ödül yok, akın sürer.
+- **Görev başarısız ama parti ayaktaysa** "Düşmanlar kazandı" yazmaz, bozgun videosu ve efekti oynamaz; başlık "Görev başarısız, parti ayakta", savaş "geçildi" sayılır.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,16 / 500 kB, bu PR büyütmedi), `check:harita`; Akın uçtan uca 360 px telefonda ve masaüstünde (iki görev savaş ekranında gerçekten bitirildi, EN kartlar). `check:ses` atlandı (ilgisiz).
 
 ## METIN-DUZELT PR D: Ray of Sickness, üç boss eşyasının yükü, kalan eşya güçleri, 4. grubun kapanışı (2026-12-26; kural sürümü 205, kayıt sürümü aynı)
 

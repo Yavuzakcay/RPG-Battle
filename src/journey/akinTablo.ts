@@ -24,6 +24,8 @@ export const AKINLAR = tablo.akinlar as unknown as readonly AkinTanimi[];
 export const AKIN_BIYOMLAR = tablo.biyomlar as readonly { id: string; kapak: string }[];
 /** Bantların seviye aralıkları (sıra: bant 1–5). */
 export const AKIN_BANTLAR = tablo.bantlar as unknown as readonly (readonly [number, number])[];
+/** Temaların ekrandaki adı. */
+export const temaAdi = (a: AkinTanimi, dil: 'tr' | 'en'): string => (tablo.temalar as Record<string, { tr: string; en: string }>)[a.tema]?.[dil] ?? '';
 const ACIK = tablo.acik as Record<string, boolean>;
 
 export const akinBul = (biyom: string, bant: number, zorluk: TabloZorluk): AkinTanimi | undefined => AKINLAR.find((a) => a.biyom === biyom && a.bant === bant && a.zorluk === zorluk);
