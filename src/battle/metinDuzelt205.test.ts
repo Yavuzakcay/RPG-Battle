@@ -156,12 +156,19 @@ describe('adıyla istenen eşya güçleri', () => {
     expect(iki((v) => sandalet(v))).toEqual([[[], false], [['bludgeoning:1'], true]]);
     expect(sandalet(V, { armorName: 'Leather Armor' })).toEqual([[], false]);
     expect(sandalet(V, { shield: true })).toEqual([[], false]);
-    const asa = (surum: number, armorName: string) => {
-      const r = esyaSahnesi('unbound-balance-staff', { cls: 'fighter', level: 2, silah: 'Quarterstaff', sheet: { armorName } }, { surum });
+    const asa = (surum: number, armorName: string, giyilen: string[] = []) => {
+      const r = esyaSahnesi(['unbound-balance-staff', ...giyilen], { cls: 'fighter', level: 2, silah: 'Quarterstaff', sheet: { armorName } }, { surum });
       vur(r, 'quarterstaff');
       return r.c('A').effects?.find((e) => e.saveMod)?.saveMod?.str ?? 0;
     };
     expect(iki((v) => asa(v, 'Zırhsız'))).toEqual([0, 1]);
     expect(asa(V, 'Leather Armor')).toBe(0);
+    // KUSANMA: kuşanılan büyülü zırh da zırhtır (kâğıtta "Zırhsız" yazsa da); alt sınıfı olan karakterde de (`kusanma`: eğitimi olmasa da giymiş).
+    expect(asa(V, 'Zırhsız', ['ravenwing-leather'])).toBe(0);
+    for (const level of [2, 5]) {
+      const r = esyaSahnesi(['windstep-sandals', 'ravenwing-leather'], { cls: 'monk', level, scores: { wis: 16 }, sheet: { armorName: 'Zırhsız', kusanma: 1, ...(level > 2 ? { subclassId: 'warrior-of-the-open-hand' } : {}) } }, { surum: V });
+      expect(r.c('A').paket?.zirhsiz, String(level)).toBeUndefined();
+      expect(hasarlar(vur(r, 'unarmed-strike'), /Bilge Adım/)).toEqual([]);
+    }
   });
 });

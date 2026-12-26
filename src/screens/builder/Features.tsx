@@ -37,7 +37,7 @@ export function InvocationPicker(props: { classId: string; level: number; invoca
   const ids = chosen.map((x) => parseInvocation(x)[0]);
   const full = chosen.length >= slots.count;
   const pactBlade = invocationKit(props.classId, props.level, chosen).pactWeapon;
-  const melee = props.weapons.filter((n) => !weapons.find((w) => w.name === n)?.ranged);
+  const melee = props.weapons;
   return (
     <Fold title={t().builder.wiz.invocationFold(slots.count, chosen.length)} open={chosen.length < slots.count} className="invocation-fold">
     <div className="metamagic-pick invocation-pick">

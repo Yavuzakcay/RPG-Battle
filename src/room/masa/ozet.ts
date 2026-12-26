@@ -5,6 +5,7 @@
  * `CharacterStatus`, karakter ekranının türetmesiyle), savaş sürerken karakterin savaşçısı (`ownerId` = karakter kimliği,
  * `applyBattleResult` ile aynı eşleme).
  */
+import { kusanilanlar } from '../../rules/kusanma';
 import type { SavedCharacter } from '../../rules/builder';
 import type { CharacterSheet } from '../../rules/stats';
 import { deriveStats } from '../../rules/stats';
@@ -78,7 +79,9 @@ export function ozetSatiri(ch: SavedCharacter, sahip: OzetSatiri['sahip'], state
   const sheet = ch.sheet;
   const d = deriveStats(sheet);
   const st = currentStatus(sheet, ch.status);
-  const esya = { zirh: sheet.armorName, kalkan: !!sheet.shield, silahlar: (sheet.weapons ?? []).map((w) => w.name), esyalar: [...(sheet.itemNames ?? [])] };
+  // Görev KUSANMA: giyilen büyülü zırh ve silah kendi adıyla.
+  const k = kusanilanlar(sheet);
+  const esya = { zirh: k.armor, kalkan: k.shield, silahlar: k.weapons, esyalar: k.items };
   const resMax = st.resourceMax ?? st.resources;
   const slotMax = st.slotMax ?? d.spellSlots;
   const c = karakterSavascisi(state, ch.id);

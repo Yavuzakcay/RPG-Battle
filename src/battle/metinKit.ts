@@ -10,6 +10,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { execute } from './commands';
 import { combatantFromMonster, combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
 import { mk } from './fixtures';
+import { satirlar } from './silahTestKit';
 import type { Offset } from '../rules/hex';
 import { FRESH_ECONOMY, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command } from './types';
 
@@ -75,8 +76,8 @@ export function esyaSahnesi(esya: string | string[], k: Kahraman, x: Kur): Sahne
     { ...x, place: { A: o(3, 3), B: o(4, 3), C: o(2, 3), D: o(5, 4), ...x.place } }, 9, 15);
 }
 
-/** A'nın saldırı seçeneği (silah kimliğiyle). */
-export const opsiyon = (r: Sahne, wid: string, menzilli?: boolean): AttackOption => r.c('A').weaponOptions.find((q) => q.weaponId === wid && (menzilli === undefined || q.ranged === menzilli)) as AttackOption;
+/** A'nın saldırı seçeneği (taban silah kimliğiyle; KUSANMA'dan beri o tabandan büyülü silahın kendi satırı). */
+export const opsiyon = (r: Sahne, wid: string, menzilli?: boolean): AttackOption => satirlar(r.c('A').weaponOptions, wid).find((q) => menzilli === undefined || q.ranged === menzilli) as AttackOption;
 export const vur = (r: Sahne, wid: string, z: Zarlar = {}, hedef = 'B', menzilli?: boolean): Sonuc => r.yap({ type: 'attack', actorId: 'A', targetId: hedef, option: opsiyon(r, wid, menzilli) }, zar(z));
 /** Eşya gücünün düğmesi (`<eşya>/<güç>`; `tetik` birden çok düğme varsa). */
 export const guc = (r: Sahne, key: string, x: { hedef?: string | null; to?: { col: number; row: number }; tetik?: string; z?: Zarlar } = {}): Sonuc => {

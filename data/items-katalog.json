@@ -13222,8 +13222,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 14 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13286,8 +13286,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13368,8 +13368,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Ay Koruması",
@@ -13470,8 +13470,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13631,8 +13631,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13674,8 +13674,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13761,8 +13761,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13816,8 +13816,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -13940,8 +13940,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 11 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Leather Armor giyilmeli (taban 11 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Leather Armor ile giyilir."
+      "not": "taban Leather Armor (11 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Paylaşılan Moral",
@@ -14030,8 +14030,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14074,8 +14074,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 16'dır ve standart orta zırhların aksine DEX değiştiricinin tamamı AC'ye eklenir; Stealth dezavantajı vermez.",
       "durum": "kismi",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok); orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir ve AC'ye DEX'ten en çok +2 eklenir."
+      "not": "taban Breastplate (14 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
+      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14117,8 +14117,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 16 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir."
+      "not": "taban Breastplate (14 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Breastplate kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14241,8 +14241,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (maks. +2); Stealth kontrollerinde dezavantaj verir.",
       "durum": "calisir",
-      "not": "Half Plate Armor giyilmeli (taban 15 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Half Plate Armor ile giyilir."
+      "not": "taban Half Plate Armor (15 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14341,8 +14341,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 16 + DEX (maks. +2); Stealth kontrollerinde dezavantaj verir.",
       "durum": "calisir",
-      "not": "Half Plate Armor giyilmeli (taban 15 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Half Plate Armor ile giyilir."
+      "not": "taban Half Plate Armor (15 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14396,8 +14396,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15'tir; standart orta zırhlardaki +2 DEX sınırı yerine DEX değiştiricinin tamamı AC'ye eklenir ve Stealth dezavantajı vermez.",
       "durum": "kismi",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok); orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir ve AC'ye DEX'ten en çok +2 eklenir."
+      "not": "taban Breastplate (14 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
+      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14439,8 +14439,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir."
+      "not": "taban Breastplate (14 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Breastplate kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14513,8 +14513,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 14 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir."
+      "not": "taban Breastplate (14 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Breastplate kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14633,8 +14633,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (maks. +2); Stealth kontrollerinde dezavantaj verir.",
       "durum": "calisir",
-      "not": "Half Plate Armor giyilmeli (taban 15 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Half Plate Armor ile giyilir."
+      "not": "taban Half Plate Armor (15 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14695,8 +14695,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 14 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Breastplate giyilmeli (taban 14 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Breastplate ile giyilir."
+      "not": "taban Breastplate (14 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Breastplate kuralları geçerlidir."
      },
      {
       "ad": "Kamaştıran Hare",
@@ -14765,8 +14765,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Chain Shirt giyilmeli (taban 13 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Chain Shirt ile giyilir."
+      "not": "taban Chain Shirt (13 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Chain Shirt kuralları geçerlidir."
      },
      {
       "ad": "Kaygan Şifa",
@@ -14827,8 +14827,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX (maks. +2); Stealth dezavantajı vermez.",
       "durum": "calisir",
-      "not": "Chain Shirt giyilmeli (taban 13 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Chain Shirt ile giyilir."
+      "not": "taban Chain Shirt (13 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Chain Shirt kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14892,16 +14892,14 @@
     "yuva": "ağır",
     "fiyatGp": 28000,
     "taban": "Plate Armor",
-    "tabanFarki": "STR şartı ve eğitimsiz giyme muafiyeti yok",
     "bonus": "AC: 20 (Sabit)",
     "ozet": "Büyüyle hafifletilmiş cehennem çeliği tam plaka: zırh eğitimi olmadan da her sınıfça giyilebilir, ateş direnci ve hasar azaltma verir, kısa süreli uçuş sağlar.",
     "ozellikler": [
      {
       "ad": "Zırh",
       "metin": "Sabit 20 AC sağlar; Stealth dezavantajı verir ancak ağır zırh eğitimi ve STR şartı aramaz (büyücüler ceza almadan giyip büyü yapabilir).",
-      "durum": "kismi",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok); STR şartı ve eğitimsiz giyme muafiyeti yok",
-      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir: ağır zırh eğitimi ve STR 15 gerekir."
+      "durum": "calisir",
+      "not": "taban Plate Armor (18 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; STR şartı ve eğitim muafiyeti 204+ (data/kusanma.json `muaf`)"
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14995,8 +14993,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15067,8 +15065,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15157,8 +15155,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15280,8 +15278,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15317,8 +15315,8 @@
       "ad": "Zırh",
       "metin": "Sabit 18 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15446,8 +15444,8 @@
       "ad": "Zırh",
       "metin": "Sabit 18 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15493,8 +15491,8 @@
       "ad": "Zırh",
       "metin": "Sabit 18 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15547,8 +15545,8 @@
       "ad": "Zırh",
       "metin": "Sabit 17 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Splint Armor giyilmeli (taban 17 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Splint Armor ile giyilir."
+      "not": "taban Splint Armor (17 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Splint Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -15644,8 +15642,8 @@
       "ad": "Zırh",
       "metin": "Sabit 16 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Chain Mail giyilmeli (taban 16 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Chain Mail ile giyilir."
+      "not": "taban Chain Mail (16 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Chain Mail kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -16477,8 +16475,7 @@
       "ad": "Kalkan",
       "metin": "Toplam +3 AC sağlar (temel +2 kalkan +1 büyülü).",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +1 (K8; metin \"Toplam +3 AC\")",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "204+ kendi başına kalkandır (KUSANMA); kalkanın kendi +2'si + sihirli +1 (K8; metin \"Toplam +3 AC\")"
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -16572,8 +16569,7 @@
       "ad": "Kalkan",
       "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı.",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "204+ kendi başına kalkandır (KUSANMA)."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -16666,8 +16662,7 @@
       "ad": "Kalkan",
       "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı.",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "204+ kendi başına kalkandır (KUSANMA)."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -16762,8 +16757,7 @@
       "ad": "Kalkan",
       "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
       "durum": "calisir",
-      "not": "Shield taşınmalı.",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "204+ kendi başına kalkandır (KUSANMA)."
      },
      {
       "ad": "Kalkan ek etkisi",
@@ -17172,8 +17166,7 @@
       "ad": "Kalkan",
       "metin": "Toplam +3 AC sağlar.",
       "durum": "calisir",
-      "not": "Shield taşınmalı; kalkanın kendi +2'si + sihirli +1 (K8; metin \"Toplam +3 AC\")",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "204+ kendi başına kalkandır (KUSANMA); kalkanın kendi +2'si + sihirli +1 (K8; metin \"Toplam +3 AC\")"
      },
      {
       "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
@@ -17685,8 +17678,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Atlayış Kesimi",
@@ -17755,8 +17748,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (maks. +2); Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Half Plate Armor giyilmeli (taban 15 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Half Plate Armor ile giyilir."
+      "not": "taban Half Plate Armor (15 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Dikenli Temas",
@@ -17838,8 +17831,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 13 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -17909,8 +17902,8 @@
       "ad": "Zırh",
       "metin": "Sabit 18 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Kızıl Bedel",
@@ -17990,8 +17983,8 @@
       "ad": "Zırh",
       "metin": "Sabit 18 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -18130,8 +18123,8 @@
       "ad": "Zırh",
       "metin": "Sabit 20 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +2); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -18216,8 +18209,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 12 + DEX değiştiricisidir.",
       "durum": "calisir",
-      "not": "Studded Leather Armor giyilmeli (taban 12 + sihirli +0); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Studded Leather Armor ile giyilir."
+      "not": "taban Studded Leather Armor (12 + sihirli +0); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Studded Leather Armor kuralları geçerlidir."
      },
      {
       "ad": "Silah Sanatı Odağı",
@@ -18278,8 +18271,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -18370,8 +18363,8 @@
       "ad": "Zırh",
       "metin": "Sabit 19 AC sağlar; Stealth dezavantajı verir.",
       "durum": "calisir",
-      "not": "Plate Armor giyilmeli (taban 18 + sihirli +1); başka zırh giyilirse ek yine eklenir (O3b bağı yok)",
-      "oyuncuNotu": "Oyunda Plate Armor ile giyilir."
+      "not": "taban Plate Armor (18 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir",
+      "oyuncuNotu": "Oyunda Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -33558,7 +33551,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (en çok +2); Stealth kontrollerinde dezavantaj verir.",
       "durum": "calisir",
-      "oyuncuNotu": "Oyunda Half Plate Armor ile giyilir."
+      "not": "taban Half Plate Armor (15); kural sürümü 204 (KUSANMA) ile kendi başına giyilir.",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Hazır Duruş",

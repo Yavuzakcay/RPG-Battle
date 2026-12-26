@@ -13,15 +13,15 @@ export interface SwarmMote { id: string; x: number; y: number; r: number; kind: 
 const TURLER = data.turler as Record<string, MoteKind>;
 
 /** Sürünün parçacık türü (sürü değilse null): biçim/canavar kimliğinden, yoksa SRD Swarm etkisinden. */
-export function swarmKind(c: Pick<Combatant, 'monsterId' | 'shape' | 'effects'>): MoteKind | null {
+export function swarmKind(c: Pick<Combatant, 'monsterId' | 'tabanId' | 'shape' | 'effects'>): MoteKind | null {
   const id = formMonsterId(c);
   if (id && TURLER[id]) return TURLER[id] as MoteKind;
   return isSwarm(c) ? (data.varsayilan as MoteKind) : null;
 }
 
-/** Parçacık çizilecek tür: kendi çizimi olan yaratıkta (jetonu canavarın `monsters/<kimlik>` dosyası değil) yok. */
-export function moteKindOf(c: Pick<Combatant, 'monsterId' | 'shape' | 'effects' | 'avatar'>): MoteKind | null {
-  return !c.shape && c.monsterId && c.avatar?.src?.startsWith('boss/') ? null : swarmKind(c);
+/** Parçacık çizilecek tür: kendi çizimi olan yaratıkta (jetonu canavarın `monsters/<kimlik>` dosyası değil; kâğıt boss dahil) yok. */
+export function moteKindOf(c: Pick<Combatant, 'monsterId' | 'tabanId' | 'shape' | 'effects' | 'avatar'>): MoteKind | null {
+  return !c.shape && formMonsterId(c) && c.avatar?.src?.startsWith('boss/') ? null : swarmKind(c);
 }
 
 /**

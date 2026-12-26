@@ -6,7 +6,8 @@
  */
 import { resourceLabel } from './classLabel';
 import weaponData from '../../data/weapons.json';
-import { getMonster } from '../data';
+import { getMonster, items } from '../data';
+import { silahEsyasi } from '../rules/silahKimlik';
 import { getLang, t } from '../i18n';
 import { resourceDef } from '../rules/classFeatures';
 import { motorText } from './motorText';
@@ -21,6 +22,9 @@ export interface NamedOption { weaponId?: string; label: string; /** Wild Shape/
 
 export function heldItemName(id: string, options: ReadonlyArray<NamedOption> = []): string {
   const N = t().battle.held;
+  // Görev KUSANMA: büyülü silahın kendi adı (seçenek etiketi, yoksa eşya).
+  const esya = silahEsyasi(id);
+  if (esya) return options.find((o) => o.weaponId === id)?.label.replace(/ \(fırlatma.*\)$/, '') ?? items.find((i) => i.id === esya)?.name ?? N.unknown;
   const weapon = WEAPON_NAME.get(id);
   if (weapon) return weapon;
   const [prefix, rest] = id.includes(':') ? [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)] : ['', id];

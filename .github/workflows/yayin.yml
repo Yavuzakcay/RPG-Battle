@@ -95,12 +95,17 @@ jobs:
         run: npm run typecheck
 
       - name: Derleme
+        id: derleme
         env:
           # İsteğe bağlı depo değişkenleri (sır değil). VITE_ODA_URL bilerek verilmez: boş değer interneti kapatırdı,
           # varsayılan adres data/oda-sunucu.json'da.
           VITE_ODA_BILDIR: ${{ vars.VITE_ODA_BILDIR }}
           VITE_ODA_KOSULLAR: ${{ vars.VITE_ODA_KOSULLAR }}
-        run: npm run build
+        # Süre iş özetine yazılır (Görev DERLEME-HIZI); sınır yok, uzaması işi düşürmez.
+        run: |
+          bas=$SECONDS
+          npm run build
+          echo "sure=$((SECONDS - bas))" >> "$GITHUB_OUTPUT"
 
       # Açık sayfalar yayından sonra da kendi parçalarını indirebilsin; toplam 18 000 dosyayı geçmez.
       - name: Son 24 saatin eski parçaları
@@ -191,12 +196,14 @@ jobs:
           PROTOKOL: ${{ steps.karar.outputs.protokol }}
           NEDEN: ${{ steps.karar.outputs.neden }}
           DURUM: ${{ job.status }}
+          DERLEME: ${{ steps.derleme.outputs.sure }}
         run: |
           {
             echo "## Yayın ($HEDEF): ${SURUM::8} ($DURUM)"
             echo
             echo "- Aktarıcı (Worker): ${SUNUCU:-karar verilmedi} (skipped = yayınlanmadı) · ${NEDEN:-}"
             if [ "$PROTOKOL" = "true" ] && [ "$HEDEF" = "asil" ]; then echo "- ODA_PROTOKOL değişti: önce sunucu, sonra oyun yayınlandı"; fi
+            if [ -n "$DERLEME" ]; then echo "- Derleme (npm run build): $((DERLEME / 60)) dk $((DERLEME % 60)) sn"; fi
             echo "- Oyun: $SITE"
             if [ "$HEDEF" = "deneme" ]; then echo "- Asıl site değişmedi; elle yayın: Actions → Run workflow → hedef: asil"; fi
             if [ "$DURUM" != "success" ]; then

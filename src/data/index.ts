@@ -1,4 +1,5 @@
 import { setSocketImpl } from '../rules/socketHook';
+import { setKusanmaImpl } from '../rules/kusanmaHook';
 import racesJson from '../../data/races.json';
 import classesJson from '../../data/classes.json';
 import armorJson from '../../data/armor.json';
@@ -211,7 +212,9 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/mcImpl'),
     // Görev KATALOG-GUC-TAM D: mühür taşı yuva kuralı (tembel parça).
     import('../rules/sockets'),
-  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock]) => {
+    // Görev KUSANMA: büyülü silah ve zırhın kuşanılması (tembel parça).
+    import('../rules/kusanma'),
+  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock, kus]) => {
     setMcImpl(mci.MC_IMPL);
     setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, yukAdi: sock.yukAdi });
     if (classDataLoaded()) return;
@@ -248,6 +251,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     classData.srdWeapons = sw.weapons;
     classData.masteries = sw.masteries;
     classData.progression = (p.default as unknown as { classes: ClassProgression[] }).classes;
+    setKusanmaImpl({ gorunum: kus.kusanmaGorunumu, agirlik: kus.kusanmaAgirlik, tabansizlar: kus.tabansizlar as never, gecis: kus.kusanmaGecisi });
   });
   return classLoading;
 }

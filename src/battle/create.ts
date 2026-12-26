@@ -18,7 +18,11 @@ import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
-import { bindableItem, boundWeaponId } from '../rules/itemBinding';
+import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
+import { buyusuzSilah } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
+import { silahTabani } from '../rules/silahKimlik';
+import { KUSANMA_VERSION } from './kusanmaSurum';
 import { SINIF97_VERSION } from './sinif97Surum';
 import { TE99_VERSION, te99On } from './te99Surum';
 import { KANCA122_VERSION } from './kanca122Surum';
@@ -247,7 +251,10 @@ function combatantFromSheetSide(
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
 ): Combatant {
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
-  const sheet = activeSheet(defaultRuleVersion() < ESYA180_VERSION ? { ...raw, uyumEski: true as const } : raw);
+  // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
+  const v0 = defaultRuleVersion();
+  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(raw);
+  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus, uyumEski: true as const } : kus);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
   const c = withSockets(sheet, ((): Combatant => {
@@ -288,7 +295,8 @@ function combatantFromSheet0(
   // Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (eşya kancası ya da bonusu olmasa da büyülü; 123 ve
   // altı savaşta `startBattle` çıkarır).
   // Görev YAKINDA-SIFIR Tur 5: zırh/tılsım yuvasındaki Mühür Taşı silaha bağlanmaz (`slotAllowsBind`).
-  const magicW = [...new Set(activeItemNames(sheet).filter((n) => bindableItem(n) && slotAllowsBind(sheet, n)).map((n) => boundWeaponId(sheet, n)).filter((x): x is string => !!x))];
+  // Görev KUSANMA: büyüsüz Quarterstaff olarak kullanılan asa (SRD s. 204) büyülü silah sayılmaz.
+  const magicW = [...new Set(activeItemNames(sheet).filter((n) => slotAllowsBind(sheet, n) && !buyusuzSilah(n)).map((n) => esyaSilahi(sheet, n)).filter((x): x is string => !!x))];
   return magicW.length ? { ...c, buyuluSilahlar: magicW } : c;
 }
 
@@ -306,7 +314,7 @@ function combatantFromSheet0Items(
   const taslar = sheet.yuvalar && v201 ? socketPowerNames(sheet) : [];
   const ib = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
     const bn = bindNameOf(sheet, n);
-    return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
+    return slotAllowsBind(sheet, n) ? esyaSilahi(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
   // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
   // METIN-DUZELT PR D (205+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
@@ -317,12 +325,15 @@ function combatantFromSheet0Items(
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin büyü DC'si / büyü saldırısı (`buyuGucu`; beceri ekleri süren etkiyle, `passiveBody`).
   const st = defaultRuleVersion() >= YAKINDA_VERSION && ib ? itemStat136(kurBag) : null;
   const wp = st ? weaponProps136(kurBag) : [];
-  const c2w = wp.length ? { ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) } : c1;
+  // Görev KUSANMA (204+): eşyanın özellikleri ve bonusu yan eldeki seçeneğe de (eskiden yalnız ana eldekine).
+  const v204 = defaultRuleVersion() >= KUSANMA_VERSION;
+  const yanEl = <T extends Combatant>(x: T, f: (o: AttackOption) => AttackOption): T => (v204 && x.offHandOption ? { ...x, offHandOption: f(x.offHandOption) } : x);
+  const c2w = wp.length ? yanEl({ ...c1, weaponOptions: c1.weaponOptions.map((o) => withWeaponProps136(o, c1, wp)) }, (o) => withWeaponProps136(o, c1, wp)) : c1;
   // Görev BUMERANG PR 1 (147+): bumerang eşyasının bağlı silahının atış seçeneği (`bumerang` ilkeli).
   const bp = st && defaultRuleVersion() >= BUMERANG_VERSION ? bumerangProps(kurBag) : [];
   const c2b = bp.length ? { ...c2w, weaponOptions: c2w.weaponOptions.map((o) => withBumerang(o, bp)) } : c2w;
   // METIN-DUZELT PR B (201+): eşyanın bağlı silahında kartının yazdığı kalan özellikler (`Item.silahEk`).
-  const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek && bindableItem(n) ? boundWeaponId(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
+  const se = v201 ? activeItemNames(sheet).flatMap((n) => { const ek = items.find((i) => i.name === n)?.silahEk; const w = ek ? esyaSilahi(sheet, n) : undefined; return ek && w ? [{ ...ek, silah: w }] : []; }) : [];
   const c2a = se.length ? { ...c2b, weaponOptions: c2b.weaponOptions.map((o) => withSilahEk(o, se)), ...(c2b.offHandOption ? { offHandOption: withSilahEk(c2b.offHandOption, se) } : {}) } : c2b;
   // Tur 4 (`zarEtkisi.yanElDegistirici`): yan el saldırısının hasarına artı yetenek değiştiricisi (Two-Weapon Fighting yoksa).
   const c2 = st?.offhand && !featEffects(sheetFeats(sheet)).offhandModifier && c2a.offHandOption
@@ -336,7 +347,7 @@ function combatantFromSheet0Items(
   };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   // Tur 5: yuvaya takılı taşın taban etkileri yalnız tılsım yuvasında (`effectItemNames`).
-  const p = itemParts(effectItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined), defaultRuleVersion());
+  const p = itemParts(effectItemNames(sheet), opts.id, (n) => esyaSilahi(sheet, n), defaultRuleVersion());
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);
@@ -369,7 +380,7 @@ function combatantFromSheet0Items(
       const k104 = n104 > 0 ? withWeaponBonus(o, n104) : o;
       const base = JSON.stringify(alt) === JSON.stringify(old) ? old : { ...old, te99Alt: alt };
       return JSON.stringify(k104) === JSON.stringify(base.te99Alt ?? base) ? base : { ...base, k104Alt: k104 };
-    }) } : {}),
+    }), ...(v204 && c.offHandOption ? { offHandOption: withWeaponBonus(c.offHandOption, Math.max(p.looseBonus, p.boundBonus[c.offHandOption.weaponId ?? ''] ?? 0)) } : {}) } : {}),
     ...(spellDc && c.spellSaveDc !== null ? { spellSaveDc: c.spellSaveDc + spellDc } : {}),
     ...(spellAtk && c.spellAttack !== null ? { spellAttack: c.spellAttack + spellAtk } : {}),
     ...(p.addSpells.length ? {
@@ -415,7 +426,7 @@ function combatantFromSheetBase(
   const heavy = heavilyLoaded(load.level, carryRule);
   // Görev K9d: eğitimsiz zırh (SRD 5.2.1 Armor Training): STR/DEX d20 testleri (saldırı, save, kontrol) dezavantajlı, büyü
   // yok. Kalkanın cezası yalnızca AC (`deriveStats`).
-  const untrained = !armorProficient(sheet.classId, armor.find((a) => a.name === sheet.armorName)?.type, sheet.featureChoices, sheet);
+  const untrained = !sheet.zirhMuaf?.egitim && !armorProficient(sheet.classId, armor.find((a) => a.name === sheet.armorName)?.type, sheet.featureChoices, sheet);
   const standing: ActiveEffect[] = [
     ...(heavy ? [{ id: 'load:heavy', name: 'Ağır yüklü', sourceId: opts.id, attackDis: {}, saveDis: ['str', 'dex', 'con'], checkDis: ['str', 'dex', 'con'] } satisfies ActiveEffect] : []),
     ...soyEffects(sheet, opts.id),
@@ -618,11 +629,11 @@ function combatantFromSheetBase(
     regenPending: false,
     life: 'alive',
     deathSaves: { successes: 0, failures: 0 },
-    weaponOptions: [...(sheet.weapons ?? []).flatMap((w) => weaponAttackOptions(sheet, w.name, w.enchant ?? 0)), ...(unarmed ? [unarmed] : [])],
+    weaponOptions: [...(sheet.weapons ?? []).flatMap((w) => weaponAttackOptions(sheet, w.name, w.enchant ?? 0, w)), ...(unarmed ? [unarmed] : [])],
     // Yan el (Light ek saldırısı; Görev P1): Nick'li yan el silahıyla Attack eyleminin içinde.
     ...((): Partial<Combatant> => {
       const off = offHandAttackOption(sheet);
-      return off ? { offHandOption: off, ...(off.weaponId && weaponMasteryId(off.weaponId) === 'nick' && activeMasteries(sheet).has(off.weaponId) ? { nickOffhand: true } : {}) } : {};
+      return off ? { offHandOption: off, ...(off.weaponId && weaponMasteryId(silahTabani(off.weaponId)) === 'nick' && activeMasteries(sheet).has(silahTabani(off.weaponId)) ? { nickOffhand: true } : {}) } : {};
     })(),
     concentration: null,
     // Kuyruk P12: sayaç kaynağı (`depot`) durumsuz savaşçıda başlangıç değerinde (üst sınır `resourceCaps`).
@@ -1130,7 +1141,7 @@ export function startBattle(
     : { ...p, reactions: p.reactions.map((r) => (r.id === STONE_ID ? { ...r, anyDamage: true } : r)) });
   if (rules >= TE99_VERSION) participants = participants.map((p) => {
     const swap = (p.itemHits ?? []).filter((h) => h.replaceType && h.weaponId);
-    if (swap.length) p = { ...p, weaponOptions: p.weaponOptions.map((o) => { const h = swap.find((x) => x.weaponId === o.weaponId); return h ? { ...o, altDamageType: h.type } : o; }) };
+    if (swap.length) p = { ...p, weaponOptions: p.weaponOptions.map((o) => { const h = swap.find((x) => (x.bound !== undefined ? x.bound : x.weaponId) === o.weaponId); return h ? { ...o, altDamageType: h.type } : o; }) };
     const blocked = p.weaponOptions.filter((o) => o.shieldBusy);
     return blocked.length ? { ...p, weaponOptions: p.weaponOptions.filter((o) => !o.shieldBusy), shieldBlocked: blocked } : p;
   });
