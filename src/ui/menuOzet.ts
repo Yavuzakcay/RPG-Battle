@@ -137,22 +137,22 @@ export function sahne(state: BattleState, actorId: string, s: SahneSecimi = {}):
 
 // --- Zorlanmış zar ---
 
-/** Hasar/iyileştirme zarları `yuz`e zorlanır (küçük zarda kendi en yükseği); saldırı 10, kurtarma 1. */
-function zar(yuz: number, tepki: boolean, istek: DiceRequest[]): Rng {
+/** Hasar/iyileştirme zarları `yuz`e zorlanır (küçük zarda kendi en yükseği); saldırı 10, kurtarma 1 (`kurtarir`: 20). */
+function zar(yuz: number, tepki: boolean, istek: DiceRequest[], kurtarir = false): Rng {
   const rng = (() => 0.5) as Rng & { durumsuz?: true; dice?: (r: DiceRequest) => number[]; react?: ReactHook };
   rng.durumsuz = true;
   rng.dice = (r) => {
     const sabit = r.kind === 'damage' || r.kind === 'heal' ? null
-      : r.sides === 20 ? (r.kind === 'save' ? 1 : 10) : r.sides === 100 || r.kind === 'percent' ? 50 : null;
+      : r.sides === 20 ? (r.kind === 'save' ? (kurtarir ? 20 : 1) : 10) : r.sides === 100 || r.kind === 'percent' ? 50 : null;
     if (sabit === null) istek.push(r);
     return Array.from({ length: r.count }, () => sabit ?? Math.min(yuz, r.sides));
   };
   rng.react = (req) => (req.trigger === 'choice' || tepki ? req.suggested : null);
   return rng;
 }
-const kos = (st: BattleState, cmd: Command, yuz: number, tepki = false, istek: DiceRequest[] = []): { state: BattleState; events: BattleEvent[] } | null => {
+const kos = (st: BattleState, cmd: Command, yuz: number, tepki = false, istek: DiceRequest[] = [], kurtarir = false): { state: BattleState; events: BattleEvent[] } | null => {
   try {
-    const r = execute(st, cmd, contextFor(st, 'actorId' in cmd ? cmd.actorId : ''), zar(yuz, tepki, istek));
+    const r = execute(st, cmd, contextFor(st, 'actorId' in cmd ? cmd.actorId : ''), zar(yuz, tepki, istek, kurtarir));
     return r.ok ? r : null;
   } catch { return null; }
 };
@@ -296,6 +296,23 @@ function ozet(k: Kosu, kosullu: Parca[] = [], birKez: Parca[] = [], herTur = fal
   };
 }
 
+/** Özetin çıktığı sahne ve komut (açıklama kartı aynı komutu yeniden dener: eylem bedeli, tutan kurtarma). */
+export interface Deneme { st: BattleState; cmd: Command; kime: string; herTur?: true }
+const denemeler = new WeakMap<MenuOzet, Deneme>();
+const denemeli = (o: MenuOzet, st: BattleState, cmd: Command, kime: string): MenuOzet => { denemeler.set(o, { st, cmd, kime, ...(o.herTur ? { herTur: true as const } : {}) }); return o; };
+export const denemeOf = (o: MenuOzet | null): Deneme | undefined => (o ? denemeler.get(o) : undefined);
+/** Denemeyi en yüksek zarla koşar (her tur vuran etkide iki tur sonu da); `kurtarir`: kukla kurtarmasını tutturur. */
+export function denemeKos(d: Deneme, kurtarir = false): { state: BattleState; events: BattleEvent[] } | null {
+  const k = d.st.combatants[d.kime] as Combatant;
+  const st = kurtarir ? { ...d.st, combatants: { ...d.st.combatants, [d.kime]: { ...k, saves: { str: 60, dex: 60, con: 60, int: 60, wis: 60, cha: 60 } } } } : d.st;
+  const actorId = 'actorId' in d.cmd ? d.cmd.actorId : '';
+  const r = kos(d.herTur ? { ...st, order: [actorId, d.kime], turnIndex: 0 } : st, d.cmd, YUZ, false, [], kurtarir);
+  if (!r || !d.herTur) return r;
+  let son = r;
+  for (const id of [actorId, d.kime]) { const n = kos(son.state, { type: 'end_turn', actorId: id }, YUZ, false, [], kurtarir); if (n) son = { state: n.state, events: [...son.events, ...n.events] }; }
+  return son;
+}
+
 /** Aynı turda bir daha: ekonomi tazelenir, "bu tur kullanıldı" kayıtları kalır. */
 const birDaha = (st: BattleState, id: string): BattleState => ({ ...st, combatants: { ...st.combatants, [id]: { ...(st.combatants[id] as Combatant), economy: { ...FRESH_ECONOMY } } } });
 
@@ -320,7 +337,7 @@ function saldiriOlc(state: BattleState, actorId: string, cmd: Command, uzakFt?: 
     const ek = ana && ana2 ? ana2.sabit - ana.sabit : 0;
     if (ana && ek > 0) kosullu.unshift({ sayi: 0, yuz: 0, sabit: ek, tur: ana.tur, kat: 1, ort: ek, ...(ofke ? { etiket: 'Rage' } : {}) });
   }
-  return ozet(yalin, kosullu, birKez);
+  return denemeli(ozet(yalin, kosullu, birKez), st as BattleState, cmd, KUKLA);
 }
 
 /** Silahın ya da canavar saldırısının özeti (kukla: menzilli silahta 15 ft uzakta). */
@@ -350,8 +367,8 @@ function hedefsizOlc(state: BattleState, actorId: string, kimlere: Hedef[], bici
       const k = olc(s, cmd, kime);
       if (!k) continue;
       if (k.parcalar.length) {
-        if (k.okunan.isabet !== undefined && kime === KUKLA && !ek.hazirla) return saldiriOlc(state, actorId, cmd, h === 'uzak' ? 30 : undefined) ?? ozet(k);
-        return ozet(k);
+        if (k.okunan.isabet !== undefined && kime === KUKLA && !ek.hazirla) return saldiriOlc(state, actorId, cmd, h === 'uzak' ? 30 : undefined) ?? denemeli(ozet(k), s, cmd, kime);
+        return denemeli(ozet(k), s, cmd, kime);
       }
       if (ek.sonra && kime === KUKLA && h !== 'dost') {
         const sonra = olc({ ...s, order: [actorId, KUKLA], turnIndex: 0 }, cmd, kime, (r, yuz) => {
@@ -359,12 +376,12 @@ function hedefsizOlc(state: BattleState, actorId: string, kimlere: Hedef[], bici
           if (!bir || oku(bir.events, kime).ham.length) return [...r.events, ...(bir?.events ?? [])];
           return [...r.events, ...bir.events, ...(kos(bir.state, { type: 'end_turn', actorId: KUKLA }, yuz)?.events ?? [])];
         });
-        if (sonra?.parcalar.length) return ozet(sonra, [], [], true);
+        if (sonra?.parcalar.length) return denemeli(ozet(sonra, [], [], true), s, cmd, kime);
         // Sonraki turların eylemiyle vuran büyü (Produce Flame, Flame Blade, Heat Metal).
         const surdur = cmd.type === 'cast_spell' ? olc(birDaha(k.son, actorId), { type: 'spell_followup', actorId, targetId: KUKLA }, kime) : null;
-        if (surdur?.parcalar.length) return ozet(surdur, [], [], true);
+        if (surdur?.parcalar.length) return denemeli(ozet(surdur, [], [], true), s, cmd, kime);
       }
-      bos ??= ozet(k);
+      bos ??= denemeli(ozet(k), s, cmd, kime);
     }
   }
   return bos;
@@ -412,6 +429,7 @@ export function komutOzeti(state: BattleState, actorId: string, ad: string, bici
     const d = hedefsizOlc(state, actorId, ['dusman'], bicimler, ek);
     const i = hedefsizOlc(state, actorId, ['dost', 'kendi'], bicimler, ek);
     if (!d || !i) return d ?? i;
-    return { ...d, can: d.can.length ? d.can : i.can, geciciCan: d.geciciCan.length ? d.geciciCan : i.geciciCan };
+    const x = denemeOf(d) as Deneme;
+    return denemeli({ ...d, can: d.can.length ? d.can : i.can, geciciCan: d.geciciCan.length ? d.geciciCan : i.geciciCan }, x.st, x.cmd, x.kime);
   });
 }

@@ -1625,7 +1625,13 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .menu-scroll > button:disabled { opacity: 0.7; cursor: default; }
 .menu-neden { display: block; font-size: 12px; line-height: 1.3; }
 /* Görev MENU-HASAR-HAK: menü satırı iki satır: ad + menzil, altında tek satır özet (sığmayanın tamamı ipucunda). */
-.menu-scroll > .menu-satir, .bubble > .menu-satir { flex-wrap: wrap; row-gap: 2px; text-align: left; }
+.menu-kap { display: flex; align-items: stretch; gap: 4px; flex: none; }
+.menu-kap > .menu-satir { flex: 1 1 0; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; flex-wrap: wrap; row-gap: 2px; text-align: left;
+  background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer; }
+.menu-kap > .menu-satir:disabled { opacity: 0.7; cursor: default; }
+.menu-kap > .menu-satir.barred { opacity: 0.5; }
+/* PR 2: ⓘ (açıklama kartı); parmak hedefi en az 40 px, satır kapalıyken de açık. */
+.menu-kap > .menu-bilgi, .pt-body .menu-kap > .menu-bilgi { flex: none; width: 44px; min-width: 40px; min-height: 40px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: #ffd400; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 18px; line-height: 1; cursor: pointer; }
 .menu-satir > span { flex: 1 1 0; min-width: 0; }
 .menu-satir > small { flex: none; max-width: 60%; text-align: right; }
 .bubble .menu-satir > .menu-ozet { flex: 1 1 100%; max-width: 100%; text-align: left; color: #e6eef3; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1634,10 +1640,32 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .hud-hint:has(.hedef-oncesi) { left: 60px; transform: none; flex-wrap: wrap; white-space: normal; border-radius: 16px; width: max-content; max-width: min(46%, 460px); }
 .pt-body .hud-hint:has(.hedef-oncesi) { width: auto; max-width: none; }
 .hedef-oncesi { order: 9; flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.3; max-height: 40vh; overflow-y: auto; }
+.hedef-oncesi .menu-kap { align-items: center; }
+.hedef-oncesi .menu-kap > p { flex: 1 1 0; min-width: 0; }
+.hedef-oncesi button { pointer-events: auto; }
+.hedef-oncesi .daha-silah { min-height: 40px; background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; font: inherit; cursor: pointer; }
 .hedef-oncesi p { margin: 0; overflow-wrap: anywhere; flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hedef-oncesi .vurus { color: #ffd400; font-weight: 700; }
 .hedef-oncesi span { color: #d7e2ea; }
-.pt-peek .hedef-oncesi { box-sizing: border-box; width: calc(100% - 16px); padding: 6px 10px; border-radius: 12px; background: rgba(15, 20, 26, 0.88); color: #fff; font-size: 12px; max-height: 30vh; overflow: hidden; }
+.pt-peek .hedef-oncesi { box-sizing: border-box; width: calc(100% - 16px); padding: 6px 10px; border-radius: 12px; background: rgba(15, 20, 26, 0.88); color: #fff; font-size: 12px; max-height: 45vh; }
+/* PR 2: açıklama kartı (telefonda alttan tam en, masaüstünde ortada). */
+.bilgi-ortu { position: fixed; inset: 0; z-index: 64; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
+.bilgi-kart { width: min(460px, 100%); max-height: min(80vh, 100%); box-sizing: border-box; display: flex; flex-direction: column; border-radius: 14px; background: rgba(15, 20, 26, 0.98); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.bilgi-kart > header { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.bilgi-kart > header > div { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.bilgi-kart > header strong { display: block; font-size: 18px; line-height: 1.25; }
+.bilgi-kart > header small { color: #b8c6cf; font-size: 13px; }
+.bilgi-kart > header button { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 18px; cursor: pointer; }
+.bilgi-govde { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 16px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.bilgi-govde p { margin: 0 0 10px; white-space: pre-line; }
+.bilgi-govde .bilgi-neden { padding: 8px 10px; border-radius: 10px; background: rgba(255, 122, 26, 0.18); border: 1px solid #ff7a1a; font-weight: 600; }
+.bilgi-govde .bilgi-not { color: #b8c6cf; font-size: 13px; }
+.bilgi-govde dl { margin: 0 0 10px; }
+.bilgi-govde dl > div { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.bilgi-govde dt { flex: 0 0 32%; color: #b8c6cf; }
+.bilgi-govde dd { flex: 1 1 0; min-width: 0; margin: 0; }
+.bilgi-govde dd > span { display: block; }
+@media (max-width: 520px) { .bilgi-ortu { align-items: flex-end; padding: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); } }
 .cost-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: #ffd400; color: #1a1a1a; font-style: normal; font-size: 11px; font-weight: 700; line-height: 16px; vertical-align: middle; }
 .economy-extra { bottom: 38px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 16px); white-space: normal; }
 .economy-extra:empty { display: none; }
