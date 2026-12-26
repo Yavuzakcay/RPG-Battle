@@ -27,8 +27,8 @@ export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: n
   /** Görev YUZEY-GAZ-DOKU: gaz parçaları (dikişsiz saydam kesimler; kenar altıgeni seyrek, iç altıgen yogun). */
   parcalar?: { seyrek: string[]; yogun?: string[] } }
 export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry;
-  /** Görev NESNE-DURUM-BAGLA (yalnız nesne): çizilen durumlar (`<taban>-<durum>` dosyası); `eski`: artık çizilmeyen eski üslup dosyaları (yerinde, eşlemede). */
-  durumlar?: string[]; eski?: string[] }
+  /** Görev NESNE-DURUM-BAGLA (yalnız nesne): çizilen durumlar (`<taban>-<durum>` dosyası). */
+  durumlar?: string[] }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
 /** Görev YUZEY-HEX-2: `public/sprites/doku/` dosyaları (`doku/<ad>`; `npm run sprite-ice -- --doku`). */
@@ -329,8 +329,8 @@ export function mappedSpriteNames(): string[] {
   const E = esleme as unknown as { efektler?: Record<string, unknown>; efektIkonlari?: Record<string, string> };
   return [...new Set([...[...Object.values(ZONES), ...Object.values(OBJECTS), ...Object.values(EFFECTS)]
     .flatMap((e) => e.sprites.map((v) => (typeof v === 'string' ? v : v.name))),
-    // Görev NESNE-DURUM-BAGLA: nesne durum sprite'ları (her varyantın `<ad>-<durum>`'u) ve eski üslup dosyaları.
-    ...Object.values(OBJECTS).flatMap((e) => [...(e.durumlar ?? []).flatMap((d) => e.sprites.map((v) => `${(typeof v === 'string' ? v : v.name).replace(/-1$/, '')}-${d}`)), ...(e.eski ?? [])]),
+    // Görev NESNE-DURUM-BAGLA: nesne durum sprite'ları (her varyantın `<ad>-<durum>`'u).
+    ...Object.values(OBJECTS).flatMap((e) => (e.durumlar ?? []).flatMap((d) => e.sprites.map((v) => `${(typeof v === 'string' ? v : v.name).replace(/-1$/, '')}-${d}`))),
     ...Object.keys(E.efektler ?? {}), ...Object.values(E.efektIkonlari ?? {}),
     // Görev YUZEY-HEX-1: özel geçiş şeritleri (YUZEY-HEX-2: `doku/` şeritleri doku listesinde, burada değil).
     ...Object.values(SURFACE_BLEND.seritler).flatMap(stripFiles).filter((n) => !n.startsWith('doku/'))])].sort();

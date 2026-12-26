@@ -49,7 +49,7 @@ export interface A2Spec {
   conditions?: Array<Spec & { condition: string }>;
   conditionSave?: { ability: Ability; dc: number };
   /** `charge` (YAKINDA-SIFIR Tur 7, 136+): yalnız en az bu kadar ft düz hücumla vurunca (Battering Ram: Push); 135 ve altında hiç. */
-  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number; /** Ses dalgası (METIN-DUZELT PR F, 207: `sesItmez` olan kımıldamaz). */ ses?: true };
+  push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number; /** Ses dalgası (METIN-DUZELT PR F, 208: `sesItmez` olan kımıldamaz). */ ses?: true };
   effect?: EffectSpec;
   self?: EffectSpec;
   extra?: Part[];

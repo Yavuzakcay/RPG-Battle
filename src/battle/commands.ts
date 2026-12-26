@@ -127,7 +127,7 @@ import { yakindaOn } from './yakindaSurum';
 import { zihinHitReset } from './zihinCore';
 import { yukKorumaEvents } from './yukKoruma';
 import { esyaOlaylari } from './esyaOlay201';
-import { esyaOlaylari207 } from './esyaOlay207';
+import { esyaOlaylari208 } from './esyaOlay208';
 import { kendiMerkezinde } from './esya201';
 import { poolCreateEvents, poolSyncEvents } from './hpPool';
 import { executeSetupSummon, executeSummonMove, summonCleanup } from './summons';
@@ -267,8 +267,8 @@ export function execute(state: BattleState, cmd: Command, ctx: CommandContext, r
     // Görev METIN-DUZELT PR B (201+): eşya güçlerinin kartında yazan kalan parçalar ("1 tur" süresi, ek etki; `esyaOlay201.ts`).
     const esya = r0.ok && execDepth === 1 ? esyaOlaylari(state, cmd, r0.events, rng) : null;
     const r1: CommandResult = esya ? { ok: true, events: esya, state: applyEvents(state, esya) } : r0;
-    // Görev METIN-DUZELT PR F (207+): en yüksek can düşüşü, üç isabette itme, ilk büyüde biten bonus, işlemeyen etki.
-    const esya2 = r1.ok && execDepth === 1 ? esyaOlaylari207(state, cmd, r1.events, rng) : null;
+    // Görev METIN-DUZELT PR F (208+): en yüksek can düşüşü, üç isabette itme, ilk büyüde biten bonus, işlemeyen etki.
+    const esya2 = r1.ok && execDepth === 1 ? esyaOlaylari208(state, cmd, r1.events, rng) : null;
     const r: CommandResult = esya2 ? { ok: true, events: esya2, state: applyEvents(state, esya2) } : r1;
     // Görev HARIS-ESYA (180+): Use Magic Device: yük harcayan her eşya gücünde 1d6 = 6 ise yük harcanmaz.
     const korunan = r.ok && execDepth === 1 ? yukKorumaEvents(state, r.events, rng) : null;

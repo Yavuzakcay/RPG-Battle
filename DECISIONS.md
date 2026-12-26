@@ -2,10 +2,10 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
+## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 208, kayıt sürümü aynı)
 
 - **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosundaki önerilerin hepsi onaylandı, üç PR'a bölündü. F: "kartı düzelt" 24 satır ve "küçük" "oyunu düzelt" 28 satır (74 hariç). G ve H ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
-- **28 güç (207):** kaymama, Burning bağışıklığı, sonraki ilk büyüde biten odak, en yüksek canın düşmesi ve buna bağışıklık, direnç delme, silahta kalan kaplama, serbest içilen çay ve tek tek küçük parçalar. 206 ve altında başlamış savaş, kayıt ve replay aynen.
+- **28 güç (208):** kaymama, Burning bağışıklığı, sonraki ilk büyüde biten odak, en yüksek canın düşmesi ve buna bağışıklık, direnç delme, silahta kalan kaplama, serbest içilen çay ve tek tek küçük parçalar. 207 ve altında başlamış savaş, kayıt ve replay aynen.
 - **Yorumlar (kart açık değildi):**
   - *Buzda kaymaz:* haritanın buzu, buz yüzeyi ve Sleet Storm'un devirmesi. Sleet Storm konsantrasyonu yine bozabilir.
   - *AC düşüren aşındırma:* süren AC düşüşü. Slow ve tek saldırılık açıklar aşındırma sayılmaz.
@@ -20,7 +20,40 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **CLAUDE.md:** `tabanTarama` testi her PR'da koşulur.
 - **PR D'den kalan kırmızı kapandı:** `bossAtolyeRegresyon` testinde Mora ve Tarvok #306'dan beri kırmızıydı. Savaşın bütün olayları aynı; fark yalnız eşya kopyasına yazılan dinlenme bilgisiydi, test onu artık süzüyor (`yukBilgisi`).
 - **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Hex, Tarvok) DENGE.md'de.
-- Testler `src/battle/metinDuzelt207.test.ts`, `src/dungeondex/gucEn.test.ts`, regresyon `src/sim/metinDuzelt207Regresyon.test.ts` (bu eşyalar yoksa 207 = 206; dört harita 5 ft, Orman 3 ft).
+- Testler `src/battle/metinDuzelt208.test.ts`, `src/dungeondex/gucEn.test.ts`, regresyon `src/sim/metinDuzelt208Regresyon.test.ts` (bu eşyalar yoksa 208 = 207; dört harita 5 ft, Orman 3 ft).
+## KUSANMA PR 2: kuşanma arayüzü ve tek Mühür Taşı yuvası (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
+
+- **Oluşturucu:** büyülü silah, zırh ve kalkan "Silah ekle" ve "Zırhı değiştir" katlarının "Büyülü" bölümünde (arama, taban türü, nadirlik; ilk 24 kart, şu an takılabilenler önce). "Eşya ekle"de yalnız aksesuar, tüketilebilir, sihirli ve araç; zırhsız cüppeler aksesuarda, büyülü cephane tüketilebilirde. Yetkinlik süzgeci, uyum sayacı ve uyum koşulu ortak.
+- **Kuşan / Çıkar:** karakter kartında "Kuşandıkları" katı, oluşturucuda çanta satırı, Akın'da yalnız savaş arasında (yolculuk komutu `equip_item`, olay `item_equipped`).
+- **Tek yuva (kullanıcı kararı):** Mühür Taşı yuvası yalnız gerçekten giyilen gövde zırhında ve tutulan kalkanda. Büyülü zırh giyiliyorsa taban zırhınki, zırhsızken hiçbiri sayılmaz (eskiden "Zırhsız" da yuva taşıyordu). SRD'nin büyülü zırhında yuva düz zırhınki gibi kademe 1. Cüppe, Koruyucu Ejderha Mührü ve sınıf silahı yuvaları aynen.
+- **Açıkta kalan taş:** silinmez, çantaya döner ve not çıkar (eski karakterde açılışta bir kez, zırh ya da kalkan değişince ekranda). Kaltakkıran'ın kaynaşmış taşları zırhıyla kalır; sınıf silahı ailesinin taşı eskisi gibi ailesini bekler. Düz zırhtan düz zırha geçince taş yeni zırhta kalır.
+- **Eski kayıt:** 206 ve altında kurulan savaşçı iki yuvayla; kayıtlı savaş savaşçıyı içinde taşır. Hazır kâğıtlar ve sim partileri 207'de aynı.
+- **Hasar türleri** oyuncunun dilinde: kart, eşya özeti ve savaş çekmecesi (`equipmentText.ts` `hasarAdi`; canavar saldırısının SRD metni `hasarMetni`). Rapor görüntüsü depoya girmez, sohbette gösterilir (kullanıcı kuralı).
+## Kart hatası: kâğıt boss Akın ve Hazır savaş kartında kendi çizimiyle (2026-12-26; yalnız görünüm; sürümler aynı)
+
+- Kartlar kâğıt bossu (iblis, melek, Malek, Mora, Tarvok, Hex) alt sınıf jetonuyla çiziyordu; savaşta doğruydu. Boss profilinden jeton üreten tek işlev artık `src/battle/bossFazlar.ts` `bossAvatar`: savaş (`withBossProfil`) ve kart (`src/app/sheetFoe.ts` `sheetFoeAvatar`) ikisi de onu kullanır. Kâğıt düşmanı savaş dışında çizen yeni ekran `sheetFoeAvatar` kullanır, `sheetAvatar` değil.
+- Öbür ekranlarda hata yok: sonuç kartları ve sıra şeridi savaşçının jetonunu, Dungeondex aynı görsel kaydını okur; kurulum ve seçim listeleri jeton çizmez.
+- Test `src/app/kagitJeton.test.tsx`: `data/kagit-dusmanlar.json`'daki bütün kâğıtlarda kart = savaş = (varsa) Dungeondex.
+
+## HAZIR-SAVAS: Akın tablosundaki savaş tek başına (2026-12-26; yalnız kurulum; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Yer:** Game Master kurulumunda harita ile düşmanlar arasında "Kendim kurayım | Hazır savaş". Kapalı gelir; "Kendim kurayım" bugünkü akış. Odada ve odasız aynı ekran.
+- **Veri:** yeni liste yok. Tabloda her haritanın bant ve zorluk başına tek savaşı var; liste, ölçek, sığma ve görev Akın'ın kendi işlevlerinden. Kart ve görev şeridi de Akın'ınkiler; kart burada tema, düşmanlar, görev ve "Neredeyse yenilmez" yazar.
+- **Seçince** düşmanlar kurulumun sayaçlarına, görev hedef taslağına yazılır; can çarpanı kartların altında yazar. Game Master sonra düşman ekler, çıkarır, görevi kapatıp açar. Elle eklenen yeni türün canı ölçeklenmez.
+- **Parti ya da gündüz/gece değişince** dokunulmamış liste kendiliğinden yeniden ölçeklenir, dokunulmuş liste kalır. "Kendim kurayım" ve harita değişimi dokunulmamış seçimi seçimden önceki kuruluma çevirir.
+- **Harita mekanikleri** Game Master'ın kurulumundaki gibi kalır: Akın'ın on bir haritada kapattıkları (ör. ork kampının takviyesi) burada kendiliğinden kapanmaz (kullanıcı kabul etti).
+- **Savaş sonu:** ödül ve "akın sürüyor" cümlesi yok. Görev başarısızsa başlık yalnız "Görev başarısız: <ad>"; günlük de böyle yazar (Akın'da da).
+- **Tutsak Ejderha akınının kendi teması var** (kullanıcı kararı): "Tutsak Ejderha ve muhafızları" / "The Captive Dragon and its guardians". "Sfenksler" yalnız Sfenksin Sınavı'nda. Tek savaşta kart bütün akının temasını yazdığı için ejderhanın yanında "Sfenksler" okunuyordu.
+- **Tabloda olmayan görünen haritalar** (seçenek çizilmez; kullanıcı kabul etti): Kara Malek Krateri'nin sekiz haritası (Ayaz Ocağı, Şimşek Santrali, Neon Arena, Çekirdek Taht, Savaş Dökümhanesi, Saat Kulesi, Vaat Edilen Bahçe, Yaşayan Laboratuvar).
+- **360 px kurulum ekranında önceden kalan üç taşma da düzeldi:** kadro düğmeli kâğıt boss satırı, zar modu menüsü, ezilen canavar arama kutusu.
+- **Denge ölçülmedi, ayar yapılmadı.** Doğrulama: typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,18 / 500 kB), `check:harita` 187/187; uçtan uca `scripts/hazir-savas-e2e.mjs` ve Akın'ın tablo bölümü, telefon ve masaüstü. `check:ses` atlandı (ilgisiz).
+## TEMIZLIK: kullanılmayan görseller, belge görselleri ve ölü kod (2026-12-26; oyun, kural ve kayıt sürümü aynı)
+
+- **Rapor görselleri depoya girmez** (kullanıcı kararı): sohbette gösterilir. Bugüne kadarki 1030 belge görseli (387 MB) ve 24 zemin önizlemesi (`*-zemin.png`, 119 MB) silindi; aşağıdaki eski kayıtlarda geçen yolları git geçmişinden açılır. Üreten betikler ve bütün metinler (md, csv, json) yerinde.
+- **`public/`:** hiç çizilmeyen 52 dosya silindi (4 Volkan v2, 4 eski harita, 7 eski gaz, 8 duman dokusu, 2 eski varil, 11 efekt şeridi, 16 simge). Kesim tablosunda adları durur, `atla` yüzünden kesilmez (ikon sayfalarında da); ham sayfaları `assets-ham/efekt/`'te.
+- **Bekleyen:** 144 çalgı ikonu, eşyaları eklenecek.
+- **Yeni test** `src/app/kullanilmayanPublic.test.ts`: `public/`'te oyunun anmadığı görsel, ses ya da video kalırsa kırmızı (karakter jetonları ve dünya karoları hariç).
+- **Ölü kod:** `celestialEnabled` (Celestial K49'dan beri kalıcı ırk) ve yinelenen `npm run efekt-tablosu` kalktı; `buyu-efekt-tablosu` aynı.
 
 ## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
 

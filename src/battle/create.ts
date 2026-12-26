@@ -20,10 +20,10 @@ import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
-import { buyusuzSilah } from '../rules/kusanma';
+import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
-import { KUSANMA_VERSION } from './kusanmaSurum';
+import { KUSANMA_VERSION, TEK_YUVA_VERSION } from './kusanmaSurum';
 import { SINIF97_VERSION } from './sinif97Surum';
 import { TE99_VERSION, te99On } from './te99Surum';
 import { KANCA122_VERSION } from './kanca122Surum';
@@ -254,7 +254,7 @@ function combatantFromSheetSide(
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
-  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(raw);
+  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
   const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus, uyumEski: true as const } : kus);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
@@ -283,7 +283,7 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   if (!sk.effects.length && !sk.hits.length && !wh.length) return c;
   // Görev BOSS-ESYA-KANCA (113): Hükümdar Vuruşu turda bir ve kaynaşmış taşların türünden seçilir (112 ve altı: her isabet, ilk taş).
   const hits = defaultRuleVersion() >= BOSS_ESYA113_VERSION ? sk.hits.map((h) => ({ ...h, turdaBir: `hukumdar:${h.label}`, ...(h.types.length > 1 ? { secim: h.types } : {}) })) : sk.hits;
-  // METIN-DUZELT PR F (207+): 10 taşta seçilen türün direnci yok sayılır.
+  // METIN-DUZELT PR F (208+): 10 taşta seçilen türün direnci yok sayılır.
   const all = [...hits.map(({ types: _t, direncYokSay: d, ...h }) => ({ ...h, ...(d && defaultRuleVersion() >= METIN_DUZELT5_VERSION ? { direncYokSay: true as const } : {}) })), ...wh];
   return { ...c, effects: [...(c.effects ?? []), ...sk.effects.map((e) => ({ ...e, sourceId: c.id }) as unknown as ActiveEffect)],
     ...(all.length ? { itemHits: [...(c.itemHits ?? []), ...all] } : {}) };
@@ -529,6 +529,7 @@ function combatantFromSheetBase(
     // Kuyruk S2: metal zırh (Heat Metal; zırh verisinde `metal`).
     ...((armor.find((a) => a.name === sheet.armorName) as { metal?: boolean } | undefined)?.metal ? { metalArmor: true } : {}),
     ...(sheet.shield ? { shieldHeld: true } : {}),
+    ...((l) => (l.length ? { giyilen: l } : {}))(sheet.kusanmaKapali ? [] : kusanmaSatirlari(sheet).ustunde.filter((x) => x.tur !== 'silah' && x.it).map((x) => ({ id: x.id, ad: x.gorunen }))),
     // KARAR101: kalkanın AC katkısı (tak/çıkar komutu; yalnız 101+ savaşta okunur).
     ...(d.shieldAc ? { shieldAc: d.shieldAc } : {}),
     // Devil's Sight (Görev WARLOCK): 120 ft (büyülü karanlık dahil; `maprules.canSee`).

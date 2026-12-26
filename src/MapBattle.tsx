@@ -50,6 +50,8 @@ import { whirlpoolCast } from './battle/girdap';
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox } from './ui/battleLayout';
+import { EsyaIkonu } from './ui/EsyaIkonu';
+import { hasarAdi, hasarMetni } from './ui/equipmentText';
 import { groupName } from './ui/heldItemName';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
@@ -124,7 +126,7 @@ import { bosses, legendaryLeft } from './battle/boss';
 import { cagriSayaclari } from './battle/cagirma';
 import { consumablesOf } from './battle/items';
 import {
-  VIEW, allHexes, attackChoices, conveyorArrows, gmMapActions, hexCenter, hexPoints, jumpHexes, mapMarks, movableHexes, tokenCenter,
+  VIEW, allHexes, attackChoices, conveyorArrows, gmMapActions, hexCenter, hexPoints, jumpHexes, mapMarks, movableHexes, silahIkonu, tokenCenter,
   placeHexes, terrainInfo, HEX_W,
 } from './ui/mapView';
 import {
@@ -495,11 +497,13 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       <p>{D.skills}: {SKILL_IDS.filter((s) => c.skills[s] !== undefined).map((s) => `${SKILLS[s].name} ${mod(c.skills[s] as number)}`).join(' · ') || D.noSkills}
         {' '}{D.stealth(mod(skillBonus(c, 'stealth')), c.stealthDisadvantage, mod(skillBonus(c, 'perception')))}</p>
       <p>{D.saves}: {(['str', 'dex', 'con', 'int', 'wis', 'cha'] as const).map((a) => `${a.toUpperCase()} ${mod(c.saves[a])}`).join(' · ')}</p>
+      {/* Görev KUSANMA PR 2: giyilen büyülü zırh ve kalkan kendi adı ve ikonuyla. */}
+      {c.giyilen && <p className="giyilen">{c.giyilen.map((x) => <span key={x.id}><EsyaIkonu id={x.id} size={22} /> {x.ad}</span>)}</p>}
       {c.weaponOptions.length > 0 && (
-        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, o.damageType ?? '', o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
+        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{((id) => id && <EsyaIkonu id={id} size={22} />)(silahIkonu(o.weaponId))} {D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, hasarAdi(o.damageType ?? ''), o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
       )}
       {c.attacks.length > 0 && (
-        <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {a.text}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
+        <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {hasarMetni(a.text)}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
       )}
       {c.spellNames.length > 0 && <p>{D.spells(c.spellNames.join(', '))}</p>}
       {/* Görev K3: soy yetenekleri ("Drow: Faerie Fire"); oyunda olmayan ya da kısmi olanda ⓘ ipucu. */}
@@ -3620,6 +3624,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <strong>{((x) => maskHp(B.targetHead(target.name, x.hp, x.maxHp, target.ac), x))(gosterilen.combatants[target.id] ?? target)}</strong>{spell && mode !== 'attack' && <SpellComps spell={spell} silenced={castBarrierKind(state, actor as Combatant, spell) === 'silence'} />}
                 {choices.map((ch) => (
                   <div className="choice" key={ch.id}>
+                    {ch.ikon && <EsyaIkonu id={ch.ikon} size={32} />}
                     <div><span>{ch.label}</span><small>{ch.command ? ch.detail : loc(ch.detail)}</small></div>
                     <button disabled={!ch.command} onClick={() => { if (!ch.command) return; const go = () => run(withOrigin(withCunning(withSlot(withChoice(ch.command as Command), slotPick))));
                       if (ch.cross) confirmCross(`${ch.id}:${target.id}`, ch.cross, go); else go(); }}>{mode === 'spell' ? B.cast : B.hit}</button>
@@ -4282,7 +4287,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <div className="hud-banner summary">
                 <div className="summary-head">
-                  <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>
+                  {gorevKaldi(state) && !akinSavasi ? <GorevSonucu state={state} akin={false} /> : <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>}
                   <span>{B.summary.rounds(sum.rounds)}</span>
                   {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
@@ -4293,7 +4298,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
                   <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
-                <GorevSonucu state={state} akin={akinSavasi} />
+                {(akinSavasi || !gorevKaldi(state)) && <GorevSonucu state={state} akin={akinSavasi} />}
                 {!egitim && <NewDiceNotice />}
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <SavasKartlari events={session.events} state={state} />

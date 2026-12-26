@@ -149,6 +149,7 @@ export const TR_EXTRA = {
   },
   /** Görev AKIN: savaş zinciri ekranı. Ana menü satırları `home`'da. */
   akin: {
+    equipLater: 'Savaş bitince değiştirebilirsin.',
     title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
@@ -158,8 +159,8 @@ export const TR_EXTRA = {
     // AKIN-20: seviye bandı ve dört akın kartı.
     band: 'Seviye bandı', bandParty: 'partin', pickRun: 'Akını seç', finalLabel: 'Final', missions: 'Görevler', mission: (n: number, ad: string) => `${n}. savaş: ${ad}`, noMission: 'Görev yok',
     deadly: 'Neredeyse yenilmez',
-    under: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en az ${a}. seviyeye göre gelir, çok zorlanırsın.`,
-    over: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en çok ${b}. seviyeye göre gelir, kolay geçer.`,
+    under: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu bant ${a}–${b} için: düşmanlar en az ${a}. seviyeye göre gelir, çok zorlanırsın.`,
+    over: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu bant ${a}–${b} için: düşmanlar en çok ${b}. seviyeye göre gelir, kolay geçer.`,
     missionNext: (ad: string) => `Görev: ${ad}`, missionNote: 'Tamamlarsan ödül seçeneklerine bir eşya daha eklenir. Yapamasan da düşmanları yenmek savaşı kazandırır; görev başarısız olursa bu savaşın ödülü yok, akın sürer.',
     passed: (n: number) => `${n}. savaş geçildi`, resultPassed: (n: number, all: number) => `${n}/${all} savaş geçildi`, missionState: { tamam: 'tamamlandı', yapilmadi: 'tamamlanmadı', basarisiz: 'başarısız' } as Record<string, string>,
     rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
@@ -467,8 +468,13 @@ export const TR_EXTRA = {
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
-      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan',
+      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
+      equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
+      // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
+      magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
+      weaponGroups: { kilic: 'Kılıç', hancer: 'Hançer ve orak', balta: 'Balta ve sırıklı', cekic: 'Topuz ve çekiç', mizrak: 'Mızrak', asa: 'Asa', yay: 'Yay ve arbalet', diger: 'Diğer' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
+      tasDondu: (list: string, ad?: string) => `${ad ? `${ad}: y` : 'Y'}uvası giyilmediği için çantaya döndü: ${list}.`, stoneInBag: 'Mühür taşı: "Yuvalar"dan bir zırha ya da kalkana takılır',
       kusanmaCanta: (ad: string, canta: string) => `${ad}: çantada: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: ${esya} giyildi${canta ? `, çantada: ${canta}` : ''}.`,
       kusanmaKaldi: (ad: string, zirh: string, canta: string) => `${ad}: ${zirh} üstünde kaldı, çantada: ${canta}.`,
@@ -723,6 +729,12 @@ export const TR_EXTRA = {
     /** TEMIZLIK-DND C kararı: SRD 5.2.1 karşılaşma bütçesi (XP Budget per Character). */
     xpTier: (tier: string, xp: number, budget: number) => `SRD zorluğu: ${tier} (düşman XP ${xp}; partinin Yüksek bütçesi ${budget}).`,
     xpTiers: { low: 'Düşük', moderate: 'Orta', high: 'Yüksek', over: 'Yüksek bütçenin üstünde' } as Record<string, string>,
+    // Görev HAZIR-SAVAS: haritanın Akın'daki savaşı tek başına.
+    hazirSavas: {
+      title: 'Hazır savaş', own: 'Kendim kurayım', mission: 'Savaşın görevi',
+      hint: 'Bir zorluk seç: düşmanlar ve varsa görev kurulur. Aşağıda düşman ekleyip çıkarabilir, görevi kapatabilirsin.',
+      placed: 'Kuruldu; düşmanlar aşağıdaki listede.', scaled: (yuzde: number) => `Canları partine göre %${yuzde}.`,
+    },
     // Görev ODA-8b (ODA-TASARIM §11.7): hazır karşılaşma (bölge karşılaşma üreteci).
     hazir: {
       title: 'Hazır karşılaşma',
@@ -1476,6 +1488,8 @@ export const TR_EXTRA = {
     grappleEscape: (a: string, skill: string, d20: string, total: number, dc: number, ok: boolean) => `${a} kaçmaya çalıştı: ${skill} zar ${d20}, toplam ${total} / DC ${dc}: ${ok ? 'kurtuldu' : 'kurtulamadı'}.`,
   },
   battle: {
+    /** Hasar türü söz içinde: "ateş hasarı", "kesici hasar" (canavar saldırısı, çekmece). */
+    hasarSoz,
     /** Görev ILK-SAVAS: eğitim şeridi (adım başına tek cümle). */
     egitim: {
       atla: 'Atla', bitir: 'Bitir', tekrar: 'Yeniden dene', ilerleme: (n: number, top: number) => `Adım ${n}/${top}`,

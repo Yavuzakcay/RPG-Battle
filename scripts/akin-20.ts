@@ -11,7 +11,7 @@ import { getMonster, katalogMonsters, loadClassData, loadMonsters, monsters } fr
 import * as i18n from '../src/i18n';
 import tablo from '../data/akinlar.json';
 import { AKINLAR, oynananSavaslar, toplamXp, yenilmezMi, type AkinSavasi, type AkinTanimi, type TabloZorluk } from '../src/journey/akinTablo';
-import { yalnizYuzer } from '../src/app/akinBattle';
+import { yalnizYuzer } from '../src/app/durakSavasi';
 import { getMap, setVarsayilanIzgara, type MapOneri } from '../src/map/maps';
 import { seededRng } from '../src/rules/dice';
 

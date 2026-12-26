@@ -5,6 +5,9 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useGeri } from '../app/geriTusu';
+import { kusanmaTuru, tabanAdaylari } from '../rules/kusanma';
+import { KusanmaPaneli } from '../ui/KusanmaPaneli';
+import { kusanmaDegeri } from '../ui/kusanmaMetni';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
 import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, partiSeviyesi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
 import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
@@ -38,6 +41,7 @@ import { reducedMotion } from '../ui/effectsSetting';
 import { IconCrown, IconOnslaught } from '../ui/icons';
 import type { Session } from '../ui/session';
 import { AkinKarti } from './akin/AkinKarti';
+import { BantSecimi, Secim } from './akin/BantSecimi';
 import './akin.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -144,8 +148,6 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
   // Bant partinin seviyesiyle gelir; dokunulursa seçilen kalır.
   const [seciliBant, setBant] = useState<number | null>(null);
   const bant = seciliBant ?? partininki;
-  const [alt, ust] = AKIN_BANTLAR[bant - 1] as readonly [number, number];
-  const lv = partiSeviyesi(seviyeler);
   const kartlar = useRef<HTMLDivElement>(null);
   /** Biyom seçilince kartlar ekranın altında kalmasın (telefon). */
   const biyomSec = (id: string) => {
@@ -208,8 +210,7 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       {akini && (
         <div className="akin-tablolar" ref={kartlar}>
           <h2>{biyomAdi(biyom)}</h2>
-          <Secim label={A.band} value={bant} options={AKIN_BANTLAR.map(([a, b], i) => [i + 1, `${a}–${b}`])} onPick={setBant} show />
-          {party.length > 0 && bant !== partininki && <p className="akin-uyari" role="status" data-testid="akin-bant-uyari">{lv < alt ? A.under(lv, alt, ust) : A.over(lv, alt, ust)}</p>}
+          <BantSecimi bant={bant} seviyeler={seviyeler} onPick={setBant} />
           <div className="akin-kartlar" role="radiogroup" aria-label={A.pickRun}>
             {TABLO_ZORLUKLAR.map((z) => {
               const a = akinBul(biyom, bant, z);
@@ -226,17 +227,6 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
       <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece) : A.noBest}</p>
       <p className="mute">{malek ? A.malek.rules : A.rules(ayar.kisa, ayar.uzun)}{malek ? !hazir && ` ${A.malek.itemRule}` : !hazir && ` ${A.itemRule(ayar.yenilgiEnAzZafer, ayar.ekOdul ? ayar.uzunluk : 0)}`}</p>
     </section>
-  );
-}
-
-function Secim<T extends string | number | boolean>(props: { label: string; value: T; options: (readonly [T, string])[]; onPick: (v: T) => void; show?: boolean }) {
-  return (
-    <div className="akin-secim">
-      {props.show && <span className="akin-etiket">{props.label}</span>}
-      <div className="akin-seg" role="radiogroup" aria-label={props.label}>
-        {props.options.map(([v, ad]) => <button key={String(v)} type="button" role="radio" aria-checked={props.value === v} className={props.value === v ? 'on' : ''} onClick={() => props.onPick(v)}>{ad}</button>)}
-      </div>
-    </div>
   );
 }
 
@@ -353,13 +343,15 @@ function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; on
 
 /** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (İngilizcede hepsi çevriliyse), yoksa etki özeti ve açıklaması. */
 export function esyaAciklama(it: Item): string {
+  const kd = kusanmaTuru(it) ? kusanmaDegeri(it, tabanAdaylari(it).length === 1 ? tabanAdaylari(it)[0] as string : null) : '';
+  const deger = kd ? `${kd}. ` : '';
   const yazi = (it.katalog?.ozellikler ?? []).filter((o) => o.durum === 'calisir').map((o) => gucYazisi(o, getLang()));
   const guc = getLang() === 'tr' || yazi.every((g) => !g.tr) ? yazi.map((g) => g.metin).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
-  if (guc) return `${guc}${uyum}`;
+  if (guc) return `${deger}${guc}${uyum}`;
   const ozet = itemSummary(it);
   const metin = describeTr('esya', it.id);
-  return !metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`;
+  return deger + (!metin || ozet.includes(metin) ? ozet : `${ozet}. ${metin}`);
 }
 
 const Ikon = ({ id }: { id: string }) => <img className="akin-ikon" src={`${BASE}esya/kucuk/${id}.webp`} alt="" draggable={false} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />;
@@ -405,6 +397,7 @@ function Oduller(props: { j: JourneyState; oduller: JourneyPrize[]; onPick: (ind
 function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand) => AkinKayit | null }) {
   const A = t().akin;
   const { j, m } = props;
+  const [acik, setAcik] = useState(false);
   const max = fullStatus(m.sheet);
   const olu = !!m.status.dead;
   const slots = max.slots.map((n, i) => (n > 0 ? `${m.status.slots[i] ?? 0}/${n}` : '')).filter(Boolean).join(' · ');
@@ -420,6 +413,11 @@ function Uye(props: { j: JourneyState; m: JourneyMember; run: (c: JourneyCommand
         {olu && j.stopDone && diriltenler(j.party).map((d) => (
           <button key={`${d.casterId}${d.spell}`} type="button" className="akin-kucuk" data-testid="akin-dirilt" onClick={() => props.run({ type: 'revive_spell', casterId: d.casterId, memberId: m.id, spell: d.spell })}>{A.revive(d.name, d.spell, d.slot)}</button>
         ))}
+        {/* Görev KUSANMA PR 2: savaş arasında kuşan / çıkar (savaş sürerken yalnız bakılır). */}
+        <details className="akin-kusanma" data-testid="akin-kusanma" onToggle={(e: { currentTarget: { open: boolean } }) => setAcik(e.currentTarget.open)}>
+          <summary>{t().builder.wiz.gearFold}</summary>
+          {acik && <KusanmaPaneli sheet={m.sheet} kapali={j.stopDone ? null : A.equipLater} onIslem={(item, giy) => props.run({ type: 'equip_item', memberId: m.id, item, giy })} />}
+        </details>
       </div>
     </div>
   );

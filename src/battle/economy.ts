@@ -255,7 +255,7 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       // Kuyruk 43: iksir (SRD 5.2.1): bonus eylem; verisinde `action` ise eylem.
       const it = items.find((x) => x.id === cmd.itemId);
       const u = it && kullanimAt(it, ruleVersion(state));
-      // METIN-DUZELT PR F (207+, Zümrüt Çay): serbest nesne etkileşimi.
+      // METIN-DUZELT PR F (208+, Zümrüt Çay): serbest nesne etkileşimi.
       if (u && 'action' in u && u.action === 'free') return { ok: true, event: null };
       // Kuyruk 19: fırlatılan eşya (Acid, Alchemist's Fire, Holy Water, Net) Attack eyleminin bir saldırısı yerine.
       if (u?.kind === 'throw') {

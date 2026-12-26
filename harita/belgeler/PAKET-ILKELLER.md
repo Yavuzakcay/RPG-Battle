@@ -260,7 +260,7 @@ Geçici can.
 | `menzilFt` | tamsayı | hayır | `30` | Hedef menzili (ft). |
 | `yaricapFt` | tamsayı | hayır | `10` | Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde). |
 | `okul` | metin | hayır | — | 156 (`buyuYuvasi`): yalnız bu okulun (Abjuration…) slotlu büyüsünde. |
-| `tavan` | tamsayı | hayır | — | 207: geçici can birikir, en çok bu kadar olur. |
+| `tavan` | tamsayı | hayır | — | 208: geçici can birikir, en çok bu kadar olur. |
 
 Örnek:
 
@@ -664,7 +664,7 @@ Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, 
 | `kritikEnAz` | tamsayı | hayır | — | 136: `kritikEsik` düşüşünün alt sınırı (varsayılan 18). |
 | `buyuDc` | tamsayı | hayır | — | 136: biçim süresince büyü kurtarma DC eklentisi. |
 | `buyuSaldiri` | tamsayı | hayır | — | 136: biçim süresince büyü saldırısı eklentisi. |
-| `ilkBuyu` | true/false | hayır | `false` | 207: yapacağın ilk büyüden sonra biter. |
+| `ilkBuyu` | true/false | hayır | `false` | 208: yapacağın ilk büyüden sonra biter. |
 | `konsantrasyonAvantaji` | true/false | hayır | `false` | 136: konsantrasyon kurtarmasında avantaj. |
 | `durumAvantaji` | durum listesi | hayır | — | 136: bu durumlara karşı kurtarmalarda avantaj. |
 | `inisiyatif` | tamsayı | hayır | — | 136 (eliksir): sonraki savaşların inisiyatif eklentisi (içildiği savaşın sırası değişmez). |
@@ -698,7 +698,7 @@ Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.
 | `hedefler` | seçenek: `hepsi`, `dusmanlar`, `dostlar` | hayır | `"hepsi"` | Kimleri etkiler (P7: dostlar). |
 | `iyilestir` | formül | hayır | — | P7: zaman tetiğinde alandaki (hedefler) yaratıkları iyileştirir (hasar yerine). |
 | `karanlik` | true/false | hayır | `false` | 136 alan: büyülü karanlık (Darkness gibi; ışıkları kapatır, konsantrasyonsuz). |
-| `direncYokSay` | true/false | hayır | `false` | 207: zemin hasarı kendi türünün direncini yok sayar. |
+| `direncYokSay` | true/false | hayır | `false` | 208: zemin hasarı kendi türünün direncini yok sayar. |
 
 Örnek:
 
@@ -930,13 +930,13 @@ Pasif koruma: kritik vuruş bağışıklığı, konsantrasyon kurtulmasında ava
 | `kolayZemin` | metin | hayır | — | 136: bu zemin harfleri (ör. "nb": sığ su/çamur, batak) zorlu arazi değil (`normalTiles`). |
 | `suUstu` | true/false | hayır | `false` | 136: Water Walk (sıvı zeminde yürür). |
 | `carpmaEk` | formül | hayır | — | 136: senin ittiğin yaratık bir engele/yaratığa çarpınca ek ezici hasar ve ikisi de Prone. |
-| `zeminYok` | metin | hayır | — | 207: bu yüzeyler ve büyü alanları (virgülle: `ice`, `oil`, `slick`, `grease`, `web`, `entangle`) seni yavaşlatmaz, kaydırmaz, tutmaz; `ice` haritanın buzunu da kapsar. |
-| `yanmaz` | true/false | hayır | `false` | 207: Burning'e bağışıklık. |
-| `canTavani` | true/false | hayır | `false` | 207: en yüksek canını düşüren ve iyileşmeni engelleyen etkiler işlemez. |
-| `acInmez` | true/false | hayır | `false` | 207: AC'ni düşüren aşındırma etkileri işlemez. |
-| `sesItmez` | true/false | hayır | `false` | 207: ses dalgası (gürültü hasarı veren gücün itmesi) yerinden oynatmaz. |
-| `isinlanmaz` | true/false | hayır | `false` | 207: isteğin dışında ışınlanmazsın. |
-| `uzunAtlamaz` | true/false | hayır | `false` | 207 (bedel): uzun atlama yapamazsın. |
+| `zeminYok` | metin | hayır | — | 208: bu yüzeyler ve büyü alanları (virgülle: `ice`, `oil`, `slick`, `grease`, `web`, `entangle`) seni yavaşlatmaz, kaydırmaz, tutmaz; `ice` haritanın buzunu da kapsar. |
+| `yanmaz` | true/false | hayır | `false` | 208: Burning'e bağışıklık. |
+| `canTavani` | true/false | hayır | `false` | 208: en yüksek canını düşüren ve iyileşmeni engelleyen etkiler işlemez. |
+| `acInmez` | true/false | hayır | `false` | 208: AC'ni düşüren aşındırma etkileri işlemez. |
+| `sesItmez` | true/false | hayır | `false` | 208: ses dalgası (gürültü hasarı veren gücün itmesi) yerinden oynatmaz. |
+| `isinlanmaz` | true/false | hayır | `false` | 208: isteğin dışında ışınlanmazsın. |
+| `uzunAtlamaz` | true/false | hayır | `false` | 208 (bedel): uzun atlama yapamazsın. |
 
 Örnek:
 
@@ -954,7 +954,7 @@ Algı: karanlık görüş, gerçek görüş (Truesight), görünmezi görme.
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
 | `karanlikGorusFt` | tamsayı | hayır | — | Karanlık görüş (ft; büyüğü geçerli). |
-| `karanlikEkFt` | tamsayı | hayır | — | 207: kendi karanlık görüşüne eklenen (ft; hiç yoksa menzil bu). |
+| `karanlikEkFt` | tamsayı | hayır | — | 208: kendi karanlık görüşüne eklenen (ft; hiç yoksa menzil bu). |
 | `gercekGorusFt` | tamsayı | hayır | — | Gerçek görüş (ft; görünmez ve büyülü karanlık). |
 | `gorunmezGor` | true/false | hayır | `false` | Görünmezi görür. |
 | `sure` | süre | hayır | `10` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur); 198: "hedefSonrakiTurSonu" (taşıyanın SONRAKİ turunun sonu: kendi turunda konduysa o tur sayılmaz; `durumUygula`, `surekliHasar`, `alanKurtulma.durumlar`). |
@@ -1459,7 +1459,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `durumlar` | nesne/liste (açıklamadaki biçim) | hayır | — | Başarısızlıkta durumlar: `[{ "durum": "Frightened", "sure": 10 }]` (süre tur, varsayılan 1). |
 | `itme` | nesne/liste (açıklamadaki biçim) | hayır | — | Başarısızlıkta zorla hareket: `{ "yon": "it" \| "cek", "mesafeFt": 15 }` (senden; zorla hareket girişi; 136 `merkezden: true`: küre merkezinden/merkezine). |
 | `yereSer` | true/false | hayır | `false` | Başarısızlıkta Prone. |
-| `direncYokSay` | true/false | hayır | `false` | 207: ilk hasar kendi türünün direncini yok sayar (bağışıklık kalır). |
+| `direncYokSay` | true/false | hayır | `false` | 208: ilk hasar kendi türünün direncini yok sayar (bağışıklık kalır). |
 | `durumluysa` | nesne/liste (açıklamadaki biçim) | hayır | — | Komuttan önce `durum`daki hedefin dalı (`hasarlar`, `durumlar`, `uyku`: `{ "sure", "turBasiZar", "turBasiHasarTuru", "uyandiranTurler" }`; uyku: Unconscious, tur başı hasar uyandırmaz, yalnız `uyandiranTurler` hasarı ya da dost sarsması uyandırır). |
 | `zemin` | nesne/liste (açıklamadaki biçim) | hayır | — | Alan `sure` tur kalır; içindekilerin `kurtulmaZari` (`{ "yetenek": "wis", "zar": "-1d4" }`) kurtarmalarına eklenir. |
 | `secilenCek` | tamsayı | hayır | — | Seçilen (komutun hedefi) alandaki düşman kurtulmadan bağımsız sana doğru bu kadar ft çekilir. |
@@ -1579,7 +1579,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `etki` | seçenek: `avantaj`, `dezavantaj`, `bonus`, `siperYok`, `kalkanYok`, `konsDc` | hayır | `"avantaj"` | 207: konsDc: bu saldırının hasarının konsantrasyon kurtarmasında DC `miktar` artar. Avantaj, dezavantaj, saldırı zarına `miktar`; siperYok: `miktar` (2 yarım, 5 üç çeyrek; varsayılan 2) siperi yok sayar; kalkanYok: hedefin kalkanı sayılmaz (+2). |
+| `etki` | seçenek: `avantaj`, `dezavantaj`, `bonus`, `siperYok`, `kalkanYok`, `konsDc` | hayır | `"avantaj"` | 208: konsDc: bu saldırının hasarının konsantrasyon kurtarmasında DC `miktar` artar. Avantaj, dezavantaj, saldırı zarına `miktar`; siperYok: `miktar` (2 yarım, 5 üç çeyrek; varsayılan 2) siperi yok sayar; kalkanYok: hedefin kalkanı sayılmaz (+2). |
 | `miktar` | formül | hayır | — | Bonus (etki bonus). |
 | `saldiri` | seçenek: `silah`, `yakin`, `menzilli`, `hepsi` | hayır | `"silah"` | Hangi saldırılar. |
 | `firsat` | true/false | hayır | `false` | Yalnız fırsat saldırısı. |
@@ -1603,7 +1603,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 |---|---|---|---|---|
 | `dcBonusu` | tamsayı | hayır | — | Büyü kurtarma DC'sine. |
 | `saldiriBonusu` | tamsayı | hayır | — | Büyü saldırı zarına. |
-| `alanHasar` | tamsayı | hayır | — | 207: alan büyülerinin hasarına hedef başına eklenen. |
+| `alanHasar` | tamsayı | hayır | — | 208: alan büyülerinin hasarına hedef başına eklenen. |
 | `yakinDezYok` | true/false | hayır | `false` | 136: yanında düşman varken menzilli büyü saldırısı dezavantajsız. |
 
 Örnek:
@@ -1755,7 +1755,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `avantaj` | true/false | hayır | `false` | Süre boyunca saldırıların avantajlı. |
 | `bonus` | formül | hayır | — | Süre boyunca saldırı zarına. |
 | `hedefe` | true/false | hayır | `false` | Yalnız olaydaki yaratığa. |
-| `herkes` | true/false | hayır | `false` | 207 (`hedefe` ile): bu yaratığa yapılan ilk saldırı, kim yaparsa yapsın, avantajlı; sonra biter. |
+| `herkes` | true/false | hayır | `false` | 208 (`hedefe` ile): bu yaratığa yapılan ilk saldırı, kim yaparsa yapsın, avantajlı; sonra biter. |
 | `sure` | süre | hayır | `"hedefTurSonu"` | Süre: tur sayısı (1 tur = 6 sn), "kalici" (savaş boyu) ya da KANCA-122 (122+): "tur" (yalnız bu tur: sahibinin bu turunun sonunda biter; `isaret`, `zarEtkisi`), "hedefTurBasi" / "hedefTurSonu" (etkiyi taşıyanın bir sonraki turunun başına / sonuna dek; `durumUygula`, `zarEtkisi`, `isaret`, `iyilesmeYok`; 121 ve altı yalnız bu tur); 198: "hedefSonrakiTurSonu" (taşıyanın SONRAKİ turunun sonu: kendi turunda konduysa o tur sayılmaz; `durumUygula`, `surekliHasar`, `alanKurtulma.durumlar`). |
 
 Örnek:

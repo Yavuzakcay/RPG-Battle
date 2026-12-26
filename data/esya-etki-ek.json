@@ -1,5 +1,5 @@
 {
- "_not": "Görev METIN-DUZELT PR B (kural sürümü 201; src/battle/esyaOlay201.ts): eşya gücünün kartında yazıp ilkelinde alanı olmayan parçaları. Anahtar <eşya>/<güç>. `ek`: gücün verdiği süren etkiye eklenen alanlar (revealed: Invisible işe yaramaz; dice.birikmez: o büyüyle üst üste birikmez). `bitir`: güç işleyince hedefteki şu gücün etkileri biter. `sondur`: iyileştirdiği dostların yanması (Burning) söner. `ek205`, `sondur205`: aynıları, yalnız 205+ (METIN-DUZELT PR D). `tavan207` (207+, METIN-DUZELT PR F; src/battle/esyaOlay207.ts): gücün hasarı hedefin en yüksek canını savaş sonuna dek düşürür (vurus: o darbenin nekrotik hasarı kadar; yarisi: kurtulamayanın aldığı hasarın yarısı kadar). `hepsiIt207`: gücün üç saldırısı da isabet ederse hedef bu kadar ft itilir. `yukselt`: güç kullanılınca bu yüksekliğe (ft) çıkılır. `dus`: kurtulamayan yerdeki hedef bu yükseklikten düşer (SRD düşme hasarı). `konsantrasyon`: bu hasarın konsantrasyon kurtarması dezavantajlı atılır (ikinci d20), süren etki kalmaz. `buTur` ve `sure`: \"1 tur\" süren güç kullananın bir sonraki turunun başına dek sürer; kartı \"o tur\" ya da \"bu hasarın kurtarması\" diyenler `buTur`'da ve eskisi gibi savaş turunun sonunda biter (yeni eşyada sure: 1 yazılınca kartın ne dediğine bakılır; test src/battle/esya201.test.ts).",
+ "_not": "Görev METIN-DUZELT PR B (kural sürümü 201; src/battle/esyaOlay201.ts): eşya gücünün kartında yazıp ilkelinde alanı olmayan parçaları. Anahtar <eşya>/<güç>. `ek`: gücün verdiği süren etkiye eklenen alanlar (revealed: Invisible işe yaramaz; dice.birikmez: o büyüyle üst üste birikmez). `bitir`: güç işleyince hedefteki şu gücün etkileri biter. `sondur`: iyileştirdiği dostların yanması (Burning) söner. `ek205`, `sondur205`: aynıları, yalnız 205+ (METIN-DUZELT PR D). `tavan208` (208+, METIN-DUZELT PR F; src/battle/esyaOlay208.ts): gücün hasarı hedefin en yüksek canını savaş sonuna dek düşürür (vurus: o darbenin nekrotik hasarı kadar; yarisi: kurtulamayanın aldığı hasarın yarısı kadar). `hepsiIt208`: gücün üç saldırısı da isabet ederse hedef bu kadar ft itilir. `yukselt`: güç kullanılınca bu yüksekliğe (ft) çıkılır. `dus`: kurtulamayan yerdeki hedef bu yükseklikten düşer (SRD düşme hasarı). `konsantrasyon`: bu hasarın konsantrasyon kurtarması dezavantajlı atılır (ikinci d20), süren etki kalmaz. `buTur` ve `sure`: \"1 tur\" süren güç kullananın bir sonraki turunun başına dek sürer; kartı \"o tur\" ya da \"bu hasarın kurtarması\" diyenler `buTur`'da ve eskisi gibi savaş turunun sonunda biter (yeni eşyada sure: 1 yazılınca kartın ne dediğine bakılır; test src/battle/esya201.test.ts).",
  "ek": {
   "dazzling-halo-ring/o0": { "revealed": true },
   "whispering-promise-ring/o0": { "dice": { "birikmez": "Bless" } },
@@ -20,8 +20,8 @@
  },
  "sondur": ["aether-core-stone/o2"],
  "sondur205": ["blessed-mending-arrow/o0"],
- "tavan207": { "blackflame-oathblade/o1": "vurus", "sepulcher-orb/o1": "yarisi" },
- "hepsiIt207": { "corkscrew-executioner-sword/o1": 10 },
+ "tavan208": { "blackflame-oathblade/o1": "vurus", "sepulcher-orb/o1": "yarisi" },
+ "hepsiIt208": { "corkscrew-executioner-sword/o1": 10 },
  "yukselt": { "stormwing-cloak/o1": 5 },
  "dus": { "riftbreaker-greatsword/o1": 10 },
  "konsantrasyon": ["mooncut-katana/o1", "tremor-sphere/o0", "spellsever-arrow/o0"],

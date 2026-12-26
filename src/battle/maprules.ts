@@ -11,7 +11,7 @@
  * GM tetiklemeli kurallar (patlama, lav yükselmesi, dalga) `map_trigger` komutuyla çalışır.
  * İsteğe bağlı edilgen kurallar (karanlık, masumları koru) kurulumda `MapState.options` ile açılır.
  */
-import { zeminYok207 } from './etki207';
+import { zeminYok208 } from './etki208';
 import { beceriSrdOn } from './beceriSrdSurum';
 import { passiveSkill } from './helpCheck';
 import { moduleSlots, registerKaranlik } from './moduleHooks';
@@ -517,7 +517,7 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
     events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   }
   const ice = ruleOf(state, 'ice');
-  if (ice && state.map.tiles[at.row]?.[at.col] === ice.terrain && !zeminYok207(c, 'ice')) {
+  if (ice && state.map.tiles[at.row]?.[at.col] === ice.terrain && !zeminYok208(c, 'ice')) {
     events.push(saveEffect(mover, 'ice', 'buzda kaydı mı', ability(ice.save), num(ice, 'dc'), rng,
       { onFailCondition: ice.onFail === 'prone' ? 'Prone' : undefined, stopOnFail: ice.endsMovement === true }));
   }

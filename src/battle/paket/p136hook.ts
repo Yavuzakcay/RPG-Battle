@@ -12,7 +12,7 @@ export const registerKosul136 = (f: KosulFn): void => { kosulFn = f; };
 /** 136 koşul sözcüğü: doğru/yanlış, bu modülün bilmediği sözcükte `undefined`. */
 export const kosul136 = (state: BattleState, actor: Combatant, k: string, target?: Combatant): boolean | undefined => kosulFn?.(state, actor, k, target);
 
-export interface AttackMods136 { sources: ModeSource[]; bonus: number; /** Yok sayılan siper (2 yarım, 5 üç çeyrek). */ coverIgnore?: number; /** 207: bu silahın hasarının konsantrasyon DC'sine eklenen. */ konsDc?: number }
+export interface AttackMods136 { sources: ModeSource[]; bonus: number; /** Yok sayılan siper (2 yarım, 5 üç çeyrek). */ coverIgnore?: number; /** 208: bu silahın hasarının konsantrasyon DC'sine eklenen. */ konsDc?: number }
 type ModsFn = (state: BattleState, actor: Combatant, target: Combatant, option: AttackOption, opportunity: boolean) => AttackMods136;
 let modsFn: ModsFn | null = null;
 export const registerAttackMods136 = (f: ModsFn): void => { modsFn = f; };

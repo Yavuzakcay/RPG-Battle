@@ -516,6 +516,8 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-list { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; margin-bottom: 8px; }
 .monster-search { flex: 1; min-width: 0; box-sizing: border-box; }
 .monster-filter { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+/* Telefonda arama kutusu kendi satırında (yoksa yazılamayacak kadar daralır). */
+@media (max-width: 520px) { .monster-filter { flex-wrap: wrap; } .monster-search { flex-basis: 100%; } }
 .monster-scope { margin: 0 0 6px; font-size: 0.9em; }
 .monster-tier { margin: 8px 0 2px; font-size: 1em; position: sticky; top: 0; background: var(--card); padding: 2px 0; }
 .monster-tier small { color: var(--mute); font-weight: 400; }
@@ -524,6 +526,12 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-row .winter { color: #5aa9e6; }
 .monster-row > .warn, .monster-row > span > .warn { font-weight: 700; font-size: 0.9em; }
 .monster-row .roster-add { margin-left: auto; white-space: nowrap; }
+/* Uzun seçenekli menü (zar modu) dar ekranda sayfayı genişletmesin. */
+.gm-goals select { max-width: 100%; }
+/* 360 px: kadro düğmesi ve sayaç yan yana sığmaz; sayaç alt satırın sağına iner. */
+.monster-row:has(.roster-add) { flex-wrap: wrap; }
+.monster-row:has(.roster-add) > span:first-child { flex: 1 1 110px; min-width: 0; }
+.monster-row:has(.roster-add) > .stepper { margin-left: auto; }
 .custom-monster { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .custom-monster input { width: 110px; }
 .status-list { list-style: none; padding: 0; margin: 0; }
@@ -2176,3 +2184,26 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .kok-metin { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .home2 .home2-yeni { margin: 0; text-align: center; font-size: 14px; }
 .home2 .home2-yeni button { min-height: 36px; padding: 4px 6px; background: none; border: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; }
+/* Görev KUSANMA PR 2: büyülü silah, zırh ve kalkan kartları, kuşanma paneli. */
+.esya-ikonu { flex: none; object-fit: contain; vertical-align: middle; }
+.pick-card.buyulu { flex-direction: row; align-items: flex-start; gap: 8px; border-left-width: 3px; }
+.pick-card.buyulu:disabled { opacity: .6; }
+.buyulu-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.buyulu-metin .buyulu-deger { color: var(--ink); }
+.buyulu-metin .error, .kusanma-paneli .error { color: var(--enemy); }
+.buyulu-kartlar { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.pick-card.tier-olagandisi { border-left-color: #4caf50; }
+.pick-card.tier-nadir { border-left-color: #3d8bfd; }
+.pick-card.tier-cokNadir { border-left-color: #a259ff; }
+.pick-card.tier-efsanevi { border-left-color: #f0a020; }
+.eq-buyulu .item-filter { width: 100%; box-sizing: border-box; }
+.eq-eylem { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.eq-eylem > button { width: auto; min-height: 36px; padding: 0 12px; }
+.eq-row, .eq-row .bound-weapon, .socket-slot { min-width: 0; }
+.eq-row select { max-width: 100%; min-width: 0; }
+.eq-list { grid-template-columns: minmax(0, 1fr); }
+.socket-slot { flex: 1; }
+.kusanma-paneli .eq-row { flex-wrap: nowrap; padding: 6px 8px; gap: 6px; }
+.kusanma-paneli .eq-row .eq-main b { overflow-wrap: break-word; font-size: 14px; }
+.kusanma-paneli .eq-row > button { flex: none; width: auto; min-height: 44px; padding: 0 10px; font-size: 14px; }
+.giyilen { display: flex; flex-wrap: wrap; gap: 4px 12px; }

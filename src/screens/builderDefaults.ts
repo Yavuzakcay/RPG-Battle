@@ -14,7 +14,7 @@ import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions, masteryRight, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
-import { girdiAdi, silahGirdileri } from '../rules/kusanma';
+import { girdiAdi, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
@@ -765,8 +765,10 @@ const slotShape = (s: CharacterSheet): string =>
  * yuvası geri gelenler döner (`settleAdvancements`); yeni karakterde yalnız bu adımın açtığı ya da boşalttığı yuvalar öneriyle
  * dolar (oyuncunun kendi boşalttığı yuva boş kalır).
  */
-export function afterStep(before: SavedCharacter, after: SavedCharacter, suggest: boolean): SavedCharacter {
-  if (after === before) return after;
+export function afterStep(before: SavedCharacter, son: SavedCharacter, suggest: boolean): SavedCharacter {
+  if (son === before) return son;
+  // Görev KUSANMA PR 2: zırh ya da kalkan değişince yuvası kalmayan Mühür Taşı çantaya döner.
+  const yuva = yuvaDuzelt(son.sheet), after = yuva.sheet === son.sheet ? son : { ...son, sheet: yuva.sheet };
   const changed = slotShape(before.sheet) !== slotShape(after.sheet);
   const c = settleAdvancements(suggest ? refitSpells(before, refitKit(before, after)) : after, changed);
   if (!suggest || !changed) return c;

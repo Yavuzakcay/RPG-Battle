@@ -666,7 +666,7 @@ export interface ZoneSpec {
     collapse: { save: 'dex'; dice: string; type: string; escapeDc: number; rubble: string } };
   rounds?: number;
   difficult?: number;
-  /** Görev METIN-DUZELT PR F (207 eşya verisi, Veba Bulutu): hasarı kendi türünün direncini yok sayar. */
+  /** Görev METIN-DUZELT PR F (208 eşya verisi, Veba Bulutu): hasarı kendi türünün direncini yok sayar. */
   direncYokSay?: true;
   ground?: boolean;
   obscured?: 'heavy' | 'light';
@@ -1137,8 +1137,8 @@ export interface Item {
   passive?: Record<string, unknown>;
   /** Görev METIN-DUZELT PR D (205+; `src/battle/esya205.ts`): `passive` ve `use` alanlarına eklenenler (204 ve altı okumaz). */
   s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
-  /** Görev METIN-DUZELT PR F (207+; `esya205.ts` `kullanimAt`): `use` alanlarına eklenenler (206 ve altı okumaz). */
-  s207?: { use?: Record<string, unknown> };
+  /** Görev METIN-DUZELT PR F (208+; `esya205.ts` `kullanimAt`): `use` alanlarına eklenenler (207 ve altı okumaz). */
+  s208?: { use?: Record<string, unknown> };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1195,7 +1195,7 @@ export type ItemUse =
   | { kind: 'throw'; rangeFt: number; save: 'dex' | 'str' | 'con'; dc?: number; damage?: string; damageType?: string; vs?: string[]; grants?: string[]; escapeDc?: number; burning?: string; radiusFt?: number }
   /** Silaha sürülen (Basic Poison): sonraki isabetlere ek hasar. */
   | { kind: 'coat'; action: 'bonus'; dice: string; damageType: string; rounds: number;
-    /** 207+: süresi boyunca kalır, ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyen yavaşlar. */ kalici?: true; yavas?: { dc: number; ft: number } };
+    /** 208+: süresi boyunca kalır, ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyen yavaşlar. */ kalici?: true; yavas?: { dc: number; ft: number } };
 
 export type EnvironmentCategory = 'spell' | 'race' | 'class' | 'weapon';
 
