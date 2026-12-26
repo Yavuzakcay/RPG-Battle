@@ -79,6 +79,8 @@ export interface CharacterSheet {
   uyumEski?: true;
   /** Görev ALT-SINIF-ESYA: savaş sürümü < 216'da kurulan savaşçıda alt sınıfın yeni silah yetkinliği yok (yalnız motor yazar; kayda girmez). */
   silahEgitimiEski?: true;
+  /** Görev TAS-VE-DORT-YER: savaş sürümü < 217'de kurulan savaşçıda eski yuva konakları ve aile eşyalarının uyumu (yalnız motor yazar; kayda girmez). */
+  dortYerEski?: true;
   /** Görev HEX-TAKIM: savaş sürümü < 214'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
   uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
@@ -240,10 +242,13 @@ export function maxAttuned(sheet: Partial<Pick<CharacterSheet, 'classId' | 'leve
   return Math.max(MAX_ATTUNED, ...cls.map((c) => attuneSlots(c.classId, c.level, c.subclassId)));
 }
 
-type UyumSheet = Partial<Pick<CharacterSheet, 'itemNames' | 'yuvalar' | 'armorName' | 'shield' | 'uyumBedelsiz'>>;
+type UyumSheet = Partial<Pick<CharacterSheet, 'itemNames' | 'yuvalar' | 'armorName' | 'shield' | 'uyumBedelsiz' | 'dortYerEski' | 'level'>>;
 /** Görev HEX-TAKIM: eşyanın tuttuğu uyum yuvası: Hex'in Paladin Zırhı kaynaşmış taşına göre 1–3 (`yuva-kurallari.json` `uyum`), gerisi 1. */
 const uyumBedeli = (it: Pick<Item, 'id'>, sheet: UyumSheet | undefined): number =>
   (!sheet?.yuvalar || !sheet.itemNames || sheet.uyumBedelsiz ? 1 : socketImpl()?.uyumBedeli(it.id, { ...sheet, itemNames: sheet.itemNames }) ?? 1);
+
+/** Eşya uyum yuvası tutar mı (217+: aile eşyaları tutmaz, `Item.eskiUyum`). */
+export const uyumIster = (it: Pick<Item, 'attunement' | 'eskiUyum'> | undefined, sheet?: Partial<Pick<CharacterSheet, 'dortYerEski'>>): boolean => !!it && (it.attunement || (!!it.eskiUyum && !!sheet?.dortYerEski));
 
 /** Uyum yuvası sayısı (uyum gerektiren eşyalar; aynı `uyumGrubu` bir kez; Görev YAKINDA-SIFIR Tur 5). */
 export function attunementCount(names: readonly string[], /** Görev HEX-TAKIM: taşlarına göre bedeli büyüyen zırh için karakter. */ sheet?: UyumSheet): number {
@@ -251,7 +256,7 @@ export function attunementCount(names: readonly string[], /** Görev HEX-TAKIM: 
   let n = 0;
   for (const name of names) {
     const it = itemList.find((i) => i.name === name);
-    if (!it?.attunement) continue;
+    if (!it || !uyumIster(it, sheet)) continue;
     if (it.uyumGrubu) { if (seen.has(it.uyumGrubu)) continue; seen.add(it.uyumGrubu); }
     n += uyumBedeli(it, sheet && { ...sheet, itemNames: [...names] });
   }
@@ -262,7 +267,7 @@ export function attunementCount(names: readonly string[], /** Görev HEX-TAKIM: 
  * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (`maxAttuned`: Thief 13'te 4; fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
-export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz'>>): string[] {
+export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz' | 'dortYerEski' | 'level'>>): string[] {
   // Görev SILAH-AILELERI: sınıfa kilitli uyum (`Item.uyumSinif`; sürümsüz): kilidi karşılanmayan eşya etkisiz ve uyum yuvası tutmaz.
   const names = attunedItemNames(kusanili(sheet));
   // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
@@ -302,7 +307,7 @@ export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: S
 }
 
 /** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
-function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz'>>): string[] {
+function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz' | 'dortYerEski' | 'level'>>): string[] {
   let attuned = 0;
   // Görev HARIS-ESYA: hak yalnız dördüncü uyumlu eşyada sorulur (çoğu karakterde hiç).
   let hak = 0;
@@ -310,15 +315,15 @@ function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pic
   // Görev YAKINDA-SIFIR Tur 5: aynı uyum grubu (`uyumGrubu`) tek uyum yuvası (ilk üyenin sonucu ötekilere de).
   const groups = new Map<string, boolean>();
   // Görev HEX-TAKIM: birden çok yuva kaplayan eşya yuvalarını önce alır (taşan öteki uyumlu eşyalar etkisiz kalır).
-  const agir = new Map(sheet.yuvalar ? sheet.itemNames.flatMap((n): Array<[string, number]> => { const it = itemList.find((i) => i.name === n); const b = it?.attunement ? uyumBedeli(it, sheet) : 1; return b > 1 ? [[n, b]] : []; }) : []);
+  const agir = new Map(sheet.yuvalar ? sheet.itemNames.flatMap((n): Array<[string, number]> => { const it = itemList.find((i) => i.name === n); const b = it && uyumIster(it, sheet) ? uyumBedeli(it, sheet) : 1; return b > 1 ? [[n, b]] : []; }) : []);
   for (const b of agir.values()) attuned += b;
   const base = sheet.itemNames.filter((n) => {
     const it = itemList.find((i) => i.name === n);
     // Görev KATALOG-GUC-TAM D: yuva sistemine kayıtlı mühür taşı gevşek taşınınca etkisiz (yalnız yuvada; `sockets.ts`).
-    if (it && socketImpl()?.isStone(it.id)) return false;
+    if (it ? socketImpl()?.isStone(it.id) : socketImpl()?.eskiTasAdi(n)) return false;
     // Görev SILAH-AILELERI: sınıf kilidi karşılanmayan eşyaya uyumlanılamaz (etkisiz; uyum yuvası tutmaz).
     if (it?.uyumSinif && !classLockMet(it, sheet)) return false;
-    if (!it?.attunement || agir.has(n)) return true;
+    if (!it || !uyumIster(it, sheet) || agir.has(n)) return true;
     const g = it.uyumGrubu;
     if (g && groups.has(g)) return groups.get(g) as boolean;
     attuned += 1;

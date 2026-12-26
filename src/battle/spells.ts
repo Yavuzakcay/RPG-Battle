@@ -57,6 +57,7 @@ import { korumaKurtarma, korumaOf } from './korumaVurus';
 import { sanctuaryHasarliOn } from './s177Surum';
 import { s178On } from './s178Surum';
 import { attackHeights, sightBlockedBetween } from './cover';
+import { dortYerOn } from './dortYerSurum';
 import { AXIAL_DIRECTIONS, distance, hexKey, neighbors, offsetToAxial, type Offset } from '../rules/hex';
 import { hasDarkness, inShadowAt, litHexes, ruleOf } from './maprules';
 import { globalRule } from './ruleControl';
@@ -1236,6 +1237,8 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       // Görev METIN-DUZELT PR B (201+): "saldırına ekle" diyen eşya güçleri büyü saldırısında da (`esyaSaldiri201.ts`).
       const esyaci = current.combatants[actor.id] ?? actor;
       const esyaKip = esyaBuyuKipi(current, esyaci, t, { label: spell.name, ranged: rangedSpell });
+      // Görev TAS-VE-DORT-YER (217+): küçük asa büyü saldırısında yarım siperi yok sayar.
+      const siper = dortYerOn(current) && esyaKip?.coverIgnore && cover <= esyaKip.coverIgnore ? 0 : cover;
       // Eşyanın kaynakları tepkiden önce: eşyadan zaten dezavantajlı saldırıda tepki sorulmaz.
       if (esyaKip) sources.push(...esyaKip.sources);
       // Görev KUCUK-MOTOR 1 (198+): tepkiyle dezavantaj (her ışın ayrı saldırı; tepki tek ışına).
@@ -1245,9 +1248,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + siper, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
-      if (saldiriSuzuldu({ targetId: t.id, mode, cover: cover === 2 || cover === 5 ? cover : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
+      if (saldiriSuzuldu({ targetId: t.id, mode, cover: siper === 2 || siper === 5 ? siper : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
       // Kuyruk 19 (srdK19): Greater Magic Resistance (büyü saldırıları kendiliğinden ıskalar), Reflective Carapace (menzilli büyü saldırısı etkilemez).
       if (t.traits?.includes('greater-magic-resistance') || (rangedSpell && t.traits?.includes('reflective-carapace'))) res = { ...res, hit: false, critical: false, damage: null };
@@ -1290,7 +1293,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       }
       esyaEk = res.hit ? esyaBuyuIsabeti(current, esyaci, t, { ranged: rangedSpell, critical: res.critical, advantage: mode === 'advantage', type: m.damageType ?? '', rolls: rolls1, dice: expr }, rng) : null;
       if (esyaEk?.extras.length) bonus = { ...bonus, extras: [...bonus.extras, ...esyaEk.extras] };
-      const ac = effectiveAc(current, t) + cover;
+      const ac = effectiveAc(current, t) + siper;
       // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1).
       const hr = res.hit ? hitReactions(current, { spell: true,
         attacker: actor, target: dT, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
@@ -1323,7 +1326,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         targetAc: hr?.ac ?? ac, hit, critical: hit && res.critical, fumble: res.fumble,
         damageRolls: hit ? rolls1 : miss?.rolls ?? [], rawDamage: hit ? raw : miss?.raw ?? 0, appliedDamage: total,
         damageType: m.damageType ?? '', damageNote: hit ? adj.note : miss?.note ?? null, targetHpAfter: fx.hpAfter, effects: fx.effects,
-        ...(cover === 2 || cover === 5 ? { cover } : {}),
+        ...(siper === 2 || siper === 5 ? { cover: siper } : {}),
         ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
         ...(res.extra ? { bonusDice: res.extra } : {}),
