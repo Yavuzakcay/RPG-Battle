@@ -4315,7 +4315,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <div className="hud-banner summary">
                 <div className="summary-head">
-                  <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>
+                  {gorevKaldi(state) && !akinSavasi ? <GorevSonucu state={state} akin={false} /> : <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>}
                   <span>{B.summary.rounds(sum.rounds)}</span>
                   {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
@@ -4326,7 +4326,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
                   <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
-                <GorevSonucu state={state} akin={akinSavasi} />
+                {(akinSavasi || !gorevKaldi(state)) && <GorevSonucu state={state} akin={akinSavasi} />}
                 {!egitim && <NewDiceNotice />}
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <SavasKartlari events={session.events} state={state} />
