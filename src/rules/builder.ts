@@ -468,7 +468,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
   // Görev K4: SRD "Attunement": en çok 3 uyumlu eşya (HARIS-ESYA: Thief 13'te 4; fazlasının etkisi savaşta uygulanmaz).
   // Görev KUSANMA: kuşanılanlar (çantadaki uyum istemez); türü seçilmemiş büyülü silah ya da zırh.
   const kus = kusanili(s);
-  const attuned = attunementCount(kus.itemNames);
+  const attuned = attunementCount(kus.itemNames, kus);
   for (const it of kusanmaImpl()?.tabansizlar(s as never) ?? []) push(I().tabanSec(it.name));
   const attuneMax = attuned > MAX_ATTUNED ? maxAttuned(s) : MAX_ATTUNED;
   if (attuned > attuneMax) push(I().attuneMax(attuneMax, attuned));

@@ -1158,6 +1158,11 @@ export interface Item {
    * `yakinDezYok` 5 ft içindeki düşman menzilli saldırıya dezavantaj vermez, `ustalik` taban silahın ustalığının yerine, `bonus` saldırı ve hasar.
    */
   silahEk?: { kritik?: number; yakinDezYok?: true; ustalik?: string; bonus?: number };
+  /**
+   * Görev HEX-TAKIM (213+; `battle/ikiForm213.ts`): iki formlu silah. `kilit` giyilmesi şart zırh (eşya kimliği), `zar` üç fiziksel
+   * türün her birinin zarı, `turler` adaptif türler; `tas*` seçilen tür zırhtaki taşla eşleşince, `sarmal*` sarmaldaki hedefe.
+   */
+  ikiForm?: { kilit: string; bonus: number; zar: string; fiziksel: string[]; turler: string[] } & Record<'kilic' | 'zincir', { ad: string; erisimFt: number; ustalik: string; adaptif: string; tasAdaptif?: string; sarmal?: string; tasSarmal?: string; cekFt?: number }>;
   /** Kuyruk 19: silah isabetinde ek hasar (Flame Tongue, Dragon Slayer…); `vs` yaratık türleri; `ranged`/`melee` silah türü. */
   onHit?: { dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; label?: string; /** yalnızca doğal 20 */ critOnly?: boolean;
     /** Görev TE99 (99+): yalnız cephaneli silahın isabetinde (Ammunition of Slaying). */ ammo?: boolean;

@@ -2,6 +2,17 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEX-TAKIM B: Kaltakkıran ve Hex'in Paladin Zırhı kartındaki gibi (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
+
+- **Yer:** veri `Item.ikiForm` ve `surumMin: 213` ilkelleri (`silahFormu`, `kiskac`), motor `src/battle/ikiForm213.ts` ve `src/battle/paket/p213.ts`; uyum bedeli `data/yuva-kurallari.json` `uyum`. Testler `src/battle/hexTakim213.test.ts`, regresyon `src/sim/hexTakim213Regresyon.test.ts` (iki eşya yokken 213 = 212).
+- **Formlar:** saldırı listesinde iki satır (Kilitli Kılıç, Açık Zincir); satırı seçmek saldırıdan önceki serbest geçiş, düğme bonus eylem. Fırsat saldırısının erişimi etkin formdan. Topple ve Graze yalnız silahın ustalığı seçiliyse işler; çekme herkeste var, hedef 5 ft'ten uzaktayken.
+- **Hasar:** +3 ve STR, hedefin en az dirençli olduğu fiziksel türe yazılır. Adaptif türü oyuncu her isabette seçer; yapay zekâ en çok işleyen türü alır.
+- **Sarmal biter:** hedef DC 18 Athletics/Acrobatics ile kaçınca, sahibi düşünce ya da iş göremeyince, ara 15 ft'i aşınca, silah kılıca dönünce ya da başka hedefe vurunca. Restrained'e bağışık yaratık sarmalanmaz. Iskada da yük gider.
+- ⚠ **Yüzeyler:** ateş → alev, soğuk → buz, asit → asit, zehir → var olan zehir bulutu; öbür türlerde zemin değişmez.
+- **Taş Yankısı:** kılıcın ve sarmalın 2d6'sı 3d6 olur; zincirin sarmalsız 1d6'sı değişmez.
+- **Uyum bedeli:** 0–4 taş 1, 5–9 taş 2, 10 taş 3 yuva. Zırh yuvalarını önce alır; taşan öteki uyumlu eşyalar etkisiz kalır, silinmez, oluşturucu sorun yazar. Savaş dışı karakter hesabında sürümsüz; 212 ve altında kurulmuş savaş eskisi gibi.
+- **Kapsam dışı:** Kararma, İhanet Çatlağı, hikâye bedelleri ve Karanlık Final'in üçüncü yükü (Serüven). Denge ölçülmedi.
+
 ## HEX-TAKIM A: uyuyan kırmızı ve altın ejderhalar (2026-12-26; yalnız görünüm, sürümler aynı)
 
 - **Çizim:** renk başına tek çizim, dört yaş da onu kullanır; dosya boyu yaşa göre (256/384/512/768). Kesim `node scripts/ejderha-jeton.mjs --uyku` (uyanıklarla aynı çekirdek). Eski sekiz piksel dosya git dışı `assets-ham/_yedek/ejderha-uyku-eski/` altında; ham görsel depoda değil.

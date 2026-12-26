@@ -6,7 +6,7 @@ Bu belge `src/content/ilkelSema.ts` tablosundan üretilir (`npx vite-node script
 
 Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilkeller": [{ "tur": "ekHasar", ... }, ...]`. Eski alanlar (`effect`: stat, trait, reaction, effect) aynen çalışır; ikisi birlikte de yazılabilir. Paket düzeyinde `yaratiklar` dizisi `cagir` ilkelinin çağırdığı yaratıkları tanımlar.
 
-İlkeller (76; P6: zarMuhru, engeldenGec eklendi):
+İlkeller (78; P6: zarMuhru, engeldenGec eklendi):
 
 | İlkel | Ne yapar | Tetikler | Mevcut sistem |
 |---|---|---|---|
@@ -27,6 +27,8 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `sicrayisSaldirisi` | 212: fırsat saldırısı tetiklemeden boş altıgene sıçrar, yolunun `menzilFt` yakınındaki düşmanlara toplam `enCok` silah saldırısı yapar. | `eylem`, `bonus` | `paket/p212.ts` `sicrayisEvents` (`teleportEvent`, `strikeApi`). Sürüm 212+. |
 | `kritikYap` | 212: tutan ve kritik olmayan saldırın yük harcayarak kritiğe döner (sahibine sorulur). | `pasif` | Saldırı zarının eki (`reactionHooks.ts` `hedefEkZarlari`, `rules/attack.ts` `kritik`); kırılan silah reducer ve `core.ts` `kirikSilahsiz`. Sürüm 212+. |
 | `ilkDarbe` | 212: silah sayılan kalkanınla (`kalkan` eşya kimliği) Attack eyleminde saldırınca (tutsun tutmasın) sonraki turunun başına dek aldığın ilk silah darbesi `miktar` azalır. | `pasif` | `paket/p212.ts` komut sonu kancası, süren etki `k109.flatReduce` + `e212.ilkDarbe` (reducer ilk silah isabetinde bitirir). Sürüm 212+. |
+| `silahFormu` | 213: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür. | `bonus`, `serbest` | `paket/p213.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 213+. |
+| `kiskac` | 213: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics). | `eylem` | `paket/p213.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal213` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 213+. |
 | `buyuKaldir` | 211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim). | `isabet` | `paket/p211.ts` `buyuKaldirEvents` (`effect_ended`, `buff_removed`, `summon_vanished`, nedeni `dispelled`). Sürüm 211+. |
 | `zorlaHareket` | İtme/çekme/yana kaydırma (isabette ya da eylemle). | `isabet`, `eylem`, `bonus`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri). |
 | `olumdenDon` | 0 HP'ye düşecekken ayakta kalır. | `sifirCan` | Death Ward yolu (`damage-effects.ts` `deathWard` etkisi; kullanılınca kaynak harcanır, gerekirse `healed`). |
@@ -93,7 +95,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 - **Düğme:** aynı özellikte aynı düğme tetikli (`eylem`, `bonus`, `serbest`) ilkeller tek düğmede birleşir ve sırayla çalışır; düğme bir hedef (dost/düşman) ve/veya bir altıgen ister (ilkellerin ihtiyacına göre). Kaynağı düğmedeki ilk `kaynak` alanlı ilkel belirler; düğme başına bir kez harcanır. `eylem` eylem, `bonus` bonus eylem harcar, `serbest` harcamaz.
 - **Otomatik tetikler:** `isabet` (kendi saldırın isabet edince; ek hasar zarı hasardan önce, diğerleri sonra), `turBasi`/`turSonu` (kendi turun), `savasBasi` (savaş başlarken), `oldurunce` (komutunla bir düşman 0 HP'ye düşünce), `hasarAlinca` (hasar alınca), `sifirCan` (0 HP'ye düşecekken), `tepki` (tepki hakkı; oyuncuya sorulur). `pasif` sürekli (koşullu olanlar her komut sonunda eşitlenir).
 - **Formül:** sayı, zar ve belirteçler: `$pb (yeterlilik)`, `$pbYari (yarısı, en az 1)`, `$lvl (karakter seviyesi)`, `$lvl2 (iki katı)`, `$str…$cha (değiştirici, en az 0)`, `$buyu (büyü değiştiricisi)`. En çok bir zar terimi; yalnız `+` ve `-` (çarpma yok): `"1d8+$wis"`, `"$lvl+2"`. Seviye tablosu: `{ "3": "1d6", "11": "2d6" }` (karakter seviyesine göre en yüksek eşik).
-- **Koşul** (`kosul`, hepsi doğru olmalı): `ofke`, `yarimCanAlti`, `zirhsiz`, `avantajli`, `dostBitisik`, `konsantrasyon`, `buyuTurunda`, `seviyeliBuyuTurunda`, `hedefBuyuk`, `flurryVurusu`, `ilkTur`, `zarYarisi`, `yariCan`, `yarali`, `kalkansiz`, `hedefYariCan`, `hedefTamCan`, `kritik`, `hedefOynamadi`, `yutuldu`, `hedefTutan`, `hedefKonsantrasyon`, `gizli`, `kendiLos`, `hedefLos`, `kendiParlak`, `hedefParlak`, `hedefSuda`, `kendiSuda`, `yuksekten`, `hedefUcan`, `hedefYasayan`, `kendiTurunda`, `tekSilah`, `kalkanli`, `hedefMetal`, `hedefYaniyor`, `hedefBuzda`, `hedefSekilli`, `binekte`, `kosu20`, `dashTurunda`, `ziplamaTurunda`, `kendiYerde`, `kritikDegil`, `bagliSilah`, `kendiSekilli`, `gecicCanli`, `canCeyrekAlti`, `hedefBaskasi`, `hedefMeydan`, `cilginDegil`, `lanetledim`, `bicim:<id>` (bu özelliğin `bicim` ilkeli etkin), `isaretli:<id>` (hedef senin bu işaretinle işaretli).
+- **Koşul** (`kosul`, hepsi doğru olmalı): `ofke`, `yarimCanAlti`, `zirhsiz`, `avantajli`, `dostBitisik`, `konsantrasyon`, `buyuTurunda`, `seviyeliBuyuTurunda`, `hedefBuyuk`, `flurryVurusu`, `ilkTur`, `zarYarisi`, `yariCan`, `yarali`, `kalkansiz`, `hedefYariCan`, `hedefTamCan`, `kritik`, `hedefOynamadi`, `yutuldu`, `hedefTutan`, `hedefKonsantrasyon`, `gizli`, `kendiLos`, `hedefLos`, `kendiParlak`, `hedefParlak`, `hedefSuda`, `kendiSuda`, `yuksekten`, `hedefUcan`, `hedefYasayan`, `kendiTurunda`, `tekSilah`, `kalkanli`, `hedefMetal`, `hedefYaniyor`, `hedefBuzda`, `hedefSekilli`, `binekte`, `kosu20`, `dashTurunda`, `ziplamaTurunda`, `kendiYerde`, `kritikDegil`, `bagliSilah`, `kendiSekilli`, `gecicCanli`, `canCeyrekAlti`, `hedefBaskasi`, `hedefMeydan`, `cilginDegil`, `lanetledim`, `sarmalimda`, `bicim:<id>` (bu özelliğin `bicim` ilkeli etkin), `isaretli:<id>` (hedef senin bu işaretinle işaretli).
 - **Kaynak:** `{ "id": "...", "maliyet": 1 }`; kimlik aynı alt sınıftaki bir `kaynak` ilkelinin `id`'si ya da sınıf kaynağı (`rage`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`, `layOnHands`…). Kaynak bitince düğme kapanır, otomatik tetik çalışmaz.
 - **Süre:** tur sayısı ya da `"kalici"`. Kurtulma DC'si: `"buyu"`, sayı ya da yetenek listesi (8 + PB + en iyisi).
 - **Kısmi:** tabloda **Kısmi** işaretli alan kalmadı (P6). Yaklaşık kalan birleşimler: tepkide `hasarAldim` yalnız `karsiVurus` ile, `kritikIptal` hasarı yarıya indirir (kritik zarları ayrıca bilinmez). Böyle bir birleşim kullanan özellik `"kismi"` yazılmalı (`check:icerik` uyarır).
@@ -575,6 +577,46 @@ Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): var
 
 ```json
 {"tur":"ilkDarbe","kalkan":"ornek-kalkan","miktar":4,"turler":["bludgeoning","piercing","slashing"]}
+```
+
+## `silahFormu`
+
+213: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür.
+
+- Tetikler: `bonus`, `serbest` (varsayılan `bonus`).
+- Sistem ve kanca: `paket/p213.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 213+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `form` | seçenek: `kilic`, `zincir` | evet | `"kilic"` | Form. |
+
+Örnek:
+
+```json
+{"tur":"silahFormu","tetik":"bonus","form":"zincir"}
+```
+
+## `kiskac`
+
+213: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics).
+
+- Tetikler: `eylem` (varsayılan `eylem`).
+- Hedefler: `dusman` (varsayılan `dusman`).
+- Sistem ve kanca: `paket/p213.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal213` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 213+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `menzilFt` | tamsayı | hayır | `30` | Hedef menzili (ft). |
+| `save` | nesne | hayır | — | Kurtulma: `{ "yetenek": "wis", "dc": "buyu" \| 14 \| ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar. |
+| `digerYetenek` | seçenek: `dex`, `str`, `con`, `int`, `wis`, `cha` | hayır | `"dex"` | İkinci kurtulma yeteneği (hedefin iyisi). |
+| `zar` | formül | evet | — | Tur başı hasarı. |
+| `tasZar` | formül | evet | — | Tür zırhtaki Seviye 3 taşla eşleşince. |
+| `yuzey` | nesne/liste (açıklamadaki biçim) | hayır | — | Hasar türü → yüzey (`{ "fire": "fire" }`); yazılmayan türde zemin değişmez. |
+
+Örnek:
+
+```json
+{"tur":"kiskac","tetik":"eylem","hedef":"dusman","menzilFt":15,"save":{"yetenek":"str","dc":15},"digerYetenek":"dex","zar":"2d6","tasZar":"3d6","yuzey":{"fire":"fire"},"kaynak":{"id":"golge-adimi","maliyet":1}}
 ```
 
 ## `buyuKaldir`

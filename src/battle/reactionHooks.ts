@@ -75,8 +75,12 @@ export interface Strikes {
   strike: (state: BattleState, attackerId: string, targetId: string, rng: Rng, attack?: string | AttackOption, koruma?: { adaylar?: string[]; kurtaran?: string }) => BattleEvent[];
 }
 
+/** Görev HEX-TAKIM (213): zincirin çekmesi (`motion.ts` `forcedMove`; saldırı modülü onu içe aktarmaz). */
+export type CekHook = (state: BattleState, targetId: string, ft: number, by: string, rng: Rng) => BattleEvent[];
 /** Tekil kayıtlar (Ink Cloud, kayıtlı saldırı). */
-export const hookSlots: { ink: InkHook | null; strikes: Strikes | null } = { ink: null, strikes: null };
+export const hookSlots: { ink: InkHook | null; strikes: Strikes | null; cek?: CekHook } = { ink: null, strikes: null };
+export const registerCekme = (f: CekHook): void => { hookSlots.cek = f; };
+export const cekApi = (): CekHook | undefined => hookSlots.cek;
 export const registerInk = (f: InkHook): void => { hookSlots.ink = f; };
 export const registerStrikes = (s: Strikes): void => { hookSlots.strikes = s; };
 /** Kuyruk 33: efsanevi eylemin saldırısı (boss.ts) aynı kayıtlı saldırıyı kullanır. */

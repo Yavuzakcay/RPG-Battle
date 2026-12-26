@@ -133,7 +133,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
     ...(s.offHand && ((!on && w.name === s.offHand) || (on && w.twoHanded && !w.ranged)) ? { offHand: undefined } : {}),
   });
 
-  const attuned = attunementCount(kusanili(s).itemNames);
+  const attuned = attunementCount(kusanili(s).itemNames, kusanili(s));
   const attuneMax = maxAttuned(s);
   const attuneFull = attuned >= attuneMax;
   const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));

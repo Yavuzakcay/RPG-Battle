@@ -3117,13 +3117,12 @@
     },
     "Kalıcı Kaynaşma": {
      "ad": "Permanent Fusion",
-     "metin": "Outside battle, when a level 3 stone is pressed into the empty socket on the armor's chest, it fuses with the metal at once and can never be removed. While the armor is worn, the immunities, passives, and active Battle Arts of all fused stones work at the same time.",
-     "oyuncuNotu": "In the game, some parts of the stones that deal with sliding, being pushed, and clouds don't work; each stone's own card says so."
+     "metin": "Outside battle, when a level 3 stone is pressed into the empty socket on the armor's chest, it fuses with the metal at once and can never be removed. While the armor is worn, the immunities, passives, and active Battle Arts of all fused stones work at the same time."
     },
     "Gövde Onarımı ve Uyum Bedeli": {
      "ad": "Torso Repair and Attunement Cost",
      "metin": "With 0–4 stones it takes 1 Attunement slot; with 5–9 stones it takes 2 Attunement slots and gives Resistance to Bludgeoning, Piercing, and Slashing damage; with 10/10 stones it locks all 3 Attunement slots and also grants full Immunity to Bludgeoning, Piercing, and Slashing damage (except while a Betrayal Crack is open).",
-     "oyuncuNotu": "In the game, there is no Attunement slot cost and no Betrayal Crack."
+     "oyuncuNotu": "In the game, there is no Betrayal Crack."
     },
     "Hükümdar Vuruşu": {
      "ad": "Sovereign's Strike",
@@ -3136,18 +3135,16 @@
    "gucler": {
     "Zırha Kilitli Bağ": {
      "ad": "Bond Locked to the Armor",
-     "metin": "This sword can be awakened and used in battle only while Hex's Paladin Armor is worn; it feeds on the armor's own Attunement and takes no second Attunement slot. When the armor isn't on your back, the sword's joints turn to stone, its rune line goes dark, and it can't be swung in battle. While the armor is worn it gives a +3 bonus to attack and damage and has the Heavy and Two-Handed properties. Each hit deals 1d6 Slashing (razor notches) + 1d6 Bludgeoning (heavy body and jaw mass) + 1d6 Piercing (clawed tip teeth) + 3 + Strength damage (counted as the physical type the target doesn't resist).",
-     "oyuncuNotu": "In the game, the armor requirement isn't checked. The +3 applies only to the attack roll; the damage is 2d6 Slashing plus 1d6 Slashing and 1d6 Piercing."
+     "metin": "This sword can be awakened and used in battle only while Hex's Paladin Armor is worn; it feeds on the armor's own Attunement and takes no second Attunement slot. When the armor isn't on your back, the sword's joints turn to stone, its rune line goes dark, and it can't be swung in battle. While the armor is worn it gives a +3 bonus to attack and damage and has the Heavy and Two-Handed properties. Each hit deals 1d6 Slashing (razor notches) + 1d6 Bludgeoning (heavy body and jaw mass) + 1d6 Piercing (clawed tip teeth) + 3 + Strength damage (counted as the physical type the target doesn't resist)."
     },
     "Çift Form Geçişi": {
      "ad": "Dual Form Switch",
-     "metin": "As a Bonus Action (or freely just before an attack), you switch between the Locked Sword form (5 feet, Mastery: Graze, +2d6 adaptive) and the Open Chain form (15 feet, Mastery: Topple or a 5-foot pull, +1d6 adaptive; +2d6 while a target is wrapped).",
-     "oyuncuNotu": "In the game, the extra damage is always Slashing; the mastery doesn't change, and the chain doesn't pull."
+     "metin": "As a Bonus Action (or freely just before an attack), you switch between the Locked Sword form (5 feet, Mastery: Graze, +2d6 adaptive) and the Open Chain form (15 feet, Mastery: Topple or a 5-foot pull, +1d6 adaptive; +2d6 while a target is wrapped)."
     },
     "Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük)": {
      "ad": "Strangling Grip and Weakness Current (2 charges, LR; 3 charges in the Dark Finale)",
      "metin": "In the Open Chain form, you attack a single target within 15 feet as an action; on a hit the target takes normal weapon damage and makes a DC 18 Strength or Dexterity saving throw. A target that fails has the Restrained condition (to escape, DC 18 Strength/Dexterity as an action at the end of its turn). While the target is wrapped: (a) it takes 2d6 adaptive spell/element damage at the start of each of its turns and has Vulnerability to that type while wrapped (its Resistance is broken if it has any); (b) the hex under it becomes the map surface that matches the element flowing through it.",
-     "oyuncuNotu": "In the game, no attack roll is made: the target goes straight to a DC 18 Strength saving throw; on a failure it has the Restrained condition and takes 2d6 Necrotic damage at the start of each of its turns. There is no Vulnerability and no surface change."
+     "oyuncuNotu": "In the game, the hex underneath changes only with fire, cold, acid, and poison; the other types have no surface. The third charge of the Dark Finale doesn't exist."
     },
     "Jiletli Geri Çekiş": {
      "ad": "Razor Recall",
@@ -3155,8 +3152,7 @@
     },
     "Taş Yankısı": {
      "ad": "Stone Echo",
-     "metin": "If the element or spell type the weapon chose matches a level 3 stone fused to the armor, its adaptive damage and wrap current become 2d6 → 3d6.",
-     "oyuncuNotu": "In the game, the stone doesn't have to match: when you hit a Restrained target, you deal an extra 1d6 Necrotic damage."
+     "metin": "If the element or spell type the weapon chose matches a level 3 stone fused to the armor, its adaptive damage and wrap current become 2d6 → 3d6."
     }
    }
   },

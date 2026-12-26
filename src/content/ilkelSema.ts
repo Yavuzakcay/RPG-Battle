@@ -73,7 +73,9 @@ export const KOSULLAR = ['ofke', 'yarimCanAlti', 'zirhsiz', 'avantajli', 'dostBi
   /** YAKINDA-SIFIR Tur 5 (136): çılgın değilsin (`zarEtkisi.cilginlik` etkisi sende yok). Önekli `hedefDirenc:<tür>/<tür>` (hedefin bu türlerden birine direnci var). */
   'cilginDegil',
   /** KUCUK-MOTOR 2 (199; `paket/p199.ts`): hedefi (tepkide saldıranı) sen lanetledin: `isaret` `kargis`, Hex ya da Bestow Curse. */
-  'lanetledim'] as const;
+  'lanetledim',
+  /** HEX-TAKIM (213; `ikiForm213.ts`): hedef senin zincirinin sarmalında. */
+  'sarmalimda'] as const;
 /** GECE-KATALOG-KALAN (110): önekli hedef koşulları; KANCA-122 (122): `kendiDurum:<A>/<B>` (kendinde durumlardan biri). */
 export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|kendiDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|hedefTur:[a-z]+(\/[a-z]+)*|hedefBoyut:[TSMLHG]|hedefAcEnAz:\d+|turEnCok:\d+|yanEl:[a-z-]+|kendiYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|hedefYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|kendiMod:(str|dex|con|int|wis|cha):-?\d+|hedefBoyutEnCok:[TSMLHG]|kendiZemin:[a-zA-Z.~#]+|hedefDirenc:[a-z]+(\/[a-z]+)*)$/;
 /** P6: `harita:<bölge>` koşulunun bölgeleri (`harita/_ortak/harita-bolgeleri.json`). */
@@ -471,6 +473,20 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     alanlar: { kalkan: { tip: 'metin', zorunlu: true, not: 'Kalkanın eşya kimliği.' }, miktar: N('Azalma.', { zorunlu: true }), turler: { tip: 'hasarTurleri', zorunlu: true, not: 'Azalan türler.' } },
     sistem: '`paket/p212.ts` komut sonu kancası, süren etki `k109.flatReduce` + `e212.ilkDarbe` (reducer ilk silah isabetinde bitirir). Sürüm 212+.',
     ornek: { tur: 'ilkDarbe', kalkan: 'ornek-kalkan', miktar: 4, turler: ['bludgeoning', 'piercing', 'slashing'] },
+  },
+  /** Görev HEX-TAKIM (213): iki formlu silah (`Item.ikiForm`). */
+  silahFormu: {
+    not: '213: iki formlu silah (`Item.ikiForm`) bu forma geçer; kılıca dönünce sarmal çözülür.', tetikler: ['bonus', 'serbest'],
+    alanlar: { form: E(['kilic', 'zincir'], 'Form.', { zorunlu: true }) },
+    sistem: '`paket/p213.ts` `formDugmesi` (süren etki `ikiForm`; saldırı satırını seçmek de aynı geçişi yapar). Sürüm 213+.',
+    ornek: { tur: 'silahFormu', tetik: 'bonus', form: 'zincir' },
+  },
+  kiskac: {
+    not: '213: zincir formuyla silah saldırısı; isabette `save` (`digerYetenek` varsa hedefin iyisi). Geçemeyen sarmalanır: Restrained, her tur başında saldırıda seçilen türden `zar`, o türe Vulnerability (direnci sayılmaz), altındaki altıgen `yuzey` karşılığına döner. Kaçış eylemle aynı DC (Athletics ya da Acrobatics).', tetikler: ['eylem'], hedefler: ['dusman'],
+    alanlar: { menzilFt: MENZIL, save: SAVE, digerYetenek: E(['dex', 'str', 'con', 'int', 'wis', 'cha'], 'İkinci kurtulma yeteneği (hedefin iyisi).'), zar: F('Tur başı hasarı.', { zorunlu: true }), tasZar: F('Tür zırhtaki Seviye 3 taşla eşleşince.', { zorunlu: true }),
+      yuzey: OBJ('Hasar türü → yüzey (`{ "fire": "fire" }`); yazılmayan türde zemin değişmez.', (v) => !isObj0(v) || !Object.entries(v).every(([k, y]) => dmgOk(k) && (SURFACE_KINDS as readonly string[]).includes(y as string))) },
+    sistem: '`paket/p213.ts` `kiskacEvents` (`strikeApi`, süren etki `sarmal213` + `ongoing` + `direncKirar`, `surfaceEvent`). Sürüm 213+.',
+    ornek: { tur: 'kiskac', tetik: 'eylem', hedef: 'dusman', menzilFt: 15, save: { yetenek: 'str', dc: 15 }, digerYetenek: 'dex', zar: '2d6', tasZar: '3d6', yuzey: { fire: 'fire' }, kaynak: { id: 'golge-adimi', maliyet: 1 } },
   },
   buyuKaldir: {
     not: '211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic\'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim).', tetikler: ['isabet'], hedefler: ['vurulan'],

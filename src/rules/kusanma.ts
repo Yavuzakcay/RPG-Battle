@@ -93,7 +93,8 @@ export interface KusanmaNotu { giyilen?: string; /** Üstünde kalan düz zırh 
 
 const kapali = <T extends object>(s: T): T => ({ ...s, kusanmaKapali: true as const });
 const acOf = (s: CharacterSheet): number => {
-  try { return deriveStats(kapali(s)).ac; } catch { return armor.find((a) => a.name === s.armorName)?.baseAc ?? 10; }
+  // Görev HEX-TAKIM: eski sayfa çevrilirken zırhın uyum bedeli AC kıyasını bozmasın (zırh sessizce çantaya gitmesin).
+  try { return deriveStats(kapali({ ...s, uyumBedelsiz: true })).ac; } catch { return armor.find((a) => a.name === s.armorName)?.baseAc ?? 10; }
 };
 const without = (list: readonly string[], drop: readonly string[]): string[] => list.filter((n) => !drop.includes(n));
 /** Büyülü zırhı giyebilir mi: tabanın eğitimi ya da eşyanın kendi muafiyeti (Elven Chain). */
@@ -501,7 +502,8 @@ export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
 export function uyumDolu(raw: CharacterSheet, ad: string): boolean {
   if (!esyaOf(ad)?.attunement) return false;
   const s = eskidenKusan(raw).sheet;
-  return !s.itemNames.includes(ad) && attunementCount(kusan(s, ad).itemNames) > maxAttuned(s);
+  const yeni = kusan(s, ad);
+  return !s.itemNames.includes(ad) && attunementCount(yeni.itemNames, yeni) > maxAttuned(s);
 }
 
 /** Kart satırı: kuşanılan ya da çantadaki tek parça. `id` ikon kimliği (`public/esya/kucuk/<id>.webp`). */

@@ -98,6 +98,7 @@ import { gercekZemin } from '../etki211';
 import { registerNesneHasari } from '../hitHooks';
 import { atesPatlamalari, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
 import { baskasiniIsinla, baskasiProblem, hucumEvents, p212Son, sicrayisEvents } from './p212';
+import { formDugmesi, ikiFormEngeli213, kiskacEvents } from './p213';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -561,6 +562,19 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
     case 'sicrayisSaldirisi': {
       const api = strikeApi();
       return api ? sicrayisEvents(state, a, c.feat, p, name, c.to, api, (s, t) => { const r = runPrim(s, { ...c, actor: s.combatants[a.id] as Combatant, p: p.isabette as Ilkel, hit: t, manual: false }); return typeof r === 'string' ? [] : r; }, rng) : 'Saldırı yok.';
+    }
+    // Görev HEX-TAKIM (213 verisi): iki formlu silah (`paket/p213.ts`); kurtulma hedefin iyisiyle (STR ya da DEX).
+    case 'silahFormu': return formDugmesi(state, a, c.feat, p);
+    case 'kiskac': {
+      const api = strikeApi();
+      const t = c.targetId ? state.combatants[c.targetId] : undefined;
+      if (!api) return 'Saldırı yok.';
+      return kiskacEvents(state, a, c.feat, p, c.i, name, t, api, (s, h, dice, type, yari) => {
+        const save = p.save as { yetenek: Ability; dc: number };
+        const diger = p.digerYetenek as Ability | undefined;
+        const yetenek = diger && (h.saves[diger] ?? 0) > (h.saves[save.yetenek] ?? 0) ? diger : save.yetenek;
+        return saveEvent(s, { ...c, actor: s.combatants[a.id] as Combatant, p: { ...p, save: { ...save, yetenek } } }, h, dice, type, yari);
+      }, rng);
     }
     case 'buyuKaldir': return c.hit ? buyuKaldirEvents(state, a, c.hit, flatNum(p.enCokSeviye, a), name, rng) : [];
     case 'isinlan': {
@@ -1069,12 +1083,21 @@ export function yuvaIadeEngeli(state: BattleState, actor: Combatant, f: UsableFe
   return harcanmisYuva(actor, cap) ? null : YUVA_DOLU(cap);
 }
 
+/** Görev HEX-TAKIM (213): iki formlu silahın düğmesi: zırhı giyili değil ya da zaten o formda (soluk durur, nedeni yazar); yoksa null. */
+export function ikiFormEngeli(actor: Combatant, f: UsableFeature): string | null {
+  if (f.effect.kind !== 'paket' || (!actor.kilitliSilah && !actor.weaponOptions.some((o) => o.ikiForm))) return null;
+  const d = pickDugme(actor, f);
+  return d ? ikiFormEngeli213(actor, d.feat, d.prims.map((x) => x.p)) : null;
+}
+
 export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
   // Kuyruk P12 (sürüm 43+): rastgele büyü listesi ve vertigo düğmeleri.
   if (isP12Feature(f.key)) return p12Problem(state, actor, f, targetId, to);
   const d = pickDugme(actor, f);
   if (!d) return 'Bilinmeyen özellik.';
   if (actor.hp <= 0) return 'Ayakta değil.';
+  const kilit = ikiFormEngeli(actor, f);
+  if (kilit) return kilit;
   const pay = d.prims.find((x) => kaynakRefOf(x.p));
   if (pay && !canPay(actor, pay.p)) return `${f.name}: kullanım kalmadı.`;
   if (d.prims.some((x) => x.p.turdaBir && usedThisTurn(state, actor, d.feat.key, x.i))) return `${f.name}: bu tur kullanıldı.`;
@@ -1583,6 +1606,8 @@ registerAction({
       if (actor.tabanId && esya180On(state) && d.feat.key.startsWith('esya:') && d.prims.some((x) => x.p.tur === 'isinlan')) continue;
       // KUCUK-MOTOR 3 (202+): bu tur işe yaramayacak düğme (`ai/kucukMotor202.ts`).
       if (dugmeGereksiz(state, actor, d) || ozelOkDugmesi(d)) continue;
+      // Görev HEX-TAKIM (213): yapay zekâ formu saldırı satırıyla seçer; düğmeye bonus eylem harcamaz.
+      if (d.prims.every((x) => x.p.tur === 'silahFormu')) continue;
       const need = dugmeNeeds(d);
       const base = { type: 'use_feature' as const, actorId: actor.id, feature: f.key };
       const targets = need.target === 'enemy' ? h.foes.slice(0, 3) : need.target === 'ally' ? h.allies.filter((x) => x.hp < x.maxHp || d.prims.some((y) => y.p.tur !== 'iyilestirme')).slice(0, 3)

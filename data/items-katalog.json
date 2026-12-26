@@ -19604,16 +19604,15 @@
      {
       "ad": "Kalıcı Kaynaşma",
       "metin": "Savaş dışında bir Seviye 3 Taş zırhın göğsündeki boş yuvaya basıldığında anında metalle kaynaşır ve bir daha asla sökülemez. Zırh giyildiği sürece kaynaşmış bütün taşların bağışıklıkları, pasifleri ve aktif Savaş Sanatları aynı anda çalışır.",
-      "durum": "kismi",
-      "not": "KATALOG-GUC-TAM D: 10 Seviye 3 yuvası, kaynaşan taş sökülemez (oluşturucu kilitler), taşların bağışıklıkları çalışır; Savaş Sanatları planlı METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda taşların kayma, itilme ve bulutla ilgili bazı kısımları işlemez; taşın kendi kartında yazar."
+      "durum": "calisir",
+      "not": "KATALOG-GUC-TAM D: 10 Seviye 3 yuvası, kaynaşan taş sökülemez (oluşturucu kilitler), taşların bağışıklıkları çalışır; Savaş Sanatları planlı METIN-DUZELT PR D (kural sürümü 205): bağlandı. HEX-TAKIM (213): taşların temel etkileri ve Savaş Sanatları kendi kartlarındaki son hâliyle zırhtan da işler."
      },
      {
       "ad": "Gövde Onarımı ve Uyum Bedeli",
       "metin": "0– 4 taşta 1 Uyum yuvası kaplar; 5–9 taşta 2 Uyum yuvası kaplar ve ezici, delici ve kesici hasarlara Direnç verir; 10/10 taşta 3 Uyum yuvasının tamamını kilitler ve ezici, delici ve kesici hasarlara da Tam Bağışıklık (Immunity) açar (İhanet Çatlağı anları hariç).",
       "durum": "kismi",
-      "not": "KATALOG-GUC-TAM D: 5–9 taşta fiziksel direnç, 10 taşta fiziksel bağışıklık; Uyum yuvası bedeli ve İhanet Çatlağı anları yok",
-      "oyuncuNotu": "Oyunda Uyum yuvası bedeli ve İhanet Çatlağı yok."
+      "not": "KATALOG-GUC-TAM D: 5–9 taşta fiziksel direnç, 10 taşta fiziksel bağışıklık; Uyum yuvası bedeli ve İhanet Çatlağı anları yok. HEX-TAKIM (213): Uyum yuvası bedeli 1 / 2 / 3 (`yuva-kurallari.json` `uyum`).",
+      "oyuncuNotu": "Oyunda İhanet Çatlağı yok."
      },
      {
       "ad": "Hükümdar Vuruşu",
@@ -19644,7 +19643,7 @@
     "uyumKosulu": "Zırha Kilitli (Ek Uyum İstemez)",
     "fiyatGp": null,
     "taban": "greatsword",
-    "tabanFarki": "Greatsword 2d6 kesici; üç fiziksel tür (1d6 kesici + 1d6 ezici + 1d6 delici), adaptif hasar, 15 ft zincir formu ve zırh bağı yok",
+    "tabanFarki": "Greatsword 2d6 kesici; kılıç üç fiziksel türde 1d6'şar, adaptif hasar ve 15 ft zincir formu",
     "hasar": "1d6 kesici + 1d6 ezici + 1d6 delici + 3 + adaptif",
     "ustalik": "Graze (Kilitli) / Topple veya 5 ft çekme (Zincir)",
     "silahOzellikleri": [
@@ -19658,41 +19657,76 @@
      {
       "ad": "Zırha Kilitli Bağ",
       "metin": "Bu kılıç yalnızca Hex'in Paladin Zırhı giyiliyken uyandırılıp savaşta kullanılabilir; zırhın kendi Uyum bağından beslenir ve ikinci bir Uyum yuvası harcamaz. Zırh sırtında değilken kılıcın eklemleri taş kesilir, rün hattı söner ve savaşta savrulamaz. Zırh giyiliyken +3 saldırı ve hasar bonusu verir; Heavy ve Two-Handed özelliklidir. Her isabetli saldırı 1d6 kesici (jilet çentikler) + 1d6 ezici (ağır gövde ve çene kütlesi) + 1d6 delici (pençeli uç dişleri) + 3 + STR (hedefin dirençsiz olduğu fiziksel türe yazılır) hasarı vurur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): zırh bağı ayrı denetlenmez; +3 saldırı, ek 1d6 kesici + 1d6 delici (adaptif tür yerine sabit).",
-      "oyuncuNotu": "Oyunda zırh şartı denetlenmez. +3 yalnız saldırı zarınadır; hasar 2d6 kesicinin üstüne 1d6 kesici ve 1d6 delicidir."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): zırh bağı ayrı denetlenmez; +3 saldırı, ek 1d6 kesici + 1d6 delici (adaptif tür yerine sabit). HEX-TAKIM (kural sürümü 213): zırh kuşanılı değilken kılıç kullanılmaz (düğme soluk, nedeni yazar); +3 saldırı ve hasar; üç fiziksel türden 1d6'şar, 3 + STR hedefe en çok işleyen fiziksel türe."
      },
      {
       "ad": "Çift Form Geçişi",
       "metin": "Bonus eylemle (veya saldırıdan hemen önce serbestçe) Kilitli Kılıç (5 ft, Ustalık: Graze, +2d6 adaptif) ile Açık Zincir (15 ft, Ustalık: Topple veya 5 ft çekme, +1d6 adaptif; sarmaldayken +2d6) formları arasında geçiş yapılır.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): iki form birbirinin yerini alır (Kilitli Kılıç +2d6, Açık Zincir +1d6 ve 15 ft erişim); ek hasar kesici (adaptif değil), ustalık değişimi yok.",
-      "oyuncuNotu": "Oyunda ek hasar hep kesicidir; ustalık değişmez, zincir çekmez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): iki form birbirinin yerini alır (Kilitli Kılıç +2d6, Açık Zincir +1d6 ve 15 ft erişim); ek hasar kesici (adaptif değil), ustalık değişimi yok. HEX-TAKIM (kural sürümü 213): iki form ayrı saldırı seçeneği; seçmek saldırıdan önceki serbest geçiş, bonus eylem düğmesi de var. Adaptif tür her isabette seçilir (öneri hedefe en çok işleyen). Graze ve Topple silahın ustalığı seçiliyse; çekme herkese."
      },
      {
       "ad": "Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük)",
       "metin": "Açık Zincir formunda eylemle 15 ft içindeki tek bir hedefe saldırırsın; isabet ederse hedef normal silah hasarını alır ve DC 18 STR veya DEX kurtarma zarı atar. Başarısız olan hedef Restrained olur (kaçmak için tur sonunda eylemle DC 18 STR/DEX). Hedef sarmalı kaldığı sürece: (a) her turunun başında 2d6 adaptif büyü/element hasarı alır ve sarmal boyunca o türe Zayıflık (Vulnerability) kazanır (direnci varsa kırılır); (b) altındaki altıgen akıtılan elemente uygun harita yüzeyine dönüşür.",
       "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): saldırı zarı yerine doğrudan STR 18 kurtarma; Restrained olan tur başı 2d6 nekrotik alır (kendi STR 18 kurtarmasıyla biter); zayıflık ve yüzey dönüşümü yok.",
-      "oyuncuNotu": "Oyunda saldırı zarı atılmaz: hedef doğrudan DC 18 STR atar; tutmazsa Restrained olur ve her tur başında 2d6 nekrotik alır. Zayıflık ve yüzey dönüşümü yok."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): saldırı zarı yerine doğrudan STR 18 kurtarma; Restrained olan tur başı 2d6 nekrotik alır (kendi STR 18 kurtarmasıyla biter); zayıflık ve yüzey dönüşümü yok. HEX-TAKIM (kural sürümü 213): 15 ft'ten saldırı zarı, isabette DC 18 STR ya da DEX (hedefin iyisi); sarmal: Restrained, tur başı 2d6 seçilen türden, o türe Vulnerability (direnç kırılır), alttaki altıgen yüzeye döner; kaçış eylemle DC 18.",
+      "oyuncuNotu": "Oyunda alttaki altıgen yalnız ateş, soğuk, asit ve zehirde değişir; öbür türlerin yüzeyi yok. Karanlık Final'in üçüncü yükü yok."
      },
      {
       "ad": "Jiletli Geri Çekiş",
       "metin": "Kullanıcı bonus eylemle zinciri kılıç formuna geri toplayıp sarmalı bozabilir; hedefe 2d6 kesici hasarı vurur, onu 10 ft kendine çeker ve Prone yapar.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sarmaldaki (Restrained) hedefe 2d6 kesici, 10 ft çekme ve Prone."
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sarmaldaki (Restrained) hedefe 2d6 kesici, 10 ft çekme ve Prone. HEX-TAKIM (kural sürümü 213): yalnız kendi sarmalındaki hedefe; zincir kılıca döner."
      },
      {
       "ad": "Taş Yankısı",
       "metin": "Silahın seçtiği element/büyü türü zırha kaynaşmış bir Seviye 3 Taş ile eşleşiyorsa adaptif hasar ve sarmal akımı 2d6 → 3d6 olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taş eşleşmesi denetlenmez: sarmaldaki hedefe +1d6.",
-      "oyuncuNotu": "Oyunda taş eşleşmesi aranmaz: Restrained hedefe vurduğunda +1d6 nekrotik eklenir."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): taş eşleşmesi denetlenmez: sarmaldaki hedefe +1d6. HEX-TAKIM (kural sürümü 213): seçilen tür zırhtaki bir Seviye 3 taşın türüyse kılıcın ve sarmalın 2d6'sı 3d6 olur."
      }
     ],
     "riskler": "Zırh giyilmeden kullanılamadığı için bu kılıcı çekmek her zaman Kararma bedelini göze almak demektir; kullanıldığı her savaş zırhın Kararma artışına +2 daha ekler. Bir hedef sarmalanmışken başka düşmana vurmak için önce sarmal bırakılmalıdır. Final Akıbeti: Yol A'da (Ölümsüz Koruyucu) zırh Kıta Ejderhası'na geçtiğinde kılıcın tüm karanlık gücü kalıcı olarak söner ve kılıç savaş dışı bir Devrim Simgesi olarak kalır; Yol B'de (Yeni Hex) ise tam gücüyle ve 3/UD Boğucu Kıskaç yüküyle sınırsızca kullanılır.",
     "kimlerKullanamaz": "Hex'in Paladin Zırhı'nı giymeyen hiç kimse bu kılıcı savaşta kullanamaz. Zırh giyiliyken dahi Martial silah yetkinliği olmayan karakter yetkinlik bonusunu ekleyemez; STR 13 altında dezavantaj alır.",
     "eskiAd": "Kaltakkıran's Maw-Chain Greatsword"
+   },
+   "ikiForm": {
+    "kilit": "kaltakkirans-paladin-armor",
+    "bonus": 3,
+    "zar": "1d6",
+    "fiziksel": [
+     "slashing",
+     "bludgeoning",
+     "piercing"
+    ],
+    "turler": [
+     "fire",
+     "cold",
+     "lightning",
+     "thunder",
+     "acid",
+     "poison",
+     "necrotic",
+     "radiant",
+     "psychic",
+     "force"
+    ],
+    "kilic": {
+     "ad": "Kilitli Kılıç",
+     "erisimFt": 5,
+     "ustalik": "graze",
+     "adaptif": "2d6",
+     "tasAdaptif": "3d6"
+    },
+    "zincir": {
+     "ad": "Açık Zincir",
+     "erisimFt": 15,
+     "ustalik": "topple",
+     "adaptif": "1d6",
+     "sarmal": "2d6",
+     "tasSarmal": "3d6",
+     "cekFt": 5
+    }
    },
    "paket": {
     "s136": {
@@ -19705,19 +19739,22 @@
          "tur": "saldiriEtkisi",
          "etki": "bonus",
          "miktar": 3,
-         "saldiri": "yakin"
+         "saldiri": "yakin",
+         "surumMax": 212
         },
         {
          "tur": "ekHasar",
          "zar": "1d6",
          "hasarTuru": "slashing",
-         "saldiri": "yakin"
+         "saldiri": "yakin",
+         "surumMax": 212
         },
         {
          "tur": "ekHasar",
          "zar": "1d6",
          "hasarTuru": "piercing",
-         "saldiri": "yakin"
+         "saldiri": "yakin",
+         "surumMax": 212
         }
        ]
       },
@@ -19731,7 +19768,14 @@
          "id": "kaltak-form",
          "sure": "kalici",
          "ekHasar": "2d6",
-         "hasarTuru": "slashing"
+         "hasarTuru": "slashing",
+         "surumMax": 212
+        },
+        {
+         "tur": "silahFormu",
+         "tetik": "bonus",
+         "form": "kilic",
+         "surumMin": 213
         }
        ]
       },
@@ -19746,7 +19790,14 @@
          "sure": "kalici",
          "ekHasar": "1d6",
          "hasarTuru": "slashing",
-         "erisimFt": 10
+         "erisimFt": 10,
+         "surumMax": 212
+        },
+        {
+         "tur": "silahFormu",
+         "tetik": "bonus",
+         "form": "zincir",
+         "surumMin": 213
         }
        ]
       },
@@ -19775,7 +19826,8 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 212
         },
         {
          "tur": "surekliHasar",
@@ -19791,7 +19843,32 @@
          },
          "kosul": [
           "hedefDurum:Restrained"
-         ]
+         ],
+         "surumMax": 212
+        },
+        {
+         "tur": "kiskac",
+         "tetik": "eylem",
+         "hedef": "dusman",
+         "menzilFt": 15,
+         "save": {
+          "yetenek": "str",
+          "dc": 18
+         },
+         "digerYetenek": "dex",
+         "zar": "2d6",
+         "tasZar": "3d6",
+         "yuzey": {
+          "fire": "fire",
+          "cold": "ice",
+          "acid": "acid",
+          "poison": "poison"
+         },
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 213
         }
        ]
       },
@@ -19810,7 +19887,8 @@
           "hedefDurum:Restrained"
          ],
          "basarisizCekFt": 10,
-         "basarisizDurum": "Prone"
+         "basarisizDurum": "Prone",
+         "surumMax": 212
         },
         {
          "tur": "bicim",
@@ -19822,7 +19900,31 @@
          "kosul": [
           "hedefDurum:Restrained"
          ],
-         "surumMin": 201
+         "surumMin": 201,
+         "surumMax": 212
+        },
+        {
+         "tur": "hasar",
+         "tetik": "bonus",
+         "hedef": "dusman",
+         "menzilFt": 15,
+         "zar": "2d6",
+         "hasarTuru": "slashing",
+         "kosul": [
+          "sarmalimda"
+         ],
+         "basarisizCekFt": 10,
+         "basarisizDurum": "Prone",
+         "surumMin": 213
+        },
+        {
+         "tur": "silahFormu",
+         "tetik": "bonus",
+         "form": "kilic",
+         "kosul": [
+          "sarmalimda"
+         ],
+         "surumMin": 213
         }
        ]
       },
@@ -19837,7 +19939,8 @@
          "saldiri": "yakin",
          "kosul": [
           "hedefDurum:Restrained"
-         ]
+         ],
+         "surumMax": 212
         }
        ]
       }

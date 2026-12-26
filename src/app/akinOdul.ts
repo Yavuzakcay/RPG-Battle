@@ -48,7 +48,7 @@ export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
   if (esyasiVar(sheet, it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
   // Görev KUSANMA: büyülü silah, zırh ve kalkan kuşanılınca işlemeli (yetkinlik, eğitim, AC düşmemesi, boş el); yerinden çıkanın uyumu boşalır.
   const tur = kusanmaTuru(it);
-  if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name]) > maxAttuned(sheet)) return false;
+  if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name], kusanili(sheet)) > maxAttuned(sheet)) return false;
   if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
   if (tur && !kusanmaUygun(sheet, it)) return false;

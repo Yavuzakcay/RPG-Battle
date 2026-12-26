@@ -77,6 +77,8 @@ export interface CharacterSheet {
   soyKapali?: true;
   /** Görev HARIS-ESYA: savaş sürümü < 180'de kurulan savaşçıda uyum sınırı 3 (yalnız motor yazar; kayda girmez). */
   uyumEski?: true;
+  /** Görev HEX-TAKIM: savaş sürümü < 213'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
+  uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
   yuvaKapali?: true;
   /** Görev MAHSER-YOL-A: savaş kurulumunun yazdığı taban canavar puanları (yüksek olan kalır); kayda ve oluşturucuya girmez. */
@@ -236,15 +238,20 @@ export function maxAttuned(sheet: Partial<Pick<CharacterSheet, 'classId' | 'leve
   return Math.max(MAX_ATTUNED, ...cls.map((c) => attuneSlots(c.classId, c.level, c.subclassId)));
 }
 
+type UyumSheet = Partial<Pick<CharacterSheet, 'itemNames' | 'yuvalar' | 'armorName' | 'shield' | 'uyumBedelsiz'>>;
+/** Görev HEX-TAKIM: eşyanın tuttuğu uyum yuvası: Hex'in Paladin Zırhı kaynaşmış taşına göre 1–3 (`yuva-kurallari.json` `uyum`), gerisi 1. */
+const uyumBedeli = (it: Pick<Item, 'id'>, sheet: UyumSheet | undefined): number =>
+  (!sheet?.yuvalar || !sheet.itemNames || sheet.uyumBedelsiz ? 1 : socketImpl()?.uyumBedeli(it.id, { ...sheet, itemNames: sheet.itemNames }) ?? 1);
+
 /** Uyum yuvası sayısı (uyum gerektiren eşyalar; aynı `uyumGrubu` bir kez; Görev YAKINDA-SIFIR Tur 5). */
-export function attunementCount(names: readonly string[]): number {
+export function attunementCount(names: readonly string[], /** Görev HEX-TAKIM: taşlarına göre bedeli büyüyen zırh için karakter. */ sheet?: UyumSheet): number {
   const seen = new Set<string>();
   let n = 0;
   for (const name of names) {
     const it = itemList.find((i) => i.name === name);
     if (!it?.attunement) continue;
     if (it.uyumGrubu) { if (seen.has(it.uyumGrubu)) continue; seen.add(it.uyumGrubu); }
-    n += 1;
+    n += uyumBedeli(it, sheet && { ...sheet, itemNames: [...names] });
   }
   return n;
 }
@@ -253,7 +260,7 @@ export function attunementCount(names: readonly string[]): number {
  * Görev K4: etkisi uygulanan eşyalar. Uyum gerektirmeyenlerin hepsi; uyum gerektirenlerden listedeki ilk 3'ü (`maxAttuned`: Thief 13'te 4; fazlası
  * oluşturucuda sorun sayılır, eski kayıtta etkisiz kalır).
  */
-export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski'>>): string[] {
+export function activeItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz'>>): string[] {
   // Görev SILAH-AILELERI: sınıfa kilitli uyum (`Item.uyumSinif`; sürümsüz): kilidi karşılanmayan eşya etkisiz ve uyum yuvası tutmaz.
   const names = attunedItemNames(kusanili(sheet));
   // Görev MORA-CUBBE-VE-DENGE: giyme şartı (`Item.requires`) çıplak puana bakar (`bareScores`); karşılanmayan eşya etkisiz
@@ -293,20 +300,23 @@ export function requirementMet(it: Pick<Item, 'requires'> | undefined, scores: S
 }
 
 /** Uyum sınırı ve yuva kuralıyla taşınan eşyalar (giyme şartı denetlenmeden; `activeItemNames` şartı ekler). */
-function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski'>>): string[] {
+function attunedItemNames(sheet: Pick<CharacterSheet, 'itemNames'> & Partial<Pick<CharacterSheet, 'yuvalar' | 'armorName' | 'shield' | 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations' | 'uyumEski' | 'uyumBedelsiz'>>): string[] {
   let attuned = 0;
   // Görev HARIS-ESYA: hak yalnız dördüncü uyumlu eşyada sorulur (çoğu karakterde hiç).
   let hak = 0;
   const hakVar = (n: number): boolean => n <= MAX_ATTUNED || n <= (hak ||= maxAttuned(sheet));
   // Görev YAKINDA-SIFIR Tur 5: aynı uyum grubu (`uyumGrubu`) tek uyum yuvası (ilk üyenin sonucu ötekilere de).
   const groups = new Map<string, boolean>();
+  // Görev HEX-TAKIM: birden çok yuva kaplayan eşya yuvalarını önce alır (taşan öteki uyumlu eşyalar etkisiz kalır).
+  const agir = new Map(sheet.yuvalar ? sheet.itemNames.flatMap((n): Array<[string, number]> => { const it = itemList.find((i) => i.name === n); const b = it?.attunement ? uyumBedeli(it, sheet) : 1; return b > 1 ? [[n, b]] : []; }) : []);
+  for (const b of agir.values()) attuned += b;
   const base = sheet.itemNames.filter((n) => {
     const it = itemList.find((i) => i.name === n);
     // Görev KATALOG-GUC-TAM D: yuva sistemine kayıtlı mühür taşı gevşek taşınınca etkisiz (yalnız yuvada; `sockets.ts`).
     if (it && socketImpl()?.isStone(it.id)) return false;
     // Görev SILAH-AILELERI: sınıf kilidi karşılanmayan eşyaya uyumlanılamaz (etkisiz; uyum yuvası tutmaz).
     if (it?.uyumSinif && !classLockMet(it, sheet)) return false;
-    if (!it?.attunement) return true;
+    if (!it?.attunement || agir.has(n)) return true;
     const g = it.uyumGrubu;
     if (g && groups.has(g)) return groups.get(g) as boolean;
     attuned += 1;
