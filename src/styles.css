@@ -672,6 +672,7 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .chip.equip { align-items: flex-start; }
 .chip.equip > span { display: flex; flex-direction: column; gap: 1px; }
 .chip.equip small { font-size: 11px; color: var(--mute); }
+.chip.equip small.error { color: var(--enemy); }
 /* Kuyruk K49 B6: eşya grupları ve etki seviyesi renkleri (kenar şeridi). */
 .item-kind-filter, .item-tier-filter { margin: 4px 0; }
 .item-group { margin: 6px 0; border: 1px solid var(--line, #444); border-radius: 8px; padding: 4px 8px; }

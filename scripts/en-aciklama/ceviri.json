@@ -89,9 +89,8 @@
   }
  },
  "farklar": {
-  "buyu/ice-storm": "with the Game Master's SRD completion switch for spells turned off, or in battles saved before rule version 16, the spell rolls a single 7d6 Cold damage instead of 2d10 Bludgeoning plus 4d6 Cold damage.",
-  "buyu/flame-strike": "with the Game Master's SRD completion switch for spells turned off, or in battles saved before rule version 16, the spell rolls a single 10d6 Radiant damage instead of 5d6 Fire plus 5d6 Radiant damage.",
-  "buyu/meteor-swarm": "battles saved before rule version 37 use one Sphere instead of four.",
+  "buyu/ice-storm": "with the Game Master's SRD completion switch for spells turned off, the spell rolls a single 7d6 Cold damage instead of 2d10 Bludgeoning plus 4d6 Cold damage.",
+  "buyu/flame-strike": "with the Game Master's SRD completion switch for spells turned off, the spell rolls a single 10d6 Radiant damage instead of 5d6 Fire plus 5d6 Radiant damage.",
   "buyu/bestow-curse": "on a failed save the cursed target loses its action for the turn instead of taking the Dodge action, and a level 7+ spell slot lasts 8 hours like a level 5 slot (a level 9 slot is not permanent).",
   "esya/ammunition-of-slaying": "the extra damage is Piercing, not Force.",
   "esya/sword-of-sharpness": "a critical hit deals an extra 4d6 Slashing damage instead of 14 Slashing damage and 1 Exhaustion level.",

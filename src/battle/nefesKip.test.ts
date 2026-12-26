@@ -1,6 +1,6 @@
 /**
  * Görev NEFES-IKI-KIP (kural sürümü 171): iki kip (ışın, nefes), ortak şarj, alandaki dostu iyileştirme (Judgment Breath), her zayıflığı
- * tetikleme (Ten Seals Breath), yapay zekâ seçimi ve eski sürümler.
+ * tetikleme (Ten Seals Breath), yapay zekâ seçimi ve eski sürümler. METIN-DUZELT PR C (203): gökten sütun kipi.
  */
 import { describe, expect, it } from 'vitest';
 import { getMonster } from '../data';
@@ -15,15 +15,16 @@ import { NEFES_KIP_VERSION, nefesKipOn } from './nefesKipSurum';
 import { applyEvents } from './reduce';
 import { CURRENT_RULES } from './ruleVersion';
 import { saveWhyFor } from './saveWhy';
-import { areaActExtras } from '../ui/hud';
+import { areaActExtras, areaAttacksOf } from '../ui/hud';
+import { areaReachesAltitude } from './altitude';
 import { distance } from '../rules/hex';
 import { bodyOf } from './body';
 import { occupantAt } from './movement';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 
 const HEX = ['dragon-of-hexonia-a', 'dragon-of-hexonia-b'];
-/** Saldırı dizinleri (171+): 4 Judgment ışın, 5 Ten Seals ışın, 6 Judgment nefes, 7 Ten Seals nefes. */
-const J_ISIN = 4, T_ISIN = 5, J_NEFES = 6, T_NEFES = 7;
+/** Saldırı dizinleri (171+): 4 Judgment ışın, 5 Ten Seals ışın, 6 Judgment nefes, 7 Ten Seals nefes; 203+ 8 Judgment sütun, 9 Ten Seals sütun. */
+const J_ISIN = 4, T_ISIN = 5, J_NEFES = 6, T_NEFES = 7, J_SUTUN = 8, T_SUTUN = 9;
 const at = (col: number, row = 3) => ({ col, row });
 const foe = (id: string, col: number, p: Partial<Combatant> = {}, row = 3) => mk(id, { ownerId: 'p1', hp: 2000, maxHp: 2000, pos: at(col, row), ...p });
 const dost = (id: string, col: number, p: Partial<Combatant> = {}, row = 3) => mk(id, { side: 'enemies', hp: 50, maxHp: 400, pos: at(col, row), ...p });
@@ -59,7 +60,7 @@ describe('NEFES-IKI-KIP: sürüm ve veri', () => {
     expect(getMonster(HEX[0]!).attacks).toEqual(getMonster(HEX[1]!).attacks);
     const d = combatantFromMonster(getMonster(HEX[0]!), { id: 'D' });
     expect(d.attacks.map((a) => [a.name, a.kip])).toEqual([['World-Breaker Bite', undefined], ['Shaper Claw', undefined], ['Landslide Tail', undefined], ['Sovereign Presence', undefined],
-      ['Judgment Breath', 'isin'], ['Ten Seals Breath', 'isin'], ['Judgment Breath', 'nefes'], ['Ten Seals Breath', 'nefes']]);
+      ['Judgment Breath', 'isin'], ['Ten Seals Breath', 'isin'], ['Judgment Breath', 'nefes'], ['Ten Seals Breath', 'nefes'], ['Judgment Breath', 'sutun'], ['Ten Seals Breath', 'sutun']]);
   });
   it('ışın bugünkü çizgi; nefes koni: uzunluk 3/4, zar %75 (aşağı); DC, kurtarma, tür ve hedef kuralı aynı', () => {
     for (const [id, ad, isin, nefes] of [[HEX[0]!, 'Judgment Breath', ['line', 300, 30, '30d10', '20d10'], ['cone', 225, undefined, '22d10', '15d10']], [HEX[0]!, 'Ten Seals Breath', ['line', 300, 30, '30d10', '20d10'], ['cone', 225, undefined, '22d10', '15d10']],
@@ -99,17 +100,18 @@ describe('NEFES-IKI-KIP: kipler ve ortak şarj', () => {
       expect(heals(ev)).toEqual([]);
     }
   });
-  it('şarj başına tek nefes: biri kullanılınca dördü de bekler, tek d6 hepsini açar', () => {
+  it('şarj başına tek nefes: biri kullanılınca altısı da bekler, tek d6 hepsini açar', () => {
     const s = arena(HEX[0]!, [foe('A', 6)]);
-    for (const i of [J_ISIN, T_ISIN, J_NEFES, T_NEFES]) {
+    const HEPSI = [J_ISIN, T_ISIN, J_NEFES, T_NEFES, J_SUTUN, T_SUTUN];
+    for (const i of HEPSI) {
       const s2 = applyEvents(s, ufle(s, i));
       expect(C(s2, 'D').rechargeUsed).toEqual([J_ISIN]);
-      for (const j of [J_ISIN, T_ISIN, J_NEFES, T_NEFES]) {
+      for (const j of HEPSI) {
         expect(sarjBekler(C(s2, 'D'), j)).toBe(true);
         expect(monsterAreaEvents(s2, C(s2, 'D'), j, at(14), null, ORTA)).toMatchObject({ ok: false });
       }
       const s3 = applyEvents(s2, [{ type: 'recharge_rolled', actorId: 'D', attackIndex: J_ISIN, d6: 5, recharged: true }]);
-      expect([J_ISIN, T_ISIN, J_NEFES, T_NEFES].some((j) => sarjBekler(C(s3, 'D'), j))).toBe(false);
+      expect(HEPSI.some((j) => sarjBekler(C(s3, 'D'), j))).toBe(false);
     }
   });
   it('komut yolundan (execute): Game Master kipi seçer, tur başında tek şarj zarı', () => {
@@ -196,15 +198,17 @@ describe('NEFES-IKI-KIP: Ten Seals Breath her zayıflığı tetikler', () => {
 describe('NEFES-IKI-KIP: yapay zekâ', () => {
   const sec = (s: BattleState) => { const c = nefesSec(s, C(s, 'D'), 'nefes', new Set(Object.values(s.combatants).filter((x) => x.side === 'party').map((x) => x.id))); return c?.type === 'monster_attack' ? c.attackIndex : null; };
   // Köşeden ≈41° açılan iki hedef: 30 ft'lik ışın birini, koni ikisini kapsar.
-  const genis = (p: Partial<Combatant> = {}) => arena(HEX[0]!, [foe('A', 14, p, 0), foe('B', 8, p, 6)], CURRENT_RULES, { pos: at(0, 0) });
-  it('tek hedefte ışın; koni daha çok düşman kapsıyorsa nefes; tetiklenen yoksa Judgment', () => {
+  const genis = (p: Partial<Combatant> = {}, v = CURRENT_RULES) => arena(HEX[0]!, [foe('A', 14, p, 0), foe('B', 8, p, 6)], v, { pos: at(0, 0) });
+  it('tek hedefte ışın; koni daha çok düşman kapsıyorsa nefes (203+ hasarı büyük olan sütun); tetiklenen yoksa Judgment', () => {
     expect(sec(arena(HEX[0]!, [foe('A', 6)]))).toBe(J_ISIN);
-    expect(sec(genis())).toBe(J_NEFES);
+    expect(sec(genis({}, 202))).toBe(J_NEFES);
+    expect(sec(genis())).toBe(J_SUTUN);
   });
-  it('zayıflığı ya da kurtarma dezavantajı tetiklenen hedefte Ten Seals (iki kipte de)', () => {
+  it('zayıflığı ya da kurtarma dezavantajı tetiklenen hedefte Ten Seals (bütün kiplerde)', () => {
     expect(sec(arena(HEX[0]!, [foe('A', 6, { vulnerabilities: ['fire'] })]))).toBe(T_ISIN);
     expect(sec(arena(HEX[0]!, [foe('A', 6, { saves: { str: 0, dex: 0, con: 20, int: 0, wis: 0, cha: 0 }, effects: [fx({ saveDisVs: [{ damage: 'cold' }] })] })]))).toBe(T_ISIN);
-    expect(sec(genis({ vulnerabilities: ['cold'] }))).toBe(T_NEFES);
+    expect(sec(genis({ vulnerabilities: ['cold'] }, 202))).toBe(T_NEFES);
+    expect(sec(genis({ vulnerabilities: ['cold'] }))).toBe(T_SUTUN);
   });
   it('alanda yaralı dost varsa Judgment; tetiklenen hedefin farkı iyileştirmeden büyükse Ten Seals', () => {
     const yarali = [dost('Y', 4), dost('Z', 5)];
@@ -218,7 +222,7 @@ describe('NEFES-IKI-KIP: yapay zekâ', () => {
     expect(chooseCommand(s)).toMatchObject({ type: 'monster_attack', attackIndex: J_ISIN });
     const dolu = { ...s, combatants: { ...s.combatants, D: { ...C(s, 'D'), rechargeUsed: [J_ISIN] } } };
     const c = chooseCommand(dolu);
-    expect(c.type === 'monster_attack' && [J_ISIN, T_ISIN, J_NEFES, T_NEFES].includes(c.attackIndex)).toBe(false);
+    expect(c.type === 'monster_attack' && [J_ISIN, T_ISIN, J_NEFES, T_NEFES, J_SUTUN, T_SUTUN].includes(c.attackIndex)).toBe(false);
   });
   it('Captive Dragon dostu vuran yönü seçmez', () => {
     const s = arena('tutsak-dragon', [foe('A', 6), dost('Y', 5)]);
@@ -227,6 +231,81 @@ describe('NEFES-IKI-KIP: yapay zekâ', () => {
       const ev = ufle(s, c.attackIndex, c.targetHex);
       expect((ev[0] as Extract<BattleEvent, { type: 'area_used' }>).targetIds).toEqual(['A']);
     } else expect(c).toBeNull();
+  });
+});
+
+describe('METIN-DUZELT PR C (203): gökten sütun kipi', () => {
+  /** 70×17 düz alan (5 ft): menzil ve yarıçap sınırı ölçülebilsin. */
+  const saha = (others: Combatant[], v = CURRENT_RULES, pos = at(1, 8)): BattleState => {
+    const s = arena(HEX[0]!, others, v, { pos });
+    return { ...s, map: { ...(s.map as NonNullable<BattleState['map']>), tiles: Array.from({ length: 17 }, () => '.'.repeat(70)) } };
+  };
+  const alan = (ev: BattleEvent[]) => ev[0] as Extract<BattleEvent, { type: 'area_used' }>;
+
+  it('menzil 300 ft, yarıçap 60 ft; hasar, kurtarma ve şarj ışınınki; 202 ve altında kip yok, dizinler aynı', () => {
+    const d = C(saha([foe('A', 6)]), 'D');
+    for (const [sutun, isin] of [[J_SUTUN, J_ISIN], [T_SUTUN, T_ISIN]] as const) {
+      const [a, b] = [d.attacks[sutun]!, d.attacks[isin]!];
+      expect(a.area).toEqual({ shape: 'sphere', sizeFt: 60, origin: 'point', rangeFt: 300, targets: 'enemies', gokten: true });
+      expect({ ad: a.name, dice: a.damageDice, tur: a.damageType, save: a.save, sarj: a.sarj, recharge: a.recharge, heal: a.dostIyilestir, z: a.herZayiflik })
+        .toEqual({ ad: b.name, dice: b.damageDice, tur: b.damageType, save: b.save, sarj: b.sarj, recharge: b.recharge, heal: b.dostIyilestir, z: b.herZayiflik });
+    }
+    const s = saha([foe('A', 40, {}, 8), foe('SINIR', 52, {}, 8), foe('DIS', 53, {}, 8)]);
+    const ev = ufle(s, J_SUTUN, at(40, 8));
+    expect(alan(ev)).toMatchObject({ shape: 'sphere', sizeFt: 60, targetIds: ['A', 'SINIR'] });
+    // Işınla aynı hasar (ORTA: 30d10 kuvvet + 20d10 ışıltı, kurtarma tutmaz).
+    expect(kayip(s, ev, 'A')).toBe(300);
+    expect(kayip(s, ev, 'DIS')).toBe(0);
+    // Menzil gövdeden 300 ft = 60 altıgen.
+    const uzak = (col: number) => monsterAreaEvents(s, C(s, 'D'), J_SUTUN, at(col, 8), null, ORTA);
+    const son = Math.max(...Array.from({ length: 70 }, (_, i) => i).filter((c) => c !== 1 && uzak(c).ok));
+    expect(son - Math.max(...bodyOf(s, C(s, 'D')).map((h) => h.col))).toBe(60);
+    expect(uzak(son + 1)).toMatchObject({ ok: false });
+    for (const v of [171, 201, 202]) {
+      const eski = C(saha([foe('A', 6)], v), 'D');
+      expect(eski.attacks.map((a) => a.kip).filter(Boolean)).toEqual(['isin', 'isin', 'nefes', 'nefes']);
+      expect(eski.attacks).toEqual(combatantFromMonster(getMonster(HEX[0]!), { id: 'D', kuralSurumu: v }).attacks);
+      expect(eski.attacks).toEqual(d.attacks.slice(0, 8));
+    }
+  });
+  it('gökten: çemberdeki yaratığın irtifası sorulmaz', () => {
+    const ucan = mk('U', { hp: 10, maxHp: 10, pos: at(5), altitudeFt: 500 } as Partial<Combatant>);
+    const s = saha([foe('A', 6)]);
+    const spec = C(s, 'D').attacks[J_SUTUN]!.area!;
+    expect(areaReachesAltitude(s, spec, ucan)).toBe(true);
+    expect(areaReachesAltitude(s, spec, ucan, 0)).toBe(true);
+    expect(areaReachesAltitude(s, { ...spec, gokten: undefined }, ucan)).toBe(false);
+  });
+  it('Judgment dostu 100 iyileştirir ve ona zarar vermez; Ten Seals iyileştirmez, zayıflığı tetikler', () => {
+    const s = saha([foe('A', 30, { vulnerabilities: ['cold'] }, 8), dost('Y', 33, {}, 8)]);
+    const j = ufle(s, J_SUTUN, at(30, 8)), t = ufle(s, T_SUTUN, at(30, 8));
+    expect(heals(j).map((e) => [e.targetId, e.amount])).toEqual([['Y', 100]]);
+    expect([j, t].map((ev) => save(ev, 'Y'))).toEqual([undefined, undefined]);
+    expect(heals(t)).toEqual([]);
+    expect(kayip(s, t, 'A')).toBe(2 * kayip(s, j, 'A'));
+  });
+  it('yapay zekâ: ışına da koniye de sığmayan kümede sütun; dostu ayağa kaldırmak için de; Game Master önizlemesi iyileşeni gösterir', () => {
+    const sec = (s: BattleState) => nefesSec(s, C(s, 'D'), 'nefes', new Set(Object.values(s.combatants).filter((x) => x.side === 'party').map((x) => x.id)));
+    // Uzun menzil: koniye (225 ft) sığmaz, 30 ft'lik hatta yalnız biri girer.
+    const uzak = saha([foe('A', 56, {}, 2), foe('B', 56, {}, 8), foe('C', 56, {}, 14)]);
+    const c = sec(uzak);
+    expect(c).toMatchObject({ type: 'monster_attack', attackIndex: J_SUTUN });
+    const r = execute(uzak, c!, GM, ORTA);
+    if (!r.ok) throw new Error(r.error);
+    expect(alan(r.events.filter((e) => e.type === 'area_used')).targetIds.sort()).toEqual(['A', 'B', 'C']);
+    // Görünen tek düşman menzil dışında; 0 HP iki dost ayrı yönlerde: tek sütun ikisini de kaldırır.
+    const sifir = { hp: 0, life: 'dying' as const, conditions: ['Unconscious'], deathSaves: { successes: 0, failures: 0 } } as Partial<Combatant>;
+    const kurtar = saha([foe('A', 69, {}, 8), dost('X', 30, sifir, 2), dost('Z', 30, sifir, 13)], CURRENT_RULES, at(30, 8));
+    const k = sec(kurtar);
+    expect(k).toMatchObject({ attackIndex: J_SUTUN });
+    const kr = execute(kurtar, k!, GM, ORTA);
+    if (!kr.ok) throw new Error(kr.error);
+    expect(['X', 'Z'].map((id) => C(kr.state, id).hp)).toEqual([100, 100]);
+    expect(areaActExtras(kurtar, C(kurtar, 'D'), { kind: 'monster', index: J_SUTUN }, at(30, 7), []).heals.map((x) => x.c.id).sort()).toEqual(['X', 'Z']);
+  });
+  it('ekranda üç kip aynı eylemin altında: Işın, Nefes, Sütun', () => {
+    expect(areaAttacksOf(C(saha([foe('A', 6)]), 'D')).map((x) => x.name).filter((n) => n.includes('·')))
+      .toEqual(['Judgment Breath · Işın', 'Judgment Breath · Nefes', 'Judgment Breath · Sütun', 'On Mühür Nefesi · Işın', 'On Mühür Nefesi · Nefes', 'On Mühür Nefesi · Sütun']);
   });
 });
 

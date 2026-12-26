@@ -7,6 +7,7 @@
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
 import { itemTone } from '../../rules/itemWorks';
+import { gucMetni } from '../../ui/trDesc';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
 import type { Lang, Strings } from '../../i18n';
@@ -156,7 +157,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     }
     const ek = ilkelTasKaynagi(id);
     if (ek.length) S.ne.push(...row(L.muhur.ganimetEk, ek.join(', ')));
-    for (const o of k.ozellikler) S.nasil.push({ label: `${o.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: o.not ? `${o.metin} (${o.not})` : o.metin, trOnly: tr || undefined });
+    for (const o of k.ozellikler) S.nasil.push({ label: `${o.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: gucMetni(o), trOnly: tr || undefined });
     S.etken.push(...row(L.l.category, k.yuva, T));
     // Görev KATALOG-GUC-TAM D: mühür taşı yuvaya takılır (gevşek taş etkisiz; `src/rules/sockets.ts`).
     if (isStone(id)) S.etken.push(...row(L.muhur.socket, stoneHostKinds(id).map((h) => L.muhur.hosts[h] ?? h).join(', ')));

@@ -4,6 +4,7 @@
  * - zırh: tam bir gövde zırhı (varsayılan Zırhsız) + isteğe bağlı kalkan; eğitimsiz kuşanmak engellenmez, ceza uyarısı;
  * - silah: sayı sınırı yok (yalnız taşıma sınırı); Weapon Mastery hakkı sınıf tablosundan (`masteryRight`), yalnız uygun silahlarda;
  * - eşya: yalnız uyum (attunement) gerektirenler sayılır, en çok `maxAttuned` (3; Thief 13 Use Magic Device'ta 4); diğerlerinin sayı sınırı yok;
+ *   uyum koşulu (sınıf, büyücülük, tür) yalnız yeni takılırken denetlenir (`takmaKosulu.ts`; kayıtta olan eşya `eskiEsya` muaf), nedeni eşyanın altında;
  * - taşıma: Ayarlar'daki taşıma kuralı (SRD: Güç × 15 lb aşılamaz).
  * Seçilmişler hep görünür; ekleme listeleri ("Silah ekle", "Eşya ekle") katlanır.
  * ARAYUZ-SADE-9 (S13): taşıma çubuğu yalnız sınıra %75'ten yakınken (`carryNear`); zırhta yalnız seçili kart açıkta, türler ve
@@ -29,6 +30,7 @@ import { RecoBar, RecoTag, useRecoSets } from './Reco';
 import { SocketPanel } from './Sockets';
 import { isStone } from '../../rules/sockets';
 import type { Item } from '../../data';
+import { takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
 
 /** Ortak simgeler (glif): eşya özeti ham SRD metnine (`it.text`) düşmediyse simgeli; düştüyse metin aynen. */
 const rawFallback = (it: Item): boolean => !!it.text && itemSummary(it).includes(it.text);
@@ -36,6 +38,13 @@ const itemSumNode = (it: Item) => (rawFallback(it) ? itemSummary(it) : <GlyphTex
 const itemDescPart = (it: Item): string | undefined => (rawFallback(it) ? undefined : itemDetail(it));
 
 type SetFn = (patch: Partial<CharacterSheet>) => void;
+
+/** Görev METIN-DUZELT PR C: eşyanın neden takılamadığı (geçerli dilde). */
+export function takmaMetni(x: TakmaEngeli): string {
+  const T = t().builder.wiz.takma;
+  if (x.neden === 'sinif') return T.sinif(x.siniflar.length < 2 ? x.siniflar.join('') : `${x.siniflar.slice(0, -1).join(', ')} ${T.ya} ${x.siniflar[x.siniflar.length - 1]}`);
+  return x.neden === 'tur' ? T.tur(x.tur, x.esya) : T[x.neden];
+}
 
 /** Silahın tek satırlık özeti: hasar + tür + yakın/menzilli (özellik terimleri ⓘ'de). */
 function weaponLine(w: (typeof weapons)[number]): string {
@@ -53,7 +62,7 @@ function weaponTip(w: (typeof weapons)[number]): string {
   return [weaponDetail(w), ...props, ...mastery].filter(Boolean).join('\n');
 }
 
-export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSheet; set: SetFn; carryRule: CarryRule }) {
+export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { sheet: CharacterSheet; set: SetFn; carryRule: CarryRule; /** Kayıtta zaten takılı eşyalar: uyum koşulu denetlenmez. */ eskiEsya?: readonly string[] }) {
   const L = t();
   const T = L.builder;
   const W = T.wiz;
@@ -100,6 +109,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
   const attuned = attunementCount(s.itemNames);
   const attuneMax = maxAttuned(s);
   const attuneFull = attuned >= attuneMax;
+  const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i);
   const [itemQ, setItemQ] = useState('');
   const [kindF, setKindF] = useState<ItemKind | null>(null);
@@ -232,6 +242,7 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
             {chosenItems.map((it) => (
               <li key={it.name} className="eq-row on">
                 <span className="eq-main"><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{lb(it.weight, it.weightApprox)}
+                  {((x) => x && <small className="error">{takmaMetni(x)}</small>)(engelOf(it))}
                   {/* Görev KARAR104 (A10): silah eşyasının bağlı silahı; varsayılan ana silah (ilk uygun), oyuncu isterse seçer. */}
                   {/* Görev YAKINDA-SIFIR Tur 5: Mühür Taşı / kalıcı efsunun yuvası (yoksa tılsım). */}
                   {isSlotItem(it.name) && <label className="bound-weapon sigil-slot"><small>{W.sigilSlot}</small>
@@ -301,12 +312,13 @@ export function EquipmentStep({ sheet: s, set, carryRule }: { sheet: CharacterSh
                     {list.map((it) => {
                       // Tur 5: aynı uyum grubundan biri zaten seçiliyse (ikizler) yeni yuva gerekmez.
                       const locked = !!it.attunement && attuneFull && !(it.uyumGrubu && s.itemNames.some((n) => items.find((x) => x.name === n)?.uyumGrubu === it.uyumGrubu));
+                      const engel = engelOf(it);
                       return (
-                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
+                        <label key={it.name} className={`chip equip tier-${itemTier(it)}`} title={engel ? takmaMetni(engel) : locked ? W.attuneFull(attuneMax) : itemDetail(it)}>
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
-                          <input type="checkbox" checked={false} disabled={locked}
+                          <input type="checkbox" checked={false} disabled={locked || !!engel}
                             onChange={(e: { target: { checked: boolean } }) => set({ itemNames: toggle(s.itemNames, it.name, e.target.checked) })} />
-                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{it.attunement && <small className="mute">{W.attuneTag}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : it.attunement && <small className="mute">{W.attuneTag}</small>}{lb(it.weight, it.weightApprox)}</span>
                         </label>
                       );
                     })}

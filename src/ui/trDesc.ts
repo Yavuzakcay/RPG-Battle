@@ -4,6 +4,7 @@
  * Türkçe" notu. Açıklama hiç yoksa undefined.
  */
 import { enAciklama, trAciklama, type AciklamaTuru } from '../data';
+import type { KatalogOzellik } from '../data';
 import { getLang, t } from '../i18n';
 
 export function describeTr(tur: AciklamaTuru, id: string): string | undefined {
@@ -13,3 +14,9 @@ export function describeTr(tur: AciklamaTuru, id: string): string | undefined {
   if (en) return en;
   return text ? t().common.descTrOnly : undefined;
 }
+
+/**
+ * Görev METIN-DUZELT PR C: katalog eşyasının gücü kartta (Dungeondex prospektüsü, Akın ödülü): verideki metin ve varsa oyundaki farkı
+ * düz dille söyleyen oyuncu notu. Geliştirici notu (`not`) hiçbir yerde gösterilmez.
+ */
+export const gucMetni = (o: KatalogOzellik): string => (o.oyuncuNotu ? `${o.metin} (${o.oyuncuNotu})` : o.metin);
