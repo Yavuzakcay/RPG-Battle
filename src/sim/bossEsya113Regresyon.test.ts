@@ -28,6 +28,12 @@ function fnv(s: string): string {
   return (h >>> 0).toString(16);
 }
 
+/** METIN-DUZELT PR D: üç boss eşyasının yük kaynağına sonradan yazılan dinlenme bilgisi (`yenilenme`, `uzunZar`). Yalnız ilk olaydaki
+ * savaşçı kopyasında durur, savaşta okunmaz (veri farkı; zar ve karar aynı). Altın imzalar bu bilgi yokken alındı. */
+const BOSS_YUKU = new Set(['korku', 'yanki', 'golge', 'perde', 'savurus']);
+export const yukBilgisi = (o: unknown, k: string): boolean =>
+  (k === 'yenilenme' || k === 'uzunZar') && (o as { tur?: string }).tur === 'kaynak' && BOSS_YUKU.has((o as { id: string }).id);
+
 /** Kâğıt bossun kısa savaşı (20. seviye standart parti, Çöl, 3 tur): olay akışının imzası. */
 export function bossSignature(sheet: CharacterSheet, seed: number, version: number): { sig: string; session: Session } {
   setDefaultRuleVersion(version);
@@ -49,7 +55,8 @@ export function bossSignature(sheet: CharacterSheet, seed: number, version: numb
   }
   // Profile 113'te eklenen YZ alanları (`rol`, `kaynak`, `esyaOnceligi`) 112'de okunmaz; olaylardaki savaşçı kopyasından süzülür
   // (veri farkı, davranış farkı değil). `ucus` kalır.
-  const strip = (k: string, v: unknown) => {
+  const strip = function (this: unknown, k: string, v: unknown) {
+    if (yukBilgisi(this, k)) return undefined;
     // Görev ZIHIN-ATLAMA-1: profilin `zihinAtlama` alanı 115 ve altında okunmaz (veri farkı).
     if (k === 'zihinAtlama') return undefined;
     if (k !== 'yz' || !v || typeof v !== 'object') return v;

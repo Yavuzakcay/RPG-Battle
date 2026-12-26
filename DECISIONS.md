@@ -18,6 +18,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Kartlar (sürümsüz):** 52 gücün metni oyundaki hâlini söylüyor, "Oyunda …" notu kalktı. İngilizcesi de yazıldı (`KatalogOzellik.en`); öbür katalog güçlerinin İngilizcesi hâlâ yok, onlarda "yalnız Türkçe" notu duruyor.
 - **Akın:** kartı oyunla birebir aynı olan eşya ödül havuzuna girdiği için 39 eşya daha girdi (386 → 425).
 - **CLAUDE.md:** `tabanTarama` testi her PR'da koşulur.
+- **PR D'den kalan kırmızı kapandı:** `bossAtolyeRegresyon` testinde Mora ve Tarvok #306'dan beri kırmızıydı. Savaşın bütün olayları aynı; fark yalnız eşya kopyasına yazılan dinlenme bilgisiydi, test onu artık süzüyor (`yukBilgisi`).
 - **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Hex, Tarvok) DENGE.md'de.
 - Testler `src/battle/metinDuzelt207.test.ts`, `src/dungeondex/gucEn.test.ts`, regresyon `src/sim/metinDuzelt207Regresyon.test.ts` (bu eşyalar yoksa 207 = 206; dört harita 5 ft, Orman 3 ft).
 
