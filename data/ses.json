@@ -190,6 +190,9 @@
     "derinlikler-lav-salonu": {
       "varsayilan": {"ambient": ["ortam-volkan-a", "ortam-volkan-b"], "music": "gunduz"}
     },
+    "derinlikler-isinlanma-salonu": {
+      "varsayilan": {"ambient": ["ortam-volkan-a", "ortam-volkan-b"], "music": "gunduz"}
+    },
     "kanyon-koprusu": {
       "varsayilan": {"ambient": ["ortam-volkan-a", "ortam-volkan-b"], "music": "gunduz"}
     },

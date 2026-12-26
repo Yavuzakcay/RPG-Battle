@@ -1,0 +1,78 @@
+{
+ "note": "npm run v2-derle üretir (elle düzenlenmez): kaynak aynı klasördeki ızgara ve v1 haritası.",
+ "id": "derinlikler-isinlanma-salonu",
+ "bolge": "derinlikler",
+ "gorsel": "derinlikler/derinlikler-isinlanma-salonu",
+ "name": "Işınlanma Salonu",
+ "nameEn": "Teleportation Hall",
+ "environmentId": "volkan-lav",
+ "orientation": "flat-top",
+ "offset": "odd-q",
+ "size": {"cols":35,"rows":18},
+ "tiles": [
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############",
+  "###.ttt.......ppppppp......tt.#####",
+  "###tttt.......ppppppp.....ttt.#####",
+  "###.t.......c..~~~~~..c.......#####",
+  "##........ttc..~~~~~..c.......#####",
+  "#.........t....t~t~t...........####",
+  "#.............tt~tttt..........####",
+  "#.............tt~~t~t...........###",
+  "#..............~~~~~...c........###",
+  "##.............~~~~~.ttcc.......###",
+  "##........ttc..~~~~~.tttt.......###",
+  "#..t.t....ttc.ppppppp.t.t.......###",
+  "#..ttt........ppppppp..........t###",
+  "#..ttt.........~~~~~...........t###",
+  "##############s~~~~~s##############",
+  "##############s~~~~~s##############"
+ ],
+ "startZones": {
+  "players": {"colRange":[3,8],"hexes":[[4,7],[6,7],[8,7],[4,8],[5,8],[6,8],[7,8],[8,8],[4,9],[5,9],[6,9],[7,9],[8,9],[4,10],[5,10],[6,10],[7,10],[8,10],[4,11],[5,11],[6,11],[7,11],[8,11],[5,12],[7,12],[5,7],[7,7],[6,6],[6,12],[4,6],[5,6],[3,7],[3,8],[3,9]]},
+  "enemies": {
+   "colRange": [24,30],
+   "hexes": [[24,6],[26,6],[28,6],[30,6],[24,7],[25,7],[26,7],[27,7],[28,7],[29,7],[30,7],[24,8],[25,8],[26,8],[27,8],[28,8],[29,8],[30,8],[24,9],[25,9],[26,9],[27,9],[28,9],[29,9],[30,9],[24,10],[25,10],[26,10],[27,10],[28,10],[29,10],[30,10],[25,11],[26,11],[27,11],[28,11],[29,11],[30,11],[26,12],[27,12],[28,12],[29,12],[30,12]]
+  }
+ },
+ "hide": {
+  "terrain": {},
+  "adjacentTo": {"c":0},
+  "note": "Sütunların arkasında gizlenilir."
+ },
+ "oneriHedef": {
+  "ad": {"tr":"Doğu kapısına ulaş","en":"Reach the eastern gate"},
+  "list": [
+   {"id":"dogu-kapisi","kind":"reach","who":"all","hexes":[[26,5],[27,5],[28,5],[29,5],[26,6],[27,6],[28,6],[29,6],[26,7],[27,7],[28,7],[29,7],[30,7],[26,8],[27,8],[28,8],[29,8],[30,8],[26,9],[27,9],[28,9],[29,9],[30,9],[26,10],[27,10],[28,10],[29,10],[30,10],[26,11],[27,11],[28,11],[29,11],[30,11]]}
+  ]
+ },
+ "variants": [
+  {
+   "id": "varsayilan",
+   "tavanFt": 30,
+   "name": "Derinlikler",
+   "nameEn": "The Depths",
+   "image": "maps/derinlikler/derinlikler-isinlanma-salonu-v2.webp",
+   "rules": [
+    {
+     "id": "lavaEdge",
+     "save": null,
+     "damage": "1d6",
+     "damageType": "fire",
+     "when": "startOfOwnTurn",
+     "requires": ["adjacentToLava"],
+     "note": "Lava bitişik altıgende tur başında 1d6 ateş (Lav Salonu ile aynı)."
+    }
+   ],
+   "effects": [
+    {"kind":"lav","intensity":0.8,"speed":1,"ember":40,"smoke":0.06},
+    {"type":"lavaGlow","intensity":0.6},
+    {"type":"sparks","intensity":0.5},
+    {"type":"heatHaze","intensity":0.4}
+   ]
+  }
+ ],
+ "hexFeet": 3,
+ "izgara": 2
+}
