@@ -2,6 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## CANAVAR-ESYA PR 1: canavarların taşıdığı 21 eşya (2026-12-25; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** 21 yeni katalog kaydı (`data/items-katalog.json`, `OZGUN#801–821`), ikonları (`esya-canavar-1/2.jpg`), TR ve EN açıklamaları, silah bağları. Etkiler yalnız var olan alanlardan ve ilkellerden; motora kod eklenmedi, `data/monsters.json` aynı. Kartta yazan her etki `src/battle/canavarEsya.test.ts`'te gerçek motorda denenir.
+- **Kural sürümü artmadı:** yeni eşya hiçbir eski savaşta yok; var olan eşyaların davranışı değişmedi.
+- **Kurulamadı (karta yazılmadı):** Marksman's Eyepatch'in "uzun menzilde dezavantaj yok" etkisi (menzil dezavantajını kaldıran alan ya da ilkel yok); Barding'in AC'si (binek zırhı yok). İkisi `gizli: true`: Dungeondex'te görünür, oluşturucuda seçilemez, Akın ödülü olmaz. `Item.gizli` yalnız bu iki listeyi süzer.
+- **Uyum ve fiyat** aynı nadirlikteki katalog eşyalarının ölçüsünde: çok nadir ve efsanevi hepsi uyumlu; nadirde sürekli ek hasar ya da iki etki verenler uyumlu, tek ve koşullu etkililer (Kanabo, Samurai Armor, War Scythe) uyumsuz; olağandışı hepsi uyumsuz. DC: olağandışı 13, nadir 14, çok nadir 15.
+- **Yorumlar:** War Scythe'ın +2d6'sı veride `1d6` (motor kritikte zarı ikiye katlar, toplam 2d6); Pharaoh's Nemes'in bakışı tek hedefe; Goblin King's Crown takanın bonus eylemi, dostun tepkisi; Soul Sack'te "yanında" 5 ft, ruhlar savaş sonunda dağılır; Ice Devil's Spear'ın dönüşü için ek veri gerekmedi (fırlatılan silah elden çıkmıyor).
+- **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
+- **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
+- **PR 2** (bütün canavarların eşyası) bu PR birleşince.
 ## CANAVAR-GORSEL-2: kalan SRD canavar jetonları ve uyuyanlar (2026-12-25; yalnız görünüm, kural, kayıt ve oda sürümü aynı)
 
 - **Kapsam:** 45 sayfadan 278 jeton (264 canavar, 14 uyuyan). Önceki PR ile 304 jeton yeni sayfalardan. `public/monsters`'ta eski piksel çizimle yalnız sekiz uyuyan kırmızı ve altın ejderha kaldı.

@@ -31579,6 +31579,1193 @@
    }
   },
   {
+   "id": "khopesh",
+   "name": "Khopesh",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Mumya lordlarının kıvrık bronz kılıcı: isabette ek 1d6 nekrotik hasar verir ve vurduğu hedefin yarasını bir tur kapatmaz.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "onHit": {
+    "dice": "1d6",
+    "type": "necrotic",
+    "label": "Khopesh"
+   },
+   "katalog": {
+    "ref": "OZGUN#801",
+    "tr": "Kopeş",
+    "nadirlik": "cokNadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 7300,
+    "taban": "scimitar",
+    "hasar": "1d6 + 2 kesici + 1d6 nekrotik",
+    "ustalik": "Nick",
+    "silahOzellikleri": [
+     "Finesse",
+     "Light"
+    ],
+    "bonus": "+2",
+    "ozet": "Mumya lordlarının kıvrık bronz kılıcı: isabette ek 1d6 nekrotik hasar verir ve vurduğu hedefin yarasını bir tur kapatmaz.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 2 kesici ve 1d6 nekrotik; Finesse ve Light özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Kapanmayan Yara",
+      "metin": "İsabet alan hedef, senin bir sonraki turunun sonuna kadar can kazanamaz.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Nekrotik direnci ya da bağışıklığı olan yaratıklarda ek hasar azalır ya da işlemez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kapanmayan Yara",
+       "ilkeller": [
+        {
+         "tur": "iyilesmeYok",
+         "tetik": "isabet",
+         "hedef": "vurulan"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pharaohs-nemes",
+   "name": "Pharaoh's Nemes",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Altın ve lacivert şeritli firavun başlığı: takan korkmaz, günde bir kez bakışıyla bir düşmanı dehşete düşürür.",
+   "weight": 1,
+   "effects": {},
+   "passive": {
+    "immune": [
+     "Frightened"
+    ]
+   },
+   "katalog": {
+    "ref": "OZGUN#802",
+    "tr": "Firavun Başlığı",
+    "nadirlik": "cokNadir",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 7400,
+    "ozet": "Altın ve lacivert şeritli firavun başlığı: takan korkmaz, günde bir kez bakışıyla bir düşmanı dehşete düşürür.",
+    "ozellikler": [
+     {
+      "ad": "Temel etki",
+      "metin": "Frightened durumuna bağışıksın.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Firavunun Bakışı (günde bir)",
+      "metin": "Eylemle 60 ft içindeki bir düşman DC 15 WIS kurtarma zarı atar; geçemezse 1 dakika Frightened olur ve her turunun sonunda zarı yineler. Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Korkuya bağışık yaratıklara bakış işlemez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Firavunun Bakışı",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "durumUygula",
+         "tetik": "eylem",
+         "hedef": "dusman",
+         "menzilFt": 60,
+         "durum": "Frightened",
+         "save": {
+          "yetenek": "wis",
+          "dc": 15
+         },
+         "sure": 10,
+         "tekrarKurtulma": true,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kanabo",
+   "name": "Kanabo",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Onilerin demir dikenli ağır sopası: turda bir kez vurduğu hedefi yere serebilir.",
+   "weight": 10,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "katalog": {
+    "ref": "OZGUN#803",
+    "tr": "Kanabo",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 1500,
+    "taban": "maul",
+    "hasar": "2d6 + 1 ezici",
+    "ustalik": "Topple",
+    "silahOzellikleri": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "bonus": "+1",
+    "ozet": "Onilerin demir dikenli ağır sopası: turda bir kez vurduğu hedefi yere serebilir.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 2d6 + 1 ezici; Heavy ve Two-Handed özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Yere Seren Darbe",
+      "metin": "Turda bir kez, isabet alan hedef DC 14 STR kurtarma zarı atar; geçemezse Prone olur.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "İki el ister, kalkanla kullanılamaz; STR 13 altında saldırı dezavantajlıdır.",
+    "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Yere Seren Darbe",
+       "ilkeller": [
+        {
+         "tur": "durumUygula",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "durum": "Prone",
+         "save": {
+          "yetenek": "str",
+          "dc": 14
+         },
+         "turdaBir": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "samurai-armor",
+   "name": "Samurai Armor",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Lake plakalı kızıl samuray zırhı: giyen savaşa herkesten önce hazırdır.",
+   "weight": 40,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#804",
+    "tr": "Samuray Zırhı",
+    "nadirlik": "nadir",
+    "tur": "zirh",
+    "yuva": "orta",
+    "fiyatGp": 1500,
+    "taban": "Half Plate Armor",
+    "bonus": "AC: 15 + DEX (en çok +2)",
+    "ozet": "Lake plakalı kızıl samuray zırhı: giyen savaşa herkesten önce hazırdır.",
+    "ozellikler": [
+     {
+      "ad": "Zırh",
+      "metin": "Temel AC 15 + DEX (en çok +2); Stealth kontrollerinde dezavantaj verir.",
+      "durum": "calisir",
+      "not": "Half Plate Armor giyilmeli."
+     },
+     {
+      "ad": "Hazır Duruş",
+      "metin": "İnisiyatif zarlarını avantajla atarsın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Stealth kontrollerinde dezavantaj verir.",
+    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR ve DEX testlerinde dezavantaj alır, büyü yapamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Hazır Duruş",
+       "ilkeller": [
+        {
+         "tur": "zarEtkisi",
+         "tetik": "pasif",
+         "inisiyatifAvantaji": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "roped-harpoon",
+   "name": "Roped Harpoon",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Ucuna halat bağlı kancalı zıpkın: saplandığı avı sahibine doğru çeker.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "katalog": {
+    "ref": "OZGUN#805",
+    "tr": "Halatlı Zıpkın",
+    "nadirlik": "olagandisi",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın/fırlatma)",
+    "fiyatGp": 430,
+    "taban": "spear",
+    "hasar": "1d6 + 1 delici (1d8 + 1)",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Thrown",
+     "Versatile"
+    ],
+    "menzil": "20/60 ft",
+    "bonus": "+1",
+    "ozet": "Ucuna halat bağlı kancalı zıpkın: saplandığı avı sahibine doğru çeker.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 1 delici (iki elle 1d8 + 1); Thrown (20/60 ft) ve Versatile özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Halat",
+      "metin": "İsabet alan Large ve daha küçük hedefi 15 ft kendine doğru çekersin.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Huge ve daha büyük yaratıkları çekmez; çekilen düşman yanına gelir.",
+    "kimlerKullanamaz": "Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Halat",
+       "ilkeller": [
+        {
+         "tur": "zorlaHareket",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "yon": "cek",
+         "mesafeFt": 15,
+         "boyutSiniri": "L"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "war-scythe",
+   "name": "War Scythe",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kemik iblislerinin uzun saplı tırpanı: kritik vuruşta can biçer.",
+   "weight": 6,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "katalog": {
+    "ref": "OZGUN#806",
+    "tr": "Savaş Tırpanı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 1450,
+    "taban": "glaive",
+    "hasar": "1d10 + 1 kesici",
+    "ustalik": "Graze",
+    "silahOzellikleri": [
+     "Heavy",
+     "Reach",
+     "Two-Handed"
+    ],
+    "bonus": "+1",
+    "ozet": "Kemik iblislerinin uzun saplı tırpanı: kritik vuruşta can biçer.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d10 + 1 kesici; Heavy, Reach ve Two-Handed özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Biçen Ağız",
+      "metin": "Kritik vuruşta ek 2d6 nekrotik hasar verir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Ek hasar yalnız kritikte gelir; iki el ister.",
+    "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Biçen Ağız",
+       "ilkeller": [
+        {
+         "tur": "ekHasar",
+         "zar": "1d6",
+         "hasarTuru": "necrotic",
+         "saldiri": "silah",
+         "kosul": [
+          "kritik"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gladiators-helm",
+   "name": "Gladiator's Helm",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Arenanın sorguçlu miğferi: takan her savaşa 10 geçici canla başlar ve korkuya direnir.",
+   "weight": 3,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#807",
+    "tr": "Gladyatör Miğferi",
+    "nadirlik": "nadir",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 1600,
+    "ozet": "Arenanın sorguçlu miğferi: takan her savaşa 10 geçici canla başlar ve korkuya direnir.",
+    "ozellikler": [
+     {
+      "ad": "Arena Coşkusu",
+      "metin": "Savaş başında 10 geçici can kazanırsın.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Korkusuz",
+      "metin": "Frightened durumuna karşı kurtarma zarlarında avantajlısın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Geçici canlar üst üste eklenmez, yüksek olan kalır.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Arena Coşkusu",
+       "ilkeller": [
+        {
+         "tur": "gecicCan",
+         "tetik": "savasBasi",
+         "hedef": "kendi",
+         "miktar": 10
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Korkusuz",
+       "ilkeller": [
+        {
+         "tur": "koruma",
+         "durumAvantaji": [
+          "Frightened"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "captains-tricorn",
+   "name": "Captain's Tricorn",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Korsan kaptanının sırma kenarlı üç köşeli şapkası: atışı keskinleştirir, sözü dinletir.",
+   "weight": 1,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#808",
+    "tr": "Kaptan Şapkası",
+    "nadirlik": "nadir",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 1650,
+    "ozet": "Korsan kaptanının sırma kenarlı üç köşeli şapkası: atışı keskinleştirir, sözü dinletir.",
+    "ozellikler": [
+     {
+      "ad": "Keskin Atış",
+      "metin": "Menzilli silah saldırılarının isabet zarına +1 eklersin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Kaptanın Sözü",
+      "metin": "Persuasion ve Intimidation kontrollerinde avantajlısın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yakın dövüş ve büyü saldırılarına bonus vermez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Keskin Atış",
+       "ilkeller": [
+        {
+         "tur": "saldiriEtkisi",
+         "etki": "bonus",
+         "miktar": 1,
+         "saldiri": "menzilli"
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Kaptanın Sözü",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "persuasion,intimidation",
+         "avantaj": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "frost-giants-axe",
+   "name": "Frost Giant's Axe",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ayaz devlerinin buz sarkıtlı baltası: soğuğu kemiğe işler, vurulanı ağırlaştırır.",
+   "weight": 7,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "onHit": {
+    "dice": "1d6",
+    "type": "cold",
+    "label": "Frost Giant's Axe"
+   },
+   "katalog": {
+    "ref": "OZGUN#809",
+    "tr": "Ayaz Devi Baltası",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Savaş silahı (yakın dövüş)",
+    "fiyatGp": 1650,
+    "taban": "greataxe",
+    "hasar": "1d12 + 1 kesici + 1d6 soğuk",
+    "ustalik": "Cleave",
+    "silahOzellikleri": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "bonus": "+1",
+    "ozet": "Ayaz devlerinin buz sarkıtlı baltası: soğuğu kemiğe işler, vurulanı ağırlaştırır.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d12 + 1 kesici ve 1d6 soğuk; Heavy ve Two-Handed özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Donan Adımlar",
+      "metin": "Turda bir kez, isabet alan hedefin hızı senin bir sonraki turunun başına kadar 10 ft azalır.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Soğuk direnci olan yaratıklarda ek hasar yarıya iner; iki el ister.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Donan Adımlar",
+       "ilkeller": [
+        {
+         "tur": "hiz",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "artiFt": -10,
+         "sure": 1,
+         "turdaBir": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "horned-helm",
+   "name": "Horned Helm",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Kırağı tutmuş boynuzlu miğfer: soğuğa ve kaba kuvvete karşı ayakta tutar.",
+   "weight": 3,
+   "effects": {},
+   "passive": {
+    "resist": [
+     "cold"
+    ],
+    "saveAdv": [
+     "str"
+    ]
+   },
+   "katalog": {
+    "ref": "OZGUN#810",
+    "tr": "Boynuzlu Miğfer",
+    "nadirlik": "nadir",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 1650,
+    "ozet": "Kırağı tutmuş boynuzlu miğfer: soğuğa ve kaba kuvvete karşı ayakta tutar.",
+    "ozellikler": [
+     {
+      "ad": "Temel etki",
+      "metin": "Soğuk hasarına dirençlisin; STR kurtarma zarlarında avantajlısın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Yalnız soğuk hasarını yarıya indirir.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz."
+   }
+  },
+  {
+   "id": "ice-devils-spear",
+   "name": "Ice Devil's Spear",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Hiç erimeyen buzdan mızrak: ek soğuk hasarı verir, fırlatılınca sahibinin eline döner.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 2
+   },
+   "onHit": {
+    "dice": "1d6",
+    "type": "cold",
+    "label": "Ice Devil's Spear"
+   },
+   "katalog": {
+    "ref": "OZGUN#811",
+    "tr": "Buz İblisi Mızrağı",
+    "nadirlik": "cokNadir",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın/fırlatma)",
+    "fiyatGp": 7400,
+    "taban": "spear",
+    "hasar": "1d6 + 2 delici (1d8 + 2) + 1d6 soğuk",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Thrown",
+     "Versatile"
+    ],
+    "menzil": "20/60 ft (geri döner)",
+    "bonus": "+2",
+    "ozet": "Hiç erimeyen buzdan mızrak: ek soğuk hasarı verir, fırlatılınca sahibinin eline döner.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 2 delici (iki elle 1d8 + 2) ve 1d6 soğuk; Thrown (20/60 ft) ve Versatile özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Dönen Buz",
+      "metin": "Fırlatıldıktan hemen sonra eline döner; aynı turda yeniden fırlatılabilir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Soğuğa bağışık yaratıklarda ek hasar işlemez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   }
+  },
+  {
+   "id": "antler-crown",
+   "name": "Antler Crown",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Sarmaşıkla örülmüş geyik boynuzu taç: doğayı tanıtır, günde bir kez toprağı düşmana dolar.",
+   "weight": 2,
+   "effects": {},
+   "spells": [
+    {
+     "name": "Entangle",
+     "level": 1
+    }
+   ],
+   "charges": 1,
+   "recharge": "all",
+   "dc": 13,
+   "katalog": {
+    "ref": "OZGUN#812",
+    "tr": "Geyik Boynuzu Taç",
+    "nadirlik": "olagandisi",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 460,
+    "ozet": "Sarmaşıkla örülmüş geyik boynuzu taç: doğayı tanıtır, günde bir kez toprağı düşmana dolar.",
+    "ozellikler": [
+     {
+      "ad": "Ormanın Bilgisi",
+      "metin": "Nature kontrollerinde avantajlısın.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Saran Kökler (günde bir)",
+      "metin": "Eylemle Entangle büyüsünü yaparsın (DC 13, konsantrasyon). Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Entangle konsantrasyon ister, süren konsantrasyon büyünü bitirir.",
+    "kimlerKullanamaz": "Herkes takabilir."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ormanın Bilgisi",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "nature",
+         "avantaj": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bone-fiend-mask",
+   "name": "Bone Fiend Mask",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tarikatçıların boynuzlu kemik maskesi: bakanı ürkütür, günde bir kez düşmanları lanetler.",
+   "weight": 1,
+   "effects": {},
+   "spells": [
+    {
+     "name": "Bane",
+     "level": 1
+    }
+   ],
+   "charges": 1,
+   "recharge": "all",
+   "dc": 13,
+   "katalog": {
+    "ref": "OZGUN#813",
+    "tr": "Kemik İblis Maskesi",
+    "nadirlik": "olagandisi",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 460,
+    "ozet": "Tarikatçıların boynuzlu kemik maskesi: bakanı ürkütür, günde bir kez düşmanları lanetler.",
+    "ozellikler": [
+     {
+      "ad": "Ürkütücü Yüz",
+      "metin": "Intimidation kontrollerinde avantajlısın.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Tarikatın Laneti (günde bir)",
+      "metin": "Eylemle Bane büyüsünü yaparsın (DC 13, konsantrasyon). Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Bane konsantrasyon ister, süren konsantrasyon büyünü bitirir.",
+    "kimlerKullanamaz": "Herkes takabilir."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ürkütücü Yüz",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "intimidation",
+         "avantaj": true
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bear-pelt-cloak",
+   "name": "Bear Pelt Cloak",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Berserkerlerin kalın ayı postu: giyen her savaşa 5 geçici canla başlar.",
+   "weight": 6,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#814",
+    "tr": "Ayı Postu Pelerin",
+    "nadirlik": "olagandisi",
+    "tur": "aksesuar",
+    "yuva": "pelerin",
+    "fiyatGp": 410,
+    "ozet": "Berserkerlerin kalın ayı postu: giyen her savaşa 5 geçici canla başlar.",
+    "ozellikler": [
+     {
+      "ad": "Kalın Post",
+      "metin": "Savaş başında 5 geçici can kazanırsın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Geçici canlar üst üste eklenmez, yüksek olan kalır.",
+    "kimlerKullanamaz": "Herkes giyebilir."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kalın Post",
+       "ilkeller": [
+        {
+         "tur": "gecicCan",
+         "tetik": "savasBasi",
+         "hedef": "kendi",
+         "miktar": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "marksmans-eyepatch",
+   "name": "Marksman's Eyepatch",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Haydut kaptanlarının dikişli deri göz bandı. Yalnız süstür, savaşta bir etkisi yoktur.",
+   "weight": 0.1,
+   "effects": {},
+   "gizli": true,
+   "katalog": {
+    "ref": "OZGUN#815",
+    "tr": "Nişancı Göz Bandı",
+    "nadirlik": "olagandisi",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": null,
+    "ozet": "Haydut kaptanlarının dikişli deri göz bandı. Yalnız süstür, savaşta bir etkisi yoktur.",
+    "ozellikler": [
+     {
+      "ad": "Kaptanın İşareti",
+      "metin": "Haydutlar bu bandı takanı kaptan bilir.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Oyuncu karakterlerine verilmez."
+   }
+  },
+  {
+   "id": "soul-sack",
+   "name": "Soul Sack",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Gece cadılarının yamalı çuvalı: yanında düşen düşmanların ruhunu toplar, ruhlar cana dönüşür.",
+   "weight": 2,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#816",
+    "tr": "Ruh Çuvalı",
+    "nadirlik": "nadir",
+    "tur": "aksesuar",
+    "yuva": "kemer",
+    "fiyatGp": 1600,
+    "ozet": "Gece cadılarının yamalı çuvalı: yanında düşen düşmanların ruhunu toplar, ruhlar cana dönüşür.",
+    "ozellikler": [
+     {
+      "ad": "Ruh Toplama",
+      "metin": "5 ft içindeki bir düşman 0 cana düşünce çuvala 1 ruh girer (en çok 3). Çuval her savaşa boş başlar.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Ruhu Salma",
+      "metin": "Bonus eylemle 1 ruh harcayıp 2d4 + 2 can kazanırsın.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Toplanan ruhlar savaş bitince dağılır.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ruhu Salma",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "ruh",
+         "sayi": 3,
+         "yenilenme": "depo"
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "dusmanOlayi",
+         "olaylar": [
+          "olum"
+         ],
+         "menzilFt": 5,
+         "yenile": {
+          "id": "ruh",
+          "maliyet": 1
+         },
+         "enCok": 3
+        },
+        {
+         "tur": "iyilestirme",
+         "tetik": "bonus",
+         "hedef": "kendi",
+         "miktar": "2d4+2",
+         "kaynak": {
+          "id": "ruh",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lich-crown",
+   "name": "Lich Crown",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Soğuk mavi taşlı lich tacı: büyüyü keskinleştirir, ölümü günde bir kez geri çevirir.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "spell": 2
+   },
+   "passive": {
+    "resist": [
+     "necrotic"
+    ]
+   },
+   "katalog": {
+    "ref": "OZGUN#817",
+    "tr": "Lich Tacı",
+    "nadirlik": "efsanevi",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 24500,
+    "bonus": "+2 büyü saldırısı ve DC",
+    "ozet": "Soğuk mavi taşlı lich tacı: büyüyü keskinleştirir, ölümü günde bir kez geri çevirir.",
+    "ozellikler": [
+     {
+      "ad": "Temel etki",
+      "metin": "Büyü saldırı zarlarına ve büyü kurtarma zarı DC'sine +2 eklersin; nekrotik hasara dirençlisin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Ölümü Geri Çevirme (günde bir)",
+      "metin": "0 cana düşeceğin zaman 1 canda kalırsın. Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Günde yalnız bir kez korur; 1 canla ayakta kalan sonraki darbede düşer.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Büyü bonusu yalnız büyü yapabilene yarar."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ölümü Geri Çevirme",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "olumdenDon",
+         "hp": "1",
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "floating-grimoire",
+   "name": "Floating Grimoire",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Sahibinin yanında kendi başına süzülen büyü kitabı: el doldurmaz, büyüyü keskinleştirir, günde bir yuva geri verir.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "spell": 1
+   },
+   "katalog": {
+    "ref": "OZGUN#818",
+    "tr": "Süzülen Büyü Kitabı",
+    "nadirlik": "cokNadir",
+    "tur": "aksesuar",
+    "yuva": "serbest (elde tutulmaz)",
+    "fiyatGp": 7600,
+    "bonus": "+1 büyü saldırısı ve DC",
+    "ozet": "Sahibinin yanında kendi başına süzülen büyü kitabı: el doldurmaz, büyüyü keskinleştirir, günde bir yuva geri verir.",
+    "ozellikler": [
+     {
+      "ad": "Süzülen Sayfalar",
+      "metin": "El gerektirmez. Büyü saldırı zarlarına ve büyü kurtarma zarı DC'sine +1 eklersin.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Yuva Tazeleme (günde bir)",
+      "metin": "Bonus eylemle en çok 4. seviye bir büyü yuvanı geri kazanırsın. Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Harcanmış yuvan yokken kullanılamaz; 5. ve üstü seviye yuvaları geri getirmez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Yalnız büyü yapabilene yarar."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Yuva Tazeleme",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "yuvaGeriKazan",
+         "tetik": "bonus",
+         "enCokSeviye": 4,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "goblin-kings-crown",
+   "name": "Goblin King's Crown",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Paslı, çarpık goblin tacı: günde bir kez verilen buyrukla bir dost hemen saldırır.",
+   "weight": 2,
+   "effects": {},
+   "katalog": {
+    "ref": "OZGUN#819",
+    "tr": "Goblin Kralı Tacı",
+    "nadirlik": "olagandisi",
+    "tur": "aksesuar",
+    "yuva": "başlık",
+    "fiyatGp": 480,
+    "ozet": "Paslı, çarpık goblin tacı: günde bir kez verilen buyrukla bir dost hemen saldırır.",
+    "ozellikler": [
+     {
+      "ad": "Kralın Buyruğu (günde bir)",
+      "metin": "Bonus eylemle 30 ft içindeki bir dost seçersin; o dost tepkisiyle bir saldırı yapar. Uzun dinlenmede yenilenir.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Tepkisini kullanmış ya da hiçbir düşmana erişemeyen dosta işlemez.",
+    "kimlerKullanamaz": "Herkes takabilir."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Kralın Buyruğu",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "y",
+         "sayi": 1,
+         "yenilenme": "uzun"
+        },
+        {
+         "tur": "ekSaldiri",
+         "tetik": "bonus",
+         "hedef": "dost",
+         "menzilFt": 30,
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "barding",
+   "name": "Barding",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Savaş atlarına giydirilen zırh. Her zırh türünün binek için yapılmışı vardır: fiyatı dört, ağırlığı iki katıdır.",
+   "weight": 80,
+   "effects": {},
+   "gizli": true,
+   "katalog": {
+    "ref": "OZGUN#820",
+    "tr": "At Zırhı",
+    "nadirlik": "siradan",
+    "tur": "zirh",
+    "yuva": "binek zırhı",
+    "fiyatGp": null,
+    "ozet": "Savaş atlarına giydirilen zırh. Her zırh türünün binek için yapılmışı vardır: fiyatı dört, ağırlığı iki katıdır.",
+    "ozellikler": [
+     {
+      "ad": "Binek için",
+      "metin": "Bu zırhı yalnız binek giyer; karakter giyemez.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Ağır zırhlı at pahalı ve yüklüdür.",
+    "kimlerKullanamaz": "Oyuncu karakterleri giyemez."
+   }
+  },
+  {
+   "id": "salamander-spear",
+   "name": "Salamander Spear",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Ucu hiç sönmeyen semender mızrağı: ek ateş hasarı verir ve çevresini aydınlatır.",
+   "weight": 3,
+   "effects": {},
+   "bonus": {
+    "weapon": 1
+   },
+   "onHit": {
+    "dice": "1d6",
+    "type": "fire",
+    "label": "Salamander Spear"
+   },
+   "passive": {
+    "light": 2,
+    "lightDim": 2
+   },
+   "katalog": {
+    "ref": "OZGUN#821",
+    "tr": "Semender Mızrağı",
+    "nadirlik": "nadir",
+    "tur": "silah",
+    "yuva": "Basit silah (yakın/fırlatma)",
+    "fiyatGp": 1600,
+    "taban": "spear",
+    "hasar": "1d6 + 1 delici (1d8 + 1) + 1d6 ateş",
+    "ustalik": "Sap",
+    "silahOzellikleri": [
+     "Thrown",
+     "Versatile"
+    ],
+    "menzil": "20/60 ft",
+    "bonus": "+1",
+    "ozet": "Ucu hiç sönmeyen semender mızrağı: ek ateş hasarı verir ve çevresini aydınlatır.",
+    "ozellikler": [
+     {
+      "ad": "Silah",
+      "metin": "Hasar: 1d6 + 1 delici (iki elle 1d8 + 1) ve 1d6 ateş; Thrown (20/60 ft) ve Versatile özelliklidir.",
+      "durum": "calisir"
+     },
+     {
+      "ad": "Sönmeyen Uç",
+      "metin": "10 ft parlak, ek 10 ft loş ışık yayar.",
+      "durum": "calisir"
+     }
+    ],
+    "riskler": "Işığı gizlenmeyi zorlaştırır; ateşe bağışık yaratıklarda ek hasar işlemez.",
+    "kimlerKullanamaz": "Uyum yapmayan karakter hiçbir özelliğini kullanamaz. Simple silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez."
+   }
+  },
+  {
    "id": "oath-greatsword-l1",
    "name": "Squire's Greatsword",
    "kaynak": "katalog-1",

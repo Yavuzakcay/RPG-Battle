@@ -26,7 +26,7 @@ export const tekKullanimlik = (it: Item): boolean => !!it.use && (it.katalog?.tu
 let havuz: Item[] | null = null;
 export function odulHavuzu(): Item[] {
   havuz ??= items.filter((it) => {
-    if (itemTone(it) !== 'ok' || !itemHasMechanic(it) || HARIC.has(it.id)) return false;
+    if (itemTone(it) !== 'ok' || !itemHasMechanic(it) || it.gizli || HARIC.has(it.id)) return false;
     const kind = itemKind(it);
     if (kind === 'tuketilebilir' || kind === 'arac' || isStone(it.id) || it.muhur || it.cerceve) return false;
     if (it.katalog) return kind !== 'sihirli' && it.katalog.fiyatGp !== null && (!it.katalog.uyumKosulu || !!it.uyumSinif);
