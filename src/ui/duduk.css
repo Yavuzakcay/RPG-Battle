@@ -1,0 +1,26 @@
+/* Görev YOLDAS-DUDUK: çağırma penceresi, karakterin düdükleri, Game Master izni (tembel). */
+.duduk-pencere > .panel { width: min(680px, 100%); padding: 0 12px 12px; border-radius: 12px; }
+.duduk-secim { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 4px; padding-bottom: 4px; }
+.duduk-secim .chip { flex: none; min-height: 44px; padding: 4px 12px 4px 6px; }
+.duduk-sinir { margin: 0 0 8px; font-size: 14px; }
+.duduk-ara { width: 100%; min-height: 44px; }
+.duduk-suz { align-items: center; margin: 8px 0; }
+.duduk-cr { min-height: 40px; border-radius: 20px; padding: 4px 10px; font-size: 14px; }
+.duduk-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.duduk-kart { display: flex; align-items: center; gap: 4px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.duduk-sec { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; background: transparent; text-align: left; }
+.duduk-satir { flex-wrap: wrap; gap: 10px; padding: 6px 8px; }
+.duduk-bilgi { flex: 1; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; }
+.duduk-kart.kapali .avatar { filter: grayscale(1); opacity: 0.55; }
+.duduk-kart.kapali strong { color: var(--mute); }
+.duduk-kart.kapali .duduk-sec { cursor: not-allowed; }
+.duduk-neden { color: var(--enemy); font-weight: 600; }
+.duduk-yildiz { flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 22px; color: var(--mute); }
+.duduk-yildiz.on { color: var(--sel); }
+.duduk-ad { display: flex; gap: 8px; width: 100%; }
+.duduk-ad input { flex: 1; min-width: 0; min-height: 40px; }
+.duduk-daha { width: 100%; margin-top: 8px; }
+.duduk-panel { display: grid; gap: 6px; margin: 8px 0; }
+.duduk-panel > .chips { margin: 0; }
+.duduk-tektek > .duduk-ara { margin-top: 8px; }
+.gm-duduk > details { margin: 6px 0 6px 8px; }

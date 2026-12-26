@@ -1042,6 +1042,26 @@ export const TR_EXTRA = {
     },
     sahibi: (kim: string): string => `${kim} adlı karakterin yoldaşı`,
   },
+  /** Görev YOLDAS-DUDUK: düdükle çağrılan yoldaş (çağırma penceresi, karakterin düdükleri, Game Master izni). */
+  duduk: {
+    cagir: 'Yoldaş çağır', pencere: (kim: string): string => `${kim}: yoldaş çağır`, kapat: 'Kapat', dudukSec: 'Düdük', ara: 'Yaratık ara', sonucYok: 'Uyan yaratık yok.', dahaGoster: (n: number): string => `${n} yaratık daha göster`,
+    kural: 'Magic eylemi, 60 ft içinde görülen boş yere, savaşta bir kez.', izinsiz: 'Game Master henüz yoldaş vermedi', izinsizDuduk: 'Game Master bu düdüğe henüz yoldaş vermedi.', cagrilamaz: 'Şu anda çağrılabilecek yoldaş yok.',
+    suz: { sik: 'Sık', hayvan: 'Hayvan', fuzyon: 'Füzyon', tas: 'Taş ejderha', ejder: 'Ejder', tek: 'Özel', ucar: 'Uçar', yuzer: 'Yüzer', cr: 'CR', crHepsi: 'Her CR', renkHepsi: 'Her renk', turHepsi: 'Hepsi' } as Record<string, string>,
+    renk: { black: 'Siyah', blue: 'Mavi', green: 'Yeşil', red: 'Kırmızı', white: 'Beyaz', brass: 'Pirinç', bronze: 'Bronz', copper: 'Bakır', gold: 'Altın', silver: 'Gümüş' } as Record<string, string>,
+    evre: ['Yavru', 'Genç', 'Yetişkin', 'Kadim'],
+    sikEkle: (ad: string): string => `${ad}: sık çağrılanlara ekle`, sikCikar: (ad: string): string => `${ad}: sık çağrılanlardan çıkar`,
+    engel: { duduk: 'Bu düdük sende yok.', tur: 'Bu düdük onu çağırmaz.', izin: 'Game Master bu yoldaşı vermedi.', cr: (cr: string): string => `Düdük en çok CR ${cr} çağırır.`, seviye: (n: number): string => `${n}. seviyede çağrılır.`, dustu: 'Düştü: uzun dinlenme gerekir.' },
+    can: (hp: number, max: number): string => (hp < max ? `HP ${hp}/${max}` : `HP ${max}`), bitkinlik: (n: number): string => `Exhaustion ${n}`,
+    sinir: { genel: (cr: string | null): string => (cr ? `Hayvan ve füzyon, en çok CR ${cr}` : 'Bütün hayvanlar ve füzyonlar'), tas: (hat: string): string => `${hat} hattının taş ejderhaları`, ejder: (renkler: string): string => `Ejder: ${renkler}`, tek: (ad: string, n: number): string => `${ad} (${n}. seviye)` },
+    fold: (n: number): string => (n ? `Düdüklerim (${n})` : 'Düdüklerim'), bos: 'Henüz düdüğün yok.', nereden: 'Düdük karakter düzenlerken Donanım adımından, Akın ödülünden ya da Game Master\'dan gelir.', hazir: 'Hazır',
+    help: 'Yoldaşını savaşta düdükle çağırırsın. Hayvan ve füzyonlar her savaşa dinlenmiş gelir; ejderhalar ve özel yaratıklar canını ve haklarını savaşlar arasında korur.',
+    sikBaslik: 'Sık çağırdıkların', sikBos: 'Çağırma penceresindeki yıldızla eklenir; ad da verebilirsin.', ad: (kim: string): string => `${kim}: ad`, cikar: 'Çıkar', kayitYok: 'Bu yaratığın kaydı yok; çağrılamaz.',
+    gm: {
+      title: 'Yoldaş düdükleri', help: 'Karakter, düdüğünün yettiği yaratıklardan yalnız senin verdiklerini çağırır. İzni istediğin an geri alabilirsin; savaştaki yoldaş savaşın sonuna dek kalır.',
+      dudukler: 'Taşıdığı düdükler', izin: 'Çağırabileceği yoldaşlar', hepsi: 'Düdüğünün yettiği bütün hayvanlar ve füzyonlar', hatlar: 'Taş ejderha hatları', renkler: 'Ejder renkleri', tekTek: 'Tek tek seç', verildi: 'Verdiklerin', hicbiri: 'Henüz hiçbir yoldaş vermedin.', dudukYok: 'Önce bir düdük ver.',
+      ver: 'Ver', geriAl: 'Geri al', toplu: 'Toplu izinle verildi', yetmez: (duduk: string): string => `${duduk} gerekir.`, ozet: (d: number, n: number): string => `${d} düdük · ${n ? `${n} izin` : 'izin yok'}`, yalnizYeten: 'Yalnız çağırabileceği',
+    },
+  },
   mcIssues: {
     mcTooMany: (max: number, n: number) => `En çok ${max} sınıf olabilir (${n} seçili).`,
     mcDuplicate: (cls: string) => `${cls} iki kez seçilmiş.`,

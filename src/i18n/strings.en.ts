@@ -1256,6 +1256,25 @@ export const en: Strings = {
     },
     sahibi: (kim: string): string => `Companion of ${kim}`,
   },
+  duduk: {
+    cagir: 'Call companion', pencere: (kim: string): string => `${kim}: call a companion`, kapat: 'Close', dudukSec: 'Whistle', ara: 'Search creatures', sonucYok: 'No matching creature.', dahaGoster: (n: number): string => `Show ${n} more`,
+    kural: 'Magic action, to a free spot you can see within 60 ft, once per battle.', izinsiz: 'The Game Master has not given you a companion yet', izinsizDuduk: 'The Game Master has not given this whistle a companion yet.', cagrilamaz: 'No companion can be called right now.',
+    suz: { sik: 'Favorites', hayvan: 'Beast', fuzyon: 'Fusion', tas: 'Gem dragon', ejder: 'Dragon', tek: 'Special', ucar: 'Flies', yuzer: 'Swims', cr: 'CR', crHepsi: 'Any CR', renkHepsi: 'Any color', turHepsi: 'All' } as Record<string, string>,
+    renk: { black: 'Black', blue: 'Blue', green: 'Green', red: 'Red', white: 'White', brass: 'Brass', bronze: 'Bronze', copper: 'Copper', gold: 'Gold', silver: 'Silver' } as Record<string, string>,
+    evre: ['Wyrmling', 'Young', 'Adult', 'Ancient'],
+    sikEkle: (ad: string): string => `${ad}: add to favorites`, sikCikar: (ad: string): string => `${ad}: remove from favorites`,
+    engel: { duduk: 'You do not carry this whistle.', tur: 'This whistle does not call it.', izin: 'The Game Master has not given you this companion.', cr: (cr: string): string => `This whistle calls up to CR ${cr}.`, seviye: (n: number): string => `Can be called at level ${n}.`, dustu: 'It fell: needs a long rest.' },
+    can: (hp: number, max: number): string => (hp < max ? `HP ${hp}/${max}` : `HP ${max}`), bitkinlik: (n: number): string => `Exhaustion ${n}`,
+    sinir: { genel: (cr: string | null): string => (cr ? `Beasts and fusions, up to CR ${cr}` : 'All beasts and fusions'), tas: (hat: string): string => `Gem dragons of the ${hat} line`, ejder: (renkler: string): string => `Dragons: ${renkler}`, tek: (ad: string, n: number): string => `${ad} (level ${n})` },
+    fold: (n: number): string => (n ? `My whistles (${n})` : 'My whistles'), bos: 'No whistles yet.', nereden: 'Whistles come from the Equipment step when editing the character, from Onslaught rewards or from the Game Master.', hazir: 'Ready',
+    help: 'You call your companion in battle with a whistle. Beasts and fusions arrive rested every battle; dragons and special creatures keep their HP and uses between battles.',
+    sikBaslik: 'Your favorites', sikBos: 'Add them with the star in the call window; you can name them too.', ad: (kim: string): string => `${kim}: name`, cikar: 'Remove', kayitYok: 'This creature has no record; it cannot be called.',
+    gm: {
+      title: 'Companion whistles', help: 'Of the creatures their whistle reaches, a character calls only the ones you have given. You can take a permission back at any time; a companion already in battle stays until the battle ends.',
+      dudukler: 'Whistles carried', izin: 'Companions they may call', hepsi: 'All beasts and fusions their whistle reaches', hatlar: 'Gem dragon lines', renkler: 'Dragon colors', tekTek: 'Pick one by one', verildi: 'Given', hicbiri: 'You have not given any companion yet.', dudukYok: 'Give a whistle first.',
+      ver: 'Give', geriAl: 'Take back', toplu: 'Given as a group', yetmez: (duduk: string): string => `Needs the ${duduk}.`, ozet: (d: number, n: number): string => `${d} ${d === 1 ? 'whistle' : 'whistles'} · ${n ? `${n} given` : 'no companions given'}`, yalnizYeten: 'Only callable ones',
+    },
+  },
   gm: {
     oneriHedef: { label: "This map's objective", off: 'While off, the goal is to defeat every enemy.', on: 'Defeating every enemy still wins the battle. Tap again to remove it.' },
     mapRules: {

@@ -7,7 +7,7 @@ import { crNumber } from '../data/monsterEnv';
 import { swimSpeedAt } from '../battle/srdD1';
 import type { SavedCharacter } from '../rules/builder';
 import { dudukVer, tasidigiDudukler, dudukDurumYaz, izinYaz, sikEkle, DUDUKLER, DUDUK_IDS, type DudukDurumu, type SikYoldas, type YoldasIzni } from '../rules/duduk';
-import { cagriEngeli, EJDER_RENKLERI, ejderOf, ozelYaratiklar, yaratiginDudugu, yetenDuduk, type CagiranBilgisi, type CagriEngeli, type YaratikBilgisi } from '../rules/dudukKural';
+import { cagriEngeli, EJDER_RENKLERI, ejderOf, izinli, ozelYaratiklar, yaratiginDudugu, yetenDuduk, type CagiranBilgisi, type CagriEngeli, type YaratikBilgisi } from '../rules/dudukKural';
 import { gemYoldasOf } from '../rules/gemYoldas';
 import { yoldaslarOf, type Yoldas } from '../rules/yoldas';
 import { yoldasAdaylari, yoldasCanavari, yoldasTuru } from './yoldas';
@@ -66,6 +66,30 @@ export function cagriHali(c: CagiranBilgisi): CagriHali {
   }
   return gorunen ? 'bos' : 'izinsiz';
 }
+
+// ---------------------------------------------------------------- Game Master izni
+
+export type IzinSuzgecTuru = 'hayvan' | 'fuzyon' | 'tas' | 'ejder' | 'tek';
+export interface IzinSatiri { m: Monster; tur: IzinSuzgecTuru; /** Tek tek mi, toplu izinle mi verildi. */ verildi: 'tek' | 'toplu' | null; /** Verilse de çağıramamasının nedeni (düdüğü yok ya da yetmiyor, seviye). */ engel: CagriEngeli | null; /** Bu yaratığı çağıran en mütevazı düdük. */ gereken: string }
+let izinListe: Array<{ m: Monster; tur: IzinSuzgecTuru }> = [];
+const izinYaratiklari = (): typeof izinListe => {
+  if (!izinListe.length) izinListe = [...genelYaratiklar().map((m) => ({ m, tur: yaratikBilgisi(m).genel as IzinSuzgecTuru })),
+    ...DUDUK_IDS.flatMap((id) => { const d = DUDUKLER[id]!; return d.tur === 'genel' ? [] : dudukYaratiklari(id).map((m) => ({ m, tur: d.tur as IzinSuzgecTuru })); })];
+  return izinListe;
+};
+/** Game Master'ın tek tek verebileceği yaratıklar; önce karakterin düdüğü ve seviyesiyle çağırabilecekleri. */
+export function izinSatirlari(c: SavedCharacter, f: { ara?: string; tur?: IzinSuzgecTuru | null; crEnAz?: number; crEnCok?: number; yalnizYeten?: boolean } = {}): IzinSatiri[] {
+  const b = cagiranBilgisi(c, false), { durum: _d, ...cagiran } = b, q = (f.ara ?? '').trim().toLocaleLowerCase('tr'), izin = c.yoldasIzni;
+  const satirlar = izinYaratiklari().filter(({ m, tur }) => (!f.tur || tur === f.tur) && (!q || m.name.toLocaleLowerCase('tr').includes(q))
+    && (f.crEnAz === undefined || crNumber(m.cr) >= f.crEnAz) && (f.crEnCok === undefined || crNumber(m.cr) <= f.crEnCok)).map(({ m, tur }): IzinSatiri => {
+    const y = yaratikBilgisi(m), engeller = b.dudukler.map((d) => cagriEngeli(cagiran, d, y));
+    return { m, tur, verildi: izin?.canavarlar?.includes(m.id) ? 'tek' : izinli(izin, y) ? 'toplu' : null, gereken: yaratiginDudugu(m.id) ?? yetenDuduk(y.cr),
+      engel: engeller.includes(null) ? null : engeller.find((e) => e?.kod === 'seviye') ?? { kod: 'duduk' } };
+  });
+  return [...satirlar.filter((s) => !s.engel), ...(f.yalnizYeten ? [] : satirlar.filter((s) => s.engel))];
+}
+/** Kaç ayrı izin verildi (özet satırı). */
+export const izinSayisi = (i: YoldasIzni | undefined): number => (i ? (i.hepsi ? 1 : 0) + (i.canavarlar?.length ?? 0) + (i.hatlar?.length ?? 0) + (i.renkler?.length ?? 0) : 0);
 
 // ---------------------------------------------------------------- eski kayıt
 
