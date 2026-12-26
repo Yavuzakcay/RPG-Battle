@@ -1,0 +1,45 @@
+/**
+ * Görev KUSANMA PR 2: karakterin kuşandıkları ve çantası (tembel): ikon, ad, değer; Kuşan / Çıkar. Karakter kartı ve Akın ortak.
+ * `onIslem` eşya adı ve yönü verir (kuşan: çantadan üstüne; çıkar: üstünden çantaya).
+ */
+import type { CharacterSheet } from '../rules/stats';
+import { maxAttuned } from '../rules/stats';
+import { cikar, kusan, kusanmaSatirlari, kusanmaTuruAd, kusanmaYetkin, uyumDolu, type KusanmaSatiri } from '../rules/kusanma';
+import type { SavedCharacter } from '../rules/builder';
+import { t } from '../i18n';
+import { EsyaIkonu } from './EsyaIkonu';
+import { satirDegeri } from './kusanmaMetni';
+
+/** Karta işlenecek yeni sayfa (düz zırh da çantada saklanır). */
+export const kusanmaIsle = (s: CharacterSheet, ad: string, giy: boolean): CharacterSheet => (giy ? kusan(s, ad, { duzSakla: true }) : cikar(s, ad));
+
+export function KusanmaPaneli(props: { sheet: CharacterSheet; onIslem: (ad: string, giy: boolean) => void; kapali?: string | null }) {
+  const W = t().builder.wiz, { sheet: s } = props;
+  const { ustunde, canta } = kusanmaSatirlari(s);
+  const satir = (x: KusanmaSatiri, i: number, giy: boolean) => {
+    const dolu = giy && uyumDolu(s, x.ad);
+    // Eğitimi olmayan zırh ve kalkanda düğme çalışır, cezası yazar (oluşturucudaki kural).
+    const egitimsiz = giy && !!x.it && kusanmaTuruAd(x.ad) !== 'silah' && !kusanmaYetkin(s, x.it);
+    return (
+      <li key={`${x.ad}:${i}`} className={`eq-row${giy ? '' : ' on'}`} data-esya={x.id}>
+        <EsyaIkonu id={x.id} />
+        <span className="eq-main"><b>{x.gorunen}</b><small>{satirDegeri(x)}</small>
+          {dolu && <small className="error">{W.attuneFull(maxAttuned(s))}</small>}
+          {egitimsiz && <small className="error">{x.tur === 'kalkan' ? W.shieldConfirm : W.armorConfirm}</small>}</span>
+        <button type="button" className="ghost" data-testid={giy ? 'kusan' : 'cikar'} disabled={dolu || !!props.kapali} title={props.kapali ?? undefined}
+          aria-label={giy ? W.equipNamed(x.gorunen) : W.toBag(x.gorunen)} onClick={() => props.onIslem(x.ad, giy)}>{giy ? W.equip : W.unequip}</button>
+      </li>
+    );
+  };
+  return (
+    <div className="kusanma-paneli" data-testid="kusanma-paneli">
+      {ustunde.length ? <ul className="eq-list">{ustunde.map((x, i) => satir(x, i, false))}</ul> : <p className="mute">{W.nothingWorn}</p>}
+      {canta.length > 0 && <><p className="counters"><b>{W.bag}</b> <span>{canta.length}</span></p><ul className="eq-list eq-bag">{canta.map((x, i) => satir(x, i, true))}</ul></>}
+      {props.kapali && <p className="mute">{props.kapali}</p>}
+    </div>
+  );
+}
+/** Karakter kartındaki kat: kayıtlı karakteri günceller. */
+export function KartKusanma(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+  return <KusanmaPaneli sheet={props.c.sheet} onIslem={(ad, giy) => props.onUpdate({ ...props.c, sheet: kusanmaIsle(props.c.sheet, ad, giy) })} />;
+}

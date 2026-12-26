@@ -14,11 +14,11 @@ import bagData from '../../data/esya-silah-bagi.json';
 import tasima from '../../data/tasima.json';
 import { armor, items, obtainable, weapons, type Item, type Weapon } from '../data';
 import { sheetWeaponProficient } from './mastery';
-import { activeItemNames, deriveStats, finalScores, sheetArmorProficient, type CharacterSheet } from './stats';
+import { activeItemNames, attunementCount, deriveStats, finalScores, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
 
 type Kural = 'any' | 'melee' | string[];
 type ZirhKurali = 'hepsi' | 'orta-agir' | string[];
-const D = data as unknown as { silah: Record<string, Kural>; buyusuzSilah: string[]; zirh: Record<string, ZirhKurali>; kalkan: string[]; muaf: Record<string, { egitim?: true; guc?: true }> };
+const D = data as unknown as { silah: Record<string, Kural>; buyusuzSilah: string[]; zirh: Record<string, ZirhKurali>; kalkan: string[]; muaf: Record<string, { egitim?: true; guc?: true }>; tabanGrubu: Record<string, string[]> };
 const BAG = (bagData as unknown as { esyalar: Record<string, Kural> }).esyalar;
 const ZIRHSIZ = 'Zırhsız';
 
@@ -439,3 +439,63 @@ export const esyasiVar = (s: Pick<CharacterSheet, 'itemNames' | 'canta'>, ad: st
 /** Tabanı seçilmemiş kuşanılan eşyalar (oluşturucu sorunu). */
 export const tabansizlar = (s: CharacterSheet): Item[] => eskidenKusan(s).sheet.itemNames.map(esyaOf)
   .filter((i): i is Item => { const t = kusanmaTuru(i); return (t === 'silah' || t === 'zirh') && !esyaTabani(s, i as Item); });
+
+// ---------------------------------------------------------------- arayüz okumaları (saf)
+
+/** Ada göre eşya (kart, liste ve ikonlar için). */
+export const kusanmaEsyasi = (ad: string): Item | undefined => { const i = esyaOf(ad); return kusanmaTuru(i) ? i : undefined; };
+/** Büyülü silah süzgecinin taban türleri (kılıç, balta, yay…). */
+export const TABAN_GRUPLARI = Object.keys(D.tabanGrubu);
+/** Eşya bu taban türünden olabilir mi (tabanı seçilen eşya her uygun türde). */
+export const tabanGrubunda = (it: Item, grup: string): boolean => tabanAdaylari(it).some((n) => D.tabanGrubu[grup]?.includes(weapons.find((w) => w.name === n)?.id ?? ''));
+
+type Katman = { ozellikler?: Array<{ ilkeller?: Array<Record<string, unknown>> }>; ilkeller?: Array<Record<string, unknown>> };
+/** Büyülü silahın kart değerleri: zar, hasar türü ve menzil tabandan, kartının yazdığı fark (`silahOzelligi`) kendinden. */
+export function silahKarti(it: Item, taban: string): { silah: Weapon; zar: string; tur: string; bonus: number } | null {
+  const w = weapons.find((x) => x.name === taban);
+  if (!w) return null;
+  const fark = Object.values((it.paket ?? {}) as Record<string, unknown>).filter((k): k is Katman => !!k && typeof k === 'object' && !Array.isArray(k))
+    .flatMap((k) => [...(k.ilkeller ?? []), ...(k.ozellikler ?? []).flatMap((o) => o.ilkeller ?? [])]).filter((x) => x.tur === 'silahOzelligi');
+  const son = (a: string): string | undefined => fark.map((x) => x[a]).filter((x): x is string => typeof x === 'string').pop();
+  return { silah: w, zar: son('zar') ?? w.damage, tur: son('hasarTuru') ?? w.damageType, bonus: it.bonus?.weapon ?? 0 };
+}
+/** Büyülü zırhın kartı: tabanın satırı, AC'si eşyanın bonusuyla. */
+export function zirhKarti(it: Item, taban: string): (typeof armor)[number] | null {
+  const a = armor.find((x) => x.name === taban);
+  if (!a) return null;
+  const { strength: _g, ...gucsuz } = a;
+  return { ...(D.muaf[it.id]?.guc ? gucsuz : a), baseAc: a.baseAc + (it.effects.armorAcBonus ?? 0) + (it.effects.acBonus ?? 0) };
+}
+/** Büyülü kalkanın toplam AC'si (kalkanın +2'si dahil). */
+export const kalkanAc = (it: Item): number => 2 + (it.effects.shieldAcBonus ?? 0) + (it.effects.acBonus ?? 0);
+/** Eşyanın eğitimi ya da yetkinliği var mı (tabanlarından biri yeter; liste süzgeci). */
+export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
+  const t = kusanmaTuru(it);
+  if (t === 'kalkan') return sheetArmorProficient(s, 'shield');
+  if (t === 'zirh') return tabanAdaylari(it).some((n) => egitimli(s, it, n));
+  return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n); return !!w && sheetWeaponProficient(s, w); });
+}
+/** Kuşanınca uyum sınırı aşılır mı (yerinden çıkanın uyumu boşalır). */
+export function uyumDolu(raw: CharacterSheet, ad: string): boolean {
+  if (!esyaOf(ad)?.attunement) return false;
+  const s = eskidenKusan(raw).sheet;
+  return !s.itemNames.includes(ad) && attunementCount(kusan(s, ad).itemNames) > maxAttuned(s);
+}
+
+/** Kart satırı: kuşanılan ya da çantadaki tek parça. `id` ikon kimliği (`public/esya/kucuk/<id>.webp`). */
+export interface KusanmaSatiri { ad: string; gorunen: string; id: string; tur: KusanmaTuru; taban: string | null; it?: Item }
+const kimlik = (ad: string): string => weapons.find((w) => w.name === ad)?.id ?? ad.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const satir = (ad: string, s: Pick<CharacterSheet, 'esyaTaban'>): KusanmaSatiri | null => {
+  const it = kusanmaEsyasi(ad);
+  if (it) { const taban = esyaTabani(s, it); return { ad, gorunen: kusanmaAdi(it, taban), id: it.id, tur: kusanmaTuru(it) as KusanmaTuru, taban, it }; }
+  if (ad === 'Shield') return { ad, gorunen: ad, id: 'shield', tur: 'kalkan', taban: null };
+  if (armor.some((a) => a.name === ad)) return { ad, gorunen: ad, id: kimlik(ad), tur: 'zirh', taban: ad };
+  return weapons.some((w) => w.name === ad) ? { ad, gorunen: ad, id: kimlik(ad), tur: 'silah', taban: ad } : null;
+};
+/** Karakterin kuşandıkları (zırh, kalkan, silahlar) ve çantadakiler; kart, Akın ve oluşturucu bunu çizer. */
+export function kusanmaSatirlari(raw: CharacterSheet): { ustunde: KusanmaSatiri[]; canta: KusanmaSatiri[] } {
+  const s = kusanmaGorunumu(raw), g = giyilenler(raw);
+  const ads = [g.zirh?.name ?? (s.armorName === ZIRHSIZ ? null : s.armorName), g.kalkan?.name ?? (s.shield ? 'Shield' : null), ...(s.weapons ?? []).map(girdiAdi)];
+  const f = (l: Array<string | null>) => l.flatMap((n) => { const x = n ? satir(n, s) : null; return x ? [x] : []; });
+  return { ustunde: f(ads), canta: f(s.canta ?? []) };
+}

@@ -19,7 +19,7 @@ import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
-import { buyusuzSilah } from '../rules/kusanma';
+import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
 import { KUSANMA_VERSION } from './kusanmaSurum';
@@ -522,6 +522,7 @@ function combatantFromSheetBase(
     // Kuyruk S2: metal zırh (Heat Metal; zırh verisinde `metal`).
     ...((armor.find((a) => a.name === sheet.armorName) as { metal?: boolean } | undefined)?.metal ? { metalArmor: true } : {}),
     ...(sheet.shield ? { shieldHeld: true } : {}),
+    ...((l) => (l.length ? { giyilen: l } : {}))(sheet.kusanmaKapali ? [] : kusanmaSatirlari(sheet).ustunde.filter((x) => x.tur !== 'silah' && x.it).map((x) => ({ id: x.id, ad: x.gorunen }))),
     // KARAR101: kalkanın AC katkısı (tak/çıkar komutu; yalnız 101+ savaşta okunur).
     ...(d.shieldAc ? { shieldAc: d.shieldAc } : {}),
     // Devil's Sight (Görev WARLOCK): 120 ft (büyülü karanlık dahil; `maprules.canSee`).

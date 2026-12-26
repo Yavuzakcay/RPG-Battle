@@ -141,6 +141,7 @@ export const TR_EXTRA = {
   },
   /** Görev AKIN: savaş zinciri ekranı. Ana menü satırları `home`'da. */
   akin: {
+    equipLater: 'Savaş bitince değiştirebilirsin.',
     title: 'Akın', intro: 'Art arda savaşlar, sonunda boss. Can, büyü hakkı ve ölüm savaştan savaşa taşınır.',
     party: 'Parti', mine: 'Karakterlerim', ready: 'Hazır parti', readyNote: 'Koşu sonunda eşya yalnız kendi karakterlerine verilir; hazır partiyle verilmez.',
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
@@ -452,7 +453,11 @@ export const TR_EXTRA = {
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
       socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
-      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan',
+      itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
+      equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
+      // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
+      magicPart: 'Büyülü', magicNone: 'Bu süzgece uyan büyülü eşya yok.', baseFilter: 'Taban türü', tierFilter: 'Nadirlik', basePickLater: 'türü sende: ekleyince seçersin', showMore: (n: number) => `Daha fazla göster (${n})`,
+      weaponGroups: { kilic: 'Kılıç', hancer: 'Hançer ve orak', balta: 'Balta ve sırıklı', cekic: 'Topuz ve çekiç', mizrak: 'Mızrak', asa: 'Asa', yay: 'Yay ve arbalet', diger: 'Diğer' } as Record<string, string>,
       kusanmaGecis: (list: string) => `Büyülü zırh, kalkan ve silah artık kendi başına kuşanılıyor. ${list}`,
       kusanmaCanta: (ad: string, canta: string) => `${ad}: çantada: ${canta}.`,
       kusanmaGiydi: (ad: string, esya: string, canta: string) => `${ad}: ${esya} giyildi${canta ? `, çantada: ${canta}` : ''}.`,

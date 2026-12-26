@@ -12,6 +12,8 @@ import { characterIssues, newCharacter, type SavedCharacter } from '../rules/bui
 import { TAKMA_KOSULLARI, takmaEngeli, takmaSorunlari } from '../rules/takmaKosulu';
 import { activeItemNames, type CharacterSheet } from '../rules/stats';
 import { Builder } from './Builder';
+import { BuyuluListe } from './builder/Buyulu';
+import { takmaMetni } from './builder/Equipment';
 
 const esya = (id: string) => items.find((x) => x.id === id)!;
 const kayit = (patch: Partial<CharacterSheet>): SavedCharacter => { const c = newCharacter('takma'); return { ...c, sheet: { ...c.sheet, raceId: 'human', lineageId: undefined, level: 5, ...patch } }; };
@@ -68,6 +70,9 @@ describe('uyum koşulu tablosu', () => {
 });
 
 describe('yalnız yeni takılırken', () => {
+  /** Görev KUSANMA PR 2: silahlar "Eşya ekle"de değil, silah listesinin "Büyülü" bölümünde. */
+  const buyulu = (c: SavedCharacter, ad: string): string => renderToStaticMarkup(<BuyuluListe ilkArama={ad} sheet={c.sheet} tur="silah" yalnizYetkin={false}
+    engel={(it) => { const e = takmaEngeli(c.sheet, it); return e ? takmaMetni(e) : null; }} onSec={() => {}} />);
   const eski = kayit({ classId: 'fighter', itemNames: ['Hat of Many Spells', 'Embercrown Hood'] });
   const html = (initial: SavedCharacter, c = initial) =>
     renderToStaticMarkup(<Builder initial={initial} taslak={{ c, adim: 'equipment', hizli: false }} onSave={() => {}} onCancel={() => {}} />);
@@ -87,7 +92,9 @@ describe('yalnız yeni takılırken', () => {
     expect(sapka).toContain('disabled');
     expect(sapka).toContain('Takılamaz: yalnız Wizard uyumlanabilir.');
     expect(satir(m, 'Embercrown Hood')).toContain('Takılamaz: Spellcasting ya da Pact Magic özelliği gerekir.');
-    expect(satir(m, 'Staff of Healing')).toContain('Takılamaz: yalnız Bard, Cleric ya da Druid uyumlanabilir.');
+    const asa = buyulu(bos, 'Staff of Healing');
+    expect(asa).toMatch(/data-esya="staff-of-healing" disabled=""/);
+    expect(asa).toContain('Takılamaz: yalnız Bard, Cleric ya da Druid uyumlanabilir.');
     expect(satir(m, 'Ring of Protection')).not.toContain('disabled');
     expect(satir(html(kayit({ classId: 'wizard' })), 'Hat of Many Spells')).not.toContain('disabled');
     // Kayıtta takılı: uyarı ve sorun yok; aynı eşya bu düzenlemede eklenmişse satırında ve eksiklerde yazar.
@@ -105,7 +112,7 @@ describe('yalnız yeni takılırken', () => {
       const m = html(kayit({ classId: 'fighter' }));
       expect(m).toContain('only a Wizard can attune to it.');
       expect(m).toContain('needs the Spellcasting or Pact Magic feature.');
-      expect(m).toContain('only a Dwarf or someone wearing a Belt of Dwarvenkind can attune to it.');
+      expect(buyulu(kayit({ classId: 'fighter' }), 'Dwarven Thrower')).toContain('only a Dwarf or someone wearing a Belt of Dwarvenkind can attune to it.');
     } finally { setLang('tr'); }
   });
 

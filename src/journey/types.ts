@@ -121,6 +121,8 @@ export type JourneyCommand =
   | { type: 'pick_prize'; index: number; memberId?: string }
   /** Görev AKIN: savaş arasında diriltme büyüsü (hazırlanmış ve hakkı olan üye; malzeme aranmaz). */
   | { type: 'revive_spell'; casterId: string; memberId: string; spell: string }
+  /** Görev KUSANMA PR 2: koşuda savaş arası kuşanma (çantadan üstüne ya da üstünden çantaya). */
+  | { type: 'equip_item'; memberId: string; item: string; giy: boolean }
   /** Malek Koşusu: teklifi yanıtla. Kabul koşuyu bitirir (kazanılmış sayılmaz), ret sonraki savaşa geçirir. */
   | { type: 'answer_offer'; kabul: boolean }
   /** Malek Koşusu: son savaşa yenildikten sonra yeniden denemeyip koşuyu bitir. */
@@ -138,6 +140,7 @@ export type JourneyEvent =
   /** Yenilen parti `dinlenme` durağının sonuna döndü. */
   | { type: 'run_returned'; stop: number }
   | { type: 'advanced'; stop: number; hour: number; revived: string[] }
+  | { type: 'item_equipped'; memberId: string; item: string; giy: boolean }
   | { type: 'potion_drunk'; memberId: string; rolls: number[]; hp: number; item?: string; ownerId?: string }
   | { type: 'prize_picked'; prize: JourneyPrize; memberId?: string; /** Görev KUSANMA: kazanılan silah, zırh ya da kalkan kuşanılır (eski olayda yok: eşya listesine). */ kusan?: true }
   | { type: 'member_revived'; casterId: string; memberId: string; spell: string; slot: number; pact?: true; hp: number }
