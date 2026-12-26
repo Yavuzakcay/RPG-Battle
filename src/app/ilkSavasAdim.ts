@@ -76,7 +76,7 @@ export function ipucuOf(state: BattleState, adim: Adim, id: string, ui: EgitimEk
   const dugme = (key: string, metin: Ipucu['metin']): Ipucu => {
     if (ui.mode !== 'idle') return { metin: 'vazgec', parla: ui.portrait ? '.pt-cancel' : '.bubble-cancel, .hud-hint > .hud-btn.small' };
     if (ui.portrait ? !ui.sheetOpen : !ui.menuOpen) return { metin: 'menu', parla: ui.portrait ? '.pt-handle' : `circle.hit[data-id="${id}"]` };
-    return { metin, parla: `.radial-btn[data-eylem="${ui.menuPage === 'top' ? key : 'back'}"]` };
+    return { metin, parla: ui.menuPage === 'top' ? `.radial-btn[data-eylem="${key}"]` : '[data-eylem="back"]' };
   };
   const hex = onerilenHex(state, ben, ui.movable);
   const altigen = `polygon[data-hex="${hex}"]`;

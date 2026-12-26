@@ -2176,3 +2176,17 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .kok-metin { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .home2 .home2-yeni { margin: 0; text-align: center; font-size: 14px; }
 .home2 .home2-yeni button { min-height: 36px; padding: 4px 6px; background: none; border: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; }
+/* Görev MENU-HASAR-HAK: menü satırı iki satır: ad + menzil, altında tek satır özet (sığmayanın tamamı ipucunda). */
+.menu-scroll > .menu-satir, .bubble > .menu-satir { flex-wrap: wrap; row-gap: 2px; text-align: left; }
+.menu-satir > span { flex: 1 1 0; min-width: 0; }
+.menu-satir > small { flex: none; max-width: 60%; text-align: right; }
+.bubble .menu-satir > .menu-ozet { flex: 1 1 100%; max-width: 100%; text-align: left; color: #e6eef3; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-tabs button .menu-hak { display: block; opacity: 1; font-size: 11px; line-height: 1.2; font-weight: 600; }
+.menu-tabs button { min-height: 40px; line-height: 1.2; }
+.hud-hint:has(.hedef-oncesi) { left: 60px; transform: none; flex-wrap: wrap; white-space: normal; border-radius: 16px; width: max-content; max-width: min(46%, 460px); }
+.pt-body .hud-hint:has(.hedef-oncesi) { width: auto; max-width: none; }
+.hedef-oncesi { order: 9; flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.3; max-height: 40vh; overflow-y: auto; }
+.hedef-oncesi p { margin: 0; overflow-wrap: anywhere; flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.hedef-oncesi .vurus { color: #ffd400; font-weight: 700; }
+.hedef-oncesi span { color: #d7e2ea; }
+.pt-peek .hedef-oncesi { box-sizing: border-box; width: calc(100% - 16px); padding: 6px 10px; border-radius: 12px; background: rgba(15, 20, 26, 0.88); color: #fff; font-size: 12px; max-height: 30vh; overflow: hidden; }

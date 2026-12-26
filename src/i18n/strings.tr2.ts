@@ -1532,7 +1532,7 @@ export const TR_EXTRA = {
     why: whyTable('tr'),
     label: {
       move: 'Hareket', walk: 'Yürü', dash: 'Koş', disengage: 'Geri Çekil', back: '‹ Geri', jump: 'Atla', attack: 'Saldır', spell: 'Büyü',
-      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', helpCheck: (skill: string) => `Yardım: ${skill} kontrolü`, stabilize: 'Stabilize et', distract: 'Dikkat dağıt', item: (name: string, n: number) => `${name} (${n})`, search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
+      hide: 'Gizlen', shove: 'İt', dodge: 'Kaçın', help: 'Yardım', helpCheck: (skill: string) => `Yardım: ${skill} kontrolü`, stabilize: 'Stabilize et', distract: 'Dikkat dağıt', search: 'Ara', object: 'Nesne', throwObject: 'Nesne fırlat', stand: 'Kalk', escapeGrapple: 'Kaçmaya çalış', dropProne: 'Yere yat', releaseGrapple: (name: string) => `Yakalamayı bırak: ${name}`, shieldOff: 'Kalkanı çıkar', shieldOn: 'Kalkanı tak',
       escape: 'Çık', escapeSpell: 'Kurtul', extinguish: 'Ateşi söndür (Prone)', pull: 'Çek', surge: 'Action Surge', haste: 'Hızlı eylem', steer: 'Çağrıyı taşı', wind: 'Second Wind', mark: 'İşaret', weapon: 'Silah', repeat: 'Büyüyü sürdür', moveHex: 'Büyüyle taşı', commandSummons: 'Yaratıklara emret', famStrike: 'Yoldaş saldırsın', superiorDefense: 'Superior Defense', brutalPick: 'Brutal Strike', brutalName: { forceful: 'Forceful (it)', hamstring: 'Hamstring (yavaşlat)', staggering: 'Staggering (sarsıt)', sundering: 'Sundering (yar)' } as Record<string, string>, water: { whirlpool: 'Girdap', flood: 'Taşkın', part: 'Yarma', box: 'Kutu (10 ft, katı)', cage: 'Kafes (20 ft, parmaklık)' } as Record<string, string>, steed: { 'fell-glare': 'Korkunç Bakış (korkut)', 'fey-step': 'Peri Adımı (ışınlan)', 'healing-touch': 'Şifa Eli (iyileştir)' } as Record<string, string>, iswap: 'Sırayı değiş', shift: (ft: number) => `Serbest kay (${ft} ft)`, famOrder: 'Yoldaşa saldırı emri', gaze: 'İki Zihin Bakışı', sphereRoll: 'Küreyi yuvarla', sphereCarry: 'Küreyi kaldır', sphereDrop: 'Küreyi bırak', end: 'Turu bitir',
       rage: 'Rage', rageExtend: 'Rage\'i sürdür', reckless: 'Reckless Attack', offhand: 'Yan el', offhandNick: 'Yan el',
       // SD2: menüde çıkan her özellik için kısa düz Türkçe ad (ayrıntı üstüne gelince / ipucunda).
@@ -1605,6 +1605,18 @@ export const TR_EXTRA = {
     spriteAnim: (on: boolean): string => (on ? 'Efekt animasyonu (yüzeyler): Açık' : 'Efekt animasyonu (yüzeyler): Kapalı'),
     mapTint: (on: boolean): string => (on ? 'Yerleşim görünümü: Açık' : 'Yerleşim görünümü: Kapalı'),
     fxDensity: (d: string): string => `Efekt yoğunluğu: ${({ low: 'düşük', medium: 'orta', high: 'yüksek' } as Record<string, string>)[d] ?? d}`, changeMap: 'Harita değiştir', toSetup: 'Kuruluma dön', newBattle: 'Yeni savaş', endVideoSkip: 'Sonuca geç (dokun)', bossIntroSkip: 'Haritaya geç (dokun)',
+    /** Görev MENU-HASAR-HAK: menü satırının özeti ve kalan hak. */
+    menuOzet: {
+      ort: (n: string): string => `ort. ${n}`, can: 'can', gecici: 'geçici can', herTur: 'her tur',
+      kosullu: (s: string, ad?: string): string => `${s} koşullu${ad ? ` (${ad})` : ''}`,
+      isabet: (s: string): string => `isabet ${s}`, dc: (yetenek: string, dc: number): string => `${yetenek} DC ${dc}`, alan: (ft: number, sekil: string): string => `${ft} ft ${sekil}`,
+      sinirsiz: 'sınırsız', kaldi: (n: number): string => `${n} kaldı`, hakTam: (s: string): string => `${s} hak`,
+      pact: (sv?: number): string => (sv ? `Pact (${sv}. sv)` : 'Pact'), arcanum: 'Arcanum',
+      bedava: (h: string): string => `bedava ${h}`, yuk: (h: string, bedel: number): string => `yük ${h}${bedel > 1 ? ` (bedeli ${bedel})` : ''}`,
+      dolum: (kisa?: 'hepsi' | number, uzun?: 'hepsi' | number): string => (kisa === 'hepsi' ? 'kısa dinlenmede dolar' : kisa !== undefined ? `kısa dinlenme +${kisa}${uzun === 'hepsi' ? ', uzun hepsi' : ''}`
+        : uzun === 'hepsi' ? 'uzun dinlenmede dolar' : uzun !== undefined ? `uzun dinlenme +${uzun}` : 'dinlenmeyle dolmaz'),
+      menzil: (a: number, b: number): string => (a === b ? `${a} ft` : `${a}/${b} ft`), erisim: (ft: number): string => `erişim ${ft} ft`, hakYok: 'Hak kalmadı', vurus: (n: number): string => `Bu tur kalan vuruş: ${n}`, adet: (n: number): string => `${n} adet`, havuz: 'havuzdan seçtiğin kadar can', dahaSilah: (n: number): string => `+${n} silah daha: çekmeceyi aç (▴)`,
+    },
     spellNote: { barred: { armor: 'eğitimsiz zırh: büyü yapılamaz', silence: 'V: sözlü, Sessizlik alanındasın', form: 'bu biçimde büyü yapılamaz' }, onceFree: 'bir kez, slotsuz', noSlot: 'slot yok', unavailable: 'şu an yapılamaz', bonus: 'hızlı eylem', reaction: 'tepki', area: (ft: number) => `${ft} ft alan`, self: 'elle uygulanır', offCombat: 'savaş dışı · etkisi yok, Game Master anlatır', gmNote: 'Game Master notu (bir parça savaşa sığmıyor)', range: (ft: number) => `${ft} ft` },
     targetHead: (name: string, hp: number, max: number, ac: number) => `${name} · HP ${hp}/${max} · AC ${ac}`, cast: 'Yap', hit: 'Vur',
     shove: { head: (name: string, ab: string, dc: number) => `${name} · ${ab} kurtarma zarı / DC ${dc}`, push: 'İt (5 ft)', cantPush: (r: string) => `İtilemez: ${r}`, noPos: 'Konum yok',
