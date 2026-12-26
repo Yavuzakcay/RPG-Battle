@@ -7,7 +7,7 @@
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
 import { itemTone } from '../../rules/itemWorks';
-import { gucYazisi, kisaYazi } from '../../ui/trDesc';
+import { gucYazisi, kisaYazi, paragrafYazi } from '../../ui/trDesc';
 import { aciklamaOf, armor, isMagicItem, items, katalogMonsters, trAciklama, weapons } from '../../data';
 import type { Armor, Item, Monster, Weapon } from '../../data';
 import type { Lang, Strings } from '../../i18n';
@@ -144,6 +144,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     const it = hit.item;
     const k = it.katalog!;
     const kisa = (s: string | undefined) => kisaYazi(s, lang);
+    const paragraf = (s: string | undefined): ProRow[] => { if (!s?.trim()) return []; const p = paragrafYazi(s, lang); return [{ text: p.metin.trim(), trOnly: (tr && p.tr) || undefined }]; };
     // Taban silahta kimlik (`greatsword`): kartta adı yazar.
     const taban = weapons.find((w) => w.id === k.taban)?.name ?? kisa(k.taban);
     S.ne.push(...(tr && k.ozetEn ? [{ text: k.ozetEn }] : par(k.ozet)));
@@ -180,8 +181,8 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.etken.push(...row(L.l.base, taban));
     S.etken.push(...row(L.l.baseDiff, kisa(k.tabanFarki)));
     if (it.charges) S.etken.push(...row(L.l.charges, String(it.charges)));
-    S.risk.push(...par(k.riskler));
-    S.kimler.push(...par(k.kimlerKullanamaz));
+    S.risk.push(...paragraf(k.riskler));
+    S.kimler.push(...paragraf(k.kimlerKullanamaz));
     S.maliyet.push(...row(L.l.cost, k.fiyatGp === null ? L.priceless : `${k.fiyatGp} GP`));
     weight = it.weight;
     // Görev YAKINDA-SIFIR: hikâye / savaş dışı güçler rozetini düşürmez (kendi satırlarında etiketli); planlı/çalışmıyor güç

@@ -12,6 +12,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Zehirli Çiçek erkek yapılınca** Karadul Çemberi yerine druid'in önerilen alt sınıfı gelir, uyarı çıkar; yeniden kadın yapılınca önceki hâl döner.
 - **Buzul Akıncısı'nın iki baltası** Greataxe ve Handaxe: aynı silahtan iki tane taşınamıyor, Battleaxe de yan elde kullanılamıyor.
 - **Öneri yolunda düzelen** (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar, alt sınıf değişince fazla kalan sınıf becerisi düşer.
+## KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz" İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
+
+- Katalog kartlarının bu iki paragrafı İngilizce arayüzde İngilizce: 669 ayrı metin, `data/katalog-en.json` `paragraf` (Türkçesi → İngilizcesi; aynı metin bir kez, tekrar eden eşyalar onu kullanır). Dosya yalnız İngilizcede iner; ana parça aynı.
+- **İstisna:** Kaltakkıran ve Hex'in Paladin Zırhı Türkçe kalır ("Turkish only" işaretiyle), metinleri başka bir işte değişiyor; o iş birleşince çevrilir ve testteki istisna kalkar.
+- **Türkçe düzeltmeler (kullanıcı kararı; 29 eşya, 32 paragraf):** PDF'ten yarım ya da bozuk gelen cümleler eşyanın kartındaki güce göre tamamlandı, yanlış paragrafa düşen fiyat ve ağırlık çıkarıldı (ikisi zaten kartın kendi satırında), kartıyla çelişen paragraflar oyundaki hâli söyler (Skybolt Spear Simple yetkinliği ister; Robe of the Blindspot'tan Kozmik Alev Çatlağı çıktı). İngilizceleri de aynı. Güç metinleri, oyuncu notları, tanıtım yazıları ve mekanik aynı.
+- SRD eşyalarının ve büyülerin prospektüs paragrafları kapsam dışı: hâlâ yalnız Türkçe (mağaza öncesi listede).
+- Test `src/dungeondex/gucEn.test.ts`: eksik İngilizce, Türkçe harf ya da sözcük, farklı sayı, yarım kalmış cümle ve fazladan kayıt kırmızı.
 
 ## METIN-SON: turda tek tepki, Uzman Kahin'in yuvası, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
 
