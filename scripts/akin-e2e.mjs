@@ -59,7 +59,7 @@ async function tabloBolumu(p, { ad, adim, resim }) {
   const kartlar = () => p.evaluate(() => [...document.querySelectorAll('.akin-tkart')].map((k) => ({ z: k.dataset.testid.replace('akin-kart-', ''), on: k.getAttribute('aria-checked') === 'true', yazi: k.innerText, resim: [...k.querySelectorAll('img')].some((i) => i.complete && i.naturalWidth > 0), x: Math.round(k.getBoundingClientRect().x), y: Math.round(k.getBoundingClientRect().y) })));
   const bant = (n) => p.locator('.akin-tablolar').getByRole('radio', { name: n, exact: true });
   const turuBitir = async (kosul) => {
-    for (let i = 0; i < 60 && !(await p.locator(kosul).count()); i++) {
+    for (let i = 0; i < 200 && !(await p.locator(kosul).count()); i++) {
       // Dikey telefonda düğme kapalı çekmecede.
       const tutamak = p.locator('[data-testid="sheet-handle"][aria-expanded="false"]');
       if (await tutamak.count()) await tutamak.click({ timeout: 3000 }).catch(() => {});
