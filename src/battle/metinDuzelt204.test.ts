@@ -13,7 +13,7 @@ import { itemResources } from '../rules/itemCharges';
 import type { CharacterSheet } from '../rules/stats';
 import { resourceLabel } from '../ui/classLabel';
 import { combatantFromSheet, setDefaultRuleVersion } from './create';
-import { esyaAdi, esyaSahnesi, guc, isabet, o, olay, vur, zar, type Kahraman, type Sahne, type Sonuc } from './metinKit';
+import { esyaAdi, esyaSahnesi, guc, hasarlar, isabet, o, olay, vur, zar, type Kahraman, type Sahne, type Sonuc } from './metinKit';
 import { METIN_DUZELT4_VERSION } from './metinDuzelt4Surum';
 import { CURRENT_RULES } from './ruleVersion';
 
@@ -85,9 +85,6 @@ describe('üç boss eşyasının yükü karakterde kalır', () => {
   });
 });
 
-/** Komutun olaylarında bir güçten gelen hasarlar (`tür:miktar`). */
-const hasarlar = (s: Sonuc, ad: RegExp) => s.events.flatMap((e) => (e.type === 'save_resolved' && e.appliedDamage && ad.test(e.label ?? '') ? [`${e.damageType}:${e.appliedDamage}`]
-  : e.type === 'attack_resolved' ? (e.extra ?? []).filter((x) => ad.test(x.label)).map((x) => `${x.type}:${x.applied}`) : []));
 const iki = <T>(f: (surum: number) => T): [T, T] => [f(ONCE), f(V)];
 
 describe('adıyla istenen eşya güçleri', () => {
@@ -158,6 +155,7 @@ describe('adıyla istenen eşya güçleri', () => {
     };
     expect(iki((v) => sandalet(v))).toEqual([[[], false], [['bludgeoning:1'], true]]);
     expect(sandalet(V, { armorName: 'Leather Armor' })).toEqual([[], false]);
+    expect(sandalet(V, { shield: true })).toEqual([[], false]);
     const asa = (surum: number, armorName: string) => {
       const r = esyaSahnesi('unbound-balance-staff', { cls: 'fighter', level: 2, silah: 'Quarterstaff', sheet: { armorName } }, { surum });
       vur(r, 'quarterstaff');

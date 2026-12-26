@@ -223,13 +223,15 @@ export function checkEffect(c: Combatant, rule: string, what: string, sk: Skill,
 export function fallEffect(c: Combatant, feet: number, rng: Rng, reaction: { reduce: number; negate: boolean; name?: string; /** Kuyruk K73b: suya düşüş (SRD): başarılı kontrolle yarı hasar. */ water?: 'half' | 'full' } = { reduce: 0, negate: false }):
   Extract<BattleEvent, { type: 'map_effect' }> {
   // Kuyruk AS1b (sürüm 71+ alt soy etkisi): düşme hasarı çarpanı (Kırık Kanat uyanışı ×2; zar sayısı üst sınırı 20 çarpılmadan önce).
-  const dice = Math.min(20, Math.floor(feet / 10)) * soyFallMult(c);
+  // METIN-DUZELT PR D: yarım çarpan (düşme hasarına direnç: Fırtına Üç Dişlisi, Fırtına Kanat Pelerini) zarı değil hasarı yarıya indirir.
+  const carpan = soyFallMult(c), direncli = carpan > 0 && carpan < 1;
+  const dice = Math.min(20, Math.floor(feet / 10)) * (direncli ? 1 : carpan);
   // Tepki (Görev R1, `reactions.ts`): Slow Fall hasarı 5 × Monk seviyesi azaltır, Feather Fall hasarı keser.
   if (reaction.negate) return { type: 'map_effect', rule: 'fall', targetId: c.id, text: `${feet} ft düştü (${reaction.name ?? 'Feather Fall'}: hasar yok)` };
   const reduce = reaction.reduce;
   const text = reaction.water ? `${feet} ft suya düştü${reaction.water === 'half' ? ' (yarı hasar)' : ''}`
     : reduce > 0 ? `${feet} ft düştü (${reaction.name ?? 'Slow Fall'} −${reduce})` : `${feet} ft düştü`;
-  const ev = { type: 'map_effect', rule: 'fall', targetId: c.id, text, ...hurt(c, { dice: `${dice}d6`, type: 'bludgeoning', reduce }, reaction.water === 'half', rng) } as Extract<BattleEvent, { type: 'map_effect' }>;
+  const ev = { type: 'map_effect', rule: 'fall', targetId: c.id, text, ...hurt(c, { dice: `${dice}d6`, type: 'bludgeoning', reduce }, reaction.water === 'half' || direncli, rng) } as Extract<BattleEvent, { type: 'map_effect' }>;
   if ((ev.damage?.applied ?? 0) > 0 && !c.conditions.includes('Prone')) ev.addCondition = 'Prone';
   return ev;
 }

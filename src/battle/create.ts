@@ -336,7 +336,7 @@ function combatantFromSheet0Items(
   };
   // Görev KARAR104 (A10): silah eşyasının bağlı silahı (yalnız 104+ savaşta kullanılır: `k104Alt`, `k104` işareti).
   // Tur 5: yuvaya takılı taşın taban etkileri yalnız tılsım yuvasında (`effectItemNames`).
-  const p = itemParts(effectItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined));
+  const p = itemParts(effectItemNames(sheet), opts.id, (n) => (bindableItem(n) ? boundWeaponId(sheet, n) : undefined), defaultRuleVersion());
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): büyü saldırısı ve DC'si ayrı bonus (`bonus.spellAttack`/`spellDc`); en büyüğü geçerli.
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);

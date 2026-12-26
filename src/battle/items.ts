@@ -22,6 +22,8 @@ import { damageEffects } from './damage-effects';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
+import { kullanimAt } from './esya204';
+import { ruleVersion } from './ruleVersion';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { saveVs } from './te99Surum';
 import { te99On } from './te99Surum';
@@ -62,7 +64,7 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
   const why = useItemProblem(state, actor, itemId, targetId, cross);
   if (why) return fail(why);
   const it = items.find((i) => i.id === itemId)!;
-  const u = it.use!;
+  const u = kullanimAt(it, ruleVersion(state))!;
   const t = state.combatants[targetId] as Combatant;
   const events: BattleEvent[] = [{ type: 'item_used', actorId: actor.id, itemId, name: it.name, targetId, left: (actor.consumables?.[itemId] ?? 1) - 1 }];
   if (u.kind === 'heal') {

@@ -89,6 +89,10 @@ export const guc = (r: Sahne, key: string, x: { hedef?: string | null; to?: { co
 export const isabet = (s: Sonuc | BattleEvent[]) => (Array.isArray(s) ? s : s.events).filter((e) => e.type === 'attack_resolved');
 export const olay = <T extends BattleEvent['type']>(s: Sonuc | BattleEvent[], tur: T) => (Array.isArray(s) ? s : s.events).filter((e): e is Extract<BattleEvent, { type: T }> => e.type === tur);
 
+/** Komutun olaylarında bir güçten gelen hasarlar (`tür:miktar`): kurtarmalı hasar ve isabetin ek hasarları. */
+export const hasarlar = (s: Sonuc, ad: RegExp): string[] => s.events.flatMap((e) => (e.type === 'save_resolved' && e.appliedDamage && ad.test(e.label ?? '') ? [`${e.damageType}:${e.appliedDamage}`]
+  : e.type === 'attack_resolved' ? (e.extra ?? []).filter((x) => ad.test(x.label)).map((x) => `${x.type}:${x.applied}`) : []));
+
 export interface Yaratik { X?: Partial<Combatant>; A?: Partial<Combatant>; B?: Partial<Combatant>; C?: Partial<Combatant>; side?: 'party' | 'enemies' }
 /** X: bizim yaratık (sırada ilk), A yanında, B ve C uzakta (400 can). */
 export function yaratikSahnesi(id: string, k: Yaratik, x: Kur): Sahne & { idx: (ad: string) => number } {

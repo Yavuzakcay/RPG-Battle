@@ -23,18 +23,24 @@ import { altitudeCapFt, altitudeOf, executeVerticalMove } from './altitude';
 import { fall } from './fall';
 import { isAirborne } from './flight';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { metinDuzelt4On } from './metinDuzelt4Surum';
 import { markId } from './paket/core';
 import { applyEvents } from './reduce';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, DamageEffect } from './types';
 
 const BU_TUR = new Set(Object.keys(data.buTur));
 const EK = data.ek as unknown as Record<string, Partial<ActiveEffect>>;
+/** METIN-DUZELT PR D (204+): yalnız 204'te eklenen satırlar. */
+const EK204 = data.ek204 as unknown as Record<string, Partial<ActiveEffect>>;
+const SONDUR204 = new Set(data.sondur204);
 const BITIR = data.bitir as Record<string, string[]>;
 const YUKSELT = data.yukselt as Record<string, number>;
 const DUS = data.dus as Record<string, number>;
 const SONDUR = new Set(data.sondur);
 const KONS = new Set(data.konsantrasyon);
 const BICIM = /^pk-bicim:([^:]+):/;
+
+const sondurur = (state: BattleState, guc: string): boolean => SONDUR.has(guc) || (metinDuzelt4On(state) && SONDUR204.has(guc));
 
 /** Etkiyi veren eşya gücü (`<eşya>/<güç>`); eşyadan değilse null. */
 function esyaGucu(state: BattleState, e: ActiveEffect): string | null {
@@ -67,7 +73,7 @@ function etki201(state: BattleState, e: ActiveEffect, round: number, oynayacak: 
     return iyilesmez === 1 ? { ...rest, untilSourceTurn: true, until: round + 1 } : { ...rest, until: round + iyilesmez - 1 };
   }
   if (e.ongoing && oynayacak && n > 0 && n < 10) return { ...e, until: round + n - 1 };
-  const ek = EK[guc];
+  const ek = EK[guc] ?? (metinDuzelt4On(state) ? EK204[guc] : undefined);
   const uza = ucBu && !BU_TUR.has(guc);
   if (!ek && !uza) return null;
   const kendi = e.untilOwnTurnStart || e.untilOwnTurnEnd || e.untilSourceTurn || e.endAfterSourceTurn !== undefined;
@@ -116,10 +122,11 @@ function gucEki(cur0: BattleState, guc: string, cmd: Extract<Command, { type: 'u
   const push = (evs: BattleEvent[]) => { if (evs.length) { out.push(...evs); cur = applyEvents(cur, evs); } };
   const bitti = (c: Combatant, e: ActiveEffect): BattleEvent => ({ type: 'effect_ended', targetId: c.id, effectId: e.id, name: e.name, reason: 'expired' });
   for (const eski of BITIR[guc] ?? []) {
-    const t = cmd.targetId ? cur.combatants[cmd.targetId] : undefined;
+    // METIN-DUZELT PR D (204 verisi): hedefsiz düğme (Güneş Kırığı ışığı) sahibinin etkisini bitirir.
+    const t = cur.combatants[cmd.targetId ?? cmd.actorId];
     if (t) push((t.effects ?? []).filter((e) => e.sourceId === cmd.actorId && e.id.startsWith(`pk:esya:${eski}#`)).map((e) => bitti(t, e)));
   }
-  if (SONDUR.has(guc)) for (const e of events) {
+  if (sondurur(cur0, guc)) for (const e of events) {
     const t = e.type === 'healed' && e.actorId === cmd.actorId ? cur.combatants[e.targetId] : undefined;
     if (t) push((t.effects ?? []).filter((x) => x.ongoing?.extinguish).map((x) => bitti(t, x)));
   }
@@ -171,7 +178,7 @@ export function esyaOlaylari(state: BattleState, cmd: Command, events: readonly 
     out?.push(e);
   });
   const guc = dugmeGucu(cmd);
-  const ekli = !!guc && (!!BITIR[guc] || SONDUR.has(guc) || !!YUKSELT[guc] || !!DUS[guc]);
+  const ekli = !!guc && (!!BITIR[guc] || sondurur(state, guc) || !!YUKSELT[guc] || !!DUS[guc]);
   const isaretli = events.some((e) => 'targetHpAfter' in e || e.type === 'map_effect' || e.type === 'hp_adjusted') && Object.values(state.combatants).some((c) => c.effects?.some((x) => x.id.startsWith('pk-isaret')));
   if (!ekli && !isaretli) return out;
   const list = out ?? [...events];

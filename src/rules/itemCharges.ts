@@ -18,7 +18,7 @@ function itemRules(sheet: Pick<CharacterSheet, 'itemNames'>): Map<string, { max:
   for (const name of [...activeItemNames(sheet), ...(socketImpl()?.socketPowerNames(sheet) ?? [])]) {
     const it = itemList.find((i) => i.name === name);
     if (!it) continue;
-    if (it.spells?.length) out.set(`item:${it.id}`, { max: it.charges ?? 1, rule: it.recharge ? { long: it.recharge } : {} });
+    if (it.spells?.length) out.set(`item:${it.id}`, { max: it.charges ?? 1, rule: it.recharge ? { long: it.recharge, ...(it.rechargeKisa ? { short: true } : {}) } : {} });
     // Görev YAKINDA-SIFIR (136): katalog güçlerinin kaynakları (`paket.s136`); `uzunZar` uzun dinlenmede zarla dolum.
     // Görev METIN-DUZELT PR B: 110 katmanının yükleri de (eskiden kural yoktu, her savaşta kendiliğinden doluyordu); yerini yenisi alan ilkel (`surumMax`) sayılmaz.
     // Görev METIN-DUZELT PR D: üç boss eşyasının 113 katmanındaki yükler de (Filakteri Sarkacı, Kör Nokta Cübbesi, Zincirli Dikilitaş).

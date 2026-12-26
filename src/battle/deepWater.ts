@@ -15,6 +15,7 @@ import { globalRule } from './ruleControl';
 import { dataHexes, hexesWithin } from '../rules/hexScale';
 import { groundBound } from './flight';
 import { k73fOn } from './k73fSurum';
+import { metinDuzelt4On } from './metinDuzelt4Surum';
 import { yuzmeOn } from './yuzmeSurum';
 import type { BattleState, Combatant } from './types';
 
@@ -81,7 +82,8 @@ export const isLiquidTile = (t: { char: string; rule?: string }): boolean => t.r
 export function canEnterVeryDeep(c: Combatant, state?: BattleState): boolean {
   // Kuyruk 19: Gift of the Depths (Warlock) yüzme hızı verir.
   // Kuyruk U1a: süzülen derin suya yürüyen gibi (yalnız uçan, yüzen, suda yürüyen).
-  return !groundBound(c) || listedSwimmer(c, state) || !!c.effects?.some((e) => WATER_WALK.has(e.id)) || !!c.traits?.includes('gift-of-the-depths') || !!c.effects?.some((e) => e.freeMove) || swimsByTrait(c, state) || (!!c.swimFt && yuzmeOn(state));
+  // METIN-DUZELT PR D (204+): suda yürüten eşya da (Ring of Water Walking, Su Sekici Sandalet; eskiden yalnız Water Walk büyüsü).
+  return !groundBound(c) || listedSwimmer(c, state) || !!c.effects?.some((e) => WATER_WALK.has(e.id) || (!!e.waterWalk && !!state && metinDuzelt4On(state))) || !!c.traits?.includes('gift-of-the-depths') || !!c.effects?.some((e) => e.freeMove) || swimsByTrait(c, state) || (!!c.swimFt && yuzmeOn(state));
 }
 
 /** Yol bulma: bu yaratık için çok derin su altıgeni geçilmez mi (mekanik kapalıysa hep false). */

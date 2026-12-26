@@ -1132,6 +1132,8 @@ export interface Item {
   use?: ItemUse;
   /** Kuyruk 19 (SRD denetimi): taşınırken/giyilirken savaşta kalıcı etki (savaşçıda `item:<id>` süren etkisi; ActiveEffect alanları). */
   passive?: Record<string, unknown>;
+  /** Görev METIN-DUZELT PR D (204+; `src/battle/esya204.ts`): `passive` ve `use` alanlarına eklenenler (203 ve altı okumaz). */
+  s204?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1159,6 +1161,8 @@ export interface Item {
    * sabit sayı ("1") ya da "all". Yoksa yenilenmez (tek kullanımlık: Bead of Force, Necklace of Fireballs…).
    */
   recharge?: string;
+  /** Görev METIN-DUZELT PR D: yük kısa dinlenmede de dolar (kartında "kısa dinlenme" yazan eşya büyüsü). */
+  rechargeKisa?: true;
   dc?: number;
   attack?: number;
   /** Görev YAKINDA-SIFIR (136): eşyadan yapılan büyünün kontrol bonusu (Dispel Magic/Counterspell yetenek kontrolü; yoksa büyücününki). */
