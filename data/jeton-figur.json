@@ -112,6 +112,7 @@
     "boss/sporlet.webp": {"oran": 1.4486, "boyut": [512, 355], "kutu": [0.0059, 0.0056, 0.9961, 0.9915]},
     "boss/statue-golem.webp": {"oran": 1.0494, "boyut": [512, 488], "kutu": [0.002, 0.002, 0.998, 0.998]},
     "boss/stingbadger.webp": {"oran": 0.9507, "boyut": [487, 512], "kutu": [0.0041, 0.0039, 0.9938, 0.9941]},
+    "boss/taht-i-yagma-masum.webp": {"oran": 0.7137, "boyut": [365, 512], "kutu": [0.0, 0.002, 0.9973, 0.998]},
     "boss/taht-i-yagma.webp": {"oran": 0.7715, "boyut": [396, 512], "kutu": [0.0025, 0.0, 1.0, 1.0]},
     "boss/tentacle-cat.webp": {"oran": 1.4033, "boyut": [512, 366], "kutu": [0.0039, 0.0055, 0.9961, 0.9945]},
     "boss/titan-of-nightmare.webp": {"oran": 1.3161, "boyut": [512, 389], "kutu": [0.0039, 0.0077, 0.9961, 1.0]},

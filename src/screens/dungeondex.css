@@ -51,6 +51,14 @@
 .dex-lvl { color: var(--mute); font-weight: 400; }
 .dex-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .dex-link { min-height: 44px; }
+/* Görev UNUTULANLAR-1 PR 2: evrim şeridi (evreler yan yana; dar ekranda yatay kayar). */
+.dex-evrim { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 8px; overflow-x: auto; }
+.dex-evrim li { flex: 1 0 92px; max-width: 150px; display: flex; }
+.dex-evrim button { width: 100%; min-height: 44px; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font: inherit; cursor: pointer; }
+.dex-evrim button.on { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); cursor: default; }
+.dex-evrim img { width: 72px; height: 72px; object-fit: contain; }
+.dex-evrim strong { font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.dex-evrim small { color: var(--mute); }
 .dex-license blockquote { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--acc); background: var(--card); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dex-pick { display: none; }
 /* Mobil: kart açıkken liste gizlenir (geri düğmesi listeye döner). */
