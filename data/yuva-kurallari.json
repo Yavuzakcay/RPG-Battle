@@ -103,7 +103,8 @@
    "throwing-star": true,
    "wrist-blade": true,
    "crystal-dagger": true,
-   "duelist-rapier": true
+   "duelist-rapier": true,
+   "knight-shield": "zirh"
   }
  },
  "taslar": {
@@ -362,14 +363,9 @@
    "tur": "fire",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "fire"
-    ],
-    "k109": {
-     "flatReduce": {
-      "fire": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-cold": {
@@ -377,14 +373,9 @@
    "tur": "cold",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "cold"
-    ],
-    "k109": {
-     "flatReduce": {
-      "cold": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-lightning": {
@@ -392,14 +383,9 @@
    "tur": "lightning",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "lightning"
-    ],
-    "k109": {
-     "flatReduce": {
-      "lightning": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-thunder": {
@@ -407,14 +393,9 @@
    "tur": "thunder",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "thunder"
-    ],
-    "k109": {
-     "flatReduce": {
-      "thunder": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-acid": {
@@ -422,14 +403,9 @@
    "tur": "acid",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "acid"
-    ],
-    "k109": {
-     "flatReduce": {
-      "acid": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-poison": {
@@ -437,14 +413,9 @@
    "tur": "poison",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "poison"
-    ],
-    "k109": {
-     "flatReduce": {
-      "poison": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-radiant": {
@@ -452,14 +423,9 @@
    "tur": "radiant",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "radiant"
-    ],
-    "k109": {
-     "flatReduce": {
-      "radiant": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-necrotic": {
@@ -467,14 +433,9 @@
    "tur": "necrotic",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "necrotic"
-    ],
-    "k109": {
-     "flatReduce": {
-      "necrotic": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-psychic": {
@@ -482,14 +443,9 @@
    "tur": "psychic",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "psychic"
-    ],
-    "k109": {
-     "flatReduce": {
-      "psychic": 3
-     }
-    }
+    ]
    }
   },
   "primal-elemental-stone-force": {
@@ -497,14 +453,9 @@
    "tur": "force",
    "ilkel": true,
    "etki": {
-    "resist": [
+    "immuneDamage": [
      "force"
-    ],
-    "k109": {
-     "flatReduce": {
-      "force": 3
-     }
-    }
+    ]
    }
   }
  }

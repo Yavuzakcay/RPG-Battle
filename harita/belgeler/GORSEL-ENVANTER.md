@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
-| Eşya | 1032 | 1004 | 0 | 28 | ikon 1004, yedek 28 |
+| Eşya | 1039 | 1004 | 0 | 35 | ikon 1004, yedek 35 |
 | Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2334** | **2109** | **15** | **210** | |
+| **Toplam** | **2341** | **2109** | **15** | **217** | |
 
-Dungeondex denetimi: Dungeondex'in 2143 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 145 satır.
+Dungeondex denetimi: Dungeondex'in 2150 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 152 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -34,7 +34,7 @@ Büyükten küçüğe (kayıt sayısı × oyuncunun gördüğü yer). Görsel ek
 
 | # | Eksik | Kayıt | Etki | Çözüm |
 |---|---|---|---|---|
-| 1 | Eşya ikonu | 1032/1032 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
+| 1 | Eşya ikonu | 1039/1039 yok | Hiçbir ekranda eşya ikonu yok (bkz. h): oluşturucu, karakter kâğıdı, savaş Eşya menüsü, Dungeondex, dükkân yalnız ad | Gemini: `public/esya/<kimlik>.webp` (öncelik: 319 sihirli eşya; nadirlik rengi çerçevede). Ara çözüm: tür glifi + nadirlik çerçevesi (eşlemede hazır) |
 | 2 | Büyü kart görseli (savaş dışı) | 108 savaş dışı + 0 savaşta görselsiz | Dungeondex büyü kartında görsel yok; savaşta görsel üretmeyen 0 büyü () | Gemini: `public/buyu/<kimlik>.webp` kart ikonu; ara çözüm okul glifi |
 | 3 | Harita nesnesi sprite'ı | 0/34 emoji | Haritada nesne emoji (yazı tipine göre değişir, telefonda farklı görünür) | Gemini: `assets-ham/sprite/nesne-<ad>.png` → `npm run sprite-ice` |
 | 4 | Zar temaları | 80 tanımlı, 80 setli; 0 Alignment seti yok; 100 hedefine 20 tema tanımsız | Alignment zarları klasik görselle (3D renkleri farklı) | Gemini: 9 Alignment seti + 20 yeni tema (bkz. e) |
@@ -102,14 +102,14 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 
 | Tür | Kayıt |
 |---|---|
-| sihirli eşya (nadir) | 284 |
-| sihirli eşya (olağandışı) | 256 |
+| sihirli eşya (nadir) | 286 |
+| sihirli eşya (olağandışı) | 259 |
 | sihirli eşya (çok nadir) | 165 |
-| sihirli eşya (efsanevi) | 135 |
+| sihirli eşya (efsanevi) | 136 |
 | donanım | 96 |
 | silah | 38 |
 | çalgı | 24 |
-| sihirli eşya (sıradan) | 22 |
+| sihirli eşya (sıradan) | 23 |
 | zırh | 12 |
 
 | Tür yedeği (eşleme `ref`) | Glif | Kayıt |
@@ -1025,6 +1025,7 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/duelist-rapier-l5.webp` |  | 1 |
 | `esya/duelist-rapier-l6.webp` |  | 1 |
 | `esya/duelist-rapier-l7.webp` |  | 1 |
+| `yedek:esya-kalkan` | ◈ | 7 |
 | `esya/primal-elemental-stone-fire.webp` |  | 1 |
 | `esya/primal-elemental-stone-cold.webp` |  | 1 |
 | `esya/primal-elemental-stone-lightning.webp` |  | 1 |
@@ -1257,7 +1258,7 @@ Bütün glifler eşlemenin `yedekler` tablosunda (tek kaynak); galeri ve vitrin 
 
 ## Öneri (sıra)
 
-1. Eşya ikonları (1032; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
+1. Eşya ikonları (1039; önce 319 sihirli eşya ve 38 silah): Gemini, 128 px saydam, `public/esya/<kimlik>.webp`; eşleme betiği dosyayı görünce `kaynak: ikon` yapar (yeniden `npm run dd-gorsel`).
 2. Görselsiz büyülerin kart ikonları (savaş dışı 108 + savaşta 0): `public/buyu/<kimlik>.webp` (betik görünce `kaynak: ikon`).
 3. Harita nesnesi sprite'ları (0 emoji): mevcut `nesne-<ad>` hattı (`npm run sprite-ice`).
 4. Zar: 0 Alignment seti, sonra 100 hedefine 20 tema (önce kimlik listesi kullanıcıdan).

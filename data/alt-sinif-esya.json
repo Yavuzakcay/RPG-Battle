@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev ALT-SINIF-ESYA: alt sınıfın kendi silahı, kalkanı ve zırh görünümü; sınıf silahı önerisi. `yadigar`: silah ya da kalkan biçimli yadigâr (ad ve metin data/alt-sinif-yadigar.json'da, ikon yoluyla bulunur) hangi sıradan silahın (`taban`; birden çoksa taşınan ilki; önerilen donanıma yetkin olunan ilki girer) adı ve ikonu olur; `oner: false` önerilen donanıma eklenmez, yalnız taşırsa görünür. `silahEvresi` ve `govdeEvresi`: [en az seviye, evre]. `aile`: sınıfın silah ailesi (data/items-katalog.json `aile`); `yer`: ana = önerilen ilk silahın, taban = aynı türden düz silahın yerine, ek = yanına. `kalkanCizimi`: `public/esya/shield-l1..l7.webp` kesildi mi (değilse sıradan kalkanın ikonu eskisi gibi; test denetler). `altSinifla`: aile alt sınıf açılınca önerilir. `ozel`: alt sınıfın kendi silahı, ailenin yerine: `kimlik` başka aile, `sira` eşya hakkı yettikçe sıradaki (sonraki daha iyi), null sınıf silahı yok. Yadigârda `buyur`: çizimi arcane-staff evreleriyle büyür, 17. seviyede ve 7. evrede kendi çizimi; `aile`: bu aile önerilince düz silahı ayrıca verilmez. `aileIkonu`: bu ailede ikon alt sınıfın asası. `esyaTablosu`: SRD 5.2.1 s. 24, seviyeye göre nadirlik başına eşya sayısı. Kural: src/rules/altSinifEsya.ts, görünüm: src/ui/esyaGorunumu.ts.",
+ "_aciklama": "Görev ALT-SINIF-ESYA: alt sınıfın kendi silahı, kalkanı ve zırh görünümü; sınıf silahı önerisi. `yadigar`: silah ya da kalkan biçimli yadigâr (ad ve metin data/alt-sinif-yadigar.json'da, ikon yoluyla bulunur) hangi sıradan silahın (`taban`; birden çoksa taşınan ilki; önerilen donanıma yetkin olunan ilki girer) adı ve ikonu olur; `oner: false` önerilen donanıma eklenmez, yalnız taşırsa görünür. `silahEvresi` ve `govdeEvresi`: [en az seviye, evre]. `aile`: sınıfın silah ailesi (data/items-katalog.json `aile`); `yer`: ana = önerilen ilk silahın, taban = aynı türden düz silahın yerine, ek = yanına. `kalkanCizimi`: `public/esya/knight-shield-l1.webp` kesildi mi (açıkken sıradan Shield o çizimle; test denetler). `kalkanli`: kılıç ve kalkan ailesi birlikte önerilince evreleri (`ozel`de `kalkan`); `kalkanOnce` hazır karakterde kalkanı öne alan sıra. `altSinifla`: aile alt sınıf açılınca önerilir. `ozel`: alt sınıfın kendi silahı, ailenin yerine: `kimlik` başka aile, `sira` eşya hakkı yettikçe sıradaki (sonraki daha iyi), null sınıf silahı yok. Yadigârda `buyur`: çizimi arcane-staff evreleriyle büyür, 17. seviyede ve 7. evrede kendi çizimi; `aile`: bu aile önerilince düz silahı ayrıca verilmez. `aileIkonu`: bu ailede ikon alt sınıfın asası. `esyaTablosu`: SRD 5.2.1 s. 24, seviyeye göre nadirlik başına eşya sayısı. Kural: src/rules/altSinifEsya.ts, görünüm: src/ui/esyaGorunumu.ts.",
  "yadigar": [
   {"sinif": "warlock", "altSinif": "paradoks", "ikon": "esya/yadigar/yadigar-warlock-paradoks-2.webp", "taban": ["quarterstaff"], "buyur": true},
   {"sinif": "warlock", "altSinif": "muhterem", "ikon": "esya/yadigar/yadigar-warlock-muhterem.webp", "taban": ["quarterstaff"], "buyur": true},
@@ -52,19 +52,24 @@
   "warlock": { "kimlik": "pact-blade", "yer": "ana" },
   "wizard": { "kimlik": "arcane-staff", "yer": "taban" }
  },
+ "kalkanli": {
+  "kimlik": "knight-shield",
+  "silahOnce": { "silah": [[2, 1], [5, 2], [8, 3], [10, 4], [11, 5], [17, 6]], "kalkan": [[5, 1], [11, 4], [17, 6]] },
+  "kalkanOnce": { "silah": [[2, 1], [11, 4], [17, 6]], "kalkan": [[5, 4], [11, 5], [17, 6]] }
+ },
  "ozel": {
-  "paladin/oath-of-devotion": {"kimlik": "knight-sword"},
-  "paladin/biat-yemini": {"kimlik": "knight-sword"},
-  "paladin/muhafiz-yemini": {"kimlik": "knight-sword"},
-  "paladin/antik-yemin": {"kimlik": "knight-sword"},
-  "paladin/zafer-yemini": {"kimlik": "knight-sword"},
+  "paladin/oath-of-devotion": {"kimlik": "knight-sword", "kalkan": true},
+  "paladin/biat-yemini": {"kimlik": "knight-sword", "kalkan": true},
+  "paladin/muhafiz-yemini": {"kimlik": "knight-sword", "kalkan": true},
+  "paladin/antik-yemin": {"kimlik": "knight-sword", "kalkan": true},
+  "paladin/zafer-yemini": {"kimlik": "knight-sword", "kalkan": true},
   "fighter/champion": {"kimlik": "knight-sword"},
-  "fighter/capkin-kavalye": {"kimlik": "knight-sword"},
-  "fighter/imza_imparator": {"kimlik": "knight-sword"},
-  "fighter/cift-dikis": {"kimlik": "knight-sword"},
+  "fighter/capkin-kavalye": {"kimlik": "knight-sword", "kalkan": true},
+  "fighter/imza_imparator": {"kimlik": "knight-sword", "kalkan": true},
+  "fighter/cift-dikis": {"kimlik": "knight-sword", "kalkan": true},
   "fighter/pehlivan": {"kimlik": "knight-sword"},
   "cleric/savas-alani": {"kimlik": "knight-sword"},
-  "bard/harp-koleji": {"kimlik": "knight-sword"},
+  "bard/harp-koleji": {"kimlik": "knight-sword", "kalkan": true},
   "paladin/imza_hizir": null,
   "fighter/ninja": {"kimlik": "throwing-star"},
   "fighter/hokkabaz": null,

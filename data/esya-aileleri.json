@@ -1,5 +1,5 @@
 {
- "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre).",
+ "_not": "Görev SILAH-AILELERI (PR 3a; harita/belgeler/BUMERANG-PLAN.md §4–5, DECISIONS.md SILAH-AILELERI-3A): yuvalı silah aileleri. Elle düzenlenir; üretici `node scripts/esya-aileleri.mjs` (idempotent) buradan data/items-katalog.json aile satırlarını (kimlik `<aile>-l<evre>`), İlkel Element Taşlarını, element taşlarının 'Silah yuvasında' satırını, data/esya-silah-bagi.json bağlarını, data/yuva-kurallari.json `konak.aile` ve İlkel taş kayıtlarını, data/yerlesim.json dükkân satırlarını (L7 yok) ve data/esya-ikonsuz-izin.json `silah-aileleri-154` grubunu yazar. Evre → yuva kademesi `evreler[].yuva` (src/rules/sockets.ts okur). Kural sürümü 154 (`src/battle/silahAileSurum.ts`). `siniflar`: birden çok sınıfın ailesi ([kimlik, ad]); `ikonAile`: ikonu başka ailenin çizimi (evre evre). `zirh`: kalkan ailesi (Görev ALT-SINIF-ESYA; evre, kademe, fiyat ve yuva silahlarınkiyle aynı).",
  "surum": 154,
  "evreler": [
   {
@@ -1080,5 +1080,172 @@
    ]
   }
  ],
- "zirh": []
+ "zirh": [
+  {
+   "id": "knight-shield",
+   "taban": "Shield",
+   "agirlik": 6,
+   "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "_not": "Görev ALT-SINIF-ESYA B: AC eki `ac` (kalkanın kendi +2'sine ek), uyum `uyumEvre`'den; güçler evre başına. Mermi Saptırma ve menzilliye dezavantaj Deflector Knight Shield'in, Ayna Yansıtması Spellmirror Greatshield'in 212 hâli. Yük aile anahtarlı (src/rules/esyaYuk.ts): evre 5 → 6 taşınır, evre 7'nin havuzu ayrı.",
+   "ac": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "uyumEvre": 5,
+   "gucler": [
+    {
+     "evreler": [
+      5,
+      6,
+      7
+     ],
+     "ad": "Ok Siperi",
+     "metin": "Sana yapılan menzilli silah saldırıları dezavantajlıdır.",
+     "ilkeller": [
+      {
+       "tur": "saldiriEtkisi",
+       "etki": "dezavantaj",
+       "saldiri": "menzilli",
+       "yon": "bana"
+      }
+     ]
+    },
+    {
+     "evreler": [
+      5,
+      6
+     ],
+     "ad": "Mermi Saptırma (2 yük, UD 1d2)",
+     "metin": "60 ft içinden yapılan bir menzilli silah veya büyü saldırısı seni ıskaladığında tepkiyle 1 yük harcayarak saldırgana 2d6 kuvvet hasarı geri yansıtırsın (DC 15 DEX kurtarma zarı geçerse yarı hasar).",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "saptirma",
+       "sayi": 2,
+       "yenilenme": "uzun",
+       "uzunZar": "1d2"
+      },
+      {
+       "tur": "hasar",
+       "tetik": "uzaktanIskalandim",
+       "hedef": "olaydaki",
+       "menzilFt": 60,
+       "zar": "2d6",
+       "hasarTuru": "force",
+       "save": {
+        "yetenek": "dex",
+        "dc": 15,
+        "yari": true
+       },
+       "tepkiyle": true,
+       "kaynak": {
+        "id": "saptirma",
+        "maliyet": 1
+       }
+      }
+     ]
+    },
+    {
+     "evreler": [
+      7
+     ],
+     "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
+     "metin": "60 ft içinden seni hedef alan bir menzilli büyü saldırısı yapıldığında veya bir büyü hasarı aldığında tepkiyle 1 yük harcarsın; o büyüden aldığın hasar yarıya iner (menzilli büyü saldırısıysa +4 AC kazanırsın) ve büyücüye anında 3d8 ışıltı hasarı veren bir geri tepme ışını fırlatırsın (DC 16 DEX kurtarma zarı geçerse yarı hasar).",
+     "ilkeller": [
+      {
+       "tur": "kaynak",
+       "id": "ayna",
+       "sayi": 3,
+       "yenilenme": "uzun",
+       "uzunZar": "1d3"
+      },
+      {
+       "tur": "tepki",
+       "olay": "banaIsabet",
+       "etki": "acBonusu",
+       "miktar": 4,
+       "saldiri": "menzilli",
+       "buyuyeKarsi": true,
+       "yariyaDa": true,
+       "menzilFt": 60,
+       "sonra": {
+        "isin": {
+         "zar": "3d8",
+         "hasarTuru": "radiant",
+         "save": {
+          "yetenek": "dex",
+          "dc": 16,
+          "yari": true
+         }
+        }
+       },
+       "kaynak": {
+        "id": "ayna",
+        "maliyet": 1
+       },
+       "surumMin": 212
+      },
+      {
+       "tur": "tepki",
+       "olay": "hasarAlinca",
+       "etki": "yariya",
+       "buyudan": true,
+       "menzilFt": 60,
+       "sonra": {
+        "isin": {
+         "zar": "3d8",
+         "hasarTuru": "radiant",
+         "save": {
+          "yetenek": "dex",
+          "dc": 16,
+          "yari": true
+         }
+        }
+       },
+       "kaynak": {
+        "id": "ayna",
+        "maliyet": 1
+       },
+       "surumMin": 212
+      }
+     ]
+    }
+   ],
+   "evreler": [
+    {
+     "en": "Militia Shield",
+     "tr": "Milis Kalkanı"
+    },
+    {
+     "en": "Steel Shield",
+     "tr": "Çelik Kalkan"
+    },
+    {
+     "en": "Vigilant Shield",
+     "tr": "Nöbetçi Kalkanı"
+    },
+    {
+     "en": "Bannerlord Shield",
+     "tr": "Sancak Beyi Kalkanı"
+    },
+    {
+     "en": "Lionheart Shield",
+     "tr": "Aslan Yürek Kalkanı"
+    },
+    {
+     "en": "Warmaster's Shield",
+     "tr": "Savaş Ustası Kalkanı"
+    },
+    {
+     "en": "Shield of the Last Stand",
+     "tr": "Son Direniş Kalkanı"
+    }
+   ]
+  }
+ ]
 }

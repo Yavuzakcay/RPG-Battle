@@ -54,7 +54,7 @@ describe('SILAH-AILELERI 3a: aile konağı ve taş kuralları', () => {
     // Normal zırh Sv.3 almaz (İlkel de).
     const armor = socketHosts({ ...DEMO_SHEETS.BOR, armorName: 'Chain Mail', itemNames: [] } as CharacterSheet)[0]!;
     expect(socketProblem(armor, 'primal-elemental-stone-fire')).toBe('ozel');
-    expect(stoneHostKinds('primal-elemental-stone-fire')).toEqual(['silah']);
+    expect(stoneHostKinds('primal-elemental-stone-fire')).toEqual(['silah', 'kalkan']);
     expect(stoneHostKinds('cracked-elemental-stone-fire')).toContain('silah');
     expect(stoneHostKinds('ember-core')).toEqual(['ozel']);
   });

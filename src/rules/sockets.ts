@@ -9,6 +9,7 @@
  *   Hükümdar Vuruşu (silah isabetine ilk taşın türünden 1d6 / 1d8 / 2d6).
  * - Görev SILAH-AILELERI (PR 3a): aile konağı (`Item.aile`, `konak.aile`): anahtar aile kimliği, 1 yuva, kademe evreden; L7 (kademe 3)
  *   İlkel taşı alır. Silah yuvasındaki taş savunma vermez, bağlı silahın isabetine ek hasar verir (`weaponSocketHits`). Bir taş tek konakta.
+ * - Görev ALT-SINIF-ESYA: kalkan ailesi (`konak.aile` `"zirh"`): taş zırhtaki etkisiyle, L7'de İlkel taş türüne bağışıklık.
  * - Görev KUSANMA PR 2 (kural sürümü 207): yalnız gerçekten giyilen gövde zırhının ve tutulan kalkanın yuvası var: büyülü zırh giyiliyorsa
  *   tabanınınki (`$armor`), zırhsızken hiçbiri sayılmaz. Açıkta kalan taş çantaya döner (`orphanStones` → `kusanma.ts` `yuvaDuzelt`).
  *   206 ve altında kurulan savaşçı (`yuvaCift`) eski çift yuvayla.
@@ -196,7 +197,7 @@ export function stoneHostKinds(stoneId: string): Array<'zirh' | 'kalkan' | 'cubb
   const st = stoneOf(stoneId);
   if (!st) return [];
   // SILAH-AILELERI: aile silah yuvası (Sv.1 L3+, Sv.2 L5+, İlkel Sv.3 yalnız L7).
-  if (st.kademe === 3) return st.ilkel ? ['silah'] : ['ozel'];
+  if (st.kademe === 3) return st.ilkel ? ['silah', 'kalkan'] : ['ozel'];
   return st.kademe === 1 ? ['zirh', 'kalkan', 'silah'] : ['zirh', 'kalkan', 'cubbe', 'silah'];
 }
 /** Seviye 3 taşı kabul eden özel konakların eşya kimlikleri. */

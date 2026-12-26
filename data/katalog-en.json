@@ -202,7 +202,6 @@
   "Seviye 1 soket": "Level 1 socket",
   "Seviye 2 soket": "Level 2 socket",
   "Seviye 3 taş (kalıcı kaynaşma)": "Level 3 stone (permanent fusion)",
-  "Seviye 3 taş (sınıf silahı L7 yuvası)": "Level 3 stone (class weapon L7 socket)",
   "Silah / Büyü Odağı · Sarkaçlı Asa": "Weapon / spellcasting focus · pendulum staff",
   "Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)": "Counts your Unarmed Strike as a weapon (1d6 Bludgeoning, Finesse/Light, Push)",
   "Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)": "Counts your Unarmed Strike as a weapon (1d8 Bludgeoning, Finesse/Light, Topple)",
@@ -247,7 +246,8 @@
   "harikulade eşya": "Wondrous item",
   "1d8 kesici (iki elle 1d10)": "1d8 Slashing (1d10 two-handed)",
   "1d4 delici": "1d4 Piercing",
-  "1d8 delici": "1d8 Piercing"
+  "1d8 delici": "1d8 Piercing",
+  "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)": "Level 3 stone (L7 socket of a class weapon or shield)"
  },
  "paragraf": {
   "Zırh giyiliyken bitirilen her savaş ve uzun dinlenme Kararma Sayacı'nı yükseltir; kaynaşmış taş sayısı arttıkça kararma katlanır. 50+ Kararmada iyi diyalog seçimleri kapanır, 75+ Kararmada zırhı çıkarmak WIS kurtarma zarı ister, 100 Kararmada zırh bedene kilitlenir. Ayrıca ejderha veya kadim varlıklar karşısında Üstün Varlık Çekimi (İhanet) riski doğar.": "Every battle and Long Rest you finish while wearing the armor raises the Darkening Counter; the more stones are fused, the faster the Darkening grows. At 50+ Darkening, good dialogue choices close; at 75+ Darkening, taking the armor off requires a Wisdom saving throw; at 100 Darkening, the armor locks onto your body. Facing dragons or ancient beings also brings the risk of the Pull of the Superior Being (Betrayal).",
@@ -509,7 +509,6 @@
   "Kurtarma zarı dezavantajı kontrol büyüleri (Hold Person, Fear, Banishment) ve konsantrasyon için ciddi tehlike yaratır; savaş içinde yüzüğü çıkarmak bir eylem gerektirir.": "Disadvantage on saving throws is a serious danger against control spells (Hold Person, Fear, Banishment) and for Concentration; taking the ring off in battle takes an action.",
   "Kuru ve yanıcı bitkisel yüzeyler ateş büyüsüyle tutuşursa Yeşil Kök iyileşmesi durur ve alev hasarı başlar.": "If a fire spell ignites dry, flammable plant surfaces, Green Root's healing stops and you start taking Fire damage.",
   "Kılıç-büyü hibritleri ve Paladinler için −2 silah hasarı ciddi kayıptır; saf büyücü ve destek ozanları için idealdir.": "The −2 weapon damage is a serious loss for Paladins and characters who mix blades and spells; it is ideal for pure spellcasters and support Bards.",
-  "L7 sınıf silahı taşımayan karakter kullanamaz.": "A character without an L7 class weapon can't use it.",
   "Lav düşüşü, Power Word Kill veya 6. Exhaustion gibi anında ölüm etkilerini engellemez; uzun dinlenmeye kadar yalnızca bir kez çalışır.": "It doesn't prevent instant death from falling into lava, Power Word Kill, or Exhaustion level 6; it works only once until a Long Rest.",
   "Lav, alev ve derin su hasarlarına karşı koruma sağlamaz; yalnızca kayma ve bağlanma yüzeylerini aşar.": "They don't protect against damage from lava, fire, or deep water; they only get you past surfaces that make you slip or hold you.",
   "Loading yüzünden aynı aksiyonda tek normal atış yapılır; 30 ft ötesi atışlar dezavantajlıdır ve Burning alevi gece ortamında hedefi aydınlatır.": "Loading limits you to one normal shot per action; shots beyond 30 feet have Disadvantage, and the Burning flame lights up the target at night.",
@@ -796,7 +795,6 @@
   "Yalnız Anka Çemberi (Circle of the Phoenix) Druid'i kullanabilir; başka karakterlerin özel eşyası değildir.": "Only a Circle of the Phoenix Druid can use it; it isn't a special item for other characters.",
   "Yalnız kesici hasar tetikler; kesici silahı ya da büyüsü olmayan karaktere bonus vermez.": "Only Slashing damage triggers it; it gives nothing to a character without a Slashing weapon or spell.",
   "Yalnız soğuk hasarını yarıya indirir.": "It halves only Cold damage.",
-  "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.": "It fits only the L7 socket of a class weapon; it can't be set into Hex's Paladin Armor, the Guardian Dragon Sigil, armor, Shields, or robes.",
   "Yalnızca 3 tur sürer ve zehir bağışıklığı olan düşmanlara karşı tüm gücü boşa gider; önceden hedef türü denetlenmelidir.": "It lasts only 3 rounds, and all its power is wasted on enemies with Immunity to Poison; check the type of the target first.",
   "Yalnızca Humanoid yaratıklara ve silah kritiklerine işler; hedef kurtarma zarını geçse de günlük yük harcanır.": "It works only on Humanoids and on weapon Critical Hits; the daily charge is spent even if the target succeeds on its saving throw.",
   "Yalnızca cantrip hasarından sonra tetiklenir; seviyeli büyüler veya hasarsız cantrip'ler bu bonusu açmaz.": "It triggers only after cantrip damage; leveled spells and cantrips that deal no damage don't open this bonus.",
@@ -878,7 +876,12 @@
   "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.": "A companion doesn't keep the party standing: if every character falls, the battle ends. If there isn't enough room for the companion, you can't call it.",
   "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
   "Her sınıf kullanabilir, uyum istemez; 20. seviye gerekir. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement; it requires level 20. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
-  "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter uyumlanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Fighter, Paladin, Bard, or Cleric can't attune to it. Bards and Clerics aren't proficient with a Longsword on their own; the proficiency comes from their subclass or a feature they choose."
+  "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter uyumlanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Fighter, Paladin, Bard, or Cleric can't attune to it. Bards and Clerics aren't proficient with a Longsword on their own; the proficiency comes from their subclass or a feature they choose.",
+  "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.": "It fits only the L7 socket of a class weapon or the shield family; it can't be set into Hex's Paladin Armor, the Guardian Dragon Sigil, armor, other Shields, or robes.",
+  "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz.": "A character without an L7 class weapon or an L7 shield can't use it.",
+  "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.": "The hand holding the Shield isn't free; it can't be used together with a Two-Handed weapon.",
+  "Kalkan eğitimi olmayan kalkanın AC'sini alamaz.": "Without Shield training, you don't gain the Shield's AC.",
+  "Kalkan eğitimi olmayan kalkanın AC'sini alamaz; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz.": "Without Shield training, you don't gain the Shield's AC; without attunement, you can't use its powers or its magic bonus."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -5272,6 +5275,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Fire damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Fire damage you take is reduced by 3."
     }
    }
   },
@@ -5285,6 +5292,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Cold damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Cold damage you take is reduced by 3."
     }
    }
   },
@@ -5298,6 +5309,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Lightning damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Lightning damage you take is reduced by 3."
     }
    }
   },
@@ -5311,6 +5326,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Thunder damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Thunder damage you take is reduced by 3."
     }
    }
   },
@@ -5324,6 +5343,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Acid damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Acid damage you take is reduced by 3."
     }
    }
   },
@@ -5337,6 +5360,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Poison damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Poison damage you take is reduced by 3."
     }
    }
   },
@@ -5350,6 +5377,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Radiant damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Radiant damage you take is reduced by 3."
     }
    }
   },
@@ -5363,6 +5394,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Necrotic damage you take is reduced by 3."
     }
    }
   },
@@ -5376,6 +5411,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Psychic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Psychic damage you take is reduced by 3."
     }
    }
   },
@@ -5389,6 +5428,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the armor's −3 reduction doesn't apply; instead, every hit with that weapon deals an extra 1d8 Force damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L3 or higher: Force damage you take is reduced by 3."
     }
    }
   },
@@ -5402,6 +5445,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Fire damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Fire damage, and your first weapon hit on a turn deals an extra 1d4 Fire damage."
     }
    }
   },
@@ -5415,6 +5462,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Cold damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Cold damage, and your first weapon hit on a turn deals an extra 1d4 Cold damage."
     }
    }
   },
@@ -5428,6 +5479,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Lightning damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Lightning damage, and your first weapon hit on a turn deals an extra 1d4 Lightning damage."
     }
    }
   },
@@ -5441,6 +5496,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Thunder damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Thunder damage, and your first weapon hit on a turn deals an extra 1d4 Thunder damage."
     }
    }
   },
@@ -5454,6 +5513,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Acid damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Acid damage, and your first weapon hit on a turn deals an extra 1d4 Acid damage."
     }
    }
   },
@@ -5467,6 +5530,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Poison damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Poison damage, and your first weapon hit on a turn deals an extra 1d4 Poison damage."
     }
    }
   },
@@ -5480,6 +5547,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Radiant damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Radiant damage, and your first weapon hit on a turn deals an extra 1d4 Radiant damage."
     }
    }
   },
@@ -5493,6 +5564,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Necrotic damage, and your first weapon hit on a turn deals an extra 1d4 Necrotic damage."
     }
    }
   },
@@ -5506,6 +5581,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Psychic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Psychic damage, and your first weapon hit on a turn deals an extra 1d4 Psychic damage."
     }
    }
   },
@@ -5519,6 +5598,10 @@
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the armor's Resistance and +1d4 don't apply; instead, every hit with that weapon deals an extra 2d6 Force damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L5 or higher: you have Resistance to Force damage, and your first weapon hit on a turn deals an extra 1d4 Force damage."
     }
    }
   },
@@ -8027,92 +8110,132 @@
    }
   },
   "primal-elemental-stone-fire": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Fire damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Fire."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Fire damage."
     }
    }
   },
   "primal-elemental-stone-cold": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Cold damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Cold."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Cold damage."
     }
    }
   },
   "primal-elemental-stone-lightning": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Lightning."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Lightning damage."
     }
    }
   },
   "primal-elemental-stone-thunder": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Thunder."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Thunder damage."
     }
    }
   },
   "primal-elemental-stone-acid": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Acid damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Acid."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Acid damage."
     }
    }
   },
   "primal-elemental-stone-poison": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Poison damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Poison."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Poison damage."
     }
    }
   },
   "primal-elemental-stone-radiant": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Radiant."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Radiant damage."
     }
    }
   },
   "primal-elemental-stone-necrotic": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Necrotic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Necrotic damage."
     }
    }
   },
   "primal-elemental-stone-psychic": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Psychic."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Psychic damage."
     }
    }
   },
   "primal-elemental-stone-force": {
-   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon and can be removed.",
+   "ozet": "A level 3 elemental stone distilled from the essence of the Sigil Spirits. Unlike the unique stones that fuse to Hex's armor, it fits the seventh stage of a class weapon or a shield and can be removed.",
    "gucler": {
     "Silah yuvasında": {
      "ad": "In a weapon socket",
      "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the armor's protection doesn't apply; instead, once per turn a hit with that weapon deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade), the weapon's own damage also becomes Force."
+    },
+    "Kalkan yuvasında": {
+     "ad": "In a shield socket",
+     "metin": "It fits the element socket of the shield family at stage L7: you have Immunity to Force damage."
     }
    }
   },
@@ -9094,6 +9217,113 @@
     "Sınıf uyumu": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can attune to it (for a multiclass character, the Rogue class is enough). If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "knight-shield-l1": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 1/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives the Shield's own +2 AC; it has no extra bonus."
+    }
+   }
+  },
+  "knight-shield-l2": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 2/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +1 AC on top of the Shield's own +2 (+3 in total)."
+    }
+   }
+  },
+  "knight-shield-l3": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 3/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +1 AC on top of the Shield's own +2 (+3 in total)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces the damage you take of its type by 3."
+    }
+   }
+  },
+  "knight-shield-l4": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 4/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +1 AC on top of the Shield's own +2 (+3 in total)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces the damage you take of its type by 3."
+    }
+   }
+  },
+  "knight-shield-l5": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 5/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total)."
+    },
+    "Ok Siperi": {
+     "ad": "Arrow Cover",
+     "metin": "Ranged weapon attacks against you have Disadvantage."
+    },
+    "Mermi Saptırma (2 yük, UD 1d2)": {
+     "ad": "Deflect Missiles (2 charges, LR 1d2)",
+     "metin": "When a ranged weapon or spell attack from within 60 feet misses you, you can take a Reaction and expend 1 charge to reflect 2d6 Force damage at the attacker (DC 15 Dexterity saving throw for half)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). A level 1 stone reduces the damage you take of its type by 3; a level 2 stone gives Resistance to that type and adds 1d4 to your first weapon hit on a turn."
+    }
+   }
+  },
+  "knight-shield-l6": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 6/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total)."
+    },
+    "Ok Siperi": {
+     "ad": "Arrow Cover",
+     "metin": "Ranged weapon attacks against you have Disadvantage."
+    },
+    "Mermi Saptırma (2 yük, UD 1d2)": {
+     "ad": "Deflect Missiles (2 charges, LR 1d2)",
+     "metin": "When a ranged weapon or spell attack from within 60 feet misses you, you can take a Reaction and expend 1 charge to reflect 2d6 Force damage at the attacker (DC 15 Dexterity saving throw for half)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked/Awakened Elemental Stone). A level 1 stone reduces the damage you take of its type by 3; a level 2 stone gives Resistance to that type and adds 1d4 to your first weapon hit on a turn."
+    }
+   }
+  },
+  "knight-shield-l7": {
+   "ozet": "A war shield carried beside a one-handed sword. As its stage rises, its magic bonus and its elemental stone socket grow; from the fifth stage it turns arrows aside, and its final stage reflects magic. Stage 7/7.",
+   "gucler": {
+    "Kalkan": {
+     "ad": "Shield",
+     "metin": "It gives +3 AC on top of the Shield's own +2 (+5 in total)."
+    },
+    "Ok Siperi": {
+     "ad": "Arrow Cover",
+     "metin": "Ranged weapon attacks against you have Disadvantage."
+    },
+    "Ayna Yansıtması (3 yük, UD 1d3)": {
+     "ad": "Mirror Reflection (3 charges, LR 1d3)",
+     "metin": "When a ranged spell attack from within 60 feet targets you, or you take damage from a spell, you can take a Reaction and expend 1 charge. The damage you take from that spell is halved (and you gain +4 AC against a ranged spell attack), and you fire a recoil beam at the caster that deals 3d8 Radiant damage (DC 16 Dexterity saving throw for half)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (Primal Elemental Stone). A level 1 stone reduces the damage you take of its type by 3; a level 2 stone gives Resistance to that type and adds 1d4 to your first weapon hit on a turn; a level 3 stone gives Immunity to that type."
     }
    }
   }

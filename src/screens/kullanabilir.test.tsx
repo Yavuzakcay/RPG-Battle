@@ -19,7 +19,7 @@ import { BuyuluListe } from './builder/Buyulu';
 const esya = (id: string) => items.find((x) => x.id === id)!;
 const kayit = (patch: Partial<CharacterSheet>): SavedCharacter => { const c = newCharacter('kul'); return { ...c, sheet: { ...c.sheet, raceId: 'human', lineageId: undefined, level: 5, itemNames: [], weapons: [], shield: false, ...patch } }; };
 const PAKT = { classId: 'warlock', invocations: ['pact-of-the-blade'] };
-const aileler = [...new Set(items.filter((i) => i.aile).map((i) => i.aile!))];
+const aileler = [...new Set(items.filter((i) => i.aile && i.uyumSinif).map((i) => i.aile!))];
 const liste = (s: CharacterSheet, ilkArama: string, yalnizYetkin: boolean, tur: 'silah' | 'zirh' = 'silah') => renderToStaticMarkup(<BuyuluListe ilkArama={ilkArama} sheet={s} tur={tur} yalnizYetkin={yalnizYetkin}
   engel={(it) => { const e = takmaEngeli(s, it); return e ? takmaMetni(e) : null; }} onSec={() => {}} />);
 const kartlar = (h: string) => [...h.matchAll(/<button[^>]*class="pick-card buyulu[^>]*data-esya="([^"]+)"[^>]*>/g)].map((m) => ({ id: m[1]!, kapali: m[0].includes('disabled'), soluk: m[0].includes('soluk') }));

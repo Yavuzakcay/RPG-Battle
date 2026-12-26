@@ -10,7 +10,7 @@ import { subclassLevel } from '../../rules/classFeatures';
 import type { Advancement } from '../../rules/advancement';
 import type { MagicInitiatePick } from '../../rules/backgrounds';
 import { newCharacter, type SavedCharacter } from '../../rules/builder';
-import { esyaSayisi, sinifSilahi } from '../../rules/altSinifEsya';
+import { esyaSayisi, kalkanSirasi, sinifKalkani, sinifSilahi } from '../../rules/altSinifEsya';
 import { itemTier } from '../../rules/itemCategory';
 import { kusan, kusanmaEsyasi, tabanAdaylari } from '../../rules/kusanma';
 import type { Skill } from '../../rules/skills';
@@ -37,7 +37,7 @@ export interface HazirPlan {
   metamagic: Zamanli[]; invocation: Zamanli[]; bicim: Zamanli[];
   buyu: Zamanli[]; kitap?: Zamanli[]; magicInitiate?: Record<string, MagicInitiatePick>;
   esya: Record<Nadirlik, HazirEsya[]>;
-  /** ALT-SINIF-ESYA: silahı sınıfın kendi ailesinden (seviyenin evresi, nadirliğinin ilk eşyası); yerini aldığı düz silah (yoksa boş ad). */ sinifSilahi?: string;
+  /** ALT-SINIF-ESYA: silahı sınıfın kendi ailesinden (seviyenin evresi, nadirliğinin ilk eşyası); yerini aldığı düz silah (yoksa boş ad). Kalkanlı planda kalkan ailesi de (nadirliğinin sırasında silahtan sonra). */ sinifSilahi?: string; /** Kalkan silahtan önce büyür. */ kalkanOnce?: true;
 }
 export const HAZIRLAR = veri.karakterler as unknown as HazirPlan[];
 /** Seviye seçicinin ilk değeri. */
@@ -53,9 +53,11 @@ export const zirhAt = (p: HazirPlan, level: number): string => suren(p.zirh, lev
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
   // ALT-SINIF-ESYA: sınıf silahı kendi nadirliğinin ilk eşyasıdır, sayı aynı kalır.
-  const x = p.sinifSilahi !== undefined ? sinifSilahi({ classId: p.sinif, level, subclassId: p.altSinif })?.it : undefined, tier = x && itemTier(x);
+  const kim = { classId: p.sinif, level, subclassId: p.altSinif }, sira = p.kalkan && kalkanSirasi(kim) ? (p.kalkanOnce ? 'kalkanOnce' as const : 'silahOnce' as const) : null;
+  const x = p.sinifSilahi !== undefined ? sinifSilahi(kim, sira)?.it : undefined, k = x ? sinifKalkani(kim, sira) : null;
+  const kendi = (t: Nadirlik): HazirEsya[] => [...(x && itemTier(x) === t ? [{ ad: x.name, yerine: p.sinifSilahi! }] : []), ...(k && itemTier(k) === t ? [{ ad: k.name }] : [])];
   const plan = (k: Nadirlik): HazirEsya[] => p.esya[k].filter((e) => !e.birak || level < e.birak);
-  return NADIRLIKLER.flatMap((k) => (x && k === tier ? [{ ad: x.name, yerine: p.sinifSilahi! }, ...plan(k)] : plan(k)).slice(0, n[k])).map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
+  return NADIRLIKLER.flatMap((t) => [...kendi(t), ...plan(t)].slice(0, n[t])).map((e) => (e.taban === 'zirh' ? { ...e, taban: zirhAt(p, level) } : e));
 }
 
 /** Eşya kuşanılır ya da takılır: büyülü silah aynı türden düz silahın yerine geçer (yan elde de); zırh ve kalkan öncekinin yerine. */

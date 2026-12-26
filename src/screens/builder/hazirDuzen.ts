@@ -13,7 +13,7 @@ import { backgroundSkills, bonusesOf, originFeatOf } from '../../rules/backgroun
 import { classSkillTotal, expertiseKit, newCharacter, spellCounts, spellLimits, spellOptions, suggestedScores, withSkills, type SavedCharacter } from '../../rules/builder';
 import { classKit } from '../../rules/classFeatures';
 import { invocationSlots, parseInvocation } from '../../rules/invocations';
-import { sinifSilahiMi, yadigarDonanimi } from '../../rules/altSinifEsya';
+import { sinifKalkaniMi, sinifSilahiMi, yadigarDonanimi } from '../../rules/altSinifEsya';
 import { esyaKazan, kusan, kusanmaTuruAd, silahGirdileri } from '../../rules/kusanma';
 import { masteryRight } from '../../rules/mastery';
 import { isMulticlass } from '../../rules/multiclass';
@@ -63,7 +63,7 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     cikar[f] = [...new Set([...was.filter((x) => !now.includes(x) && !a.dusen?.includes(x)), ...(a.cikar ?? []).filter((x) => !was.includes(x))])];
   }
   // ALT-SINIF-ESYA: oyuncunun çıkardığı sınıf silahı öbür evresiyle de geri gelmez.
-  if (cikar.esya!.some((n) => sinifSilahiMi(c.sheet, n))) cikar.esya = [...new Set([...cikar.esya!, ...hedef.esya!.filter((n) => sinifSilahiMi(c.sheet, n))])];
+  for (const mi of [(n: string) => sinifSilahiMi(c.sheet, n), sinifKalkaniMi]) if (cikar.esya!.some(mi)) cikar.esya = [...new Set([...cikar.esya!, ...hedef.esya!.filter(mi)])];
   /** Planın yeni hâli + oyuncunun değişiklikleri; bu seviyede uymayan seçim bekler, fazlası plandan düşer. */
   const birlestir = (f: string, uyar: (x: string) => boolean = () => true, hak = Infinity): string[] => {
     bekleyen[f] = ekle[f]!.filter((x) => !uyar(x));
@@ -202,7 +202,7 @@ export function hazirSinif(c: SavedCharacter, classId: string, takenNames: reado
   let out = withSuggestions(taban, takenNames);
   // Boş kültür boş kalır (öneri doldurmaz).
   if (!s.lineageId && out.sheet.lineageId) { const { lineageId: _x, exileCulture: _e, skinTone: _k, ...rest } = out.sheet; out = { ...out, sheet: { ...rest, ...(s.skinTone ? { skinTone: s.skinTone } : {}) } }; }
-  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n) && !sinifSilahiMi(s, n));
+  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n) && !sinifSilahiMi(s, n) && !(p.kalkan && p.sinifSilahi !== undefined && sinifKalkaniMi(n)));
   return { ...out, sheet: benim.reduce((x, n) => esyaKazan(x, n, s.esyaTaban?.[n]), out.sheet) };
 }
 

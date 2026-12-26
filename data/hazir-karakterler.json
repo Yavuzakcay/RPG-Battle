@@ -1297,6 +1297,7 @@
    "kalkan": true,
    "silah": ["Longsword", "Javelin"],
    "sinifSilahi": "Longsword",
+   "kalkanOnce": true,
    "ustalik": [
     ["longsword", 1],
     ["javelin", 1]
@@ -1356,7 +1357,6 @@
      { "ad": "Potion of Climbing" }
     ],
     "olagandisi": [
-     { "ad": "Shield, +1", "birak": 17 },
      { "ad": "Cloak of Protection" },
      { "ad": "Javelin of Lightning" },
      { "ad": "Potion of Greater Healing" },
@@ -1367,7 +1367,7 @@
      { "ad": "Potion of Heroism" }
     ],
     "cokNadir": [
-     { "ad": "Deflector Knight Shield" }
+     { "ad": "Manual of Bodily Health" }
     ]
    }
   },

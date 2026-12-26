@@ -52,10 +52,10 @@ export function silahIkonYolu(s: Sahip, tabanId: string | undefined, esya?: stri
   if (buyuyenAsa(y) && evre < 7 && it?.evre !== 7) return aile ? esya : `arcane-staff-l${evre}`;
   return yadigarKucuk(y);
 }
-/** Kalkanın ikonu: yadigâr kalkan, yoksa sıradan kalkanda ("+N" dahil) zırh gibi seviyenin çizimi; kendi adı olan kalkanda eşyanınki. */
+/** Kalkanın ikonu: yadigâr kalkan (düz ve "+N"), sıradan Shield'de kalkan ailesinin ilk evresi, büyülü kalkanda eşyanınki. */
 export function kalkanIkonYolu(s: Sahip, esya?: string): string | undefined {
   if (esya && !artili(esya)) return esya;
-  return s?.kalkan ? yadigarKucuk(s.kalkan) : s && KALKAN_CIZIMI ? `shield-l${govdeEvresi(s.seviye)}` : esya;
+  return s?.kalkan ? yadigarKucuk(s.kalkan) : esya ?? (KALKAN_CIZIMI ? 'knight-shield-l1' : undefined);
 }
 /** Savaştaki silah seçeneğinin ikonu (`<taban>#<eşya>` kimliğinden); silahsız vuruş, doğaçlama ve doğal silahta yok. */
 export function silahKimlikIkonu(s: Sahip, weaponId: string | undefined): string | undefined {

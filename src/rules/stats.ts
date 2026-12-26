@@ -581,7 +581,10 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     if (ar.type !== 'heavy') acParts.push({ kind: 'dex', value: dexPart });
   }
   // Görev K9d: kalkanın AC'si yalnızca eğitimle (SRD 5.2.1 Armor Training: Shield).
-  if (sheet.shield && (mv ? mv.shieldTrained : armorProficient(cls.id, 'shield', sheet.featureChoices, sheet))) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
+  const kalkanEgitimi = !!sheet.shield && (mv ? mv.shieldTrained : armorProficient(cls.id, 'shield', sheet.featureChoices, sheet));
+  // Görev ALT-SINIF-ESYA: kalkan ailesinin büyülü eki de eğitim ister (kartındaki gibi; öbür büyülü kalkanlar eskisi gibi).
+  const kalkanEki = (n: string): number => { const it = findItem(n); return sheet.shield && (kalkanEgitimi || !it.aile) ? it.effects.shieldAcBonus ?? 0 : 0; };
+  if (kalkanEgitimi) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
   const feats = featEffects(sheetFeats(sheet));
   // Defense (Fighting Style): zırh giyerken +1.
   if (feats.armoredAcBonus && ar.type !== 'none') acParts.push({ kind: 'feat', value: feats.armoredAcBonus, name: 'Defense' });
@@ -589,13 +592,13 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     const e = findItem(n).effects;
     // Kuyruk 19: Armor/Shield +N yalnızca zırh/kalkan varken.
     const v = (e.acBonus ?? 0) + (ar.type === 'none' && !sheet.shield ? (e.unarmoredAcBonus ?? 0) : 0)
-      + (ar.type !== 'none' ? (e.armorAcBonus ?? 0) : 0) + (sheet.shield ? (e.shieldAcBonus ?? 0) : 0);
+      + (ar.type !== 'none' ? (e.armorAcBonus ?? 0) : 0) + kalkanEki(n);
     if (v) acParts.push({ kind: 'item', value: v, name: n });
   }
   const ac = acParts.reduce((n, p) => n + p.value, 0);
   // KARAR101: kalkanın AC katkısı (kalkan parçası + eşyaların `shieldAcBonus`'u); kalkan tak/çıkar komutu bu kadar değiştirir.
   const shieldAc = !sheet.shield ? 0 : acParts.filter((p) => p.kind === 'shield').reduce((n, p) => n + p.value, 0)
-    + effectItemNames(sheet).reduce((n, x) => n + (findItem(x).effects.shieldAcBonus ?? 0), 0);
+    + effectItemNames(sheet).reduce((n, x) => n + kalkanEki(x), 0);
 
   // HP
   const hd = cls.hitDie;

@@ -3,6 +3,7 @@
  * kaydından kopyalanır: seviyeye göre kazanılmış özelliklerin ilkelleri ve paketin çağrı yaratıkları. Savaş durumu
  * (ve `battle_started` olayı) veriyi taşıdığından paket sonradan silinse de kayıt/replay aynı çalışır. Saf.
  */
+import { yukSahibi } from '../../rules/esyaYuk';
 import { BOSS_ESYA113_VERSION } from '../bossEsya113Surum';
 import { YZ114_VERSION } from '../yz114Surum';
 import { YZ119_VERSION } from '../yz119Surum';
@@ -146,7 +147,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       if (typeof q.yaratik === 'string') q.yaratik = ref(q.yaratik);
       if (Array.isArray(q.rastgele)) q.rastgele = (q.rastgele as string[]).map(ref);
       if (q.tur === 'kaynak' && typeof q.id === 'string') {
-        const key = `pk-esya-${it.id}-${q.id}`;
+        const key = `pk-esya-${yukSahibi(it)}-${q.id}`;
         kaynaklar[q.id] = key;
         resources[key] = typeof q.sayi === 'number' ? q.sayi : 1;
       }
@@ -158,7 +159,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
     if (ilkeller.length) ozellikler.push({ key: `esya:${it.id}`, ad: it.name, ilkeller, ...bound });
     for (const o of s113?.ozellikler ?? []) {
       const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
-        if (p.tur === 'kaynak' && typeof p.id === 'string') { const key = `pk-esya-${it.id}-${p.id}`; kaynaklar[p.id] = key; resources[key] = typeof p.sayi === 'number' ? p.sayi : 1; }
+        if (p.tur === 'kaynak' && typeof p.id === 'string') { const key = `pk-esya-${yukSahibi(it)}-${p.id}`; kaynaklar[p.id] = key; resources[key] = typeof p.sayi === 'number' ? p.sayi : 1; }
         return { ...p };
       });
       ozellikler.push({ key: `esya:${it.id}/${o.id}`, ad: o.ad, ilkeller: list, ...bound });
@@ -170,7 +171,7 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
         const q: Ilkel = { ...p };
         if (q.tur === 'kaynak' && typeof q.id === 'string') {
-          const key = `pk-esya-${it.id}-${q.id}`;
+          const key = `pk-esya-${yukSahibi(it)}-${q.id}`;
           kaynaklar[g(q.id)] = key;
           // Depo kaynağı (`yenilenme: depo`) savaş başında boş; olaylarla dolar (`kaynakYenile`), karaktere yazılmaz.
           resources[key] = q.yenilenme === 'depo' ? 0 : typeof q.sayi === 'number' ? q.sayi : 1;

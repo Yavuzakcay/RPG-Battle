@@ -170,10 +170,11 @@ describe('640 hâl', () => {
 describe('HAZIR-TANITIM: Kalkanlı Paladin', () => {
   it('kalkanı seviyeyle büyür: tek kalkan, takılı, doğru AC ile savaşa girer', () => {
     const p = plan('kalkanli-yuzbasi');
-    // ALT-SINIF-ESYA: seviyenin tek nadir eşyası tek elli kılıç; büyülü kalkan yer açılınca. AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
-    for (const [L, kalkan, ac] of [[5, '', 20], [11, 'Shield, +1', 23], [17, 'Deflector Knight Shield', 25], [20, 'Deflector Knight Shield', 25]] as const) {
+    // ALT-SINIF-ESYA: kalkan ailesi kılıçtan önce büyür. AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
+    for (const [L, kalkan, kilic, ac] of [[5, 'Bannerlord Shield', 'Militia Longsword', 21], [11, 'Lionheart Shield', 'Bannerlord Longsword', 24], [17, "Warmaster's Shield", "Warmaster's Longsword", 25], [20, "Warmaster's Shield", "Warmaster's Longsword", 25]] as const) {
       const c = withSkills(hazirKarakter(p, { seviye: L }));
-      expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual(kalkan ? [kalkan] : []);
+      expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual([kalkan]);
+      expect(c.sheet.itemNames, `${L}: kılıç`).toContain(kilic);
       expect(kusanili(c.sheet).shield, `${L}: takılı`).toBe(true);
       const kisiler = planParticipants({ party: [c], enemies: [{ monster: getMonster('goblin-warrior'), count: 1 }], mapId: 'col', variantId: 'gunduz' }), rng = seeded(L);
       const s = dispatch(createMapBattle(kisiler, { mapId: 'col', variantId: 'gunduz' }, rng), { type: 'start_battle' }, rng).state;

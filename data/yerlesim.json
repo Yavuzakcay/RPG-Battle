@@ -717,6 +717,42 @@
    "tr": "Düello Ustası Meçi",
    "en": "Duelmaster's Rapier",
    "fiyat": 5000
+  },
+  {
+   "id": "knight-shield-l1",
+   "tr": "Milis Kalkanı",
+   "en": "Militia Shield",
+   "fiyat": 10
+  },
+  {
+   "id": "knight-shield-l2",
+   "tr": "Çelik Kalkan",
+   "en": "Steel Shield",
+   "fiyat": 400
+  },
+  {
+   "id": "knight-shield-l3",
+   "tr": "Nöbetçi Kalkanı",
+   "en": "Vigilant Shield",
+   "fiyat": 450
+  },
+  {
+   "id": "knight-shield-l4",
+   "tr": "Sancak Beyi Kalkanı",
+   "en": "Bannerlord Shield",
+   "fiyat": 500
+  },
+  {
+   "id": "knight-shield-l5",
+   "tr": "Aslan Yürek Kalkanı",
+   "en": "Lionheart Shield",
+   "fiyat": 4000
+  },
+  {
+   "id": "knight-shield-l6",
+   "tr": "Savaş Ustası Kalkanı",
+   "en": "Warmaster's Shield",
+   "fiyat": 5000
   }
  ],
  "satisOrani": 0.5,

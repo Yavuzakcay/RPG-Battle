@@ -3,6 +3,7 @@
  * toplam karakterin tablosundan (sınıf ve seviye) ya da savaşçının dolu kaynaklarından (`resourceCaps`) okunur. Toplamı bilinmeyen
  * kaynakta (canavar) yalnız kalan yazılır, toplam uydurulmaz. Dinlenme kuralı veriden. Saf.
  */
+import { yukSahibi } from '../rules/esyaYuk';
 import { classes, items, type Spell } from '../data';
 import type { Combatant } from '../battle';
 import { freeSpellResource, resourceDef } from '../rules/classFeatures';
@@ -60,7 +61,7 @@ export function sekmeHaklari(c: Combatant, seviye: number): SekmeHaki[] {
 }
 
 /** Eşya yükünün eşyası (`item:<id>`, `pk-esya-<id>-<kaynak>`); en uzun eşleşen kimlik. */
-const yukEsyasi = (id: string) => items.filter((i) => id === `item:${i.id}` || id.startsWith(`pk-esya-${i.id}-`)).sort((a, b) => b.id.length - a.id.length)[0];
+const yukEsyasi = (id: string) => items.filter((i) => id === `item:${i.id}` || (id.startsWith(`pk-esya-${yukSahibi(i)}-`) && (!i.aile || id in itemResources({ itemNames: [i.name] })))).sort((a, b) => b.id.length - a.id.length)[0];
 
 /** Kaynağın kalan / toplam hakkı. */
 export function kaynakHaki(c: Combatant, id: string): Hak {

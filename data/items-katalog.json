@@ -27198,6 +27198,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ateş hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27232,6 +27238,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her soğuk hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27266,6 +27278,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her yıldırım hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27300,6 +27318,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her gürültü hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27334,6 +27358,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her asit hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27368,6 +27398,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her zehir hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27402,6 +27438,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ışıltı hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27436,6 +27478,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her nekrotik hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27470,6 +27518,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her psişik hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27504,6 +27558,12 @@
       "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki −3 azaltma işlemez; bunun yerine o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her kuvvet hasarı 3 azalır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser. Zırh değiştirildiğinde taş demircide yeni zırha aktarılmalıdır.",
@@ -27555,6 +27615,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: ateş hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ateş hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27606,6 +27672,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: soğuk hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 soğuk hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27657,6 +27729,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: yıldırım hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 yıldırım hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27708,6 +27786,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: gürültü hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 gürültü hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27759,6 +27843,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: asit hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 asit hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27810,6 +27900,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: zehir hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 zehir hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27861,6 +27957,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: ışıltı hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 ışıltı hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27912,6 +28014,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: nekrotik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 nekrotik hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -27963,6 +28071,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: psişik hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 psişik hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -28014,6 +28128,12 @@
       "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki direnç ve +1d4 işlemez; bunun yerine o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L5 ve üstü evresindeki element yuvasına takılabilir: kuvvet hasarına direnç kazanırsın ve turda ilk silah isabetin +1d4 kuvvet hasarı verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
     "riskler": "Sıradan veya Sıra Dışı (1. kademe soketli) zırhlara sığmaz; zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.",
@@ -43181,11 +43301,490 @@
    }
   },
   {
+   "id": "knight-shield-l1",
+   "name": "Militia Shield",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {},
+   "aile": "knight-shield",
+   "evre": 1,
+   "katalog": {
+    "ref": "AILE#knight-shield-l1",
+    "tr": "Milis Kalkanı",
+    "nadirlik": "siradan",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 10,
+    "taban": "Shield",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2 AC değerini sağlar; ek bonusu yoktur.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     }
+    ],
+    "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz."
+   }
+  },
+  {
+   "id": "knight-shield-l2",
+   "name": "Steel Shield",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 1
+   },
+   "aile": "knight-shield",
+   "evre": 2,
+   "katalog": {
+    "ref": "AILE#knight-shield-l2",
+    "tr": "Çelik Kalkan",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 400,
+    "taban": "Shield",
+    "bonus": "AC: +1",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +1 AC sağlar (toplam +3).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     }
+    ],
+    "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz."
+   }
+  },
+  {
+   "id": "knight-shield-l3",
+   "name": "Vigilant Shield",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 1
+   },
+   "aile": "knight-shield",
+   "evre": 3,
+   "katalog": {
+    "ref": "AILE#knight-shield-l3",
+    "tr": "Nöbetçi Kalkanı",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 450,
+    "taban": "Shield",
+    "bonus": "AC: +1",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +1 AC sağlar (toplam +3).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz."
+   }
+  },
+  {
+   "id": "knight-shield-l4",
+   "name": "Bannerlord Shield",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 1
+   },
+   "aile": "knight-shield",
+   "evre": 4,
+   "katalog": {
+    "ref": "AILE#knight-shield-l4",
+    "tr": "Sancak Beyi Kalkanı",
+    "nadirlik": "olagandisi",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 500,
+    "taban": "Shield",
+    "bonus": "AC: +1",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +1 AC sağlar (toplam +3).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz."
+   }
+  },
+  {
+   "id": "knight-shield-l5",
+   "name": "Lionheart Shield",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 2
+   },
+   "aile": "knight-shield",
+   "evre": 5,
+   "katalog": {
+    "ref": "AILE#knight-shield-l5",
+    "tr": "Aslan Yürek Kalkanı",
+    "nadirlik": "nadir",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 4000,
+    "taban": "Shield",
+    "bonus": "AC: +2",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Ok Siperi",
+      "metin": "Sana yapılan menzilli silah saldırıları dezavantajlıdır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Mermi Saptırma (2 yük, UD 1d2)",
+      "metin": "60 ft içinden yapılan bir menzilli silah veya büyü saldırısı seni ıskaladığında tepkiyle 1 yük harcayarak saldırgana 2d6 kuvvet hasarı geri yansıtırsın (DC 15 DEX kurtarma zarı geçerse yarı hasar).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ok Siperi",
+       "ilkeller": [
+        {
+         "tur": "saldiriEtkisi",
+         "etki": "dezavantaj",
+         "saldiri": "menzilli",
+         "yon": "bana"
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Mermi Saptırma (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "saptirma",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "hasar",
+         "tetik": "uzaktanIskalandim",
+         "hedef": "olaydaki",
+         "menzilFt": 60,
+         "zar": "2d6",
+         "hasarTuru": "force",
+         "save": {
+          "yetenek": "dex",
+          "dc": 15,
+          "yari": true
+         },
+         "tepkiyle": true,
+         "kaynak": {
+          "id": "saptirma",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "knight-shield-l6",
+   "name": "Warmaster's Shield",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 2
+   },
+   "aile": "knight-shield",
+   "evre": 6,
+   "katalog": {
+    "ref": "AILE#knight-shield-l6",
+    "tr": "Savaş Ustası Kalkanı",
+    "nadirlik": "nadir",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": 5000,
+    "taban": "Shield",
+    "bonus": "AC: +2",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Ok Siperi",
+      "metin": "Sana yapılan menzilli silah saldırıları dezavantajlıdır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Mermi Saptırma (2 yük, UD 1d2)",
+      "metin": "60 ft içinden yapılan bir menzilli silah veya büyü saldırısı seni ıskaladığında tepkiyle 1 yük harcayarak saldırgana 2d6 kuvvet hasarı geri yansıtırsın (DC 15 DEX kurtarma zarı geçerse yarı hasar).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ok Siperi",
+       "ilkeller": [
+        {
+         "tur": "saldiriEtkisi",
+         "etki": "dezavantaj",
+         "saldiri": "menzilli",
+         "yon": "bana"
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Mermi Saptırma (2 yük, UD 1d2)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "saptirma",
+         "sayi": 2,
+         "yenilenme": "uzun",
+         "uzunZar": "1d2"
+        },
+        {
+         "tur": "hasar",
+         "tetik": "uzaktanIskalandim",
+         "hedef": "olaydaki",
+         "menzilFt": 60,
+         "zar": "2d6",
+         "hasarTuru": "force",
+         "save": {
+          "yetenek": "dex",
+          "dc": 15,
+          "yari": true
+         },
+         "tepkiyle": true,
+         "kaynak": {
+          "id": "saptirma",
+          "maliyet": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "knight-shield-l7",
+   "name": "Shield of the Last Stand",
+   "kaynak": "katalog-1",
+   "attunement": true,
+   "text": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır.",
+   "weight": 6,
+   "effects": {
+    "shieldAcBonus": 3
+   },
+   "aile": "knight-shield",
+   "evre": 7,
+   "katalog": {
+    "ref": "AILE#knight-shield-l7",
+    "tr": "Son Direniş Kalkanı",
+    "nadirlik": "efsanevi",
+    "tur": "kalkan",
+    "yuva": "kalkan",
+    "fiyatGp": null,
+    "taban": "Shield",
+    "bonus": "AC: +3",
+    "ozet": "Tek elli kılıcın yanında taşınan harp kalkanı. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür; beşinci evreden sonra okları saptırır, son evresi büyüyü yansıtır. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Kalkan",
+      "metin": "Kalkanın kendi +2'sine ek olarak +3 AC sağlar (toplam +5).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Ok Siperi",
+      "metin": "Sana yapılan menzilli silah saldırıları dezavantajlıdır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
+      "metin": "60 ft içinden seni hedef alan bir menzilli büyü saldırısı yapıldığında veya bir büyü hasarı aldığında tepkiyle 1 yük harcarsın; o büyüden aldığın hasar yarıya iner (menzilli büyü saldırısıysa +4 AC kazanırsın) ve büyücüye anında 3d8 ışıltı hasarı veren bir geri tepme ışını fırlatırsın (DC 16 DEX kurtarma zarı geçerse yarı hasar).",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: var olan katalog kalkanının gücü (`paket.s136`)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (İlkel Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır; Sv.2 o türe direnç ve turda ilk silah isabetine +1d4 verir; Sv.3 o türe bağışıklık verir.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
+     }
+    ],
+    "riskler": "Uyum gerektirir (en çok 3 uyumlu eşya).",
+    "kimlerKullanamaz": "Kalkan eğitimi olmayan kalkanın AC'sini alamaz; uyum yapmayan güçlerini ve büyülü bonusunu kullanamaz."
+   },
+   "paket": {
+    "s136": {
+     "ozellikler": [
+      {
+       "id": "o1",
+       "ad": "Ok Siperi",
+       "ilkeller": [
+        {
+         "tur": "saldiriEtkisi",
+         "etki": "dezavantaj",
+         "saldiri": "menzilli",
+         "yon": "bana"
+        }
+       ]
+      },
+      {
+       "id": "o2",
+       "ad": "Ayna Yansıtması (3 yük, UD 1d3)",
+       "ilkeller": [
+        {
+         "tur": "kaynak",
+         "id": "ayna",
+         "sayi": 3,
+         "yenilenme": "uzun",
+         "uzunZar": "1d3"
+        },
+        {
+         "tur": "tepki",
+         "olay": "banaIsabet",
+         "etki": "acBonusu",
+         "miktar": 4,
+         "saldiri": "menzilli",
+         "buyuyeKarsi": true,
+         "yariyaDa": true,
+         "menzilFt": 60,
+         "sonra": {
+          "isin": {
+           "zar": "3d8",
+           "hasarTuru": "radiant",
+           "save": {
+            "yetenek": "dex",
+            "dc": 16,
+            "yari": true
+           }
+          }
+         },
+         "kaynak": {
+          "id": "ayna",
+          "maliyet": 1
+         },
+         "surumMin": 212
+        },
+        {
+         "tur": "tepki",
+         "olay": "hasarAlinca",
+         "etki": "yariya",
+         "buyudan": true,
+         "menzilFt": 60,
+         "sonra": {
+          "isin": {
+           "zar": "3d8",
+           "hasarTuru": "radiant",
+           "save": {
+            "yetenek": "dex",
+            "dc": 16,
+            "yari": true
+           }
+          }
+         },
+         "kaynak": {
+          "id": "ayna",
+          "maliyet": 1
+         },
+         "surumMin": 212
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
    "id": "primal-elemental-stone-fire",
    "name": "Primal Elemental Stone (Fire)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ateş gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ateş gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43193,19 +43792,25 @@
     "tr": "İlkel Element Taşı (Ateş)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: ateş hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43213,7 +43818,7 @@
    "name": "Primal Elemental Stone (Cold)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: soğuk gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: soğuk gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43221,19 +43826,25 @@
     "tr": "İlkel Element Taşı (Soğuk)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: soğuk hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43241,7 +43852,7 @@
    "name": "Primal Elemental Stone (Lightning)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: yıldırım gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: yıldırım gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43249,19 +43860,25 @@
     "tr": "İlkel Element Taşı (Yıldırım)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: yıldırım hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43269,7 +43886,7 @@
    "name": "Primal Elemental Stone (Thunder)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: gürültü gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: gürültü gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43277,19 +43894,25 @@
     "tr": "İlkel Element Taşı (Gürültü)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: gürültü hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43297,7 +43920,7 @@
    "name": "Primal Elemental Stone (Acid)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: asit gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: asit gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43305,19 +43928,25 @@
     "tr": "İlkel Element Taşı (Asit)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: asit hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43325,7 +43954,7 @@
    "name": "Primal Elemental Stone (Poison)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: zehir gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: zehir gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43333,19 +43962,25 @@
     "tr": "İlkel Element Taşı (Zehir)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: zehir hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43353,7 +43988,7 @@
    "name": "Primal Elemental Stone (Radiant)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ışıltı gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: ışıltı gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43361,19 +43996,25 @@
     "tr": "İlkel Element Taşı (Işıltı)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: ışıltı hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43381,7 +44022,7 @@
    "name": "Primal Elemental Stone (Necrotic)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: nekrotik gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: nekrotik gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43389,19 +44030,25 @@
     "tr": "İlkel Element Taşı (Nekrotik)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: nekrotik hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43409,7 +44056,7 @@
    "name": "Primal Elemental Stone (Psychic)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: psişik gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: psişik gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43417,19 +44064,25 @@
     "tr": "İlkel Element Taşı (Psişik)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: psişik hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {
@@ -43437,7 +44090,7 @@
    "name": "Primal Elemental Stone (Force)",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Sınıf silahının yedinci evresindeki yuvaya takılan Seviye 3 element taşı: kuvvet gücünü silahın isabetine yükler.",
+   "text": "Sınıf silahının ya da kalkanın yedinci evresindeki yuvaya takılan Seviye 3 element taşı: kuvvet gücünü silahın isabetine ya da kalkanın korumasına yükler.",
    "weight": 0.5,
    "effects": {},
    "katalog": {
@@ -43445,19 +44098,25 @@
     "tr": "İlkel Element Taşı (Kuvvet)",
     "nadirlik": "efsanevi",
     "tur": "sihirli",
-    "yuva": "Seviye 3 taş (sınıf silahı L7 yuvası)",
+    "yuva": "Seviye 3 taş (sınıf silahı ya da kalkan L7 yuvası)",
     "fiyatGp": null,
-    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının yedinci evresine takılır ve çıkarılabilir.",
+    "ozet": "Mühür Ruhlarının özünden damıtılmış Seviye 3 element taşı. Hex'in zırhına kaynaşan benzersiz taşların aksine sınıf silahının ya da kalkanın yedinci evresine takılır ve çıkarılabilir.",
     "ozellikler": [
      {
       "ad": "Silah yuvasında",
       "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine o silahın isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
+     },
+     {
+      "ad": "Kalkan yuvasında",
+      "metin": "Kalkan ailesinin L7 evresindeki element yuvasına takılabilir: kuvvet hasarına bağışık olursun.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      }
     ],
-    "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
-    "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+    "riskler": "Yalnız sınıf silahının ya da kalkan ailesinin L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, öbür kalkanlara ve cübbeye takılmaz.",
+    "kimlerKullanamaz": "L7 sınıf silahı ya da L7 kalkanı taşımayan karakter kullanamaz."
    }
   },
   {

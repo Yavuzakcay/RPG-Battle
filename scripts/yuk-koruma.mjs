@@ -24,7 +24,7 @@ export function yukKaynaklari() {
     if (it.katalog?.tur === 'tuketilebilir') continue;
     if (it.spells?.length && (CHARGE.test(srdMetni) || guc.some((g) => YUK.test(metin(g))))) esya.add(it.id);
     // Paket kaynakları: taban ilkeller (gücü belirsiz: eşyanın bütün metni), katman ilkelleri ve özellikler (`o<n>` = katalog gücü n).
-    const bak = (ilkeller, m) => { for (const q of ilkeller ?? []) if (q.tur === 'kaynak' && q.yenilenme !== 'depo' && !DEGIL.has(`${it.id}:${q.id}`) && (CHARGE.test(srdMetni) || YUK.test(m))) paket.add(`${it.id}:${q.id}`); };
+    const bak = (ilkeller, m) => { for (const q of ilkeller ?? []) if (q.tur === 'kaynak' && q.yenilenme !== 'depo' && !DEGIL.has(`${it.id}:${q.id}`) && (CHARGE.test(srdMetni) || YUK.test(m))) paket.add(`${it.aile ?? it.id}:${q.id}`); };
     const hepsi = guc.map(metin).join(' ');
     bak(it.paket?.ilkeller, hepsi);
     for (const [k, kat] of Object.entries(it.paket ?? {})) {
