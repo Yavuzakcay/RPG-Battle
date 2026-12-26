@@ -11,6 +11,7 @@ import { WingFilterHost } from './WingFilter';
 import { allWingPalettes, lineageLook, wingFilterId, type WingPalet } from './lineageLook';
 import kanat from '../../data/kanat-esleme.json';
 import appSrc from '../App.tsx?raw';
+import islerSrc from '../app/karakterIsleri.ts?raw';
 import hostSrc from './WingFilter.tsx?raw';
 import { wingTable } from './wingData';
 
@@ -50,7 +51,7 @@ describe('kanat filtre ev sahibi: görünür tek tanım', () => {
 
 describe('kanat filtre ev sahibi: uygulama kökünde en önce', () => {
   it('App içe aktarır ve ilk çocuk olarak çizer (MenuBackground ve ekranlardan önce: kopyalar arasında ilk sıra onun)', () => {
-    expect(appSrc).toContain("import { WingFilterHost } from './ui/WingFilter'");
+    expect(islerSrc).toContain("export { WingFilterHost } from '../ui/WingFilter'");
     const i = appSrc.indexOf('<WingFilterHost />');
     expect(i).toBeGreaterThan(-1);
     expect(i).toBeLessThan(appSrc.indexOf('<MenuBackground />'));

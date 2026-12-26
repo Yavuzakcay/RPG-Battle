@@ -3,6 +3,21 @@
 Ana parça (`dist/assets/index-*.js`, giriş ekranının yüklediği tek JavaScript dosyası) sınırı `data/paket-siniri.json`
 `anaParcaKb`; `npm run build` sonunda `scripts/paket-siniri.mjs` denetler. K57'de sınır **500 → 420 kB**; Kuyruk KQ4 PB1'de **420 → 450 kB**; 2026-11-19 kullanıcı kararıyla (2026-11-18) **450 → 500 kB** (geçmiş: 440 → 500 → 420 → 450 → 500; geçerli 500). Yeni kod yine tembel parçalara girer.
 
+## HAFIF-ACILIS (2026-12-26): 498,37 → 246,98 kB
+
+`node scripts/acilis-olcum.mjs <derleme klasörü> [--liste]`: boş önbellek, açık tema, Türkçe, 12 sn; yavaş 4G = 1,6 Mbit/s, 150 ms, işlemci 4 kat yavaş, 3 koşunun ortancası.
+
+| | Önce | Sonra |
+|---|---|---|
+| Ana parça | 498,37 kB (gzip 166) | 246,98 kB (gzip 80) |
+| İlk açılışta inen, masaüstü | 6,76 MB | 3,06 MB |
+| İlk açılışta inen, telefon | 6,24 MB | 2,51 MB |
+| Giriş menüsü, yavaş 4G, masaüstü | 4,69 sn | 2,46 sn |
+| Giriş menüsü, yavaş 4G, telefon | 4,57 sn | 2,44 sn |
+
+Deneme tarayıcısı mp4 çözemediği için arka plan videosunun webm'i de iner (iki sütunda da; 0,24–0,49 MB); mp4 çözen tarayıcıda yalnız mp4. Müziğin
+"sonra" payı 12 sn'de 0,66 MB'tır, çaldıkça artar (bütünü 3,04 MB). Taşınanlar: DECISIONS.md HAFIF-ACILIS.
+
 ## TEMIZLIK-DND F2 (2026-12-11): 483,66 → 444,66 kB
 
 `scripts/paket-siniri.mjs` ölçümü (dosya baytı / 1000; Vite çıktısında 441,35 kB, gzip 147,2 kB). Yalnız metin taşıması, davranış aynı.

@@ -8,7 +8,7 @@
  *      `farklar`).
  *   2. SRD karşılığı olmayan (ya da birden çok oyun kaydının paylaştığı) kayıt: elle çeviri (`ceviri.json` `ceviri`).
  * Elle çeviri her zaman önceliklidir ve betik onu hiç değiştirmez; betik deterministiktir, tekrar çalıştırılabilir.
- * Büyü betimlemelerinin `en` alanı doğrudan data/buyu-betimleme.json'da (elle; betik dokunmaz, yalnız sayar).
+ * Büyü betimlemelerinin `en` alanı data/buyu-betimleme-en.json'da (elle; betik dokunmaz, yalnız sayar).
  * Çalıştırma: node scripts/en-aciklama-uret.mjs [--eksik]   (--eksik: çevirisi bekleyen kimlikleri yazdırır)
  */
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ const dur = (msg) => { console.error(`en-aciklama-uret: ${msg} Hiçbir dosya yaz
 const read = (p) => {
   try { return JSON.parse(fs.readFileSync(at(p), 'utf8')); } catch (e) { return dur(`${p} okunamadı (${e.message}).`); }
 };
-const TR = read('data/aciklamalar-tr.json');
+const TR = { ...read('data/aciklamalar-tr.json'), ...read('data/aciklamalar-tr-secenek.json') };
 const SRC = read('scripts/en-aciklama/ceviri.json');
 const CEVIRI = SRC.ceviri ?? {};
 const FARK = SRC.farklar ?? {};
@@ -208,7 +208,7 @@ fs.writeFileSync(at('data/aciklamalar-en-canavar.json'), `${JSON.stringify(mon, 
 const saySrd = [...KINDS, 'canavar'].reduce((n, k) => n + kaynak[k].srd, 0);
 console.log(`yazıldı: SRD kaydı yenilendi ${saySrd} (üretilen toplam ${sayEn + sayCanavar}: SRD + elle çeviri), SRD dışı kayıt korundu ${korunan}; `
   + `toplam aciklamalar-en.json ${KINDS.reduce((n, k) => n + Object.keys(en[k]).length, 0)}, aciklamalar-en-canavar.json ${Object.keys(canavar).length}`);
-const bet = read('data/buyu-betimleme.json');
+const bet = read('data/buyu-betimleme-en.json');
 const betEn = Object.entries(bet).filter(([k, v]) => !k.startsWith('_') && v?.en).length;
 console.log(JSON.stringify({ ...en._kaynak, canavar: kaynak.canavar, betimlemeEn: betEn, buyuPdfYok: spellFallback }));
 if (process.argv.includes('--eksik')) console.log(missing.join('\n'));

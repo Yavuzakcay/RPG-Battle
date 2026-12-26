@@ -13,7 +13,9 @@ import { parsePack, partialWarnings, readablePath, summarize } from '../src/cont
 
 await Promise.all([loadClassData(), loadMonsters()]);
 // Kuyruk B2: büyü betimlemeleri (data/buyu-betimleme.json) paket klasöründen bağımsız her koşuda doğrulanır; hata çıkış kodunu 1 yapar.
-const betimleme = validateDescriptions(JSON.parse(fs.readFileSync('data/buyu-betimleme.json', 'utf8')), spells.map((x) => x.id));
+const oku = (f: string) => validateDescriptions(JSON.parse(fs.readFileSync(f, 'utf8')), spells.map((x) => x.id));
+const betimlemeler = [oku('data/buyu-betimleme.json'), oku('data/buyu-betimleme-en.json')];
+const betimleme = { errors: betimlemeler.flatMap((x) => x.errors), warnings: betimlemeler.flatMap((x) => x.warnings) };
 console.log(`${betimleme.errors.length ? 'HATA ' : 'tamam'} büyü betimlemeleri: ${spells.length} büyü, ${betimleme.errors.length} hata, ${betimleme.warnings.length} uyarı`);
 for (const e of betimleme.errors) console.log(`      ${e}`);
 for (const w of betimleme.warnings) console.log(`      uyarı ${w}`);

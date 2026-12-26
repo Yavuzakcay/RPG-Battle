@@ -21,7 +21,11 @@ await Promise.all([loadMonsters(), loadClassData()]);
 await (await import('../src/sim/simIcerik')).loadSimContent();
 const trPath = new URL('../data/aciklamalar-tr.json', import.meta.url);
 const tr = (existsSync(trPath) && !process.env.SD4_ONCE ? JSON.parse(readFileSync(trPath, 'utf8')) : {}) as Record<string, Record<string, string>>;
-const betimleme = (await import('../data/buyu-betimleme.json')).default as Record<string, { tr?: string; en?: string }>;
+const secenekPath = new URL('../data/aciklamalar-tr-secenek.json', import.meta.url);
+if (existsSync(secenekPath) && !process.env.SD4_ONCE) tr.buyuSecenek = (JSON.parse(readFileSync(secenekPath, 'utf8')) as { buyuSecenek: Record<string, string> }).buyuSecenek;
+const betimlemeTr = (await import('../data/buyu-betimleme.json')).default as Record<string, { tr?: string }>;
+const betimlemeEn = (await import('../data/buyu-betimleme-en.json')).default as Record<string, { en?: string }>;
+const betimleme: Record<string, { tr?: string; en?: string }> = Object.fromEntries(Object.keys(betimlemeTr).map((id) => [id, { ...betimlemeTr[id], ...betimlemeEn[id] }]));
 // Görev EN-ACIKLAMA: İngilizce açıklamalar (canavar ayrı dosyada).
 const enPath = new URL('../data/aciklamalar-en.json', import.meta.url);
 const enMonPath = new URL('../data/aciklamalar-en-canavar.json', import.meta.url);
@@ -80,7 +84,7 @@ add('Alt sınıf özelliği', classes.flatMap((c) => subclassesOf(c.id).flatMap(
 // Invocation'lar: `note` (Türkçe), yoksa tr.invocation.
 const inv = Object.values(classData.mechanics.features).flatMap((m) => m.invocations ?? []);
 add('Invocation', inv.map((v) => ({ id: v.id, text: tr.invocation?.[v.id] ?? v.note, en: en.invocation?.[v.id] })));
-// Durumlar ve büyü seçenekleri: data/aciklamalar-tr.json `durum`, `buyuSecenek`.
+// Durumlar ve büyü seçenekleri: data/aciklamalar-tr.json `durum`, data/aciklamalar-tr-secenek.json `buyuSecenek`.
 add('Durum', Object.keys(tr.durum ?? {}).map((id) => ({ id, text: tr.durum?.[id], en: en.durum?.[id] })));
 add('Büyü seçeneği', Object.keys(tr.buyuSecenek ?? {}).map((id) => ({ id, text: tr.buyuSecenek?.[id], en: en.buyuSecenek?.[id] })));
 // Canavar özellik ve eylemleri: data/canavar-ozellik.json listesi; TR aciklamalar-tr.json `canavar`, EN aciklamalar-en-canavar.json.

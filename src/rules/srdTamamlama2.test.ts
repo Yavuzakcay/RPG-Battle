@@ -13,7 +13,7 @@ import { defaultDiePlan, fullStatus, hitDiceLeftBy, shortRestStatus, type Charac
 import { advancementProblems, advancementSlots, casterCtx, featById, featProblem, prereqLevelAt, sheetAdvancementSlots, sheetCasterCtx, sheetFeatCtx } from './advancement';
 import { finalScores, type CharacterSheet, type ClassEntry, type Scores } from './stats';
 import { loadCharacters } from '../app/storage';
-import { RestPanel } from '../screens/Screens';
+import { RestPanel } from '../screens/PlayerScreen';
 
 const scores: Scores = { str: 13, dex: 13, con: 10, int: 13, wis: 10, cha: 10 };
 function mc(classes: ClassEntry[], extra: Partial<CharacterSheet> = {}): CharacterSheet {

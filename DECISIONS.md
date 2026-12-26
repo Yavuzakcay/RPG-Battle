@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAFIF-ACILIS: site daha hızlı açılır (2026-12-26; görünüm, oyun, kural ve kayıt sürümü aynı)
+
+- **Menü müziği çalarken iner:** dosya bütün inip açılmaz; `src/ui/audio/mp3Akis.ts` sırası gelen ≈8 sn'yi ister, `akisDongu.ts` uç uca ekler. `<audio>` öğesi bilerek yok (telefonda başka uygulamanın sesini keser, bildirim çıkarır, otomatik oynatma kuralı farklı). Eski ve yeni çıktı iki parçada da örnek örnek karşılaştırıldı: parça ekinde sıçrama yok, 4 sn'lik döngü geçişinin düzeyi aynı. Savaş müziği, ortam ve efektler eskisi gibi. Sunucu dosyadan aralık vermezse gövde akarken okunur; parça açılamazsa eski yol çalışır.
+- **Yalnız kullanılan tema iner:** poster (`index.html` seçer), video ve müzik. Öteki temanınki tema değişince; posteri inene dek eski arka plan durur.
+- **Yalnız seçili dil iner:** metin tablosu, açıklamalar ve büyü betimlemeleri (`data/buyu-betimleme-en.json` ayrıldı). Dil değişimi yenisini bekler. Dungeondex iki dili de ister. `data/aciklamalar-tr-secenek.json` (4 not) her dilde iner: motor bu metni olaya yazar.
+- **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
+- **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
+- **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+
 ## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
 
 - **Savaşta görünüm değişimi tek yoldan:** `data/gorunum-degisim.json` (canavar → koşul + görsel), çizen `src/ui/gorunumDegisim.ts` `gorunumluDurum`: savaş ekranı çizdiği durumu bundan geçirir, kayıt, komut ve motor değişmez. Koşullar: `yariCan` (Mora Bölüğü, Boğulmuş Tayfa, Yosun Devi; can yarıda ya da faz 2, iyileşse de faz 2'de kalır), `maskeDustu` (Yâr-ı Kadim: savaş başlamış ve dost kılığı kalmamış), `ilkHamleyeDek` (Han-ı Yağma, Taht-ı Yağma: ilk turu gelene ya da hasar alana dek masum). Biçim değiştirende biçimin jetonu kalır.

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Builder, AlignmentPicker } from './Builder';
-import { PlayerScreen } from './Screens';
+import { PlayerScreen } from './PlayerScreen';
 import { ResourceChip } from '../ui/ResourceChip';
 import { demoCharacters } from './fixtures';
 import { newCharacter } from '../rules/builder';

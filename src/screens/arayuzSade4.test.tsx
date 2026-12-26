@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { PlayerScreen, RestPanel } from './Screens';
+import { PlayerScreen, RestPanel } from './PlayerScreen';
 import { SheetView } from './sheet/SheetView';
 import SakatlikList from '../ui/SakatlikList';
 import { demoCharacters } from './fixtures';

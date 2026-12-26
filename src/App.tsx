@@ -1,10 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { classDataLoaded, loadClassData, loadMonsters, monstersLoaded } from './data';
-import { loadWingData } from './ui/wingData';
-import { Home, PlayerScreen } from './screens/Screens';
+import { Home } from './screens/Screens';
 import { KARAKTER_KEY, alanBirlestir, karakterleriAc, newId, saveCharacters, sekmeleriBirlestir } from './app/storage';
 import { SAVE_KEY, clearSavedBattle, savedBattleCheck } from './app/saveKey';
-import { savasiYaz } from './app/savasKaydi';
 import { sessizce } from './app/parcaYukle';
 import { DONUS_SAVAS_KEY, bekleyenDonus, donusTuket, kaynakOku, kurtarmaKaynagi, type Donus } from './app/kurtarma';
 import { ilkSavasKarti } from './app/ilkSavas';
@@ -12,30 +9,43 @@ import type { SaveProblem } from './screens/Screens';
 import { journeyEnabled } from './app/features';
 import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from './app/apk';
 import type { BattleState } from './battle/types';
-import { applyBattleResult } from './app/partyStatus';
-import { newCharacter, type CharacterIssue, type SavedCharacter } from './rules/builder';
-import { migrateLineages } from './rules/lineage';
-import { migrateItemNames } from './rules/itemRename';
+import type { CharacterIssue, SavedCharacter } from './rules/builder';
 import { newPendingLineages } from './app/lineageNotice';
-import { repairSlots } from './rules/characterRest';
 import type { Session, SessionWatch } from './ui/session';
 import { MenuBackground } from './ui/MenuBackground';
-import { WingFilterHost } from './ui/WingFilter';
 import { removeStaticSplash, splashEnabled, watchResume, type SplashKind } from './ui/splashBoot';
-import { badgeChain, preloadImages } from './ui/Avatar';
 import { sus } from './ui/sus';
 import { bosta } from './ui/bosta';
-import { sheetAvatar } from './battle/avatar';
-import { t, useLang } from './i18n';
+import { getLang, loadLang, t, useLang } from './i18n';
 import type { GoalsDraft } from './oda/hedef';
 import type { BuilderTaslak } from './screens/Builder';
-import { kadroDuzenle, kadroIslemi, yolculukKadrosu } from './rules/kadro';
+import type { yolculukKadrosu } from './rules/kadro';
 import { canliYaziciAyarla, karakterlerKaydedildi, uyelikKoru } from './oda/canliKarakter';
 import { setBattleHpVis, setRoomOverlay, type HpVis, type RoomOverlay } from './oda/active';
 import { useResolvedTheme } from './ui/theme';
 import { geriBaslat, GERI, useGeri, type GeriPencere } from './app/geriTusu';
 import { menuScene, useSceneRequest, useSoundBoot } from './ui/audio/sound';
 import { SCREEN_SOUND } from './ui/audio/soundPlan';
+
+/**
+ * Görev HAFIF-ACILIS: kural ve veri işleri, bütün ekranların stili (tembel; açılışta boşta iner). Giriş dışındaki ekranlar
+ * `useClassData().ready`'yi bekler, yani orada `isler` hep doludur.
+ */
+type Isler = typeof import('./app/karakterIsleri');
+let isler: Isler | null = null;
+const loadIsler = (): Promise<Isler> => import('./app/karakterIsleri').then((m) => (isler = m));
+const hazirIsler = (): Isler => { if (!isler) throw new Error('Kural ve veri parçası henüz yüklenmedi (App.tsx loadIsler).'); return isler; };
+/** Kanat palet filtreleri (`ui/WingFilter.tsx`) kural parçasıyla gelir; inmezse giriş ekranı yine açılır. */
+function WingFilterHost() {
+  const [m, setM] = useState(isler);
+  useEffect(() => { if (!m) loadIsler().then(setM, () => undefined); }, [m]);
+  return m && <m.WingFilterHost />;
+}
+/** Sınıf verisini beklemeden açılan ekranlar (`#dunya`, `#galeri`) stili bekler. */
+const stilli = <T,>(yukle: () => Promise<T>) => (): Promise<T> => Promise.all([yukle(), loadIsler()]).then(([m]) => m);
+// Oyuncu ekranı ayrı parça; veriler hazır olunca boşta iner, dokunuşta beklenmez.
+const importPlayer = () => import('./screens/PlayerScreen');
+const PlayerScreen = lazy(() => importPlayer().then((m) => ({ default: m.PlayerScreen })));
 
 // Haritalı savaş ekranı ayrı parça: giriş ve menüler onu beklemeden açılır (ana parça 500 kB altında kalır).
 // Game Master ekranına girilince boşta önceden indirilir; savaş başlarken hazırdır.
@@ -77,9 +87,9 @@ const SeruvenScreen = lazy(() => importSeruven().then((m) => ({ default: m.Seruv
 const importAkin = () => import('./screens/AkinScreen');
 const AkinScreen = lazy(() => importAkin().then((m) => ({ default: m.AkinScreen })));
 const Dungeondex = lazy(() => import('./screens/Dungeondex').then((m) => ({ default: m.Dungeondex })));
-const WorldMapViewer = lazy(() => (SERUVEN_AVAILABLE ? import('./ui/world/WorldMapViewer') : kapali()));
+const WorldMapViewer = lazy(stilli(() => (SERUVEN_AVAILABLE ? import('./ui/world/WorldMapViewer') : kapali())));
 // Görsel envanter galerisi (`#galeri`; geliştirici aracı, Ayarlar ▸ Gelişmiş ▸ Geliştirici): ayrı tembel parça.
-const Galeri = lazy(() => (DEV_PAGES_AVAILABLE ? import('./ui/galeri/Galeri') : kapali()));
+const Galeri = lazy(stilli(() => (DEV_PAGES_AVAILABLE ? import('./ui/galeri/Galeri') : kapali())));
 
 type Screen =
   | { name: 'home' }
@@ -113,7 +123,7 @@ function donusYeri(s: Screen): Donus {
       if (watch) return { ekran: { name: 'katil', ...(kaynakOku<object>('katil') ?? {}) } };
       const acik = kaynakOku<Omit<Donus, 'ekran'> & { goalDraft?: GoalsDraft }>('savas');
       if (acik) { const { savas, kayitsiz, ...ek } = acik; return { ekran: { ...ekran, ...ek }, ...(savas ? { savas } : {}), ...(kayitsiz ? { kayitsiz } : {}) }; }
-      return { ekran, ...savasiYaz(session, !!s.akin) };
+      return { ekran, ...hazirIsler().savasiYaz(session, !!s.akin) };
     }
     case 'akin': return { ekran: { name: 'akin' } };
     case 'builder': return { ekran: { ...s, ...(kaynakOku<object>('taslak') ?? {}) } };
@@ -183,11 +193,11 @@ export default function App() {
 
 /** Canavar verisi (tembel): yalnızca GM ekranına ya da savaşa girilince yüklenir; o ekranlar bekler. */
 function useMonsters(need: boolean): { ready: boolean; error: string | null } {
-  const [ready, setReady] = useState(monstersLoaded());
+  const [ready, setReady] = useState(() => isler?.monstersLoaded() ?? false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!need || ready) return;
-    loadMonsters().then(() => setReady(true), () => setError(t().common.monsterLoadError));
+    loadIsler().then((m) => m.loadMonsters()).then(() => setReady(true), () => setError(t().common.monsterLoadError));
     void sessizce(importGm).catch(() => { /* Ekrana girilince yeniden denenir. */ });
     void sessizce(importBattle).catch(() => { /* Savaşa girilince yeniden denenir. */ });
   }, [need, ready]);
@@ -199,14 +209,15 @@ function useMonsters(need: boolean): { ready: boolean; error: string | null } {
  * giriş ekranı beklemez, karakter ve Game Master ekranları hazır olana dek bekler.
  */
 function useClassData(): { ready: boolean; error: string | null } {
-  const [ready, setReady] = useState(classDataLoaded());
+  const [ready, setReady] = useState(() => isler?.classDataLoaded() ?? false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (ready) return;
     // Dış içerik (Görev E1): kayıtlı paketler sınıf verisinden sonra doğrulanıp uygulanır; hata olursa içeriksiz devam.
     // Görev AS2: yerel icerik/ klasörü kalıcı ana kaynak; karakter ekranları (eski kayıt alt sınıf ataması dahil) onu bekler.
     // Paket: kanat verisi (tembel parça) sınıf verisiyle birlikte; yüklenemezse kanatsız devam.
-    Promise.all([loadClassData(), loadWingData().catch(() => undefined)])
+    // Görev HAFIF-ACILIS: seçili dilin giriş dışı metinleri de burada beklenir.
+    Promise.all([loadIsler().then((m) => Promise.all([m.loadClassData(), m.loadWingData().catch(() => undefined)])), loadLang(getLang())])
       .then(() => import('./content/store').then((m) => { m.applyStoredContent(); return m.loadLocalFolder().then(() => undefined, () => undefined); }, () => undefined))
       .then(() => setReady(true), () => setError(t().common.classLoadError));
   }, [ready]);
@@ -231,8 +242,10 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   const [characters, setCharacters] = useState<SavedCharacter[]>(karakterleriAc);
   // İlk ekranda (giriş) kayıtlı karakterlerin küçük jetonları boşta indirilir; Oyuncu listesi anında açılır.
   useEffect(() => {
+    if (!classInfo.ready) return;
+    const { preloadImages, badgeChain, sheetAvatar } = hazirIsler();
     preloadImages(characters.flatMap((c) => badgeChain(sheetAvatar(c.sheet), 44).slice(0, 1)));
-  }, [characters]);
+  }, [characters, classInfo.ready]);
   // Görev SAGLAMLIK: savaş açıkken bitişin ve dönülecek ekranın parçaları boşta iner (yayın savaş sürerken değişebilir).
   useEffect(() => {
     if (screen.name !== 'battle') return undefined;
@@ -240,6 +253,8 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     return bosta(() => { for (const f of sonrasi) void sessizce(f).catch(() => { /* çıkışta yeniden denenir */ }); });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen.name]);
+  // Görev HAFIF-ACILIS: Oyuncu ekranı giriş ekranındayken boşta iner.
+  useEffect(() => (classInfo.ready ? bosta(() => { void sessizce(importPlayer).catch(() => { /* Ekrana girilince yeniden denenir. */ }); }, 300) : undefined), [classInfo.ready]);
   // Kuyruk K57 (önyükleme ipucu): Oyuncu ekranına girilince karakter sihirbazı parçası boşta indirilir; "Yeni karakter" ya
   // da "Düzenle" ilk dokunuşta beklemez (büyü verisi sınıf verisiyle açılışta gelir).
   useEffect(() => {
@@ -248,9 +263,11 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   // Görev ODA-6a: oda istemcisi Game Master'ın değişikliğini ekran açık olmasa da yazar (güncel listeyle).
   const charsRef = useRef(characters);
   charsRef.current = characters;
-  const store = (yeni: SavedCharacter[]) => {
+  const store = (yeni: SavedCharacter[]): void => {
+    // Giriş ekranında, kural parçası ya da metinler inmeden gelen değişiklik onları bekler.
+    if (!isler || !(t().player as unknown)) { void Promise.all([loadIsler(), loadLang(getLang())]).then(() => store(yeni)); return; }
     // Görev KADRO-YEDEK: ölen Ölü'ye, sınırı aşan Yedek'e (tek yer; yazan ekran bilmese de). SAGLAMLIK: başka sekmenin yazdığı ezilmez.
-    const { list, yedege } = kadroDuzenle(charsRef.current, sekmeleriBirlestir(yeni), new Date().toISOString());
+    const { list, yedege } = isler.kadroDuzenle(charsRef.current, sekmeleriBirlestir(yeni), new Date().toISOString());
     charsRef.current = list; setCharacters(list); saveCharacters(list); karakterlerKaydedildi(list);
     if (yedege.length) setSubclassNotice(t().player.kadro.yedege(yedege.map((c) => c.sheet.name || t().common.unnamed).join(', ')));
   };
@@ -266,7 +283,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     return () => { window.removeEventListener('storage', olay); document.removeEventListener('visibilitychange', bak); };
   }, []);
   const partiKadrosu = (once: Parameters<typeof yolculukKadrosu>[1], sonra: Parameters<typeof yolculukKadrosu>[1]) => {
-    const l = yolculukKadrosu(charsRef.current, once, sonra, new Date().toISOString());
+    const l = hazirIsler().yolculukKadrosu(charsRef.current, once, sonra, new Date().toISOString());
     if (l !== charsRef.current) store(l);
   };
   /** Görev TESLIM: teslim olanlar için verilen karar partinin hizalanmasına (tembel; hizalanma kuralları ana parçada değil). */
@@ -315,6 +332,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   useEffect(() => {
     if (!classInfo.ready) return;
     // Görev BOSS-IMZA-GORSEL: adı değişen eşyalar (Kaltakkıran → Hex'in zırhı, kılıç Kaltakkıran) eski kayıtta yeni ada çevrilir.
+    const { migrateItemNames, migrateLineages, repairSlots } = hazirIsler();
     const m = { list: migrateItemNames(characters) };
     // Görev K3: soyu boş (ya da bulunmayan) Elf/Gnome/Goliath/Tiefling/Dragonborn karakterlere ilk soy (bir kerelik not).
     const g = migrateLineages(m.list);
@@ -371,7 +389,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         onUpdate={(c) => store(characters.map((x) => (x.id === c.id ? uyelikKoru(c, x) : x)))}
         onEdit={(c, fix) => setScreen({ name: 'builder', character: c, ...(fix ? { fix } : {}) })} onNotes={(c) => setScreen({ name: 'notes', character: c })}
         onSheet={(c) => setSheetFor(c)} onAdd={(list) => store(list)}
-        onKadro={(c, islem) => store(characters.map((x) => (x.id === c.id ? kadroIslemi(x, islem) : x)))}
+        onKadro={(c, islem) => store(characters.map((x) => (x.id === c.id ? hazirIsler().kadroIslemi(x, islem) : x)))}
         onDelete={(id) => store(characters.filter((c) => c.id !== id))} />;
     case 'notes':
       // Kuyruk KQ4 CK1: kısa notlar ekranı.
@@ -409,7 +427,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
     case 'katil':
       return <OdaKatil characters={characters} onBack={home} roomId={screen.roomId} onCharacters={store} {...(screen.katil ? { katil: screen.katil } : {})}
         onWatch={(watch) => { const s = watch.current(); if (s) setScreen({ name: 'battle', session: s, watch, restored: true }); }}
-        onBuild={(id, overlay) => setScreen({ name: 'builder', character: newCharacter(newId()), oda: { id, overlay } })} />;
+        onBuild={(id, overlay) => setScreen({ name: 'builder', character: hazirIsler().newCharacter(newId()), oda: { id, overlay } })} />;
     case 'battle':
       if (!data.ready) return <Loading error={data.error} />;
       // Kuyruk 14 Y1: yolculuk savaşı biter; sonuç yolculuğa döner (karakter deposu değişmez).
@@ -430,7 +448,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
           onEvents={(ev) => { if (odaCanli) odaCanli.hostYayinla(oda, ev); else void import('./screens/odaCanli').then((m) => { odaCanli = m; m.hostYayinla(oda, ev); }); }}
           odaId={oda}
           onExit={(final, olaylar) => {
-            if (final?.status === 'finished') { store(applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
+            if (final?.status === 'finished') { store(hazirIsler().applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
             // Bitince oda ayarları açılır ve son savaş özeti yazılır; bitmediyse kayıtlı savaş için kilitli kalır.
             void importOdaCikis().then((m) => m.roomBattleExit(oda, final));
             setScreen({ name: 'oda', roomId: oda });
@@ -439,7 +457,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
       return <Battle initial={screen.session} goalDraft={screen.goalDraft} restored={screen.restored === true} exitLabel={t().battle.toSetup}
         onExit={(final, olaylar) => {
           // Biten savaşta karakterlerin kalan HP'si, kaynakları ve slotları kaydedilir (dinlenmezse yaralı başlarlar).
-          if (final?.status === 'finished') { store(applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
+          if (final?.status === 'finished') { store(hazirIsler().applyBattleResult(characters, final, { olaylar })); teslimYaz(final); }
           setScreen({ name: 'gm' });
         }} />;
     case 'journey':

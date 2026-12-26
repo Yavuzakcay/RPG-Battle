@@ -8,6 +8,7 @@ import environmentsJson from '../../data/environments.json';
 import spellSlotsJson from '../../data/spell-slots.json';
 import conditionsJson from '../../data/conditions.json';
 import { betimlemeOf, descriptionShown, type Lang, type SpellDescriptions } from './betimleme';
+import { dilEkiAyarla, getLang } from '../i18n/dil';
 import { setMcImpl } from '../rules/mcHook';
 import type {
   Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
@@ -154,7 +155,7 @@ export const classData: {
 } = {
   progression: [], mechanics: { resources: {}, features: {}, feats: {}, masteries: {} }, feats: [], srdWeapons: [], masteries: [], subclasses: [],
 };
-/** Kuyruk B2: büyü kimliği → dil → betimleme (`loadClassData` doldurur; yüklenene dek boş). */
+/** Kuyruk B2: büyü kimliği → dil → betimleme (`loadDescriptions` doldurur; inmeyen dil yok). */
 export const spellDescriptions: SpellDescriptions = {};
 /** Betimleme verisi erişimi (istenen dil, yoksa tr). Arayüz için `spellDescriptionShown`. */
 export const spellDescriptionOf = (id: string, lang: Lang): string | undefined => betimlemeOf(spellDescriptions, id, lang);
@@ -197,33 +198,50 @@ export function loadEnMonsterDescriptions(): Promise<void> {
   });
   return enMonsterLoading;
 }
+/**
+ * Görev HAFIF-ACILIS: bir dilin açıklamaları ve büyü betimlemeleri (canavar hariç). `loadClassData` seçili dilinkini yükler; dil
+ * değişince `setLang` ötekini burada bekler, iki dili birden gösteren Dungeondex ikisini de ister.
+ */
+const aciklamaYuk: Partial<Record<Lang, Promise<void>>> = {};
+const aciklamaHazir = new Set<Lang>();
+export function loadDescriptions(lang: Lang): Promise<void> {
+  const p = (aciklamaYuk[lang] ??= Promise.all(lang === 'tr'
+    ? [import('../../data/aciklamalar-tr.json'), import('../../data/buyu-betimleme.json')]
+    : [import('../../data/aciklamalar-en.json'), import('../../data/buyu-betimleme-en.json')]).then(([a, b]) => {
+    const hedef = lang === 'tr' ? trDescriptions : enDescriptions;
+    const turler = a.default as unknown as Record<string, Record<string, string>>;
+    // Canavar özellikleri ayrı dosyada (yalnız Dungeondex).
+    for (const k of Object.keys(hedef) as AciklamaTuru[]) if (k !== 'canavar') Object.assign(hedef[k], turler[k] ?? {});
+    const { _aciklama, ...metin } = b.default as unknown as SpellDescriptions & { _aciklama?: unknown };
+    for (const [id, d] of Object.entries(metin)) spellDescriptions[id] = { ...spellDescriptions[id], ...d };
+    aciklamaHazir.add(lang);
+  }));
+  p.catch(() => { delete aciklamaYuk[lang]; });
+  return p;
+}
+/** Açıklamalar bu oturumda istendi mi (yapay zekâ işçisi istemez): istendiyse dil değişimi onları da bekler. */
+let aciklamaIstendi = false;
+dilEkiAyarla((lang) => (aciklamaIstendi && !aciklamaHazir.has(lang) ? loadDescriptions(lang) : null));
 let classLoading: Promise<void> | null = null;
 export const classDataLoaded = () => classData.progression.length > 0;
 /** `aciklamalar: false` (Görev YZ-ARKA-PLAN, yapay zekâ işçisi): yalnız ekranda gösterilen açıklama metinleri indirilmez. */
 export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } = {}): Promise<void> {
+  if (aciklamalar) aciklamaIstendi = true;
   classLoading ??= Promise.all([
     import('../../data/srd/progression.json'), import('../../data/class-features.json'), import('../../data/srd/feats.json'),
     import('../../data/srd/weapons.json'), import('../../data/subclasses.json'), import('../../data/spells-45.json'),
     import('../../data/items-srd.json'), import('../../data/spells-69.json'), import('../../data/karadul.json'), import('../../data/imza.json'),
-    import('../../data/spells.json'), aciklamalar ? import('../../data/buyu-betimleme.json') : null, aciklamalar ? import('../../data/aciklamalar-tr.json') : null,
-    aciklamalar ? import('../../data/aciklamalar-en.json') : null, import('../../data/items-katalog.json'),
+    import('../../data/spells.json'), import('../../data/aciklamalar-tr-secenek.json'), aciklamalar ? loadDescriptions(getLang()) : null, import('../../data/items-katalog.json'),
     // Görev MC3: çoklu sınıf hesapları ve `data/cok-sinif.json` tembel parçada (ana parça sınırı); tek sınıflı yol çağırmaz.
     import('../rules/mcImpl'),
     // Görev KATALOG-GUC-TAM D: mühür taşı yuva kuralı (tembel parça).
     import('../rules/sockets'),
-  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, bet, atr, aen, ikat, mci, sock]) => {
+  ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, secenek, , ikat, mci, sock]) => {
     setMcImpl(mci.MC_IMPL);
     setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames });
     if (classDataLoaded()) return;
-    // Kuyruk B2: büyü betimlemeleri (yalnız görünüm; ana parçaya girmez, sınıf verisiyle tembel gelir).
-    const { _aciklama: _a, ...descriptions } = (bet?.default ?? {}) as unknown as SpellDescriptions & { _aciklama?: unknown };
-    Object.assign(spellDescriptions, descriptions);
-    // Görev SD4: Türkçe açıklamalar (büyü, eşya, tür özelliği, sınıf/alt sınıf özelliği, Invocation).
-    const { _aciklama: _b, ...turler } = (atr?.default ?? {}) as unknown as Record<string, unknown>;
-    for (const k of Object.keys(trDescriptions) as AciklamaTuru[]) Object.assign(trDescriptions[k], (turler[k] ?? {}) as Record<string, string>);
-    // Görev EN-ACIKLAMA: İngilizce açıklamalar (canavar hariç; o yalnız Dungeondex'te).
-    const enTurler = (aen?.default ?? {}) as unknown as Record<string, unknown>;
-    for (const k of Object.keys(enDescriptions) as AciklamaTuru[]) if (k !== 'canavar') Object.assign(enDescriptions[k], (enTurler[k] ?? {}) as Record<string, string>);
+    // Büyü seçeneği notu motor olayına Türkçe yazılır: dilden bağımsız (odadaki cihazlar aynı olayı üretir).
+    Object.assign(trDescriptions.buyuSecenek, secenek.default.buyuSecenek);
     // Kuyruk 19 (görev 7): SRD'nin geri kalan eşyaları (ana parça sınırı; oluşturucu ve savaştan önce yüklenir).
     const moreItems = (isrd.default as unknown as Item[]).filter((x) => !items.some((y) => y.id === x.id));
     items.push(...moreItems);

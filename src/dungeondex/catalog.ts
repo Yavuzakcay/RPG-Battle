@@ -4,7 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
-import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
+import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, loadDescriptions, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import { lineageName } from '../rules/lineage';
 import type { BuyusuzSilah, FazBlock, Item, Lineage, Monster, Spell, SubclassDef, Weapon } from '../data';
 import { defenseReason, spellDefenseLine, weaponDefenseLine } from '../ui/reasons';
@@ -190,8 +190,8 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
   const [srd, types, sp, places, en, srdClasses] = await Promise.all([
     import('../../data/srd/monsters.json'), import('../../data/canavar-turleri.json'), import('../../data/canavar-buyuleri.json'),
     import('../../data/monster-ortamlari.json'),
-    // Görev EN-ACIKLAMA: İngilizce açıklamalar (`loadClassData` yükler) + canavar özellikleri (yalnız burada).
-    loadEnMonsterDescriptions().then(() => enDescriptions as unknown as Record<string, Record<string, string>>),
+    // Görev EN-ACIKLAMA: kartlar iki dilin metnini taşır; seçili olmayan dil yalnız burada iner (`loadDescriptions`) + canavar özellikleri.
+    Promise.all([loadEnMonsterDescriptions(), loadDescriptions('tr'), loadDescriptions('en')]).then(() => enDescriptions as unknown as Record<string, Record<string, string>>),
     import('../../data/srd/classes.json'),
   ]);
   const [feats, kadimJson, yeniJson, fuzyonJson, cuggulJson, cekirdekJson, evrimJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),

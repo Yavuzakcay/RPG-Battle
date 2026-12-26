@@ -1449,7 +1449,7 @@ export const en: Strings = {
     turnSummary: (name: string, hits: number, attacks: number, dmg: number, heal: number, saves: number): string => `Turn summary · ${name}: ${attacks ? `${attacks} attack${attacks === 1 ? '' : 's'}, ${hits} hit${hits === 1 ? '' : 's'}` : 'no attacks'}${saves ? `, forced ${saves} save${saves === 1 ? '' : 's'}` : ''}, ${dmg} damage${heal ? `, ${heal} healing` : ''}`,
     summaryToggle: 'Turn summary', expandHint: 'Tap for details',
     gmOption: (spell: string, option: string, note: string): string => `Game Master note — ${spell} (${option}): ${note}`,
-    /** Control Water (sürüm 84): savaş dışı seçeneğin İngilizce notu (TR tarafı `data/aciklamalar-tr.json` `buyuSecenek`). */
+    /** Control Water (sürüm 84): savaş dışı seçeneğin İngilizce notu (TR tarafı `data/aciklamalar-tr-secenek.json`). */
     gmOptionText: (key: string): string => GM_OPTION_EN[key] ?? '',
     hex: (col: number, row: number) => `column ${col}, row ${row}`,
     note: { immune: 'immune', vulnerable: 'vulnerable ×2', resistant: 'resistant ½', absorbed: 'absorbed (heals)' } as Record<string, string>,

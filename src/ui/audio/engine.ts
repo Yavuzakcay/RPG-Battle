@@ -5,7 +5,8 @@
  * - Ortam: sahnenin her klibi (a ve b) kendi uzunluğunda ayrı döngüde çalar; döngü dikişi eşit güçlü çapraz geçişle
  *   gizlenir. Müzik de çapraz geçişli döngü.
  * - Sahne değişince eski parçalar yavaşça kapanır, yenileri açılır; artık kullanılmayan klipler bellekten atılır.
- * - Klipler yalnızca ihtiyaç olunca yüklenir (fetch + decodeAudioData).
+ * - Klipler yalnızca ihtiyaç olunca yüklenir (fetch + decodeAudioData). Menü müziği (≈3 MB) çalarken parça parça iner
+ *   (Görev HAFIF-ACILIS: `mp3Akis.ts`, `akisDongu.ts`); parçalanamazsa öteki klipler gibi bütün yüklenir.
  * Zamanlama hesapları saf `soundPlan.ts`'te.
  */
 import {
@@ -14,6 +15,8 @@ import {
 } from './soundPlan';
 import type { DiceSoundEvent } from '../diceSound';
 import { curveAt, rampTo, setAt } from './automation';
+import { AkisDongu } from './akisDongu';
+import { Mp3Akisi, aralikIste } from './mp3Akis';
 
 type Ctx = AudioContext;
 
@@ -97,7 +100,9 @@ export class SoundEngine {
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
   /** Bağlamdan önce indirilen ham baytlar (Görev U: menü müziği ilk dokunuşu beklemeden önyüklenir). */
   private raw = new Map<string, Promise<ArrayBuffer | null>>();
-  private loops = new Map<string, Looper>();
+  private loops = new Map<string, Looper | AkisDongu>();
+  /** Menü müziğinin akışları; inen baytlar kalır, temaya ya da menüye dönünce yeniden inmez. */
+  private akislar = new Map<string, Mp3Akisi>();
   private scene: Scene | null = null;
   private settings: SoundSettings = DEFAULT_SETTINGS;
   private lastClip = new Map<DiceGroup, string>();
@@ -217,6 +222,23 @@ export class SoundEngine {
     return p;
   }
 
+  private akis(name: string): Mp3Akisi {
+    let a = this.akislar.get(name);
+    if (!a) {
+      a = new Mp3Akisi(aralikIste(soundUrl(name, this.base)), (b) => (this.ctx as Ctx).decodeAudioData(b));
+      this.akislar.set(name, a);
+    }
+    return a;
+  }
+
+  /** Parçanın döngüsü: menü müziği akışla, ötekiler (ve ilk parçası açılamayan menü müziği) bütün klipten. */
+  private async dongu(name: string, menu: boolean, bus: GainNode, xf: number): Promise<{ loop: Looper | AkisDongu; sure: number } | null> {
+    const ilk = menu ? await this.akis(name).parca(0) : null;
+    if (ilk && this.ctx) return { loop: new AkisDongu(this.ctx, this.akis(name), ilk, bus, xf), sure: 0 };
+    const buf = await this.load(name);
+    return buf && this.ctx ? { loop: new Looper(this.ctx, buf, bus, xf), sure: buf.duration } : null;
+  }
+
   /**
    * Sahneyi çal: ortam klipleri ve müzik. Aynı kalan parçalar sürer; giden parçalar `exitFadeSec`'te kapanır,
    * gelenler açılır. Kullanılmayan klipler bellekten atılır. Bağlam açılmadan önce yalnızca istek saklanır.
@@ -226,9 +248,10 @@ export class SoundEngine {
     this.scene = next;
     if (!this.unlocked) {
       // Dokunuş beklenirken sahnenin dosyaları indirilir ve (Kuyruk 19, madde 30) askıdaki bağlamda çözülür: açılınca
-      // müzik hemen başlar (3 MB'lık menü müziğinin çözülmesi dokunuştan sonra belirgin gecikme veriyordu). Bağlam
-      // kurulamazsa yalnızca indirme.
-      for (const n of [...(next.music ? [next.music] : []), ...next.ambient]) {
+      // müzik hemen başlar. Bağlam kurulamazsa yalnızca indirme. Menü müziğinin yalnız ilk parçası hazırlanır.
+      const menu = next.musicLevel === 'menu' && this.ensure() ? next.music : null;
+      if (menu) void this.akis(menu).parca(0);
+      for (const n of [...(next.music && !menu ? [next.music] : []), ...next.ambient]) {
         void this.prefetch(n);
         if (this.ensure()) void this.load(n);
       }
@@ -252,17 +275,17 @@ export class SoundEngine {
     for (const [key, w] of want) {
       if (this.loops.has(key)) continue;
       const name = key.slice(key.indexOf(':') + 1);
-      void this.load(name).then((buf) => {
-        if (!buf || !this.ctx || this.scene !== next || this.loops.has(key)) return;
-        const loop = new Looper(this.ctx, buf, w.bus, w.xf);
+      void this.dongu(name, key.startsWith('menu:'), w.bus, w.xf).then((d) => {
+        if (!d || this.scene !== next || this.loops.has(key)) return;
         // Ortamın ikinci klibi farklı yerden başlar: iki döngünün dikişleri çakışmaz.
-        loop.start(w.fadeIn, key.startsWith('a:') && next.ambient.indexOf(name) > 0 ? buf.duration / 2 : 0);
-        this.loops.set(key, loop);
+        d.loop.start(w.fadeIn, key.startsWith('a:') && next.ambient.indexOf(name) > 0 ? d.sure / 2 : 0);
+        this.loops.set(key, d.loop);
       });
     }
     // Bellek: sahnede ve zar kliplerinde olmayan çözülmüş klipler atılır (geçiş bittikten sonra yeniden yüklenebilir).
     const keep = new Set([...want.keys()].map((k) => k.slice(k.indexOf(':') + 1)));
     for (const name of [...this.buffers.keys()]) if (!keep.has(name) && !name.startsWith('zar-')) this.buffers.delete(name);
+    for (const [name, a] of this.akislar) if (!keep.has(name)) a.bosalt();
   }
 
   /** Efekt klibi çal (yükleme bitince); aynı klip 40 ms içinde ikinci kez çalmaz (çoklu zar aynı anda durunca). */
@@ -313,7 +336,7 @@ export class SoundEngine {
   debug(): { state: string; unlocked: boolean; playing: string[]; buses: string[]; scene: string | null; effects: string[]; prefetched: string[]; activeEffects: string[] } {
     return {
       // Kuyruk 19: dokunuştan önce çözülmeye başlanan klipler de önyüklenmiş sayılır (ham baytları çözüme devredilir).
-      prefetched: [...new Set([...this.raw.keys(), ...this.buffers.keys()])],
+      prefetched: [...new Set([...this.raw.keys(), ...this.buffers.keys(), ...this.akislar.keys()])],
       state: this.ctx?.state ?? 'none', unlocked: this.unlocked, playing: [...this.loops.keys()],
       buses: Object.keys(this.buses), scene: this.scene?.key ?? null, effects: [...this.effects], activeEffects: [...this.active.keys()],
     };
