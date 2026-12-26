@@ -1,4 +1,5 @@
 /** Haritalı savaş: yerleştirme, savaşı başlatma ve yürüme. */
+import { var207 } from './etki207';
 import { itilmez } from './itmeKoruma';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { govde158On } from './govde158Surum';
@@ -937,6 +938,8 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
     const run: Record<string, string> = !spell && kalan100On(state) && highJumpRunning(actor, state) ? { [HIGH_JUMP_RUN]: t } : {};
     return finish(state, [{ type: 'jumped', actorId: actor.id, from, to, gap: 0, cost: highJumpCost(actor, state), running: false, traitTurns: spell ? { [SPELL_JUMP]: t, [HIGH_JUMP]: t } : { [HIGH_JUMP]: t, ...run } }]);
   }
+  // METIN-DUZELT PR F (207 eşya verisi, Kaya Kütlesi): uzun atlama yok (yerinde yüksek zıplama serbest).
+  if (var207(actor, 'uzunAtlamaz')) return fail('Bu zırhla uzun atlama yapılamaz.');
   // Görev A4: tasma: atlayarak da uzaklaşılmaz.
   if (leashBlocks(leashOf(state, actor), to, from)) return fail('Tasma: bağlı olduğu yaratıktan daha uzağa gidemez.');
   // Kuyruk K73f (sürüm 66+): batık ya da yer altındaki atlayanın varışı kendi katmanında denetlenir (65'te denetlenmiyordu).

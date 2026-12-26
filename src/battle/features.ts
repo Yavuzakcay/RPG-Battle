@@ -9,6 +9,8 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
+import { direncsiz207, konsDc207 } from './etki207';
+import { kaplamaOf, kaplamaSonrasi } from './kaplama207';
 import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
 import { vurusParcalari } from './elmasKabuk';
@@ -399,7 +401,7 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: 'Overwhelming Strike', rolls: [], raw: actor.boonScore, applied: adj.amount, type: dmgType ?? '', note: adj.note }] };
   }
   // Kuyruk 19 (SRD Basic Poison, sihirli silah eşyaları): sürülmüş zehir (ilk hasarla biter) ve eşyanın isabet eki.
-  const coat = result.hit && !option.spell ? (actor.effects ?? []).find((e) => e.coated) : undefined;
+  const coat = result.hit && !option.spell ? kaplamaOf(actor, option) : undefined;
   if (coat?.coated) {
     const cd = rollDice(coat.coated.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
     const ca = adjustDamage(cd.total, coat.coated.type, tprof);
@@ -418,7 +420,8 @@ export function weaponAttackEvents(
     const oh = oh0.secim?.length ? { ...oh0, type: pickHitType(oh0.secim, tprof, actor, target, oh0.label, rng) } : oh0;
     if (oh.turdaBir) onceTurns[oh.turdaBir] = turnKey(state);
     const od = rollDice(oh.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
-    const oa = adjustDamage(od.total, oh.type, tprof);
+    // METIN-DUZELT PR F (207+): 10 taşlı Hükümdar Vuruşu seçilen türün direncini yok sayar.
+    const oa = adjustDamage(od.total, oh.type, oh.direncYokSay ? direncsiz207(tprof, oh.type) : tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
   }
   if (brutal && result.hit) bonus = { ...bonus, extras: [...bonus.extras, brutalExtra(target, dmgType ?? '', result.critical, rng, profileOf(target), actor)] };
@@ -439,7 +442,9 @@ export function weaponAttackEvents(
   // KARAR101 (101+, SRD 5.2.1 s. 17 Knocking Out): yakın dövüşle 0 HP'ye düşüren saldıran bayıltmayı seçebilir.
   // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür (aynı saldırıda iki tepki yok).
   const hurtT = reactedTarget(state, target, hr?.events);
-  const fx = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(rawDamage, adjusted.amount, dmgType, bonus.extras)), rng, !!option.weaponId && !!imzaSilahOfKey(option.weaponId)?.bayiltir);
+  const fx0 = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(rawDamage, adjusted.amount, dmgType, bonus.extras)), rng, !!option.weaponId && !!imzaSilahOfKey(option.weaponId)?.bayiltir);
+  // METIN-DUZELT PR F (207 eşya verisi, Odak Yıkan): bu silahın hasarının konsantrasyon kurtarmasında DC artar.
+  const fx = m136.konsDc ? { ...fx0, effects: konsDc207(fx0.effects, m136.konsDc) } : fx0;
   const attackEvent: BattleEvent = {
     type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: option.label, mode,
     reasons: sources.map((s) => s.reason), d20: result.d20.rolls, natural: result.d20.kept, total: result.total,
@@ -472,7 +477,8 @@ export function weaponAttackEvents(
     ...(result.extra ? { bonusDice: result.extra } : {}),
   };
   const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent, ...(dez && !hit ? dez.kacinca : []), ...bumerangThrowEvents(state, actor, base),
-    ...(coat && hit ? [{ type: 'effect_ended' as const, targetId: actor.id, effectId: coat.id, name: coat.name, reason: 'used' as const }] : [])];
+  ];
+  if (coat && hit) before.push(...kaplamaSonrasi(applyEvents(state, before), actor, target.id, option, coat, rng));
   if (giant && hit) before.push(...giant.after(applyEvents(state, before)));
   // Kuyruk K48: Karadul vuruş sonrası (zehir, Stunned, Son Öpücük kullanımı) ve büyüleyenin tarafı saldırınca bakışın bitmesi.
   if (widow && hit) before.push(...widow.after);

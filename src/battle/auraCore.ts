@@ -11,6 +11,7 @@
  *   save bonusu Aura of Protection ile aynı "en güçlüsü" kuralıyla birleşir.
  * Saf; `rng` enjekte.
  */
+import { var207 } from './etki207';
 import { yakindaOn } from './yakindaSurum';
 import { yanilsamaMi } from './yaratik201';
 import motion from '../../data/hareket.json';
@@ -179,7 +180,7 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
     else if (e.kind === 'conditionImmune') out.immune = [...new Set([...out.immune, ...e.conditions])];
-    else if (e.kind === 'noHeal') out.noHeal = true;
+    else if (e.kind === 'noHeal') out.noHeal = !var207(v, 'canTavani');
     else if (e.kind === 'healMult') out.healMult = Math.min(out.healMult, e.mult);
     else if (e.kind === 'resist') out.resist = [...new Set([...out.resist, ...e.types])];
     else if (e.kind === 'saveDis' && e.conditions?.length) out.saveDisVs = [...new Set([...out.saveDisVs, ...e.conditions])];

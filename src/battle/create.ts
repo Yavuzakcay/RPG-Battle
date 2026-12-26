@@ -1,4 +1,5 @@
 /** Karakter formundan ve canavar şablonundan savaşçı oluşturma, savaşı başlatma. */
+import { METIN_DUZELT5_VERSION } from './metinDuzelt5Surum';
 import { kipAlanlari, kipliSaldirilar, nefesKipRevert } from './nefesKip';
 import { BECERI_SRD_VERSION } from './beceriSrdSurum';
 import { YENILENME_VERSION, YENILENME151_VERSION, sifirdanKalkar } from './yenilenmeSurum';
@@ -282,7 +283,8 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   if (!sk.effects.length && !sk.hits.length && !wh.length) return c;
   // Görev BOSS-ESYA-KANCA (113): Hükümdar Vuruşu turda bir ve kaynaşmış taşların türünden seçilir (112 ve altı: her isabet, ilk taş).
   const hits = defaultRuleVersion() >= BOSS_ESYA113_VERSION ? sk.hits.map((h) => ({ ...h, turdaBir: `hukumdar:${h.label}`, ...(h.types.length > 1 ? { secim: h.types } : {}) })) : sk.hits;
-  const all = [...hits.map(({ types: _t, ...h }) => h), ...wh];
+  // METIN-DUZELT PR F (207+): 10 taşta seçilen türün direnci yok sayılır.
+  const all = [...hits.map(({ types: _t, direncYokSay: d, ...h }) => ({ ...h, ...(d && defaultRuleVersion() >= METIN_DUZELT5_VERSION ? { direncYokSay: true as const } : {}) })), ...wh];
   return { ...c, effects: [...(c.effects ?? []), ...sk.effects.map((e) => ({ ...e, sourceId: c.id }) as unknown as ActiveEffect)],
     ...(all.length ? { itemHits: [...(c.itemHits ?? []), ...all] } : {}) };
 }

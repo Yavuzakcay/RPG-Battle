@@ -487,6 +487,7 @@
   }
  ],
  "sablon": {
+  "Bu zırhla uzun atlama yapılamaz.": "You can't make a Long Jump in this armor.",
   "Havada merkez yalnız kural sürümü 64+ savaşta.": "An aerial center needs a battle with rules version 64+.",
   "Yalnız noktadan çıkan küre ve silindir havada merkezlenir.": "Only a sphere or cylinder that starts at a point can be centered in the air.",
   "Bu alan yere bağlı: havada merkezlenemez.": "This area is tied to the ground: it cannot be centered in the air.",

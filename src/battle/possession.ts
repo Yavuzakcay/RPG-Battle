@@ -13,6 +13,7 @@
  * - Protection from Evil and Good: korunan, korunan türlerce ele geçirilemez; zaten ele geçirilmişse SRD'nin "yeni
  *   save"ine avantaj verir, Ghost Possession'da yeni save olmadığı için etkisi yoktur (kendiliğinden bitiş yok).
  */
+import { var207 } from './etki207';
 import { asilBoyut } from './boyutSurum';
 import data from '../../data/ele-gecirme.json';
 import { monsters } from '../data';
@@ -322,7 +323,8 @@ export function wardTeleportEvents(next: BattleState, events: readonly BattleEve
   for (const e of events) {
     if (e.type !== 'teleported') continue;
     const c = next.combatants[e.actorId];
-    if (!c?.creatureType || c.hp <= 0 || !c.pos || c.pos.col !== e.to.col || c.pos.row !== e.to.row) continue;
+    // METIN-DUZELT PR F (207 eşya verisi, Boşluk Kırığı): isteği dışında ışınlanmaz.
+    if (var207(c, 'isinlanmaz') || !c?.creatureType || c.hp <= 0 || !c.pos || c.pos.col !== e.to.col || c.pos.row !== e.to.row) continue;
     const type = c.creatureType;
     const z = (next.map?.zones ?? []).find((w) => w.ward?.kind === 'circle' && w.ward.types.includes(type)
       && (w.ward.reverse ? has(w.hexes, e.from) && !has(w.hexes, e.to) : !has(w.hexes, e.from) && has(w.hexes, e.to)));

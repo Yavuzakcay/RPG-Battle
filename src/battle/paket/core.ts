@@ -3,6 +3,7 @@
  * düğme gruplama ve savaş başı kurulumu (`withPaket`). Ağır bağımlılık yok (oluşturucu `create.ts` buradan içe aktarır).
  * Saf; zar `rng` ile.
  */
+import type { Etki207 } from '../etki207';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { levelIn } from '../classLevel';
 import { gap64 } from '../adjacency';
@@ -287,14 +288,18 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(typeof p.itmeAzaltFt === 'number' ? { pushShorten136: p.itmeAzaltFt } : {}),
       ...(typeof p.kolayZemin === 'string' && p.kolayZemin ? { normalTiles: [...p.kolayZemin] } : {}),
       ...(p.suUstu === true ? { waterWalk: true as const } : {}),
-      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}) } as Partial<ActiveEffect>;
-    case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
+      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}), ...koruma207(p) } as Partial<ActiveEffect>;
+    case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}),
+      // METIN-DUZELT PR F (207 verisi): yaratığın kendi karanlık görüşüne eklenir.
+      ...(typeof p.karanlikEkFt === 'number' ? { darkvision: Math.max(0, c.darkvision) + p.karanlikEkFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
       ...(p.gorunmezGor ? { seeInvisible: true } : {}),
       // YAKINDA-SIFIR (136 verisi): ışık yayma (altıgen; `litHexes`).
       ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
       ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}),
       // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
       ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
+    // METIN-DUZELT PR F (207 verisi): alan büyülerine hedef başına hasar (DC ve saldırı eki savaşçı kurulurken).
+    case 'buyuGucu': return typeof p.alanHasar === 'number' ? { e207: { alanHasar: p.alanHasar } } : null;
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
     case 'beceriBonusu': {
@@ -309,6 +314,13 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
     case 'flurryEk': return state && !p9On(state) ? null : { pkFlurry: flatNum(p.ekVurus, c) };
     default: return null;
   }
+}
+/** Görev METIN-DUZELT PR F (207 verisi): `koruma` ilkelinin "sana işlemez" alanları (`etki207.ts`). */
+const KORUMA207 = ['yanmaz', 'canTavani', 'acInmez', 'sesItmez', 'isinlanmaz', 'uzunAtlamaz'] as const;
+function koruma207(p: Ilkel): Partial<ActiveEffect> {
+  const e: Etki207 = { ...(typeof p.zeminYok === 'string' && p.zeminYok ? { zeminYok: p.zeminYok.split(',').map((x) => x.trim()) } : {}),
+    ...Object.fromEntries(KORUMA207.filter((k) => p[k] === true).map((k) => [k, true])) };
+  return Object.keys(e).length ? { e207: e } : {};
 }
 /** Kuyruk P9: yeni ilkellerin kural sürümü kapısı. */
 export const P9_VERSION = 38;

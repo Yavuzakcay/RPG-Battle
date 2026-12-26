@@ -52,7 +52,7 @@ put('gongar', pasif={"k109": {"forcedImmune": True}})
 put('kongark', pasif={"k109": {"forcedImmune": True}})
 # Kadim (KATALOG-F2-OZELLIKLER)
 put('tutsak-dragon', ekler={"Tail": {"push": {"mode": "push", "ft": 20}, "tur": "itme"},
-    "Continent Roar Breath": {"push": {"mode": "push", "ft": 30}, "tur": "itme"}},
+    "Continent Roar Breath": {"push": {"mode": "push", "ft": 30, "ses": True}, "tur": "itme"}},
     saveEk={"Continent Roar Breath": [{"dice": "8d8", "type": "thunder"}]})
 for h in ['dragon-of-hexonia-a', 'dragon-of-hexonia-b']:
     put(h, ekler={"Shaper Claw": {"effect": fx("Kıta Pençesi", "rounds:1", ac=-3), "tur": "süre"},

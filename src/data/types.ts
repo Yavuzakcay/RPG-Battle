@@ -666,6 +666,8 @@ export interface ZoneSpec {
     collapse: { save: 'dex'; dice: string; type: string; escapeDc: number; rubble: string } };
   rounds?: number;
   difficult?: number;
+  /** Görev METIN-DUZELT PR F (207 eşya verisi, Veba Bulutu): hasarı kendi türünün direncini yok sayar. */
+  direncYokSay?: true;
   ground?: boolean;
   obscured?: 'heavy' | 'light';
   silence?: boolean;
@@ -1052,7 +1054,8 @@ export interface ItemEffects {
  */
 /** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
 export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
-export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string; oyuncuNotu?: string }
+export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string; oyuncuNotu?: string;
+  /** METIN-DUZELT PR F: gücün İngilizce adı ve metni (EN arayüzde; yoksa Türkçesi "yalnız Türkçe" notuyla görünür). */ en?: { ad: string; metin: string } }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
   /** Kaynak katalog ve sıra (`harita/belgeler/KATALOG-1-ENVANTER.md`): S1#1, S2#41, KY#3, ZK#5, GY#7, YT#9, TK#12, BOSS#… */
@@ -1134,6 +1137,8 @@ export interface Item {
   passive?: Record<string, unknown>;
   /** Görev METIN-DUZELT PR D (205+; `src/battle/esya205.ts`): `passive` ve `use` alanlarına eklenenler (204 ve altı okumaz). */
   s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
+  /** Görev METIN-DUZELT PR F (207+; `esya205.ts` `kullanimAt`): `use` alanlarına eklenenler (206 ve altı okumaz). */
+  s207?: { use?: Record<string, unknown> };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1183,13 +1188,14 @@ export interface Item {
 export type ItemUse =
   | { kind: 'heal'; dice: string; action: 'bonus' | 'action'; reachFt: number }
   /** İçilen/uygulanan: kendine ya da 5 ft içindeki dosta süreli etki (iksirler, Antitoxin), geçici HP ya da hasar (Potion of Poison). */
-  | { kind: 'effect'; action: 'bonus' | 'action'; reachFt: number; rounds: number; effect?: Record<string, unknown>; tempHp?: string; damage?: string; damageType?: string; save?: { ability: 'con'; dc: number };
+  | { kind: 'effect'; action: 'bonus' | 'action' | 'free'; reachFt: number; rounds: number; effect?: Record<string, unknown>; tempHp?: string; damage?: string; damageType?: string; save?: { ability: 'con'; dc: number };
     /** Görev SRD-TAMAMLAMA-1 (106+): bütün Exhaustion seviyelerini kaldırır (Potion of Vitality). */
     cureExhaustion?: boolean }
   /** Fırlatılan (Attack eyleminde bir saldırının yerine): DEX save (DC 8 + DEX + PB ya da sabit), hasar, durum, yanma. */
   | { kind: 'throw'; rangeFt: number; save: 'dex' | 'str' | 'con'; dc?: number; damage?: string; damageType?: string; vs?: string[]; grants?: string[]; escapeDc?: number; burning?: string; radiusFt?: number }
   /** Silaha sürülen (Basic Poison): sonraki isabetlere ek hasar. */
-  | { kind: 'coat'; action: 'bonus'; dice: string; damageType: string; rounds: number };
+  | { kind: 'coat'; action: 'bonus'; dice: string; damageType: string; rounds: number;
+    /** 207+: süresi boyunca kalır, ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyen yavaşlar. */ kalici?: true; yavas?: { dc: number; ft: number } };
 
 export type EnvironmentCategory = 'spell' | 'race' | 'class' | 'weapon';
 

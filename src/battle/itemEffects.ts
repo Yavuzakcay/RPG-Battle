@@ -17,6 +17,8 @@ export type ItemHit = { label: string; dice: string; type: string; vs?: string[]
   bound?: string | null;
   /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir hasar türleri (Hükümdar Vuruşu). */
   turdaBir?: string; secim?: string[];
+  /** METIN-DUZELT PR F (207+): türünün direnci yok sayılır (Hükümdar Vuruşu, 10 taş). */
+  direncYokSay?: true;
   /** KANCA-122 (122+): bağlı silahın (yoksa `weaponId`) bütün hasarı bu türde (`create.ts` savaş başında seçeneğe yazar). */
   forceType?: string };
 

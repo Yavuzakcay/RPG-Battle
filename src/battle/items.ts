@@ -75,7 +75,7 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
   }
   if (u.kind === 'coat') {
     events.push({ type: 'effect_added', targetId: actor.id, effect: { id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1,
-      coated: { dice: u.dice, type: u.damageType }, icon: '🧪' } });
+      coated: { dice: u.dice, type: u.damageType, ...(u.kalici ? { kalici: true as const } : {}), ...(u.yavas ? { yavas: u.yavas } : {}) }, icon: '🧪' } });
     return finish(state, events);
   }
   // Görev BOYUT-GERCEK-2 (190+): Potion of Growth / Diminution boyutu gerçekten değiştirir.
@@ -97,11 +97,17 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       events.push({ type: 'effect_tick', targetId: t.id, effectId: `item:${itemId}`, name: it.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: u.damageType ?? '', targetHpAfter: fx.hpAfter, effects: fx.effects });
       if (save?.success) return finish(state, events);
     }
-    if (u.tempHp) events.push({ type: 'temp_hp', targetId: t.id, amount: rollDice(u.tempHp, rollTag(rng, { by: actor.id, kind: 'heal' })).total, label: it.name });
+    // METIN-DUZELT PR F (207+, Taş Deri İksiri): geçici can etkiyle biter; daha büyüğü varken içilirse o kalır (bağ yok).
+    let effect = u.effect as Partial<ActiveEffect> | undefined;
+    if (u.tempHp) {
+      const n = rollDice(u.tempHp, rollTag(rng, { by: actor.id, kind: 'heal' })).total;
+      events.push({ type: 'temp_hp', targetId: t.id, amount: n, label: it.name });
+      if (effect?.e207?.tempSonda && (t.tempHp ?? 0) >= n) { const { tempSonda: _t, ...e207 } = effect.e207; effect = { ...effect, e207 }; }
+    }
     if (srd106On(state)) {
       // SRD 5.2.1 s. 220 (Elixir of Health: "the following conditions end on you"), s. 236 (Potion of Vitality: "removes any
       // Exhaustion levels you have and ends the Poisoned condition").
-      const { cureOnCast, ...rest } = (u.effect ?? {}) as { cureOnCast?: string[] } & Record<string, unknown>;
+      const { cureOnCast, ...rest } = (effect ?? {}) as { cureOnCast?: string[] } & Record<string, unknown>;
       for (const cond of cureOnCast ?? []) {
         if (t.conditions.includes(cond)) events.push({ type: 'condition_changed', targetId: t.id, condition: cond, present: false, reason: it.name });
       }
@@ -111,8 +117,8 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       }
       return finish(state, events);
     }
-    if (u.effect) {
-      events.push(...boylu({ ...(u.effect as Partial<ActiveEffect>), id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 }));
+    if (effect) {
+      events.push(...boylu({ ...effect, id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 }));
     }
     return finish(state, events);
   }

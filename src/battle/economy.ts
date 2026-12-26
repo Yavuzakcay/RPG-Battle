@@ -7,6 +7,7 @@
  * Komut başarılı olursa `action_used` olayı komutun olaylarının ardına eklenir; başarısız
  * komut hiçbir şey harcamaz.
  */
+import { kullanimAt } from './esya205';
 import { bonusHideBlocked } from './yeniImzaCore';
 import { buyucu93On } from './buyucu93Surum';
 import { anyListResource } from './anyList';
@@ -253,7 +254,9 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
     case 'use_item': {
       // Kuyruk 43: iksir (SRD 5.2.1): bonus eylem; verisinde `action` ise eylem.
       const it = items.find((x) => x.id === cmd.itemId);
-      const u = it?.use;
+      const u = it && kullanimAt(it, ruleVersion(state));
+      // METIN-DUZELT PR F (207+, Zümrüt Çay): serbest nesne etkileşimi.
+      if (u && 'action' in u && u.action === 'free') return { ok: true, event: null };
       // Kuyruk 19: fırlatılan eşya (Acid, Alchemist's Fire, Holy Water, Net) Attack eyleminin bir saldırısı yerine.
       if (u?.kind === 'throw') {
         if (e.attacksLeft > 0) return { ok: true, event: { type: 'action_used', actorId: actor.id, kind: 'attack', what: it?.name ?? 'Fırlatma', attacksLeft: e.attacksLeft - 1 } };
