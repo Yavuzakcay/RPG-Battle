@@ -90,6 +90,8 @@ export const selectableKatalogMonsters = (): Monster[] => katalogMonsters.filter
  * ile aynı biçim. `loadMonsters` doldurur; `data/monsterEnv.ts` `monsterEnv`/`fitsMap` SRD tablosunda olmayan kimliği buradan okur.
  */
 export const katalogEnvs = new Map<string, { id: string; ad: string; cr: string; crSayi: number; tema: string; ortam: string[] }>();
+/** Aynı yaratığın yalnız çizimi farklı ikiz kaydı (`data/canavarlar-kadim.json` `dexGizli`): listelerde gösterilmez, kaydı ve eski savaşları çalışır. */
+export const gizliIkizler = new Set<string>();
 /** Görev KESIM-VE-EKLEME D: boss giriş kartı görseli (canavar kimliği → `public/` yolu; ek canavar dosyalarının `giris` alanı), `loadMonsters` doldurur. */
 export const bossGiris = new Map<string, string>();
 /**
@@ -122,6 +124,7 @@ export function loadMonsters(): Promise<Monster[]> {
       type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string>; ebeveyn?: Record<string, unknown> };
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek, ck.default as unknown as Ek];
       for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
+      for (const id of (kd.default as unknown as { dexGizli: string[] }).dexGizli) gizliIkizler.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];
       katalogMonsters.push(...list);

@@ -24,7 +24,7 @@ type Tier = 1 | 2 | 3;
 /** `ilkel`: Görev SILAH-AILELERI İlkel Element Taşı (Sv.3; yalnız aile konağında, Hex'in özel konağına takılmaz). */
 interface Stone { kademe: Tier; tur: string; etki?: Record<string, unknown>; esya?: boolean; ilkel?: boolean }
 interface Special { yuva: number; kademe: Tier; yalnizKademe?: Tier; kalici?: boolean; ruh?: boolean;
-  kademeler?: Array<{ enAz: number; etki: Record<string, unknown> }>; vurus?: Array<{ enAz: number; zar: string; /** 208+ savaşta */ direncYokSay?: boolean }> }
+  kademeler?: Array<{ enAz: number; etki: Record<string, unknown> }>; vurus?: Array<{ enAz: number; zar: string; /** 209+ savaşta */ direncYokSay?: boolean }> }
 const D = data as unknown as { konak: { kademe2Nadirlik: string[]; turler: Record<string, boolean>; cubbeYuvasi: string; cubbeEnAz: Tier; ozel: Record<string, Special>;
   /** Görev SILAH-AILELERI: aile kimliği → `true` (silah yuvası) ya da `"zirh"`. */ aile?: Record<string, true | 'zirh'> }; taslar: Record<string, Stone> };
 const AILE = aileVeri as unknown as { evreler: Array<{ evre: number; yuva: 0 | Tier }>; tasHasari: Record<string, string>; tasTurdaBir: number[];

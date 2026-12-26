@@ -97,12 +97,12 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
       events.push({ type: 'effect_tick', targetId: t.id, effectId: `item:${itemId}`, name: it.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: u.damageType ?? '', targetHpAfter: fx.hpAfter, effects: fx.effects });
       if (save?.success) return finish(state, events);
     }
-    // METIN-DUZELT PR F (208+, Taş Deri İksiri): geçici can etkiyle biter; daha büyüğü varken içilirse o kalır (bağ yok).
+    // METIN-DUZELT PR F (209+, Taş Deri İksiri): geçici can etkiyle biter; daha büyüğü varken içilirse o kalır (bağ yok).
     let effect = u.effect as Partial<ActiveEffect> | undefined;
     if (u.tempHp) {
       const n = rollDice(u.tempHp, rollTag(rng, { by: actor.id, kind: 'heal' })).total;
       events.push({ type: 'temp_hp', targetId: t.id, amount: n, label: it.name });
-      if (effect?.e208?.tempSonda && (t.tempHp ?? 0) >= n) { const { tempSonda: _t, ...e208 } = effect.e208; effect = { ...effect, e208 }; }
+      if (effect?.e209?.tempSonda && (t.tempHp ?? 0) >= n) { const { tempSonda: _t, ...e209 } = effect.e209; effect = { ...effect, e209 }; }
     }
     if (srd106On(state)) {
       // SRD 5.2.1 s. 220 (Elixir of Health: "the following conditions end on you"), s. 236 (Potion of Vitality: "removes any

@@ -36,7 +36,7 @@ import { needSensed } from './battle/imza54';
 import { changeFloorProblem, floorLinkOf } from './battle/floors';
 import { metamagicProblem, TRANSMUTE_TYPES } from './battle/sorcerer';
 import { buyumeyeYerYok, formEndable, overchannelProblem, palmEnding, quiveringOf } from './battle/apex';
-import { boyutEngeli, yuvaKat, yuvaZari } from './battle/paket';
+import { boyutEngeli, yuvaIadeEngeli, yuvaKat, yuvaZari } from './battle/paket';
 import { mountProblem } from './battle/mounted';
 import { dismountOptions } from './ui/dismountOptions';
 import { swallowedOnTop, swallowedStack } from './ui/swallowUi';
@@ -162,6 +162,9 @@ import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
+import { BuyuOzeti, BuyuSekmesi, HedefOncesi, Kap, OgeOzeti, ogeMetni, ortakHak } from './ui/MenuSatirlari';
+import type { KartIstegi } from './ui/bilgi/kart';
+import { alanOzeti, hakliOgeler, nefesHaki, type AlanEylemi } from './ui/menuOge';
 import { EFFECT_SPRITES, FLOAT_ICON, OUTCOME_MS, FLOAT_STAGGER_MS, damageHits, outcomeMarks, spriteFor, statusIcons, defenseIcons, type DamageHit, type OutcomeMark, type StatusIcon } from './ui/damageFloats';
 import { hpFraction, hpModeFor, maskHpText } from './ui/hpVisibility';
 import { SpellComps } from './ui/SpellComps';
@@ -251,6 +254,8 @@ const CizimKatmani = lazy(() => import('./screens/masa/CizimKatmani'));
 const CizimKalemi = lazy(() => import('./screens/masa/CizimKatmani').then((m) => ({ default: m.CizimKalemi })));
 const CizimPaneli = lazy(() => import('./screens/masa/CizimKatmani').then((m) => ({ default: m.CizimPaneli })));
 // Kuyruk MB6: havada inme irtifa seçici (yalnız bu kipte yüklenir).
+// Görev MENU-HASAR-HAK PR 2: ⓘ açıklama kartı (metinler ve kart modeli yalnız bu parçada).
+const BilgiKarti = lazy(() => import('./ui/bilgi/BilgiKarti'));
 const DismountPicker = lazy(() => import('./ui/DismountPicker'));
 // Hareketli harita katmanı (Adım 10c, Görev M): ayrı parça, savaş ekranı açılınca yüklenir.
 const EffectsLayer = sus(() => import('./ui/EffectsLayer'));
@@ -529,6 +534,8 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
   );
 }
 
+/** Görev MENU-HASAR-HAK: menü balonlarının eni (px; özet satırı sığsın). */
+const MENU_W = 366;
 /** Kuyruk 43b: slot seçiminde 0 = Divine Intervention ile slotsuz (`cast_spell.free`). */
 const FREE_SLOT = 0;
 /** Görev MC3: çoklu sınıfın ayrı Pact havuzu (`cast_spell.pact`; yuva seviyesi Pact seviyesi). */
@@ -2240,7 +2247,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       reason: reach.stabilize === 0 ? Y.noDying : undefined,
       act: () => { reset(); setMode('stabilize'); setMenuOpen(false); } }] : []),
     // Kuyruk 43: sarf eşyaları (iksir; bonus eylem, kendine ya da 5 ft içindeki dosta).
-    ...consumablesOf(actor).map((it) => ({ key: `item-${it.id}`, label: N.item(it.name, it.count),
+    ...consumablesOf(actor).map((it) => ({ key: `item-${it.id}`, label: it.name, hak: B.menuOzet.adet(it.count),
       reason: why({ type: 'use_item', actorId, itemId: it.id, targetId: actorId }) ?? undefined,
       act: () => { reset(); setItemPick(it.id); setMode('item'); setMenuOpen(false); } })),
     // Kuyruk 41b: Dikkat dağıt (uyuyan/habersiz grup ya da gizli parti üyesi olan haritalarda: hapishane, sızma).
@@ -2374,6 +2381,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
         ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f)) ? { goster: true } : {}),
+        // CANAVAR-ESYA PR 2: harcanmış yuva yokken yuva geri veren eşyanın düğmesi soluk durur, nedeni yazar.
+        ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && !(f.resource && resourceLeft(actor, f.resource) <= 0) && yuvaIadeEngeli(state, actor, f) ? { goster: true } : {}),
         act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.
           ? (reset(), setPickHexCmd({ make: (h) => ({ type: 'use_feature', actorId, feature: f.key, to: h }) }), setMode('pickHex'), setMenuOpen(false))
@@ -2511,7 +2520,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const keep: Item[] = engelle(actor?.possessing ? mainItems.filter((i) => i.key === 'unpossess' || i.key === 'end')
     : actor && activePossession(actor) ? mainItems.filter((i) => POSS_KEYS.includes(i.key)) : mainItems, engel);
   const featType = new Map((actor?.features ?? []).map((f) => [f.key, f.type] as const));
-  const menu = splitMenu(keep.map((i) => ({ ...i, cost: i.cost ?? costOfKey(i.key, featType.get(i.key)) })));
+  // Görev MENU-HASAR-HAK: hakkı olan güçte kalan / toplam; hakkı bitmiş güç gizlenmez ("Hak kalmadı").
+  const menu = splitMenu((actor && active ? hakliOgeler(state, actor, keep) : keep).map((i) => ({ ...i, cost: i.cost ?? costOfKey(i.key, featType.get(i.key)) })));
   // SADE-5: bağlama özel dikey öğeler (`vert-`, yalnız ilgili durumda var) her zaman var olan "Yere yat"ın önünde (ilk sayfaya sığsın).
   const moveAll: Item[] = [...engelle(moveItems.filter((i) => i.key !== 'back'), engel), ...menu.move.filter((i) => i.key !== 'drop_prone'), ...menu.move.filter((i) => i.key === 'drop_prone')];
   const moveUsable = visible(moveAll);
@@ -2537,13 +2547,19 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return [...pg.shown, ...(pg.more ? [{ key: 'more', label: N.more, act: () => setMenuMore((n) => n + 1) }] : []),
       { key: 'back', label: N.back, act: () => { setMenuPage('top'); setMenuMore(0); } }];
   };
-  const items: Item[] = actor?.possessing ? keep : menuPage === 'move' ? withNav(moveUsable) : menuPage === 'items' ? withNav(visible(menu.items)) : topItems;
+  const items: Item[] = actor?.possessing ? keep : menuPage === 'move' ? withNav(moveUsable) : menuPage === 'items' ? [] : topItems;
   const actorPx = actor?.pos ? px(actor.pos) : null;
   /** Görev DOKUNMA: telefonda sıradaki yaratık sol alttaki bildirimlerin altında kalıyorsa bildirimler haritanın üstüne çıkar. */
   const toastUstte = portrait && !!actorPx && actorPx.y > box.h - BILDIRIM_PAY_PX && actorPx.x < box.w * 0.6;
   const radial = actorPx ? radialLayout(actorPx, items.length, box, tokenR + BUTTON / 2 + 10, BUTTON) : [];
 
   const target = targetId ? state.combatants[targetId] : undefined;
+  // Görev MENU-HASAR-HAK: hedef seçilmeden önce silahların ya da seçilen büyünün özeti (dikey telefonda kapalı çekmecenin üstünde de).
+  const [bilgi, setBilgi] = useState<{ kim: string; istek: KartIstegi } | null>(null);
+  useEffect(() => setBilgi(null), [actorId, bitti]);
+  const bilgiAc = (istek: KartIstegi) => setBilgi({ kim: actorId, istek });
+  const hedefOncesi = (enCok?: number) => (active && actor && !target && !setup && (mode === 'attack' || ((mode === 'spell' || mode === 'effect') && spell))
+    ? <HedefOncesi state={state} actor={actor} buyu={mode === 'attack' ? null : spell} slot={slotFields(slotPick)} secim={choicePick} onAc={bilgiAc} {...(enCok ? { enCok, onDaha: () => setSheet(true) } : {})} /> : null);
   const choices = active && target ? attackChoices(mode === 'spell' ? viewState : state, actorId, target.id)
     .filter((ch) => (mode === 'spell' && spell ? ch.id === `s-${spell.name}` : !isSpellChoice(ch))) : [];
   const modeHint: Record<Mode, string> = {
@@ -3359,6 +3375,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {(modeHint[mode] || setup) && (
             <div className="hud-hint">
               {setup ? B.hint.setup : modeHint[mode]}
+              {hedefOncesi()}
               {/* Görev SAKATLIK-S3-B: Lay On Hands "Sakatlık kaldır" (maliyet kademeden; yalnız tapınaklık ve havuzu yetmeyen pasif, nedeni `title`'da). */}
               {mode === 'feature' && actor && (() => {
                 const f = (actor.features ?? []).find((x) => x.key === featureKey);
@@ -3508,15 +3525,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const tabs = spellGroups(usable.map((e) => ({ ...e, level: e.spell.level })));
             const tabLevel = spellTab !== null && tabs.some((g) => g.level === spellTab) ? spellTab : tabs[0]?.level ?? 0;
             const list = tabs.find((g) => g.level === tabLevel)?.items ?? [];
-            const size = { w: 240, h: Math.min(box.h - 16, 84 + (tabs.length > 1 ? 40 : 0) + Math.min(list.length, 6) * 48) };
+            const size = { w: MENU_W, h: Math.min(box.h - 16, 96 + (tabs.length > 0 ? 48 : 0) + Math.min(list.length, 6) * 56) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
             return (
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w, maxHeight: size.h }}>
-                {tabs.length > 1 && (
+                {tabs.length > 0 && (
                   <div className="menu-tabs" role="tablist" aria-label={N.spell}>
                     {tabs.map((g) => (
                       <button key={g.level} data-seviye={g.level} role="tab" aria-selected={g.level === tabLevel} className={g.level === tabLevel ? 'on' : 'ghost'}
-                        onClick={() => setSpellTab(g.level)}>{g.level === 0 ? N.cantrip : N.spellLevel(g.level)} <small>{g.items.length}</small></button>
+                        onClick={() => setSpellTab(g.level)}><BuyuSekmesi actor={actor} seviye={g.level} /></button>
                     ))}
                   </div>
                 )}
@@ -3530,7 +3547,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   // Görev B1 (kuyruk 14): eğitimsiz zırh / sessizlik: gri, nedeni tek satır; hedef seçimine hiç girilmez.
                   const barred = castBarrierKind(state, actor, sp);
                   return (
-                    <button key={sp.name} data-buyu={sp.id} className={barred ? 'barred' : undefined} disabled={!slot || why !== null || barred !== null} onClick={() => {
+                    <Kap key={sp.name} ad={sp.name} onAc={() => bilgiAc({ tur: 'buyu', spell: sp, neden: barred ? B.spellNote.barred[barred] : !slot ? B.spellNote.noSlot : loc(why), not: sigmayanNote(state, sp) })}>
+                    <button data-buyu={sp.id} className={barred ? 'menu-satir barred' : 'menu-satir'} disabled={!slot || why !== null || barred !== null} onClick={() => {
                       if (barred) return;
                       if (hemenYapilir(state, sp, kind)) run({ type: 'cast_spell', actorId, spellName: sp.name });
                       // Kuyruk 19: Telekinesis iki adımda (hedef, sonra varış altıgeni ya da havaya kaldır).
@@ -3574,8 +3592,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       }
                     }}>
                       <span>{sp.name}{sp.castingTime === 'bonus' && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}<SpellComps spell={sp} compact silenced={barred === 'silence'} /></span>
-                      <small title={loc(why) ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{onceFree(actor, sp) && slot && !why ? `${B.spellNote.onceFree} · ` : ''}{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
+                      <small title={loc(why) ?? sigmayanNote(state, sp) ?? undefined}>{sigmayanNote(state, sp) && !barred ? <>{B.spellNote.gmNote} · </> : null}{barred ? B.spellNote.barred[barred] : <>{!slot ? B.spellNote.noSlot : why ? loc(why) : sp.castingTime === 'reaction' ? B.spellNote.reaction : kind === 'area' ? (freeShapeOf(state, sp) ? B.k65.note(freeShapeOf(state, sp)?.maxHexes ?? 0) : sp.rangeFt > 0 ? B.spellNote.range(sp.rangeFt) : B.spellNote.area(sp.area?.sizeFt ?? 0)) : mechanicsAt(state, sp).offCombat ? B.spellNote.offCombat : kind === 'self' ? B.spellNote.self : kind === 'summon' ? t().summons.spellNote(sp.rangeFt) : B.spellNote.range(sp.rangeFt)}{((lf) => (lf ? ` · ${B.k67.light(lf.bright, lf.dim)}` : ''))(spellLightFt(state, sp))}</>}</small>
+                      <BuyuOzeti state={state} actor={actor} spell={sp} />
                     </button>
+                    </Kap>
                   );
                 })}
                 </div>
@@ -3584,11 +3604,33 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             );
           })()}
 
+          {/* Görev MENU-HASAR-HAK: Eşya alt menüsü (adet, etki, ortalama); dokunuş sayısı halkadaki düğmelerle aynı. */}
+          {active && actor && actorPx && mode === 'idle' && menuOpen && menuPage === 'items' && !optionsOpen && !egitimIzle && (() => {
+            const rows = visible(menu.items);
+            const size = { w: MENU_W, h: Math.min(box.h - 16, 84 + Math.min(rows.length, 6) * 56) };
+            const at = bubbleAt(actorPx, size, box, tokenR + 8);
+            return (
+              <div className="bubble" style={{ left: at.x, top: at.y, width: size.w, maxHeight: size.h }}>
+                <div className="menu-scroll">
+                  {rows.map((it) => (
+                    <Kap key={it.key} ad={it.label} onAc={() => bilgiAc({ tur: 'oge', item: it, neden: loc(it.reason) })}>
+                    <button data-eylem={it.key} className="menu-satir" title={it.tip ?? (actionHint(it.key) || undefined)} disabled={!!it.reason} onClick={() => it.act()}>
+                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && <small className="menu-neden">{loc(it.reason)}</small>}</span>
+                      <OgeOzeti state={state} actor={actor} item={it} />
+                    </button>
+                    </Kap>
+                  ))}
+                </div>
+                <button type="button" data-eylem="back" className="bubble-cancel" onClick={() => { setMenuPage('top'); setMenuMore(0); }}>{N.back}</button>
+              </div>
+            );
+          })()}
+
           {/* SD2: Özel menüsü: gruplar sekme olarak (Dövüş, Şifa ve koruma, Biçim ve slot, Büyü ve çağrılar, Diğer); yalnız yapılabilen öğeler. */}
           {active && actor && actorPx && mode === 'special' && (() => {
             const gid = (specialTab && specialGroups.includes(specialTab as SpecialGroup) ? specialTab : specialGroups[0]) as SpecialGroup | undefined;
             const rows = gid ? visible(menu.special[gid]) : [];
-            const size = { w: 250, h: Math.min(box.h - 16, 84 + (specialGroups.length > 1 ? 40 : 0) + Math.min(rows.length, 6) * 48 + rows.filter((r) => r.reason).length * 36) };
+            const size = { w: MENU_W, h: Math.min(box.h - 16, 84 + (specialGroups.length > 1 ? 40 : 0) + Math.min(rows.length, 6) * 64 + rows.filter((r) => r.reason).length * 18) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
             return (
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w, maxHeight: size.h }}>
@@ -3600,11 +3642,15 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                   </div>
                 )}
                 {rows.length === 0 && <small>{N.noSpecialHere}</small>}
+                {ortakHak(rows) && <small className="menu-ozet">{ortakHak(rows)}</small>}
                 <div className="menu-scroll">
                   {rows.map((it) => (
-                    <button key={it.key} title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}${it.reason ? `: ${loc(it.reason)?.replace(`${it.label}: `, '')}` : ''}`} disabled={!!it.reason} onClick={() => it.act()}>
-                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && <small className="menu-neden">{loc(it.reason)?.replace(`${it.label}: `, '')}</small>}</span>
+                    <Kap key={it.key} ad={it.label} onAc={() => bilgiAc({ tur: 'oge', item: it, neden: loc(it.reason)?.replace(`${it.label}: `, '') })}>
+                    <button className="menu-satir" title={actionHint(it.key) || undefined} aria-label={`${it.label}${it.cost ? ` (${N.fast})` : ''}${it.reason ? `: ${loc(it.reason)?.replace(`${it.label}: `, '')}` : ''}${it.hak ? `, ${B.menuOzet.hakTam(it.hak)}` : ''}${active && actor ? `, ${ogeMetni(state, actor, it).kisa}` : ''}`} disabled={!!it.reason} onClick={() => it.act()}>
+                      <span>{it.label}{it.cost && <i className="cost-badge" title={N.fast}>{N.fastMark}</i>}{it.reason && !it.bitti && <small className="menu-neden">{loc(it.reason)?.replace(`${it.label}: `, '')}</small>}</span>
+                      <OgeOzeti state={state} actor={actor} item={it} haksiz={ortakHak(rows) !== null} />
                     </button>
+                    </Kap>
                   ))}
                 </div>
                 <button type="button" className="bubble-cancel" onClick={reset}>{t().common.cancel}</button>
@@ -4044,14 +4090,17 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               ...(breathOf(actor)?.spec.shapes ?? []).map((sh) => ({ key: `b${sh.shape}`, label: A.breathShape(sh.shape, sh.sizeFt), act: { kind: 'breath', shape: sh.shape } as AreaAct,
                 why: !breathOf(actor)?.spell && (actor.resources[actor.breath?.resource ?? ''] ?? 0) <= 0 ? A.noUses : economyBlock(state, actor, { type: 'breath_weapon', actorId, shape: sh.shape, targetHex: actor.pos as Offset }) })),
             ];
-            const size = { w: 240, h: Math.min(box.h - 16, 12 + list.length * 48) };
+            const size = { w: MENU_W, h: Math.min(box.h - 16, 12 + list.length * 64) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
             return (
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w, maxHeight: size.h }}>
                 {list.map((x) => (
-                  <button key={x.key} disabled={x.why !== null} onClick={() => { setAreaAct(x.act); setAimHex(null); setAimPts([]); setMode('aim'); }}>
+                  <Kap key={x.key} ad={x.label} onAc={() => bilgiAc({ tur: 'alan', act: x.act as AlanEylemi, ad: x.label, neden: loc(x.why) })}>
+                  <button className="menu-satir" disabled={x.why !== null} onClick={() => { setAreaAct(x.act); setAimHex(null); setAimPts([]); setMode('aim'); }}>
                     <span>{x.label}</span><small>{loc(x.why) ?? ''}</small>
+                    <small className="menu-ozet">{[alanOzeti(state, actor, x.act as AlanEylemi), x.act.kind === 'breath' ? nefesHaki(actor) : ''].filter(Boolean).join(' · ')}</small>
                   </button>
+                  </Kap>
                 ))}
               </div>
             );
@@ -4522,6 +4571,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 onDone={(id) => setDiceQueue((q) => q.filter((x) => x.id !== id))} onSkip={() => setDiceQueue([])} />
             </Suspense>
           )}
+          {portrait && !sheetOpen && hedefOncesi(5)}
           </>, ptPeek)}
 {inPt(<>
           {dice.reaction && (
@@ -4587,6 +4637,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
   });
   const cikisSorusu = soru ? <CikisSorusu durum={soru} onCancel={() => setSoru(null)} onGo={() => { setSoru(null); cikis(); }} /> : null;
+  const bilgiKarti = bilgi && actor && !bitti && bilgi.kim === actorId ? <Suspense fallback={null}><BilgiKarti state={state} actor={actor} istek={bilgi.istek} onClose={() => setBilgi(null)} /></Suspense> : null;
   // Görev ODA-1: salt izlemede üst şerit (dokunma kapalı; yalnız çıkış).
   const baglantiDurumu = props.watch?.connection?.() ?? 'bagli';
   const watchBar = props.watch ? (
@@ -4612,7 +4663,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   if (!portrait) {
     return (
       <div className={`mb-screen${props.watch && !watchCtl ? ' watching' : ''}`}>
-        {watchBar}{mesajDugmesi}{egitimKatmani}{cikisSorusu}
+        {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
         {stageNode}
         <p className="portrait-hint">{B.portrait}</p>
       </div>
@@ -4624,7 +4675,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const canCancel = mode !== 'idle' || walkAim || !!moveAim || !!jumpAim;
   return (
     <div className={`mb-screen portrait${props.watch && !watchCtl ? ' watching' : ''}`}>
-      {watchBar}{mesajDugmesi}{egitimKatmani}{cikisSorusu}
+      {watchBar}{mesajDugmesi}{egitimKatmani}{bilgiKarti}{cikisSorusu}
       <div className="pt-top" ref={setPtTop} />
       <div className="pt-map" ref={setPtMap}>{stageNode}</div>
       {!bitti && <div className={`pt-sheet${sheetOpen ? ' open' : ''}`} data-testid="sheet" role="region" aria-label={S.label}

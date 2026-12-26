@@ -39,7 +39,7 @@ describe('YOLDAS-SAVAS: seçim', () => {
     // 46 füzyon hayvan + Füzyon katında görünen 4 yeni yaratık (`isFusionMonster`).
     expect(say('fuzyon')).toHaveLength(50);
     expect(say('tas')).toHaveLength(20);
-    expect(say('dost').sort()).toEqual(['dragon-of-hexonia-a', 'dragon-of-hexonia-b']);
+    expect(say('dost').sort()).toEqual(['dragon-of-hexonia-a']);
     expect(new Set(a.map((x) => x.m.id)).size).toBe(a.length);
   });
   it('güçlü yoldaş uyarısı CR\'nin sahibinin seviyesine oranından', () => {

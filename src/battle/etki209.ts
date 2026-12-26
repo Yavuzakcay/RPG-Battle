@@ -1,11 +1,11 @@
 /**
- * Görev METIN-DUZELT PR F (kural sürümü 208): eşyanın "sana işlemez" güçleri. Süren etkide `e208`; yalnız 208+ eşya verisinden gelir
- * (paket `koruma`, iksirde `use.effect`), bu yüzden 207 ve altı savaşta hiçbiri yoktur. Reducer işlemeyen olayı burada süzer
- * (`olay208`), komut sonu aynı süzgeçle onu günlükten de çıkarır (`esyaOlay208.ts`). Yaprak modül, saf.
+ * Görev METIN-DUZELT PR F (kural sürümü 209): eşyanın "sana işlemez" güçleri. Süren etkide `e209`; yalnız 209+ eşya verisinden gelir
+ * (paket `koruma`, iksirde `use.effect`), bu yüzden 208 ve altı savaşta hiçbiri yoktur. Reducer işlemeyen olayı burada süzer
+ * (`olay209`), komut sonu aynı süzgeçle onu günlükten de çıkarır (`esyaOlay209.ts`). Yaprak modül, saf.
  */
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect } from './types';
 
-export interface Etki208 {
+export interface Etki209 {
   /** Bu yüzeyler ve büyü alanları (yüzey türü ya da büyü kimliği) seni yavaşlatmaz, kaydırmaz, tutmaz. `ice` harita buzunu da kapsar. */
   zeminYok?: string[];
   /** Burning'e bağışık. */
@@ -30,12 +30,12 @@ export interface Etki208 {
   tekSaldiri?: true;
 }
 
-export const var208 = (c: Pick<Combatant, 'effects'> | undefined, k: Exclude<keyof Etki208, 'zeminYok' | 'alanHasar'>): boolean => !!c?.effects?.some((e) => e.e208?.[k]);
+export const var209 = (c: Pick<Combatant, 'effects'> | undefined, k: Exclude<keyof Etki209, 'zeminYok' | 'alanHasar'>): boolean => !!c?.effects?.some((e) => e.e209?.[k]);
 /** Bu yüzey (tür ya da büyü kimliği) yaratığa işlemez. */
-export const zeminYok208 = (c: Pick<Combatant, 'effects'>, ...ad: Array<string | undefined>): boolean =>
-  !!c.effects?.some((e) => e.e208?.zeminYok?.some((x) => ad.includes(x)));
+export const zeminYok209 = (c: Pick<Combatant, 'effects'>, ...ad: Array<string | undefined>): boolean =>
+  !!c.effects?.some((e) => e.e209?.zeminYok?.some((x) => ad.includes(x)));
 /** Alan büyüsünün hasarına eklenen (en büyüğü). */
-export const alanHasar208 = (c: Pick<Combatant, 'effects'> | undefined): number => Math.max(0, ...(c?.effects ?? []).map((e) => e.e208?.alanHasar ?? 0));
+export const alanHasar209 = (c: Pick<Combatant, 'effects'> | undefined): number => Math.max(0, ...(c?.effects ?? []).map((e) => e.e209?.alanHasar ?? 0));
 
 /** Burning: söndürülebilen yanma ya da DEX kurtarmalı süren ateş (SRD Burning'in karşılığı). */
 const yanma = (e: ActiveEffect): boolean => !!e.ongoing && (!!e.ongoing.extinguish || (e.ongoing.type === 'fire' && e.ongoing.save === 'dex'));
@@ -44,17 +44,17 @@ const KABUK = new Set(['id', 'name', 'sourceId', 'icon', 'until', 'untilSourceTu
 const bos = (e: ActiveEffect): boolean => Object.entries(e).every(([k, v]) => v === undefined || (k === 'k109' ? Object.keys(v as object).length === 0 : KABUK.has(k)));
 
 /** Etkinin bu yaratığa işleyen kısmı; hiç işlemiyorsa null, bütünü işliyorsa kendisi. */
-function etki208(t: Combatant, e: ActiveEffect): ActiveEffect | null {
+function etki209(t: Combatant, e: ActiveEffect): ActiveEffect | null {
   if (e.sourceId === t.id) return e;
-  if (yanma(e) && var208(t, 'yanmaz')) return null;
+  if (yanma(e) && var209(t, 'yanmaz')) return null;
   let out = e;
-  if ((e.noHeal || e.k109?.sealed) && var208(t, 'canTavani')) {
+  if ((e.noHeal || e.k109?.sealed) && var209(t, 'canTavani')) {
     const { noHeal: _n, k109, ...rest } = out;
     const { sealed: _s, ...k } = k109 ?? {};
     out = { ...rest, ...(Object.keys(k).length ? { k109: k } : {}) } as ActiveEffect;
   }
   // Aşındırma: süren AC düşüşü. Slow (hız kesen büyü) ve tek saldırılık açıklar (Sundering Blow) aşındırma değildir.
-  if ((e.ac ?? 0) < 0 && !e.slowed && !e.concentration && !e.consumeOnAttacked && var208(t, 'acInmez')) {
+  if ((e.ac ?? 0) < 0 && !e.slowed && !e.concentration && !e.consumeOnAttacked && var209(t, 'acInmez')) {
     const { ac: _a, ...rest } = out;
     out = rest as ActiveEffect;
   }
@@ -62,12 +62,12 @@ function etki208(t: Combatant, e: ActiveEffect): ActiveEffect | null {
 }
 
 /** Olayın yaratığa işleyen hâli; hiç işlemiyorsa null. */
-export function olay208(state: BattleState, ev: BattleEvent): BattleEvent | null {
-  if (ev.type === 'max_hp_drained') return var208(state.combatants[ev.targetId], 'canTavani') ? null : ev;
+export function olay209(state: BattleState, ev: BattleEvent): BattleEvent | null {
+  if (ev.type === 'max_hp_drained') return var209(state.combatants[ev.targetId], 'canTavani') ? null : ev;
   if (ev.type !== 'effect_added') return ev;
   const t = state.combatants[ev.targetId];
-  if (!t?.effects?.some((e) => e.e208)) return ev;
-  const e = etki208(t, ev.effect);
+  if (!t?.effects?.some((e) => e.e209)) return ev;
+  const e = etki209(t, ev.effect);
   return e === ev.effect ? ev : e && { ...ev, effect: e };
 }
 
@@ -75,16 +75,16 @@ export function olay208(state: BattleState, ev: BattleEvent): BattleEvent | null
  * Reducer sonu: geçici canı süresine bağlı etki (Taş Deri İksiri) bittiyse kalan geçici can da gider; araya daha büyük bir geçici can
  * girdiyse bağ kopar. Böyle etki yokken durum aynen döner.
  */
-export function gecici208(prev: BattleState, next: BattleState): BattleState {
+export function gecici209(prev: BattleState, next: BattleState): BattleState {
   if (prev.combatants === next.combatants) return next;
   let out = next;
   for (const [id, c] of Object.entries(next.combatants)) {
     const p = prev.combatants[id];
-    if (!p || p === c || !var208(p, 'tempSonda')) continue;
-    if (!var208(c, 'tempSonda')) {
+    if (!p || p === c || !var209(p, 'tempSonda')) continue;
+    if (!var209(c, 'tempSonda')) {
       if ((c.tempHp ?? 0) > 0) out = { ...out, combatants: { ...out.combatants, [id]: { ...c, tempHp: 0 } } };
     } else if ((c.tempHp ?? 0) > (p.tempHp ?? 0)) {
-      const effects = c.effects!.map((e) => { if (!e.e208?.tempSonda) return e; const { tempSonda: _t, ...e208 } = e.e208; return { ...e, e208 }; });
+      const effects = c.effects!.map((e) => { if (!e.e209?.tempSonda) return e; const { tempSonda: _t, ...e209 } = e.e209; return { ...e, e209 }; });
       out = { ...out, combatants: { ...out.combatants, [id]: { ...c, effects } } };
     }
   }
@@ -92,9 +92,9 @@ export function gecici208(prev: BattleState, next: BattleState): BattleState {
 }
 
 /** Hasar profili, bu türün direnci sayılmadan (bağışıklık kalır). */
-export const direncsiz208 = <P extends { resistances: string[] }>(p: P, tur: string | undefined): P =>
+export const direncsiz209 = <P extends { resistances: string[] }>(p: P, tur: string | undefined): P =>
   (tur && p.resistances.includes(tur) ? { ...p, resistances: p.resistances.filter((x) => x !== tur) } : p);
 
 /** Hasarın konsantrasyon kurtarması daha yüksek DC ile (zar aynı). */
-export const konsDc208 = (fx: DamageEffect[], ek: number): DamageEffect[] =>
+export const konsDc209 = (fx: DamageEffect[], ek: number): DamageEffect[] =>
   fx.map((e) => (e.kind === 'concentration' ? { ...e, dc: e.dc + ek, success: e.total >= e.dc + ek } : e));

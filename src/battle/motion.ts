@@ -9,7 +9,7 @@
  *   çarpılan yaratık da yarıda kalan altıgen kadar 1d6 (en çok 3d6) alır (ayrı zar).
  * Saf; `rng` enjekte.
  */
-import { var208 } from './etki208';
+import { var209 } from './etki209';
 import { lowGravityFt } from './katalog110';
 import { ftToHex } from '../rules/hexScale';
 import { katalog109On } from './katalog109Surum';
@@ -105,7 +105,7 @@ export interface ForcedOptions {
   side?: 1 | -1;
   /** Çarpma hasarını kapat (çağıran özellik kendi hasarını veriyorsa). */
   noCollision?: boolean;
-  /** METIN-DUZELT PR F: ses dalgası (gürültü hasarı veren gücün itmesi): `sesItmez` olan kımıldamaz (208 eşya verisi). */
+  /** METIN-DUZELT PR F: ses dalgası (gürültü hasarı veren gücün itmesi): `sesItmez` olan kımıldamaz (209 eşya verisi). */
   ses?: boolean;
 }
 
@@ -182,7 +182,7 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
   const held = state.combatants[targetId];
   // Görev KATALOG-GUC-TAM (109+): zorla harekete bağışık (Gongar, Kongark, Kıta Ölçeği; `k109.forcedImmune`).
   if (held && katalog109On(state) && held.effects?.some((e) => e.k109?.forcedImmune)) return [];
-  if (o.ses && by !== targetId && var208(held, 'sesItmez')) return [];
+  if (o.ses && by !== targetId && var209(held, 'sesItmez')) return [];
   if (held && (held.altitudeFt ?? 0) < 0 && !isAirborne(held) && ruleVersion(state) >= 50) return [];
   const res = pushResist(state, targetId, by, rng);
   if (res) return res;

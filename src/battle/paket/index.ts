@@ -88,6 +88,7 @@ import { paket155On } from '../paket155Surum';
 import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
+import { harcanmisYuva, yuvaIadeOn } from '../yuvaIadeSurum';
 import { cmpCode } from '../../rules/order';
 import { uzak166 } from '../mesafe166';
 
@@ -366,7 +367,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const ts = targetsOf(state, c);
       if (typeof ts === 'string') return ts;
       for (const t of ts) {
-        if (p.tur === 'gecicCan') { const n0 = amount(p.miktar, a, rng); /* 208 `tavan`: birikir. */ const n = typeof p.tavan === 'number' ? Math.min(p.tavan, (t.tempHp ?? 0) + n0) : n0; if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
+        if (p.tur === 'gecicCan') { const n0 = amount(p.miktar, a, rng); /* 209 `tavan`: birikir. */ const n = typeof p.tavan === 'number' ? Math.min(p.tavan, (t.tempHp ?? 0) + n0) : n0; if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
         if (p.tur === 'iyilestirme') {
           if (t.life === 'dead') continue;
           // YAKINDA-SIFIR Tur 4: sen hariç; yalnız yaralı ve en az 1 canı olan.
@@ -517,8 +518,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         }
         if (typeof p.buyuDc === 'number') body.spellDc136 = p.buyuDc;
         if (typeof p.buyuSaldiri === 'number') body.spellAtk136 = p.buyuSaldiri;
-        // METIN-DUZELT PR F (208 verisi): sahibinin ilk büyüsünden sonra biter (`esyaOlay208.ts`).
-        if (p.ilkBuyu === true) body.e208 = { ilkBuyu: true };
+        // METIN-DUZELT PR F (209 verisi): sahibinin ilk büyüsünden sonra biter (`esyaOlay209.ts`).
+        if (p.ilkBuyu === true) body.e209 = { ilkBuyu: true };
         if (p.konsantrasyonAvantaji === true) body.concAdv = true;
         if (Array.isArray(p.durumAvantaji)) body.saveAdvAgainst = p.durumAvantaji;
         if (typeof p.inisiyatif === 'number') body.init136 = p.inisiyatif;
@@ -736,6 +737,11 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const low = paket155On(state) && p.dusukSeviye === true && c.slotLevel !== undefined ? c.slotLevel - 1 : Infinity;
       const cap = Math.min(flatNum(val(p, 'enCokSeviye'), a), a.spellSlots.length, low);
       if (cap < 1) return 'Büyü yuvası yok.';
+      // CANAVAR-ESYA PR 2 (208+): eşya yalnız harcanmış yuvayı geri verir (en yüksek uygun seviye).
+      if (yuvaIadeEsya(state, c.feat)) {
+        const level = harcanmisYuva(a, cap);
+        return level ? [{ type: 'slot_created', actorId: a.id, level }] : YUVA_DOLU(cap);
+      }
       return [{ type: 'slot_created', actorId: a.id, level: cap }];
     }
     // P7: kaynak geri kazanma (üst sınır: verilen ya da savaş başındaki değer).
@@ -811,8 +817,8 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       const tgt = p.hedefe === true ? (c.hit ?? (c.targetId ? state.combatants[c.targetId] : undefined)) : undefined;
       const sure = val<number | string>(p, 'sure') ?? 'hedefTurSonu';
       const until = sure === 'hedefTurSonu' ? { untilOwnTurnEnd: true, until: state.round + 1 } : sure === 'hedefTurBasi' ? { untilOwnTurnStart: true, until: state.round + 1 } : untilOf(state, p);
-      // METIN-DUZELT PR F (208 verisi) `herkes`: hedefe yapılan ilk saldırı, kim yaparsa yapsın, avantajlı.
-      if (p.herkes === true) return tgt ? [{ type: 'effect_added', targetId: tgt.id, effect: { id, name, sourceId: a.id, icon: '✦', attackedAdv: true, e208: { tekSaldiri: true }, ...until } as ActiveEffect }] : [];
+      // METIN-DUZELT PR F (209 verisi) `herkes`: hedefe yapılan ilk saldırı, kim yaparsa yapsın, avantajlı.
+      if (p.herkes === true) return tgt ? [{ type: 'effect_added', targetId: tgt.id, effect: { id, name, sourceId: a.id, icon: '✦', attackedAdv: true, e209: { tekSaldiri: true }, ...until } as ActiveEffect }] : [];
       const next = { ...(p.zar !== undefined ? { dice: formul(p.zar, a), type } : {}), ...(p.saldiri ? { attack: p.saldiri as string } : {}), ...(tgt ? { targetId: tgt.id } : {}), ...(p.avantaj === true ? { adv: true } : {}) };
       return [{ type: 'effect_added', targetId: a.id, effect: { id, name, sourceId: a.id, icon: '✦', p136Next: next,
         ...(p.bonus !== undefined ? { attackBonus136: flatNum(p.bonus, a) } : {}), ...until } as ActiveEffect }];
@@ -1020,6 +1026,18 @@ export function boyutEngeli(state: BattleState, actor: Combatant, f: UsableFeatu
   return `${f.name}: burada büyüyecek yer yok.`;
 }
 
+/** CANAVAR-ESYA PR 2 (208+): yuva kuralı yalnız eşyalarda (alt sınıf özellikleri eskisi gibi). */
+const yuvaIadeEsya = (state: BattleState, feat: PaketOzellik): boolean => yuvaIadeOn(state) && feat.key.startsWith('esya:');
+const YUVA_DOLU = (cap: number): string => `Geri kazanılacak harcanmış büyü yuvan yok (en çok ${cap}. seviye).`;
+/** Eşyanın bu gücü yalnız yuva geri veriyor ve harcanmış uygun yuva yoksa nedeni (düğme soluk durur, hak harcanmaz); yoksa null. */
+export function yuvaIadeEngeli(state: BattleState, actor: Combatant, f: UsableFeature): string | null {
+  if (!yuvaIadeOn(state) || f.effect.kind !== 'paket') return null;
+  const d = pickDugme(actor, f);
+  if (!d?.prims.length || !yuvaIadeEsya(state, d.feat) || !d.prims.every((x) => x.p.tur === 'yuvaGeriKazan')) return null;
+  const cap = Math.max(...d.prims.map((x) => Math.min(flatNum(val(x.p, 'enCokSeviye'), actor), 9)));
+  return harcanmisYuva(actor, cap) ? null : YUVA_DOLU(cap);
+}
+
 export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId?: string, to?: Offset): string | null {
   // Kuyruk P12 (sürüm 43+): rastgele büyü listesi ve vertigo düğmeleri.
   if (isP12Feature(f.key)) return p12Problem(state, actor, f, targetId, to);
@@ -1030,7 +1048,7 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
   if (pay && !canPay(actor, pay.p)) return `${f.name}: kullanım kalmadı.`;
   if (d.prims.some((x) => x.p.turdaBir && usedThisTurn(state, actor, d.feat.key, x.i))) return `${f.name}: bu tur kullanıldı.`;
   if (d.prims.every((x) => !kosulOk(state, actor, x.p, targetId ? state.combatants[targetId] : undefined))) return `${f.name}: koşul sağlanmıyor.`;
-  const dar = boyutEngeli(state, actor, f);
+  const dar = boyutEngeli(state, actor, f) ?? yuvaIadeEngeli(state, actor, f);
   if (dar) return dar;
   const need = dugmeNeeds(d);
   if (need.target && !targetId) return 'Bir hedef seç.';
@@ -1108,6 +1126,8 @@ function autoEvents(state: BattleState, actorId: string, tetik: string, rng: Rng
       if (!askReactionSafe(rng, a, { attacker: hit ?? a, label: ro.name, total: 0, ac: 0, damage: 0 }, ro)) return;
       pre.push(reactionUsed(a, ro, 'ally', hit?.id));
     }
+    // CANAVAR-ESYA PR 2 (208+): geri verecek yuva yoksa sorulmaz, yük harcanmaz.
+    if (p.tur === 'yuvaGeriKazan' && yuvaIadeEsya(cur, feat) && !harcanmisYuva(a, flatNum(val(p, 'enCokSeviye'), a))) return;
     // Görev TEMIZLIK-DND (137+): tepkiyle sorulmamış, yük harcayan güç sahibine sorulur.
     if (!pre.length && !bagli && !powerOk(cur, a, feat, p, i, costOf(a, p), tetik, rng, hit?.id)) return;
     const base = pre.length ? applyEvents(cur, pre) : cur;

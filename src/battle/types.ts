@@ -92,8 +92,8 @@ export interface ActiveEffect {
   auras?: import('./auraCore').AuraSpec[];
   /** Görev KATALOG-GUC-TAM (sürüm 109): katalog güçlerinin alanları (`katalog109.ts`). */
   k109?: import('./katalog109Types').K109Fx;
-  /** Görev METIN-DUZELT PR F (208+ eşya verisi): eşyanın "sana işlemez" güçleri ve küçük parçaları (`etki208.ts`). */
-  e208?: import('./etki208').Etki208;
+  /** Görev METIN-DUZELT PR F (209+ eşya verisi): eşyanın "sana işlemez" güçleri ve küçük parçaları (`etki209.ts`). */
+  e209?: import('./etki209').Etki209;
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -196,7 +196,7 @@ export interface ActiveEffect {
   strFloor?: number;
   /** Kuyruk 19 (Basic Poison): silah isabetlerine ek hasar (süre ya da ilk hasara dek). */
   coated?: { dice: string; type: string;
-    /** METIN-DUZELT PR F (208+, `kaplama208.ts`): süresi boyunca kalır; ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyeni yavaşlatır. */ kalici?: true; silah?: string; yavas?: { dc: number; ft: number } };
+    /** METIN-DUZELT PR F (209+, `kaplama209.ts`): süresi boyunca kalır; ilk isabet eden silaha bağlanır; CON kurtarmasını geçemeyeni yavaşlatır. */ kalici?: true; silah?: string; yavas?: { dc: number; ft: number } };
   /** Kuyruk 19 (11–20): bu savaşçının turu bitince biter (Superior Hunter's Defense: "geçerli turun sonuna dek"). */
   turnEndOf?: string;
   /** Kuyruk 19 (11–20): en az yarım siper (Smite of Protection). */
@@ -1114,9 +1114,9 @@ export interface Combatant {
   hi112?: true;
   /**
    * Görev YOLDAS-SAVAS: karakterin yoldaşı (`rules/yoldas.ts`; `no` kayıttaki numara, sahibi `ownerId`). `kaynak`: kayıtlı kalan haklar
-   * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için).
+   * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için). `ayaktaTutmaz`: yalnız Akın koşar: karakterlerin hepsi düşünce savaş biter (kurulumda yazılır; yoksa yoldaş tarafını tutar).
    */
-  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number };
+  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number; ayaktaTutmaz?: true };
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
   /** Görev BECERI-SRD (144+): `skills` tablosunda olup yetkin olunmayan beceriler (alt soy beceri eki); Reliable Talent ve kontrole
@@ -1132,7 +1132,7 @@ export interface Combatant {
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
-    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (208+) */ direncYokSay?: true }>;
+    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (209+) */ direncYokSay?: true }>;
   itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
   buyuluSilahlar?: string[];
@@ -1347,6 +1347,8 @@ export interface Combatant {
   /** Tırmanma kontrolü bonusu (STR veya DEX modifier'ının yükseği). */
   climbMod: number;
   spellSlots: number[];
+  /** Görev CANAVAR-ESYA PR 2 (208+): dolu hâldeki yuva sayıları (karakterin tablosu); eşyanın yuva geri vermesi buna bakar. */
+  yuvaTam?: number[];
   /**
    * Görev MC3 (kural sürümü 105; SRD 5.2.1 s. 26 Pact Magic): çoklu sınıfta ayrı Pact havuzu (Warlock'un yanında Spellcasting
    * sınıfı varken). `cast_spell.pact` bu havuzdan harcar; olay `slot_spent.pact`. Tek sınıfta yok.

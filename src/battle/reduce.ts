@@ -2,7 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
-import { gecici208, olay208, var208 } from './etki208';
+import { gecici209, olay209, var209 } from './etki209';
 import { SUZULME_ID } from './suzulmeCore';
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
@@ -339,8 +339,8 @@ function consumeSingles(state: BattleState, event: BattleEvent): BattleState {
   if (event.type === 'attack_resolved' && next.combatants[event.targetId]?.effects?.some((e) => e.consumeOnAttacked && e.sourceId !== event.actorId)) {
     next = dropEffects(next, event.targetId, (e) => !!e.consumeOnAttacked && e.sourceId !== event.actorId);
   }
-  // Görev METIN-DUZELT PR F (208 verisi, Işık İşareti): hedefe yapılan ilk saldırıda biter.
-  if (event.type === 'attack_resolved' && var208(next.combatants[event.targetId], 'tekSaldiri')) next = dropEffects(next, event.targetId, (e) => !!e.e208?.tekSaldiri);
+  // Görev METIN-DUZELT PR F (209 verisi, Işık İşareti): hedefe yapılan ilk saldırıda biter.
+  if (event.type === 'attack_resolved' && var209(next.combatants[event.targetId], 'tekSaldiri')) next = dropEffects(next, event.targetId, (e) => !!e.e209?.tekSaldiri);
   for (const x of dice ?? []) {
     // Kuyruk P11: başarısız ilham zarı Bard'a döner.
     if (x.refund) {
@@ -533,8 +533,8 @@ const esitlenmis = new WeakSet<BattleState>();
  * yazılmaz: Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlar (20 düzey derlemeyi 400 sn uzatıyordu).
  */
 function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
-  // Görev METIN-DUZELT PR F (208 eşya verisi): işlemeyen etki (Burning, en yüksek can düşüşü, aşındırma) duruma girmez.
-  const event = olay208(state0, event0);
+  // Görev METIN-DUZELT PR F (209 eşya verisi): işlemeyen etki (Burning, en yüksek can düşüşü, aşındırma) duruma girmez.
+  const event = olay209(state0, event0);
   if (!event) return state0;
   const state = esnekBirak(state0, event);
   const esitle = !(yalin(event) && esitlenmis.has(state));
@@ -558,7 +558,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
     s = syncRiders(s, state);
     s = syncAuthority(s);
     s = syncSwallowed(s, state);
-    s = gecici208(state, s);
+    s = gecici209(state, s);
   }
   const next = esnekEsitle(state, s);
   esitlenmis.add(next);
@@ -1170,7 +1170,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const c = next.combatants[event.targetId];
       if (!c) throw new Error(`Savaşçı bulunamadı: ${event.targetId}`);
       let conditions = c.conditions;
-      if (event.addCondition && !conditions.includes(event.addCondition) && !(event.addCondition === 'Burning' && var208(c, 'yanmaz'))) conditions = [...conditions, event.addCondition];
+      if (event.addCondition && !conditions.includes(event.addCondition) && !(event.addCondition === 'Burning' && var209(c, 'yanmaz'))) conditions = [...conditions, event.addCondition];
       if (event.removeCondition) conditions = conditions.filter((x) => x !== event.removeCondition);
       // Kuyruk K72 (sürüm 60+): çöken kat döşemesi.
       if (event.katCokuk?.length && next.map) next = { ...next, map: { ...next.map, katCokuk: [...new Set([...(next.map.katCokuk ?? []), ...event.katCokuk])] } };

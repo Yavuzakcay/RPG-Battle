@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR F (kural sürümü 208): raporda kalan küçük eşya güçleri (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu).
- * Her güç 207'de eskisi gibi, 208'de kartındaki gibi.
+ * Görev METIN-DUZELT PR F (kural sürümü 209): raporda kalan küçük eşya güçleri (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu).
+ * Her güç 208'de eskisi gibi, 209'de kartındaki gibi.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import type { CharacterSheet } from '../rules/stats';

@@ -1,7 +1,7 @@
 /**
  * Görev CANAVAR-ESYA PR 1: canavarların taşıdığı 21 eşya (`data/items-katalog.json`, ref OZGUN#801–821). Etkiler yalnız var olan
  * alanlarla (`bonus`, `onHit`, `passive`, `spells`, `paket.s136`); kartta yazan her etki burada gerçek motorda denenir.
- * Barding ve Marksman's Eyepatch `gizli`: Dungeondex'te var, oyuncu seçemez, ödül olmaz.
+ * Barding `gizli`: Dungeondex'te var, oyuncu seçemez, ödül olmaz (Marksman's Eyepatch PR 2'de açıldı).
  */
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
@@ -22,7 +22,7 @@ import type { Ilkel } from './paket/bag';
 import type { AttackOption, BattleEvent, BattleState, Combatant, Command } from './types';
 
 const KAT = (katalog as unknown as { esyalar: Item[] }).esyalar.filter((x) => /^OZGUN#8\d\d$/.test(x.katalog!.ref));
-const GIZLI = ['barding', 'marksmans-eyepatch'];
+const GIZLI = ['barding'];
 const byId = (id: string) => KAT.find((x) => x.id === id)!;
 
 const sheet = (itemNames: string[], weapons: string[], extra: Partial<CharacterSheet> = {}) => ({ ...blankCharacter('p1').sheet, name: 'Kahraman', classId: 'fighter', level: 5,
@@ -73,7 +73,7 @@ describe('CANAVAR-ESYA PR 1: kayıtlar', () => {
     }
   });
 
-  it('Barding ve Marksman\'s Eyepatch gizli: ödül havuzunda yok; kalan 19 eşya havuzda', () => {
+  it('Barding gizli: ödül havuzunda yok; kalan 20 eşya havuzda', () => {
     expect(KAT.filter((x) => x.gizli).map((x) => x.id).sort()).toEqual(GIZLI);
     const havuz = new Set(odulHavuzu().map((x) => x.id));
     for (const x of KAT) expect(havuz.has(x.id), x.id).toBe(!x.gizli);
@@ -169,6 +169,16 @@ describe('CANAVAR-ESYA PR 1: giyilenler', () => {
     expect(adv("Captain's Tricorn").sort()).toEqual(['intimidation', 'persuasion']);
     expect(adv('Antler Crown')).toEqual(['nature']);
     expect(adv('Bone Fiend Mask')).toEqual(['intimidation']);
+    expect(adv("Marksman's Eyepatch")).toEqual(['perception']);
+  });
+
+  it("Marksman's Eyepatch: turda bir menzilli silah isabetinde silahın türünde +1d4, yakın dövüşte yok", () => {
+    const s = set(arena(["Marksman's Eyepatch"], ['Longsword', 'Longbow'], {}, [], { level: 5 }), 'B', { pos: { col: 9, row: 3 } });
+    const bir = attack(s, 'longbow', true);
+    expect((bir.res.extra ?? []).map((x) => [x.type, x.raw])).toEqual([['piercing', 3]]);
+    const iki = attack(set(bir.state, 'A', { economy: s.combatants.A!.economy }), 'longbow', true);
+    expect(iki.res.extra ?? []).toEqual([]);
+    expect(attack(set(s, 'B', { pos: { col: 5, row: 3 } }), 'longsword').res.extra ?? []).toEqual([]);
   });
 
   it('Horned Helm ve Lich Crown: dirençler; Lich Crown ve Floating Grimoire büyü bonusu', () => {

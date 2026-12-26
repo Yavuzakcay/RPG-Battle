@@ -15,12 +15,12 @@ export function yoldaslariBaslat(state: BattleState): BattleState {
   if (!liste.length) return state;
   const combatants = { ...state.combatants };
   for (const c of liste) {
-    const { no, kaynak: k = {} } = c.yoldas!;
+    const { no, kaynak: k = {}, ayaktaTutmaz } = c.yoldas!;
     const dolu = Object.fromEntries(Object.entries(haklar(c)).filter(([, n]) => n > 0));
     combatants[c.id] = { ...c,
       resources: Object.fromEntries(Object.entries(c.resources).map(([id, n]) => [id, Math.min(n, k[id] ?? n)])),
       rechargeUsed: [...new Set([...c.rechargeUsed, ...c.attacks.flatMap((a, i) => (a.recharge === 7 && k[gunluk(a.name)] === 0 ? [i] : []))])],
-      yoldas: { no, tam: c.maxHp, ...(Object.keys(dolu).length ? { dolu } : {}) } };
+      yoldas: { no, ...(ayaktaTutmaz ? { ayaktaTutmaz } : {}), tam: c.maxHp, ...(Object.keys(dolu).length ? { dolu } : {}) } };
   }
   return { ...state, combatants };
 }

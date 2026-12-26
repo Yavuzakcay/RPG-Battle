@@ -415,6 +415,22 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
           </ul>
         </section>
       ))}
+      {/* Görev CANAVAR-ESYA: üstünde taşıdığı eşyalar (ikon + ad, eşya sayfasına bağlantı). */}
+      {e.tasinan && (
+        <section className="dex-sec">
+          <h3>{L.tasinan}</h3>
+          <ol className="dex-evrim" data-testid="dex-tasinan">
+            {e.tasinan.map((v) => (
+              <li key={v.id}>
+                <button type="button" onClick={() => props.onLink({ cat: 'esya', id: v.id, label: v.name })}>
+                  <img src={`${BASE}${v.img}`} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <strong>{v.name}</strong><small>{v.nadirlik}</small>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {e.evrim && (
         <section className="dex-sec">
           <h3>{L.evrim}</h3>

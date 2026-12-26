@@ -27,11 +27,14 @@ afterEach(() => { setLang('tr'); vi.unstubAllGlobals(); });
 
 describe('YOLDAS-SAVAS arayüz', () => {
   it('kart: kat özetinde sayı ve savaşa giden yoldaş; yaralı yoldaşı olan dinlenmiş karakter dinlenebilir', () => {
-    expect(liste(CH)).toContain(`<summary>${t().yoldas.fold(0, null)}</summary>`);
+    const ozet = (c: SavedCharacter) => /<summary>((?:(?!<\/summary>).)*yoldas-ozet.*?)<\/summary>/.exec(liste(c))![1]!;
+    expect(ozet(CH)).toContain(t().yoldas.fold(0, null));
+    expect(ozet(CH)).not.toContain('<img');
     const c = yoldasEkle(CH, 'wolf', 'Boz');
-    expect(liste(c)).toContain(`<summary>${t().yoldas.fold(1, 'Boz')}</summary>`);
+    expect(ozet(c)).toContain(t().yoldas.fold(1, 'Boz'));
+    expect(ozet(c)).toContain('monsters/');
     expect(liste(yoldasEkle(CH, 'gamlet'))).toContain('savaşa: Gammatiny');
-    expect(liste(yoldasSec(c, null))).toContain(`<summary>${t().yoldas.fold(1, null)}</summary>`);
+    expect(ozet(yoldasSec(c, null))).toContain(t().yoldas.fold(1, null));
     const dinlen = 'class="rest-fold';
     expect(liste(c)).not.toContain(dinlen);
     expect(liste(yoldasDurumYaz(c, 'y1', { hp: 3 }))).toContain(dinlen);
@@ -43,7 +46,8 @@ describe('YOLDAS-SAVAS arayüz', () => {
       expect(m).toContain(`${Y.turler.hayvan} 90`);
       expect(m).toContain(`${Y.turler.fuzyon} 50`);
       expect(m).toContain(`${Y.turler.tas} 20`);
-      expect(m).toContain(`${Y.turler.dost} 2`);
+      expect(m).toContain(`${Y.turler.dost} 1`);
+      expect(m).toContain(`${Y.turler.hepsi} 161`);
       expect(m).toContain(Y.can(4, 11));
       expect(m).toContain(Y.bitkinlik(1));
       expect(m).toContain('Force Bulwark');
@@ -72,6 +76,12 @@ describe('YOLDAS-SAVAS arayüz', () => {
     expect(zayif).toContain('data-testid="yoldas-ekle"');
     expect(zayif).not.toContain('data-testid="yoldas-uyari"');
     expect(guclu).toContain('data-testid="yoldas-uyari"');
+    // Parti satırında karakterin yanında: jeton ve ad, yoksa "+ Yoldaş".
+    const dugme = (m: string) => /<button[^>]*data-testid="yoldas-dugme".*?<\/button>/.exec(m)![0];
+    expect(dugme(zayif)).toContain('Wolf');
+    expect(dugme(zayif)).toContain('monsters/');
+    expect(dugme(guclu)).toContain('⚠');
+    expect(dugme(gm(uye(CH)))).toContain(`+ ${t().yoldas.tek}`);
     const engel = (m: string) => /<small class="error">([^<]*)<\/small>/.exec(m)?.[1] ?? '';
     expect(engel(guclu)).toBe(engel(zayif));
   });

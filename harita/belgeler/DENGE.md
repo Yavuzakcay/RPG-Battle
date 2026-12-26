@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: METIN-DUZELT PR F (2026-12-26, kural sürümü 208) — Hex ve Tarvok biraz güçlü, 25 eşya değişti; ölçülmedi
+## Not: METIN-DUZELT PR F (2026-12-26, kural sürümü 209) — Hex ve Tarvok biraz güçlü, 25 eşya değişti; ölçülmedi
 
 **Ne değişti:** 28 eşya gücünün kartında yazıp savaşta eksik kalan küçük parçası işler oldu. Kâğıt bosslar aynı eşyaları takıyor.
 

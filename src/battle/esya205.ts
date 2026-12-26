@@ -10,10 +10,10 @@ import { METIN_DUZELT5_VERSION } from './metinDuzelt5Surum';
 export const pasifAt = (it: Pick<Item, 'passive' | 's205'>, surum: number): Item['passive'] =>
   (surum >= METIN_DUZELT4_VERSION && it.s205?.passive ? { ...it.passive, ...it.s205.passive } : it.passive);
 
-/** Tüketilebilirin savaş kural sürümündeki kullanımı (`s208`: METIN-DUZELT PR F). */
-export const kullanimAt = (it: Pick<Item, 'use' | 's205' | 's208'>, surum: number): Item['use'] => {
+/** Tüketilebilirin savaş kural sürümündeki kullanımı (`s209`: METIN-DUZELT PR F). */
+export const kullanimAt = (it: Pick<Item, 'use' | 's205' | 's209'>, surum: number): Item['use'] => {
   let u = it.use;
   if (u && it.s205?.use && surum >= METIN_DUZELT4_VERSION) u = { ...u, ...it.s205.use } as Item['use'];
-  if (u && it.s208?.use && surum >= METIN_DUZELT5_VERSION) u = { ...u, ...it.s208.use } as Item['use'];
+  if (u && it.s209?.use && surum >= METIN_DUZELT5_VERSION) u = { ...u, ...it.s209.use } as Item['use'];
   return u;
 };

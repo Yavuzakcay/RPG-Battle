@@ -1,7 +1,7 @@
 /**
- * Görev METIN-DUZELT PR F (kural sürümü 208; Buzul Kaplama Yağı): süresi boyunca silahta kalan kaplama. Kaplama ilk isabet eden silaha
+ * Görev METIN-DUZELT PR F (kural sürümü 209; Buzul Kaplama Yağı): süresi boyunca silahta kalan kaplama. Kaplama ilk isabet eden silaha
  * bağlanır (o andan sonra yalnız o silahla işler); isabet eden hedef CON kurtarmasını geçemezse senin sonraki turuna dek yavaşlar, su
- * altıgenindeyse altıgeni donar. `kalici` taşımayan kaplama (Basic Poison; 207 ve altı) eskisi gibi ilk isabette biter. Saf.
+ * altıgenindeyse altıgeni donar. `kalici` taşımayan kaplama (Basic Poison; 208 ve altı) eskisi gibi ilk isabette biter. Saf.
  */
 import type { Rng } from '../rules/dice';
 import { ayak169 } from './govde169';

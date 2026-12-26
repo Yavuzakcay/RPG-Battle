@@ -9,8 +9,8 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
-import { direncsiz208, konsDc208 } from './etki208';
-import { kaplamaOf, kaplamaSonrasi } from './kaplama208';
+import { direncsiz209, konsDc209 } from './etki209';
+import { kaplamaOf, kaplamaSonrasi } from './kaplama209';
 import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
 import { vurusParcalari } from './elmasKabuk';
@@ -420,8 +420,8 @@ export function weaponAttackEvents(
     const oh = oh0.secim?.length ? { ...oh0, type: pickHitType(oh0.secim, tprof, actor, target, oh0.label, rng) } : oh0;
     if (oh.turdaBir) onceTurns[oh.turdaBir] = turnKey(state);
     const od = rollDice(oh.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
-    // METIN-DUZELT PR F (208+): 10 taşlı Hükümdar Vuruşu seçilen türün direncini yok sayar.
-    const oa = adjustDamage(od.total, oh.type, oh.direncYokSay ? direncsiz208(tprof, oh.type) : tprof);
+    // METIN-DUZELT PR F (209+): 10 taşlı Hükümdar Vuruşu seçilen türün direncini yok sayar.
+    const oa = adjustDamage(od.total, oh.type, oh.direncYokSay ? direncsiz209(tprof, oh.type) : tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: oh.label, rolls: od.rolls, raw: od.total, applied: oa.amount, type: oh.type, note: oa.note }] };
   }
   if (brutal && result.hit) bonus = { ...bonus, extras: [...bonus.extras, brutalExtra(target, dmgType ?? '', result.critical, rng, profileOf(target), actor)] };
@@ -443,8 +443,8 @@ export function weaponAttackEvents(
   // Görev BOSS-ESYA-KANCA (113+): isabet tepkisi harcandıysa hasar tepkisi onu görür (aynı saldırıda iki tepki yok).
   const hurtT = reactedTarget(state, target, hr?.events);
   const fx0 = knockOutFx(state, actor, target, !option.ranged, damageEffects(hurtT, total, dmgType ?? '', result.critical, rng, target.sakatlikOn ? dominantType([{ amount: adjusted.amount, type: dmgType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, vurusParcalari(rawDamage, adjusted.amount, dmgType, bonus.extras)), rng, !!option.weaponId && !!imzaSilahOfKey(option.weaponId)?.bayiltir);
-  // METIN-DUZELT PR F (208 eşya verisi, Odak Yıkan): bu silahın hasarının konsantrasyon kurtarmasında DC artar.
-  const fx = m136.konsDc ? { ...fx0, effects: konsDc208(fx0.effects, m136.konsDc) } : fx0;
+  // METIN-DUZELT PR F (209 eşya verisi, Odak Yıkan): bu silahın hasarının konsantrasyon kurtarmasında DC artar.
+  const fx = m136.konsDc ? { ...fx0, effects: konsDc209(fx0.effects, m136.konsDc) } : fx0;
   const attackEvent: BattleEvent = {
     type: 'attack_resolved', actorId: actor.id, targetId: target.id, label: option.label, mode,
     reasons: sources.map((s) => s.reason), d20: result.d20.rolls, natural: result.d20.kept, total: result.total,

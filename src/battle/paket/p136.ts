@@ -260,10 +260,10 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
     if (e.type === 'healed' && e.amount > 0) {
       if (ids.has(e.actorId)) out.push({ ownerId: e.actorId, tetik: 'iyilestirince', otherId: e.targetId });
       if (ids.has(e.targetId)) out.push({ ownerId: e.targetId, tetik: 'iyilesince', otherId: e.actorId });
-      // METIN-DUZELT PR F (208 verisi): dostu büyüyle iyileştirdin.
+      // METIN-DUZELT PR F (209 verisi): dostu büyüyle iyileştirdin.
       if (spellCmd && ids.has(e.actorId) && e.actorId !== e.targetId && sideOf(e.actorId) === sideOf(e.targetId)) out.push({ ownerId: e.actorId, tetik: 'destekVerince', otherId: e.targetId, kaynak: 'buyu' });
     }
-    // METIN-DUZELT PR F (208 verisi): dosta Bardic Inspiration verdin.
+    // METIN-DUZELT PR F (209 verisi): dosta Bardic Inspiration verdin.
     if (e.type === 'effect_added' && e.effect.inspire && ids.has(e.effect.sourceId) && e.effect.sourceId !== e.targetId && sideOf(e.effect.sourceId) === sideOf(e.targetId)) out.push({ ownerId: e.effect.sourceId, tetik: 'destekVerince', otherId: e.targetId });
     // Düşmana durum verdin (süren etki ya da durum değişimi).
     if (e.type === 'condition_changed' && e.present && e.sourceId && ids.has(e.sourceId) && sideOf(e.targetId) !== sideOf(e.sourceId)) out.push({ ownerId: e.sourceId, tetik: 'durumVerince', otherId: e.targetId });
@@ -278,7 +278,7 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
       const t = next.combatants[e.targetId];
       // Yakın dövüş: silahta `melee`, canavar saldırısında 5 ft bitişiklik (haritasız savaşta her saldırı).
       const close = e.melee === true || (!!a && !!t && (!next.map || !a.pos || !t.pos || adjacentFt(gap64(next, a, t), next)));
-      // METIN-DUZELT PR F (208 verisi): yakından ya da uzaktan vuruldun.
+      // METIN-DUZELT PR F (209 verisi): yakından ya da uzaktan vuruldun.
       if (e.hit) out.push({ ownerId: e.targetId, tetik: 'vuruldum', otherId: e.actorId, hasarTuru: e.damageType });
       if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}) });
       // 5 ft dışından (menzilli silah ya da büyü saldırısı) ıskalandın.

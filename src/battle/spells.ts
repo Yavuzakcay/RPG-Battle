@@ -1,5 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
-import { alanHasar208 } from './etki208';
+import { alanHasar209 } from './etki209';
 import { konsantreEngeli } from './yaratik201';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri201';
 import { dirilisYeri } from './dirilis';
@@ -366,8 +366,8 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   // Görev B94 (sürüm 94+): Cutting Words hasar zarından düşer (bir kez, alandaki bütün hedeflere; iki parçalıda ilk parça).
   const cwd = m.damage || split ? cuttingWordsDamage(applyEvents(state, events), actor, damage0.total, reached.map((x) => x.c), spell.name, rng) : { events: [], total: damage0.total };
   events.push(...cwd.events);
-  // METIN-DUZELT PR F (208 eşya verisi, Kızıl Bedel): alan büyüsünün hasarına hedef başına ek.
-  const damage = { ...damage0, total: cwd.total + (damage0.total > 0 ? alanHasar208(actor) : 0) };
+  // METIN-DUZELT PR F (209 eşya verisi, Kızıl Bedel): alan büyüsünün hasarına hedef başına ek.
+  const damage = { ...damage0, total: cwd.total + (damage0.total > 0 ? alanHasar209(actor) : 0) };
   // Yayılım (Spirit Guardians): yapılınca içindekilere girer; yaratık turda bir kez save yapar.
   const aura = m.lingering === 'aura' ? { aura: { casterId: actor.id, turn: turnKey(state) } } : {};
   let current = applyEvents(state, events);
