@@ -38,7 +38,7 @@ export function yoldasCagriEvents(state: BattleState, id: string): BattleEvent[]
 /** Sigma'nın zafer gücü kimden: savaştaki ejderhadan (214 ve altı), 215'ten beri düdüğü taşıyan ayaktaki ya da baygın sahipten. */
 function onaran(state: BattleState): { c: Combatant; evre: number; ad: string } | undefined {
   const l = dudukOn(state)
-    ? state.order.flatMap((id) => { const c = state.combatants[id]!; if (!c.duduk || c.life === 'dead') return []; const { evre } = tasinanEvre('sigma', c.duduk); return evre >= 0 ? [{ c, evre, ad: hatGucu('sigma') }] : []; })
+    ? state.order.flatMap((id) => { const c = state.combatants[id]; if (!c?.duduk || c.life === 'dead') return []; const { evre } = tasinanEvre('sigma', c.duduk); return evre >= 0 ? [{ c, evre, ad: hatGucu('sigma') }] : []; })
     : gucluYoldaslar(state, 'sigma');
   return [...l].sort((a, b) => b.evre - a.evre)[0];
 }
