@@ -15,7 +15,8 @@ import type { SavedCharacter } from '../rules/builder';
 import { demoCharacters } from '../screens/fixtures';
 import { partyAt } from '../sim/balance';
 import { akinBaslat, akinOturumu, yalnizYuzer } from './akinBattle';
-import { durakGorevi, gorevKurulumu, gorevSonucu } from './akinGorev';
+import { durakGorevi, gorevKurulumu } from './akinGorev';
+import { gorevHali, gorevKaldi, gorevSecenekleri, gorevSonucu } from './gorevDurumu';
 import { akinKomut, savasSonu } from './akinKosu';
 import type { AkinKayit } from './akinSave';
 
@@ -79,6 +80,29 @@ describe('görev sonucu', () => {
     const yenik = bitmis(s0, 'enemies', (x) => { for (const c of Object.values(x.combatants)) if (c.side === 'party') { c.hp = 0; c.life = 'dead'; } });
     expect(gorevSonucu(yenik)).toBeUndefined();
     expect(savasSonu(k, yenik, seededRng(2)).state.result).toBe('lost');
+  });
+});
+
+describe('görevin ekrandaki hâli', () => {
+  it('ada göre: dayanma sürer ve biter; taşınacak eşya kırılınca "artık yapılamaz"; biten savaşta sonuç; parti düşerse yapılmadı', () => {
+    const [a, i] = gorevli('col-vaha', 'dayan');
+    const s = savas(duraktaki(basla(a), i));
+    expect(s.goals!.ad!.tr).toBe('Suyun başını 6 tur tut');
+    expect(gorevSecenekleri(s).flat().map((g) => g.kind)).toEqual(['survive']);
+    expect([gorevHali(s), gorevHali({ ...s, round: 7 }), gorevHali(bitmis(s, 'party'))]).toEqual(['suruyor', 'tamam', 'tamam']);
+    expect(gorevHali(bitmis(s, 'enemies', (x) => { for (const c of Object.values(x.combatants)) if (c.side === 'party') c.hp = 0; }))).toBe('yapilmadi');
+    const [b, n] = gorevli('col-sutun-harabesi', 'sandik');
+    const x = savas(duraktaki(basla(b), n));
+    // "Düşmanı yen" seçeneği görevden sayılmaz.
+    expect(gorevSecenekleri(x).flat().map((g) => g.kind)).toEqual(['retrieve']);
+    expect([gorevHali(x), gorevHali({ ...x, map: { ...x.map!, objects: [] } })]).toEqual(['suruyor', 'kacti']);
+  });
+  it('görevi kaybeden ayaktaki parti: bozgun sayılmaz; adı olmayan hedefte (Game Master savaşı) eski hâl', () => {
+    const [a, i] = masumlu()[0]!;
+    const son = bitmis(savas(duraktaki(basla(a), i)), 'enemies', (s) => { for (const c of Object.values(s.combatants)) if (c.civilian) c.hp = 0; });
+    expect([gorevKaldi(son), gorevHali(son)]).toEqual([true, 'basarisiz']);
+    const { ad: _ad, ...adsiz } = son.goals!;
+    expect(gorevKaldi({ ...son, goals: adsiz })).toBe(false);
   });
 });
 

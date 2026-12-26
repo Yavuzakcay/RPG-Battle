@@ -9,6 +9,7 @@ import { createMapBattle } from '../src/app/setup';
 import { combatantFromMonster } from '../src/battle';
 import { getMonster, katalogMonsters, loadClassData, loadMonsters, monsters } from '../src/data';
 import * as i18n from '../src/i18n';
+import tablo from '../data/akinlar.json';
 import { AKINLAR, oynananSavaslar, toplamXp, yenilmezMi, type AkinSavasi, type AkinTanimi, type TabloZorluk } from '../src/journey/akinTablo';
 import { yalnizYuzer } from '../src/app/akinBattle';
 import { getMap, setVarsayilanIzgara, type MapOneri } from '../src/map/maps';
@@ -40,17 +41,8 @@ const BIYOMLAR: Record<string, { ad: string; haritalar: string[] }> = {
 const BANTLAR = ['1–4', '5–8', '9–12', '13–16', '17–20'];
 const ZORLUKLAR: Array<[Zorluk, string]> = [['kolay', 'Kolay'], ['normal', 'Normal'], ['zor', 'Zor'], ['kabus', 'Kâbus']];
 const zAd = (z: Zorluk) => ZORLUKLAR.find(([k]) => k === z)?.[1] ?? z;
-const TEMA: Record<string, string> = {
-  anka: 'Anka ve ateş', asalak: 'Asalaklar', asker: 'Askerler', av: 'Boynuzlu Avcı ve sürüsü', avci: 'Pusucular', barbar: 'Barbarlar ve devler',
-  bitki: 'Bitkiler', bocek: 'Dev haşereler', bukrek: 'Bükrekler ve solucanlar', buyucu: 'Büyücüler', cadi: 'Cadılar', camur: 'Çamurlar',
-  canavar: 'Yaban canavarları', cuggul: 'Cuggullar', 'deniz-canavari': 'Deniz canavarları', 'deniz-halki': 'Deniz halkı', dev: 'Devler',
-  'dev-canavar': 'Dev canavarlar', dinozor: 'Dinozorlar', ejderha: 'Ejderha ve soyu', elemental: 'Elementaller', fare: 'Fareler', fuzyon: 'Füzyon hayvanları',
-  gnoll: 'Gnoll sürüsü', goblin: 'Goblinoidler', golem: 'Golemler', golge: 'Gölgeler', hayalet: 'Hayaletler', haydut: 'Haydutlar', hayvan: 'Hayvanlar',
-  iblis: 'İblisler', kabus: 'Kâbus', kanatli: 'Kanatlılar', korkuluk: 'Korkuluklar', korsan: 'Korsanlar', kraken: 'Kraken', kult: 'Tarikat', kurt: 'Kurtlar',
-  lanetli: 'Lanetliler', likantrop: 'Likantroplar', melek: 'Melekler', mora: 'Mora ve bölüğü', muhur: 'Mühür ruhları', naga: 'Nagalar', olusuz: 'Ölüsüzler',
-  orumcek: 'Örümcekler', peri: 'Periler', sapkin: 'Sapkınlar', sfenks: 'Sfenksler', solucan: 'Solucanlar', surungen: 'Sürüngenler', taklit: 'Taklitçiler',
-  tas: 'Taş ejderhası hattı', 'tas-laneti': 'Taşa çevirenler', vampir: 'Vampirler', yagma: 'Yağma (canlı eşyalar)',
-};
+/** Tema adları tabloda (ekran da oradan okur). */
+const TEMA = Object.fromEntries(Object.entries(tablo.temalar).map(([id, ad]) => [id, ad.tr]));
 /** Kullanıcının verdiği yerler; özgün final bossu burada yoksa tabloda "öneri" yazılır. */
 const KARAR: Record<string, string[]> = {
   orman: ['horned-huntsman', 'walking-grove', 'bone-keeper', 'yar-i-kadim', 'deltawyrm'],

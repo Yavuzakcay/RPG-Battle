@@ -16,11 +16,12 @@ import { deneme } from '../journey/kosu';
 import type { JourneyCommand, JourneyRoute, JourneyState, JourneyStop } from '../journey/types';
 import { GM_CONTEXT, dispatch, type Session } from '../ui/session';
 import { AKIN_UYE } from './akinKayit';
-import { durakGorevi, gorevKurulumu, gorevSonucu } from './akinGorev';
+import { durakGorevi, gorevKurulumu } from './akinGorev';
 import { akinOdulleri, tekKullanimlik } from './akinOdul';
 import { kadroHayvani } from './kadro';
 import { malekDusmanlari, malekRotasi } from './malekKosusu';
 import { durakDusmanlari, durakPartisi, uyeDurumlari } from './durakSavasi';
+import { gorevSonucu } from './gorevDurumu';
 import { hazirUygun } from './hazirKarsilasma';
 import { createMapBattle } from './setup';
 

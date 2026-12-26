@@ -72,6 +72,14 @@ export const TR_EXTRA = {
     failKind: { rounds: 'Tur sınırı', civilians: 'Masum sayısı', object: 'Nesne kaybı', down: 'Korunan düşer', alarm: 'Alarm + tur' },
     log: (st: string, text: string) => `Hedef ${st}: ${text}.`,
     result: 'Hedef sonuçları',
+    // Görev AKIN-20: adı olan savaş görevi (Akın): şerit, sonuç ve ödüle etkisi.
+    mission: {
+      title: 'Görev', or: 'ya da', round: (n: number, all: number) => `Tur ${n}/${all}`, civilians: (n: number, all: number) => `Masumlar ${n}/${all}`,
+      missed: 'Artık yapılamaz; düşmanları yenersen savaş yine kazanılır.',
+      done: 'Görev tamamlandı:', notDone: 'Görev tamamlanmadı:', failed: 'Görev başarısız:',
+      reward: { tamam: 'Ödül seçeneklerine bir eşya daha eklenir.', yapilmadi: 'Savaşın ödülü duruyor, görevin ek eşyası yok.', basarisiz: 'Bu savaşın ödülü yok; parti ayakta, akın sürüyor.' } as Record<string, string>,
+      headFailed: 'Görev başarısız, parti ayakta.',
+    },
     gm: {
       summary: 'Hedefler', none: 'Hedef yok: eski kural (bütün düşmanları yen).', add: 'Hedef ekle', addFail: 'Başarısızlık ekle', remove: 'Kaldır',
       mode: 'Birleşim', hexes: 'Altıgenler (sütun,satır; ör. 15,3 16,3)', object: 'Nesne', rounds: 'Tur', needed: 'Gereken',
@@ -146,7 +154,14 @@ export const TR_EXTRA = {
     noMine: 'Aktif karakterin yok: hazır partiyle oynarsın.', level: 'Seviye', count: (n: number, max: number) => `${n}/${max}`,
     difficulty: 'Zorluk', length: 'Uzunluk', battles: (n: number) => `${n} savaş`,
     where: 'Nerede?', biome: { karisik: 'Karışık', orman: 'Orman', buzul: 'Buzul', dag: 'Dağ', bataklik: 'Bataklık', col: 'Çöl', yeralti: 'Yeraltı', volkan: 'Volkan', kale: 'Kale', sehir: 'Şehir', deniz: 'Deniz', yerlesim: 'Yerleşimler', malek: 'Malek Koşusu' } as Record<string, string>,
-    mixedNote: 'Haritalar ve düşmanlar her bölgeden.', biomeNote: (n: number, final: string) => `${n} savaş. Boss savaşının yeri: ${final}.`,
+    mixedNote: 'Haritalar ve düşmanlar her bölgeden.', 
+    // AKIN-20: seviye bandı ve dört akın kartı.
+    band: 'Seviye bandı', bandParty: 'partin', pickRun: 'Akını seç', finalLabel: 'Final', missions: 'Görevler', mission: (n: number, ad: string) => `${n}. savaş: ${ad}`, noMission: 'Görev yok',
+    deadly: 'Neredeyse yenilmez',
+    under: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en az ${a}. seviyeye göre gelir, çok zorlanırsın.`,
+    over: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en çok ${b}. seviyeye göre gelir, kolay geçer.`,
+    missionNext: (ad: string) => `Görev: ${ad}`, missionNote: 'Tamamlarsan ödül seçeneklerine bir eşya daha eklenir. Yapamasan da düşmanları yenmek savaşı kazandırır; görev başarısız olursa bu savaşın ödülü yok, akın sürer.',
+    passed: (n: number) => `${n}. savaş geçildi`, resultPassed: (n: number, all: number) => `${n}/${all} savaş geçildi`, missionState: { tamam: 'tamamlandı', yapilmadi: 'tamamlanmadı', basarisiz: 'başarısız' } as Record<string, string>,
     rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
     itemRule: (enAz: number, uzun: number) => `Koşu bitince kazandığın eşyalardan biri karakterinde kalır; yenilirsen bunun için en az ${enAz} savaş kazanmış olmalısın.${uzun ? ` ${uzun} savaşı bitiren bir eşya daha seçer.` : ''}`,
     best: (derece: string) => `En iyi: ${derece}`, attempt: (n: number) => `${n}. deneme`, noBest: 'Henüz oynanmadı', bestTitle: 'En iyi dereceler (bu cihazda)',
