@@ -15,6 +15,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **#293'ün eşyaları:** silah ve zırhları (Khopesh, Kanabo, Samurai Armor…) aynı kuralla kuşanılır, tablo testindedir; Barding binek zırhıdır, karakter kuşanmaz. Samurai Armor'ın oyuncu notu "Oyunda Half Plate Armor kuralları geçerlidir." (kullanıcı kararı).
 - **Sürü parçacığı** (`swarmView.ts` `moteKindOf`): yaratık kimliği ortak kapıdan (`formMonsterId`) okunur, kâğıt bossun tabanını da görür; bugün sürü tabanlı kâğıt boss yok, görünüm aynı.
 - **AC'si düşen eski karakter örnekleri** (Fighter 9, DEX 14): Plate Armor + Shadowknight Half Plate 20 → 18, Plate Armor + Armor, +1 + Plate of Endurance 20 → 19, Chain Mail + Shield + iki büyülü kalkan 21 → 20; hepsinde birden çok zırhın ya da kalkanın değeri toplanıyordu.
+## DERLEME-HIZI: derleme 8 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Neden:** `src/battle/reduce.ts` `applyEventCore` 20 çağrıyı iç içe yazıyordu. Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlıyor: en içteki çağrı 8.388.610 kez ziyaret ediliyordu, 422 sn'lik paketlemenin 400 sn'si bu tek satırdı.
+- **Düzeltme:** zincir aynı sırayla alt alta 18 adım oldu; oyun davranışı aynı. Yeni eşitleme ayrı satır olarak eklenir, iç içe yazılmaz.
+- **Öbür zincirler değişmedi:** ikinci en derin zincir (`create.ts`, 9 düzey) ve öbür bütün çağrılar toplam 1 sn'nin altında.
+- **Rollup ayarı değişmedi**, ağaç ayıklama açık; ana parça aynı boyda.
+- **Süre iş özetinde:** `yayin.yml` "Derleme" adımının süresini özete yazar; sınır yok, uzaması işi düşürmez.
 
 ## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
 
