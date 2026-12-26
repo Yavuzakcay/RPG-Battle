@@ -9,7 +9,7 @@
 | Kategori | Kayıt | Var | Genel | Yedek | Kaynak (eşlemede) |
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
-| Eşya | 1109 | 1095 | 0 | 14 | ikon 1095, yedek 14 |
+| Eşya | 1109 | 1109 | 0 | 0 | ikon 1109 |
 | Canavar | 531 | 531 | 0 | 0 | jeton 531 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2411** | **2200** | **15** | **196** | |
+| **Toplam** | **2411** | **2214** | **15** | **182** | |
 
-Dungeondex denetimi: Dungeondex'in 2220 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 131 satır.
+Dungeondex denetimi: Dungeondex'in 2220 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 117 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -1101,7 +1101,20 @@ Eşyanın hiçbir görseli yok: `src/ui/icons.tsx` yalnız ana menünün 10 SVG 
 | `esya/wayfarer-staff-l5.webp` |  | 1 |
 | `esya/wayfarer-staff-l6.webp` |  | 1 |
 | `esya/wayfarer-staff-l7.webp` |  | 1 |
-| `yedek:esya-silah` | ⚔ | 14 |
+| `esya/flying-sword-l1.webp` |  | 1 |
+| `esya/flying-sword-l2.webp` |  | 1 |
+| `esya/flying-sword-l3.webp` |  | 1 |
+| `esya/flying-sword-l4.webp` |  | 1 |
+| `esya/flying-sword-l5.webp` |  | 1 |
+| `esya/flying-sword-l6.webp` |  | 1 |
+| `esya/flying-sword-l7.webp` |  | 1 |
+| `esya/katana-l1.webp` |  | 1 |
+| `esya/katana-l2.webp` |  | 1 |
+| `esya/katana-l3.webp` |  | 1 |
+| `esya/katana-l4.webp` |  | 1 |
+| `esya/katana-l5.webp` |  | 1 |
+| `esya/katana-l6.webp` |  | 1 |
+| `esya/katana-l7.webp` |  | 1 |
 | `esya/knight-shield-l1.webp` |  | 1 |
 | `esya/knight-shield-l2.webp` |  | 1 |
 | `esya/knight-shield-l3.webp` |  | 1 |

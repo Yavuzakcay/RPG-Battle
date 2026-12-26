@@ -16,9 +16,11 @@ type Eser = { ikon: string; ad: string; metin: string };
 function Satir({ k0, px, kucuk }: { k0: Eser; px: number; kucuk?: boolean }) {
   const o = yadigarMetni(k0), b = yadigarBicimi(o.ikon), a = yadigarAilesi(o.ikon), L = t().dex.yadigar;
   const nerede = a ? L.aile(ozelTurAdi({ id: '', aile: a }) ?? a) : b && (buyuyenAsa(o.ikon) ? L.buyur : L.shape)(b[0] as string);
+  // Kendisi bir aile olan yadigâr (Keskin Ezgi Kılıcı) ailenin 7. evresinin çizimiyle; `o.ikon` kimlik olarak kalır.
+  const cizim = a ? `esya/${a}-l7.webp` : o.ikon;
   return (
     <li className="yadigar-satir" data-yadigar={o.ikon.replace(/^.*\/|\.webp$/g, '')}>
-      <img src={`${BASE}${kucuk ? yadigarKucuk(o.ikon) : o.ikon}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} />
+      <img src={`${BASE}${kucuk ? yadigarKucuk(cizim) : cizim}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} />
       <div><b>{o.ad}</b><p>{o.metin}</p>{nerede && <p className="mute yadigar-bicim">{nerede}</p>}</div>
     </li>
   );

@@ -1,21 +1,4 @@
 {
  "_aciklama": "Görsel galerisi testi (src/ui/galeri/galeri.test.tsx): ikonu henüz olmayan (Dungeondex eşlemesinde durum 'yedek') bilinen eşyalar. Bu listede olmayan hiçbir eşya ikonsuz olamaz (test kırılır). İkonu gelen eşya listeden çıkarılır; test listede kalıp ikon kazananı uyarıyla bildirir. KATALOG-1 birleşmesinden (bbbf1d62) beri.",
- "gruplar": {
-  "silah-aileleri-154": [
-   "flying-sword-l1",
-   "flying-sword-l2",
-   "flying-sword-l3",
-   "flying-sword-l4",
-   "flying-sword-l5",
-   "flying-sword-l6",
-   "flying-sword-l7",
-   "katana-l1",
-   "katana-l2",
-   "katana-l3",
-   "katana-l4",
-   "katana-l5",
-   "katana-l6",
-   "katana-l7"
-  ]
- }
+ "gruplar": {}
 }

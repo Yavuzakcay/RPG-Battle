@@ -275,6 +275,9 @@ describe('ortak ad ve ikon', () => {
     expect(ad(s17)).toEqual(expect.arrayContaining([['Keskin Ezgi Kılıcı', 'flying-sword-l7']]));
     expect(silahAdi(esyaSahibi(s5), 'Keen Melody Sword (fırlatma, döner)')).toBe('Keskin Ezgi Kılıcı (fırlatma, döner)');
     expect(yadigarBicimi('esya/yadigar/yadigar-wizard-kilic-sarkisi-ogretisi-2.webp')).toBeNull();
+    // "Alt sınıf eşyan" kutusunda ailenin 7. evresinin çizimi, eski yadigâr çizimi değil.
+    const kutu = renderToStaticMarkup(<KusanmaPaneli sheet={s5} onIslem={() => undefined} />);
+    expect([kutu.includes('esya/kucuk/flying-sword-l7.webp'), kutu.includes('kilic-sarkisi-ogretisi-2.webp')]).toEqual([true, false]);
     // Oyuncu donanıma dokunmuş olsa da ikisi seviyeyle büyür; kutu kapanınca asa düz kalır, kılıç gider.
     let c = yeni('wizard', 'kilic-sarkisi-ogretisi', 11);
     c = afterStep(c, { ...c, sheet: { ...c.sheet, weapons: [...c.sheet.weapons!, { name: 'Light crossbow' }] } }, true);
