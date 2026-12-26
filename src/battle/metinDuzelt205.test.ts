@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR D (kural sürümü 204): Ray of Sickness'ın Poisoned'ı, üç boss eşyasının yükü ve eksik kalan eşya güçleri.
- * 203 ve altı aynen.
+ * Görev METIN-DUZELT PR D (kural sürümü 205): Ray of Sickness'ın Poisoned'ı, üç boss eşyasının yükü ve eksik kalan eşya güçleri.
+ * 204 ve altı aynen.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { kagitBosslar, sheetFoeCombatant } from '../app/sheetFoe';
@@ -31,7 +31,7 @@ describe('Ray of Sickness (SRD 5.2.1 s. 158)', () => {
   };
   const zehirli = (r: ReturnType<typeof at>) => r.c('B').conditions.includes('Poisoned');
 
-  it('isabette hedef, büyücünün bir sonraki turunun sonuna dek Poisoned; ıskada ve 203\'te değil', () => {
+  it('isabette hedef, büyücünün bir sonraki turunun sonuna dek Poisoned; ıskada ve 204\'te değil', () => {
     const r = at(V);
     expect([zehirli(r), zehirli(at(V, BUYUCU, 2)), zehirli(at(ONCE))]).toEqual([true, false, false]);
     r.turaGel('A');

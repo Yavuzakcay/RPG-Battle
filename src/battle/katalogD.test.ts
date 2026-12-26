@@ -61,7 +61,7 @@ describe('KATALOG-1 D: yüzük, tılsım, mühür taşı', () => {
     const a = battle(sheet(['Twilight Leather'], { yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } }));
     expect(prims(a).find((x) => x.tur === 'ekHasar')).toEqual(expect.objectContaining({ zar: '1d4', hasarTuru: 'fire', turdaBir: true }));
     // Yuva sistemiyle: Sv.1 temel etki çalışır, Sv.3 temel etki kısmi (bağışıklık); Savaş Sanatları YAKINDA-SIFIR Tur 5'ten (136)
-    // beri paket gücüyle (`s136`, 1/UD eylem) çalışır ya da kısmi. METIN-DUZELT PR D: Güneş Parçası ve Vesvese Kristali'nin temel etkisi 204'te tamam.
+    // beri paket gücüyle (`s136`, 1/UD eylem) çalışır ya da kısmi. METIN-DUZELT PR D: Güneş Parçası ve Vesvese Kristali'nin temel etkisi 205'te tamam.
     const TAMAM = ['blinding-sun-shard', 'whisper-crystal'];
     for (const x of TAS.filter((t) => /^BOSS#(7[a-j]|9|1[0-8])$/.test(t.katalog.ref))) for (const f of x.katalog.ozellikler) {
       if (f.ad === 'Temel etki') expect(f.durum, `${x.id}/${f.ad}`).toBe(x.katalog.ref.startsWith('BOSS#7') || TAMAM.includes(x.id) ? 'calisir' : 'kismi');

@@ -309,7 +309,7 @@ function combatantFromSheet0Items(
     return bindableItem(bn) && slotAllowsBind(sheet, n) ? boundWeaponId(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
   // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
-  // METIN-DUZELT PR D (204+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
+  // METIN-DUZELT PR D (205+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
   const zirhsiz = defaultRuleVersion() >= METIN_DUZELT4_VERSION && (!sheet.armorName || sheet.armorName === 'Zırhsız') ? { zirhsiz: true } : {};
   const c1 = ib ? { ...c0, paket: { ...mergeBags(c0.paket, v201 ? kaynakSinirlari(ib.bag, c0.resources) : ib.bag), ...zirhsiz }, resources: { ...c0.resources, ...ib.resources } } : c0;
   // Kurulumda okunan güçler (büyü DC'si, büyü, silah özelliği) savaşın sürümüyle: `surumMin`/`surumMax` ilkelleri `startBattle`'da süzülüyor.

@@ -7,10 +7,10 @@ Tarih: 2026-12-25. Yalnız rapor: veri, kod ve test değişmedi. İlk denetim (1
 **Sonuç:** Dört grup da gerçek motorda denendi. Kartta yazıp oyunda olmayanlar:
 
 - **Bizim 13 alt sınıf:** 84 özelliğin 24'ünde eksik var (7'si çok fark edilir, 1'i hiç çalışmıyor); hepsi düzeldi (METIN-DUZELT PR A, kural sürümü 200).
-- **Katalog eşyaları:** 935 güçte 33 satır (18'i çok fark edilir). 14 güç hiç çalışmıyordu; altısı boss taşlarının Savaş Sanatı. Hepsi düzeldi (METIN-DUZELT PR B ve C, kural sürümü 201 ve 203). Kartında "Oyunda …" notu olan 265 güçten 56'sı da tamamlandı (PR D, 204); 95'i yeni motor işi istiyor, listesi 2. bölümün sonunda.
+- **Katalog eşyaları:** 935 güçte 33 satır (18'i çok fark edilir). 14 güç hiç çalışmıyordu; altısı boss taşlarının Savaş Sanatı. Hepsi düzeldi (METIN-DUZELT PR B ve C, kural sürümü 201 ve 203). Kartında "Oyunda …" notu olan 265 güçten 56'sı da tamamlandı (PR D, 205); 95'i yeni motor işi istiyor, listesi 2. bölümün sonunda.
 - **Bizim yaratıklar:** 204 yaratıkta 27 satır (9'u çok fark edilir). Füzyonlar ve Cugguller temiz. 26 satır düzeldi (METIN-DUZELT PR B ve C); biri Serüven'e kaldı.
 - **108 paket alt sınıfı:** denetim günü 452 özelliğin 223'ü metindeki gibiydi, 200'ü eksikti, 29'u hiç çalışmıyordu. Şimdi 288, 136 ve 28.
-- **4. grup kapandı:** ilk rapordaki 83 "Evet" satırının hepsi birleşti ve motorda doğrulandı (kural 202; aynı sahneler 204'te de aynı). 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Kalan 164 özellik bir göreve bağlı değil.
+- **4. grup kapandı:** ilk rapordaki 83 "Evet" satırının hepsi birleşti ve motorda doğrulandı (kural 202; aynı sahneler 205'te de aynı). 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Kalan 164 özellik bir göreve bağlı değil.
 
 En çok fark edilecek 20 eksik ve alt sınıf başına döküm 7. bölümde.
 
@@ -188,24 +188,24 @@ Kartta güç metninin yanında 444 eşyada geliştirici notu görünüyordu ("YA
 
 ### METIN-DUZELT PR C'de çıkan yeni bulgular
 
-Kısmi güçler denenirken görüldü; PR D'de (kural sürümü 204) düzeldi. Yuva geri veren eşyalar Eşyalar oturumunun işi.
+Kısmi güçler denenirken görüldü; PR D'de (kural sürümü 205) düzeldi. Yuva geri veren eşyalar Eşyalar oturumunun işi.
 
 | Eşya | Güç | Denetimdeki hâli | Sonuç (PR D) |
 |---|---|---|---|
-| Elementler Asası (`staff-of-the-confluence`) | Element Uyumu | Ek 1d6 hiç gelmiyor: güç asaya bağlı, büyü saldırısı silah vuruşu sayılmıyor | 204: seçilen elementteki büyü turda bir +1d6 alır (kurtarmalı büyü dahil) |
-| Gök Yıldırımı Mızrağı (`skybolt-spear`) | Kadim Şimşek Atışı | Hedef geri itilmiyor ve Prone olmuyor; hasar var | 204: Large ve altı hedef 10 ft itilir ve Prone olur; menzil 100 ft |
-| Keşişin Hızlı Sandaletleri (`windstep-sandals`), Zırhsız Denge Asası (`unbound-balance-staff`) | Bilge Adım, Özgür Savunma | "Zırhsızken" koşulu yalnız bazı alt sınıflarda işliyor; 3. seviyeden önce ve Sadelik, Yaşlı Bilge gibi alt sınıflarda güç hiç gelmiyor | 204: her karakterde işler; zırhla ya da kalkanla işlemez |
-| Dikenli Parmak İzi Kalkanı (`barbed-monolith-shield`), Kutsama Tacı (`diadem-of-spellstrike`) | Dikenli İtiş, Büyüsel Ahenk | Çizmelerdeki sorunun aynısı: Shove, Topple, Sap, Slow ve Hold Person gibi yollarla verdiğin durum sayılmıyor | 204: kalkanda tutan Shove, taçta verdiğin her durum ve Vex sayılır |
+| Elementler Asası (`staff-of-the-confluence`) | Element Uyumu | Ek 1d6 hiç gelmiyor: güç asaya bağlı, büyü saldırısı silah vuruşu sayılmıyor | 205: seçilen elementteki büyü turda bir +1d6 alır (kurtarmalı büyü dahil) |
+| Gök Yıldırımı Mızrağı (`skybolt-spear`) | Kadim Şimşek Atışı | Hedef geri itilmiyor ve Prone olmuyor; hasar var | 205: Large ve altı hedef 10 ft itilir ve Prone olur; menzil 100 ft |
+| Keşişin Hızlı Sandaletleri (`windstep-sandals`), Zırhsız Denge Asası (`unbound-balance-staff`) | Bilge Adım, Özgür Savunma | "Zırhsızken" koşulu yalnız bazı alt sınıflarda işliyor; 3. seviyeden önce ve Sadelik, Yaşlı Bilge gibi alt sınıflarda güç hiç gelmiyor | 205: her karakterde işler; zırhla ya da kalkanla işlemez |
+| Dikenli Parmak İzi Kalkanı (`barbed-monolith-shield`), Kutsama Tacı (`diadem-of-spellstrike`) | Dikenli İtiş, Büyüsel Ahenk | Çizmelerdeki sorunun aynısı: Shove, Topple, Sap, Slow ve Hold Person gibi yollarla verdiğin durum sayılmıyor | 205: kalkanda tutan Shove, taçta verdiğin her durum ve Vex sayılır |
 | Yedek Yuva Kolyesi (`spellwell-amulet`), Başbüyücü Odası Asası (`archmages-conduit-staff`), Berrak Zihin Kolyesi (`clearmind-pendant`) | Büyü yuvasını geri veren güçler | Kartından **fazlası:** harcadığın yuvaya bakılmıyor, hep 6., 5. ve 2. seviye yuva geliyor. 5. seviye bir Wizard, hatta Fighter 6. seviye yuva kazanabiliyor | Açık (Eşyalar oturumu) |
 | Üç boss eşyası (`abandoned-phylactery-pendulum`, `mountain-crushers-chained-monolith`, `robe-of-the-blindspot`) | Uzun dinlenmede dolan yükler | Kartından **fazlası:** her savaşa dolu başlıyor | Yük karakterde kalır, kartındaki dinlenmeyle dolar; boss kendi savaşına dolu başlar (sürümden bağımsız) |
 
-**Eşya dışında iki bulgu:** Ray of Sickness hedefi hiç Poisoned yapmıyordu; 204'te isabette büyücünün bir sonraki turunun sonuna dek yapar (SRD 5.2.1 s. 158). Alan, smite ve isabet sonrası büyülerin bazı ikinci kurtarmalarında Magic Resistance'ın avantaj zarı atılmıyor: **açık**.
+**Eşya dışında iki bulgu:** Ray of Sickness hedefi hiç Poisoned yapmıyordu; 205'te isabette büyücünün bir sonraki turunun sonuna dek yapar (SRD 5.2.1 s. 158). Alan, smite ve isabet sonrası büyülerin bazı ikinci kurtarmalarında Magic Resistance'ın avantaj zarı atılmıyor: **açık**.
 
 ### METIN-DUZELT PR D: kalan eşya güçleri
 
-Kartında "Oyunda …" notu olan 265 gücün hepsine yeniden bakıldı. Var olan kancalarla olabilenler yapıldı ve motorda denendi (203'te eski, 204'te kartındaki gibi; `src/battle/esya204.test.ts`): **56** gücün notu kalktı, **31**'inin notu kısaldı, ikisininki düzeltildi (Shove'un yine itebildiği yazmıyordu); kısmi güç sayısı 189'dan 124'e indi.
+Kartında "Oyunda …" notu olan 265 gücün hepsine yeniden bakıldı. Var olan kancalarla olabilenler yapıldı ve motorda denendi (204'te eski, 205'te kartındaki gibi; `src/battle/esya205.test.ts`): **56** gücün notu kalktı, **31**'inin notu kısaldı, ikisininki düzeltildi (Shove'un yine itebildiği yazmıyordu); kısmi güç sayısı 189'dan 124'e indi.
 
-Yaparken eski bir kural hatası da çıktı: suda yürüten eşyalar (SRD Ring of Water Walking dahil) kıyıdan uzak derin suya giremiyordu; 204'te yürür.
+Yaparken eski bir kural hatası da çıktı: suda yürüten eşyalar (SRD Ring of Water Walking dahil) kıyıdan uzak derin suya giremiyordu; 205'te yürür.
 
 **Yeni motor işi isteyenler (95 güç, 79 eşya; yapılmadı).** Kartlarında oyundaki hâli yazıyor. İlk iki satır küçük ve birer değişiklikle birçok gücü bitirir; gerisinin sırası kullanıcının kararı.
 
@@ -318,7 +318,7 @@ Yalnız sayısı, süresi ya da alanı biraz farklı: **9** (Terrifying Glare ve
 
 `icerik/ek-*.json`: 108 alt sınıf, **452** özellik (405 `calisir`, 9 `kismi`, 38 `hikaye`). İlk rapor yalnız okumayla yapılmıştı; bu sefer her özellik gerçek motorda oynandı: düğmesi var mı, etkisi oluyor mu, hakkı düşüyor mu, süresi bitiyor mu, seçeneklerin hepsi geliyor mu. `hikaye` olanlarda yalnız şuna bakıldı: metinde savaş etkisi var mı?
 
-**Sonuç (kural 202; 204'te aynı):** 452 özelliğin **288**'i metindeki gibi, **136**'sında en az bir etki eksik, **28**'i hiç çalışmıyor. Denetim günü (kural 195) bu sayılar 223, 200 ve 29'du. Düzeltirken üç özellik kaydı daha açıldı (Su Kamçısı, Hava İtişi, Zarar Eli: Kesin Zehir; üçü de tam, sayılara katılmadı).
+**Sonuç (kural 202; 205'te aynı):** 452 özelliğin **288**'i metindeki gibi, **136**'sında en az bir etki eksik, **28**'i hiç çalışmıyor. Denetim günü (kural 195) bu sayılar 223, 200 ve 29'du. Düzeltirken üç özellik kaydı daha açıldı (Su Kamçısı, Hava İtişi, Zarar Eli: Kesin Zehir; üçü de tam, sayılara katılmadı).
 
 **Bu grup kapandı (kural 202).** İlk rapordaki 83 "Evet" satırının hepsi birleşti (ALT-SINIF-VERI-1: #280, #288, #289; KUCUK-MOTOR: #296, #298, #299) ve birleşmiş kodda, motorda tek tek oynandı. 80'inde kartın yazdığı artık tamamen var; üçünde küçük bir parça eksik ("Kapanış" başlığı). Aşağıdaki tablolar denetim günündeki hâli anlatır; "yapıldı" yazan satır düzeldi, yazmayan hâlâ geçerli. Kalan satırlar bir göreve bağlı değil: çoğu yeni veri ya da motor işi, sırası kullanıcının kararı.
 

@@ -185,7 +185,7 @@ export interface Olay136 {
   tetik: string;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
-  /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 204 `vex`: yalnız Vex işareti (`vexDahil`). */
+  /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 205 `vex`: yalnız Vex işareti (`vexDahil`). */
   herDurum?: true | 'vex';
   /** `buyuVerince`: dosta verilen büyü etkisinin adı (Bless). */
   buyu?: string;
@@ -194,7 +194,7 @@ export interface Olay136 {
   /** Aynı hedefe bu komutta verilen bütün hasar türleri (silah + ek hasarlar). */
   hasarTurleri?: string[];
   /** Olayın kaynağı: büyü, cantrip, silah, silahsız. */
-  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 202: paketin kendi aurası */ 'aura' | /** 204: tutan Shove (devirme / itme) */ 'shove' | 'shoveItme';
+  kaynak?: 'buyu' | 'cantrip' | 'silah' | 'silahsiz' | /** Tur 4: büyü dışı alan (nefes, özellik/yetenek alanı; `area_used`) */ 'alan' | /** 202: paketin kendi aurası */ 'aura' | /** 205: tutan Shove (devirme / itme) */ 'shove' | 'shoveItme';
 }
 
 const SPELL_CMDS = new Set(['cast_spell', 'spell_followup']);
@@ -291,7 +291,7 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
   // METIN-DUZELT PR C (203+): Sarsan Yankı'nın sayımı.
   const g = herDurumHedefleri(before, next, events, cmd);
   for (const id of g?.hedefler ?? []) out.push({ ownerId: g!.ownerId, tetik: 'durumVerince', otherId: id, herDurum: true });
-  // METIN-DUZELT PR D (204+): Vex işareti (Kutsama Tacı) ve tutan Shove (Dikenli Parmak İzi Kalkanı).
+  // METIN-DUZELT PR D (205+): Vex işareti (Kutsama Tacı) ve tutan Shove (Dikenli Parmak İzi Kalkanı).
   for (const id of g?.vex ?? []) out.push({ ownerId: g!.ownerId, tetik: 'durumVerince', otherId: id, herDurum: 'vex' });
   if (metinDuzelt4On(next)) for (const e of events) {
     if (e.type === 'shove_resolved' && !e.success && ids.has(e.actorId) && sideOf(e.actorId) !== sideOf(e.targetId)) out.push({ ownerId: e.actorId, tetik: 'durumVerince', otherId: e.targetId, kaynak: e.effect === 'push' ? 'shoveItme' : 'shove' });

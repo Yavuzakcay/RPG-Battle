@@ -727,7 +727,7 @@
         "dice": "1d8",
         "applied": true
       },
-      "m204": {
+      "m205": {
         "afterHit": {
           "grants": [
             "Poisoned"

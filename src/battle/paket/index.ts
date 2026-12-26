@@ -1066,7 +1066,7 @@ export function executePaket(state: BattleState, actor: Combatant, f: UsableFeat
     const a = cur.combatants[actor.id] as Combatant;
     if (!kosulOk(cur, a, p, targetId ? cur.combatants[targetId] : undefined)) continue;
     const r = runPrim(cur, { actor: a, feat: d.feat, p, i, rng, targetId, to, ...(yuva ? { yuva } : {}), manual: true });
-    // METIN-DUZELT PR D (204+): bedeli saldırının kendisi olan güç (Gök Yıldırımı Mızrağı'nın atışı) saldırı yapılamıyorsa kullanılmaz.
+    // METIN-DUZELT PR D (205+): bedeli saldırının kendisi olan güç (Gök Yıldırımı Mızrağı'nın atışı) saldırı yapılamıyorsa kullanılmaz.
     if (typeof r === 'string') { if (d.prims.length === 1 || (p.tur === 'ekSaldiri' && pay?.p === p && metinDuzelt4On(state))) return fail(r); continue; }
     const mark: BattleEvent[] = p.turdaBir ? [{ type: 'trait_turn', actorId: actor.id, trait: usedKey(d.feat.key, i), key: turnKey(cur) }] : [];
     events.push(...r, ...mark);

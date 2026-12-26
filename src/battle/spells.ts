@@ -860,7 +860,7 @@ function stormBonusOn(state: BattleState, actor: Combatant, spell: Spell, repeat
 }
 
 /** Sonraki tamamlama blokları ve kural sürümleri (sırayla birleşir). */
-const LATER = [['a6', 35], ['a7', 36], ['a8', 37], ['s1', 40], ['s2', 41], ['g6', 43], ['k61', 44], ['k62', 46], ['k63', 47], ['k64', 48], ['k65', 49], ['k66', 50], ['k67', 51], ['k68', 52], ['k70', 54], ['y1', 55], ['k73c', 64], ['mb7', 70], ['m83', 83], ['b102', 102], ['k104', 104], ['m204', METIN_DUZELT4_VERSION]] as const;
+const LATER = [['a6', 35], ['a7', 36], ['a8', 37], ['s1', 40], ['s2', 41], ['g6', 43], ['k61', 44], ['k62', 46], ['k63', 47], ['k64', 48], ['k65', 49], ['k66', 50], ['k67', 51], ['k68', 52], ['k70', 54], ['y1', 55], ['k73c', 64], ['mb7', 70], ['m83', 83], ['b102', 102], ['k104', 104], ['m205', METIN_DUZELT4_VERSION]] as const;
 
 /** Görev YZ-DUVAR-ZAMAN (hız): sürüm bloğu birleşmiş büyü, büyü nesnesi ve blok başına bir kez kurulur (yalnız okunur). */
 const blokBellek = new WeakMap<Spell, Map<string, Spell>>();

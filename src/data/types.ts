@@ -377,8 +377,8 @@ export interface SpellMechanics {
   b102?: Partial<SpellMechanics>;
   /** Görev KARAR104 (kural sürümü 104): bekleyen kararlar (Storm of Vengeance tur aşamaları); mekaniğin üstüne yazılır. */
   k104?: Partial<SpellMechanics>;
-  /** Görev METIN-DUZELT PR D (kural sürümü 204): kartında yazdığı hâlde eksik kalan etki (Ray of Sickness: Poisoned); mekaniğin üstüne yazılır. */
-  m204?: Partial<SpellMechanics>;
+  /** Görev METIN-DUZELT PR D (kural sürümü 205): kartında yazdığı hâlde eksik kalan etki (Ray of Sickness: Poisoned); mekaniğin üstüne yazılır. */
+  m205?: Partial<SpellMechanics>;
   /** BUYU-TAM (102): çok hedefli iyileştirmede hedefler menzil içinde merkezli bu yarıçaplı kürede (Mass Cure Wounds 30 ft). */
   healSphereFt?: number;
   /** BUYU-TAM (102): büyünün menzili (ft) bu değerle değişir (Etherealness yukarı slot hedefleri "within 10 feet"). */
@@ -1132,8 +1132,8 @@ export interface Item {
   use?: ItemUse;
   /** Kuyruk 19 (SRD denetimi): taşınırken/giyilirken savaşta kalıcı etki (savaşçıda `item:<id>` süren etkisi; ActiveEffect alanları). */
   passive?: Record<string, unknown>;
-  /** Görev METIN-DUZELT PR D (204+; `src/battle/esya204.ts`): `passive` ve `use` alanlarına eklenenler (203 ve altı okumaz). */
-  s204?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
+  /** Görev METIN-DUZELT PR D (205+; `src/battle/esya205.ts`): `passive` ve `use` alanlarına eklenenler (204 ve altı okumaz). */
+  s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */

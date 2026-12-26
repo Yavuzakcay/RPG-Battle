@@ -82,7 +82,7 @@ export const isLiquidTile = (t: { char: string; rule?: string }): boolean => t.r
 export function canEnterVeryDeep(c: Combatant, state?: BattleState): boolean {
   // Kuyruk 19: Gift of the Depths (Warlock) yüzme hızı verir.
   // Kuyruk U1a: süzülen derin suya yürüyen gibi (yalnız uçan, yüzen, suda yürüyen).
-  // METIN-DUZELT PR D (204+): suda yürüten eşya da (Ring of Water Walking, Su Sekici Sandalet; eskiden yalnız Water Walk büyüsü).
+  // METIN-DUZELT PR D (205+): suda yürüten eşya da (Ring of Water Walking, Su Sekici Sandalet; eskiden yalnız Water Walk büyüsü).
   return !groundBound(c) || listedSwimmer(c, state) || !!c.effects?.some((e) => WATER_WALK.has(e.id) || (!!e.waterWalk && !!state && metinDuzelt4On(state))) || !!c.traits?.includes('gift-of-the-depths') || !!c.effects?.some((e) => e.freeMove) || swimsByTrait(c, state) || (!!c.swimFt && yuzmeOn(state));
 }
 

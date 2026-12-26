@@ -1,6 +1,6 @@
 /**
- * Görev METIN-DUZELT PR D (kural sürümü 204): raporda kalan eşya güçleri var olan kancalarla (`harita/belgeler/METIN-DENETIM-2.md`).
- * Her güç 203'te eskisi gibi, 204'te kartındaki gibi.
+ * Görev METIN-DUZELT PR D (kural sürümü 205): raporda kalan eşya güçleri var olan kancalarla (`harita/belgeler/METIN-DENETIM-2.md`).
+ * Her güç 204'te eskisi gibi, 205'te kartındaki gibi.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { DEMO_SHEETS } from '../demo';

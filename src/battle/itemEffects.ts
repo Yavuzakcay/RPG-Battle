@@ -7,7 +7,7 @@
  * Hepsi `srdK19` anahtarına bağlı (kapalıyken savaş başında kaldırılır: `create.ts` `stripItemsWhenOff`).
  */
 import { items, type Item } from '../data';
-import { pasifAt } from './esya204';
+import { pasifAt } from './esya205';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
 
 
@@ -47,7 +47,7 @@ export interface ItemParts {
 }
 /** Görev KARAR104 (A10): eşyanın bağlı silahı (`rules/itemBinding.ts`); `undefined` bağlanan türden değil, `null` uygun silah yok. */
 export type BindFn = (itemName: string) => string | null | undefined;
-export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (204+ eşyanın `s204` katmanı). */ surum = 0): ItemParts {
+export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (205+ eşyanın `s205` katmanı). */ surum = 0): ItemParts {
   const list = owned.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
   const effects: ActiveEffect[] = [];
   const hits: ItemHit[] = [];

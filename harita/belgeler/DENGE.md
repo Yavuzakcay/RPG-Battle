@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## Not: METIN-DUZELT PR D (2026-12-26, kural sürümü 204) — Hex, Tarvok, Mora ve Kara Malek biraz güçlü; ölçülmedi
+## Not: METIN-DUZELT PR D (2026-12-26, kural sürümü 205) — Hex, Tarvok, Mora ve Kara Malek biraz güçlü; ölçülmedi
 
 **Ne değişti:** katalog eşyalarının kartında yazıp savaşta olmayan güçleri işler oldu; Ray of Sickness isabette Poisoned da yapıyor. Kâğıt bosslar aynı eşyaları takıyor.
 

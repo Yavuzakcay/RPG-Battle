@@ -31,7 +31,7 @@ function vereni(events: BattleEvent[], id: string, cond: string, owner: string):
 
 /**
  * Sahibin bu komutta durum verdiği düşmanlar (düşen, bayıltılan ve sahibin tarafına geçen yaratık sayılmaz). `vex` (Görev METIN-DUZELT PR D,
- * 204+): yalnız Vex işareti alanlar; `vexDahil` yazan ilkel (Kutsama Tacı) onları da sayar.
+ * 205+): yalnız Vex işareti alanlar; `vexDahil` yazan ilkel (Kutsama Tacı) onları da sayar.
  */
 export function herDurumHedefleri(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command): { ownerId: string; hedefler: string[]; vex: string[] } | null {
   if (!metinDuzelt3On(next) || !('actorId' in cmd) || cmd.type === 'end_turn') return null;

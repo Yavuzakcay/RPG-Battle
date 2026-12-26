@@ -22,7 +22,7 @@ import { damageEffects } from './damage-effects';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
-import { kullanimAt } from './esya204';
+import { kullanimAt } from './esya205';
 import { ruleVersion } from './ruleVersion';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { saveVs } from './te99Surum';
