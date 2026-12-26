@@ -7,6 +7,7 @@
  *   yolundaki gibi), `use.cureExhaustion` bütün Exhaustion seviyelerini kaldırır; yalnız `cureOnCast` taşıyan etki eklenmez.
  * - `throw` (Kuyruk 19): Attack eyleminde bir saldırının yerine fırlatma (Acid, Alchemist's Fire, Holy Water, Net):
  *   hedef save (DC 8 + DEX + PB ya da sabit), hasar/durum, yanma (`ongoing`), ağdan kurtulma (`escapeCheck`).
+ * - `zehir` (Görev SRD-KALAN, `zehir.ts`): SRD örnek zehirleri: `throw` solunan, `coat` yara zehri.
  * - `coat` (Kuyruk 19): Basic Poison: sonraki isabetlere ek hasar (1 dakika ya da hasar verene dek).
  * Kuyruk 19 eklentileri `srdK19` Game Master anahtarına bağlı.
  */
@@ -30,6 +31,8 @@ import { te99On } from './te99Surum';
 import { srd106On } from './srd106Surum';
 import { hexToFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
+import { applyEvents } from './reduce';
+import { zehirEvents } from './zehir';
 
 /** Kullanılabilecek sarf eşyaları (adı, adedi). */
 export function consumablesOf(c: Combatant): Array<{ id: string; name: string; count: number }> {
@@ -74,8 +77,8 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
     return finish(state, events);
   }
   if (u.kind === 'coat') {
-    events.push({ type: 'effect_added', targetId: actor.id, effect: { id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1,
-      coated: { dice: u.dice, type: u.damageType, ...(u.kalici ? { kalici: true as const } : {}), ...(u.yavas ? { yavas: u.yavas } : {}) }, icon: '🧪' } });
+    events.push({ type: 'effect_added', targetId: actor.id, effect: { id: `item:${itemId}`, name: it.name, sourceId: actor.id, ...(u.zehir ? {} : { until: state.round + u.rounds - 1 }),
+      coated: { dice: u.dice, type: u.damageType, ...(u.kalici ? { kalici: true as const } : {}), ...(u.yavas ? { yavas: u.yavas } : {}), ...(u.zehir ? { zehir: u.zehir } : {}) }, icon: '🧪' } });
     return finish(state, events);
   }
   // Görev BOYUT-GERCEK-2 (190+): Potion of Growth / Diminution boyutu gerçekten değiştirir.
@@ -120,6 +123,11 @@ export function executeUseItem(state: BattleState, actor: Combatant, itemId: str
     if (effect) {
       events.push(...boylu({ ...effect, id: `item:${itemId}`, name: it.name, sourceId: actor.id, until: state.round + u.rounds - 1 }));
     }
+    return finish(state, events);
+  }
+  // Görev SRD-KALAN: solunan zehir 5 ft küpü (hedefin yeri) doldurur ve hemen dağılır.
+  if (u.zehir) {
+    events.push(...zehirEvents(applyEvents(state, events), actor.id, t.id, it.name, itemId, u.zehir, rng));
     return finish(state, events);
   }
   // Fırlatma: save'li hasar/durum.

@@ -1,4 +1,5 @@
 /** Haritalı savaş: yerleştirme, savaşı başlatma ve yürüme. */
+import { tuzakGiris } from './ornekTuzak';
 import { var209 } from './etki209';
 import { itilmez } from './itmeKoruma';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -798,6 +799,17 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
  * yeni girdiği altıgenler de sayılır; aynı zemin harfi bir adımda bir kez (lav iki altıgenden iki kez yakmaz).
  */
 export function bodyEnterEvents(state: BattleState, me: Combatant, prev: Offset | null, step: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
+  return tuzakla(state, me, prev, step, bodyEnterTiles(state, me, prev, step, rng), rng);
+}
+
+/** Görev SRD-KALAN: zemin olaylarından sonra Game Master'ın koyduğu örnek tuzaklar. */
+function tuzakla(state: BattleState, me: Combatant, prev: Offset | null, step: Offset, r: { events: BattleEvent[]; stop: boolean }, rng: Rng): { events: BattleEvent[]; stop: boolean } {
+  if (!state.map?.traps?.length || r.stop) return r;
+  const s = applyEvents(state, r.events), t = tuzakGiris(s, s.combatants[me.id] as Combatant, prev, step, rng);
+  return { events: [...r.events, ...t.events], stop: t.stop };
+}
+
+function bodyEnterTiles(state: BattleState, me: Combatant, prev: Offset | null, step: Offset, rng: Rng): { events: BattleEvent[]; stop: boolean } {
   const first = enterHexEvents(state, me, step, rng);
   if (!isMultiHex(state, me)) return first;
   const before = prev ? bodyAt(state, me, prev) : [];
@@ -823,7 +835,7 @@ export function bodyEnterEvents(state: BattleState, me: Combatant, prev: Offset 
  * bütün yeni altıgenlerinden, zemin türü başına bir kez (`from` null: gövdenin hepsi yeni); değilse yalnız çapa.
  */
 export const arrivalEnterEvents = (state: BattleState, me: Combatant, from: Offset | null, to: Offset, rng: Rng): BattleEvent[] =>
-  (govde169On(state) ? bodyEnterEvents(state, me, from, to, rng) : enterHexEvents(state, me, to, rng)).events;
+  (govde169On(state) ? bodyEnterEvents(state, me, from, to, rng) : tuzakla(state, me, from, to, enterHexEvents(state, me, to, rng), rng)).events;
 
 /** Kuyruk 21 D2b: atlayışın iniş altıgeni çalışan yürüyen merdivense iniş akış yönünde kayar (uçan muaf). */
 function landingSlide(state: BattleState, actor: Combatant, jumped: BattleEvent): BattleEvent[] {

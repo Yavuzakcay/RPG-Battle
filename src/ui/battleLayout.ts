@@ -49,3 +49,19 @@ export function sheetOpenFor(p: { idle: boolean; menuOpen: boolean; decision: bo
   if (p.manual !== null) return p.manual;
   return p.decision || (p.idle && p.menuOpen);
 }
+
+/** Görev SRD-KALAN: altıgen bilgi kutusunun üstü ve en çok yüksekliği (px; nişan ipucu yokken) ile iki yandaki sabit düğmelerin payı. */
+const BILGI = { altPx: 150, solPx: 6, sagPx: 56, araPx: 6, enCokOran: 0.4 };
+
+/**
+ * Görev SRD-KALAN: yan tutulan telefonda altıgen bilgi kutusu yuvarlak savaş menüsünün altında kalmaz: menü kutunun yüksekliğine
+ * çıkıyorsa kutu menünün daha geniş boş yanına, oraya sığacak enle geçer. `null`: yeri aynı kalır (masaüstü, dikey telefon, menü aşağıda).
+ */
+export function bilgiKutusuYeri(box: { w: number; h: number }, menu: ReadonlyArray<{ x: number; y: number }>, dugmePx: number): { sol: boolean; maxWidth: number } | null {
+  if (!menu.length || box.h > 520 || box.w <= box.h) return null;
+  const r = dugmePx / 2;
+  if (Math.min(...menu.map((m) => m.y)) - r > BILGI.altPx) return null;
+  const solda = Math.min(...menu.map((m) => m.x)) - r - BILGI.solPx - BILGI.araPx;
+  const sagda = box.w - BILGI.sagPx - Math.max(...menu.map((m) => m.x)) - r - BILGI.araPx;
+  return { sol: solda > sagda, maxWidth: Math.round(Math.min(box.w * BILGI.enCokOran, Math.max(solda, sagda))) };
+}

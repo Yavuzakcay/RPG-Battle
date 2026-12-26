@@ -2581,6 +2581,78 @@
      "ad": "wand-of-the-war-mage-3"
     }
    ]
+  },
+  {
+   "dosya": "zehir-eyer-1.jpg",
+   "kolon": 4,
+   "satir": 4,
+   "zemin": "kose-ornekle",
+   "ogeler": [
+    {
+     "id": "assassins-blood",
+     "ad": "Assassin's Blood"
+    },
+    {
+     "id": "burnt-othur-fumes",
+     "ad": "Burnt Othur Fumes"
+    },
+    {
+     "id": "crawler-mucus",
+     "ad": "Crawler Mucus"
+    },
+    {
+     "id": "essence-of-ether",
+     "ad": "Essence of Ether"
+    },
+    {
+     "id": "malice",
+     "ad": "Malice"
+    },
+    {
+     "id": "midnight-tears",
+     "ad": "Midnight Tears"
+    },
+    {
+     "id": "oil-of-taggit",
+     "ad": "Oil of Taggit"
+    },
+    {
+     "id": "pale-tincture",
+     "ad": "Pale Tincture"
+    },
+    {
+     "id": "purple-worm-poison",
+     "ad": "Purple Worm Poison"
+    },
+    {
+     "id": "serpent-venom",
+     "ad": "Serpent Venom"
+    },
+    {
+     "id": "spiders-sting",
+     "ad": "Spider's Sting"
+    },
+    {
+     "id": "torpor",
+     "ad": "Torpor"
+    },
+    {
+     "id": "truth-serum",
+     "ad": "Truth Serum"
+    },
+    {
+     "id": "wyvern-poison",
+     "ad": "Wyvern Poison"
+    },
+    {
+     "id": "military-saddle",
+     "ad": "Military Saddle"
+    },
+    {
+     "id": "exotic-saddle",
+     "ad": "Exotic Saddle"
+    }
+   ]
   }
  ],
  "ayniGorsel": {
@@ -2601,7 +2673,10 @@
   "ammunition/sling-bullets",
   "musical-instrument/drum",
   "musical-instrument/viol",
-  "hide-armor"
+  "hide-armor",
+  "burnt-othur-fumes",
+  "malice",
+  "oil-of-taggit"
  ],
  "zeminMesru": {
   "wand-of-the-war-mage-3": "asanın kendi mor-macenta gövde gölgesi (anahtar kalıntısı değil)"
@@ -2613,7 +2688,14 @@
   "potion-of-healing",
   "potion-of-greater-healing",
   "potion-of-superior-healing",
-  "potion-of-supreme-healing"
+  "potion-of-supreme-healing",
+  "burnt-othur-fumes",
+  "essence-of-ether",
+  "pale-tincture",
+  "serpent-venom",
+  "spiders-sting",
+  "truth-serum",
+  "wyvern-poison"
  ],
  "yenidenUretilecek": {
   "varyant-1#4": "potions-of-healing/supreme: şişenin arkasında silah sapı; şişeye bitişik, bileşen ya da kırpmayla ayrılmıyor",
@@ -2630,5 +2712,8 @@
   "duzeltme-5": "hücre 5 ring-of-free-action ve 6 wand-of-web tahmindir; 3 potion-of-animal-friendship (duzeltme-2'yi ezer)",
   "silah-1#16": "çift ağızlı balta greataxe + battleaxe'a kopyalandı (battleaxe için ayrı ikon yok)",
   "duzeltme-8": "hücre 1 spear (silah-1 #9'u ezer), 3 dart, 4 longsword, 6 war-pick (silah-2 #11'i ezer)"
- }
+ },
+ "dumanNotr": [
+  "burnt-othur-fumes"
+ ]
 }

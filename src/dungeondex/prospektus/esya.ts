@@ -201,7 +201,8 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
       const act = L.action[(u as { action?: string }).action ?? 'action'] ?? '';
       if (u.kind === 'throw') {
         S.nasil.push(...row(L.l.range, k.nasil ? `${u.rangeFt} ft` : L.v.throwUse(u.rangeFt)));
-        if (u.damage) S.etken.push(...row(L.l.damage, dmg(u.damage, u.damageType)));
+        if (u.damage ?? u.zehir?.damage) S.etken.push(...row(L.l.damage, dmg((u.damage ?? u.zehir?.damage)!, u.damageType)));
+        if (u.zehir?.grants) S.etken.push(...row(L.l.conditions, [...u.zehir.grants, ...(u.zehir.baygin ? ['Unconscious'] : [])].join(', ')));
         const ab = L.ab[u.save] ?? u.save;
         S.etken.push(...row(L.l.save, u.dc ? L.v.dc(ab, u.dc) : `${ab}, ${L.v.dcFormula('DEX')}`));
         if (u.radiusFt) S.etken.push(...row(L.l.area, `${u.radiusFt} ft`));
@@ -220,7 +221,12 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
         if (u.rounds) S.etken.push(...row(L.l.duration, L.v.rounds(u.rounds)));
       } else if (u.kind === 'coat') {
         S.nasil.push(...row(L.l.coat, L.v.coatUse(act)));
-        S.etken.push(...row(L.l.damage, dmg(u.dice, u.damageType)));
+        if (u.zehir) {
+          // Görev SRD-KALAN: yara zehri CON kurtarmasıyla işler.
+          S.etken.push(...row(L.l.save, L.v.dc(L.ab.con ?? 'con', u.zehir.dc)));
+          if (u.zehir.damage) S.etken.push(...row(L.l.damage, dmg(u.zehir.damage, u.damageType)));
+          if (u.zehir.grants) S.etken.push(...row(L.l.conditions, [...u.zehir.grants, ...(u.zehir.baygin ? ['Unconscious'] : [])].join(', ')));
+        } else S.etken.push(...row(L.l.damage, dmg(u.dice, u.damageType)));
         if (u.rounds) S.etken.push(...row(L.l.duration, L.v.rounds(u.rounds)));
       }
     }

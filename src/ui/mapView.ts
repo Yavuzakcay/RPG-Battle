@@ -4,6 +4,7 @@
  * yürüme ve atlama komutları zar atmadığı için motor üzerinde denenerek bulunur, saldırı
  * önizlemesi motorun menzil/siper/görüş denetimini kullanır.
  */
+import { tuzakHexleri } from '../battle/ornekTuzak';
 import { sarjBekler } from '../battle/nefesKip';
 import { needsWilling } from '../battle/crossSide';
 import { hedefIster, nisanIster, sozHedefProblem } from '../battle/hedefSor';
@@ -339,7 +340,7 @@ export function placeHexes(state: BattleState, actorId: string): Offset[] {
 /** Haritadaki işaretler: lav uyarısı, bulunmuş tuzaklar, kapalı kapı, karanlık (ışıksız) altıgenler. */
 export function mapMarks(state: BattleState): { warn: Set<string>; traps: Set<string>; dark: Set<string>; dim: Set<string> } {
   const warn = new Set((state.map?.lavaWarning?.hexes ?? []).map(hexKey));
-  const traps = new Set([...(state.map?.trapsFound ?? []), ...(state.map?.trapsSprung ?? [])]);
+  const traps = new Set([...(state.map?.trapsFound ?? []), ...(state.map?.trapsSprung ?? []), ...tuzakHexleri(state, true).map(hexKey)]);
   const dark = new Set<string>();
   const dim = new Set<string>();
   // Kuyruk K67a (sürüm 51): karanlık kuralında ve "Gece görüşü kuralları" açık gece haritasında karanlık + loş halka.

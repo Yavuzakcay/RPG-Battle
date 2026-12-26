@@ -15,6 +15,8 @@ import srdWeapons from '../../../data/srd/weapons.json';
 import srdArmor from '../../../data/srd/armor.json';
 import srdGear from '../../../data/srd/gear.json';
 import srdTools from '../../../data/srd/tools.json';
+import srdPoisons from '../../../data/srd/poisons.json';
+import srdSaddles from '../../../data/srd/saddles.json';
 import srdMagic from '../../../data/srd/magic-items.json';
 
 type Rec = Record<string, unknown> & { id: string };
@@ -24,6 +26,8 @@ const SRD = {
   armor: byId((srdArmor as unknown as { armor: Rec[] }).armor),
   gear: byId((srdGear as unknown as { gear: Rec[] }).gear),
   tools: byId((srdTools as unknown as { tools: Rec[] }).tools),
+  poisons: byId((srdPoisons as unknown as { poisons: Rec[] }).poisons),
+  saddles: byId((srdSaddles as unknown as { saddles: Rec[] }).saddles),
   'magic-items': byId((srdMagic as unknown as { items: Rec[] }).items),
 };
 const srdOf = (ref: string): Rec | undefined => {
@@ -35,8 +39,10 @@ const gameOf = (tur: EsyaTur, id: string): Rec & { srd: string } => {
   if (tur === 'zirh') return (armor as unknown as Array<Rec & { srd: string }>).find((a) => a.srd?.endsWith(`:${id}`))!;
   return items.find((i) => i.id === id) as unknown as Rec & { srd: string };
 };
-const EXPECTED: Record<EsyaTur, number> = { silah: 38, zirh: 12, donanim: 86, sihirli: 319 };
+const EXPECTED: Record<EsyaTur, number> = { silah: 38, zirh: 12, donanim: 102, sihirli: 319 };
 const TEXT_KEYS = ['ne', 'nasil', 'risk', 'kimler', 'oyunFarki'] as const;
+/** SRD 5.2.1 s. 197 "Inhaled": bütün solunan zehirlerin ortak alanı (tek tek kayıtta yazmaz). */
+const SOLUNAN = 'fills a 5-foot Cube';
 const norm = (s: string) => s.replace(/[’]/g, "'").replace(/[−–]/g, '-').replace(/(\d+)[- ](feet|foot)/g, '$1 ft');
 
 /** Metindeki sayısal ifadeler kaynakta yoksa liste döner (zar, DC, ft, para, ±bonus). */
@@ -55,7 +61,7 @@ describe('Dungeondex prospektüsü: eşyalar', () => {
   const ids = esyaIds();
   const TURS = Object.keys(EXPECTED) as EsyaTur[];
 
-  it('kapsam: her eşyanın Türkçe "Ne işe yarar" paragrafı var (38 silah, 12 zırh, 86 donanım (UNUTULANLAR-1: + 6 SRD çalgısı), 319 sihirli eşya)', () => {
+  it('kapsam: her eşyanın Türkçe "Ne işe yarar" paragrafı var (38 silah, 12 zırh, 102 donanım (UNUTULANLAR-1: + 6 SRD çalgısı; SRD-KALAN: + 14 zehir, 2 eyer), 319 sihirli eşya)', () => {
     for (const tur of TURS) {
       expect(ids[tur].length, tur).toBe(EXPECTED[tur]);
       const kay = ESYA_DATA[tur].kayitlar;
@@ -70,7 +76,7 @@ describe('Dungeondex prospektüsü: eşyalar', () => {
     for (const tur of TURS) {
       for (const [id, k] of Object.entries(ESYA_DATA[tur].kayitlar) as Array<[string, Record<string, string>]>) {
         const g = gameOf(tur, id);
-        const source = norm(JSON.stringify([srdOf(g.srd) ?? {}, g]));
+        const source = norm(JSON.stringify([srdOf(g.srd) ?? {}, g, ...(srdOf(g.srd)?.type === 'inhaled' ? [SOLUNAN] : [])]));
         for (const f of TEXT_KEYS) {
           const v = k[f];
           if (v === undefined) continue;

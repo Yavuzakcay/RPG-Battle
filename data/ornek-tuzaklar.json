@@ -1,0 +1,30 @@
+{
+  "_aciklama": "Görev SRD-KALAN: SRD 5.2.1 'Example Traps' (s. 199–201; İngilizce metin data/srd/traps.json). Game Master bunları haritaya koyar (src/battle/ornekTuzak.ts, place_trap); haritaların kendi tuzakları (trap, pitFall, vineTrap kuralları) ayrıdır. kademe sırası: seviye 1–4, 5–10, 11–16, 17–20 (null: SRD'de o kademe yok). bulma: Search (perception) ya da Study (investigation) kontrolünün DC'si. ip: bilinen tetik ipinin üstünden parti tetiklemeden geçer. yon: ikinci altıgen (heykelin, ok deliklerinin, taşın yeri). SRD'de ölçüsü yazmayan: çöken tavanın yarıçapı (alanFt 10).",
+  "kademeler": ["1–4", "5–10", "11–16", "17–20"],
+  "tuzaklar": {
+    "collapsing-roof": { "srd": "traps:collapsing-roof", "ad": "Collapsing Roof", "icon": "🪨", "bulma": { "skill": "perception", "dc": 11 }, "ip": true, "alanFt": 10, "moloz": "t", "hasarTuru": "bludgeoning",
+      "kademe": [{ "dc": 13, "hasar": "2d10" }, { "dc": 15, "hasar": "4d10" }, { "dc": 17, "hasar": "10d10" }, { "dc": 19, "hasar": "18d10" }],
+      "tr": "Tetik ipine ilk takılan tavanı çökertir: altındakilere DEX kurtarması, başarıda yarı hasar; moloz zorlu arazi olur.", "en": "The first creature to cross the trip wire brings the ceiling down: DEX save for everyone beneath, half damage on a success; the rubble is Difficult Terrain." },
+    "falling-net": { "srd": "traps:falling-net", "ad": "Falling Net", "icon": "🕸", "bulma": { "skill": "perception", "dc": 11 }, "ip": true,
+      "kademe": [{ "dc": 10 }, { "dc": 12 }, { "dc": 14 }, { "dc": 16 }],
+      "tr": "Tetik ipine ilk takılanın üstüne ağ düşer: DEX kurtarması, başarısızsa kurtulana dek Restrained (Athletics). Huge ve büyükler kendiliğinden başarır.", "en": "A net falls on the first creature to cross the trip wire: DEX save or Restrained until it escapes (Athletics). Huge or larger creatures succeed automatically." },
+    "fire-casting-statue": { "srd": "traps:fire-casting-statue", "ad": "Fire-Casting Statue", "icon": "🔥", "bulma": { "skill": "perception", "dc": 15 }, "yon": true, "hasarTuru": "fire", "turBasi": true,
+      "kademe": [{ "dc": 15, "hasar": "2d10", "koniFt": 15 }, { "dc": 15, "hasar": "4d10", "koniFt": 30 }, { "dc": 15, "hasar": "10d10", "koniFt": 60 }, { "dc": 15, "hasar": "18d10", "koniFt": 120 }],
+      "tr": "Plakaya basılınca ya da tur plakada başlayınca heykel alev konisi üfler: DEX kurtarması, başarıda yarı hasar. Her tur yeniden kurulur.", "en": "When a creature steps on the plate or starts its turn there, the statue exhales a Cone of flame: DEX save, half damage on a success. Resets each turn." },
+    "hidden-pit": { "srd": "traps:hidden-pit", "ad": "Hidden Pit", "icon": "🕳", "bulma": { "skill": "investigation", "dc": 15 }, "cukur": true,
+      "kademe": [{ "ft": 10 }, { "ft": 30 }, { "ft": 60 }, { "ft": 120 }],
+      "tr": "Kapağa basan çukura düşer: düşme hasarı, sonraki turunu tırmanarak geçirir. Kapak açık kalır.", "en": "A creature that steps on the lid falls in: falling damage, and it spends its next turn climbing out. The lid stays open." },
+    "poisoned-darts": { "srd": "traps:poisoned-darts", "ad": "Poisoned Darts", "icon": "🎯", "bulma": { "skill": "perception", "dc": 15 }, "yon": true, "hasarTuru": "poison", "ok": "1d3", "enCok": 3,
+      "kademe": [{ "dc": 13, "hasar": "1d6" }, { "dc": 13, "hasar": "2d6" }, { "dc": 13, "hasar": "4d6" }, { "dc": 13, "hasar": "7d6" }],
+      "tr": "Plakaya basılınca duvardaki deliklerden zehirli oklar uçar: yol üstündekilere DEX kurtarması, başarısızsa 1d3 ok isabet eder. En çok üç kez.", "en": "Stepping on the plate fires poisoned darts from the wall: DEX save for each creature in their path or be struck by 1d3 darts. Fires at most three times." },
+    "poisoned-needle": { "srd": "traps:poisoned-needle", "ad": "Poisoned Needle", "icon": "🪡", "bulma": { "skill": "perception", "dc": 15 }, "kilit": true, "sokmeDc": 15, "hasarTuru": "poison",
+      "kademe": [{ "dc": 11, "hasar": "1d10" }, { "dc": 13, "hasar": "2d10" }, { "dc": 15, "hasar": "4d10" }, { "dc": 17, "hasar": "10d10" }],
+      "tr": "Kilitli kapıya konur. Kilidi anahtarsız açana iğne batar: CON kurtarması, başarısızsa hasar ve 1 saat Poisoned, başarılıysa yarı hasar.", "en": "Placed on a locked door. Opening the lock without its key springs the needle: CON save, damage and Poisoned for 1 hour on a failure, half damage on a success." },
+    "rolling-stone": { "srd": "traps:rolling-stone", "ad": "Rolling Stone", "icon": "🌑", "bulma": { "skill": "investigation", "dc": 15 }, "yon": true, "hasarTuru": "bludgeoning", "tas": { "ft": 60, "hp": 100, "agirlikLb": 40000 },
+      "kademe": [null, null, { "dc": 15, "hasar": "10d10" }, { "dc": 15, "hasar": "10d10" }],
+      "tr": "Plakaya basılınca dev taş salınır ve her tur başında 60 ft düz yuvarlanır; duvarda durur. Yolundakilere DEX kurtarması, başarısızsa hasar ve Prone.", "en": "Stepping on the plate releases a giant stone that rolls 60 feet in a straight line at the start of each round and stops at a wall. DEX save for creatures in its path or take damage and fall Prone." },
+    "spiked-pit": { "srd": "traps:spiked-pit", "ad": "Spiked Pit", "icon": "📍", "bulma": { "skill": "investigation", "dc": 15 }, "cukur": true, "hasarTuru": "piercing",
+      "kademe": [{ "ft": 10, "hasar": "2d8" }, { "ft": 30, "hasar": "3d8" }, { "ft": 60, "hasar": "8d8" }, { "ft": 120, "hasar": "13d8" }],
+      "tr": "Kapağa basan çukura düşer: düşme hasarı ve dipteki kazıklardan ek delici hasar, sonraki turunu tırmanarak geçirir.", "en": "A creature that steps on the lid falls in: falling damage plus Piercing damage from the spikes, and it spends its next turn climbing out." }
+  }
+}

@@ -408,6 +408,81 @@
    "ne": "İki kollu küçük bir çerçeveye gerilmiş telleri parmakla çalınan çalgı.",
    "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 30 GP.",
    "maliyet": "Varies"
+  },
+  "assassins-blood": {
+   "ne": "Bir doz yutan DC 10 CON kurtarması atar: başarısızsa 1d12 zehir hasarı alır ve 24 saat Poisoned olur, başarılıysa yalnız hasarın yarısını alır.",
+   "maliyet": "150 GP"
+  },
+  "burnt-othur-fumes": {
+   "ne": "DC 13 CON kurtarmasında başarısız olan 3d6 zehir hasarı alır ve her turunun başında yeniden atar: her başarısızlıkta 1d6 zehir hasarı, üç başarıda zehir biter.",
+   "nasil": "Attack eyleminde bir saldırının yerine 20 ft içindeki bir hedefe atılır; toz ya da gaz 5 ft küpü doldurur, sonra dağılır.",
+   "maliyet": "500 GP"
+  },
+  "crawler-mucus": {
+   "ne": "Çıplak tenle dokunan DC 13 CON kurtarmasında başarısızsa 1 dakika Poisoned olur; bu sürede Paralyzed'dır. Her turunun sonunda yeniden atar, başarırsa etki biter.",
+   "maliyet": "200 GP"
+  },
+  "essence-of-ether": {
+   "ne": "DC 15 CON kurtarmasında başarısız olan 8 saat Poisoned ve Unconscious olur. Hasar alınca ya da bir başkası eylemiyle sarsınca uyanır; Poisoned sürer.",
+   "nasil": "Attack eyleminde bir saldırının yerine 20 ft içindeki bir hedefe atılır; toz ya da gaz 5 ft küpü doldurur, sonra dağılır.",
+   "maliyet": "300 GP"
+  },
+  "malice": {
+   "ne": "DC 15 CON kurtarmasında başarısız olan 1 saat Poisoned olur; bu sürede Blinded'dır.",
+   "nasil": "Attack eyleminde bir saldırının yerine 20 ft içindeki bir hedefe atılır; toz ya da gaz 5 ft küpü doldurur, sonra dağılır.",
+   "maliyet": "250 GP"
+  },
+  "midnight-tears": {
+   "ne": "Gece yarısına dek etkisi görülmez; o zamana dek Poisoned'ı bitiren bir etki zehri siler. Gece yarısı DC 17 CON kurtarması: başarısızsa 9d6 zehir hasarı, başarılıysa yarısı.",
+   "maliyet": "1,500 GP"
+  },
+  "oil-of-taggit": {
+   "ne": "Çıplak tenle dokunan DC 13 CON kurtarmasında başarısızsa 24 saat Poisoned ve Unconscious olur. Hasar alınca uyanır.",
+   "maliyet": "400 GP"
+  },
+  "pale-tincture": {
+   "ne": "DC 16 CON kurtarmasında başarısız olan 1d6 zehir hasarı alır ve Poisoned olur; her 24 saatte yeniden atar, başarısızlıkta 1d6 daha. Bu hasar Poisoned sürdükçe iyileşmez; yedi başarıda zehir biter.",
+   "maliyet": "250 GP"
+  },
+  "purple-worm-poison": {
+   "ne": "Bonus eylemle silaha sürülür. Bu silahtan delici ya da kesici hasar alan DC 21 CON kurtarması atar: başarısızsa 10d6 zehir hasarı, başarılıysa yarısı.",
+   "nasil": "Bonus eylemle bir silaha ya da mühimmata sürülür; zehir bir yaradan geçene ya da yıkanana dek etkili kalır.",
+   "kimler": "Ezici hasar veren silahlarda işe yaramaz; yalnız delici ve kesici hasarla tetiklenir.",
+   "maliyet": "2,000 GP"
+  },
+  "serpent-venom": {
+   "ne": "Bonus eylemle silaha sürülür. Bu silahtan delici ya da kesici hasar alan DC 11 CON kurtarması atar: başarısızsa 3d6 zehir hasarı, başarılıysa yarısı.",
+   "nasil": "Bonus eylemle bir silaha ya da mühimmata sürülür; zehir bir yaradan geçene ya da yıkanana dek etkili kalır.",
+   "kimler": "Ezici hasar veren silahlarda işe yaramaz; yalnız delici ve kesici hasarla tetiklenir.",
+   "maliyet": "200 GP"
+  },
+  "spiders-sting": {
+   "ne": "Bonus eylemle silaha sürülür. Bu silahtan delici ya da kesici hasar alan DC 13 CON kurtarmasında başarısızsa 1 saat Poisoned olur; 5 ya da daha fazla farkla başarısızsa Unconscious da olur. Hasar alınca ya da sarsılınca uyanır.",
+   "nasil": "Bonus eylemle bir silaha ya da mühimmata sürülür; zehir bir yaradan geçene ya da yıkanana dek etkili kalır.",
+   "kimler": "Ezici hasar veren silahlarda işe yaramaz; yalnız delici ve kesici hasarla tetiklenir.",
+   "maliyet": "200 GP"
+  },
+  "torpor": {
+   "ne": "DC 15 CON kurtarmasında başarısız olan 4d6 saat Poisoned olur; bu sürede hızı yarıya iner.",
+   "maliyet": "600 GP"
+  },
+  "truth-serum": {
+   "ne": "DC 11 CON kurtarmasında başarısız olan 1 saat Poisoned olur ve bu sürede bilerek yalan söyleyemez.",
+   "maliyet": "150 GP"
+  },
+  "wyvern-poison": {
+   "ne": "Bonus eylemle silaha sürülür. Bu silahtan delici ya da kesici hasar alan DC 14 CON kurtarması atar: başarısızsa 7d6 zehir hasarı, başarılıysa yarısı.",
+   "nasil": "Bonus eylemle bir silaha ya da mühimmata sürülür; zehir bir yaradan geçene ya da yıkanana dek etkili kalır.",
+   "kimler": "Ezici hasar veren silahlarda işe yaramaz; yalnız delici ve kesici hasarla tetiklenir.",
+   "maliyet": "1,200 GP"
+  },
+  "military-saddle": {
+   "ne": "Binekte kalmak için attığın zar avantajlıdır. Gem, dizgin ve eyeri kullanmak için gereken takımla gelir.",
+   "maliyet": "20 GP"
+  },
+  "exotic-saddle": {
+   "ne": "Suda yüzen ya da uçan bir bineğe binmek için gerekir. Gem, dizgin ve eyeri kullanmak için gereken takımla gelir.",
+   "maliyet": "60 GP"
   }
  }
 }

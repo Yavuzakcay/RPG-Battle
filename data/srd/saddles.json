@@ -1,0 +1,29 @@
+{
+ "source": "docs/SRD_CC_v5.2.1.pdf",
+ "license": "CC-BY-4.0",
+ "generatedBy": "scripts/srd-zehir-tuzak.mjs",
+ "saddles": [
+  {
+   "id": "military-saddle",
+   "name": "Military Saddle",
+   "cost": "20 GP",
+   "weight": 30,
+   "text": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted.",
+   "source": {
+    "page": 100,
+    "section": "Equipment > Mounts and Vehicles > Saddles"
+   }
+  },
+  {
+   "id": "exotic-saddle",
+   "name": "Exotic Saddle",
+   "cost": "60 GP",
+   "weight": 40,
+   "text": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. An Exotic Saddle is required for riding an aquatic or a flying mount.",
+   "source": {
+    "page": 100,
+    "section": "Equipment > Mounts and Vehicles > Saddles"
+   }
+  }
+ ]
+}
