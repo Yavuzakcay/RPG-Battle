@@ -3,6 +3,7 @@
  * teması ve koşu sonunda eşyanın asıl karaktere verilmesi (kazanılanlardan biri; uzun koşuyu bitirene bir yeni eşya daha). Koşu
  * kopyalarla oynandığı için burada asıl karaktere yazılan tek şey bu eşyalardır.
  */
+import { esyaKazan } from '../rules/kusanma';
 import akin from '../../data/akin.json';
 import data from '../../data/zar-gorselleri.json';
 import type { BattleState } from '../battle';
@@ -14,7 +15,8 @@ import { currentStop, executeJourney } from '../journey/engine';
 import { deneme, kazanilan, savasSayisi } from '../journey/kosu';
 import type { JourneyCommand, JourneyState } from '../journey/types';
 import { akinSonucu } from './akinBattle';
-import { dereceYaz, malekDereceYaz } from './akinDerece';
+import { tabloAyari } from '../journey/akinTablo';
+import { dereceAnahtari, dereceYaz, malekDereceYaz, tabloDereceAnahtari } from './akinDerece';
 import { asilKimlik } from './akinKayit';
 import { akinEkOdulleri, esyaUygun } from './akinOdul';
 import type { AkinEk, AkinKayit } from './akinSave';
@@ -28,6 +30,12 @@ export function akinKomut(k: AkinKayit | null, cmd: JourneyCommand, rng: Rng, ek
   if (!r.ok) return r;
   return { ok: true, kayit: { events: cmd.type === 'start' ? r.events : [...(k?.events ?? []), ...r.events], state: r.state as JourneyState, ek: ek ?? k?.ek ?? {} } };
 }
+
+/** Koşunun derece anahtarı (Malek Koşusu hariç). */
+export const kosuDereceAnahtari = (j: JourneyState): string => {
+  const { biyom, bant, zorluk } = j.route.kosu ?? {};
+  return biyom && bant && zorluk ? tabloDereceAnahtari(biyom, bant, zorluk) : dereceAnahtari(j.difficulty, j.route.stops.length, biyom);
+};
 
 /** Henüz açılmamış zar temaları (Ayarlar'da ya da oyunda açılmış olanlar ve hep açık olanlar hariç). */
 export const kapaliZarlar = (s: DiceStore = loadDiceStore()): string[] => (data.themes as { id: string }[]).map((x) => x.id).filter((id) => !isUnlocked(s, id));
@@ -43,7 +51,7 @@ export function savasSonu(k: AkinKayit, final: BattleState, rng: Rng): AkinKayit
   const r = akinKomut(k, akinSonucu(k.state, final), rng, ek);
   if (!r.ok) return k;
   const j = r.kayit.state;
-  const yeni = j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(j.difficulty, j.route.stops.length, kazanilan(j), j.route.kosu?.biyom);
+  const yeni = j.route.kosu?.ozel === 'malek' ? malekDereceYaz({ kazanilan: kazanilan(j), deneme: deneme(j) }) : dereceYaz(kosuDereceAnahtari(j), kazanilan(j));
   const rekor = yeni || ek.rekor;
   let zar: string | undefined;
   if (j.result === 'won') {
@@ -59,10 +67,11 @@ const esyalar = (ids: readonly string[]): Item[] => [...new Set(ids)].flatMap((i
 export const kazanilanEsyalar = (j: JourneyState): Item[] => esyalar(j.items ?? []);
 
 /** Biten koşu eşya verir mi: zaferde hep, yenilgide yalnız yeterince savaş kazanıldıysa (ilk savaşta düşüp eşya toplanmasın). */
-export const esyaHakki = (j: JourneyState): boolean => j.result === 'won' || (j.result === 'lost' && kazanilan(j) >= akin.kosuSonu.yenilgiEnAzZafer);
+export const enAzZafer = (j: JourneyState): number => (j.route.kosu?.bant ? tabloAyari(savasSayisi(j)).yenilgiEnAzZafer : akin.kosuSonu.yenilgiEnAzZafer);
+export const esyaHakki = (j: JourneyState): boolean => j.result === 'won' || (j.result === 'lost' && kazanilan(j) >= enAzZafer(j));
 
-/** Uzun koşuyu (7 savaş) bitirenin ek seçimi: yeni eşya teklifleri; başka koşuda boş. */
-export const ekOdulEsyalari = (j: JourneyState): Item[] => (j.result === 'won' && savasSayisi(j) >= akin.kosuSonu.ekOdulUzunluk ? esyalar(akinEkOdulleri(j)) : []);
+/** Uzun koşuyu (7 savaş; tablo akınında 6) bitirenin ek seçimi: yeni eşya teklifleri; başka koşuda boş. */
+export const ekOdulEsyalari = (j: JourneyState): Item[] => (j.result === 'won' && (j.route.kosu?.bant ? tabloAyari(savasSayisi(j)).ekOdul : savasSayisi(j) >= akin.kosuSonu.ekOdulUzunluk) ? esyalar(akinEkOdulleri(j)) : []);
 
 /** Koşuya giren asıl karakterler (hâlâ kayıtlı olanlar). */
 export const kosuKarakterleri = (j: JourneyState, characters: readonly SavedCharacter[]): SavedCharacter[] =>
@@ -83,6 +92,6 @@ export function esyaVer(k: AkinKayit, characters: readonly SavedCharacter[], ite
   if (!c) return null;
   return {
     kayit: { ...k, ek: { ...k.ek, [alan]: { karakter: c.sheet.name, esya: it.id } } },
-    characters: characters.map((x) => (x.id === c.id ? { ...x, sheet: { ...x.sheet, itemNames: [...x.sheet.itemNames, it.name] } } : x)),
+    characters: characters.map((x) => (x.id === c.id ? { ...x, sheet: esyaKazan(x.sheet, it.name) } : x)),
   };
 }

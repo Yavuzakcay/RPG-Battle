@@ -96,5 +96,9 @@
     {"ad": "raylar", "hedef": "derinlikler-mezar-labirenti", "poligon": [[1620, 1420], [1790, 1420], [1760, 1530], [1620, 1530]]},
     {"ad": "mora", "hedef": "derinlikler-lav-salonu", "poligon": [[990, 40], [1100, 40], [1100, 180], [990, 180]]}
   ],
-  "not": "v2 düzeni v1’den ayrı: sıralı salon ve kuyu, ray koridoru, büro. Mezar Labirenti’ne iniş rayların alt ucunda; Mora kapısı kuzeydeki basamaklı ağızda."
+  "not": "v2 düzeni v1’den ayrı: sıralı salon ve kuyu, ray koridoru, büro. Mezar Labirenti’ne iniş rayların alt ucunda; Mora kapısı kuzeydeki basamaklı ağızda.",
+  "gorevler": {
+    "merdiven": {"ad": {"tr": "Merdivene ulaş", "en": "Reach the stairs"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[35, 25], [34, 24], [35, 24], [36, 24], [34, 25], [36, 25], [35, 26], [34, 23], [35, 23], [36, 23], [33, 24], [37, 24], [33, 25], [37, 25], [33, 26], [34, 26], [36, 26], [37, 26], [35, 27], [34, 22], [35, 22], [36, 22], [32, 23], [33, 23], [37, 23], [38, 23], [32, 24], [38, 24], [32, 25], [38, 25]]}]},
+    "barut": {"ad": {"tr": "Barut fıçısını patlat", "en": "Blow up the powder keg"}, "list": [{"id": "yok-1", "kind": "destroy", "objectId": "maden-barutu"}], "nesneler": [{"id": "maden-barutu", "kind": "powderKeg", "at": [33, 14]}]}
+  }
 }

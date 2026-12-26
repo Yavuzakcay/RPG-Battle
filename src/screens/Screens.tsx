@@ -16,7 +16,6 @@ import { newCharacter, characterIssues, type CharacterIssue, type SavedCharacter
 import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
 import { subclassMissing } from '../rules/subclasses';
-import { resourceDef } from '../rules/classFeatures';
 import { masteryOptions, masteryRight, masterySwapLimit, masterySwapProblem, masteryText, weaponMasteryId } from '../rules/mastery';
 import { newId } from '../app/storage';
 import { alignmentEnabled, seruvenMenuEnabled } from '../app/features';
@@ -304,7 +303,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
   const plan = leftBy ? (diePick ?? defaultDiePlan(sheet, props.c.status, 1) ?? {}) : null;
   const planTotal = plan ? Object.values(plan).reduce<number>((n, x) => n + (x ?? 0), 0) : 0;
   const resList = Object.entries(s.resources).filter(([id]) => (full.resources[id] ?? 0) > 0);
-  const res = plain(resList).map(([id, n]) => `${resourceLabel(id, resourceDef(id)?.name)} ${n}/${full.resources[id]}`).join(', ');
+  const res = plain(resList).map(([id, n]) => `${resourceLabel(id)} ${n}/${full.resources[id]}`).join(', ');
   const resIcons = iconed(resList);
   const slots = s.slots.map((n, i) => (full.slots[i] ? `${i + 1}: ${n}/${full.slots[i]}` : '')).filter(Boolean).join(' · ');
   return (
@@ -352,7 +351,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
             {(['arcaneRecovery', 'naturalRecovery'] as const).map((id) => {
               const opts = recoveryOptions(sheet, props.c.status, id);
               if (!opts.length) return null;
-              return <label key={id} className="rest-recovery">{R.recovery(resourceLabel(id, resourceDef(id)?.name))}
+              return <label key={id} className="rest-recovery">{R.recovery(resourceLabel(id))}
                 <select value={recoverPick[id] ?? ''} onChange={(e: { target: { value: string } }) => setRecoverPick((m) => ({ ...m, [id]: e.target.value }))}>
                   <option value="">{R.recoveryAuto}</option>
                   <option value="skip">{R.recoverySkip}</option>

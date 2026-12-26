@@ -7,7 +7,7 @@ import ekVeri from '../../data/esya-etki-ek.json';
 import katalog from '../../data/items-katalog.json';
 import { items } from '../data';
 import { setDefaultRuleVersion } from './create';
-import { buyucu, esyaSahnesi, mk, o, zar, type Kahraman, type Kur, type Sahne, type Sonuc, type Zarlar } from './metinKit';
+import { buyucu, esyaSahnesi, guc, isabet, mk, o, olay, opsiyon, vur, zar, type Kahraman, type Kur, type Sahne, type Sonuc, type Zarlar } from './metinKit';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
 import type { DiceHook, Rng } from '../rules/dice';
 import type { ReactionRequest } from '../rules/reactionChoice';
@@ -19,18 +19,6 @@ const ONCE = V - 1;
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 
 const sahne = (esya: string | string[], surum: number, k: Kahraman = {}, x: Partial<Kur> = {}): Sahne => esyaSahnesi(esya, k, { surum, ...x });
-const opsiyon = (r: Sahne, wid: string, menzilli?: boolean): AttackOption => r.c('A').weaponOptions.find((q) => q.weaponId === wid && (menzilli === undefined || q.ranged === menzilli)) as AttackOption;
-const vur = (r: Sahne, wid: string, z: Zarlar = {}, hedef = 'B', menzilli?: boolean): Sonuc => r.yap({ type: 'attack', actorId: 'A', targetId: hedef, option: opsiyon(r, wid, menzilli) }, zar(z));
-/** Eşya gücünün düğmesi (`<eşya>/<güç>`; `tetik` birden çok düğme varsa). */
-const guc = (r: Sahne, key: string, x: { hedef?: string | null; to?: { col: number; row: number }; tetik?: string; z?: Zarlar } = {}): Sonuc => {
-  const f = (r.c('A').features ?? []).find((q) => q.key.includes(`${key}:`) && (!x.tetik || q.key.endsWith(x.tetik)));
-  if (!f) return { hata: 'düğme yok', events: [] };
-  const hedefli = 'target' in f.effect && !!f.effect.target, yerli = 'hex' in f.effect && !!f.effect.hex;
-  const to = x.to ?? (yerli ? o(4, 3) : undefined);
-  return r.yap({ type: 'use_feature', actorId: 'A', feature: f.key, ...(x.hedef !== null && (hedefli || x.hedef) ? { targetId: x.hedef ?? 'B' } : {}), ...(to ? { to } : {}) }, zar(x.z));
-};
-const isabet = (s: Sonuc | BattleEvent[]) => (Array.isArray(s) ? s : s.events).filter((e) => e.type === 'attack_resolved');
-const olay = <T extends BattleEvent['type']>(s: Sonuc | BattleEvent[], tur: T) => (Array.isArray(s) ? s : s.events).filter((e): e is Extract<BattleEvent, { type: T }> => e.type === tur);
 /** Düşmanın eline verilen pala (oyuncu saldırısıyla aynı yol). */
 const PALA = { label: 'Scimitar', weaponId: 'scimitar', attackBonus: 8, damage: '1d6+3', damageType: 'slashing', ranged: false, spell: false, tag: 'scimitar', ability: 'dex' } as unknown as AttackOption;
 

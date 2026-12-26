@@ -1,7 +1,7 @@
 /**
  * Görev AKIN: Game Master'sız savaş zincirinin üreteci. Tohumdan bir yolculuk güzergâhı kurar (`JourneyRoute`, koşu kipi); koşuyu
  * yolculuk motoru oynatır (`engine.ts`). Harita ve düşman her durakta rastgele, art arda aynı harita gelmez, bütçe durak durak
- * artar, son durak boss. Biyomu seçilen koşunun üreteci `akinBiyom.ts` (buradaki bütçeyle). Düşmanlar bölge karşılaşma üretecinden (`encounter.ts`). Sayılar `data/akin.json`. Saf; canavar verisi
+ * artar, son durak boss. Biyomu seçilen koşu üretilmez, tablodan gelir (`akinTablo.ts`). Düşmanlar bölge karşılaşma üretecinden (`encounter.ts`). Sayılar `data/akin.json`. Saf; canavar verisi
  * yüklü olmalı (`loadMonsters`).
  */
 import data from '../../data/akin.json';
@@ -20,7 +20,7 @@ export const AKIN_UZUNLUKLAR = data.uzunluklar as readonly AkinUzunluk[];
 export interface AkinHarita { mapId: string; varyantlar: string[]; kapali?: string[] }
 /** Karışık koşunun haritaları. */
 export const AKIN_HARITALAR = data.haritalar as readonly AkinHarita[];
-/** AKIN-BIYOM: biyomlarda kullanılanlarla birlikte bütün haritalar. */
+/** Tablo akınlarında kullanılanlarla birlikte bütün haritalar. */
 export const AKIN_BUTUN_HARITALAR: readonly AkinHarita[] = [...AKIN_HARITALAR, ...data.ekHaritalar];
 export const AKIN_BOSSLAR = data.bosslar as readonly string[];
 interface Butce { ilk: number; son: number; boss: number }

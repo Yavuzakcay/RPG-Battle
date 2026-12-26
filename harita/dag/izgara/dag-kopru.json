@@ -58,5 +58,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 700], [50, 700], [50, 870], [0, 870]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 160], [2576, 160], [2576, 540], [2510, 540]]}
   ],
-  "not": "v2 görselinde taş kemer yerine halatlı tahta köprü var (nesne adı ve notu oyuna bağlanırken düzeltilir). Gece görselinde iki küçük köz var (batı 190,1260 ve doğu 2100,380); v1 gecesi ışıksızdı, ışık eklenmedi."
+  "not": "v2 görselinde taş kemer yerine halatlı tahta köprü var (nesne adı ve notu oyuna bağlanırken düzeltilir). Gece görselinde iki küçük köz var (batı 190,1260 ve doğu 2100,380); v1 gecesi ışıksızdı, ışık eklenmedi.",
+  "gorevler": {
+    "koprubasi": {"ad": {"tr": "Köprübaşını 6 tur tut", "en": "Hold the bridgehead for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

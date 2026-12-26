@@ -445,8 +445,9 @@ export function bestAim(state: BattleState, actor: Combatant, spec: AreaTargetSp
   }
   let best: { aim: Offset; foes: number; allies: number; n: number; puan: number } | null = null;
   const lofMemo = new Map<string, LineOfFire>();
+  // METIN-DUZELT PR C: düşmansız nişanı da soran nefeste (sütun kipi) ayağa kaldırılacak dostun altıgeni de nokta adayı.
   const foeHexes = spec.origin === 'point' && !opts.anyPoint
-    ? new Set(Object.values(state.combatants).filter((c) => c.pos && c.side !== actor.side && !c.civilian && c.hp > 0 && sees(c))
+    ? new Set(Object.values(state.combatants).filter((c) => c.pos && (c.side !== actor.side ? !c.civilian && c.hp > 0 && sees(c) : !!opts.dusmansiz && c.hp <= 0 && c.id !== actor.id))
       .map((c) => `${(c.pos as Offset).col},${(c.pos as Offset).row}`))
     : null;
   for (let row = 0; row < size.rows; row++) {

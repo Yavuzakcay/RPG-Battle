@@ -47,5 +47,9 @@
     {"ad": "bati", "hedef": null, "poligon": [[0, 460], [60, 460], [60, 720], [0, 720]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 600], [2576, 600], [2576, 1000], [2510, 1000]]}
   ],
-  "not": "v1’de çukur çok derin su dolu (w); v2 görselinde kuru ve dipsiz, gecede içinden gaz yükseliyor. Taslakta uçurum (u, -3) yazıldı; su mu uçurum mu sorusu DECISIONS.md’de."
+  "not": "v1’de çukur çok derin su dolu (w); v2 görselinde kuru ve dipsiz, gecede içinden gaz yükseliyor. Taslakta uçurum (u, -3) yazıldı; su mu uçurum mu sorusu DECISIONS.md’de.",
+  "gorevler": {
+    "cukur": {"ad": {"tr": "Çukuru aş", "en": "Cross the pit"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[31, 16], [30, 15], [31, 15], [32, 15], [30, 16], [32, 16], [31, 17], [32, 14], [33, 15], [33, 16], [29, 17], [30, 17], [32, 17], [33, 17], [31, 18], [33, 14], [34, 14], [28, 15], [34, 15], [28, 16], [34, 16], [28, 17], [34, 17], [29, 18]]}]},
+    "dayan": {"ad": {"tr": "Çukurun kıyısında 6 tur dayan", "en": "Hold at the pit's edge for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

@@ -52,10 +52,10 @@ const tr = {
     tools: 'Görünüm ve ses', actions: 'Ana menü',
     dex: 'Dungeondex', dexDesc: 'Büyü, eşya, canavar ve kural kayıtları (çevrimdışı)',
     // Görev AKIN: savaş zinciri (ekranın metinleri tembel bölümde, `akin`).
-    akin: 'Akın', akinDesc: 'Game Master gerekmez: art arda 5 ya da 7 savaş, sonunda boss',
+    akin: 'Akın', akinDesc: 'Game Master gerekmez: art arda savaşlar, sonunda boss',
     akinResume: 'Akın sürüyor', akinResumeLine: (n: number, all: number, zorluk: string) => `${n}/${all}. savaş · ${zorluk}`,
     akinDone: (zorluk: string) => `Koşu bitti, sonucu gör · ${zorluk}`,
-    akinDiff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor', malek: 'Malek Koşusu' } as Record<string, string>,
+    akinDiff: { kolay: 'Kolay', normal: 'Normal', zor: 'Zor', kabus: 'Kâbus', malek: 'Malek Koşusu' } as Record<string, string>,
   },
   sound: {
     button: 'Ses', title: 'Ses', channel: { master: 'Ana ses', ambient: 'Ortam', music: 'Müzik', effects: 'Efekt' } as Record<string, string>,
@@ -127,7 +127,7 @@ const tr = {
     classSkills: (why: string) => `Sınıf becerileri: ${why}`, otherSkillsMax: 'Geçmiş ve türden en çok 3 beceri.', speciesSkillMissing: (race: string, n: number) => `${race}: türden gelen ${n} beceriyi seç.`,
     skillBothSources: 'Aynı beceri hem sınıftan hem geçmişten seçilmiş.',
     skillFromBackground: (name: string) => `${name} zaten geçmişten geliyor; başka bir sınıf becerisi seç.`, skillUnknown: 'Bilinmeyen beceri.', speciesSkillList: (list: string) => `Türden gelen beceri şunlardan biri olmalı: ${list}.`,
-    armorMissing: 'Zırh seçilmeli.', itemClassLock: (item: string, cls: string) => `${item}: yalnız ${cls} uyumlanabilir; bu karakterde eşyanın etkisi uygulanmaz.`, familyDup: (a: string, b: string) => `${a} ve ${b}: aynı sınıf silahı ailesinden yalnız bir eşya taşınır (yuva aileye bağlı).`, familySameWeapon: (a: string, b: string, w: string) => `${a} ve ${b} aynı silaha (${w}) bağlı; bir silaha tek sınıf silahı bağlanır.`, itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: çıplak ${ab} ${min} gerekir (şu an ${have}; eşya, büyü ve süren etki artışı sayılmaz); şart karşılanmadan eşyanın etkisi uygulanmaz.`, attuneMax: (max: number, n: number) => `Uyum gerektiren en çok ${max} eşya (${n} seçildi).`,
+    armorMissing: 'Zırh seçilmeli.', itemClassLock: (item: string, cls: string) => `${item}: yalnız ${cls} uyumlanabilir; bu karakterde eşyanın etkisi uygulanmaz.`, familyDup: (a: string, b: string) => `${a} ve ${b}: aynı sınıf silahı ailesinden yalnız bir eşya taşınır (yuva aileye bağlı).`, tabanSec: (item: string) => `${item}: hangi silah ya da zırh olduğu seçilmeli.`, itemRequires: (item: string, ab: string, min: number, have: number) => `${item}: çıplak ${ab} ${min} gerekir (şu an ${have}; eşya, büyü ve süren etki artışı sayılmaz); şart karşılanmadan eşyanın etkisi uygulanmaz.`, attuneMax: (max: number, n: number) => `Uyum gerektiren en çok ${max} eşya (${n} seçildi).`,
     carryOver: (w: number, cap: number) => `Taşınan ${w} lb, kapasite ${cap} lb (Güç × 15).`, weaponUnknown: (name: string) => `Bilinmeyen silah: ${name}`,
     spellNotAllowed: (sp: string) => `${sp} bu sınıf ve seviyede seçilemez.`,
     discoveryCap: (cap: number, n: number) => `Başka listelerden en çok ${cap} büyü (${n} seçildi).`,

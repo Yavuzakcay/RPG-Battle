@@ -278,7 +278,7 @@
       { "kimlikler": ["deltlet", "deltyr", "deltadrake", "deltawyrm"], "eylemler": { "Jade Beam": "delta-gem-dragon-beam", "Psychic Breath": "delta-gem-dragon-beam" } },
       { "kimlikler": ["sigmlet", "sigmyr", "sigmadrake", "sigmawyrm"], "eylemler": { "Rainbow Burst": "sigma-gem-dragon-rainbow", "Radiant Breath": "sigma-gem-dragon-rainbow" } },
       { "kimlikler": ["gamlet", "gammyr", "gammadrake", "gammawyrm"], "eylemler": { "Violet Soundwave": "gamma-gem-dragon-sound", "Force Breath": "gamma-gem-dragon-sound" } },
-      { "kimlikler": ["dragon-of-hexonia-a", "dragon-of-hexonia-b"], "eylemler": { "Judgment Breath": { "cizgi": "ejder-isin-hexonia", "koni": "ejder-nefes-hexonia" }, "Ten Seals Breath": { "cizgi": "ejder-isin-muhur", "koni": "ejder-nefes-muhur" } } },
+      { "kimlikler": ["dragon-of-hexonia-a", "dragon-of-hexonia-b"], "eylemler": { "Judgment Breath": { "cizgi": "ejder-isin-hexonia", "koni": "ejder-nefes-hexonia", "sutun": "gokten-sutun" }, "Ten Seals Breath": { "cizgi": "ejder-isin-muhur", "koni": "ejder-nefes-muhur", "sutun": "gokten-sutun" } } },
       { "kimlikler": ["tutsak-dragon"], "eylemler": { "Continent Roar Breath": { "cizgi": "ejder-isin-tutsak", "koni": "ejder-nefes-tutsak" } } },
       { "kimlikler": ["kozmik-anka", "kozmik-anka-savas"], "eylemler": { "Celestial Glide": { "cizgi": "isin-kozmik-alev" }, "Star Flame Breath": { "cizgi": "anka-isin", "koni": "anka-nefes" } } }
     ]
@@ -295,6 +295,20 @@
   "zeminKucuk": { "_not": "Control Water efekt sayfası (yalnız görsel): alanın yarıçapı `enCokYaricapFt` (ft; okunurken altıgene çevrilir) ya da daha küçükken `zemin` yerine bu efekt (girdabın tabanı: 4. seviye slotta 2 altıgen, data/girdap.json tabanYaricap; büyük slotta halka). Yalnız alan kimliği bire bir eşleşen büyü (Whirlpool alanı `control-water`; taşkın/yarılma `control-water:terrain` hiç yama çizmez).", "control-water": { "efekt": "zemin-girdap-sarmal", "enCokYaricapFt": 10 } },
   "zeminIzgara": { "_not": "Bu zemin dokularının üstüne alanın altıgen çizgileri (`.hx` ile aynı) yeniden çizilir: opak dokuda ızgara okunur kalsın (yalnız görünüm).", "liste": ["zemin-girdap-halka", "zemin-girdap-sarmal"] },
   "zeminYaricap": { "_not": "EFEKT-BAGLA: zemin dokusunun en büyük çizim yarıçapı (5 ft altıgeni, ince ızgarada aynı fiziksel boy; alan bundan büyükse doku merkezde bu boyda kalır). DBF boncuğu patlama alanının ortasında tek altıgenlik boncuk.", "zemin-boncuk": 1 },
+  "eleGecirme": {
+    "_not": "UNUTULANLAR-1 PR 2 (yalnız görünüm): ele geçirme (Ghost Possession). gecis: ele geçirenden bedene uçan sis (bitince bedenden çıkana geri); varis: bedene girişte tek seferlik; halka: ele geçirme sürdükçe bedenin çevresinde dönen halka (bastırılmışken çizilmez).",
+    "gecis": "gaseous-form", "varis": "hedef-iskelet-el", "halka": "rozet-olum-korumasi", "olcek": 1.25
+  },
+  "jetonNuru": {
+    "_not": "UNUTULANLAR-1 PR 2 (yalnız görünüm): jeton görselinin yüzünde hafif ışık. Anahtar: görsel adının sonu. yuz: yüzün merkezi (jeton karesine oran), boy: ışığın çapı (jeton boyuna oran), opaklik ± parilti (sureMs'de bir soluk alır; hareketi azaltta sabit).",
+    "-paladin-ID10.webp": { "sprite": "rozet-isik", "yuz": [0.52, 0.27], "boy": 0.62, "opaklik": 0.34, "parilti": 0.12, "sureMs": 3600 }
+  },
+  "haritaSprite": {
+    "_not": "UNUTULANLAR-1 PR 2 (yalnız görünüm): harita görseline çizilmiş şeyin üstünde dönen sprite. Anahtar: varyant görseli. merkez, en, boy: görselin yüzdesi; kare: şeridin kullanılan karesi; kirp: karenin ortasından alınan bölüm (oran); sureMs: bir tur. Efekt ayarı kapalı ya da hareketi azaltta çizilmez (çizim zaten görselde).",
+    "maps/col/col-sutun-harabesi-gece-v2.webp": [
+      { "sprite": "zaman-girdap", "kare": 4, "merkez": [84.1, 29.4], "en": 4.1, "boy": 18.4, "egim": 6, "kirp": 0.62, "filtre": "grayscale(1) sepia(1) hue-rotate(175deg) saturate(4) brightness(0.6)", "karisim": "hard-light", "opaklik": 0.65, "sureMs": 5200 }
+    ]
+  },
   "etkiHalka": { "irresistible-dance": { "sprite": "rozet-dans", "olcek": 1.7 } },
   "auraBuyu": {
     "spirit-guardians": { "sprite": "aura-altin", "ft": 15 }, "aura-of-life": { "sprite": "aura-altin", "ft": 30 }, "holy-aura": { "sprite": "aura-altin", "ft": 30 },

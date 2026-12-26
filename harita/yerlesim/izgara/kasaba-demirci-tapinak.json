@@ -81,5 +81,8 @@
   ],
   "yerler": [
     {"yol": "oneriHedef.nesneler[0].at", "noktalar": [[2075, 1043]]}
-  ]
+  ],
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Demirciyi 6 tur savun", "en": "Defend the smithy for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

@@ -190,6 +190,7 @@ function areaEn(a) {
   if (a.shape === 'line') return `${who} in a ${a.sizeFt}-foot-long, ${a.widthFt}-foot-wide Line`;
   if (a.shape === 'cone') return `${who} in a ${a.sizeFt}-foot Cone`;
   if (a.shape === 'emanation') return `${who} in a ${a.sizeFt}-foot Emanation originating from the attacker`;
+  if (a.gokten) return `${who} in a ${a.sizeFt}-foot-radius column from the sky, centered on a point the attacker can see within ${a.rangeFt} feet`;
   return `${who} in a ${a.sizeFt}-foot-radius Sphere centered on a point within ${a.rangeFt} feet`;
 }
 const trMelee = (bonus, reach, dice, type, extras = [], tail = '') => `Yakın dövüş saldırısı +${bonus}, erişim ${reach} ft; isabette ${spaced(dice)} ${TR_TUR[type]} hasar${extrasOf(extras).tr}${tail}.`;
@@ -199,11 +200,19 @@ const ALL10 = ['acid', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'poison
 // ------------------------------------------------------------------ NEFES-IKI-KIP (kural sürümü 171; belge §1 Eylem 8, §2 Eylem 11–12)
 // Nefesin iki kipi: kaydın kendisi IŞIN (çizgi; 170 ve altı savaşın tek nefesi), `kipler` NEFES (koni). Değerler belgede açık yazılır,
 // burada hesaplanmaz: koni uzunluğu çizginin 3/4'ü, zar sayısı %75 (aşağı). `sarj`: aynı adlı grubun ortak şarjı. Motor yaratık adına bakmaz.
-/** Işın kaydına ortak şarj ve nefes kipi; `o` saveAttack seçenekleri, `koni` nefes kipinin değerleri, `ek` ek veri alanları (`dostIyilestir`, `herZayiflik`…). */
-function ikiKip(name, o, koni, ek = {}, koniEk = {}) {
+// METIN-DUZELT PR C (203): üçüncü kip SÜTUN (`sutun`: menzil ve yarıçap), ışının değerleriyle gökten inen çember.
+/** Işın kaydına ortak şarj ve öteki kipler; `o` saveAttack seçenekleri, `koni` nefes kipinin değerleri, `ek` ek veri alanları (`dostIyilestir`, `herZayiflik`…), `sutun` gökten sütun (203+). */
+function ikiKip(name, o, koni, ek = {}, koniEk = {}, sutun = null) {
   const isin = saveAttack(name, o);
   const nefes = saveAttack(name, { ...o, dice: koni.dice, ...(koni.extras ? { extras: koni.extras } : {}), area: { shape: 'cone', sizeFt: koni.sizeFt, origin: 'self', targets: o.area.targets } });
-  return { ...isin, sarj: 'nefes', kip: 'isin', ...ek, kipler: [{ kip: 'nefes', damage: nefes.damage, damageDice: nefes.damageDice, range: nefes.range, rider: nefes.rider, area: nefes.area, ...(koni.extras ? { saveEk: koni.extras } : {}), ...koniEk }] };
+  return { ...isin, sarj: 'nefes', kip: 'isin', ...ek, kipler: [{ kip: 'nefes', damage: nefes.damage, damageDice: nefes.damageDice, range: nefes.range, rider: nefes.rider, area: nefes.area, ...(koni.extras ? { saveEk: koni.extras } : {}), ...koniEk },
+    ...(sutun ? [sutunKip(name, o, sutun, ek)] : [])] };
+}
+
+/** METIN-DUZELT PR C (203): sütun kipi; hasar, kurtarma ve dost iyileştirmesi ışınınki. */
+function sutunKip(name, o, { sizeFt, rangeFt }, ek) {
+  const a = saveAttack(name, { ...o, area: { shape: 'sphere', sizeFt, origin: 'point', rangeFt, targets: o.area.targets, gokten: true } });
+  return { kip: 'sutun', surum: 203, damage: a.damage, range: a.range, area: a.area, ...(ek.dostIyilestir ? { dostIyilestir: ek.dostIyilestir } : {}) };
 }
 
 // ------------------------------------------------------------------ 1. Captive Dragon (belge §1)
@@ -270,10 +279,12 @@ function dragonOfHexonia(variant) {
   const nefes = { ability: 'con', dc: 32, dice: '30d10', type: 'force', extras: [{ dice: '20d10', type: 'radiant' }], recharge: 5,
     area: { shape: 'line', sizeFt: 300, widthFt: 30, origin: 'self', targets: 'enemies' }, failText: 'a foe reduced to 0 Hit Points is disintegrated; allies and cities take no damage' };
   const koni = { sizeFt: 225, dice: '22d10', extras: [{ dice: '15d10', type: 'radiant' }] };
-  // Judgment Breath alandaki dostu iyileştirir (`dostIyilestir`: ışında 100, nefeste 75 HP); Ten Seals Breath iyileştirmez, hedefin her
+  // METIN-DUZELT PR C (kullanıcı kararı 2026-12-25): sütunun menzili 300 ft, yarıçapı 60 ft.
+  const sutun = { sizeFt: 60, rangeFt: 300 };
+  // Judgment Breath alandaki dostu iyileştirir (`dostIyilestir`: ışında ve sütunda 100, nefeste 75 HP); Ten Seals Breath iyileştirmez, hedefin her
   // zayıflığını tetikler (`herZayiflik`). İkisinin şarjı ortak (`sarj`).
-  const breath = ikiKip('Judgment Breath', nefes, koni, { dostIyilestir: { hp: 100 } }, { dostIyilestir: { hp: 75 } });
-  const tenSeals = { ...ikiKip('Ten Seals Breath', nefes, koni, { herZayiflik: true }), surum: 171, adTr: 'On Mühür Nefesi' };
+  const breath = ikiKip('Judgment Breath', nefes, koni, { dostIyilestir: { hp: 100 } }, { dostIyilestir: { hp: 75 } }, sutun);
+  const tenSeals = { ...ikiKip('Ten Seals Breath', nefes, koni, { herZayiflik: true }, {}, sutun), surum: 171, adTr: 'On Mühür Nefesi' };
   return {
     id: `dragon-of-hexonia-${variant}`, name: 'Dragon of Hexonia', size: 'G', ac: 30, hp: 2500, speed: 80, fly: 200, swim: 100,
     abilities: { str: 36, dex: 18, con: 36, int: 30, wis: 32, cha: 34 }, saves: { str: 25, dex: 16, con: 25, int: 22, wis: 23, cha: 24 }, skills: { perception: 23 },
@@ -298,7 +309,7 @@ function dragonOfHexonia(variant) {
       'Trait: Spell-Reflecting Crystal Shell (büyü yansıtma)',
       'Trait: Size Shift (serbest eylemle boyut değiştirme)',
       'Sovereign Presence: alan 60 ft türetildi',
-      'Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma, gökten dikey sütun seçeneği',
+      'Judgment Breath: ikinci hasar (20d10 radiant), atomlarına ayırma',
       'Shaper Claw: 1 tur AC −3; Landslide Tail: 15 ft yarıçapta 40 ft savurma',
       'Seal That Strips Darkness (1/UD): anlatı eylemi',
       'Legendary Actions: Tectonic Shift yükseltme/çökertme; Ten Seals Burst Dispel ve dost iyileşmesi',
@@ -324,12 +335,12 @@ function dragonOfHexonia(variant) {
       ['action', 'World-Breaker Bite', trMelee(25, 20, '6d12+13', 'piercing', [{ dice: '6d10', type: 'force' }, { dice: '6d10', type: 'radiant' }]), enMelee(bite.atk)],
       ['action', 'Shaper Claw', trMelee(25, 20, '5d10+13', 'slashing', [{ dice: '4d10', type: 'force' }], '; hedefin AC\'si 1 tur 3 düşer'), `${enMelee(claw.atk).replace(/\.$/, '')}, and the target takes a −3 penalty to AC for 1 round.`, 'continent-shaper-claw'],
       ['action', 'Landslide Tail', trMelee(25, 30, '5d12+13', 'bludgeoning', [], '; hedefin 15 ft yarıçapındaki herkes 40 ft savrulur ve Prone olur'), `${enMelee(tail.atk).replace(/\.$/, '')}. Each creature within 15 feet of the target is flung 40 feet and has the Prone condition.`, 'continent-tail'],
-      ['action', 'Judgment Breath (Recharge 5–6)', 'Kozmik ışık ateşler; iki kipten birini seçer. Işın: 300 ft uzunluğunda, 30 ft genişliğinde hat (ya da gökten 60 ft yarıçaplı sütun); 30d10 kuvvet ve 20d10 ışıltı. Nefes: 225 ft koni; 22d10 kuvvet ve 15d10 ışıltı. Düşmanlar DC 32 CON kurtarma zarı atar, başaran yarı hasar alır; 0 HP\'ye inen atomlarına ayrılır. Dostlar zarar görmez, Işında 100, Nefeste 75 can iyileşir (0 HP\'deki de; ölü iyileşmez). Şarjı Ten Seals Breath ile ortaktır: şarj başına ikisinden biri.',
-        `The dragon chooses one of two modes. Beam: ${breath.damage} Breath: ${breath.kipler[0].damage} In either mode, allies in the area regain Hit Points: 100 with the Beam or 75 with the Breath (an ally at 0 Hit Points is healed too, but not a dead one). It shares its Recharge with Ten Seals Breath: one of the two per Recharge.`, 'continent-judgment-breath'],
-      ['action', 'Ten Seals Breath (Recharge 5–6)', 'On Mühür Nefesi: kipleri, alanı, kurtarma zarı ve hasarı Judgment Breath ile aynıdır (Işın 30d10 kuvvet + 20d10 ışıltı, Nefes 22d10 + 15d10; DC 32 CON, başarıda yarı) ama dostları iyileştirmez. Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki katına çıkar (bir kez), herhangi bir hasar türüne karşı kurtarma dezavantajı varsa bu zarda da işler. Direnç ve bağışıklık gerçek türe göre kalır. Şarjı Judgment Breath ile ortaktır.',
-        `The dragon chooses one of two modes, with the same area, saving throw, and damage as Judgment Breath. Beam: ${tenSeals.damage} Breath: ${tenSeals.kipler[0].damage} It doesn't heal allies. It counts as every damage type against the target: if the target has Vulnerability to any damage type, this breath's damage is doubled (once, even with several Vulnerabilities), and if the target has Disadvantage on saving throws against any damage type, that Disadvantage applies to this save. It shares its Recharge with Judgment Breath: one of the two per Recharge.`],
+      ['action', 'Judgment Breath (Recharge 5–6)', 'Kozmik ışık ateşler; üç kipten birini seçer. Işın: 300 ft uzunluğunda, 30 ft genişliğinde hat; 30d10 kuvvet ve 20d10 ışıltı. Sütun: 300 ft içinde gördüğü bir noktaya gökten iner, yarıçapı 60 ft; hasarı Işınla aynı. Nefes: 225 ft koni; 22d10 kuvvet ve 15d10 ışıltı. Düşmanlar DC 32 CON kurtarma zarı atar, başaran yarı hasar alır; 0 HP\'ye inen atomlarına ayrılır. Dostlar zarar görmez, Işında ve Sütunda 100, Nefeste 75 can iyileşir (0 HP\'deki de; ölü iyileşmez). Şarjı Ten Seals Breath ile ortaktır: şarj başına ikisinden biri.',
+        `The dragon chooses one of three modes. Beam: ${breath.damage} Column: ${breath.kipler[1].damage} Breath: ${breath.kipler[0].damage} In every mode, allies in the area regain Hit Points: 100 with the Beam or the Column, or 75 with the Breath (an ally at 0 Hit Points is healed too, but not a dead one). It shares its Recharge with Ten Seals Breath: one of the two per Recharge.`, 'continent-judgment-breath'],
+      ['action', 'Ten Seals Breath (Recharge 5–6)', 'On Mühür Nefesi: kipleri, alanı, kurtarma zarı ve hasarı Judgment Breath ile aynıdır (Işın ve Sütun 30d10 kuvvet + 20d10 ışıltı, Nefes 22d10 + 15d10; DC 32 CON, başarıda yarı) ama dostları iyileştirmez. Hedefin aleyhine her hasar türünden sayılır: herhangi bir türe zayıflığı varsa hasar iki katına çıkar (bir kez), herhangi bir hasar türüne karşı kurtarma dezavantajı varsa bu zarda da işler. Direnç ve bağışıklık gerçek türe göre kalır. Şarjı Judgment Breath ile ortaktır.',
+        `The dragon chooses one of three modes, with the same areas, saving throw, and damage as Judgment Breath. Beam: ${tenSeals.damage} Column: ${tenSeals.kipler[1].damage} Breath: ${tenSeals.kipler[0].damage} It doesn't heal allies. It counts as every damage type against the target: if the target has Vulnerability to any damage type, this breath's damage is doubled (once, even with several Vulnerabilities), and if the target has Disadvantage on saving throws against any damage type, that Disadvantage applies to this save. It shares its Recharge with Judgment Breath: one of the two per Recharge.`],
       ['action', 'Seal That Strips Darkness (1/Long Rest)', 'Savaş dışı; Game Master uygular. 300 ft içindeki bir eserin ya da hedefin bütün lanetlerini siler. Hex zırhını parçalar, kılıcı Devrim Simgesi\'ne çevirir ve partiye Koruyucu Ejderha Mührü verir.', 'Out of battle; applied by the Game Master. It removes every curse from an artifact or target within 300 feet. It shatters Hex\'s armor, turns the sword into the Symbol of Revolution, and grants the party the Guardian Dragon Seal.'],
-      ['legendary', 'Tectonic Shift', '60 ft\'lik bir alanı 30 ft yükseltir ya da çökertir; alandakiler Prone olur.', 'It raises or sinks a 60-foot area by 30 feet; creatures there have the Prone condition.'],
+      ['legendary', 'Tectonic Shift', 'Yanında düşman yoksa hızı kadar yaklaşır, sonra yeri sarsar: 60 ft içinde havada olmayan herkesin konsantrasyonu bozulur, Medium ve daha küçük olanlar Prone olur (kurtarma yok).', 'If no enemy is next to it, it moves up to its Speed; then it shakes the ground: every creature within 60 feet that isn\'t airborne loses Concentration and, if Medium or smaller, has the Prone condition (no saving throw).'],
       ['legendary', 'Lightning Spear Rain', '4 altıgendeki herkes DC 32 DEX kurtarma zarı atar; kaybeden 8d10 yıldırım ve 8d10 kuvvet hasarı alır.', 'Dexterity Saving Throw: DC 32, each creature in 4 hexes. Failure: 8d10 Lightning damage plus 8d10 Force damage.'],
       ['legendary', 'Ten Seals Burst', '60 ft içindeki herkes DC 32 CON kurtarma zarı atar; kaybeden 12d10 kuvvet ve 12d10 ışıltı hasarı alır, üzerindeki büyüler dağılır. Dostlar 100 can iyileşir.', 'Constitution Saving Throw: DC 32, each creature within 60 feet. Failure: 12d10 Force damage plus 12d10 Radiant damage, and magic on the target is dispelled. Allies regain 100 Hit Points.'],
     ],

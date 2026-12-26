@@ -525,9 +525,35 @@ function syncUnconsciousProne(prev: BattleState, next: BattleState): BattleState
 const yalin = (e: BattleEvent): boolean => e.type === 'slot_spent' || (e.type === 'trait_turn' && !e.trait.startsWith('aura'));
 const esitlenmis = new WeakSet<BattleState>();
 
+/**
+ * Ham olay + eşitlemeler, yazıldığı sırayla. Görev DERLEME-HIZI: yeni eşitleme ayrı satır olarak eklenir, `f(g(h(…)))` diye iç içe
+ * yazılmaz: Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlar (20 düzey derlemeyi 400 sn uzatıyordu).
+ */
 function applyEventCore(state0: BattleState, event: BattleEvent): BattleState {
   const state = esnekBirak(state0, event);
-  const next = esnekEsitle(state, yalin(event) && esitlenmis.has(state) ? applyRaw(state, event) : syncSwallowed(syncAuthority(syncRiders(syncDominatedReactions(syncAuras(syncAllegiance(trackPools(state, pruneZones(syncBoyut(pruneEffects(pruneTimers(dropBrokenRage(dropBrokenConcentration(consumeSingles(breakOnAct(holdPools(state, dropOnDamage(state, markDeaths(state, applyRaw(state, event)), event), event), event), event))))))), event)))), state)), state));
+  const esitle = !(yalin(event) && esitlenmis.has(state));
+  let s = applyRaw(state, event);
+  if (esitle) {
+    s = markDeaths(state, s);
+    s = dropOnDamage(state, s, event);
+    s = holdPools(state, s, event);
+    s = breakOnAct(s, event);
+    s = consumeSingles(s, event);
+    s = dropBrokenConcentration(s);
+    s = dropBrokenRage(s);
+    s = pruneTimers(s);
+    s = pruneEffects(s);
+    s = syncBoyut(s);
+    s = pruneZones(s);
+    s = trackPools(state, s, event);
+    s = syncAllegiance(s);
+    s = syncAuras(s);
+    s = syncDominatedReactions(s);
+    s = syncRiders(s, state);
+    s = syncAuthority(s);
+    s = syncSwallowed(s, state);
+  }
+  const next = esnekEsitle(state, s);
   esitlenmis.add(next);
   return next;
 }

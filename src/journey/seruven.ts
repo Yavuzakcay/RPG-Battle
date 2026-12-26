@@ -4,6 +4,7 @@
  * parçalarıyla kurulur (sim senaryosu ya da sefer düğümü → `JourneyStop`, `app/seruvenBattle.ts`); parti durumu,
  * altın, iksir, XP aynı alanlarda. Saf; zarlar rng'den (şimdilik zar yok).
  */
+import { kusanili } from '../rules/kusanmaHook';
 import { reduceRoam, roamEvents, type RoamCommand, type RoamEvent } from '../world/roam';
 import { withFog } from '../world/seruvenFog';
 import data from '../../data/seruven.json';
@@ -615,7 +616,7 @@ export function linkCrossable(s: SeruvenState, l: SeruvenLink): boolean {
 export function heavyArmorMember(s: SeruvenState): string | null {
   for (const m of s.party) {
     if (m.status.dead || m.status.hp <= 0) continue;
-    if (armor.find((a) => a.name === m.sheet.armorName)?.type === 'heavy') return m.name;
+    if (armor.find((a) => a.name === kusanili(m.sheet).armorName)?.type === 'heavy') return m.name;
   }
   return null;
 }

@@ -1,0 +1,15 @@
+{
+  "not": "Görev UNUTULANLAR-1 PR 2 (yalnız Dungeondex): kartın evrim şeridi (aynı hattın evreleri yan yana). Burada yalnız başka veriden okunamayan hatlar, küçükten büyüğe: Cuggul kabileleri ve Bükrek. Mühür Ruhları `cizgi`/`kademe`den (bosslar-muhur.json), mücevher ejderhaları `hatlar.<hat>.kimlikler`den (canavarlar-kadim.json) okunur. Kayıtta olmayan kimlik testte yakalanır.",
+  "hatlar": [
+    ["cuggul-forest-1", "cuggul-forest-2", "cuggul-forest-3", "cuggul-forest-boss"],
+    ["cuggul-meadow-1", "cuggul-meadow-2", "cuggul-meadow-3", "cuggul-meadow-boss"],
+    ["cuggul-ice-1", "cuggul-ice-2", "cuggul-ice-3", "cuggul-ice-boss"],
+    ["cuggul-lava-1", "cuggul-lava-2", "cuggul-lava-3", "cuggul-lava-boss"],
+    ["cuggul-rock-1", "cuggul-rock-2", "cuggul-rock-3", "cuggul-rock-boss"],
+    ["cuggul-root-1", "cuggul-root-2", "cuggul-root-3", "cuggul-root-boss"],
+    ["cuggul-sand-1", "cuggul-sand-2", "cuggul-sand-3", "cuggul-sand-boss"],
+    ["cuggul-swamp-1", "cuggul-swamp-2", "cuggul-swamp-3", "cuggul-swamp-boss"],
+    ["cuggul-light-1", "cuggul-light-2", "cuggul-light-3", "cuggul-light-boss"],
+    ["bukrek-yavrusu", "gonca-i-bukrek"]
+  ]
+}

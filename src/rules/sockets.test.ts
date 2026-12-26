@@ -32,7 +32,7 @@ describe('mühür taşı yuvaları', () => {
   it('gevşek taş etkisiz; yuvadaki Uyanmış taş eşya etkisini verir', () => {
     const loose = bor({ itemNames: [nm('awakened-elemental-stone-fire')] });
     expect(activeItemNames(loose)).not.toContain(nm('awakened-elemental-stone-fire'));
-    const set = bor({ itemNames: [nm('twilight-leather')], yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } });
+    const set = bor({ armorName: 'Studded Leather Armor', itemNames: [nm('twilight-leather')], yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } });
     expect(activeItemNames(set)).toContain(nm('awakened-elemental-stone-fire'));
   });
 
@@ -58,7 +58,7 @@ describe('mühür taşı yuvaları', () => {
 
 describe('sabit hasar azaltma kancası (kanca listesi)', () => {
   it('Kıvılcım Yeleği kesici −1; Cehennem Ocağı Plakası her türe −2 (dirençten sonra)', () => {
-    const a = damageProfile(combatantFromSheet(bor({ itemNames: [nm('sparkmesh-chain-shirt')] }), { id: 'b', ownerId: 'p' }));
+    const a = damageProfile(combatantFromSheet(bor({ armorName: 'Breastplate', itemNames: [nm('sparkmesh-chain-shirt')] }), { id: 'b', ownerId: 'p' }));
     expect(adjustDamage(10, 'slashing', a).amount).toBe(9);
     expect(adjustDamage(10, 'lightning', a).amount).toBe(5);
     const h = damageProfile(combatantFromSheet(bor({ itemNames: [nm('hellforge-plate')] }), { id: 'b', ownerId: 'p' }));

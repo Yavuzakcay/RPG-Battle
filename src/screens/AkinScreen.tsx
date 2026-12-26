@@ -6,15 +6,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGeri } from '../app/geriTusu';
 import { autoShortRestDice, currentStop, isFinalStop, longRestBlock, shortRestsLeft } from '../journey/engine';
-import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
-import { AKIN_BIYOMLAR, akinBiyomu } from '../journey/akinBiyom';
+import { AKIN_UZUNLUKLAR, AKIN_ZORLUKLAR, partiSeviyesi, type AkinUzunluk, type AkinZorluk } from '../journey/akin';
+import { AKIN_BANTLAR, AKIN_BIYOMLAR, TABLO_ZORLUKLAR, akinBul, oynananSavaslar, partiBandi, tabloAyari, type TabloZorluk } from '../journey/akinTablo';
 import { deneme, diriltenler, kazanilan, kosuUzunKalan, savasNo, savasSayisi } from '../journey/kosu';
-import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
-import { akinBaslat, akinOturumu } from '../app/akinBattle';
+import type { JourneyCommand, JourneyMember, JourneyPrize, JourneyState, JourneyStop } from '../journey/types';
+import { akinBaslat, akinOturumu, type KosuSecimi } from '../app/akinBattle';
 import { HAZIR_SEVIYELER, HAZIR_VARSAYILAN, hazirParti } from '../app/akinHazir';
-import { KARISIK, akinDereceleri, dereceAnahtari, malekDerecesi } from '../app/akinDerece';
+import { KARISIK, akinDereceleri, dereceAnahtari, malekDerecesi, tabloDereceAnahtari } from '../app/akinDerece';
 import { MALEK, MALEK_SIRA, MALEK_TEKLIF_HARITA } from '../app/malekKosusu';
-import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
+import { akinKomut, ekOdulEsyalari, enAzZafer, esyaAdaylari, esyaHakki, esyaVer, kazanilanEsyalar, kosuKarakterleri, savasSonu } from '../app/akinKosu';
+import { durakGorevi } from '../app/akinGorev';
 import { alabilenler, iksirAlabilenler } from '../app/akinOdul';
 import { ayirAkin, clearAkin, clearAkinSavas, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from '../app/akinSave';
 import { themeLabel } from '../app/diceUnlock';
@@ -32,9 +33,11 @@ import { uyelikleriOf } from '../rules/odaUyeligi';
 import { AvatarBadge } from '../ui/Avatar';
 import { sheetClassLevel } from '../ui/classLabel';
 import { itemSummary } from '../ui/equipmentText';
-import { describeTr } from '../ui/trDesc';
+import { describeTr, gucMetni } from '../ui/trDesc';
+import { reducedMotion } from '../ui/effectsSetting';
 import { IconCrown, IconOnslaught } from '../ui/icons';
 import type { Session } from '../ui/session';
+import { AkinKarti } from './akin/AkinKarti';
 import './akin.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -89,8 +92,8 @@ export function AkinScreen(props: {
         {bozuk ? (
           <section className="panel akin-son"><p role="alert">{A.broken}</p><button type="button" onClick={() => { ayirAkin(); sifirla(); }}>{A.clear}</button></section>
         ) : !kayit ? (
-          <Kurulum characters={props.characters.filter(aktifMi)} onStart={(party, zorluk, uzunluk, biyom, hazir) => {
-            const r = akinKomut(null, akinBaslat(party, zorluk, uzunluk, yeniTohum(), biyom), Math.random, hazir ? { hazir: true } : {});
+          <Kurulum characters={props.characters.filter(aktifMi)} onStart={(party, secim, hazir) => {
+            const r = akinKomut(null, akinBaslat(party, secim, yeniTohum()), Math.random, hazir ? { hazir: true } : {});
             if (r.ok) savasa(r.kayit); else setError(r.error);
           }} />
         ) : kayit.state.result ? (
@@ -109,8 +112,11 @@ export function AkinScreen(props: {
 
 const haritaAdi = (mapId?: string): string => { try { return mapId ? t().gm.mapInfo[mapId]?.name ?? getMap(mapId).name : ''; } catch { return ''; } };
 const biyomAdi = (id: string = KARISIK): string => t().akin.biome[id] ?? id;
+const gorevAdi = (stop: JourneyStop | undefined): string => { try { return durakGorevi(stop)?.ad[getLang()] ?? ''; } catch { return ''; } };
+const GOREV_BASLIK = { tamam: 'done', yapilmadi: 'notDone', basarisiz: 'failed' } as const;
 const malekMi = (j: JourneyState): boolean => j.route.kosu?.ozel === MALEK;
-const kosuAdi = (j: JourneyState): string => biyomAdi(malekMi(j) ? MALEK : j.route.kosu?.biyom);
+const kosuAdi = (j: JourneyState): string => { const k = j.route.kosu, ad = biyomAdi(malekMi(j) ? MALEK : k?.biyom); return k?.bant ? `${ad} · ${j.route.name[getLang()]}` : ad; };
+const zorlukAdi = (j: JourneyState): string => t().home.akinDiff[j.route.kosu?.zorluk ?? j.difficulty] ?? '';
 /** Malek Koşusu'nun derecesi: "5/7" ya da "7/7 · 2. deneme". */
 const malekDerece = (): string => {
   const d = malekDerecesi(), n = MALEK_SIRA.length;
@@ -118,24 +124,44 @@ const malekDerece = (): string => {
 };
 
 // ------------------------------------------------------------------ kurulum
-function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCharacter[], zorluk: AkinZorluk, uzunluk: AkinUzunluk, biyom: string, hazir: boolean) => void }) {
+function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCharacter[], secim: KosuSecimi, hazir: boolean) => void }) {
   const A = t().akin;
   const H = t().home;
   const [hazir, setHazir] = useState(props.characters.length === 0);
   const [secili, setSecili] = useState<string[]>(() => props.characters.slice(0, MAX_PARTY).map((c) => c.id));
   const [seviye, setSeviye] = useState(HAZIR_VARSAYILAN);
-  const [zorluk, setZorluk] = useState<AkinZorluk>('normal');
+  const [zorluk, setZorluk] = useState<TabloZorluk>('normal');
   const [uzunluk, setUzunluk] = useState<AkinUzunluk>(5);
   const [biyom, setBiyom] = useState(KARISIK);
-  const final = akinBiyomu(biyom)?.final;
   const [hazirlar] = useState(() => new Map<number, SavedCharacter[]>());
   const hazirlik = (lv: number) => { const l = hazirlar.get(lv) ?? hazirParti(lv); hazirlar.set(lv, l); return l; };
   const party = hazir ? hazirlik(seviye) : props.characters.filter((c) => secili.includes(c.id));
   const dereceler = akinDereceleri();
   const malek = biyom === MALEK;
   const malekEnIyi = malekDerece();
-  const n = dereceler[dereceAnahtari(zorluk, uzunluk, biyom)] ?? 0;
-  const derece = malek ? malekEnIyi : n ? `${n}/${uzunluk}` : '';
+  const seviyeler = party.map((c) => c.sheet.level);
+  const partininki = partiBandi(seviyeler);
+  // Bant partinin seviyesiyle gelir; dokunulursa seçilen kalır.
+  const [seciliBant, setBant] = useState<number | null>(null);
+  const bant = seciliBant ?? partininki;
+  const [alt, ust] = AKIN_BANTLAR[bant - 1] as readonly [number, number];
+  const lv = partiSeviyesi(seviyeler);
+  const kartlar = useRef<HTMLDivElement>(null);
+  /** Biyom seçilince kartlar ekranın altında kalmasın (telefon). */
+  const biyomSec = (id: string) => {
+    setBiyom(id);
+    if (id !== KARISIK && id !== MALEK) requestAnimationFrame(() => kartlar.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }));
+  };
+  const akini = biyom === KARISIK || malek ? undefined : akinBul(biyom, bant, zorluk);
+  const savaslar = akini ? oynananSavaslar(akini) : [];
+  // Kâbus yalnız tablo akınlarında.
+  const karisikZorluk: AkinZorluk = zorluk === 'kabus' ? 'zor' : zorluk;
+  const anahtar = (id: string) => (id === KARISIK ? dereceAnahtari(karisikZorluk, uzunluk) : tabloDereceAnahtari(id, bant, zorluk));
+  const sayi = (id: string) => { const a = id === KARISIK ? undefined : akinBul(id, bant, zorluk); return a ? oynananSavaslar(a).length : uzunluk; };
+  const n = dereceler[anahtar(biyom)] ?? 0;
+  const derece = malek ? malekEnIyi : n ? `${n}/${sayi(biyom)}` : '';
+  const ayar = akini ? { ...tabloAyari(savaslar.length), uzunluk: savaslar.length } : { ...akin.dinlenme, yenilgiEnAzZafer: akin.kosuSonu.yenilgiEnAzZafer, ekOdul: true, uzunluk: akin.kosuSonu.ekOdulUzunluk };
+  const secim: KosuSecimi = malek ? { tur: 'malek' } : akini ? { tur: 'tablo', biyom, bant, zorluk } : { tur: 'karisik', zorluk: karisikZorluk, uzunluk };
   return (
     <section className="panel akin-kurulum">
       <p className="akin-giris">{A.intro}</p>
@@ -164,11 +190,11 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
         <h2>{A.where}</h2>
         <div className="akin-biyomlar" role="radiogroup" aria-label={A.where}>
           {[KARISIK, ...AKIN_BIYOMLAR.map((b) => b.id)].map((id) => {
-            const d = dereceler[dereceAnahtari(zorluk, uzunluk, id)];
+            const d = dereceler[anahtar(id)];
             return (
-              <button key={id} type="button" role="radio" aria-checked={biyom === id} data-testid={`akin-biyom-${id}`} className={`akin-biyom ${id}${biyom === id ? ' on' : ''}`} onClick={() => setBiyom(id)}>
+              <button key={id} type="button" role="radio" aria-checked={biyom === id} data-testid={`akin-biyom-${id}`} className={`akin-biyom ${id}${biyom === id ? ' on' : ''}`} onClick={() => biyomSec(id)}>
                 <img src={`${BASE}akin/${id}.webp`} alt="" draggable={false} />
-                <span><strong>{biyomAdi(id)}</strong>{d ? <small aria-label={A.best(`${d}/${uzunluk}`)}>{d}/{uzunluk}</small> : null}</span>
+                <span><strong>{biyomAdi(id)}</strong>{d ? <small aria-label={A.best(`${d}/${sayi(id)}`)}>{d}/{sayi(id)}</small> : null}</span>
               </button>
             );
           })}
@@ -177,15 +203,28 @@ function Kurulum(props: { characters: SavedCharacter[]; onStart: (party: SavedCh
             <span><span><strong>{biyomAdi(MALEK)}</strong><em>{A.malek.warn}</em></span>{malekEnIyi && <small aria-label={A.best(malekEnIyi)}>{malekEnIyi}</small>}</span>
           </button>
         </div>
-        <p className="mute">{malek ? A.malek.note : final ? A.biomeNote(haritaAdi(final)) : A.mixedNote}</p>
+        {!akini && <p className="mute">{malek ? A.malek.note : A.mixedNote}</p>}
       </div>
-      {!malek && <Secim label={A.difficulty} value={zorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />}
-      {!malek && <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((u) => [u, A.battles(u)])} onPick={setUzunluk} show />}
-      <button type="button" className="akin-ana" data-testid="akin-basla" disabled={party.length === 0} onClick={() => props.onStart(party, zorluk, uzunluk, biyom, hazir)}>
+      {akini && (
+        <div className="akin-tablolar" ref={kartlar}>
+          <h2>{biyomAdi(biyom)}</h2>
+          <Secim label={A.band} value={bant} options={AKIN_BANTLAR.map(([a, b], i) => [i + 1, `${a}–${b}`])} onPick={setBant} show />
+          {party.length > 0 && bant !== partininki && <p className="akin-uyari" role="status" data-testid="akin-bant-uyari">{lv < alt ? A.under(lv, alt, ust) : A.over(lv, alt, ust)}</p>}
+          <div className="akin-kartlar" role="radiogroup" aria-label={A.pickRun}>
+            {TABLO_ZORLUKLAR.map((z) => {
+              const a = akinBul(biyom, bant, z);
+              return a && <AkinKarti key={z} akin={a} secili={z === zorluk} derece={dereceler[tabloDereceAnahtari(biyom, bant, z)] ?? 0} onPick={() => setZorluk(z)} />;
+            })}
+          </div>
+        </div>
+      )}
+      {!malek && !akini && <Secim label={A.difficulty} value={karisikZorluk} options={AKIN_ZORLUKLAR.map((z) => [z, H.akinDiff[z] ?? z])} onPick={setZorluk} show />}
+      {!malek && !akini && <Secim label={A.length} value={uzunluk} options={AKIN_UZUNLUKLAR.map((u) => [u, A.battles(u)])} onPick={setUzunluk} show />}
+      <button type="button" className="akin-ana" data-testid="akin-basla" disabled={party.length === 0} onClick={() => props.onStart(party, secim, hazir)}>
         <IconOnslaught size={24} /><span>{A.start}</span>
       </button>
       <p className="akin-derece">{party.length === 0 ? A.pickOne : derece ? A.best(derece) : A.noBest}</p>
-      <p className="mute">{malek ? A.malek.rules : A.rules(akin.dinlenme.kisa, akin.dinlenme.uzun)}{malek ? !hazir && ` ${A.malek.itemRule}` : !hazir && ` ${A.itemRule(akin.kosuSonu.yenilgiEnAzZafer, akin.kosuSonu.ekOdulUzunluk)}`}</p>
+      <p className="mute">{malek ? A.malek.rules : A.rules(ayar.kisa, ayar.uzun)}{malek ? !hazir && ` ${A.malek.itemRule}` : !hazir && ` ${A.itemRule(ayar.yenilgiEnAzZafer, ayar.ekOdul ? ayar.uzunluk : 0)}`}</p>
     </section>
   );
 }
@@ -225,13 +264,20 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
   const oduller = j.kosu?.oduller ?? [];
   const sonraki = j.route.stops[j.stop + 1];
   const teklif = !!stop?.teklif && !j.stopDone;
+  const G = t().goals.mission;
+  const gorev = gorevAdi(stop);
+  const gorevi = stop && j.stopDone ? j.kosu?.gorevler?.[stop.id] : undefined;
+  const sonrakiGorev = gorevAdi(sonraki);
   return (
     <>
       <section className="panel akin-durum">
         <Yol j={j} />
-        {teklif ? null : j.stopDone ? <h2>{A.won(kazanilan(j))}</h2>
+        {teklif ? null : j.stopDone ? <h2>{gorevi === 'basarisiz' ? A.passed(kazanilan(j)) : A.won(kazanilan(j))}</h2>
           : <h2>{A.stop(savasNo(j), savasSayisi(j))}{malek ? ` · ${stop?.name[getLang()] ?? ''}` : stop?.boss ? ` · ${A.boss}` : ''}<small> {haritaAdi(stop?.harita?.mapId)}{malek && stop?.boss ? ` · ${A.attempt(deneme(j))}` : ''}</small></h2>}
         {teklif && <Teklif j={j} onAnswer={(kabul) => { const k = props.run({ type: 'answer_offer', kabul }); if (k && !kabul) props.onFight(k); }} onFinish={() => props.run({ type: 'finish_run' })} />}
+        {gorev && (gorevi
+          ? <div className="akin-gorev" data-testid="akin-gorev" data-hal={gorevi}><strong>{gorevi === 'tamam' ? '✓' : '✗'} {G[GOREV_BASLIK[gorevi]]}</strong> {gorev}<small>{G.reward[gorevi]}</small></div>
+          : !j.stopDone && <div className="akin-gorev" data-testid="akin-gorev"><strong>⚑ {A.missionNext(gorev)}</strong><small>{A.missionNote}</small></div>)}
         {!j.stopDone && !teklif && (
           <button type="button" className="akin-ana" data-testid="akin-savas" onClick={() => props.onFight(props.kayit)}>
             <IconOnslaught size={24} /><span>{props.kayit.ek.savas === j.stop ? A.back : A.fight}</span>
@@ -253,8 +299,9 @@ function Ara(props: { kayit: AkinKayit; run: (c: JourneyCommand) => AkinKayit | 
         <div className="akin-devam">
           <button type="button" className="akin-ana" data-testid="akin-sonraki" disabled={oduller.length > 0} onClick={() => { const k = props.run({ type: 'advance' }); if (k && !sonraki?.dinlenme) props.onFight(k); }}>
             {sonraki?.dinlenme ? <><IconOnslaught size={24} /><span>{A.malek.rest}<small>{A.malek.restNote}</small></span></>
-              : <>{sonraki?.boss ? <IconCrown size={24} /> : <IconOnslaught size={24} />}<span>{sonraki?.boss ? A.nextBoss : A.next}<small>{malek ? `${sonraki?.name[getLang()] ?? ''} · ` : ''}{haritaAdi(sonraki?.harita?.mapId)}</small></span></>}
+              : <>{sonraki?.boss ? <IconCrown size={24} /> : <IconOnslaught size={24} />}<span>{sonraki?.boss ? A.nextBoss : A.next}<small>{malek ? `${sonraki?.name[getLang()] ?? ''} · ` : ''}{haritaAdi(sonraki?.harita?.mapId)}</small>{sonrakiGorev && <small>⚑ {A.missionNext(sonrakiGorev)}</small>}</span></>}
           </button>
+          {sonrakiGorev && <p className="akin-gorev"><small>{A.missionNote}</small></p>}
           {oduller.length > 0 && <p className="mute">{A.prizeFirst}</p>}
         </div>
       )}
@@ -305,8 +352,8 @@ function Teklif(props: { j: JourneyState; onAnswer: (kabul: boolean) => void; on
 }
 
 /** Eşyanın ne yaptığı: katalog eşyasında güçlerinin metni (yalnız Türkçe yazılı), yoksa etki özeti ve açıklaması. */
-function esyaAciklama(it: Item): string {
-  const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map((o) => o.metin).join(' ') : '';
+export function esyaAciklama(it: Item): string {
+  const guc = getLang() === 'tr' ? it.katalog?.ozellikler.filter((o) => o.durum === 'calisir').map(gucMetni).join(' ') : '';
   const uyum = it.attunement ? ` ${t().equip.attunement}.` : '';
   if (guc) return `${guc}${uyum}`;
   const ozet = itemSummary(it);
@@ -410,22 +457,28 @@ function Sonuc(props: { kayit: AkinKayit; characters: SavedCharacter[]; onGive: 
     );
   };
   const dereceler = akinDereceleri();
+  const { biyom, bant, zorluk } = j.route.kosu ?? {};
+  const tablo = biyom && bant && zorluk ? { biyom, bant, zorluk } : null;
+  const gorevler = j.route.stops.flatMap((s, i) => { const hal = j.kosu?.gorevler?.[s.id], ad = gorevAdi(s); return hal && ad ? [{ hal, ad, n: i + 1 }] : []; });
   return (
     <>
       <section className={`panel akin-son ${j.result ?? ''}`} data-testid="akin-sonuc">
         <h2>{j.kosu?.teklif ? A.malek.accepted : j.result === 'won' ? (malek ? A.malek.complete : A.complete) : A.fallen}</h2>
         {j.kosu?.teklif && <p>{A.malek.acceptedNote}</p>}
-        <p className="akin-skor">{A.result(kazanilan(j), all)}{malek && j.result === 'won' ? ` · ${A.attempt(deneme(j))}` : ''}</p>
+        <p className="akin-skor">{(gorevler.some((g) => g.hal === 'basarisiz') ? A.resultPassed : A.result)(kazanilan(j), all)}{malek && j.result === 'won' ? ` · ${A.attempt(deneme(j))}` : ''}</p>
         <Yol j={j} />
-        <p>{malek ? kosuAdi(j) : `${H.akinDiff[j.difficulty]} · ${A.battles(all)}`}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
+        <p>{malek ? kosuAdi(j) : `${zorlukAdi(j)} · ${A.battles(all)}`}{ek.rekor ? <strong className="akin-rekor"> {A.record}</strong> : ''}</p>
+        {gorevler.length > 0 && <ul className="akin-gorevler" aria-label={A.missions} data-testid="akin-gorevler">{gorevler.map((g) => <li key={g.n} data-hal={g.hal}>{g.hal === 'tamam' ? '✓' : '✗'} {A.mission(g.n, g.ad)} <small>({A.missionState[g.hal]})</small></li>)}</ul>}
         {ek.zar && <p className="akin-zar"><img src={`${BASE}zarlar/${ek.zar}/d20.webp`} alt="" width={56} height={56} />{A.die(themeLabel(ek.zar, getLang()))}</p>}
       </section>
       {esyaHakki(j)
         ? <>{secim('akin-ek-esya', malek ? A.malek.extra : A.extra(all), malek ? A.malek.extraNote : A.extraNote, ekList, ek.ekVerildi)}{secim('akin-esya', A.keep, A.keepNote, list, ek.verildi)}</>
-        : list.length > 0 && kendi.length > 0 && <section className="panel"><p className="mute">{A.needWins(akin.kosuSonu.yenilgiEnAzZafer)}</p></section>}
+        : list.length > 0 && kendi.length > 0 && <section className="panel"><p className="mute">{A.needWins(enAzZafer(j))}</p></section>}
       <section className="panel">
         <h2>{A.bestTitle}<small> · {kosuAdi(j)}</small></h2>
-        {malek ? <p className="akin-skor" data-testid="akin-malek-derece">{malekDerece()}</p> : <table className="akin-tablo">
+        {malek ? <p className="akin-skor" data-testid="akin-malek-derece">{malekDerece()}</p> : tablo ? <table className="akin-tablo">
+          <tbody>{TABLO_ZORLUKLAR.map((z) => { const a = akinBul(tablo.biyom, tablo.bant, z), d = dereceler[tabloDereceAnahtari(tablo.biyom, tablo.bant, z)]; return <tr key={z}><th>{H.akinDiff[z]}</th><td className={z === tablo.zorluk ? 'bu' : ''}>{d && a ? `${d}/${oynananSavaslar(a).length}` : '–'}</td></tr>; })}</tbody>
+        </table> : <table className="akin-tablo">
           <thead><tr><th aria-hidden="true" />{AKIN_UZUNLUKLAR.map((n) => <th key={n}>{A.battles(n)}</th>)}</tr></thead>
           <tbody>{AKIN_ZORLUKLAR.map((z) => <tr key={z}><th>{H.akinDiff[z]}</th>{AKIN_UZUNLUKLAR.map((n) => { const d = dereceler[dereceAnahtari(z, n, j.route.kosu?.biyom)]; return <td key={n} className={z === j.difficulty && n === all ? 'bu' : ''}>{d ? `${d}/${n}` : '–'}</td>; })}</tr>)}</tbody>
         </table>}

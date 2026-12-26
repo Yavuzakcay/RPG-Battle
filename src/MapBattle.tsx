@@ -53,7 +53,7 @@ import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOp
 import { groupName } from './ui/heldItemName';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
-import { resourceDef, resourceUsable } from './rules/classFeatures';
+import { resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
 import { getMap, haritaOf } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
@@ -117,7 +117,7 @@ import { CIVILIAN_LOOKS, displayName } from './battle/civilianLooks';
 import { execute } from './battle';
 import { LohInjuryPicker, SpellInjuryPicker } from './ui/SakatlikPickers';
 import { exploreReady, exploreView } from './battle/commands';
-import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
+import { shoveDc, shoveHex, shovePush, shoveSave } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
 import { bosses, legendaryLeft } from './battle/boss';
@@ -154,6 +154,7 @@ const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => 
 import { BinekIsigi } from './ui/BinekIsigi';
 import { biniciYeri } from './ui/binekFigur';
 import { binekliDurum } from './ui/binekGorsel';
+import { gorunumluDurum } from './ui/gorunumDegisim';
 import { ayakY, bossFigure, drawOrder, tokenScaleAt, uzunOf, uzunSigdir, uzunTepe } from './ui/tokenSize';
 import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
@@ -255,6 +256,8 @@ const EffectsLayer = sus(() => import('./ui/EffectsLayer'));
 const WeatherLayer = sus(() => import('./ui/weather/WeatherLayer'));
 // Görev LAV-ANIM-1: görsele çizilmiş lavın animasyonu (yalnız görsel; tembel parça).
 const LavaLayer = sus(() => import('./ui/lava/LavaLayer'));
+const HaritaSprite = sus(() => import('./ui/fx/HaritaSprite').then((m) => ({ default: m.HaritaSprite })));
+const JetonNuru = sus(() => import('./ui/fx/JetonNuru').then((m) => ({ default: m.JetonNuru })));
 /** ARENA-SEYIRCI: tribün seyircileri (yalnız `seyirci` alanlı haritada yüklenir). */
 const SeyirciLayer = sus(() => import('./ui/arena/SeyirciLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
@@ -290,6 +293,8 @@ import { climbs, fliesOrHovers, flySpeed, hovers, ownFlyCapFt } from './battle/f
 import { SpriteBurst, SurfaceLayer, type SurfaceItem } from './ui/SpriteZone';
 import { failHit, goalHexes, goalStatus } from './battle/goals';
 import { failText, goalText } from './ui/goalText';
+import { GorevSeridi, GorevSonucu } from './ui/GorevSeridi';
+import { gorevKaldi } from './app/gorevDurumu';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
@@ -507,7 +512,7 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.concentration && <p>{D.concentration(c.concentration.spell)}</p>}
       {(plain(usableResources(c)).length > 0 || c.sneakAttackDice > 0) && (
         <p>{D.features([
-          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id, resourceDef(id)?.name))}${usesShown(n) === null ? '' : ` ${n}`}`),
+          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id))}${usesShown(n) === null ? '' : ` ${n}`}`),
           c.sneakAttackDice > 0 ? `Sneak Attack ${c.sneakAttackDice}d6` : '',
         ].filter(Boolean).join(' · '))}</p>
       )}
@@ -626,7 +631,7 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
       )}
       {freeId && (
         <button role="radio" aria-checked={current === FREE_SLOT} className={current === FREE_SLOT ? 'on' : 'ghost'} title={B.freeCastInfo}
-          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceDef(freeId)?.name ?? freeId), usesShown(resourceLeft(props.actor, freeId)))}</button>
+          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceLabel(freeId)), usesShown(resourceLeft(props.actor, freeId)))}</button>
       )}
       {props.state && (
         <Suspense fallback={null}>
@@ -1048,7 +1053,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const seenLines = useRef(session.lines.length);
 
   // Görev BINEK-GORSEL: çağrılan bineğin görseli de yalnız çizilen durumda.
-  const state = binekliDurum(gorunenDurum(session.state));
+  const state = gorunumluDurum(binekliDurum(gorunenDurum(session.state)));
   // Görev D: dikey çekmece. Karar bekleyen balon/soru (DOM'dan) açar, hedeflemede kapanır; elle seçim aynı bağlamda geçerli.
   const [ptTop, setPtTop] = useState<HTMLDivElement | null>(null);
   const [ptBar, setPtBar] = useState<HTMLDivElement | null>(null);
@@ -1087,8 +1092,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (outcome) {
       // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyant kuralındaki boss yenildiyse (Hex → Hex'in Paladin Zırhı hasarlı).
       if (!egitim) markBossesDefeated(bossDefeatsIn(state));
-      setEndFx(outcome);
-      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo(), reducedMotion: reduceMotion });
+      // AKIN-20: görev başarısız ama parti ayakta: bozgun sahnesi oynamaz.
+      const kaldi = gorevKaldi(state);
+      if (!kaldi) setEndFx(outcome);
+      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo() && !kaldi, reducedMotion: reduceMotion });
       playEndJingle(endKey.current, outcome, plan?.jingleMs);
       if (plan) {
         setEndVideo({ plan, shown: false });
@@ -1143,7 +1150,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Odada tur komut komut gelir: bu cihazın yapay zekâya bıraktığı ya da başka cihazın çağrısı ve yoldaşı.
     otomatik: (once) => { const c = once.combatants[once.order[once.turnIndex] ?? '']; return !!uzakYz || (!!c && !!(c.summon ?? c.yoldas) && (odaHost ? !!odaId && !!odaMod.current?.uzakSahipMi(odaId, once, c.id) : !!iz && !kendiSavascilari(once, iz).some((x) => x.id === c.id))); },
     hemen: tabHidden || bitti || !!(dice.pending ?? dice.reaction ?? uzakFlow.pending ?? uzakFlow.reaction) });
-  const gosterilen = cizilenHam === session.state ? state : binekliDurum(gorunenDurum(cizilenHam));
+  const gosterilen = cizilenHam === session.state ? state : gorunumluDurum(binekliDurum(gorunenDurum(cizilenHam)));
   // Durum/zemin hasarı, eylem sonucu (✔ isabet / ✖ ıska, kurtarma…), ortaya çıkma tozu ve patlama: yalnızca canlı gelen yeni olaylar.
   const [floats, floatEkle] = useAnlik<DamageHit>(OUTCOME_MS + 100, oneCek);
   const [outcomes, outcomeEkle] = useAnlik<OutcomeMark>(OUTCOME_MS + 100, oneCek);
@@ -2583,6 +2590,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               filter={props.mapFilter && mapTint ? props.mapFilter : undefined} />
           </Suspense>
         )}
+        {/* UNUTULANLAR-1 PR 2: görseldeki portal döner (Sütun Harabesi gecesi; veri `haritaSprite`). */}
+        {state.map && variant && fxOn && spriteAnim && !reduceMotion && (
+          <Suspense fallback={null}><HaritaSprite image={variant.image} base={BASE} mirrored={state.map.mirrored} running={!tabHidden} /></Suspense>
+        )}
         {state.map && variant && (
           <Suspense fallback={null}>
             <EffectsLayer effects={canvasFx} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
@@ -2948,6 +2959,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
+                      {/* UNUTULANLAR-1 PR 2: Hızır paladininin yüzünde hafif nur (baygınken yok). */}
+                      {fxOn && c.hp > 0 && <Suspense fallback={null}><g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><JetonNuru src={c.avatar.src} cx={p.x} cy={p.y} w={2 * r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g></Suspense>}
                       {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir); figürle birlikte sallanır. */}
                       {lift > 0 && <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g>}
                     </g>
@@ -3726,10 +3739,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
 
           {active && target?.pos && actor && mode === 'shove' && (() => {
-            const to = shoveHex(actor, target, state);
-            const out = to && target.pos ? pushOutcome(state, target, target.pos, to) : null;
+            const { to, out } = shovePush(state, actor, target);
             const dc = shoveDc(actor, state);
-            const best = target.saves.str >= target.saves.dex ? 'STR' : 'DEX';
+            const best = shoveSave(state, actor, target, 'push').ability.toUpperCase();
             const grab: Command = { type: 'grapple', actorId, targetId: target.id };
             const canGrab = !!globalRule(state, 'featuresK19');
             const size = { w: 260, h: canGrab ? 215 : 170 };
@@ -3739,10 +3751,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w }}>
                 <strong>{B.shove.head(target.name, best, dc)}</strong>
                 <div className="choice">
-                  <div><span>{B.shove.push}</span><small>{out && to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
-                  <button disabled={!out?.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
-                  {out?.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
-                  {pvSet.on && out?.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
+                  <div><span>{B.shove.push}</span><small>{to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
+                  <button disabled={!out.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
+                  {out.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
+                  {pvSet.on && out.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
                 </div>
                 <div className="choice">
                   <div><span>{B.shove.prone}</span><small>{target.conditions.includes('Prone') ? B.shove.alreadyProne : 'Prone'}</small></div>
@@ -4089,7 +4101,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </div>
             );
           })()}
-          {state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
+          {state.goals?.ad ? <GorevSeridi state={gosterilen} /> : state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
             <div className="goals-strip" aria-label={t().goals.title}>
               {(gosterilen.goals ?? state.goals).list.map((g) => {
                 const st = goalStatus(gosterilen, g);
@@ -4270,17 +4282,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <div className="hud-banner summary">
                 <div className="summary-head">
-                  <strong>{state.winner === 'party' ? B.summary.party : B.summary.enemies}</strong>
+                  <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>
                   <span>{B.summary.rounds(sum.rounds)}</span>
                   {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
-                  {state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
+                  {!state.goals?.ad && state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
                     const st = goalStatus(state, g);
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
                   <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
+                <GorevSonucu state={state} akin={akinSavasi} />
                 {!egitim && <NewDiceNotice />}
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <SavasKartlari events={session.events} state={state} />

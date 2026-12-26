@@ -3,7 +3,9 @@
  * "Fighter 3 · Wizard 2" (alınış sırasıyla). Yalnız görünüm.
  */
 import { classes } from '../data';
+import { resourceDef } from '../rules/classFeatures';
 import { isMultiSheet } from '../rules/mcHook';
+import { socketImpl } from '../rules/socketHook';
 import type { CharacterSheet } from '../rules/stats';
 import { t } from '../i18n';
 
@@ -19,9 +21,9 @@ export const sheetClassLevel = (s: Sheet): string => (isMultiSheet(s) ? sheetCla
 
 /**
  * Görev MC5 (MC4 K6 kalanı): kaynağın okunur adı; sınıf ekli kaynakta sınıf etiketiyle ("Channel Divinity (Paladin)"),
- * böylece Cleric + Paladin'in iki ayrı havuzu ayırt edilir.
+ * böylece Cleric + Paladin'in iki ayrı havuzu ayırt edilir. Görev METIN-DUZELT PR D: eşya yükü eşyanın adıyla.
  */
-export function resourceLabel(id: string, name: string | undefined): string {
-  const base = name ?? id;
+export function resourceLabel(id: string, name = resourceDef(id)?.name): string {
+  const base = name ?? socketImpl()?.yukAdi(id) ?? id;
   return id.includes('@') ? `${base} (${nameOf(id.slice(id.indexOf('@') + 1))})` : base;
 }

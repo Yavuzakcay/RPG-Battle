@@ -2,6 +2,142 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
+
+- **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.
+- **206+ (yaprak `src/battle/itmeKoruma.ts`, sabit `itmeKorumaSurum.ts`):**
+  - **Yerinden oynatılamayan** (Altın Duruş, Kaya Kütlesi, Yıkılmaz Duruş, Köklü Odak, Boşluk Kırığı, Kıta Ölçeği…): Shove'un itmesi reddedilir, nedeni söylenir; devirmek denenebilir. Sürüklenmez: yakalayan uzaklaşınca yakalama biter, yanında kalırsa sürer; onun için ek hareket de ödenmez.
+  - **İtilmeye karşı STR avantajı olan** (Dikenli Parmak İzi Kalkanı, Sarsılmaz İnat ve Gök Sıçrayışı çizmeleri, Biçici Karanlık Plakası, Titan Kanı): Shove'un itmesinde STR kurtarması avantajlı; hedef yine STR ile DEX'ten tutma olasılığı yüksek olanı seçer. Devirmede avantaj yok (kart yalnız itilmeyi yazıyor). Sürüklenirken yakalamanın DC'sine karşı avantajlı STR atar, tutarsa yerinde kalır.
+  - **Mesafesi 5 ft kısalan** (Kaya Duruşu): Shove 5 ft ittiği için tutmasa da yerinde kalır. Sürüklemede kısalma yok, yalnız kurtarma avantajı.
+  - **Altıgen Bilardosu:** Shove'la çarptırınca da +3d6 ve iki tarafa Prone.
+- **Telekinesis** görevde adıyla yoktu; Boşluk Kırığı'nın kartı "hiçbir etki" dediği ve aynı soru orada da eksik olduğu için eklendi.
+- **Yapay zekâ:** yerinden oynatılamayanı uçuruma itmeyi denemez; avantajlı hedefte aynı %30 eşiği.
+- **Kartlar:** sekiz gücün "Shove seni yine itebilir" notu kalktı. İkisinde küçük bir parça kaldı (uzun atlama yasağı, isteğin dışında ışınlanma), notunda yazıyor.
+- **Kalan güçler:** 87 güç ve bu iki parça tek tabloda (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu; METIN-DENETIM-3'ün yerine geçer, yeniden sayım yok). Öneriler kullanıcının kararını bekliyor, hiçbirine başlanmadı.
+- **Denge ölçülmedi:** Hex (Boşluk Kırığı) artık Shove ile de itilmiyor.
+- Testler `src/battle/itmeKoruma206.test.ts`, regresyon `src/sim/itmeKoruma206Regresyon.test.ts` (koruması olan yaratık yoksa 206 = 205; dört harita, 5 ft ve 3 ft).
+## AKIN-20 PR 2: Akın ekranı ve savaşta görev (2026-12-26; yalnız arayüz; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kurulum:** "Nerede?" → seviye bandı → dört zorluk kartı. Kartta ad, tema, final bossu ve çizimi, savaş sayısı, görevler (kaçıncı savaşta olduğuyla), bu cihazdaki en iyi derece. Biyoma dokununca ekran kartlara iner.
+- **Seviye bandı** partinin seviyesiyle seçili gelir, dokunulursa seçilen kalır. Bandın dışındaki parti oynayabilir; uyarı düşmanların bandın hangi ucuna göre geldiğini yazar.
+- **Uzunluk seçimi** biyomlu akınlarda yok. Karışık koşu ve Malek Koşusu aynı kaldığı için Karışık'ta duruyor.
+- **☠** kartta "Neredeyse yenilmez". Tema adları iki dilde tabloda (`temalar`); belge de oradan okur.
+- **Savaşta görev:** şeritte görevin adı, ilerlemesi (kaçıncı tur, kalan masum) ve kaybettiren koşul. Taşınacak eşya kırılırsa "artık yapılamaz; düşmanları yenersen savaş yine kazanılır". Ad savaş durumunda `Goals.ad`: motor okumaz, bu alanı olmayan eski yarım savaş eski şeritle açılır.
+- **Sonuç** üç yerde: savaşın sonuç kartı, savaş arası ve koşu sonu. Tamamlandı: ödüllere bir eşya daha. Tamamlanmadı: savaşın ödülü duruyor. Başarısız: ödül yok, akın sürer.
+- **Görev başarısız ama parti ayaktaysa** "Düşmanlar kazandı" yazmaz, bozgun videosu ve efekti oynamaz; başlık "Görev başarısız, parti ayakta", savaş "geçildi" sayılır.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,16 / 500 kB, bu PR büyütmedi), `check:harita`; Akın uçtan uca 360 px telefonda ve masaüstünde (iki görev savaş ekranında gerçekten bitirildi, EN kartlar). `check:ses` atlandı (ilgisiz).
+
+## METIN-DUZELT PR D: Ray of Sickness, üç boss eşyasının yükü, kalan eşya güçleri, 4. grubun kapanışı (2026-12-26; kural sürümü 205, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** var olan kancalarla olan yapılır, yeni motor işi isteyen yapılmaz, listelenir. Yuva geri veren eşyalar (Eşyalar oturumu) ile silah ve zırh bağı (KUSANMA) kapsam dışı. `data/monsters.json` ve `icerik/ek-*.json` değişmedi.
+- **Ray of Sickness (205):** isabette, ayrı kurtarma olmadan, büyücünün bir sonraki turunun sonuna dek Poisoned (SRD 5.2.1 s. 158). Poisoned'a bağışık yaratık yalnız hasarı alır.
+- **Üç boss eşyasının yükü (sürümden bağımsız):** Filakteri Sarkacı, Kör Nokta Cübbesi ve Zincirli Dikilitaş'ın yükü karakterde kalır, kartındaki dinlenmeyle dolar (Korku Yükü uzun dinlenmede 1d4+2). Bossun karakter kaydı olmadığı için kendi savaşına hep dolu başlar.
+  - Bununla birlikte bütün eşya yükleri kartta ve savaş çekmecesinde eşyanın adıyla yazıyor; önce `pk-esya-…` gibi ham kimlik görünüyordu.
+- **Eşya güçleri (205):** kartında "Oyunda …" notu olan 265 güce yeniden bakıldı. 56'sı kartındaki gibi oldu ve notu kalktı, 31'inin notu kısaldı. Her biri motorda denendi: 204'te eski, 205'te kartındaki gibi.
+  - *Yorum:* "zırhsızken" zırh ve kalkan yokken demek; alt sınıf aranmaz. AC veren cübbeler ve Kaya Koşumu'nun kartı yalnız zırhı yasaklıyor, kalkanla da işler.
+  - *Yorum:* Kutsama Tacı'nda verdiğin her durum ve Vex işareti, Dikenli Parmak İzi Kalkanı'nda yalnız tutan Shove sayılır (kartları öyle yazıyor).
+  - `src/battle/paket/` içinde yalnız bu iki eşyanın tetikleri ve mızrağın atış şartı için birkaç satır eklendi.
+  - Motorda iki küçük düzeltme: suda yürüten eşyalar (SRD Ring of Water Walking dahil) çok derin suda da yürür; düşme hasarına direnç zarı değil hasarı yarıya indirir.
+- **Yapılmayanlar:** 95 güç (79 eşya) yeni motor işi istiyor; kartlarında oyundaki hâli yazıyor, liste `harita/belgeler/METIN-DENETIM-2.md` 2. bölümde. En küçük iki iş çok gücü bitirir: Shove'un itilme korumasına bakması (sekiz güç; itilmeye bağışık yaratıkları da değiştirir) ve kaymayanın buzda, yağda zar atmaması.
+- **Denge ölçülmedi:** aynı eşyaları takan bosslar güçlendi, en çok Hex (Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz). Döküm DENGE.md'de.
+- **4. grup kapandı:** 83 "Evet" satırının hepsi birleşmiş kodda motorda doğrulandı; 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Alt sınıf tabloları güncel sayılarla yeniden yazıldı.
+- Testler: `src/battle/metinDuzelt205.test.ts`, `src/battle/esya205.test.ts`, regresyon `src/sim/metinDuzelt205Regresyon.test.ts` (değişen güç yoksa 205 = 204; dört harita, 5 ft ve 3 ft). Kilit testi `metinDuzelt203.test.ts` (Sarsan Yankı'nın geniş sayımı) 205 ilkellerini ayırıyor.
+- **#304 (KUSANMA, 204) üstüne alındı, bu iş 205 oldu.** `create.ts`'te iki taraf da kaldı: büyülü silah KUSANMA'nın yolundan (`esyaSilahi`), eşyanın 205 katmanı kural sürümüyle okunur. "Zırhsızken" koşulu kuşanılan büyülü zırha da bakar (test).
+## AKIN-20 PR 1: tablo akınları, veri ve koşu (2026-12-26; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Tek kaynak:** 200 akın `data/akinlar.json`'da (10 biyom × 5 seviye bandı × 4 zorluk). Ekran, koşu, ölçüm ve belge (`AKIN-20.md` ← `scripts/akin-20.ts`) aynı veriyi okur. Biyomu seçilen koşunun üreteci (`akinBiyom.ts`) kalktı; Karışık'ın üreteci ve Malek Koşusu aynı.
+- **Tablo değişimleri (kullanıcı kararı):** Hasid Deniz Zor'a, Fettan Orman Zor'a, Kozmik Anka Volkan Kâbus'a, Tutsak Ejderha Buzul Kâbus'a (Açık Buzul'da; ara savaşlar sfenksler, çünkü Buzul'da iki ejderha teması zaten var). Boşalan Çöl Kolay finali kapsam kuralı için Ancient Blue Dragon oldu.
+- **Deniz bugün iki savaş** (Güverte → Ada). Açık Deniz savaşları veride `bekliyor: "acikDeniz"`; harita gelince `acik.acikDeniz` açılır. Yalnız orada geçen 12 yaratık belgede.
+- **Ölçek:** listeler 4 kişi ve bandın referans seviyesi (Kolay 2., Normal ve Zor 3., Kâbus 4. seviyesi) için. Oran partinin XP bütçesinden; %8'den yakınsa liste aynen. Önce yardımcı sayısı değişir (en çok 8 düşman), kalan fark düşman canına yazılır (0,5–1,5 kat). Boss hep kalır. Bandın dışındaki parti bandın en yakın ucu gibi ölçeklenir: güçlü parti kolay bandı kolay geçer, zayıf parti yüksek bandı zor oynar.
+- **Görev:** yeri, nesnesi, masumu ve adı haritanın ızgara dosyasında (`gorevler`) ya da haritanın önerdiği hedefte. Hedef motoru değişmedi.
+  - Başarısız görevde parti ayaktaysa akın sürer, o savaşın ödülü düşer.
+  - Bütün düşmanlar ölürse savaş kazanılır: dayanma tamamlanmış sayılır; ulaşma, taşıma ve yok etme yapılmadıysa yalnız görev payı verilmez.
+  - **Görev payı:** ödül teklifine ikinci bir eşya eklenir (dört seçenekten biri).
+  - **Yok etme en az 3 tur sürer:** yapay zekâ denemesinde fıçı, mühür ve kuşatma hedefleri uzaktan atışla 1. turda bitiyor, savaş atlanıyordu.
+  - Taşınacak eşya kırılırsa savaş bitmez, görev yapılmamış sayılır.
+- **⚠ görev denemesi:** 37 işaretli savaşın hepsi yapay zekâyla oynandı, oynanamayan çıkmadı. Tablo yazılırken iki görev değişti: Ork Kampı'nda çadır yok etme (yakın dövüşle erişilemiyor) ve Nöbetçi'de gizli sandık, "6 tur dayan" oldu.
+- **Yerleşim:** masumlar görevle birlikte kurulur; yalnız yüzen canavar derin suya, partiden en az 30 ft uzağa konur (yalnız tablo akınında). Tabloda harita değişmez; sığmayan yardımcı eksilir.
+- **Kâğıt bosslar** Mahşer kadrolarıyla (`data/mahser-kadro.json`), kadro hayvanı kendi adı ve jetonuyla.
+- **Dinlenme ve eşya savaş sayısına göre** (`data/akin.json` `tabloKosusu.savasSayisi`): 2–3 savaşta 1 kısa; 4'te 1 kısa 1 uzun; 5'te 2 kısa 1 uzun; 6'da 3 kısa 1 uzun. Yenilgide eşya için en az 1, 2, 2, 3, 3 zafer; ek eşya yalnız 6 savaşı bitirene.
+- **Kâbus** motorda Zor'dur; asıl adı koşunun kendisinde durur.
+- **Eski kayıtlar:** yarım biyom koşusu kendi güzergâhıyla sürer, derecesi eski anahtara yazılır (gerçek eski dosya `tests/fixtures/akin-biyomlu.json.gz`). Eski biyom dereceleri silinmedi, yeni kartlarda gösterilmez.
+- **Ekran** bu PR'da yalnız yeni koşuya bağlandı: biyom kartları, partinin bandı, dört zorluk. Asıl ekran PR 2'de.
+- **Denge ilk kez ölçüldü, listeler ayarlanmadı (kullanıcı kararı):** bant × zorluk başına iki örnek, 30 koşu, kural sürümü 202 (`DENGE.md`). Aynı zorlukta biyomdan biyoma büyük fark var: Normal Buzul %0–100; Kâbus Bataklık 5–16'da Zor'dan genelde kolay; Kâbus Şehir neredeyse hiç bitmiyor. Tam ölçüm ve liste ayarı birlikte yapılacak.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı denetimi (`tsc`, `wrangler --dry-run`), build (ana parça 498,4 / 500 kB), `check:harita`, telefon boyutunda Akın uçtan uca. `check:ses` atlandı (ilgisiz).
+
+## KUSANMA PR 1: büyülü silah, asa, zırh ve kalkan gerçek silah ve zırh gibi (2026-12-26; kural sürümü 204, kayıt sürümü aynı)
+
+- **Silah:** tabanı belli büyülü silah ve asa taban silah almadan kendi saldırı satırını üretir. Ad, bonus ve güç eşyadan; zar, tür, özellik, menzil, yetkinlik ve Weapon Mastery tabandan. Kimliği `<taban>#<eşya>`: aynı tabandan düz silahla ayrı satır, bonus ve isabet eki yalnız kendisinde, artık yan eldeki saldırıda da.
+- **Türü seçilen eşya** (Weapon, +1; Flame Tongue; Armor, +1; Armor of Resistance…): seçim sayfada `esyaTaban`. Oluşturucu öneriyle doldurur, oyuncu değiştirir; seçilmemişse eksik satırı çıkar. Akın ödülünde öneri kullanılır (eldeki uygun silah ya da üstündeki zırhın türü, yoksa yetkin olunanların en iyisi).
+- **Zırh ve kalkan:** giyilen büyülü zırh öncekinin yerine geçer: AC, DEX sınırı, Güç şartı, gizlenme ve eğitim tabandan, bonus kendinden. Bir gövde zırhı, bir kalkan. "Zırhsız" cüppe, Mühür Taşı, efsun, çerçeve ve cephane eski kurallarında. Kartında yazan muafiyetler artık işler: Elven Chain (eğitim), Mithral Armor (Güç), Hellforge Plate (ikisi).
+- **Çanta** (`canta`): taşınan ama kuşanılmayan zırh, silah ve kalkan; etkisi ve uyumu yok, ağırlığı sayılır. Ağırlık eşya başına bir kez: büyülünün kendi ağırlığı, yoksa tabanınki.
+- **Eski karakter** (App'te bir kez): hiçbir eşya silinmez. En yüksek AC'li büyülü zırh giyilir, öbürleri ve türü farklı düz zırh çantaya; eğitim yoksa ya da AC düz zırhınkinden düşükse bugünkü zırh kalır. Türü seçilen zırh, üstündeki zırhın türünü alır: o düz zırh büyülünün kendisidir, ayrıca çantaya konmaz (ağırlık iki kez sayılmasın). ⚠ Eskiden iki zırhın bonusu toplanıyordu: böyle karakterin AC'si düşebilir. Kalkan eşyası, elinde kalkan yoksa yalnız eğitimliyse ve iki elli silahı, yayı, yan el silahı yoksa eline verilir. Taban silah olduğu gibi kalır; pact silahı, yan el ve silah yuvasındaki Mühür Taşı o taban silahı gösteriyorsa büyülü olanı gösterir.
+- **Asalar:** SRD s. 204 gereği asa Quarterstaff olarak kullanılır; kendi silah bonusu olmayan altısı (Charming, Fire, Frost, Healing, Swarming Insects, Python) büyülü silah saldırısı sayılmaz.
+- **Eski kayıt:** kural sürümü 203 ve altında kurulan savaşçı eski bağ kuralıyla (`kusanmaKapali`); kayıtlı savaşlar savaşçıyı içinde taşıdığı için hiç değişmez. Karakter ve savaş kayıt sürümleri aynı (alanlar isteğe bağlı).
+- **Sayılar:** hazır karakterlerin, kâğıt düşmanların, bossların ve sim partilerinin AC'si ve en iyi saldırısı aynı; büyülü silah ayrı satır oldu (`harita/belgeler/KUSANMA-RAPOR.md`). Akın ödülünde silah ve zırh artık taban silah ya da aynı tür zırh istemez: yetkinlik, eğitim ve AC'nin düşmemesi yeter; havuz sınıf başına genişledi, dengesi ölçülmedi.
+- **#293'ün eşyaları:** silah ve zırhları (Khopesh, Kanabo, Samurai Armor…) aynı kuralla kuşanılır, tablo testindedir; Barding binek zırhıdır, karakter kuşanmaz. Samurai Armor'ın oyuncu notu "Oyunda Half Plate Armor kuralları geçerlidir." (kullanıcı kararı).
+- **Sürü parçacığı** (`swarmView.ts` `moteKindOf`): yaratık kimliği ortak kapıdan (`formMonsterId`) okunur, kâğıt bossun tabanını da görür; bugün sürü tabanlı kâğıt boss yok, görünüm aynı.
+- **AC'si düşen eski karakter örnekleri** (Fighter 9, DEX 14): Plate Armor + Shadowknight Half Plate 20 → 18, Plate Armor + Armor, +1 + Plate of Endurance 20 → 19, Chain Mail + Shield + iki büyülü kalkan 21 → 20; hepsinde birden çok zırhın ya da kalkanın değeri toplanıyordu.
+## DERLEME-HIZI: derleme 8 dakikadan 1,5 dakikaya (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Neden:** `src/battle/reduce.ts` `applyEventCore` 20 çağrıyı iç içe yazıyordu. Rollup'ın ağaç ayıklaması iç içe çağrıda her düzeyde işi ikiye katlıyor: en içteki çağrı 8.388.610 kez ziyaret ediliyordu, 422 sn'lik paketlemenin 400 sn'si bu tek satırdı.
+- **Düzeltme:** zincir aynı sırayla alt alta 18 adım oldu; oyun davranışı aynı. Yeni eşitleme ayrı satır olarak eklenir, iç içe yazılmaz.
+- **Öbür zincirler değişmedi:** ikinci en derin zincir (`create.ts`, 9 düzey) ve öbür bütün çağrılar toplam 1 sn'nin altında.
+- **Rollup ayarı değişmedi**, ağaç ayıklama açık; ana parça aynı boyda.
+- **Süre iş özetinde:** `yayin.yml` "Derleme" adımının süresini özete yazar; sınır yok, uzaması işi düşürmez.
+
+## UNUTULANLAR-1 PR 2: görünüm, ses ve harita (2026-12-26; kural ve kayıt sürümü aynı)
+
+- **Savaşta görünüm değişimi tek yoldan:** `data/gorunum-degisim.json` (canavar → koşul + görsel), çizen `src/ui/gorunumDegisim.ts` `gorunumluDurum`: savaş ekranı çizdiği durumu bundan geçirir, kayıt, komut ve motor değişmez. Koşullar: `yariCan` (Mora Bölüğü, Boğulmuş Tayfa, Yosun Devi; can yarıda ya da faz 2, iyileşse de faz 2'de kalır), `maskeDustu` (Yâr-ı Kadim: savaş başlamış ve dost kılığı kalmamış), `ilkHamleyeDek` (Han-ı Yağma, Taht-ı Yağma: ilk turu gelene ya da hasar alana dek masum). Biçim değiştirende biçimin jetonu kalır.
+- **İki yeni kesim:** `boss/taht-i-yagma-masum.webp`, `boss/moss-giant-ofkeli.webp` (`scripts/yeni-canavar-gorsel.mjs`).
+- **Ses:** Ejder Mezarı, Orman Açıklığı ve Büyük Mağara bölgelerindeki öbür haritaların ortam sesi ve müziğiyle. Test: seçicide görünen her haritanın her varyantının ses kaydı var.
+- **Ejder Mezarı gecesi:** gündüzle aynı ızgara, kural öbür Çöl geceleriyle aynı (`night`, 10 ft, pasif Algı −5, Gizlen avantajlı); sıcak kuralı ve sıcak dalgası yalnız gündüz. Balans satırları gündüzde ölçülür.
+- **Işınlanma Salonu:** ızgarası taslak kaldı; seçiciye ve sese eklenmesi kullanıcı onayı bekliyor.
+- **Evrim şeridi:** Dungeondex kartında aynı hattın evreleri görsel, ad ve CR ile yan yana; açık olan vurgulu. Mühür Ruhları `cizgi`/`kademe`den, mücevher ejderhaları `hatlar.kimlikler`den, Cuggullar ve Bükrek `data/evrim-hatlari.json`'dan. Mühür kartlarındaki "Sv.N" bağlantı düğmeleri şeridin yerine geçtiği için kalktı.
+- **Zar adları (kimlikler aynı):** Çok Gözlü / Many-Eyed, Zihin Ağı / Mindweb, Denizanası / Jellyfish, Yutan / Devourer. Yutan herhangi bir Ooze, Denizanası Octopus ya da Giant Octopus yenince açılır. Dördünün de ipucu artık hangi canavarın yenileceğini yazar.
+- **Efektler (var olan çizimlerle, veri `data/efekt-baglama.json`):** `jetonNuru` (Hızır paladininin yüzünde hafif ışık), `eleGecirme` (sis bedene uçar, el belirir; sürdükçe halka, bastırılmışken yok; bitince sis çıkar), `haritaSprite` (Sütun Harabesi gecesinin portalı döner). Efekt ayarı kapalıysa ya da hareketi azaltta animasyon yok.
+- **Yan tutulan telefon (844×390, 667×375):** "Turu bitir" görünüyor ve dokunulabiliyor (harita kenarındaki karakterde de; radyal menü içeri kayıyor), taşma yok. Düzelen tek şey: altıgen bilgi kutusu nişan ipucunun üstüne biniyordu, artık altına iniyor.
+## METIN-DUZELT PR C: uyum koşulu, sütun nefesi, kurtarma sırası, kartlarda oyuncu notu (2026-12-25; kural sürümü 203, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** METIN-DENETIM-2'de PR B'den kalan satırlar ve eşya kartlarındaki geliştirici notları. `src/battle/paket/` yalnız Sarsan Yankı'nın sayımı için açıldı; `icerik/ek-*.json` ve `data/monsters.json` değişmedi. Ocean-Nightmare'in üç savaşlık zinciri Serüven'e kaldı.
+- **Uyum koşulu (sürümden bağımsız):** kartında koşul yazan 27 katalog ve 21 SRD eşyası yalnız **yeni** takılırken denetlenir: oluşturucunun Donanım adımı ve Akın ödülü (eşya takılan başka yer yok). Kayıtta takılı olan kalır; hazır karakterler, kâğıt düşmanlar, bosslar ve savaş koşulu bilmez. Çoklu sınıfta sınıflardan biri yeter. Neden eşyanın altında yazar; eşya eklendikten sonra sınıf değişirse eksik listesine düşer.
+  - *Yorum:* katalogdaki "Büyücü", Spellcasting ya da Pact Magic özelliği olan sınıftır (Paladin ve Ranger dahil). SRD'nin "a Spellcaster"ı, tür, feat ya da sınıf özelliğiyle en az bir büyü yapabilen herkestir (SRD 5.2.1 s. 204). Dwarven Thrower: Dwarf ya da Belt of Dwarvenkind takan.
+- **Sütun kipi (203):** Judgment Breath ve Ten Seals Breath 300 ft içinde görülen bir noktaya, 60 ft yarıçapla iner. Hasar, kurtarma, ortak şarj ve dost iyileştirmesi Işın'la aynı; çemberdeki uçan da alandadır (gökten indiği için yüksekliği sorulmaz). Yapay zekâ üç kipten beklenen değeri en yüksek olanı seçer.
+- **Önce avantajlı zar, sonra Legendary Resistance (203):** ikisine birden sahip herkes (yedi canavar, 16 Mahşer düşmanı, Ak ve Yeşim Malek, Mora). Avantaj hangi kurtarmada varsa orada. Hakkın öbür kuralları aynı. Denge ölçülmedi (DENGE.md notu).
+- **Sarsan Yankı (203):** sahibin kendi komutuyla düşmanın üstünde yeni beliren her durum sayılır: büyü, Topple, Shove, Grapple, sınıf özelliği, Slow ve Sap. Sayılmayan: Vex (düşmana durum vermez), hedefin zaten taşıdığı durum, senin tarafına geçen ya da vuruşla düşen yaratık.
+  - Çizmenin 1d4 hasarı, hasarla biten durumu (Sleep, Hypnotic Pattern) hemen bitirir. Kart hasarı ve durumu birlikte yazdığı için değiştirilmedi.
+- **Kart dili (sürümden bağımsız):** eşya kartındaki `not` geliştirici notudur, artık gösterilmez, veride kalır. Karttan farklı işleyen 263 güce `oyuncuNotu` yazıldı (189 kısmi gücün hepsi); etkisi olan her kısmi güç bunun için motorda yeniden denendi. Kilit testi `src/dungeondex/kartIzi.test.ts` bütün kartları TR ve EN tarar; kısmi güce oyuncu notu yazılmazsa da kırmızı yanar. Rozetler ve Akın'ın ödül havuzu (`durum`) aynı; Akın'ın ödül kartı da notu gösterir (tek yer `src/ui/trDesc.ts` `gucMetni`). Dungeondex kartında uzun güç adı artık satır kırar, metni dar bir sütuna sıkıştırmaz.
+- **#293'ün 21 yeni eşyası** da aynı testten geçti ve motorda bakıldı: Samurai Armor'ın notu oyuncu notu oldu; Floating Grimoire öbür yuva eşyaları gibi harcanmış yuvaya bakmıyor, kartı bunu söylüyor. Kalanlar kartında yazanı yapıyor (toplam 265 oyuncu notu).
+- **Tectonic Shift** kartta yalnız oyundaki hâliyle: sarsıntı, bozulan konsantrasyon, Prone.
+- **Denerken çıkan, düzeltilmeyen bulgular** (kapsam dışı, raporda): yuva geri veren üç eşya harcanan yuvaya bakmıyor; üç boss eşyasının yükü her savaşa dolu başlıyor; Element Uyumu'nun 1d6'sı, Kadim Şimşek Atışı'nın itmesi ve iki "zırhsızken" gücü işlemiyor; Kutsama Tacı ve Dikenli İtiş durumları dar sayıyor; Ray of Sickness Poisoned yapmıyor. Eşyalarınki kartında yazıyor.
+- **PR B'den beri kırmızı kalan iki test düzeldi:**
+  - `monsterFx.test.ts`, "yutma ok atmaz, kapanan ağız": 201'den beri Abyssal Swallow yalnız tuttuğu yaratığa, test ise hedefi tutturmuyordu. Artık yaratığın kendi dokunacı tutar, sonra yutar (Titan of Nightmare, Ocean-Nightmare). Efektte hata yoktu: kapanan ağız tek saldırıda, Multiattack'ta ve yapay zekânın turunda çiziliyor.
+  - Eşya şema testi: okunmayan bir alan silindi.
+- **Doğrulama (birleşmiş kod; #299, #301, #293, #294 dahil):** tür denetimi temiz; ilgili 230 test dosyası (2688 test) yeşil; değişen güç yokken 203 = 202 (Çöl, Kale, Mağara, Orman; 5 ft ve 3 ft); yapım yeşil, ana parça 497,90 kB (kod eklenmedi, yalnız yeni bir tembel dosyanın adı); oda aktarıcısının tür denetimi ve deneme dağıtımı temiz; harita kontrolü 186/186 (#293 ve #294'ten önce; kullanıcı kararıyla tekrarlanmadı). Ses kontrolü ilgisiz, atlandı.
+
+## CANAVAR-ESYA PR 1: canavarların taşıdığı 21 eşya (2026-12-25; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kapsam:** 21 yeni katalog kaydı (`data/items-katalog.json`, `OZGUN#801–821`), ikonları (`esya-canavar-1/2.jpg`), TR ve EN açıklamaları, silah bağları. Etkiler yalnız var olan alanlardan ve ilkellerden; motora kod eklenmedi, `data/monsters.json` aynı. Kartta yazan her etki `src/battle/canavarEsya.test.ts`'te gerçek motorda denenir.
+- **Kural sürümü artmadı:** yeni eşya hiçbir eski savaşta yok; var olan eşyaların davranışı değişmedi.
+- **Kurulamadı (karta yazılmadı):** Marksman's Eyepatch'in "uzun menzilde dezavantaj yok" etkisi (menzil dezavantajını kaldıran alan ya da ilkel yok); Barding'in AC'si (binek zırhı yok). İkisi `gizli: true`: Dungeondex'te görünür, oluşturucuda seçilemez, Akın ödülü olmaz. `Item.gizli` yalnız bu iki listeyi süzer.
+- **Uyum ve fiyat** aynı nadirlikteki katalog eşyalarının ölçüsünde: çok nadir ve efsanevi hepsi uyumlu; nadirde sürekli ek hasar ya da iki etki verenler uyumlu, tek ve koşullu etkililer (Kanabo, Samurai Armor, War Scythe) uyumsuz; olağandışı hepsi uyumsuz. DC: olağandışı 13, nadir 14, çok nadir 15.
+- **Yorumlar:** War Scythe'ın +2d6'sı veride `1d6` (motor kritikte zarı ikiye katlar, toplam 2d6); Pharaoh's Nemes'in bakışı tek hedefe; Goblin King's Crown takanın bonus eylemi, dostun tepkisi; Soul Sack'te "yanında" 5 ft, ruhlar savaş sonunda dağılır; Ice Devil's Spear'ın dönüşü için ek veri gerekmedi (fırlatılan silah elden çıkmıyor).
+- **Bilinen sınır (var olan ilkel):** Floating Grimoire'ın yuvası, öbür yuva eşyaları gibi, en çok 4. seviyenin en yüksek yuvasına eklenir; motor o yuvanın harcanmış olduğunu denetlemez.
+- **İkon:** ruh çuvalının ağzındaki gri duman ve geyik tacındaki iki küçük macenta boşluk manifestteki `zeminBoya` ile temizlendi; çizimler yeniden boyanmadı.
+- **PR 2** (bütün canavarların eşyası) bu PR birleşince.
+## CANAVAR-GORSEL-2: kalan SRD canavar jetonları ve uyuyanlar (2026-12-25; yalnız görünüm, kural, kayıt ve oda sürümü aynı)
+
+- **Kapsam:** 45 sayfadan 278 jeton (264 canavar, 14 uyuyan). Önceki PR ile 304 jeton yeni sayfalardan. `public/monsters`'ta eski piksel çizimle yalnız sekiz uyuyan kırmızı ve altın ejderha kaldı.
+- **Yeşil zemin:** sayfada `zemin: "#00FF00"` (dev-3, siradan-9). Resim ters çevrilip macentayla aynı çözümden geçer; Ankheg salyası ve Gelatinous Cube silinmez.
+- **Yumuşak çizim ters listeden:** `src/ui/yumusakJeton.ts` artık piksel kalanları (`data/canavar-sayfalar.json` `eski`) okur, geri kalan her canavar ve uykusu `auto`. Neden: 304 kimliğin tamamı ana parçaya girseydi 500 kB sınırına dayanırdı. Test `eski`yi diskle karşılaştırır; uyuyan ejderha sayfası gelince kimliği `eski`den silinir.
+- **Uyanık 40 renkli ejderha da yumuşak (kullanıcı):** onlar piksel değil, boyalı çizim; `eski`den çıktı, dosyalarına dokunulmadı. Piksel kuralı yalnız Dungeondex vitrinindedir, savaş jetonunda hiç yoktu: fark vitrinde görünür, savaşta görüntü aynı.
+- **Renk ve çizim düzeltmeleri veride (`kesim`):** `isima` (kılıç şimşeği, ağız şimşeği, sırt parıltısı), `hale` (Ghost'ta silindi, Will-o'-Wisp'te hafif camgöbeği ışıma), `mor` (zeminden mor kapan arka parça gövdenin koyusuna), `sil` (Couatl'ın kopuk kuyruk parçası), `madalyon` (Priest'in göğsündeki haç yerine düz madalyon). Violet Fungus ve Purple Worm gerçekten mor, dokunulmadı.
+- **İstek dışında aynı kusur görülen yerler ⚠:** arka kanat, kuyruk, bacak ya da dal ucundaki mor Wyvern, Pit Fiend, Chimera, Darkmantle, Crab, Warhorse Skeleton, Awakened Shrub, Shambling Mound, Dryad ve Green Hag'de de; pembe ince çizgi Solar'ın kirişinde, Gladiator'ın ağında, Hezrou'nun salyasında, Hell Hound'un kıvılcımında, Animated Flying Sword'un hız çizgisinde ve böcek sürüsünün kanatlarında giderildi.
+- **Eski `--temizle` kalktı:** Specter, Gorgon ve Will-o'-Wisp artık yeni çizimden. Betikte yeni `--kimlik a,b` yalnız o jetonları keser.
+- **Kraken** `kraken.png`den (kullanıcı; `dev-1.jpg` kullanılmaz), renk ve çizim ayarı yok. Ocean-Nightmare ve Titan of Nightmare değişmedi (`public/boss`, `data/boss-gorsel.json` aynı).
+- **Boyut:** `public/monsters` 9.340.902 → 10.022.608 bayt (352 dosya).
+- **Kontrol:** 278 jeton koyu ve açık zeminde (`docs/sabah/canavar-gorsel-2/`); sayımda pembe kenar yalnız Violet Fungus'ta (kendi rengi). Game Master'ın canavar listesi yalnız ad gösterir; görselli seçici Wild Shape biçim listesidir.
+- **Doğrulama:** typecheck, aktarıcı tür denetimi, ilgili testler, build (ana parça 497,08 / 500 kB). check:harita 186/186 (#289 alındıktan sonra). check:ses atlandı (ilgisiz).
 ## UNUTULANLAR-1 PR 1: 19 boss seçilebilir (2026-12-26; veri ve arayüz, kural ve kayıt sürümü aynı)
 
 - **Hata:** Game Master seçicisi yalnız kendi haritası olan kâğıt bossları (Malek'in yedi hâli) gösteriyordu. `data/kagit-dusmanlar.json`'daki Mora, Tarvok, Hex, sekiz iblis ve sekiz melek hazırdı ama seçilemiyordu.

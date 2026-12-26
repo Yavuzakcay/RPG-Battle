@@ -96,5 +96,13 @@
    {"id":"kazani-kir","kind":"destroy","objectId":"kazan"}
   ]
  },
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "safak": {
+   "ad": {"tr":"Gün doğana dek dayan (6 tur)","en":"Hold until dawn (6 rounds)"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
+ }
 }

@@ -1,17 +1,18 @@
 /**
- * CANAVAR-GORSEL (yalnız görünüm): piksel sanatı olmayan canavar jetonları. Liste kesim verisinden okunur
- * (`data/canavar-sayfalar.json` `sayfalar[].kimlik`): yeni sayfa eklenince burada değişiklik gerekmez.
- * Uyku görselleri (`<kimlik>-uyku`) eski piksel çizimdir, listeye girmez.
+ * CANAVAR-GORSEL (yalnız görünüm): canavar jetonları (`monsters/<kimlik>.webp`, uyuyan `-uyku` jetonları dahil) piksel sanatı değil,
+ * yumuşak çizimdir. Piksel kalan yalnız sekiz uyuyan kırmızı ve altın ejderha: kesim verisinin kısa `eski` listesi
+ * (`data/canavar-sayfalar.json`; test diskle karşılaştırır). Ana parçaya yalnız bu liste girer, yeni sayfa eklenince burada
+ * değişiklik gerekmez.
  */
 import type { CSSProperties } from 'react';
-import { sayfalar } from '../../data/canavar-sayfalar.json';
+import { eski } from '../../data/canavar-sayfalar.json';
 
-const SOFT = new Set<string | null>(sayfalar.flatMap((s) => s.kimlik as Array<string | null>));
+const PIXEL = new Set<string>(eski);
 
-/** `monsters/<kimlik>.webp` yeni (yumuşak) çizim mi. */
+/** `monsters/<kimlik>.webp` yumuşak çizim mi. */
 export function isSoftToken(src: string | null | undefined): boolean {
   const m = src ? /(?:^|\/)monsters\/([^/]+)\.webp$/.exec(src) : null;
-  return !!m && SOFT.has(m[1] as string);
+  return !!m && !PIXEL.has(m[1]!);
 }
 
 /** Yumuşak çizimde satır içi `image-rendering: auto` (vitrinin piksel kuralını ezer); eski jetonda undefined. */

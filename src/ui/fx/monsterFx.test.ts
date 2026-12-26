@@ -11,7 +11,7 @@ import { applyEvents, execute, startBattle } from '../../battle';
 import { setVarsayilanIzgara } from '../../map/maps';
 import { mk, P1, sword } from '../../battle/fixtures';
 import { seededRng } from '../../rules/dice';
-import type { BattleEvent } from '../../battle/types';
+import { FRESH_ECONOMY, type BattleEvent, type BattleState } from '../../battle/types';
 import type { CharacterSheet } from '../../rules/stats';
 import { partyAt } from '../../sim/balance';
 import { dispatch, GM_CONTEXT } from '../session';
@@ -91,8 +91,14 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(alpha('tutsak-dragon', attackRun('Crushing Presence'))).toEqual([max]);
     expect(alpha('adult-blue-dragon', legendRun('Wing Attack')).concat(alpha('vrock', attackRun('Spores')))).not.toContain(max);
   });
-  it('yutma ok atmaz, kapanan ağız', () => {
-    const x = got('titan-of-nightmare', attackRun('Abyssal Swallow'));
+  it.each([['titan-of-nightmare', 'Eldritch Tentacle'], ['ocean-nightmare-open-sea', 'Tentacle']] as const)('yutma ok atmaz, kapanan ağız (%s)', (id, dokunac) => {
+    // 201+: Abyssal Swallow yalnız tuttuğu yaratığa. Hedefi önce kendi dokunacı tutar, sonra yutar.
+    const bos = monsterField(id);
+    expect(attackRun('Abyssal Swallow')(bos, 11)).toBeNull();
+    const s = applyEvents(bos, attackRun(dokunac)(bos, 11) ?? []);
+    expect(s.combatants.A?.grapple?.by).toBe('D');
+    const tutan: BattleState = { ...s, combatants: { ...s.combatants, D: { ...s.combatants.D!, economy: FRESH_ECONOMY } } };
+    const x = drawn(tutan, attackRun('Abyssal Swallow')(tutan, 11) ?? []);
     expect(x).toContain('yutma-agiz');
     expect(x).not.toContain('mermi-ok');
   });
@@ -126,6 +132,8 @@ describe('EFEKT-BAGLA-1: örnekler', () => {
     expect(p.filter((x) => !x.ok)).toEqual([]);
     expect(p.filter((x) => x.bekliyor)).toEqual([]);
     const s = monsterField('dragon-of-hexonia-b');
+    // METIN-DUZELT PR C: sütun kipi gökten inen sütunla, alanın ortasında.
+    expect(fxShots(breathEvent(s, 'Judgment Breath', 'sutun', 60), s).map((x) => [x.sprite.id, !!x.breath, !!x.at])).toEqual([['gokten-sutun', false, true]]);
     const shot = (ad: string, sekil: 'cizgi' | 'koni') => fxShots(breathEvent(s, ad, sekil, 60, 30), s).filter((x) => x.breath).map((x) => [x.sprite.id, !!x.cone, !!x.sprite.chained, x.sprite.blend]);
     expect(shot('Judgment Breath', 'cizgi')).toEqual([['ejder-isin-hexonia', false, true, 'normal']]);
     expect(shot('Judgment Breath', 'koni')).toEqual([['ejder-nefes-hexonia', true, false, 'normal']]);

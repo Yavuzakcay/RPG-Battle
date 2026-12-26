@@ -2,6 +2,7 @@
  * Görev KATALOG-1 A: özgün katalog silahları (data/items-katalog.json). Temsilci silahlarla savaşta: büyülü bonus ve koşulsuz ek
  * hasar yalnız taban SRD silahında (KARAR104 A10 bağı), eşyadan SRD büyüsü yükle, eldeyken pasif direnç; PDF'teki her güç kayıtta.
  */
+import { satirlar } from './silahTestKit';
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet } from './index';
@@ -25,7 +26,7 @@ const opts = (sh: CharacterSheet) => {
   const c = combatantFromSheet(sh, { id: 'A', ownerId: 'p1' });
   const s = startBattle('kat-a', 'd', [{ ...c, pos: null }], () => 0.5, { kuralSurumu: CURRENT_RULES } as never).state;
   const a = s.combatants.A as Combatant;
-  return { a, by: (id: string) => a.weaponOptions.find((o) => o.weaponId === id && !o.ranged)! };
+  return { a, by: (id: string) => satirlar(a.weaponOptions, id).find((o) => !o.ranged)! };
 };
 
 describe('KATALOG-1 A: silahlar', () => {

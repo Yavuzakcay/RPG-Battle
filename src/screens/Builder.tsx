@@ -66,7 +66,10 @@ import onerilen from '../../data/onerilen-baslangic.json';
 import { mainAttack } from './builder/anaSaldiri';
 import { degisti } from './builder/degisti';
 import { CikisKutusu } from '../ui/CikisSorusu';
-import { EquipmentStep } from './builder/Equipment';
+import { EquipmentStep, takmaMetni } from './builder/Equipment';
+import { takmaSorunlari } from '../rules/takmaKosulu';
+import { eskidenKusan, girdiAdi, silahGirdileri } from '../rules/kusanma';
+import { kusanili } from '../rules/kusanmaHook';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
 import { YadigarKarti } from '../ui/YadigarKarti';
@@ -89,6 +92,9 @@ export const abilityName = (a: Ability): string => t().abilities[a] ?? a;
 const mod = (n: number) => (n >= 0 ? `+${n}` : String(n));
 /** Görev K4: beceri adı (geçerli dilde; İngilizce SRD adı `SKILLS`). */
 const skillName = (k: Skill): string => t().skillNames[k] ?? SKILLS[k].name;
+
+/** Pact silahı olabilecek yakın dövüş silahları (büyülüler kendi adıyla). */
+const pactSilahlari = (s: CharacterSheet): string[] => silahGirdileri(s).filter((w) => !weapons.find((x) => x.name === w.name)?.ranged).map(girdiAdi);
 
 /** Özetteki AC bileşenleri: "zırh 14 (Breastplate) + DEX +2 + kalkan 2". */
 function acText(d: DerivedStats): string {
@@ -172,7 +178,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
     const b = clearInvalidSubclass(props.initial);
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
-    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: classScoped(b.character.sheet) }));
+    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: eskidenKusan(classScoped(b.character.sheet)).sheet }));
     return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
   const [c, setC0] = useState<SavedCharacter>(props.taslak?.c ?? boot.character);
@@ -192,7 +198,12 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const final = withSkills(c);
   // Görev K5: taşıma kuralı (Ayarlar); SRD sınırında aşan karakter eksik.
   const carryRule = useMemo(() => storedCarryRule(), []);
-  const allIssues = characterIssues(final, { carryRule });
+  // Görev METIN-DUZELT PR C: uyum koşulu yalnız bu düzenlemede takılan eşyada (kayıtta olan eşya muaf); büyü adımının sorunlarından önce.
+  const eskiEsya = [...props.initial.sheet.itemNames, ...(props.initial.sheet.canta ?? [])];
+  const takma: CharacterIssue[] = takmaSorunlari(final.sheet, eskiEsya).map((x) => ({ step: 'equipment', text: `${x.ad}: ${takmaMetni(x.engel)}` }));
+  const kuralSorunlari = characterIssues(final, { carryRule });
+  const son = kuralSorunlari.findIndex((x) => x.step === 'spells' || x.step === 'summary');
+  const allIssues = takma.length === 0 ? kuralSorunlari : son < 0 ? [...kuralSorunlari, ...takma] : [...kuralSorunlari.slice(0, son), ...takma, ...kuralSorunlari.slice(son)];
   // Görev B93: seçim kipinde açılıştaki sorunlar (sayfada tutulmayan sınıf becerileri gibi) sayılmaz.
   const [baseIssues] = useState(() => (props.choices ? new Set(characterIssues(withSkills(boot.character), { carryRule: storedCarryRule() }).map((x) => x.text)) : null));
   // ALT-SINIF-KAPI-1: alt sınıf zorunlu değil (B95'in seçim kipinde alt sınıf isteği kalktı).
@@ -323,7 +334,7 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
             {current === 'scores' && <ScoresStep c={c} setC={setC} set={set} />}
             {current === 'skills' && <SkillsStep c={c} setC={setC} set={set} expertiseOnly={props.choices} />}
             {current === 'progress' && <ProgressStep c={c} setC={setC} set={set} target={target} />}
-            {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} />}
+            {current === 'equipment' && <EquipmentStep sheet={s} set={set} carryRule={carryRule} eskiEsya={eskiEsya} />}
             {current === 'spells' && (isMultiSheet(s) ? <McSpellsStep sheet={s} set={set} /> : <SpellsStep sheet={s} set={set} />)}
             </RecoProvider>
             </StepBoundary>
@@ -843,7 +854,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
       choices={s.featureChoices ?? {}} onChoose={(key, value) => set({ featureChoices: { ...(s.featureChoices ?? {}), [key]: value } })}
       metamagic={s.metamagic ?? []} onMetamagic={(ids) => set({ metamagic: ids })}
       invocations={s.invocations ?? []} onInvocations={(ids) => set({ invocations: ids })} known={s.spellNames ?? []} book={s.spellbook}
-      weapons={(s.weapons ?? []).map((w) => w.name)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
+      weapons={pactSilahlari(s)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
       forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} skills={withSkills(c).sheet.skills} />
   );
   if (multi && !lockClass) {
@@ -885,7 +896,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
         choices={s.featureChoices ?? {}} onChoose={(key, value) => set({ featureChoices: { ...(s.featureChoices ?? {}), [key]: value } })}
         metamagic={s.metamagic ?? []} onMetamagic={(ids) => set({ metamagic: ids })}
         invocations={s.invocations ?? []} onInvocations={(ids) => set({ invocations: ids })} known={s.spellNames ?? []} book={s.spellbook}
-        weapons={(s.weapons ?? []).map((w) => w.name)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
+        weapons={pactSilahlari(s)} pactWeapon={s.pactWeapon} onPact={(w) => set({ pactWeapon: w })}
         forms={s.wildShapeForms ?? []} onForms={(ids) => set({ wildShapeForms: ids })} skills={withSkills(c).sheet.skills} />
       {lockClass && <MasteryPick s={s} set={set} />}
       {/* ARAYUZ-SADE-2: tek sınıflı karakterde çoklu sınıf seçicisi "Gelişmiş" katında (çoklu sınıflıda panel açık, yukarıda). */}
@@ -1334,7 +1345,7 @@ function SpellsStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Par
     // SD3: oyunda olmayan ve her zaman hazır büyüler listede gizlenir (her zaman hazır olanlar üstte tek satırda yazılır).
     if (!sp || kit.alwaysPrepared.includes(x.name)) return null;
     return (
-      <li key={x.id} className={`spell-row${on ? ' on' : ''}`} title={sp.mechanics.approx ?? undefined}>
+      <li key={x.id} className={`spell-row${on ? ' on' : ''}`}>
         <span className="spell-name">{x.name}<GlyphBadges list={spellGlyphs(sp, spellRitual(sp))} /><RecoTag show={on && !!reco?.spells.includes(x.name)} /><InfoPop text={`${describeTr('buyu', sp.id) ?? ''} ${componentsInfo(sp)}`.trim()} desc={describeTr('buyu', sp.id)} /><SpellComps spell={sp} />
           {/* Kuyruk MB7: güncel sürümde savaşta çalışan büyü (Phantom Steed `mb7`) savaş dışı sayılmaz. */}{(sp.mechanics.mb7?.offCombat ?? sp.mechanics.offCombat) ? <small className="tag-offcombat" title={T.spellOffCombatTip}>{T.spellOffCombat}</small> : null}</span>
         {book && x.level > 0 && (
@@ -1461,7 +1472,7 @@ function SummaryBody(props: { final: SavedCharacter; derived: DerivedStats | nul
   const s = final.sheet;
   const derived = props.derived;
   const cls = getClass(s.classId);
-  const chosenArmor = armor.find((a) => a.name === s.armorName);
+  const chosenArmor = armor.find((a) => a.name === kusanili(s).armorName);
   const bonuses = bonusesOf(s);
   const pattern = backgroundPattern(bonuses);
   const bg = backgroundOf(s);

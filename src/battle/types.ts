@@ -874,8 +874,8 @@ export interface CombatantAttack {
   text: string;
   /** Alanlı save saldırısı (nefes, Cone/Line…; Görev R4): metinden ya da çağırma verisinden. */
   area?: AttackArea;
-  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni); aynı adlı saldırının iki girdisini ayırır. */
-  kip?: 'isin' | 'nefes';
+  /** Görev NEFES-IKI-KIP (171+): nefesin kipi (`isin` çizgi, `nefes` koni, 203+ `sutun` gökten sütun); aynı adlı saldırının girdilerini ayırır. */
+  kip?: 'isin' | 'nefes' | 'sutun';
   /** NEFES-IKI-KIP: ortak şarj grubu (aynı değerli saldırılar tek Recharge hakkı). */
   sarj?: string;
   /** NEFES-IKI-KIP: alandaki dostları bu kadar HP iyileştirir (kurtarma yok; kendisi ve ölüler hariç, 0 HP'deki dahil). */
@@ -1284,6 +1284,8 @@ export interface Combatant {
   carried?: string[];
   /** Kuyruk 43: Legendary Resistance bu turlar arasında kullanıldı (kendi turunun başında kalkar). */
   lrLock?: boolean;
+  /** Görev METIN-DUZELT PR C (203+): kurtarma avantajı (Magic Resistance…) Legendary Resistance'tan önce sayılır (`syncAuras` yazar). */
+  lrSonra?: boolean;
   /** Kuyruk 19 (srdK19): 30 ft içindeki Sphinx of Wonder'ın Burst of Ingenuity'si (reducer `syncAuras` yazar). */
   burstBy?: { id: string; pool: { id: string; remaining: number } };
   legendaryUsed?: string[];
@@ -1725,7 +1727,7 @@ export interface Goal {
 export type GoalFailKind = 'rounds' | 'civilians' | 'object' | 'down' | 'alarm';
 export interface GoalFail { kind: GoalFailKind; rounds?: number; needed?: number; objectId?: string; ids?: string[] }
 export type GoalStatus = 'open' | 'done' | 'failed';
-export interface Goals { mode: 'all' | 'any'; list: Goal[]; fail?: GoalFail[]; /** Kilitlenen sonuçlar (`goal_changed`). */ status?: Record<string, GoalStatus> }
+export interface Goals { mode: 'all' | 'any'; list: Goal[]; fail?: GoalFail[]; /** Kilitlenen sonuçlar (`goal_changed`). */ status?: Record<string, GoalStatus>; /** Görev AKIN-20: adı olan görev (yalnız gösterim; motor okumaz). */ ad?: { tr: string; en: string } }
 /** Görev S2: nesne kullanımı (kapı aç/kapa/kilit aç, masayı devir, mangalı bitişik altıgene dök). */
 export type ObjectAction = 'open' | 'close' | 'unlock' | 'tip' | 'knock' | 'take' | 'pull'
   /** Kuyruk P12 (sürüm 43): taşınan büyü kitabını kendi altıgenine bırak. */

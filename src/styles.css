@@ -251,6 +251,8 @@ input[type='number'] { width: 90px; }
 /* Altıgen bilgisi sağ üstte (sıra şeridinin altında): alttaki "Düşmanı oynat", balon ve menü
    düğmelerini kapatmaz; gövdesi tıklamayı yutmaz, yalnızca ✕ tıklanır. */
 .hud-corner.tr { top: 64px; right: 6px; }
+/* Görev UNUTULANLAR-1 PR 2: yan tutulan telefonda altıgen bilgisi nişan ipucunun üstüne binmez, altına iner. */
+@media (max-height: 520px) and (orientation: landscape) { .mb-screen:not(.portrait):has(.hud-hint) .hud-corner.tr.info-box { top: 106px; } }
 .info-box { pointer-events: none; }
 .info-box button { pointer-events: auto; }
 .hud-pop { display: flex; flex-direction: column; gap: 4px; background: rgba(15, 20, 26, 0.92); padding: 6px; border-radius: 12px; }
@@ -467,6 +469,7 @@ button.cta { background: var(--party); color: var(--on); border-color: var(--par
 .char-card .rest-status.hurt { color: var(--ink); }
 .rest-fold > summary, .sakatlik-fold > summary { cursor: pointer; padding: 4px 0; }
 .rest-fold > summary { color: var(--mute); font-size: .9em; }
+.rest-fold > small { display: block; }
 .sakatlik-fold ul { margin: 2px 0 4px; padding-left: 18px; }
 .char-card small { color: var(--mute); }
 .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -672,6 +675,7 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .chip.equip { align-items: flex-start; }
 .chip.equip > span { display: flex; flex-direction: column; gap: 1px; }
 .chip.equip small { font-size: 11px; color: var(--mute); }
+.chip.equip small.error { color: var(--enemy); }
 /* Kuyruk K49 B6: eşya grupları ve etki seviyesi renkleri (kenar şeridi). */
 .item-kind-filter, .item-tier-filter { margin: 4px 0; }
 .item-group { margin: 6px 0; border: 1px solid var(--line, #444); border-radius: 8px; padding: 4px 8px; }
@@ -1345,6 +1349,12 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .goals-strip .goal-mode { opacity: 0.7; }
 .beam-goal .beam-foot { stroke: rgba(127, 212, 255, 0.85); stroke-dasharray: 4 3; }
 .summary .goal-results { font-size: 13px; }
+.goals-strip.gorev .open { color: #ffd38a; }
+.goals-strip.gorev .adim { font-size: 12.5px; opacity: 0.92; }
+.gorev-sonuc { margin: 6px 0; }
+.gorev-sonuc small { display: block; opacity: 0.8; }
+.gorev-sonuc .done { color: #6fe08f; }
+.gorev-sonuc .failed { color: #ff8a80; }
 /* Görev TESLIM: çekmece satırı ve savaş sonu sorusu. */
 .teslim-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .teslim-row .hud-btn.small { padding: 0 14px; font-size: 14px; }
@@ -1984,6 +1994,8 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .pt-body .dice-prompt-backdrop { position: static; inset: auto; display: block; background: none; padding: 0; z-index: auto; }
 .pt-body .dice-prompt { max-width: none; box-shadow: none; }
 .mb-screen.portrait .hud-corner.tr.info-box { left: 6px; right: 56px; max-width: none; }
+/* AKIN-20: görev şeridi açık altıgen bilgisinin altında kalmaz. */
+.mb-screen.portrait:has(.info-box) .goals-strip.gorev { top: 120px; }
 .pt-body .economy-extra { justify-content: flex-start; }
 
 /* Görev DOKUNMA: savaş bitince çekmece kalkar, sonuç tablosu harita alanının tamamını kullanır. */

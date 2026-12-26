@@ -25,6 +25,17 @@ function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill
 }
 
 /**
+ * Belli durumlara ya da büyülere karşı kurtarma avantajı (`saveAdvAgainst`; Magic Resistance, Fey Ancestry, Antitoxin…):
+ * başarısızlıkta yeniden atış (olasılık avantajla aynı).
+ */
+function advAgainst(c: Combatant): ExtraDie[] {
+  // Kuyruk 19 (Rakshasa Greater Magic Resistance): büyülere karşı save kendiliğinden başarılı.
+  if (c.traits?.includes('greater-magic-resistance')) return [{ label: 'Greater Magic Resistance', die: 'd20', sign: 1, reroll: 'success', against: ['spell'], holderId: c.id }];
+  const against = [...new Set((c.effects ?? []).flatMap((e) => e.saveAdvAgainst ?? []))];
+  return against.length ? [{ label: 'Avantaj (eşya)', die: 'd20', sign: 1, reroll: 'd20', against, holderId: c.id }] : [];
+}
+
+/**
  * Görev F: başarısız zardan sonra ikinci şans (sınıf özelliği işaretlerinden; `rules/attack.ts` `secondChance`).
  * Indomitable: başarısız save yeniden atılır, + Fighter seviyesi. Stroke of Luck: başarısız D20 Testi 20 sayılır.
  * Tactical Mind: başarısız kontrole 1d10; tutarsa Second Wind harcanır.
@@ -43,7 +54,9 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
   // Kuyruk 43: Legendary Resistance (SRD 5.2.1; günde N): başarısız save'i başarıya çevirir; boss'un turları arasında en
   // çok bir kez (`lrLock`, kendi turunun başında kalkar: aynı tur içinde art arda harcamaz).
   if (on === 'save' && resourceLeft(c, 'legendaryResistance') > 0 && !c.lrLock) {
-    return [{ label: 'Legendary Resistance', die: 'LR', sign: 1, reroll: 'success', resource: 'legendaryResistance', holderId: c.id }, ...inspired];
+    const lr: ExtraDie = { label: 'Legendary Resistance', die: 'LR', sign: 1, reroll: 'success', resource: 'legendaryResistance', holderId: c.id };
+    // Görev METIN-DUZELT PR C (203+, `lrSonra`: reducer `syncAuras` yazar): önce avantajlı zar, o da tutmazsa hak harcanır.
+    return c.lrSonra ? [...advAgainst(c), { ...lr, chain: true }, ...inspired] : [lr, ...inspired];
   }
   // Kuyruk 18 H3: Countercharm (Bard 7): 30 ft içindeki Bard'ın tepkisiyle Charmed/Frightened save'i avantajla yeniden
   // atılır (`countercharmBy`: reducer `syncAuras` yazar).
@@ -69,12 +82,7 @@ function secondChances(c: Combatant | undefined, on: 'attack' | 'save' | 'check'
     k18.unshift({ label: 'Peerless Aim', die: 'hit', sign: 1, reroll: 'success', resource: 'peerlessAim', holderId: c.id, ...ask });
   }
   // Kuyruk 19 (sihirli eşyalar, Antitoxin): belli durumlara/büyülere karşı save avantajı = başarısızlıkta yeniden atış (olasılık aynı).
-  if (on === 'save') {
-    const against = [...new Set((c.effects ?? []).flatMap((e) => e.saveAdvAgainst ?? []))];
-    // Kuyruk 19 (Rakshasa Greater Magic Resistance): büyülere karşı save kendiliğinden başarılı.
-    if (c.traits?.includes('greater-magic-resistance')) k18.push({ label: 'Greater Magic Resistance', die: 'd20', sign: 1, reroll: 'success', against: ['spell'], holderId: c.id });
-    else if (against.length) k18.push({ label: 'Avantaj (eşya)', die: 'd20', sign: 1, reroll: 'd20', against, holderId: c.id });
-  }
+  if (on === 'save') k18.push(...advAgainst(c));
   // Kuyruk 19: Disciplined Survivor (Monk 14): başarısız save 1 Focus ile yeniden atılır.
   if (on === 'save' && c.traits?.includes('disciplined-survivor') && resourceLeft(c, 'focus') > 0) {
     k18.push({ label: 'Disciplined Survivor', die: 'd20', sign: 1, reroll: 'd20', resource: 'focus', holderId: c.id });

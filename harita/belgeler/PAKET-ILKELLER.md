@@ -120,10 +120,12 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `bagli` | true/false | hayır | `false` | 136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki). |
 | `tepkiyle` | true/false | hayır | `false` | 136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır. |
 | `olayTurleri` | hasar türü listesi | hayır | — | 136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri. |
+| `herDurum` | true/false | hayır | `false` | 203 `durumVerince`: kendi komutunla düşmanın üstünde beliren her durum sayılır (büyü, Topple, Shove, Grapple, sınıf özelliği, itilince düşme; Exhaustion, Slow ve Sap dahil). Yazılmazsa ve 202 ve altında yalnız kaynağı yazılı durumlar (eşya, alt sınıf, süren etki). |
+| `vexDahil` | true/false | hayır | `false` | 205 `herDurum` ile: verdiğin Vex işareti de sayılır (yalnız kartı Vex'i de yazan eşyada). |
 | `vurulanHaric` | true/false | hayır | `false` | 136 `vurulanCevresi`: vurulanın kendisi hariç. |
 | `olayBuyu` | metin | hayır | — | 136 `buyuVerince`: yalnız bu büyünün etkisi (ad, ör. Bless); Tur 5 `hasarVerince`: yalnız bu büyünün hasarı (Magic Missile). |
 | `saldiriTuru` | seçenek: `silah`, `yakin`, `menzilli`, `buyu`, `hepsi` | hayır | — | 136 isabet tetikli ilkel (ek hasar dışı): yalnız bu saldırı türünün isabetinde. |
-| `olayKaynagi` | seçenek: `hepsi`, `buyu`, `silah`, `cantrip`, `silahsiz`, `alan`, `aura` | hayır | — | 202: aura (paketinin aurasının verdiği hasar; yalnız bunu yazan ilkelde sayılır). 136 olay tetikleri: büyü (büyü komutu), cantrip, silah (silah saldırısı), silahsız (Unarmed Strike), alan (büyü olmayan alan: nefes, sınıf/tür yeteneği alanı) ya da hepsi. |
+| `olayKaynagi` | seçenek: `hepsi`, `buyu`, `silah`, `cantrip`, `silahsiz`, `alan`, `aura`, `shove`, `shoveItme` | hayır | — | 205 `durumVerince`: shove = tutan Shove hamlen (itme ya da devirme), shoveItme = yalnız itmesi (ikisi de yalnız bunu yazan ilkelde sayılır). 202: aura (paketinin aurasının verdiği hasar; yalnız bunu yazan ilkelde sayılır). 136 olay tetikleri: büyü (büyü komutu), cantrip, silah (silah saldırısı), silahsız (Unarmed Strike), alan (büyü olmayan alan: nefes, sınıf/tür yeteneği alanı) ya da hepsi. |
 | `ad` | metin | hayır | — | Düğme/günlük adı (yoksa özelliğin TR adı). |
 | `saldiriYerine` | true/false | hayır | `false` | 137 eylem düğmesi: Attack eyleminin bir saldırısının yerine (kalan saldırılar sürer; eylem harcanmadıysa Attack eylemini başlatır; fırlatılan bomba). |
 
@@ -282,6 +284,7 @@ Geçici can.
 | `yaricapFt` | tamsayı | hayır | `10` | Alan/çoklu hedef yarıçapı (ft; `dostlar`, `dusmanlar`, `alan` hedefinde). |
 | `haricKendi` | true/false | hayır | `false` | 136 dostlar: sen hariç. |
 | `yalnizYarali` | true/false | hayır | `false` | 136 dostlar: yalnız yaralı ve en az 1 canı olan. |
+| `enCok` | tamsayı | hayır | — | 205 dostlar: en çok bu kadar hedef, sana en yakından başlayarak (`haricKendi` ile de sen bir sayılırsın). |
 
 Örnek:
 
