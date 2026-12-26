@@ -39,13 +39,6 @@ export function setSeruvenMenuEnabled(on: boolean): void {
   try { localStorage.setItem(KEY, JSON.stringify({ ...stored(), seruvenMenu: on })); } catch { /* depolama yok */ }
 }
 
-/** Kuyruk K20: Celestial (Düşmüş) ırkı ev kuralı (Game Master; varsayılan kapalı): oluşturucuda seçilir, yeni savaşlarda `celestialIrki` açık gelir. */
-export const celestialEnabled = (): boolean => read().celestial === true;
-
-export function setCelestialEnabled(on: boolean): void {
-  try { localStorage.setItem(KEY, JSON.stringify({ ...stored(), celestial: on })); } catch { /* depolama yok */ }
-}
-
 /**
  * Görev AS2: Karadul Çemberi ve imza alt sınıf anahtarları kalktı (120 alt sınıf hep seçilebilir; cinsiyet kuralı alt
  * sınıfın kendisinde, `SubclassDef.cinsiyet`). Eski `rpg-battle-deneysel` kayıtlarındaki `karadul`, `karadulKadinKisiti`,

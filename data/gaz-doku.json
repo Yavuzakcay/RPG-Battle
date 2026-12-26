@@ -20,7 +20,6 @@
   "gazlar": {
     "buhar": { "kaynak": "buhar.jpg", "seyrek": { "esik": [0.4, 0.8] }, "yogun": { "esik": [0.1, 0.5] }, "alfaTavan": 0.92, "kontrast": 1, "aydinlat": 0.35, "karart": 0, "doygunluk": 0.7, "bulanik": 0.6 },
     "sis": { "kaynak": "sis.jpg", "seyrek": { "esik": [0.3, 0.9] }, "yogun": { "esik": [0.0, 0.62] }, "alfaTavan": 0.78, "kontrast": 0.55, "aydinlat": 0.2, "karart": 0, "doygunluk": 0.6, "bulanik": 2.2 },
-    "duman": { "kaynak": "duman.jpg", "seyrek": { "esik": [0.3, 0.75] }, "yogun": { "esik": [0.0, 0.42] }, "alfaTavan": 1, "kontrast": 1.1, "aydinlat": 0, "karart": 0.45, "doygunluk": 0.6, "bulanik": 0.4 },
     "zehir": { "kaynak": "zehir.jpg", "seyrek": { "esik": [0.32, 0.75] }, "yogun": { "esik": [0.06, 0.45] }, "alfaTavan": 0.96, "kontrast": 1, "aydinlat": 0.05, "karart": 0, "doygunluk": 1.2, "bulanik": 0.4 }
   }
 }
