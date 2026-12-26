@@ -1,12 +1,25 @@
 {
- "_not": "Görev METIN-DUZELT PR B (kural sürümü 201; src/battle/esyaOlay201.ts): eşya gücünün kartında yazıp ilkelinde alanı olmayan parçaları. Anahtar <eşya>/<güç>. `ek`: gücün verdiği süren etkiye eklenen alanlar (revealed: Invisible işe yaramaz; dice.birikmez: o büyüyle üst üste birikmez). `bitir`: güç işleyince hedefteki şu gücün etkileri biter. `sondur`: iyileştirdiği dostların yanması (Burning) söner. `yukselt`: güç kullanılınca bu yüksekliğe (ft) çıkılır. `dus`: kurtulamayan yerdeki hedef bu yükseklikten düşer (SRD düşme hasarı). `konsantrasyon`: bu hasarın konsantrasyon kurtarması dezavantajlı atılır (ikinci d20), süren etki kalmaz. `buTur` ve `sure`: \"1 tur\" süren güç kullananın bir sonraki turunun başına dek sürer; kartı \"o tur\" ya da \"bu hasarın kurtarması\" diyenler `buTur`'da ve eskisi gibi savaş turunun sonunda biter (yeni eşyada sure: 1 yazılınca kartın ne dediğine bakılır; test src/battle/esya201.test.ts).",
+ "_not": "Görev METIN-DUZELT PR B (kural sürümü 201; src/battle/esyaOlay201.ts): eşya gücünün kartında yazıp ilkelinde alanı olmayan parçaları. Anahtar <eşya>/<güç>. `ek`: gücün verdiği süren etkiye eklenen alanlar (revealed: Invisible işe yaramaz; dice.birikmez: o büyüyle üst üste birikmez). `bitir`: güç işleyince hedefteki şu gücün etkileri biter. `sondur`: iyileştirdiği dostların yanması (Burning) söner. `ek205`, `sondur205`: aynıları, yalnız 205+ (METIN-DUZELT PR D). `yukselt`: güç kullanılınca bu yüksekliğe (ft) çıkılır. `dus`: kurtulamayan yerdeki hedef bu yükseklikten düşer (SRD düşme hasarı). `konsantrasyon`: bu hasarın konsantrasyon kurtarması dezavantajlı atılır (ikinci d20), süren etki kalmaz. `buTur` ve `sure`: \"1 tur\" süren güç kullananın bir sonraki turunun başına dek sürer; kartı \"o tur\" ya da \"bu hasarın kurtarması\" diyenler `buTur`'da ve eskisi gibi savaş turunun sonunda biter (yeni eşyada sure: 1 yazılınca kartın ne dediğine bakılır; test src/battle/esya201.test.ts).",
  "ek": {
   "dazzling-halo-ring/o0": { "revealed": true },
   "whispering-promise-ring/o0": { "dice": { "birikmez": "Bless" } },
   "oil-of-hexing/o0": { "dice": { "birikmez": "Bane" } }
  },
- "bitir": { "kaltakkirans-maw-chain-greatsword/o3": ["kaltakkirans-maw-chain-greatsword/o2"] },
+ "ek205": {
+  "luminous-gauntlets/o0-1": { "revealed": true },
+  "luminous-gauntlets/o0-2": { "attackDis": { "single": true } },
+  "sunburst-breastplate/o1": { "attackDis": { "single": true } },
+  "sparkmesh-chain-shirt/o2": { "noReactions": true },
+  "brandbreaker-amulet/o0-1": { "breakOnDamageTypes": ["bludgeoning"] },
+  "brandbreaker-amulet/o0-2": { "breakOnDamageTypes": ["piercing"] },
+  "brandbreaker-amulet/o0-3": { "breakOnDamageTypes": ["slashing"] }
+ },
+ "bitir": {
+  "kaltakkirans-maw-chain-greatsword/o3": ["kaltakkirans-maw-chain-greatsword/o2"],
+  "blinding-sun-shard/isik-kapat": ["blinding-sun-shard/isik-ac"]
+ },
  "sondur": ["aether-core-stone/o2"],
+ "sondur205": ["blessed-mending-arrow/o0"],
  "yukselt": { "stormwing-cloak/o1": 5 },
  "dus": { "riftbreaker-greatsword/o1": 10 },
  "konsantrasyon": ["mooncut-katana/o1", "tremor-sphere/o0", "spellsever-arrow/o0"],

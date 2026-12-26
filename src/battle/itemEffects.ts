@@ -8,6 +8,7 @@
  */
 import { silahTabani } from '../rules/silahKimlik';
 import { items, type Item } from '../data';
+import { pasifAt } from './esya205';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
 
 
@@ -47,7 +48,7 @@ export interface ItemParts {
 }
 /** Görev KARAR104 (A10): eşyanın bağlı silahı (`rules/itemBinding.ts`); `undefined` bağlanan türden değil, `null` uygun silah yok. */
 export type BindFn = (itemName: string) => string | null | undefined;
-export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined): ItemParts {
+export function itemParts(owned: string[], ownerId: string, bind: BindFn = () => undefined, /** Savaşın kural sürümü (205+ eşyanın `s205` katmanı). */ surum = 0): ItemParts {
   const list = owned.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
   const effects: ActiveEffect[] = [];
   const hits: ItemHit[] = [];
@@ -71,9 +72,10 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
   let looseBonus = 0;
   for (const it of list) {
     const bound = bind(it.name);
-    if (it.passive) {
+    const pasif = pasifAt(it, surum);
+    if (pasif) {
       // Savaşçı alanına giden özel anahtarlar (işaretler, düşme, gizlilik, eldiven tepkisi); kalanı süren etki.
-      const { traits: tr, fallReduction: fr, noStealthDis: ns, rangedReduce: rr, ...rest } = it.passive as Record<string, unknown>;
+      const { traits: tr, fallReduction: fr, noStealthDis: ns, rangedReduce: rr, ...rest } = pasif as Record<string, unknown>;
       for (const t of (tr as string[] | undefined) ?? []) if (!traits.includes(t)) traits.push(t);
       if (typeof fr === 'number') fallReduction = Math.max(fallReduction, fr);
       if (ns) noStealthDis = true;

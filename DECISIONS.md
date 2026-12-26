@@ -10,6 +10,47 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Ana parçada yalnız giriş ekranı:** oyuncu ekranı `src/screens/PlayerScreen.tsx`, kural ve veri işleri `src/app/karakterIsleri.ts` (açılınca hemen arkadan iner), giriş dışı Türkçe metinler `strings.tr2.ts`. Oyuncu ekranı veriler inince boşta önden yüklenir.
 - **Stil:** `src/giris.css` `styles.css`'ten üretilir (`node scripts/giris-css.mjs`); tam stil kural parçasıyla gelir. Giriş ekranının stili değişince betik yeniden çalıştırılır, test denetler.
 - **Ölçüm:** `node scripts/acilis-olcum.mjs [klasör] [--dil en] [--tema dark] [--liste]`; rakamlar `docs/BUNDLE.md`.
+## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
+
+- **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.
+- **206+ (yaprak `src/battle/itmeKoruma.ts`, sabit `itmeKorumaSurum.ts`):**
+  - **Yerinden oynatılamayan** (Altın Duruş, Kaya Kütlesi, Yıkılmaz Duruş, Köklü Odak, Boşluk Kırığı, Kıta Ölçeği…): Shove'un itmesi reddedilir, nedeni söylenir; devirmek denenebilir. Sürüklenmez: yakalayan uzaklaşınca yakalama biter, yanında kalırsa sürer; onun için ek hareket de ödenmez.
+  - **İtilmeye karşı STR avantajı olan** (Dikenli Parmak İzi Kalkanı, Sarsılmaz İnat ve Gök Sıçrayışı çizmeleri, Biçici Karanlık Plakası, Titan Kanı): Shove'un itmesinde STR kurtarması avantajlı; hedef yine STR ile DEX'ten tutma olasılığı yüksek olanı seçer. Devirmede avantaj yok (kart yalnız itilmeyi yazıyor). Sürüklenirken yakalamanın DC'sine karşı avantajlı STR atar, tutarsa yerinde kalır.
+  - **Mesafesi 5 ft kısalan** (Kaya Duruşu): Shove 5 ft ittiği için tutmasa da yerinde kalır. Sürüklemede kısalma yok, yalnız kurtarma avantajı.
+  - **Altıgen Bilardosu:** Shove'la çarptırınca da +3d6 ve iki tarafa Prone.
+- **Telekinesis** görevde adıyla yoktu; Boşluk Kırığı'nın kartı "hiçbir etki" dediği ve aynı soru orada da eksik olduğu için eklendi.
+- **Yapay zekâ:** yerinden oynatılamayanı uçuruma itmeyi denemez; avantajlı hedefte aynı %30 eşiği.
+- **Kartlar:** sekiz gücün "Shove seni yine itebilir" notu kalktı. İkisinde küçük bir parça kaldı (uzun atlama yasağı, isteğin dışında ışınlanma), notunda yazıyor.
+- **Kalan güçler:** 87 güç ve bu iki parça tek tabloda (`harita/belgeler/METIN-DENETIM-2.md` 2. bölümün sonu; METIN-DENETIM-3'ün yerine geçer, yeniden sayım yok). Öneriler kullanıcının kararını bekliyor, hiçbirine başlanmadı.
+- **Denge ölçülmedi:** Hex (Boşluk Kırığı) artık Shove ile de itilmiyor.
+- Testler `src/battle/itmeKoruma206.test.ts`, regresyon `src/sim/itmeKoruma206Regresyon.test.ts` (koruması olan yaratık yoksa 206 = 205; dört harita, 5 ft ve 3 ft).
+## AKIN-20 PR 2: Akın ekranı ve savaşta görev (2026-12-26; yalnız arayüz; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Kurulum:** "Nerede?" → seviye bandı → dört zorluk kartı. Kartta ad, tema, final bossu ve çizimi, savaş sayısı, görevler (kaçıncı savaşta olduğuyla), bu cihazdaki en iyi derece. Biyoma dokununca ekran kartlara iner.
+- **Seviye bandı** partinin seviyesiyle seçili gelir, dokunulursa seçilen kalır. Bandın dışındaki parti oynayabilir; uyarı düşmanların bandın hangi ucuna göre geldiğini yazar.
+- **Uzunluk seçimi** biyomlu akınlarda yok. Karışık koşu ve Malek Koşusu aynı kaldığı için Karışık'ta duruyor.
+- **☠** kartta "Neredeyse yenilmez". Tema adları iki dilde tabloda (`temalar`); belge de oradan okur.
+- **Savaşta görev:** şeritte görevin adı, ilerlemesi (kaçıncı tur, kalan masum) ve kaybettiren koşul. Taşınacak eşya kırılırsa "artık yapılamaz; düşmanları yenersen savaş yine kazanılır". Ad savaş durumunda `Goals.ad`: motor okumaz, bu alanı olmayan eski yarım savaş eski şeritle açılır.
+- **Sonuç** üç yerde: savaşın sonuç kartı, savaş arası ve koşu sonu. Tamamlandı: ödüllere bir eşya daha. Tamamlanmadı: savaşın ödülü duruyor. Başarısız: ödül yok, akın sürer.
+- **Görev başarısız ama parti ayaktaysa** "Düşmanlar kazandı" yazmaz, bozgun videosu ve efekti oynamaz; başlık "Görev başarısız, parti ayakta", savaş "geçildi" sayılır.
+- **Doğrulama:** typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,16 / 500 kB, bu PR büyütmedi), `check:harita`; Akın uçtan uca 360 px telefonda ve masaüstünde (iki görev savaş ekranında gerçekten bitirildi, EN kartlar). `check:ses` atlandı (ilgisiz).
+
+## METIN-DUZELT PR D: Ray of Sickness, üç boss eşyasının yükü, kalan eşya güçleri, 4. grubun kapanışı (2026-12-26; kural sürümü 205, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** var olan kancalarla olan yapılır, yeni motor işi isteyen yapılmaz, listelenir. Yuva geri veren eşyalar (Eşyalar oturumu) ile silah ve zırh bağı (KUSANMA) kapsam dışı. `data/monsters.json` ve `icerik/ek-*.json` değişmedi.
+- **Ray of Sickness (205):** isabette, ayrı kurtarma olmadan, büyücünün bir sonraki turunun sonuna dek Poisoned (SRD 5.2.1 s. 158). Poisoned'a bağışık yaratık yalnız hasarı alır.
+- **Üç boss eşyasının yükü (sürümden bağımsız):** Filakteri Sarkacı, Kör Nokta Cübbesi ve Zincirli Dikilitaş'ın yükü karakterde kalır, kartındaki dinlenmeyle dolar (Korku Yükü uzun dinlenmede 1d4+2). Bossun karakter kaydı olmadığı için kendi savaşına hep dolu başlar.
+  - Bununla birlikte bütün eşya yükleri kartta ve savaş çekmecesinde eşyanın adıyla yazıyor; önce `pk-esya-…` gibi ham kimlik görünüyordu.
+- **Eşya güçleri (205):** kartında "Oyunda …" notu olan 265 güce yeniden bakıldı. 56'sı kartındaki gibi oldu ve notu kalktı, 31'inin notu kısaldı. Her biri motorda denendi: 204'te eski, 205'te kartındaki gibi.
+  - *Yorum:* "zırhsızken" zırh ve kalkan yokken demek; alt sınıf aranmaz. AC veren cübbeler ve Kaya Koşumu'nun kartı yalnız zırhı yasaklıyor, kalkanla da işler.
+  - *Yorum:* Kutsama Tacı'nda verdiğin her durum ve Vex işareti, Dikenli Parmak İzi Kalkanı'nda yalnız tutan Shove sayılır (kartları öyle yazıyor).
+  - `src/battle/paket/` içinde yalnız bu iki eşyanın tetikleri ve mızrağın atış şartı için birkaç satır eklendi.
+  - Motorda iki küçük düzeltme: suda yürüten eşyalar (SRD Ring of Water Walking dahil) çok derin suda da yürür; düşme hasarına direnç zarı değil hasarı yarıya indirir.
+- **Yapılmayanlar:** 95 güç (79 eşya) yeni motor işi istiyor; kartlarında oyundaki hâli yazıyor, liste `harita/belgeler/METIN-DENETIM-2.md` 2. bölümde. En küçük iki iş çok gücü bitirir: Shove'un itilme korumasına bakması (sekiz güç; itilmeye bağışık yaratıkları da değiştirir) ve kaymayanın buzda, yağda zar atmaması.
+- **Denge ölçülmedi:** aynı eşyaları takan bosslar güçlendi, en çok Hex (Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz). Döküm DENGE.md'de.
+- **4. grup kapandı:** 83 "Evet" satırının hepsi birleşmiş kodda motorda doğrulandı; 80'inde eksik kalmadı, üçünde küçük bir parça eksik. Alt sınıf tabloları güncel sayılarla yeniden yazıldı.
+- Testler: `src/battle/metinDuzelt205.test.ts`, `src/battle/esya205.test.ts`, regresyon `src/sim/metinDuzelt205Regresyon.test.ts` (değişen güç yoksa 205 = 204; dört harita, 5 ft ve 3 ft). Kilit testi `metinDuzelt203.test.ts` (Sarsan Yankı'nın geniş sayımı) 205 ilkellerini ayırıyor.
+- **#304 (KUSANMA, 204) üstüne alındı, bu iş 205 oldu.** `create.ts`'te iki taraf da kaldı: büyülü silah KUSANMA'nın yolundan (`esyaSilahi`), eşyanın 205 katmanı kural sürümüyle okunur. "Zırhsızken" koşulu kuşanılan büyülü zırha da bakar (test).
 ## AKIN-20 PR 1: tablo akınları, veri ve koşu (2026-12-26; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Tek kaynak:** 200 akın `data/akinlar.json`'da (10 biyom × 5 seviye bandı × 4 zorluk). Ekran, koşu, ölçüm ve belge (`AKIN-20.md` ← `scripts/akin-20.ts`) aynı veriyi okur. Biyomu seçilen koşunun üreteci (`akinBiyom.ts`) kalktı; Karışık'ın üreteci ve Malek Koşusu aynı.

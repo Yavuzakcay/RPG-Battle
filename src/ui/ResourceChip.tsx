@@ -4,20 +4,19 @@
  */
 import { t } from '../i18n';
 import { resourceLabel } from './classLabel';
-import { resourceDef } from '../rules/classFeatures';
 import { ICON_PX, resourceIconOf, resourceIconSrc } from './resourceIcon';
 
 export function ResourceChip({ id, n, max, showName }: { id: string; n: number; max?: number; /** Aynı ikonu paylaşan kaynaklar ayırt edilsin diye ad da görünür. */ showName?: boolean }) {
   const icon = resourceIconOf(id);
   if (!icon) return null;
   // ARAYUZ-SADE-8 (K4): simgenin adı (title + aria-label) dil kalıbıyla: "Bardic Inspiration: 1/1 kalan" / "… 1/1 left".
-  const label = t().player.resChip(resourceLabel(id, resourceDef(id)?.name), n, max);
+  const label = t().player.resChip(resourceLabel(id), n, max);
   const { src, srcSet } = resourceIconSrc(icon);
   return (
     <span className="res-chip" role="img" title={label} aria-label={label}>
       <img src={src} srcSet={srcSet} width={ICON_PX} height={ICON_PX} alt="" aria-hidden="true" draggable={false} />
       <b aria-hidden="true">{n}{max !== undefined ? <small>/{max}</small> : null}</b>
-      {showName && <em aria-hidden="true">{resourceLabel(id, resourceDef(id)?.name)}</em>}
+      {showName && <em aria-hidden="true">{resourceLabel(id)}</em>}
     </span>
   );
 }

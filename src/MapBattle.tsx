@@ -53,7 +53,7 @@ import { SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOp
 import { groupName } from './ui/heldItemName';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
-import { resourceDef, resourceUsable } from './rules/classFeatures';
+import { resourceUsable } from './rules/classFeatures';
 import { pickerLevels, usesShown } from './ui/slotInfo';
 import { getMap, haritaOf } from './map/maps';
 import { economyBlock, freeCastResource, preferBonus } from './battle/economy';
@@ -117,7 +117,7 @@ import { CIVILIAN_LOOKS, displayName } from './battle/civilianLooks';
 import { execute } from './battle';
 import { LohInjuryPicker, SpellInjuryPicker } from './ui/SakatlikPickers';
 import { exploreReady, exploreView } from './battle/commands';
-import { pushOutcome, shoveDc, shoveHex } from './battle/forced';
+import { shoveDc, shoveHex, shovePush, shoveSave } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
 import { bosses, legendaryLeft } from './battle/boss';
@@ -293,6 +293,8 @@ import { climbs, fliesOrHovers, flySpeed, hovers, ownFlyCapFt } from './battle/f
 import { SpriteBurst, SurfaceLayer, type SurfaceItem } from './ui/SpriteZone';
 import { failHit, goalHexes, goalStatus } from './battle/goals';
 import { failText, goalText } from './ui/goalText';
+import { GorevSeridi, GorevSonucu } from './ui/GorevSeridi';
+import { gorevKaldi } from './app/gorevDurumu';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
@@ -510,7 +512,7 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.concentration && <p>{D.concentration(c.concentration.spell)}</p>}
       {(plain(usableResources(c)).length > 0 || c.sneakAttackDice > 0) && (
         <p>{D.features([
-          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id, resourceDef(id)?.name))}${usesShown(n) === null ? '' : ` ${n}`}`),
+          ...plain(usableResources(c)).map(([id, n]) => `${motorText(resourceLabel(id))}${usesShown(n) === null ? '' : ` ${n}`}`),
           c.sneakAttackDice > 0 ? `Sneak Attack ${c.sneakAttackDice}d6` : '',
         ].filter(Boolean).join(' · '))}</p>
       )}
@@ -629,7 +631,7 @@ function SlotPicker(props: { actor: Combatant; spell: Spell; value: number | nul
       )}
       {freeId && (
         <button role="radio" aria-checked={current === FREE_SLOT} className={current === FREE_SLOT ? 'on' : 'ghost'} title={B.freeCastInfo}
-          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceDef(freeId)?.name ?? freeId), usesShown(resourceLeft(props.actor, freeId)))}</button>
+          onClick={() => props.onChange(current === FREE_SLOT ? null : FREE_SLOT)}>{B.freeCast(motorText(resourceLabel(freeId)), usesShown(resourceLeft(props.actor, freeId)))}</button>
       )}
       {props.state && (
         <Suspense fallback={null}>
@@ -1090,8 +1092,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (outcome) {
       // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyant kuralındaki boss yenildiyse (Hex → Hex'in Paladin Zırhı hasarlı).
       if (!egitim) markBossesDefeated(bossDefeatsIn(state));
-      setEndFx(outcome);
-      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo(), reducedMotion: reduceMotion });
+      // AKIN-20: görev başarısız ama parti ayakta: bozgun sahnesi oynamaz.
+      const kaldi = gorevKaldi(state);
+      if (!kaldi) setEndFx(outcome);
+      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo() && !kaldi, reducedMotion: reduceMotion });
       playEndJingle(endKey.current, outcome, plan?.jingleMs);
       if (plan) {
         setEndVideo({ plan, shown: false });
@@ -3735,10 +3739,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           })()}
 
           {active && target?.pos && actor && mode === 'shove' && (() => {
-            const to = shoveHex(actor, target, state);
-            const out = to && target.pos ? pushOutcome(state, target, target.pos, to) : null;
+            const { to, out } = shovePush(state, actor, target);
             const dc = shoveDc(actor, state);
-            const best = target.saves.str >= target.saves.dex ? 'STR' : 'DEX';
+            const best = shoveSave(state, actor, target, 'push').ability.toUpperCase();
             const grab: Command = { type: 'grapple', actorId, targetId: target.id };
             const canGrab = !!globalRule(state, 'featuresK19');
             const size = { w: 260, h: canGrab ? 215 : 170 };
@@ -3748,10 +3751,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <div className="bubble" style={{ left: at.x, top: at.y, width: size.w }}>
                 <strong>{B.shove.head(target.name, best, dc)}</strong>
                 <div className="choice">
-                  <div><span>{B.shove.push}</span><small>{out && to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
-                  <button disabled={!out?.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
-                  {out?.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
-                  {pvSet.on && out?.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
+                  <div><span>{B.shove.push}</span><small>{to ? (out.ok ? `${hexText(to)}: ${motorText(out.note)}` : B.shove.cantPush(motorText(out.reason))) : B.shove.noPos}</small></div>
+                  <button disabled={!out.ok || !!economyBlock(state, actor, cmd('push'))} onClick={() => run(cmd('push'))}>{B.shove.pushBtn}</button>
+                  {out.ok && economyBlock(state, actor, cmd('push')) && <Why msg={economyBlock(state, actor, cmd('push'))} />}
+                  {pvSet.on && out.ok && <Suspense fallback={null}><PreviewCard state={state} cmd={cmd('push')} ctx={contextFor(state, actorId)} disc={disc} settings={pvSet} /></Suspense>}
                 </div>
                 <div className="choice">
                   <div><span>{B.shove.prone}</span><small>{target.conditions.includes('Prone') ? B.shove.alreadyProne : 'Prone'}</small></div>
@@ -4098,7 +4101,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </div>
             );
           })()}
-          {state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
+          {state.goals?.ad ? <GorevSeridi state={gosterilen} /> : state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
             <div className="goals-strip" aria-label={t().goals.title}>
               {(gosterilen.goals ?? state.goals).list.map((g) => {
                 const st = goalStatus(gosterilen, g);
@@ -4279,17 +4282,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <div className="hud-banner summary">
                 <div className="summary-head">
-                  <strong>{state.winner === 'party' ? B.summary.party : B.summary.enemies}</strong>
+                  <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>
                   <span>{B.summary.rounds(sum.rounds)}</span>
                   {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
-                  {state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
+                  {!state.goals?.ad && state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
                     const st = goalStatus(state, g);
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
                   <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
+                <GorevSonucu state={state} akin={akinSavasi} />
                 {!egitim && <NewDiceNotice />}
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <SavasKartlari events={session.events} state={state} />
