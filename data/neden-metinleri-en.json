@@ -1631,6 +1631,7 @@
   "{1} bu ele geçirmeye bağışık (savaş sonuna dek).": "{1} is immune to this possession (until the battle ends).",
   "{1} zaten ele geçirilmiş.": "{1} is already possessed.",
   "{1} Protection from Evil and Good ile korunuyor: ele geçirilemez.": "{1} is protected by Protection from Evil and Good: cannot be possessed.",
+  "{1} {2} ile korunuyor: ele geçirilemez.": "{1} is protected by {2}: cannot be possessed.",
   "{1} {2} alanıyla korunuyor: ele geçirilemez.": "{1} is protected by {2}: cannot be possessed.",
   "{1} bir bedende: yalnızca bedeni bırakabilir.": "{1} is in a body: it can only leave the body.",
   "{1} ele geçirilmiş: beden yalnızca ele geçirenin eylemlerini yapar.": "{1} is possessed: the body only takes the possessor's actions.",

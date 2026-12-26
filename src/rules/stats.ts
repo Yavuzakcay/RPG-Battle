@@ -84,6 +84,10 @@ export interface CharacterSheet {
   skinTone?: string;
   /** Görev AS1b düzeltmesi: Human Sur Dışı'nın sürgün kültürü (yalnız görünüm; buff/debuff Sur Dışı'nınki). Eski kayıtta yok. */
   exileCulture?: string;
+  /** UNUTULANLAR-1: alt sınıf jetonu yerine sınıfın genel jetonu (yalnız görünüm; `sheetAvatar`). Genel jetonu olmayan ırkta etkisiz. */
+  klasikGorunum?: boolean;
+  /** UNUTULANLAR-1: çalgının seçili çizimi (eşya kimliği → 1–3; yoksa 1; `src/ui/calgi.ts`). */
+  calgiGorunum?: Record<string, number>;
   /** Taşıdığı silahlar (data/weapons.json adları), isteğe bağlı büyülü bonusla. */
   weapons?: Array<{ name: string; enchant?: number }>;
   /** Yan eldeki Light silah (data/weapons.json adı; Görev P1): Light özelliğinin ek saldırısı. Kalkanla olmaz. */

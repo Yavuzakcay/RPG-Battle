@@ -31104,12 +31104,13 @@
    "name": "Phoenix Flame Torch",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir.",
+   "text": "Anka Çemberi Druid'inin efsanevi meşalesi: Kozmik Anka'nın gökkuşağı alevini taşır, asla sönmez ve Kozmik Anka'yı yeniden tutuşturup diriltir. Taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirilmeye bağışıktır.",
    "weight": 1.0,
    "effects": {},
    "passive": {
     "light": 4,
-    "lightDim": 4
+    "lightDim": 4,
+    "mindWardFt": 10
    },
    "katalog": {
     "ref": "OZGUN#1",
@@ -31126,6 +31127,12 @@
       "metin": "Meşalenin alevi asla sönmez: su, rüzgâr ve yağmur onu söndüremez. SRD Torch gibi 20 ft parlak ışık ve ondan sonraki 20 ft loş ışık yayar.",
       "durum": "calisir",
       "not": "ışık eşyanın `passive` alanından (20 + 20 ft; Skylight Longbow ve Cinderheart Greatsword gibi, taşıyan yayar: elde tutma ayrımı yok); motorda eşya ışığını söndüren yol yok, sönmezlik ayrı mekanik gerektirmez; alt sınıf kısıtı uygulanmaz"
+     },
+     {
+      "ad": "Zihin Siperi",
+      "metin": "Meşaleyi taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Mora'nın Zihin Bükücü'süne ve ele geçirilmeye bağışıktır. Başlamış bir ele geçirmeyi bitirmez.",
+      "durum": "calisir",
+      "not": "kural sürümü 204: `passive.mindWardFt` (zihinSiper.ts); yapay zekâ bağışık hedefe atlamaz"
      },
      {
       "ad": "Ankayı Diriltme",
@@ -39082,6 +39089,528 @@
     ],
     "riskler": "Yalnız sınıf silahının L7 yuvasına takılır; Hex'in Paladin Zırhı'na, Koruyucu Ejderha Mührü'ne, zırha, kalkana ve cübbeye takılmaz.",
     "kimlerKullanamaz": "L7 sınıf silahı taşımayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "violin",
+   "name": "Violin",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Yayla çalınan, omuzda tutulan dört telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#822",
+    "tr": "Keman",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 30,
+    "ozet": "Yayla çalınan, omuzda tutulan dört telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "tambourine",
+   "name": "Tambourine",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kenarında ziller olan, elle vurulan küçük vurmalı çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#823",
+    "tr": "Tef",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 4,
+    "ozet": "Kenarında ziller olan, elle vurulan küçük vurmalı çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "baglama",
+   "name": "Bağlama",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Uzun saplı, tezeneyle çalınan telli halk çalgısı. Savaşta etkisi yoktur.",
+   "weight": 3,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#824",
+    "tr": "Bağlama",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 30,
+    "ozet": "Uzun saplı, tezeneyle çalınan telli halk çalgısı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "oud",
+   "name": "Oud",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Geniş karınlı, perdesiz, kısa saplı telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 3,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#825",
+    "tr": "Ud",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 35,
+    "ozet": "Geniş karınlı, perdesiz, kısa saplı telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "duduk",
+   "name": "Duduk",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kayısı ağacından, yumuşak ve hüzünlü sesli kamışlı çalgı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#826",
+    "tr": "Duduk",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 3,
+    "ozet": "Kayısı ağacından, yumuşak ve hüzünlü sesli kamışlı çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "djembe",
+   "name": "Djembe",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Kadeh biçimli gövdesi olan, elle çalınan davul. Savaşta etkisi yoktur.",
+   "weight": 5,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#827",
+    "tr": "Cembe",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 6,
+    "ozet": "Kadeh biçimli gövdesi olan, elle çalınan davul.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Dik duran büyük bir çerçeveye gerilmiş telleri iki elle çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 10,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#828",
+    "tr": "Arp",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Dik duran büyük bir çerçeveye gerilmiş telleri iki elle çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "sitar",
+   "name": "Sitar",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Uzun saplı, yankı telleri olan telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 5,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#829",
+    "tr": "Sitar",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Uzun saplı, yankı telleri olan telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "koto",
+   "name": "Koto",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Yere uzatılıp çalınan, köprülü uzun telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 10,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#830",
+    "tr": "Koto",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 40,
+    "ozet": "Yere uzatılıp çalınan, köprülü uzun telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "didgeridoo",
+   "name": "Didgeridoo",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "İçi oyulmuş uzun daldan, pes ve uğultulu sesli nefesli çalgı. Savaşta etkisi yoktur.",
+   "weight": 6,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#831",
+    "tr": "Didgeridoo",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 5,
+    "ozet": "İçi oyulmuş uzun daldan, pes ve uğultulu sesli nefesli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "turntable",
+   "name": "Turntable",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Rünlü iki taş plağı kolla döndürülen, ahşap kasalı tuhaf çalgı. Savaşta etkisi yoktur.",
+   "weight": 12,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#832",
+    "tr": "Pikap",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 50,
+    "ozet": "Rünlü iki taş plağı kolla döndürülen, ahşap kasalı tuhaf çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "guitar",
+   "name": "Guitar",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Altı telli, parmakla ya da penayla çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 4,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#833",
+    "tr": "Gitar",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 35,
+    "ozet": "Altı telli, parmakla ya da penayla çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "erhu",
+   "name": "Erhu",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "İki telli, dizde tutulup yayla çalınan çalgı. Savaşta etkisi yoktur.",
+   "weight": 2,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#834",
+    "tr": "Erhu",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 25,
+    "ozet": "İki telli, dizde tutulup yayla çalınan çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "balalaika",
+   "name": "Balalaika",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Üçgen gövdeli, üç telli çalgı. Savaşta etkisi yoktur.",
+   "weight": 2,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#835",
+    "tr": "Balalayka",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 25,
+    "ozet": "Üçgen gövdeli, üç telli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Metal dilleri başparmakla çekilen küçük el çalgısı. Savaşta etkisi yoktur.",
+   "weight": 1,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#836",
+    "tr": "Kalimba",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 5,
+    "ozet": "Metal dilleri başparmakla çekilen küçük el çalgısı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "virginal",
+   "name": "Virginal",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Masaya konan, telleri mızrapla çekilen küçük klavyeli çalgı. Savaşta etkisi yoktur.",
+   "weight": 20,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#837",
+    "tr": "Virjinal",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 60,
+    "ozet": "Masaya konan, telleri mızrapla çekilen küçük klavyeli çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Körüğü açılıp kapanarak çalınan tuşlu çalgı. Savaşta etkisi yoktur.",
+   "weight": 12,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#838",
+    "tr": "Akordeon",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 45,
+    "ozet": "Körüğü açılıp kapanarak çalınan tuşlu çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
+   }
+  },
+  {
+   "id": "hurdy-gurdy",
+   "name": "Hurdy-Gurdy",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Telleri kolla çevrilen bir çarkın sürtünmesiyle öten çalgı. Savaşta etkisi yoktur.",
+   "weight": 6,
+   "weightApprox": true,
+   "effects": {},
+   "offCombat": "çalgı: ezgi ve gösteri için; savaşta mekanik etkisi yok",
+   "katalog": {
+    "ref": "OZGUN#839",
+    "tr": "Çarklı viyola",
+    "nadirlik": "siradan",
+    "tur": "calgi",
+    "yuva": "çalgı",
+    "fiyatGp": 45,
+    "ozet": "Telleri kolla çevrilen bir çarkın sürtünmesiyle öten çalgı.",
+    "ozellikler": [
+     {
+      "ad": "Ezgi",
+      "metin": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15). Savaşta etkisi yoktur.",
+      "durum": "hikaye"
+     }
+    ],
+    "riskler": "Savaşta bir şey kazandırmaz.",
+    "kimlerKullanamaz": "Herkes taşıyabilir; ezgi için çalgı yeterliliği gerekir."
    }
   }
  ]

@@ -8,7 +8,7 @@ import { ABILITIES, type Ability } from '../rules/abilities';
 import { SKILLS, SKILL_IDS, type Skill } from '../rules/skills';
 import { backgroundById, backgroundOf, backgroundSkills, magicInitiateOf, magicInitiateOptions, originFeatOf, speciesSkillChoice, type Background } from '../rules/backgrounds';
 import { classKit, defaultSubclass, gainedFeatures, subclassesOf } from '../rules/classFeatures';
-import { ASI_FEAT, advSlotKey, allFeats, applyIncreases, featById, featTaken, fitAdvancements, isStyleChoice, scoresBeforeSlot, sheetAdvancementSlots, type Advancement } from '../rules/advancement';
+import { ASI_FEAT, advSlotKey, allFeats, applyIncreases, featById, featMechanic, featProblem, featTaken, fitAdvancements, isStyleChoice, knownClasses, scoresBeforeSlot, sheetAdvancementSlots, sheetFeatCtx, type Advancement, type AdvancementSlot } from '../rules/advancement';
 import { classesOf, isMultiSheet } from '../rules/mcHook';
 import { bonusesOf } from '../rules/backgrounds';
 import { masteryOptions, masteryRight, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
@@ -17,7 +17,7 @@ import { bookPicks } from '../battle/create';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
-import { backgroundPattern, expertiseKit, needsSubclass, settleAdvancements, spellLimits, withSkills, type SavedCharacter } from '../rules/builder';
+import { backgroundPattern, expertiseKit, needsSubclass, settleAdvancements, spellLimits, withSkills, type CharacterIssue, type SavedCharacter } from '../rules/builder';
 import { bareScores, proficientSkills, sheetArmorProficient, spellSlotsFor } from '../rules/stats';
 import { eligibleCantrips, invocationKit, invocationSlots, parseInvocation } from '../rules/invocations';
 import { genderVisible, packExperimental } from '../rules/subclasses';
@@ -26,7 +26,7 @@ import type { SubclassDef } from '../data/types';
 import { classSpellList } from '../rules/spellList';
 import type { CharacterSheet } from '../rules/stats';
 import data from '../../data/onerilen-baslangic.json';
-import { getLang, type Lang } from '../i18n';
+import { getLang, t, type Lang } from '../i18n';
 import cokSinif from '../../data/cok-sinif.json';
 
 interface KitDef { zirh: string; kalkan: boolean; silahlar: string[] }
@@ -43,6 +43,8 @@ const SPELL_PRIO = data.buyuOnceligi as Record<string, string[]>;
 const KULTUR = data.kultur as unknown as Record<string, string>;
 const STIL = data.stil as unknown as Record<string, string[]>;
 const TUR_FEAT = data.turFeat.sira as string[];
+/** UNUTULANLAR-1: 19. seviye Epic Boon yuvasının önerisi (sınıf → feat sırası; `genel` her sınıfın devamı). */
+const DESTANSI = data.destansi as unknown as Record<string, string[]>;
 /** ARAYUZ-SADE-2: normal/APK modunun geçmiş önerisi kuralı (Serüven modu ileride kendi kuralını `seruven` anahtarıyla ekler). */
 const GECMIS = data.modlar.normal.gecmis as { adaylar: string[]; varsayilan: string };
 const ANA_YETENEK = cokSinif.siniflar as unknown as Record<string, { anaYetenek: { hepsi?: string[]; biri?: string[] } }>;
@@ -687,13 +689,40 @@ export function withRecommendedAsi(sheet0: CharacterSheet, only?: ReadonlySet<st
       if (next) list = [...list, { level: slot.level, featId: next, ...cls }];
       continue;
     }
-    if (slot.kind !== 'asi') continue;
+    if (slot.kind === 'epic') {
+      const next = recommendedBoon({ ...sheet, advancements: list }, slot, applyIncreases(created, list));
+      if (next) list = [...list, { ...next, ...cls }];
+      continue;
+    }
     // Bütün seçimlerin üstüne tam +2 kazandıran ilk yetenek (sonraki yuvalar ya da öbür sınıf 20'ye çıkardıysa sıradaki).
     const now = applyIncreases(created, list);
     const ab = getClass(sheet.classId).abilityPriority.find((x) => now[x] + 2 <= 20);
     if (ab) list = [...list, { level: slot.level, featId: ASI_FEAT, abilities: { [ab]: 2 }, ...cls }];
   }
   return list.length === (sheet.advancements ?? []).length ? sheet : { ...sheet, advancements: list };
+}
+
+/** UNUTULANLAR-1: Epic Boon yuvasına verideki sıradan ön koşulu tutan, alınmamış ilk boon; +1 sınıfın ilk uygun yeteneğine (tavan 30). */
+function recommendedBoon(sheet: CharacterSheet, slot: AdvancementSlot, now: Record<Ability, number>): Advancement | null {
+  const cls = slot.classId ?? sheet.classId;
+  const ctx = sheetFeatCtx(sheet, now);
+  for (const id of [...(DESTANSI[cls] ?? []), ...(DESTANSI.genel ?? [])]) {
+    const f = featById(id);
+    if (!f || featTaken(sheet, id) || featProblem(f, slot, ctx) !== null) continue;
+    const m = featMechanic(id)?.abilityIncrease;
+    const n = m?.amount ?? 1;
+    const ab = m && getClass(cls).abilityPriority.find((x) => (!m.choices || m.choices.includes(x)) && now[x] + n <= (m.max ?? 20));
+    return { level: slot.level, featId: id, ...(ab ? { abilities: { [ab]: n } } : {}) };
+  }
+  return null;
+}
+
+/** UNUTULANLAR-1: oluşturucunun sorun listesi: boş Epic Boon yuvaları (yalnız oluşturucu sorar; kayıtlı karakter listede ve savaşta engellenmez). */
+export function emptyBoonIssues(sheet: CharacterSheet): CharacterIssue[] {
+  if (!knownClasses(sheet)) return [];
+  const { slots, bySlot } = fitAdvancements(sheet);
+  return slots.filter((x) => x.kind === 'epic' && !bySlot.has(advSlotKey(sheet, x)))
+    .map((x) => ({ step: 'progress', text: t().builder.wiz.boonEmpty(x.level), slot: advSlotKey(sheet, x) }));
 }
 
 /**
@@ -816,7 +845,7 @@ export function recoSets(c: SavedCharacter) {
 
 const withoutAsi = (s: CharacterSheet): CharacterSheet => {
   const { slots, bySlot } = fitAdvancements(s);
-  const asi = new Set(slots.filter((x) => x.kind === 'asi').map((x) => bySlot.get(advSlotKey(s, x))));
+  const asi = new Set(slots.filter((x) => x.kind !== 'style').map((x) => bySlot.get(advSlotKey(s, x))));
   return { ...s, advancements: (s.advancements ?? []).filter((a) => !asi.has(a)) };
 };
 

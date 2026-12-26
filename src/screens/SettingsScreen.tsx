@@ -30,6 +30,7 @@ import { useDiceAnimSetting, type DiceAnimSpeed } from '../ui/diceAnim';
 import { useReactionPolicies } from '../ui/reactionSetting';
 import { ENEMY_POLICIES, PLAYER_POLICIES, type ReactionPolicy } from '../rules/reactionChoice';
 import { DiceAllOpenToggle } from '../ui/DiceThemePicker';
+import { saveHexRaw, storedHexRaw } from '../ui/hexRawSetting';
 import { journeyEnabled, seruvenMenuEnabled, setJourneyEnabled, setSeruvenMenuEnabled } from '../app/features';
 import { DEV_PAGES_AVAILABLE, SERUVEN_AVAILABLE } from '../app/apk';
 import { type ContentError } from '../content/schema';
@@ -51,6 +52,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
   const [video, setVideo] = useState<boolean>(storedEndVideo);
   const [titresim, setTitresim] = useState<boolean>(storedTitresim);
   const [bossIntro, setBossIntro] = useState<boolean>(storedBossIntro);
+  const [hexRaw, setHexRaw] = useState<boolean>(storedHexRaw);
   const [seruvenMenu, setSeruvenMenu] = useState<boolean>(seruvenMenuEnabled);
   // SADE-6: Yolculuk cihaz ayarı (eskiden oda kurallarında); oda örtüsünden değil cihazdan okunur.
   const [journey, setJourney] = useState<boolean>(journeyEnabled);
@@ -171,6 +173,7 @@ export function SettingsScreen(props: { onBack: () => void; onChanged?: () => vo
         {/* SADE-6: geliştirici ve deneysel ayarlar tek katta (Ayarlar ▸ Geliştirici). */}
         <Fold title={U.dev} help={U.devHelp} className="panel set-group settings-dev">
           <DiceAllOpenToggle />
+          <OnOffRow label={U.hexRaw} help={U.hexRawHelp} value={hexRaw} on={U.on} off={U.off} onChange={(on) => { saveHexRaw(on); setHexRaw(on); }} />
           {/* Görsel envanter galerisi (geliştirici aracı; `#galeri`, App tembel parça). APK-SERUVEN-GIZLE: APK yapısında yok. */}
           {DEV_PAGES_AVAILABLE && (
             <div className="set-row">

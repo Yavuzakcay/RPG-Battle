@@ -13,6 +13,7 @@
  * - Protection from Evil and Good: korunan, korunan türlerce ele geçirilemez; zaten ele geçirilmişse SRD'nin "yeni
  *   save"ine avantaj verir, Ghost Possession'da yeni save olmadığı için etkisi yoktur (kendiliğinden bitiş yok).
  */
+import { mindWardOn } from './zihinSiper';
 import { asilBoyut } from './boyutSurum';
 import data from '../../data/ele-gecirme.json';
 import { monsters } from '../data';
@@ -87,6 +88,8 @@ export function possessionProblem(state: BattleState, actor: Combatant, target: 
   if (target.possessionImmune?.includes(actor.id)) return `${target.name} bu ele geçirmeye bağışık (savaş sonuna dek).`;
   if (possessedEffect(target)) return `${target.name} zaten ele geçirilmiş.`;
   if (possessionWarded(state, target.id, actor.id)) return `${target.name} Protection from Evil and Good ile korunuyor: ele geçirilemez.`;
+  const siper = mindWardOn(state, target);
+  if (siper) return `${target.name} ${siper} ile korunuyor: ele geçirilemez.`;
   // Kuyruk K64b: Magic Circle / Hallow koruma alanı.
   const ward = wardProtects(state, target, actor);
   if (ward) return `${target.name} ${ward.name} alanıyla korunuyor: ele geçirilemez.`;

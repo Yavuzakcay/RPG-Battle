@@ -381,6 +381,22 @@
       "defense"
     ]
   },
+  "destansi": {
+    "_aciklama": "UNUTULANLAR-1: 19. seviye Epic Boon yuvasının öneri sırası (sınıf → feat kimlikleri; sonra `genel`). Ön koşulu tutmayan ya da alınmış olan atlanır; +1 sınıfın ilk uygun yeteneğine.",
+    "genel": ["boon-of-fate", "boon-of-truesight"],
+    "barbarian": ["boon-of-irresistible-offense", "boon-of-combat-prowess"],
+    "bard": ["boon-of-spell-recall"],
+    "cleric": ["boon-of-spell-recall"],
+    "druid": ["boon-of-spell-recall"],
+    "fighter": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
+    "monk": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
+    "paladin": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
+    "ranger": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
+    "rogue": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
+    "sorcerer": ["boon-of-spell-recall"],
+    "warlock": ["boon-of-fate"],
+    "wizard": ["boon-of-spell-recall"]
+  },
   "turFeat": {
     "_aciklama": "ARAYUZ-SADE-2: türün ek köken feat'i (Human Versatile) için öneri sırası; geçmişin feat'iyle aynı olan atlanır. Seçim isteyen feat (Magic Initiate, Skilled) listede yok.",
     "sira": [

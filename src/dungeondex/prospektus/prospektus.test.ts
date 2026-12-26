@@ -35,7 +35,7 @@ const gameOf = (tur: EsyaTur, id: string): Rec & { srd: string } => {
   if (tur === 'zirh') return (armor as unknown as Array<Rec & { srd: string }>).find((a) => a.srd?.endsWith(`:${id}`))!;
   return items.find((i) => i.id === id) as unknown as Rec & { srd: string };
 };
-const EXPECTED: Record<EsyaTur, number> = { silah: 38, zirh: 12, donanim: 80, sihirli: 319 };
+const EXPECTED: Record<EsyaTur, number> = { silah: 38, zirh: 12, donanim: 86, sihirli: 319 };
 const TEXT_KEYS = ['ne', 'nasil', 'risk', 'kimler', 'oyunFarki'] as const;
 const norm = (s: string) => s.replace(/[’]/g, "'").replace(/[−–]/g, '-').replace(/(\d+)[- ](feet|foot)/g, '$1 ft');
 
@@ -55,7 +55,7 @@ describe('Dungeondex prospektüsü: eşyalar', () => {
   const ids = esyaIds();
   const TURS = Object.keys(EXPECTED) as EsyaTur[];
 
-  it('kapsam: her eşyanın Türkçe "Ne işe yarar" paragrafı var (38 silah, 12 zırh, 80 donanım, 319 sihirli eşya)', () => {
+  it('kapsam: her eşyanın Türkçe "Ne işe yarar" paragrafı var (38 silah, 12 zırh, 86 donanım (UNUTULANLAR-1: + 6 SRD çalgısı), 319 sihirli eşya)', () => {
     for (const tur of TURS) {
       expect(ids[tur].length, tur).toBe(EXPECTED[tur]);
       const kay = ESYA_DATA[tur].kayitlar;
