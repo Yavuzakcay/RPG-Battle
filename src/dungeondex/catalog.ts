@@ -13,6 +13,7 @@ import { backgrounds } from '../rules/backgrounds';
 import { subclassesOf } from '../rules/classFeatures';
 import { displayName } from '../rules/subclasses';
 import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
+import { ozelTurAdi } from '../rules/turAdi';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
@@ -582,7 +583,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
   const masteryOf = (w: Weapon) => classData.srdWeapons.find((s) => s.id === w.id)?.mastery;
   const esya: DexEntry[] = [
     ...items.map((i): DexEntry => ({
-      cat: 'esya', id: i.id, name: i.name, header: L.itemKind[itemKind(i)] ?? '',
+      cat: 'esya', id: i.id, name: i.name, header: [L.itemKind[itemKind(i)], ozelTurAdi(i)].filter(Boolean).join(' · '),
       // Görev KATALOG-1, METIN-DUZELT PR I: özgün eşyada açıklama yoksa tanıtım yazısı (iki dilde).
       desc: { tr: trAciklama('esya', i.id) ?? i.katalog?.ozet, en: en('esya', i.id) ?? i.katalog?.ozetEn, ui: trAciklama('esya', i.id) ?? i.katalog?.ozet ? undefined : itemSummary(i) },
       facts: [

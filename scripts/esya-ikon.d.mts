@@ -34,5 +34,6 @@ export function zeminKipi(zemin: readonly [number, number, number] | number[]): 
 export function anahtarla(
   rgb: Uint8Array, w: number, h: number, zemin: readonly [number, number, number] | number[], hepsi?: boolean,
   ic?: { x0: number; y0: number; x1: number; y1: number }, tamDespill?: boolean, cepTemizle?: boolean,
-  secenek?: { bosluk?: boolean | number; asinma?: boolean },
+  secenek?: { bosluk?: boolean | number; asinma?: boolean; parilti?: boolean },
 ): Uint8Array;
+export function kopyala(data: Uint8Array, W: number, H: number, k: { alan: Array<[number, number]>; kaydir: [number, number] }): void;

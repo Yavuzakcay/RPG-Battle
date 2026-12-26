@@ -217,6 +217,8 @@ Yaparken eski bir kural hatası da çıktı: suda yürüten eşyalar (SRD Ring o
 
 **METIN-DUZELT PR G (kural sürümü 212):** son 12 satır oyunda düzeldi (kalkanla saldırı, koşarken vurma, tepkide ikinci etki, isabeti kritiğe çevirme, başkasını ışınlama). Kartları iki dilde, "Oyunda …" notları kalktı (`src/battle/metinDuzelt212.test.ts`). Tabloda yalnız "beklesin" satırları kaldı.
 
+**HEX-TAKIM (kural sürümü 214):** Hex takımının altı satırı (26, 27, 28, 75, 76, 77) oyunda düzeldi (`src/battle/hexTakim214.test.ts`). Kapsam dışı kalanlar kartta "Oyunda …" notunda: İhanet Çatlağı, Karanlık Final'in üçüncü yükü ve yüzey karşılığı olmayan türler.
+
 En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 35, az: 54). **İş:** küçük tek yerde bir değişiklik, orta yeni bir motor parçası, büyük ayrı görev; parantezdeki ad aynı olan satırlar tek işle biter. **Öneri:** oyunu düzelt 57 satır (32 ayrı iş), kartı düzelt 24 satır (kart oyundaki hâlini söylesin, motora dokunulmaz), beklesin 8 satır. Kartların hepsinde oyundaki hâli zaten not olarak yazıyor; hiçbirine başlanmadı.
 
 | # | Eşya: güç | Kartta | Oyunda | Fark | İş | Öneri |
@@ -246,9 +248,9 @@ En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 
 | 23 | Koruyucu Ejderha Mührü (`guardian-dragon-sigil`): Temel etki | Uzun dinlenmede seçtiğin iki hasar türüne direnç | Bu iki direnç yok | çok | orta (dinlenmede seçim ekranı) | **oyun düzeldi** (PR H, 211) |
 | 24 | Gök Işığı Uzun Yayı (`skylight-longbow`): Işık İşareti | İşaretli hedefe sonraki saldırı (kiminki olursa) avantajlı | Yalnız senin sonraki saldırın avantajlı | çok | küçük | **oyun düzeldi** (PR F, 209) |
 | 25 | Şampiyonun Kaya Koşumu (`champions-crag-harness`): "Sağlam Oyuncak!" Meydan Okuması | İşaretli hedefin her darbesi sana 10 geçici can, 30'a dek birikir | Yalnız yakın dövüş darbesinde, en çok 10 | çok | küçük | **oyun düzeldi** (PR F, 209) |
-| 26 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Çift Form Geçişi | Kılıç (5 ft, Graze) ile zincir (15 ft, Topple ya da çekme) arasında geçersin | Yalnız erişim ve ek zar değişir; ustalık aynı, zincir çekmez, ek hasar hep kesici | çok | büyük (Hex takımı: beş güç tek iş) | beklesin |
-| 27 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Boğucu Kıskaç ve Zaaf Akımı | Saldırı zarıyla sarar; sarılan her tur seçtiğin türden 2d6 alır ve o türe zayıf olur, altındaki zemin değişir | Saldırı zarı yok, hep nekrotik; zayıflık ve zemin değişimi yok | çok | büyük (Hex takımı) | beklesin |
-| 28 | Hex'in Paladin Zırhı (`kaltakkirans-paladin-armor`): Gövde Onarımı ve Uyum Bedeli | 5 taşta 2, 10 taşta 3 uyum yuvası tutar | Kaç taş olursa olsun 1 yuva tutar; İhanet Çatlağı yok | çok | büyük (Hex takımı) | beklesin |
+| 26 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Çift Form Geçişi | Kılıç (5 ft, Graze) ile zincir (15 ft, Topple ya da çekme) arasında geçersin | Yalnız erişim ve ek zar değişir; ustalık aynı, zincir çekmez, ek hasar hep kesici | çok | büyük (Hex takımı: beş güç tek iş) | düzeldi (214) |
+| 27 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Boğucu Kıskaç ve Zaaf Akımı | Saldırı zarıyla sarar; sarılan her tur seçtiğin türden 2d6 alır ve o türe zayıf olur, altındaki zemin değişir | Saldırı zarı yok, hep nekrotik; zayıflık ve zemin değişimi yok | çok | büyük (Hex takımı) | düzeldi (214) |
+| 28 | Hex'in Paladin Zırhı (`kaltakkirans-paladin-armor`): Gövde Onarımı ve Uyum Bedeli | 5 taşta 2, 10 taşta 3 uyum yuvası tutar | Kaç taş olursa olsun 1 yuva tutar; İhanet Çatlağı yok | çok | büyük (Hex takımı) | düzeldi (214) |
 | 29 | Melek Uykusu İksiri (`angelic-reprieve-potion`): İksir | 2 tur uyuyup Kısa Dinlenme ve bütün 1–2. seviye yuvaları kazanırsın | Uykuda her tur başı bir 2. seviye yuva ve seviyen kadar can | çok | orta | beklesin (yuva geri veren eşyalar Eşyalar oturumunda) |
 | 30 | Erime Damlası (Asit) (`dissolution-drop`): Boss Savaş Sanatı — Sülfür Tufanı | Alan 3 tur asit zemini olur; kurtaranın da AC'si 1 düşer | Asit zemini kalmaz, kurtaranın AC'si düşmez | çok | orta (eşyanın zemini: dokuz güç tek iş) | **oyun düzeldi** (PR H, 211) |
 | 31 | Soluk Kan Maskesi (`pale-blood-mask`): Kan Coşkusu | 20 ft içinde biri kanayınca +2 saldırı ve +1d4 hasar | Kanamaya bakmaz: kesici hasar verince yalnız sonraki isabetin alır | çok | orta | **kart düzeldi** (PR F) |
@@ -295,9 +297,9 @@ En çok fark edilen üstte. **Fark:** oyuncu savaşta ne kadar fark eder (çok: 
 | 72 | Kök Şövalye Zırhı (`primordial-knight-plate`): Kadim Şekil Gücü | Kendi alanların +1d6 verir ve 5 ft büyür | +1d6 hep kuvvet türünde, alan büyümez | az | orta | **kart düzeldi** (PR F) |
 | 73 | Kızıl İblis Zırhı (`crimson-fiend-plate`): Kızıl Bedel | Alan büyülerinde hedef başına +2 | Alan büyülerine eklenmez | az | küçük | **oyun düzeldi** (PR F, 209) |
 | 74 | Delici Şövalye Kalkanı (`piercing-knight-shield`): Siperli Saplama | Kalkanla vurunca ilk darbe 4 azalır | Elindeki silahla da olur, her darbe 4 azalır (karttan fazla) | az | küçük (kalkanla saldırıyla birlikte) | **oyun düzeldi** (PR G, 212) |
-| 75 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Taş Yankısı | Seçtiğin tür taşınla eşleşirse 2d6 → 3d6 | Eşleşme aranmaz: Restrained hedefe +1d6 nekrotik | az | büyük (Hex takımı) | beklesin |
-| 76 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Zırha Kilitli Bağ | Yalnız Hex'in zırhıyla kullanılır; +3 saldırı ve hasar | Zırh şartı yok; +3 yalnız saldırıya | az | büyük (Hex takımı) | beklesin |
-| 77 | Hex'in Paladin Zırhı (`kaltakkirans-paladin-armor`): Kalıcı Kaynaşma | Bütün taşların güçleri birlikte işler | Taşların eksikleri burada da eksik (taş satırları düzelince kapanır) | az | taşlarla birlikte | beklesin |
+| 75 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Taş Yankısı | Seçtiğin tür taşınla eşleşirse 2d6 → 3d6 | Eşleşme aranmaz: Restrained hedefe +1d6 nekrotik | az | büyük (Hex takımı) | düzeldi (214) |
+| 76 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`): Zırha Kilitli Bağ | Yalnız Hex'in zırhıyla kullanılır; +3 saldırı ve hasar | Zırh şartı yok; +3 yalnız saldırıya | az | büyük (Hex takımı) | düzeldi (214) |
+| 77 | Hex'in Paladin Zırhı (`kaltakkirans-paladin-armor`): Kalıcı Kaynaşma | Bütün taşların güçleri birlikte işler | Taşların eksikleri burada da eksik (taş satırları düzelince kapanır) | az | taşlarla birlikte | düzeldi (214) |
 | 78 | Fırtına Mili (Yıldırım) (`storm-spire`): Temel etki | Tepkini kesen yıldırım etkileri işlemez | Yalnız yıldırım bağışıklığı | az | küçük | **kart düzeldi** (PR F) |
 | 79 | Erime Damlası (Asit) (`dissolution-drop`): Temel etki | AC düşüren aşındırma işlemez | Yalnız asit bağışıklığı | az | küçük | **oyun düzeldi** (PR F, 209) |
 | 80 | Çınlama Mührü (Gürültü) (`resonance-seal`): Temel etki | Ses dalgası seni itemez | İtebilir | az | küçük | **oyun düzeldi** (PR F, 209) |

@@ -17,8 +17,8 @@ import { characterIssues, classSkillTotal, expertiseKit, featSkillCount, newChar
 import { classKit, gainedFeatures, subclassLevel, subclassesOf } from '../rules/classFeatures';
 import { invocationSlots } from '../rules/invocations';
 import { itemHasMechanic, itemTone } from '../rules/itemWorks';
-import { kusanmaEsyasi, kusanmaUygun } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
+import { eskidenKusan, kilitliyiCantaya, kusanmaEsyasi, kusanmaUygun, yuvaDuzelt } from '../rules/kusanma';
 import { changeCounts, fitChanges } from '../rules/levelChoices';
 import { masteryRight, sheetWeaponProficient } from '../rules/mastery';
 import { attunementCount, deriveStats, maxAttuned, proficientSkills } from '../rules/stats';
@@ -292,5 +292,26 @@ describe('ekran', () => {
     await setLang('en');
     expect(ciz()).toContain('Axe of the Mountain');
     await setLang('tr');
+  });
+});
+
+describe('HEX-TAKIM: kilitli silah adımı hazır karaktere dokunmaz', () => {
+  it('30 karakter 3, 11 ve 20. seviyede açılır, kaydedilir, yeniden açılır: silahları ve eşyaları elinde, çanta boş', () => {
+    expect(HAZIRLAR).toHaveLength(30);
+    for (const p of HAZIRLAR) for (const seviye of [3, 11, 20]) {
+      const ad = `${p.id} ${seviye}`, c = hazirKarakter(p, { seviye });
+      const elde = (x: SavedCharacter) => [x.sheet.weapons, x.sheet.offHand, x.sheet.armorName, x.sheet.shield, x.sheet.itemNames, x.sheet.canta ?? []];
+      expect(kilitliyiCantaya(c.sheet), ad).toBe(c.sheet);
+      const kayit = JSON.parse(JSON.stringify(savableCharacter(withSkills(c)))) as SavedCharacter;
+      expect(elde(kayit), `${ad}: kayıt`).toEqual(elde(c));
+      // Oluşturucunun açılış yolu (`Builder` `boot`).
+      const yeniden = { ...kayit, sheet: yuvaDuzelt(kilitliyiCantaya(eskidenKusan(kayit.sheet).sheet)).sheet };
+      expect(elde(yeniden), `${ad}: yeniden açılış`).toEqual(elde(c));
+      expect(yeniden.sheet.canta ?? [], ad).toEqual([]);
+      expect(sorunlar(yeniden), ad).toEqual([]);
+      const h = renderToStaticMarkup(<Builder initial={kayit} step={'equipment' as never} onSave={() => {}} onCancel={() => {}} />);
+      expect(h, ad).not.toContain('eq-bag');
+      for (const w of c.sheet.weapons ?? []) expect(h, ad).toContain(w.name.replace(/'/g, '&#x27;').replace(/&(?!#x27;)/g, '&amp;'));
+    }
   });
 });
