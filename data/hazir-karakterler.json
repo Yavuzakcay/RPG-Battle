@@ -431,7 +431,7 @@
   {
    "id": "firtina-cagiran",
    "baslik": { "tr": "Fırtına Çağıran", "en": "Stormcaller" },
-   "tanitim": { "tr": "Çekicini göğe kaldırınca bulutlar toplanır, indirince yer sarsılır.", "en": "Raise the hammer and clouds gather; bring it down and the ground shakes." },
+   "tanitim": { "tr": "Kısık sesle dua eder, gök yüksek sesle cevap verir; yağmur başlayınca herkes ondan yana durur.", "en": "Prays in a whisper and the sky answers at full volume; when the rain starts, everyone picks the same side." },
    "tur": "human",
    "sinif": "cleric",
    "altSinif": "firtina-alani",

@@ -56,7 +56,7 @@ export const TIPLER: Tip[] = [
     turBeceri: ['intimidation'], turFeat: 'alert',
     esya: { olagandisi: ['Slippers of Spider Climbing', 'Cloak of Protection', 'Dust of Disappearance', 'Eversmoking Bottle'], nadir: ['Dagger of Venom', 'Glamoured Studded Leather', 'Cape of the Mountebank'], cokNadir: ['Quarterstaff of the Acrobat'] } },
   { id: 'firtina-cagiran', baslik: ['Fırtına Çağıran', 'Stormcaller'],
-    tanitim: ['Çekicini göğe kaldırınca bulutlar toplanır, indirince yer sarsılır.', 'Raise the hammer and clouds gather; bring it down and the ground shakes.'],
+    tanitim: ['Kısık sesle dua eder, gök yüksek sesle cevap verir; yağmur başlayınca herkes ondan yana durur.', 'Prays in a whisper and the sky answers at full volume; when the rain starts, everyone picks the same side.'],
     tur: 'human', sinif: 'cleric', altSinif: 'firtina-alani', cinsiyet: 'erkek', gecmis: 'munzevi', sira: 'wis,str,con,cha,int,dex', bonus: { wis: 2, str: 1 },
     zirh: AGIR, kalkan: true, silah: ['Warhammer', 'Javelin'], beceri: ['insight', 'persuasion'],
     secim: { 'cleric:divine-order': 'protector', 'cleric:blessed-strikes': 'divine-strike' },
