@@ -14,7 +14,7 @@ const M = () => t().battle.menuOzet;
 const tur = (x: string): string => (t().dex.pro.dmg as Record<string, string>)[x.toLowerCase()] ?? x;
 /** En çok bir ondalık ("28", "10,8"); ondalık ayracı oyuncunun dilinde. */
 export const sayi = (n: number): string => { const s = String(Math.round(n * 10) / 10); return getLang() === 'tr' ? s.replace('.', ',') : s; };
-const isaretli = (n: number): string => (n >= 0 ? `+${n}` : `${n}`);
+export const isaretli = (n: number): string => (n >= 0 ? `+${n}` : `${n}`);
 
 /** "8d6+5", "2 × 1d4+1"; zar ifadesi bilinmeyende null (yalnız ortalama yazılır). */
 function zar(p: Parca): string | null {

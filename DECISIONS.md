@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## MENU-HASAR-HAK PR 2: menü satırlarında ⓘ açıklama kartı (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
+
+- Büyü, Saldır, Özel, Eşya ve nefes/alan satırlarının sağında ayrı bir ⓘ düğmesi var (44 px). Satır düğmesinin dışında durduğu için kapalı ya da hakkı bitmiş satırda da açılır ve nedeni en üstte yazar. Kart komut göndermez, satırı seçmez, menünün yerini değiştirmez.
+- Kart: açıklamanın tamamı, hasar ya da iyileştirme, koşullu ek, isabet ya da kurtarma, kurtarma tutarsa ne olduğu, menzil, alan, süre, Concentration, harcadığı eylem, kalan/toplam hak ve dolduğu dinlenme, yukarı slotun kattığı. Sayılar satırdakiyle aynı ölçümden (`menuOzet.ts`); kurtarma sonucu aynı komutun kurtaran kuklaya karşı kuru çalıştırılmasından. Kuru çalıştırmadan okunamayan altı büyüde (Heat Metal, Ray of Enfeeblement, Gust of Wind, Eyebite, Flesh to Stone, Irresistible Dance) o satır yazılmaz, metin zaten söyler.
+- Metin var olan açıklamalardan: Türkçede açıklama dosyası ve prospektüs, İngilizcede SRD metni ya da bugünkü "Description available in Turkish only" notu. Hiç metni olmayan satırlara (silah bırakma, binek, küre, boncuk, nesne fırlatma, Unarmed Strike) kısa ipucu yazıldı.
+- "+N silah daha" artık çekmeceyi açan düğme. Kart Esc, dışarı dokunma, ✕ ve geri tuşuyla kapanır; odak ⓘ'ye döner. Kart kodu ve metinleri tembel parçada.
+
 ## MENU-HASAR-HAK: savaş menüsünde hasar ve kalan hak seçmeden önce (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
 
 - **Sayılar motordan:** satır, gerçek komutun kukla hedefe karşı kuru çalıştırılmasıyla ölçülür (en düşük ve en yüksek zar). İkinci bir hasar hesabı yok; seviye, yetenek, eşya, süren etki ve seçilen slot kendiliğinden içinde. Ölçülemeyende sayı yazılmaz, kısa açıklama yazılır.
