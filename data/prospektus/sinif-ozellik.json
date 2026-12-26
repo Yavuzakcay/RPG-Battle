@@ -314,8 +314,8 @@
   },
   "druid:wild-resurgence": {
    "ne": "Büyü slotları ile Wild Shape kullanımları arasında dönüşüm yaparsın.",
-   "nasil": "Wild Shape kullanımın kalmadıysa her turunda bir kez, eylem harcamadan bir büyü slotu harcayıp bir kullanım kazanırsın. Ayrıca eylem harcamadan bir Wild Shape kullanımını harcayarak harcanmış bir 1. seviye büyü slotunu geri alabilirsin.",
-   "risk": "Kullanımla slot geri alma Long Rest bitirene dek yeniden yapılamaz.",
+   "nasil": "Wild Shape kullanımın kalmadıysa her turunda bir kez, eylem harcamadan bir büyü slotu harcayıp bir kullanım kazanırsın. Ayrıca eylem harcamadan bir Wild Shape kullanımını harcayarak 1. seviye bir büyü slotu kazanabilirsin.",
+   "risk": "Kullanımdan slot kazanma Long Rest bitirene dek yeniden yapılamaz.",
    "sinif": "druid",
    "seviye": 5
   },
@@ -344,7 +344,7 @@
   },
   "druid:archdruid": {
    "ne": "Doğanın canlılığı sende sürekli filizlenir: Evergreen Wild Shape, Nature Magician ve Longevity.",
-   "nasil": "Evergreen Wild Shape: inisiyatif attığında Wild Shape kullanımın kalmadıysa bir kullanım geri alırsın. Nature Magician: eylem harcamadan harcanmamış Wild Shape kullanımlarını harcanmış tek bir büyü slotuna çevirirsin, her kullanım 2 slot seviyesi verir. Longevity: her on yılda bedenin yalnız bir yıl yaşlanır.",
+   "nasil": "Evergreen Wild Shape: inisiyatif attığında Wild Shape kullanımın kalmadıysa bir kullanım geri alırsın. Nature Magician: eylem harcamadan harcanmamış Wild Shape kullanımlarını tek bir büyü slotuna çevirirsin, her kullanım 2 slot seviyesi verir. Longevity: her on yılda bedenin yalnız bir yıl yaşlanır.",
    "risk": "Nature Magician Long Rest bitirene dek yeniden kullanılamaz.",
    "sinif": "druid",
    "seviye": 20

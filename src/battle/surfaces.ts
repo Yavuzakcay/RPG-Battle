@@ -29,6 +29,7 @@ import { hexKey, neighbors, type Offset } from '../rules/hex';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { damageProfile, isTargetable } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { saveDamage } from './classTraits';
@@ -171,7 +172,7 @@ export function burstEvents(s: BattleState, hexes: Offset[], skip: Set<string>, 
     const save = resolveSave({ extra: saveDice(v, 'dex'), modifier: v.saves.dex, dc, mode: saveMode('normal', v, 'dex', undefined, { damage: damageType }), autoFail }, rollTag(rng, { by: v.id }));
     const amount = saveDamage(v, 'dex', save.success, roll.total, true);
     const adj = amount > 0 ? adjustDamage(amount, damageType, damageProfile(v)) : { amount: 0, note: null };
-    const fx = damageEffects(v, adj.amount, damageType, false, rng);
+    const fx = damageEffects(tepkisiBitti(current, v, save.extra), adj.amount, damageType, false, rng);
     const ev: BattleEvent = { type: 'save_resolved', actorId, targetId: v.id, label, ability: 'dex', dc, mode: 'normal', reasons: [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount, damageType, damageNote: adj.note,

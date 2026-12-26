@@ -34,6 +34,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { usedThisTurn } from './classTraits';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveDice } from './effectDice';
 import { saveMode } from './durations';
 import { turnKey } from './economy';
@@ -161,7 +162,7 @@ export function executeClericFeature(state: BattleState, actor: Combatant, f: Us
       events.push({ type: 'healed', actorId: actor.id, targetId: t.id, label: f.name, amount: hpAfter - t.hp, targetHpAfter: hpAfter });
       return finish(state, events);
     }
-    events.push(saveDamageEvent(t, actor, f.name, e.save, dc, `${count}d8+${wis}`, choice, true, rng));
+    events.push(saveDamageEvent(state, t, actor, f.name, e.save, dc, `${count}d8+${wis}`, choice, true, rng));
     return finish(state, events);
   }
 
@@ -173,7 +174,7 @@ export function executeClericFeature(state: BattleState, actor: Combatant, f: Us
       const save = resolveSave({ extra: saveDice(t, e.save), modifier: t.saves[e.save], dc, mode: saveMode('normal', t, e.save) }, rollTag(rng, { by: t.id }));
       const raw = !save.success && searRoll ? searRoll.total : 0;
       const adj = raw > 0 ? adjustDamage(raw, 'radiant', damageProfile(t)) : { amount: 0, note: null };
-      const fx = damageEffects(t, adj.amount, 'radiant', false, rng, undefined, tekParca(raw, adj.amount, 'radiant'));
+      const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, 'radiant', false, rng, undefined, tekParca(raw, adj.amount, 'radiant'));
       events.push({
         type: 'save_resolved', actorId: actor.id, targetId: t.id, label: f.name, ability: e.save, dc, mode: 'normal', reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -238,12 +239,12 @@ export function executeClericFeature(state: BattleState, actor: Combatant, f: Us
 }
 
 /** Save'li hasar olayı (başarıda yarı). */
-function saveDamageEvent(t: Combatant, actor: Combatant, label: string, ability: 'con' | 'wis', dc: number, expr: string, type: string, half: boolean, rng: Rng): BattleEvent {
+function saveDamageEvent(state: BattleState, t: Combatant, actor: Combatant, label: string, ability: 'con' | 'wis', dc: number, expr: string, type: string, half: boolean, rng: Rng): BattleEvent {
   const save = resolveSave({ extra: saveDice(t, ability), modifier: t.saves[ability], dc, mode: saveMode('normal', t, ability) }, rollTag(rng, { by: t.id }));
   const d = rollDice(expr, rollTag(rng, { kind: 'damage', by: actor.id }));
   const raw = Math.max(0, save.success ? (half ? Math.floor(d.total / 2) : 0) : d.total);
   const adj = raw > 0 ? adjustDamage(raw, type, damageProfile(t)) : { amount: 0, note: null };
-  const fx = damageEffects(t, adj.amount, type, false, rng, undefined, tekParca(raw, adj.amount, type));
+  const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, type, false, rng, undefined, tekParca(raw, adj.amount, type));
   return {
     type: 'save_resolved', actorId: actor.id, targetId: t.id, label, ability, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

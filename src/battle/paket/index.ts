@@ -90,7 +90,7 @@ import { paket155On } from '../paket155Surum';
 import { paket156On } from '../paket156Surum';
 import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
-import { metinSonOn } from '../metinSonSurum';
+import { metinSonOn, tepkisiBitti } from '../metinSonSurum';
 import { harcanmisYuva, yuvaIadeOn } from '../yuvaIadeSurum';
 import { cmpCode } from '../../rules/order';
 import { cevre166, uzak166 } from '../mesafe166';
@@ -250,7 +250,7 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
   const adj = raw > 0 ? adjustDamage(raw, type, profileOf(t)) : { amount: 0, note: null };
   // MAHSER-YOL-A PR2b: isabetin kurtulmasız ek hasarı o isabetle tek hasar örneği (Elmas Kabuk).
   const kb = !save && !c.manual && c.hit?.id === t.id ? vurusaEkle(state.combatants[c.actor.id] ?? c.actor, t, raw, adj.amount, type) : { vurus: tekParca(raw, adj.amount, type), geri: 0 };
-  const fx = damageEffects(t, adj.amount + kb.geri, type, false, c.rng, undefined, kb.vurus);
+  const fx = damageEffects(tepkisiBitti(state, t, sv?.extra), adj.amount + kb.geri, type, false, c.rng, undefined, kb.vurus);
   return {
     success,
     ev: { type: 'save_resolved', actorId: c.actor.id, targetId: t.id, label: nameOf(c), ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c.actor, saveCtx77) : 'normal', reasons: [],
@@ -1058,7 +1058,7 @@ export function boyutEngeli(state: BattleState, actor: Combatant, f: UsableFeatu
   return `${f.name}: burada büyüyecek yer yok.`;
 }
 
-/** Yalnız harcanmış yuva geri gelir: eşyalarda CANAVAR-ESYA PR 2 (208+), alt sınıf özelliklerinde METIN-SON (213+). */
+/** Yalnız harcanmış yuva geri gelir: eşyalarda CANAVAR-ESYA PR 2 (208+), alt sınıfta METIN-SON (213+; tek örneği Uzman Kahin). */
 const yalnizHarcanmis = (state: BattleState, feat: PaketOzellik): boolean => yuvaIadeOn(state) && (feat.key.startsWith('esya:') || metinSonOn(state));
 const YUVA_DOLU = (cap: number): string => `Geri kazanılacak harcanmış büyü yuvan yok (en çok ${cap}. seviye).`;
 /** Bu güç yalnız yuva geri veriyor ve harcanmış uygun yuva yoksa nedeni (düğme soluk durur, hak harcanmaz); yoksa null. */

@@ -27,6 +27,7 @@ import { withArrival } from './motion';
 import { inShadow } from './boons';
 import { fail, finish, isTargetable, type CommandResult, damageProfile } from './common';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode, timedCondition } from './durations';
 import { saveDice } from './effectDice';
 import { globalRule } from './ruleControl';
@@ -242,7 +243,7 @@ export function executeApex(state: BattleState, actor: Combatant, f: UsableFeatu
       const d = rollDice(q.dice, rollTag(rng, { kind: 'damage', by: actor.id }));
       const raw = save.success ? Math.floor(d.total / 2) : d.total;
       const adj = adjustDamage(raw, q.type, damageProfile(t));
-      const fx = damageEffects(t, adj.amount, q.type, false, rng, undefined, tekParca(raw, adj.amount, q.type));
+      const fx = damageEffects(tepkisiBitti(state, t, save.extra), adj.amount, q.type, false, rng, undefined, tekParca(raw, adj.amount, q.type));
       events.push({
         type: 'save_resolved', actorId: actor.id, targetId: t.id, label: f.name, ability: e.save, dc: q.dc, mode: 'normal', reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -328,7 +329,7 @@ export function hurlEvents(state: BattleState, actor: Combatant, target: Combata
   const fiend = target.creatureType?.toLowerCase() === 'fiend';
   const d = !save.success && !fiend ? rollDice('8d10', rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
   const adj = d.total > 0 ? adjustDamage(d.total, 'psychic', damageProfile(target)) : { amount: 0, note: null };
-  const fx = damageEffects(target, adj.amount, 'psychic', false, rng, undefined, tekParca(d.total, adj.amount, 'psychic'));
+  const fx = damageEffects(tepkisiBitti(state, target, save.extra), adj.amount, 'psychic', false, rng, undefined, tekParca(d.total, adj.amount, 'psychic'));
   events.push({
     type: 'save_resolved', actorId: actor.id, targetId: target.id, label: 'Hurl Through Hell', ability: 'cha', dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,

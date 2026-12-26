@@ -392,13 +392,13 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
       : resolveSave({ extra: withoutLr(saveDice(t, ability), noStake), modifier: t.saves[ability] + dexCover, dc, mode: height ? 'disadvantage' : saveMode(mode, t, ability, actor, { damage: damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
     const amount = saveDamage(t, ability, save.success, damage.total, !!m.halfOnSave || potentCantrip(actor, spell));
     // Görev B94 (sürüm 94+, Superior Hunter's Defense "when you take damage"): büyü alan hasarında da tepkiyle o türe direnç.
-    const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(current, t, actor.id, damageType) : [];
+    const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(current, tepkisiBitti(current, t, save.extra), actor.id, damageType) : [];
     if (shd.length) { events.push(...shd); current = applyEvents(current, shd); }
     const prof94 = shd.length && damageType ? { ...profileIn(state, t, true, actor), resistances: [...profileIn(state, t, true, actor).resistances, damageType] } : profileIn(state, t, true, actor);
     const adjusted = amount > 0 ? adjustDamage(amount, damageType, prof94) : { amount: 0, note: null };
     const amount2 = second ? saveDamage(t, ability, save.success, second.total, !!m.halfOnSave) : 0;
     const adjusted2 = second && amount2 > 0 ? adjustDamage(amount2, second.type, profileIn(state, t, true, actor)) : { amount: 0, note: null };
-    const fx = damageEffects(t, adjusted.amount + adjusted2.amount, damageType ?? '', false, rng, t.sakatlikOn && second ? dominantType([{ amount: adjusted.amount, type: damageType }, { amount: adjusted2.amount, type: second.type }]) : undefined,
+    const fx = damageEffects(tepkisiBitti(current, t, save.extra), adjusted.amount + adjusted2.amount, damageType ?? '', false, rng, t.sakatlikOn && second ? dominantType([{ amount: adjusted.amount, type: damageType }, { amount: adjusted2.amount, type: second.type }]) : undefined,
       // Yayılım (Spirit Guardians) aura hasarıdır: kabuk eşiği işlemez.
       m.lingering === 'aura' ? undefined : [...tekParca(amount, adjusted.amount, damageType), ...(second ? tekParca(amount2, adjusted2.amount, second.type) : [])]);
     // Görev B3: başarısızlıkta süren etki varsa durumlar etkiyle gelir (Fear, Hypnotic Pattern).
@@ -1129,11 +1129,12 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     }
     const amount = saveDamage(target, ability, save.success, raw, !!m.halfOnSave || potentCantrip(actor, spell));
     // Görev B94 (sürüm 94+): Superior Hunter's Defense save'li tek hedef büyü hasarında da.
-    const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(applyEvents(state, events), target, actor.id, m.damageType) : [];
+    const shdS = b94On(state) && amount > 0 ? applyEvents(state, events) : state;
+    const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(shdS, tepkisiBitti(shdS, target, save.extra), actor.id, m.damageType) : [];
     events.push(...shd);
     const prof94 = shd.length && m.damageType ? { ...profileIn(state, target, true, actor), resistances: [...profileIn(state, target, true, actor).resistances, m.damageType] } : profileIn(state, target, true, actor);
     const adjusted = amount > 0 ? adjustDamage(amount, m.damageType, prof94) : { amount: 0, note: null };
-    const fx = damageEffects(target, adjusted.amount, m.damageType ?? '', false, rng, undefined, tekParca(amount, adjusted.amount, m.damageType ?? ''));
+    const fx = damageEffects(tepkisiBitti(shd.length ? applyEvents(shdS, shd) : shdS, target, save.extra), adjusted.amount, m.damageType ?? '', false, rng, undefined, tekParca(amount, adjusted.amount, m.damageType ?? ''));
     const added = !save.success ? (m.conditions ?? []).filter((c) => !target.conditions.includes(c)) : [];
     events.push({
       type: 'save_resolved', actorId: actor.id, targetId: target.id, label: spell.name,

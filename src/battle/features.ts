@@ -63,6 +63,7 @@ import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { fail, finish, isTargetable, upcastDiceCount, withinFiveFt, type CommandResult, type Failure, damageProfile } from './common';
 import { attackHeights, heightOf } from './cover';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { grappleHands, knockOutFx } from './karar101';
 import { turnKey } from './economy';
 import { pickHitType, reactedTarget } from './bossEsya113';
@@ -711,7 +712,7 @@ export function auraSave(state: BattleState, caster: Combatant, victim: Combatan
   const dmg = rollDice(`${count}d${base?.[2] ?? 8}`, rollTag(rng, { kind: 'damage', by: caster.id }));
   const amount = saveDamage(victim, ability, save.success, dmg.total, !!m.halfOnSave);
   const adj = amount > 0 ? adjustDamage(amount, m.damageType, profileOf(victim)) : { amount: 0, note: null };
-  const fx = damageEffects(victim, adj.amount, m.damageType ?? '', false, rng);
+  const fx = damageEffects(tepkisiBitti(state, victim, save.extra), adj.amount, m.damageType ?? '', false, rng);
   return {
     type: 'save_resolved', actorId: caster.id, targetId: victim.id, label: spell.name, ability, dc,
     mode, reasons: reasons.map((r) => r.reason), d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null,

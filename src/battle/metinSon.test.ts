@@ -1,9 +1,10 @@
 /**
- * Görev METIN-SON (kural sürümü 213; DECISIONS.md METIN-SON): büyü saldırısında turda tek tepki; yuva geri veren sınıf ve alt sınıf
- * özellikleri yalnız harcanmış yuvayı geri verir. 212 ve altı eskisi gibi.
+ * Görev METIN-SON (kural sürümü 213; DECISIONS.md METIN-SON): büyü saldırısında, kurtarma zarlı hasarda ve alan hasarında turda tek
+ * tepki; Uzman Kahin yalnız harcanmış yuvayı geri verir. 212 ve altı eskisi gibi. Wild Resurgence ve Nature Magician SRD'deki gibi
+ * (yuva doluyken de yeni yuva verir).
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { classData, loadClassData } from '../data';
+import { classData, getMonster, loadClassData } from '../data';
 import { loadLocalFolder } from '../content/store';
 import type { Rng } from '../rules/dice';
 import type { Offset } from '../rules/hex';
@@ -11,9 +12,8 @@ import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { setExternalSubclasses } from '../rules/subclasses';
 import { blankCharacter } from '../rules/builder';
 import type { CharacterSheet } from '../rules/stats';
-import { reasonText } from '../ui/reasons';
 import { arena, caster } from './b93fixtures';
-import { combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
+import { combatantFromMonster, combatantFromSheet, setDefaultRuleVersion, startBattle } from './create';
 import { execute } from './commands';
 import { P1, mk } from './fixtures';
 import { METIN_SON_VERSION as YENI } from './metinSonSurum';
@@ -68,7 +68,82 @@ describe('büyü saldırısında turda tek tepki', () => {
   });
 });
 
-describe('yuva geri veren sınıf özellikleri', () => {
+describe('kurtarma zarlı hasarda ve alan hasarında turda tek tepki', () => {
+  const SHD = { id: 'hunter:superior-hunters-defense', name: "Superior Hunter's Defense", kind: 'resist' };
+  const TAS = { id: 'species:goliath/stones-endurance', name: "Stone's Endurance", kind: 'reduce', dice: '1d12+2', resource: 'giantAncestry', anyDamage: true };
+  /** Kurtarma zarını tepkiyle yeniden atan özellik (Göksel Mahzen Çizmeleri, Harp Öğretisi). */
+  const YENILE = { altSinif: 'deneme', ozellikler: [{ key: 'deneme/sapma', ad: 'Sapma', ilkeller: [{ tur: 'zarYenile', kim: ['kendi'], testler: ['kurtulma'], tepkiyle: true }] }] } as unknown as Combatant['paket'];
+  const hep = (istek: string[]): Rng => {
+    const r = (() => 0.5) as Rng & { react: (q: ReactionRequest) => ReactionAnswer };
+    r.react = (q) => { istek.push(q.options[0]!.id); return { option: q.options[0]!.id }; };
+    return r;
+  };
+  const B = (p: Partial<Combatant>): Partial<Combatant> => ({ hp: 300, maxHp: 300, resources: { giantAncestry: 3 }, reactions: [SHD, TAS] as unknown as Combatant['reactions'], ...p });
+  /** B'nin bu komutta harcadığı tepkiler: `reaction_used`, hasar anındaki Taş Dayanıklılığı, kurtarma zarındaki yeniden atma. */
+  const say = (evs: BattleEvent[]) => evs.reduce((n, e) => n + (e.type === 'reaction_used' && e.actorId === 'B' ? 1 : 0)
+    + ('effects' in e && Array.isArray(e.effects) && 'targetId' in e && e.targetId === 'B' ? (e.effects as Array<{ kind: string }>).filter((x) => x.kind === 'stone_endurance').length : 0)
+    + ('bonusDice' in e ? (e.bonusDice ?? []).filter((x) => x.reaction && x.holderId === 'B').length : 0), 0);
+  const YOLLAR: Record<string, (rules: number, p: Partial<Combatant>) => ReturnType<typeof arena>> = {
+    'alan büyüsü (Fireball)': (rules, p) => arena(caster({ hp: 200, maxHp: 200, spellNames: ['Fireball'] }), [['B', B(p), o(7, 3)]], { rules }),
+    'tek hedefli büyü (Sacred Flame)': (rules, p) => arena(caster({ hp: 200, maxHp: 200, spellNames: ['Sacred Flame'] }), [['B', B(p), o(5, 3)]], { rules }),
+    'canavar nefesi (Fire Breath)': (rules, p) => arena({ ...combatantFromMonster(getMonster('young-red-dragon'), { id: 'A' }), side: 'party', ownerId: 'p1' }, [['B', B(p), o(6, 3)]], { rules }),
+    'canavarın tek hedefli kurtarması': (rules, p) => { const d = combatantFromMonster(getMonster('young-red-dragon'), { id: 'A' }), n = d.attacks.find((x) => x.name === 'Fire Breath')!;
+      const { area: _a, recharge: _r, ...tek } = n; return arena({ ...d, side: 'party', ownerId: 'p1', attacks: [{ ...tek, area: undefined, rangeNormalFt: 60, ranged: true } as typeof n] }, [['B', B(p), o(5, 3)]], { rules }); },
+  };
+  const komut = (yol: string, r: ReturnType<typeof arena>): Command => (yol.includes('Fireball') ? { type: 'cast_spell', actorId: 'A', spellName: 'Fireball', targetHex: o(7, 3) }
+    : yol.includes('Sacred') ? { type: 'cast_spell', actorId: 'A', spellName: 'Sacred Flame', targetId: 'B' }
+      : { type: 'monster_attack', actorId: 'A', targetId: 'B', attackIndex: Math.max(0, r.c('A').attacks.findIndex((x) => x.name === 'Fire Breath')) }) as Command;
+  const oyna = (yol: string, rules: number, p: Partial<Combatant> = {}) => {
+    const r = YOLLAR[yol]!(rules, p), istek: string[] = [];
+    // Yeniden atma hakkı durumdan türer (`pkSans`): ilk olayla kurulur.
+    r.state = applyEvents(r.state, [{ type: 'map_note', text: 'başlangıç' }]);
+    r.events = [{ type: 'battle_started', state: r.state }];
+    const evs = r.do(komut(yol, r), P1, hep(istek));
+    r.replays();
+    return { r, n: say(evs), istek, kalan: r.c('B').resources.giantAncestry, evs };
+  };
+  for (const yol of Object.keys(YOLLAR)) {
+    it(`${yol}: Superior Hunter's Defense ya da yeniden atmadan sonra Stone's Endurance yok; 212'de vardı`, () => {
+      // Kurtarma zarı tutmaz (hedefin eki −10): hasar hep var.
+      const savas = !yol.includes('tek hedefli kurtarma');
+      if (savas) {
+        const yeni = oyna(yol, YENI);
+        expect(yeni.n).toBe(1);
+        expect(yeni.kalan).toBe(3);
+        expect(yeni.r.c('B').economy.reaction).toBe(true);
+        expect(oyna(yol, YENI - 1)).toMatchObject({ n: 2, kalan: 2 });
+      }
+      // Tepkiyi kurtarma zarı harcadıysa ne direnç ne Stone's Endurance.
+      const zar = oyna(yol, YENI, { paket: YENILE });
+      expect(zar.evs.some((e) => e.type === 'save_resolved' && e.targetId === 'B' && e.bonusDice?.some((x) => x.reaction && x.holderId === 'B'))).toBe(true);
+      expect(zar.n).toBe(1);
+      expect(zar.kalan).toBe(3);
+      expect(oyna(yol, YENI - 1, { paket: YENILE }).n).toBeGreaterThan(1);
+      // İlk tepki yoksa Stone's Endurance çalışır.
+      expect(oyna(yol, YENI, { reactions: [TAS] as unknown as Combatant['reactions'] })).toMatchObject({ n: 1, kalan: 2 });
+    });
+  }
+  it('kilit: kurtarma zarından sonra hasar uygulayan her yol hedefi `tepkisiBitti`den geçirir', () => {
+    const src = import.meta.glob(['./**/*.ts', '!./**/*.test.ts'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+    const eksik: string[] = [];
+    let n = 0;
+    for (const [f, s] of Object.entries(src)) {
+      const L = s.split('\n');
+      L.forEach((l, i) => {
+        if (!/= .*damageEffects\(/.test(l)) return;
+        // Aynı dalda, hemen önce atılan kurtarma zarı.
+        const once = L.slice(Math.max(0, i - 24), i), z = once.map((x) => /resolveSave\(/.test(x)).lastIndexOf(true);
+        if (z < 0 || once.slice(z + 1).some((x) => /^\s*\} else|^(export )?function |^\}/.test(x))) return;
+        n++;
+        if (!/damageEffects\((tepkisiBitti\(|reactedTarget\()/.test(l)) eksik.push(`${f}:${i + 1}`);
+      });
+    }
+    expect(n).toBeGreaterThan(20);
+    expect(eksik).toEqual([]);
+  });
+});
+
+describe('yuva geri veren sınıf özellikleri: yalnız Uzman Kahin harcanmış yuva ister', () => {
   const FILES = import.meta.glob('../../icerik/ek-*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
   const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
   const saved = [...classData.subclasses];
@@ -91,29 +166,14 @@ describe('yuva geri veren sınıf özellikleri', () => {
   };
   const gelen = (e: BattleEvent[]) => e.flatMap((x) => (x.type === 'slot_created' ? [x.level] : []));
 
-  it('Wild Resurgence: 1. seviye yuvalar doluyken reddedilir, hak ve kullanım yerinde; harcanmışsa geri gelir', () => {
-    const druid = { classId: 'druid', level: 5, subclassId: 'circle-of-the-land' }, cmd = { type: 'wild_resurgence', mode: 'toSlot' };
-    const dolu = yap(sahne(druid, [], YENI), cmd);
-    expect(dolu.ok).toBe(false);
-    if (!dolu.ok) { expect(dolu.error).toBe('Harcanmış 1. seviye büyü yuvan yok.'); expect(reasonText(dolu.error, 'en')).toBe('You have no expended level 1 spell slot.'); }
-    const s = sahne(druid, [1], YENI), r = yap(s, cmd);
-    expect(r.ok && gelen(r.events)).toEqual([1]);
-    if (r.ok) expect(r.state.combatants.A!.spellSlots).toEqual(r.state.combatants.A!.yuvaTam);
-    // Yalnız 2. seviye harcanmış: 1. seviye yuva gelmez.
-    expect(yap(sahne(druid, [2], YENI), cmd).ok).toBe(false);
-    const eski = yap(sahne(druid, [], YENI - 1), cmd);
-    expect(eski.ok && gelen(eski.events)).toEqual([1]);
-  });
-  it('Nature Magician: yalnız harcanmış olan seviyeye çevrilir', () => {
-    const druid = { classId: 'druid', level: 20, subclassId: 'circle-of-the-land' }, kul = { resources: { wildShape: 4 } };
-    const cmd = (uses: number) => ({ type: 'wild_resurgence', mode: 'magician', uses });
-    const s = sahne(druid, [4], YENI, kul);
-    const r = yap(s, cmd(2));
-    expect(r.ok && gelen(r.events)).toEqual([4]);
-    const bos = yap(s, cmd(3));
-    expect(bos.ok).toBe(false);
-    if (!bos.ok) expect(bos.error).toBe('Harcanmış 6. seviye büyü yuvan yok.');
-    expect(yap(sahne(druid, [], YENI - 1, kul), cmd(3)).ok).toBe(true);
+  it('Wild Resurgence ve Nature Magician SRD’deki gibi: yuva doluyken de çalışır, yeni yuva verir; 213 = 212', () => {
+    const kul = { resources: { wildShape: 4 } };
+    for (const [sheet, cmd, lv] of [[{ classId: 'druid', level: 5, subclassId: 'circle-of-the-land' }, { type: 'wild_resurgence', mode: 'toSlot' }, 1],
+      [{ classId: 'druid', level: 20, subclassId: 'circle-of-the-land' }, { type: 'wild_resurgence', mode: 'magician', uses: 3 }, 6]] as Array<[Partial<CharacterSheet>, Record<string, unknown>, number]>) {
+      const [yeni, eski] = [YENI, YENI - 1].map((v) => { const s = sahne(sheet, [], v, kul); const r = yap(s, cmd); if (!r.ok) throw new Error(r.error); expect(r.state.combatants.A!.spellSlots[lv - 1]).toBe(s.combatants.A!.spellSlots[lv - 1]! + 1); return r.events; });
+      expect(gelen(yeni!)).toEqual([lv]);
+      expect(yeni).toEqual(eski);
+    }
   });
   it('Uzman Kahin: harcanandan düşük, gerçekten harcanmış yuva gelir; yoksa turdaki hak yanmaz', () => {
     const wiz = { classId: 'wizard', level: 6, subclassId: 'kehanet-ogretisi', spellNames: ['See Invisibility', 'Mind Spike', 'Detect Magic'] };

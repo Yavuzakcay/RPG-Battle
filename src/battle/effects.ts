@@ -14,6 +14,7 @@ import { resolveSave } from '../rules/attack';
 import { adjustDamage } from '../rules/damage';
 import { rollDice, rollDie, rollTag, type Rng } from '../rules/dice';
 import { damageEffects } from './damage-effects';
+import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
 import { saveDice } from './effectDice';
 import { applyEvents } from './reduce';
@@ -137,7 +138,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
       const r = resolveSave({ extra: saveDice(c, ss.ability), modifier: c.saves[ss.ability], dc: ss.dc, mode: saveMode('normal', c, ss.ability) }, rollTag(rng, { by: c.id }));
       const d = !r.success ? rollDice(ss.dice, rollTag(rng, { kind: 'damage', by: e.sourceId })) : null;
       const adj = d ? adjustDamage(d.total, ss.type, damageProfile(c)) : { amount: 0 };
-      const fx = adj.amount > 0 ? damageEffects(c, adj.amount, ss.type, false, rng) : { hpAfter: c.hp, effects: [] };
+      const fx = adj.amount > 0 ? damageEffects(tepkisiBitti(current, c, r.extra), adj.amount, ss.type, false, rng) : { hpAfter: c.hp, effects: [] };
       evs = [...evs, { type: 'effect_tick', targetId: id, effectId: e.id, name: e.name, damageRolls: d?.rolls ?? [], appliedDamage: adj.amount, damageType: ss.type,
         targetHpAfter: fx.hpAfter, effects: fx.effects, save: { ability: ss.ability, dc: ss.dc, d20: r.d20?.rolls ?? [], total: r.total ?? 0, success: r.success } },
         // Görev SRD-KALAN (Burnt Othur Fumes): `basari` kadar başarıda biter.
@@ -246,7 +247,7 @@ export function effectTurnEndEvents(state: BattleState, id: string, rng: Rng): B
       const fd = !r.success ? e.repeatSave.failDamage : undefined;
       const d = fd ? rollDice(fd.dice, rollTag(rng, { kind: 'damage', by: e.sourceId })) : null;
       const adj = fd && d ? adjustDamage(d.total, fd.type, profileOf(c)) : { amount: 0 };
-      const fx = adj.amount > 0 ? damageEffects(c, adj.amount, fd?.type ?? '', false, rng) : { hpAfter: c.hp, effects: [] };
+      const fx = adj.amount > 0 ? damageEffects(tepkisiBitti(current, c, r.extra), adj.amount, fd?.type ?? '', false, rng) : { hpAfter: c.hp, effects: [] };
       evs.push({ type: 'effect_tick', targetId: id, effectId: e.id, name: e.name, damageRolls: d?.rolls ?? [], appliedDamage: adj.amount, damageType: fd?.type ?? '',
         targetHpAfter: fx.hpAfter, effects: fx.effects, save: { ability, dc, d20: r.d20?.rolls ?? [], total: r.total ?? 0, success: r.success, ...(r.extra ? { extra: r.extra } : {}) } });
       const tally = e.repeatSave.tally;
