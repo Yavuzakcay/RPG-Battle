@@ -23,7 +23,7 @@ function pattern(seamY = false): Buffer {
 
 describe('YUZEY-GAZ-DOKU gaz dokusu kesimi', () => {
   it('ayarlar: dört gaz, iki yoğunluk (seyrek eşiği yüksek), en az 4 farklı kesim', () => {
-    expect(Object.keys(cfg.gazlar).sort()).toEqual(['buhar', 'duman', 'sis', 'zehir']);
+    expect(Object.keys(cfg.gazlar).sort()).toEqual(['buhar', 'sis', 'zehir']);
     for (const [k, o] of Object.entries(cfg.gazlar)) expect(o.seyrek.esik[0]!, k).toBeGreaterThan(o.yogun.esik[0]!);
     expect(cfg.kesimler.length).toBeGreaterThanOrEqual(4);
     expect(new Set(cfg.kesimler.map((c) => JSON.stringify([c.kay, c.dondur, c.ayna]))).size).toBe(cfg.kesimler.length);

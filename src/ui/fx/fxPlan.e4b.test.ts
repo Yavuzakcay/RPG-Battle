@@ -13,17 +13,16 @@ import { getMap } from '../../map/maps';
 import { B, FX, SPELL_FX, SU, fxShots, groundFx, waterHexes } from './fxPlan';
 import { field, verifySpell } from './e2Verify';
 
-type Rec = { kare: number; yol: string; kaynak: string; kullanilmiyor?: boolean; dongu: boolean; karisim: string; tur: string };
+type Rec = { kare: number; yol: string; kaynak: string; dongu: boolean; karisim: string; tur: string };
 const recs = (e2 as unknown as { efektler: Record<string, Rec> }).efektler;
 const spell = (id: string) => spells.find((s) => s.id === id)!;
 
 describe('Kuyruk E4b: içe aktarma', () => {
-  it('on iki şerit kayıtlı; kullanılmayan üçü işaretli ve hiçbir bağlamada yok', () => {
-    const names = ['duvar-bicak', 'duvar-bicak-hilal', 'duvar-tas', 'duvar-diken', 'duvar-ruzgar', 'isin-prizma-yatay', 'duvar-prizma',
-      'zemin-kuyu-yeni', 'zemin-ters-yercekimi', 'durum-tas-halka', 'su-dalga', 'su-havuz'];
+  it('dokuz şerit kayıtlı; kullanılmayan üçü kesilmez ve hiçbir bağlamada yok', () => {
+    const names = ['duvar-bicak', 'duvar-tas', 'duvar-diken', 'duvar-ruzgar', 'duvar-prizma', 'zemin-ters-yercekimi', 'durum-tas-halka', 'su-dalga', 'su-havuz'];
     for (const n of names) expect(recs[`efekt-${n}`], n).toBeDefined();
-    const unused = names.filter((n) => recs[`efekt-${n}`]?.kullanilmiyor);
-    expect(unused.sort()).toEqual(['duvar-bicak-hilal', 'isin-prizma-yatay', 'zemin-kuyu-yeni']);
+    const unused = ['duvar-bicak-hilal', 'isin-prizma-yatay', 'zemin-kuyu-yeni'];
+    for (const n of unused) expect(recs[`efekt-${n}`], n).toBeUndefined();
     const bound = JSON.stringify([B, SPELL_FX]);
     for (const n of unused) expect(bound, n).not.toContain(`"${n}"`);
     // Taşlaşma halkası: 2×2 sayfanın dört karesi tek efekt.
