@@ -2579,6 +2579,285 @@
    ]
   },
   {
+   "dosya": "esya-canavar-1.jpg",
+   "kolon": 3,
+   "satir": 3,
+   "not": "Görev CANAVAR-ESYA: canavarların taşıdığı eşyalar.",
+   "ogeler": [
+    {
+     "id": "khopesh",
+     "ad": "Khopesh",
+     "gorunum": "Bronze sickle-sword with a curved blade."
+    },
+    {
+     "id": "kanabo",
+     "ad": "Kanabo",
+     "gorunum": "Studded iron war club."
+    },
+    {
+     "id": "roped-harpoon",
+     "ad": "Roped Harpoon",
+     "gorunum": "Barbed harpoon with a coiled rope."
+    },
+    {
+     "id": "war-scythe",
+     "ad": "War Scythe",
+     "gorunum": "Bone-hafted war scythe."
+    },
+    {
+     "id": "frost-giants-axe",
+     "ad": "Frost Giant's Axe",
+     "gorunum": "Massive axe rimed with ice."
+    },
+    {
+     "id": "ice-devils-spear",
+     "ad": "Ice Devil's Spear",
+     "gorunum": "Pale blue ice spear."
+    },
+    {
+     "id": "salamander-spear",
+     "ad": "Salamander Spear",
+     "gorunum": "Spear wreathed in fire."
+    },
+    {
+     "id": "samurai-armor",
+     "ad": "Samurai Armor",
+     "gorunum": "Lacquered samurai armor."
+    },
+    {
+     "id": "bear-pelt-cloak",
+     "ad": "Bear Pelt Cloak",
+     "gorunum": "Bear pelt cloak with the head as a hood."
+    }
+   ]
+  },
+  {
+   "dosya": "esya-canavar-2.jpg",
+   "kolon": 4,
+   "satir": 3,
+   "not": "Görev CANAVAR-ESYA: canavarların taşıdığı eşyalar. `zeminBoya`: soul-sack ağzının dışındaki, macentayla karışmış duman ve antler-crown sarmaşığının iki küçük kapalı boşluğu (yalnız zemin; çizime dokunmaz).",
+   "zeminBoya": [
+    [
+     764,
+     1156,
+     772,
+     1245
+    ],
+    [
+     772,
+     1156,
+     780,
+     1243
+    ],
+    [
+     780,
+     1156,
+     788,
+     1229
+    ],
+    [
+     788,
+     1156,
+     796,
+     1224
+    ],
+    [
+     796,
+     1156,
+     804,
+     1221
+    ],
+    [
+     804,
+     1156,
+     812,
+     1220
+    ],
+    [
+     812,
+     1156,
+     820,
+     1219
+    ],
+    [
+     820,
+     1156,
+     828,
+     1219
+    ],
+    [
+     828,
+     1156,
+     836,
+     1219
+    ],
+    [
+     836,
+     1156,
+     844,
+     1220
+    ],
+    [
+     844,
+     1156,
+     852,
+     1226
+    ],
+    [
+     852,
+     1156,
+     860,
+     1229
+    ],
+    [
+     860,
+     1156,
+     868,
+     1229
+    ],
+    [
+     868,
+     1156,
+     876,
+     1227
+    ],
+    [
+     876,
+     1156,
+     884,
+     1217
+    ],
+    [
+     884,
+     1156,
+     892,
+     1215
+    ],
+    [
+     892,
+     1156,
+     900,
+     1214
+    ],
+    [
+     900,
+     1156,
+     908,
+     1213
+    ],
+    [
+     908,
+     1156,
+     916,
+     1213
+    ],
+    [
+     916,
+     1156,
+     924,
+     1214
+    ],
+    [
+     924,
+     1156,
+     932,
+     1215
+    ],
+    [
+     932,
+     1156,
+     940,
+     1217
+    ],
+    [
+     940,
+     1156,
+     948,
+     1220
+    ],
+    [
+     356,
+     916,
+     365,
+     918
+    ],
+    [
+     358,
+     918,
+     367,
+     921
+    ],
+    [
+     362,
+     932,
+     368,
+     935
+    ]
+   ],
+   "ogeler": [
+    {
+     "id": "pharaohs-nemes",
+     "ad": "Pharaoh's Nemes",
+     "gorunum": "Gold and blue striped pharaoh headdress."
+    },
+    {
+     "id": "gladiators-helm",
+     "ad": "Gladiator's Helm",
+     "gorunum": "Crested gladiator helm with a grated visor."
+    },
+    {
+     "id": "captains-tricorn",
+     "ad": "Captain's Tricorn",
+     "gorunum": "Pirate captain's tricorn hat."
+    },
+    {
+     "id": "horned-helm",
+     "ad": "Horned Helm",
+     "gorunum": "Iron helm with two great horns."
+    },
+    {
+     "id": "antler-crown",
+     "ad": "Antler Crown",
+     "gorunum": "Antler crown with leaves and twigs."
+    },
+    {
+     "id": "bone-fiend-mask",
+     "ad": "Bone Fiend Mask",
+     "gorunum": "Fiendish mask carved from bone."
+    },
+    {
+     "id": "marksmans-eyepatch",
+     "ad": "Marksman's Eyepatch",
+     "gorunum": "Leather eyepatch with straps."
+    },
+    {
+     "id": "lich-crown",
+     "ad": "Lich Crown",
+     "gorunum": "Dark crown with pale blue glow."
+    },
+    {
+     "id": "goblin-kings-crown",
+     "ad": "Goblin King's Crown",
+     "gorunum": "Crude, crooked goblin crown."
+    },
+    {
+     "id": "soul-sack",
+     "ad": "Soul Sack",
+     "gorunum": "Stitched sack with green soul light at its mouth."
+    },
+    {
+     "id": "floating-grimoire",
+     "ad": "Floating Grimoire",
+     "gorunum": "Open floating spellbook."
+    },
+    {
+     "id": "barding",
+     "ad": "Barding",
+     "gorunum": "Horse armor."
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
