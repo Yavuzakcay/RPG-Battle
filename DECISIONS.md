@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KATALOG-RISK-EN: "Riskler" ve "Kimler kullanamaz" İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
+
+- Katalog kartlarının bu iki paragrafı İngilizce arayüzde İngilizce: 671 ayrı metin, `data/katalog-en.json` `paragraf` (Türkçesi → İngilizcesi; aynı metin bir kez, tekrar eden eşyalar onu kullanır). Dosya yalnız İngilizcede iner; ana parça aynı.
+- **İstisna:** Kaltakkıran ve Hex'in Paladin Zırhı Türkçe kalır ("Turkish only" işaretiyle), metinleri başka bir işte değişiyor; o iş birleşince çevrilir ve testteki istisna kalkar.
+- Türkçe metinlere dokunulmadı. PDF'ten yarım gelmiş cümlelerin İngilizcesi, eşyanın kartındaki güce göre tamamlandı (Gloomfang, Firstblood Shortsword, Skylight Longbow, Twinspark Greataxe, Staff of the Confluence); yanlış ya da kartla çelişen Türkçe metinlerin listesi PR'da.
+- SRD eşyalarının ve büyülerin prospektüs paragrafları kapsam dışı: hâlâ yalnız Türkçe.
+- Test `src/dungeondex/gucEn.test.ts`: eksik İngilizce, Türkçe harf ya da sözcük, farklı sayı ve fazladan kayıt kırmızı.
+
 ## METIN-SON: turda tek tepki, Uzman Kahin'in yuvası, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
 
 - **Turda tek tepki (213):** tepkisini kullanan hedef, aynı hasarda ikinci bir tepki (Stone's Endurance…) veremez. Büyü saldırısında (Shield, Uncanny Dodge), kurtarma zarlı hasarda ve alan hasarında (Superior Hunter's Defense, kurtarma zarını tepkiyle yeniden atan özellik ve eşyalar) geçerli; tepki tutmasa da hak gitmiştir. Silah saldırısında 113'ten beri böyleydi. Ortak kapı `tepkisiBitti`; test, kurtarma zarından sonra hasar veren her yolu tarar.
