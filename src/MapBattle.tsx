@@ -293,6 +293,8 @@ import { climbs, fliesOrHovers, flySpeed, hovers, ownFlyCapFt } from './battle/f
 import { SpriteBurst, SurfaceLayer, type SurfaceItem } from './ui/SpriteZone';
 import { failHit, goalHexes, goalStatus } from './battle/goals';
 import { failText, goalText } from './ui/goalText';
+import { GorevSeridi, GorevSonucu } from './ui/GorevSeridi';
+import { gorevKaldi } from './app/gorevDurumu';
 import { objectAttack, objectCommand } from './ui/gm/objectActions';
 import { throwProblem } from './battle/objectMotion';
 import { concealed, objectShown } from './battle/hiddenObjects';
@@ -1090,8 +1092,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     if (outcome) {
       // GECE-KATALOG-KALAN (yalnız görünüm): görsel varyant kuralındaki boss yenildiyse (Hex → Hex'in Paladin Zırhı hasarlı).
       if (!egitim) markBossesDefeated(bossDefeatsIn(state));
-      setEndFx(outcome);
-      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo(), reducedMotion: reduceMotion });
+      // AKIN-20: görev başarısız ama parti ayakta: bozgun sahnesi oynamaz.
+      const kaldi = gorevKaldi(state);
+      if (!kaldi) setEndFx(outcome);
+      const plan = endVideoPlan(outcome, getLang(), { enabled: storedEndVideo() && !kaldi, reducedMotion: reduceMotion });
       playEndJingle(endKey.current, outcome, plan?.jingleMs);
       if (plan) {
         setEndVideo({ plan, shown: false });
@@ -4098,7 +4102,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               </div>
             );
           })()}
-          {state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
+          {state.goals?.ad ? <GorevSeridi state={gosterilen} /> : state.goals && (state.goals.list.length > 0 || (state.goals.fail?.length ?? 0) > 0) && (
             <div className="goals-strip" aria-label={t().goals.title}>
               {(gosterilen.goals ?? state.goals).list.map((g) => {
                 const st = goalStatus(gosterilen, g);
@@ -4279,17 +4283,18 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             return (
               <div className="hud-banner summary">
                 <div className="summary-head">
-                  <strong>{state.winner === 'party' ? B.summary.party : B.summary.enemies}</strong>
+                  <strong>{state.winner === 'party' ? B.summary.party : gorevKaldi(state) ? t().goals.mission.headFailed : B.summary.enemies}</strong>
                   <span>{B.summary.rounds(sum.rounds)}</span>
                   {ozgurUyesizBitti(state) && <span>{t().log.ozgurUyeYok}</span>}
                   {sum.civilians && <span>{B.summary.civilians(sum.civilians.saved, sum.civilians.dead)}</span>}
-                  {state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
+                  {!state.goals?.ad && state.goals?.list.length ? <span className="goal-results">{t().goals.result}: {state.goals.list.map((g) => {
                     const st = goalStatus(state, g);
                     return `${st === 'done' ? '✓' : st === 'failed' ? '✗' : '–'} ${goalText(g, state)}`;
                   }).join(' · ')}</span> : null}
                   {state.explore && <button onClick={() => setExploring(true)}>{B.explore.go}</button>}
                   <button onClick={() => cikis()}>{props.exitLabel ?? B.newBattle}</button>
                 </div>
+                <GorevSonucu state={state} akin={akinSavasi} />
                 {!egitim && <NewDiceNotice />}
                 <TeslimAkibeti state={state} {...(props.watch ? {} : { onChoose: (choice) => setSession((s) => dispatch(s, { type: 'surrender_fate', choice, zaman: new Date().toISOString() }, Math.random, GM_CONTEXT)) })} />
                 <SavasKartlari events={session.events} state={state} />
