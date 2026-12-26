@@ -91,7 +91,7 @@ describe('kart paneli ve Akın', () => {
     let j: JourneyState | null = null;
     const yap = (c: JourneyCommand) => { const r = executeJourney(j, c, seededRng(3)); if (r.ok) { j = r.state; olaylar.push(...r.events); } return r; };
     const simdi = () => j as unknown as JourneyState;
-    expect(yap(akinBaslat([donanimli()], 'normal', 5, 42)).ok).toBe(true);
+    expect(yap(akinBaslat([donanimli()], { tur: 'karisik', zorluk: 'normal', uzunluk: 5 }, 42)).ok).toBe(true);
     const m = simdi().party[0]!;
     const giy = { type: 'equip_item', memberId: m.id, item: 'Chain Mail', giy: true } as const;
     expect(yap(giy).ok).toBe(false);
