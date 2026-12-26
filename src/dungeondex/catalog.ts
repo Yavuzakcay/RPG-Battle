@@ -583,8 +583,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
   const esya: DexEntry[] = [
     ...items.map((i): DexEntry => ({
       cat: 'esya', id: i.id, name: i.name, header: L.itemKind[itemKind(i)] ?? '',
-      // Görev KATALOG-1: özgün eşyada Türkçe açıklama yoksa PDF'in "Ne işe yarar" paragrafı.
-      desc: { tr: trAciklama('esya', i.id), en: en('esya', i.id), ui: trAciklama('esya', i.id) ? undefined : i.katalog?.ozet ?? itemSummary(i) },
+      // Görev KATALOG-1, METIN-DUZELT PR I: özgün eşyada açıklama yoksa tanıtım yazısı (iki dilde).
+      desc: { tr: trAciklama('esya', i.id) ?? i.katalog?.ozet, en: en('esya', i.id) ?? i.katalog?.ozetEn, ui: trAciklama('esya', i.id) ?? i.katalog?.ozet ? undefined : itemSummary(i) },
       facts: [
         ...(i.attunement ? [[L.fact.attune, L.yes] as [string, string]] : []),
         ...(i.weight !== undefined ? [[L.fact.weight, L.lb(i.weight)] as [string, string]] : []),

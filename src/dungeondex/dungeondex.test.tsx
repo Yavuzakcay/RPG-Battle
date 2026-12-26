@@ -78,7 +78,8 @@ describe('Dungeondex kataloğu', () => {
     for (const e of dex.esya) expect(e.desc?.tr ?? e.desc?.ui, e.id).toBeTruthy();
     for (const e of dex.canavar) expect(e.summary?.ui, e.id).toBeTruthy();
     for (const e of dex.altsinif) for (const r of e.sections[0]!.rows) expect(r.text?.tr, `${e.id}/${r.name}`).toBeTruthy();
-    const raw = new Set([...spells.map((s) => s.text), ...items.map((i) => i.text)].filter((x) => x && x.length > 30));
+    // Katalog eşyasının `text` alanı kendi Türkçe tanıtımıdır, SRD metni değil.
+    const raw = new Set([...spells.map((s) => s.text), ...items.filter((i) => !i.katalog).map((i) => i.text)].filter((x) => x && x.length > 30));
     for (const c of DEX_CATS) for (const e of dex[c]) {
       for (const d of [e.desc, e.summary, e.extra, ...e.sections.flatMap((s) => s.rows.map((r) => r.text))]) {
         if (!d?.tr) continue;

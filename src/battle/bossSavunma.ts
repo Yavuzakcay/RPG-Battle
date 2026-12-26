@@ -95,7 +95,7 @@ export function spellImmuneTo(state: BattleState, target: Combatant | undefined,
 
 /** Büyü alanının tetiği bu yaratığa işlemez mi (alanı yaratan büyünün yapım seviyesi; yüzey ve büyü olmayan alan hariç). */
 export function zoneSpellImmune(state: BattleState, z: SpellZone, c: Combatant): boolean {
-  if (!bossAtolyeOn(state) || c.buyuSeviyeBagisik === undefined || z.surface || !spells.some((s) => s.id === z.spellId)) return false;
+  if (!bossAtolyeOn(state) || c.buyuSeviyeBagisik === undefined || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return false;
   return spellImmuneTo(state, c, z.side, z.slotLevel ?? 0);
 }
 

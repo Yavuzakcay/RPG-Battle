@@ -15,6 +15,7 @@
  */
 import { tekParca } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
+import { metinDuzelt7On } from './metinDuzelt7Surum';
 import { adjacentFt, ftToHex, hexToFt } from '../rules/hexScale';
 import { heldMetal, wearsMetal } from './heldItems';
 import { spells } from '../data';
@@ -47,6 +48,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 import { tepki183On } from './tepki183Surum';
 import { tepki184On } from './tepki184Surum';
+import { buyuEk, hedefDcEk } from './etki211';
 import { hazirla186On } from './hazirla186Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
@@ -263,6 +265,7 @@ export interface HitContext {
   critical: boolean;
   melee: boolean;
   ranged: boolean;
+  /** METIN-DUZELT PR G (212): büyü saldırısı. */ spell?: boolean;
   /** Hedefe uygulanacak hasar (direnç sonrası, ek hasarlar dahil). */
   damage: number;
   damageType: string;
@@ -293,8 +296,9 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
     if (!usable(t, r)) continue;
     if (r.melee && !ctx.melee) continue;
     if (r.ranged && !ctx.ranged) continue;
+    if (r.buyu && (!ctx.spell || (r.menzilFt !== undefined && feetBetween(state, t, ctx.attacker) > r.menzilFt))) continue;
     // Kritik vuruş AC'yle ıskalatılamaz (doğal 20 her zaman isabet).
-    if ((r.kind === 'shield' || r.kind === 'parry') && !ctx.critical) specs.push(r);
+    if ((r.kind === 'shield' || r.kind === 'parry') && (!ctx.critical || (r.yariya && ctx.damage > 0))) specs.push(r);
     // Görev B95-B (97+, SRD 5.2.1 s. 62 Uncanny Dodge "an attacker that you can see"): görünmez saldırgan ve Blinded Rogue'da yok.
     else if (r.kind === 'halve' && ctx.damage > 0 && sees(state, t, ctx.attacker) && (!sinif97On(state) || canSeeTarget(state, t, ctx.attacker))) specs.push(r);
     else if (r.kind === 'resist' && ctx.damage > 0) specs.push(r);
@@ -303,11 +307,11 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
     else if (r.kind === 'reduce' && !r.anyDamage && ctx.damage > 0 && (!r.types || r.types.includes(ctx.damageType))) specs.push(r);
   }
   // Öneri: ıskalatabilen AC tepkisi (bedavası önce), yoksa bedava azaltma, yoksa ağır isabette yarıya indirme.
-  const turns = specs.filter((r) => (r.kind === 'parry' || r.kind === 'shield') && ctx.total < ctx.ac + (r.acBonus ?? 0))
+  const turns = specs.filter((r) => (r.kind === 'parry' || r.kind === 'shield') && !ctx.critical && ctx.total < ctx.ac + (r.acBonus ?? 0))
     .sort((a, b) => (a.kind === 'parry' ? 0 : 1) - (b.kind === 'parry' ? 0 : 1));
   const free = specs.filter((r) => r.kind === 'deflect' || r.kind === 'reduce');
   const heavy = ctx.damage >= Math.max(5, Math.ceil(t.hp / 3)) || ctx.damage >= t.hp;
-  const halves = specs.filter((r) => (r.kind === 'halve' || r.kind === 'resist') && heavy);
+  const halves = specs.filter((r) => (r.kind === 'halve' || r.kind === 'resist' || r.yariya) && heavy);
   const pick = turns[0] ?? free[0] ?? halves[0];
   return { specs, suggested: pick ? firstAnswer(option(t, pick)) : null };
 }
@@ -415,7 +419,9 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
     const hit = ctx.critical || ctx.total >= ac;
     // Kuyruk 19 (srdK19): Whirlwind of Sand: AC'nin ardından ışınlanma ve varışta kör etme.
     if (spec.teleportFt && globalRule(state, 'srdK19')) events.push(...whirlwindEvents(state, t, spec));
-    return { events, hit, ac, damage: hit ? ctx.damage : 0, reacted: { name: spec.name, ac: bonus },
+    // METIN-DUZELT PR G (212, Ayna Yansıtması): AC yetmezse büyünün hasarı yarıya iner.
+    const yari = hit && spec.yariya ? ctx.damage - halfDamage(ctx.damage) : 0;
+    return { events, hit, ac, damage: hit ? ctx.damage - yari : 0, reacted: { name: spec.name, ac: bonus, ...(yari ? { reduced: yari } : {}) },
       ...(!hit && spec.counterAttack ? { counter: spec.counterAttack } : {}) };
   }
   events.push(reactionUsed(t, spec, 'hit', ctx.attacker.id));
@@ -437,6 +443,9 @@ function ownHitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutc
   if (spec.kind === 'reduce' && spec.dice) {
     reduced = Math.min(ctx.damage, rollDice(spec.dice, rollTag(rng, { kind: 'damage', by: t.id })).total);
   }
+  // METIN-DUZELT PR G (212): Kaya Yankısı tepkiyle azaltılan her hasarda +1d12 (yankısı komut sonunda, `paket/p113.ts`).
+  const yanki = reduced > 0 && metinDuzelt7On(state) ? t.paket?.ozellikler.flatMap((f) => f.ilkeller).find((p) => p.tur === 'tasYankisi') : undefined;
+  if (yanki) { reduced = Math.min(ctx.damage, reduced + rollDice(yanki.ekZar as string, rollTag(rng, { kind: 'damage', by: t.id })).total); if (deflected !== undefined) { deflected = reduced; redirect = reduced >= ctx.damage && !!t.deflect?.redirect; } }
   const back = spec.redirectSave && reduced >= ctx.damage && globalRule(state, 'srdK19') ? spec.redirectSave : undefined;
   return {
     events, hit: true, ac: ctx.ac, damage: ctx.damage - reduced, reacted: { name: spec.name, reduced }, ...(back ? { missileBack: back } : {}),
@@ -505,7 +514,7 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
   const fx = damageEffects(a, adj.amount, e.retort.type, false, rng, undefined, tekParca(d.total, adj.amount, e.retort.type));
   return [{ type: 'effect_tick', targetId: attackerId, effectId: e.id, name: e.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: e.retort.type,
-    targetHpAfter: fx.hpAfter, effects: fx.effects }];
+    targetHpAfter: fx.hpAfter, effects: fx.effects, ...(e.retort.yuzeye ? { yuzeye: holderId } : {}) }];
 }
 
 // ---------------------------------------------------------------- Kuyruk 19: SRD canavar tepkileri (srdK19)
@@ -732,7 +741,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const slot = spendSlot(yapan(spec), spec, answer, 1);
     events.push(...slot.events, reactionUsed(yapan(spec), spec, 'damaged', src.id));
     const extra = Math.max(0, slot.level - 1);
-    const dc = spec.dc ?? v.spellSaveDc ?? 10;
+    const dc = (spec.dc ?? v.spellSaveDc ?? 10) + buyuEk(v, 'buyuDc') + hedefDcEk(v, src);
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
     events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
     return events;
@@ -783,7 +792,7 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
     const slot = spendSlot(yapan, spec, answer, 3);
     events.push(...slot.events, reactionUsed(yapan, spec, 'cast', caster.id));
     const ability = spec.save ?? 'con';
-    const dc = spec.dc ?? r.spellSaveDc ?? 10;
+    const dc = (spec.dc ?? r.spellSaveDc ?? 10) + buyuEk(r, 'buyuDc') + hedefDcEk(r, caster);
     const save = resolveSave({ extra: saveDice(caster, ability), modifier: caster.saves[ability], dc, mode: saveMode('normal', caster, ability) }, rollTag(rng, { by: caster.id }));
     events.push({
       type: 'save_resolved', actorId: r.id, targetId: caster.id, label: spec.name, ability, dc, mode: 'normal', reasons: [],

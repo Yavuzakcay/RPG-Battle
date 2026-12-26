@@ -6,6 +6,7 @@
  * Burada etkili yaratığın tur başı: geçici HP (Heroism), süregelen hasar ve ardından kurtarma zarı (Searing Smite;
  * başarıda biter), Command (turunu kaybeder; Grovel önce yere düşer).
  */
+import { hedefDcEk } from './etki211';
 import { auraDist } from './adjacency';
 import { adjacentFt, hexToFt } from '../rules/hexScale';
 import { damageProfile } from './common';
@@ -232,7 +233,9 @@ export function effectTurnEndEvents(state: BattleState, id: string, rng: Rng): B
       // Kuyruk A4 (Fear): kaynağı görürken tur sonu save'i yok.
       continue;
     } else if (e.repeatSave) {
-      const { ability, dc } = e.repeatSave;
+      const { ability } = e.repeatSave;
+      // METIN-DUZELT PR H (211 eşya verisi): büyünün yineleyen kurtarması hedefin şu anki durumuna bakar.
+      const dc = e.repeatSave.dc + (e.id.startsWith('spells:') ? hedefDcEk(current.combatants[e.sourceId], c) : 0);
       // Kuyruk A6: Protection from Evil and Good: korunulan türden kaynağın büyüsüne/korkusuna yeni save avantajlı.
       const pfeg = pfegRepeatAdv(current, c.id, e.sourceId, [...(e.grants ?? []), ...(e.charm ? ['Charmed'] : [])]);
       // Kuyruk K70 (sürüm 54): türü otomatik başaran (Flesh to Stone: Construct) tur sonu save'ini de geçer.

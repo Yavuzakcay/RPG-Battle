@@ -386,6 +386,12 @@ export function incomingOf(next: BattleState, events: BattleEvent[]): Incoming[]
       if (p) out.push({ kind: 'element', element: e.damageType, hexes: p, actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: e.rawDamage, hitIds: [e.targetId], label: e.label });
       // Görev YAKINDA-SIFIR (136+): isabetin farklı türlü ek hasarları da kendi elementiyle.
       if (p && yakindaOn(next)) for (const x of e.extra ?? []) if (x.type && x.type !== e.damageType) out.push({ kind: 'element', element: x.type, hexes: p, actorId: e.actorId, dc: next.combatants[e.actorId]?.spellSaveDc ?? 10, damage: x.raw, hitIds: [e.targetId], label: x.label });
+    } else if ((e.type === 'save_resolved' || e.type === 'effect_tick') && e.yuzeye && e.damageType && e.damageRolls.length) {
+      // Görev METIN-DUZELT PR H (211+; olayda `yuzeye`): eşya gücünün hasarı, isabet gibi değdiği altıgende element (yıldırım suda yayılır).
+      const p = pos(e.targetId);
+      const actorId = e.type === 'save_resolved' ? e.actorId : e.yuzeye as string;
+      const raw = e.type === 'save_resolved' ? e.rawDamage : e.damageRolls.reduce((n, x) => n + x, 0);
+      if (p) out.push({ kind: 'element', element: e.damageType, hexes: p, actorId, dc: next.combatants[actorId]?.spellSaveDc ?? 10, damage: raw, hitIds: [e.targetId], label: e.type === 'save_resolved' ? e.label : e.name });
     } else if ((e.type === 'save_resolved' || e.type === 'effect_tick') && e.zoneId && e.damageType && e.damageRolls.length) {
       // Mekanik matris B20 (sürüm 83+; olayda `zoneId`): alan tetiğinin hasarı (Wall of Fire, Blade Barrier, Incendiary Cloud,
       // Storm of Vengeance …) değdiği yaratığın altıgeninde hasar türünde element; tablonun bütün satırları (yalnız "geniş" değil).

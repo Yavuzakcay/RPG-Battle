@@ -970,6 +970,8 @@ export interface ReactionMechanic {
   /** Kuyruk 19: Ink Cloud: küp kenarı (ft) ve tetik (tur sonu yakında / hasar). */
   sizeFt?: number;
   on?: 'turnEnd' | 'damaged';
+  /** Görev METIN-DUZELT PR G (212): yalnız büyü saldırısında (`buyu`), `menzilFt` içindeki saldırana; AC tutmazsa hasar yarıya (`yariya`). */
+  buyu?: boolean; menzilFt?: number; yariya?: boolean;
   /** Yalnızca yakın dövüş (`melee`) ya da menzilli (`ranged`) saldırıda. */
   melee?: boolean;
   ranged?: boolean;
@@ -1055,7 +1057,7 @@ export interface ItemEffects {
 /** Görev YAKINDA-SIFIR Tur 5: `hikaye` / `savas-disi` savaş dışı anlatı (Serüven, Game Master), açıkça etiketli. */
 export type KatalogDurum = 'calisir' | 'kismi' | 'planli' | 'calismiyor' | 'hikaye' | 'savas-disi';
 export interface KatalogOzellik { ad: string; metin: string; durum: KatalogDurum; not?: string; oyuncuNotu?: string;
-  /** METIN-DUZELT PR F: gücün İngilizce adı ve metni (EN arayüzde; yoksa Türkçesi "yalnız Türkçe" notuyla görünür). */ en?: { ad: string; metin: string } }
+  /** METIN-DUZELT PR F, PR I: gücün İngilizce adı, metni ve (varsa) oyuncu notu (EN arayüzde). Her güçte zorunlu, test `src/dungeondex/gucEn.test.ts`; `data/katalog-en.json`'dan bağlanır. */ en?: { ad: string; metin: string; oyuncuNotu?: string } }
 /** Görev KATALOG-1: özgün katalog eşyasının PDF'ten gelen bilgileri (Dungeondex prospektüsü ve oluşturucu için; savaş etkisi `Item` alanlarında). */
 export interface KatalogEsya {
   /** Kaynak katalog ve sıra (`harita/belgeler/KATALOG-1-ENVANTER.md`): S1#1, S2#41, KY#3, ZK#5, GY#7, YT#9, TK#12, BOSS#… */
@@ -1084,6 +1086,8 @@ export interface KatalogEsya {
   bonus?: string;
   /** PDF "Ne işe yarar" paragrafı (birebir). */
   ozet?: string;
+  /** METIN-DUZELT PR I: tanıtım yazısının İngilizcesi (`data/katalog-en.json`'dan bağlanır). */
+  ozetEn?: string;
   ozellikler: KatalogOzellik[];
   riskler?: string;
   kimlerKullanamaz?: string;
@@ -1108,6 +1112,10 @@ export interface Item {
    * Relic). Karakterde yuvası `muhurYuva` (silah/zırh/tılsım; yoksa tılsım), etkisi `src/rules/sigilSlot.ts`.
    */
   muhur?: 'tas' | 'efsun';
+  /** Görev METIN-DUZELT PR G (212+): kalkan tek elli savaş silahı da sayılır (`battle/weapons.ts` `kalkanSilahlari`). */
+  kalkanSilah?: { zar: string; ek: number; tur: string };
+  /** Görev METIN-DUZELT PR H (211+): taşıyanın seçtiği `adet` türe direnç (karakterde `esyaDirenc`; `src/rules/esyaDirenc.ts`). */
+  direncSecimi?: { adet: number; turler: string[] };
   /** Tur 5 (136): mühür çerçevesi (Mounting of Power, Mystical Mounting): bir Mühür Taşına geçirilir (`muhurCerceve`), o taşın yuvasıyla çalışır. */
   cerceve?: true;
   /** Tur 5: aynı uyum grubundaki eşyalar tek uyum yuvası sayılır (Twins of Night and Day). */
@@ -1139,6 +1147,8 @@ export interface Item {
   s205?: { passive?: Record<string, unknown>; use?: { effect?: Record<string, unknown> } };
   /** Görev METIN-DUZELT PR F (209+; `esya205.ts` `kullanimAt`): `use` alanlarına eklenenler (208 ve altı okumaz). */
   s209?: { use?: Record<string, unknown> };
+  /** Görev METIN-DUZELT PR H (211+ savaş): sabit etkiye eklenen alanlar (`battle/esya205.ts` `pasifAt`). */
+  s211?: { passive?: Record<string, unknown> };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */

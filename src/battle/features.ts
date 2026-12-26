@@ -10,6 +10,7 @@
  * (bkz. DECISIONS.md).
  */
 import { direncsiz209, konsDc209 } from './etki209';
+import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki211';
 import { kaplamaOf, kaplamaSonrasi } from './kaplama209';
 import { silahTabani } from '../rules/silahKimlik';
 import { imzaSilahOfKey } from './imzaSilah';
@@ -39,7 +40,7 @@ import { swimsByTrait } from './flight';
 import { knowsWhere } from './sight';
 import { featuresOn, shiftGrant } from './shift';
 import { gap } from './body';
-import { adjacent3D, k73bOn, separated } from './adjacency';
+import { adjacent3D, gap64, k73bOn, separated } from './adjacency';
 import { matrisOn } from './matrisSurum';
 import { sightConditions } from './sight';
 import { attackDice, saveDice } from './effectDice';
@@ -336,11 +337,12 @@ export function weaponAttackEvents(
   if (saldiriSuzuldu({ targetId: target.id, mode, cover: cover136, autoMiss: !!reach.autoMiss, damageType: dmgType ?? '' }, !redirected && !opportunity)) return fail(SUZULDU);
   const targetAc = effectiveAc(state, target, actor) + cover136 + (option.ranged && k19i ? Math.max(0, ...(target.effects ?? []).map((e) => e.acRanged ?? 0)) : 0);
   const sealed = sealAutoHit(state, actor, target, turnKey(state));
+  const vurus212 = { spell: !!option.spell, ...(option.weaponId ? { weaponId: option.weaponId } : {}) };
   const rolled = resolveAttack(
     {
       attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
-      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target)],
+      extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.
       ...(option.minDie && !(option.unlessMounted && option.handBusy && binekOn(state)) ? { minDie: option.minDie } : {}),
       // Improved/Superior Critical (Görev F): silah ve silahsız saldırılarda.
@@ -362,7 +364,11 @@ export function weaponAttackEvents(
   const overcome = !!actor.k19Traits && !!actor.traits?.includes('overcome-defenses') && ['bludgeoning', 'piercing', 'slashing'].includes(dmgType ?? '');
   const tprofO = overcome ? { ...profileOf(target), resistances: profileOf(target).resistances.filter((x) => x !== dmgType) } : profileOf(target);
   // Görev METIN-DUZELT PR B (201+): saldıranın direnç delmesi (Kabuk Yaran, Vorpal Sword) silah saldırısında da; eskiden yalnız büyü, alan ve canavar yolunda okunuyordu.
-  const tprof0 = metinDuzelt2On(state) ? pierced(tprofO, actor, (id) => delmeGecerli(actor, id, option)) : tprofO;
+  const tprofD = metinDuzelt2On(state) ? pierced(tprofO, actor, (id) => delmeGecerli(actor, id, option)) : tprofO;
+  // METIN-DUZELT PR H (211 eşya verisi, Zayıf Nokta Aurası): taşıyanın yanındaki düşmana delici silah isabeti direnci yok sayar, hedef başına turda bir ek zar.
+  const zayif = result.hit && !option.spell && option.weaponId && option.weaponId !== 'unarmed-strike'
+    ? zayifNoktaOf(state, actor, target, dmgType, (a, b) => (a.pos && b.pos ? hexToFt(gap64(state, a, b), state) : Infinity)) : null;
+  const tprof0 = zayif ? direncsiz209(tprofD, zayif.tur) : tprofD;
   // Kuyruk 19 (SRD Underwater Combat): tamamen su altındaki yaratık Fire hasarına dirençli.
   const tprof1 = k19i && isUnderwater(state, target) && !tprof0.resistances.includes('fire') ? { ...tprof0, resistances: [...tprof0.resistances, 'fire'] } : tprof0;
   // Görev P7: büyüsüz saldırıya direnç (büyülü vuruş aşar).
@@ -401,6 +407,19 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: 'Overwhelming Strike', rolls: [], raw: actor.boonScore, applied: adj.amount, type: dmgType ?? '', note: adj.note }] };
   }
   // Kuyruk 19 (SRD Basic Poison, sihirli silah eşyaları): sürülmüş zehir (ilk hasarla biter) ve eşyanın isabet eki.
+  const zayifZar = zayif && target.traitTurns?.[ZAYIF] !== turnKey(state) ? zayif : null;
+  if (zayifZar) {
+    const zr = rollDice(zayifZar.zar, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
+    const za = adjustDamage(zr.total, zayifZar.tur, tprof);
+    bonus = { ...bonus, extras: [...bonus.extras, { label: zayifZar.ad, rolls: zr.rolls, raw: zr.total, applied: za.amount, type: zayifZar.tur, note: za.note }] };
+  }
+  // Görev METIN-DUZELT PR G (212): kritiğe çevrilen vuruşun ek zarı (Son Hüküm): iki kat atılmaz, direnç işlemez.
+  const cevrilen = result.hit ? result.extra?.find((x) => x.kritikEk) : undefined;
+  if (cevrilen?.kritikEk) {
+    const kr = rollDice(cevrilen.kritikEk.zar, rollTag(rng, { kind: 'damage', by: actor.id }));
+    const ka = adjustDamage(kr.total, cevrilen.kritikEk.tur, direncsiz209(tprof, cevrilen.kritikEk.tur));
+    bonus = { ...bonus, extras: [...bonus.extras, { label: cevrilen.label, rolls: kr.rolls, raw: kr.total, applied: ka.amount, type: cevrilen.kritikEk.tur, note: ka.note }] };
+  }
   const coat = result.hit && !option.spell ? kaplamaOf(actor, option) : undefined;
   if (coat?.coated && !coat.coated.zehir) {
     const cd = rollDice(coat.coated.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
@@ -478,6 +497,7 @@ export function weaponAttackEvents(
   };
   const before = [...marks.used, ...(hr?.events ?? []), ...(giant && hit ? giant.before : []), attackEvent, ...(dez && !hit ? dez.kacinca : []), ...bumerangThrowEvents(state, actor, base),
   ];
+  if (zayifZar && hit) before.push({ type: 'trait_turn', actorId: target.id, trait: ZAYIF, key: turnKey(state) });
   if (coat && hit) before.push(...kaplamaSonrasi(applyEvents(state, before), actor, target.id, option, coat, rng));
   if (giant && hit) before.push(...giant.after(applyEvents(state, before)));
   // Kuyruk K48: Karadul vuruş sonrası (zehir, Stunned, Son Öpücük kullanımı) ve büyüleyenin tarafı saldırınca bakışın bitmesi.
@@ -684,7 +704,8 @@ export function auraSave(state: BattleState, caster: Combatant, victim: Combatan
   const env = getEnvironment(state.environmentId);
   const reasons = environmentSources(env, `${caster.casterTag} ${spell.name} ${spell.text}`.toLowerCase());
   const mode = invertMode(combineModes(reasons));
-  const save = resolveSave({ extra: saveDice(victim, ability), modifier: victim.saves[ability], dc: caster.spellSaveDc ?? 0, mode: saveMode(mode, victim, ability) }, rollTag(rng, { by: victim.id }));
+  const dc = (caster.spellSaveDc ?? 0) + hedefDcEk(caster, victim);
+  const save = resolveSave({ extra: saveDice(victim, ability), modifier: victim.saves[ability], dc, mode: saveMode(mode, victim, ability) }, rollTag(rng, { by: victim.id }));
   const base = /^(\d+)d(\d+)$/.exec(m.damage ?? '3d8');
   const count = Number(base?.[1] ?? 3) + upcastDiceCount(m, conc.slotLevel - spell.level);
   const dmg = rollDice(`${count}d${base?.[2] ?? 8}`, rollTag(rng, { kind: 'damage', by: caster.id }));
@@ -692,7 +713,7 @@ export function auraSave(state: BattleState, caster: Combatant, victim: Combatan
   const adj = amount > 0 ? adjustDamage(amount, m.damageType, profileOf(victim)) : { amount: 0, note: null };
   const fx = damageEffects(victim, adj.amount, m.damageType ?? '', false, rng);
   return {
-    type: 'save_resolved', actorId: caster.id, targetId: victim.id, label: spell.name, ability, dc: caster.spellSaveDc ?? 0,
+    type: 'save_resolved', actorId: caster.id, targetId: victim.id, label: spell.name, ability, dc,
     mode, reasons: reasons.map((r) => r.reason), d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null,
     total: save.total, success: save.success, damageRolls: dmg.rolls, rawDamage: dmg.total, appliedDamage: adj.amount,
     damageType: m.damageType ?? '', damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects,

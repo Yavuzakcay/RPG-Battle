@@ -171,6 +171,23 @@ export function unarmedStrikeOption(sheet: CharacterSheet): AttackOption | null 
   };
 }
 
+/**
+ * Görev METIN-DUZELT PR G (212+): silah sayılan kalkan (`Item.kalkanSilah`; Delici Şövalye Kalkanı): tek elli savaş silahı, STR ya da DEX
+ * (yüksek olan), hasara sabit ek. Kalkan tutuluyor ve eşya etkinken. Taban silahı olmadığından ustalık ve eşya bağı yok.
+ */
+export function kalkanSilahlari(sheet: CharacterSheet, etkin: readonly string[]): AttackOption[] {
+  if (!sheet.shield) return [];
+  return items.filter((i) => i.kalkanSilah && etkin.includes(i.name)).map((i) => {
+    const k = i.kalkanSilah as NonNullable<typeof i.kalkanSilah>;
+    const d = deriveStats(sheet);
+    const mod = Math.max(d.modifiers.str, d.modifiers.dex);
+    const proficient = sheetWeaponProficient(sheet, { id: 'shield', name: i.name, category: 'martial', ranged: false } as Weapon);
+    return { label: i.name, attackBonus: mod + (proficient ? d.proficiency : 0), damage: withBonus(k.zar, mod + k.ek), damageType: k.tur, ranged: false, spell: false, reachFt: 5,
+      tag: `${getRace(sheet.raceId).name} ${getClass(sheet.classId).name} shield ${k.tur}`.toLowerCase(), weaponId: silahKimligi('shield', i.id), abilityMod: mod,
+      ability: d.modifiers.str >= d.modifiers.dex ? 'str' as const : 'dex' as const };
+  });
+}
+
 /** Martial Arts'ın bonus eylemle Unarmed Strike'ı var mı. */
 export const hasBonusUnarmed = (sheet: CharacterSheet): boolean => martialArtsDie(sheet)?.bonusStrike === true;
 

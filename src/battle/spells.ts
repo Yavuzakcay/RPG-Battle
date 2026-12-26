@@ -1,5 +1,6 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
 import { alanHasar209 } from './etki209';
+import { durumluDcEk, hedefDcEk } from './etki211';
 import { konsantreEngeli } from './yaratik201';
 import { esyaBuyuIsabeti, esyaBuyuKipi, esyaBuyuSonrasi } from './esyaSaldiri201';
 import { dirilisYeri } from './dirilis';
@@ -374,6 +375,8 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
   for (const { c, lof } of reached) {
     const t = current.combatants[c.id];
     if (!t) continue;
+    // METIN-DUZELT PR H (211 eşya verisi): hedefin durumuna bağlı DC eki (Filakteri Sarkacı).
+    const dc = (actor.spellSaveDc ?? 0) + hedefDcEk(actor, t);
     const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
     const dexCover = ability === 'dex' ? lof.cover : 0;
     // Görev SORCERER: Heightened Spell: alandaki ilk düşmanın save'i dezavantajlı.
@@ -385,7 +388,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     // Görev MORA-GUC-BAGLA B3 (119+): yalnız hasarlı büyüde (durum/süren etki/itme/alan yok) bütün türlere bağışık hedef LR harcamaz.
     const noStake = yz119On(state) && pureDamageSpell(m) && immuneToAll(profileIn(state, t, true, actor), [damageType, ...(second ? [second.type] : [])], !!m.damage || !!split);
     const save = sleepOrSee ? { d20: null, total: null, success: true } as ReturnType<typeof resolveSave>
-      : resolveSave({ extra: withoutLr(saveDice(t, ability), noStake), modifier: t.saves[ability] + dexCover, dc: actor.spellSaveDc ?? 0, mode: height ? 'disadvantage' : saveMode(mode, t, ability, actor, { damage: damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
+      : resolveSave({ extra: withoutLr(saveDice(t, ability), noStake), modifier: t.saves[ability] + dexCover, dc, mode: height ? 'disadvantage' : saveMode(mode, t, ability, actor, { damage: damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
     const amount = saveDamage(t, ability, save.success, damage.total, !!m.halfOnSave || potentCantrip(actor, spell));
     // Görev B94 (sürüm 94+, Superior Hunter's Defense "when you take damage"): büyü alan hasarında da tepkiyle o türe direnç.
     const shd = b94On(state) && amount > 0 ? hunterDefenseEvents(current, t, actor.id, damageType) : [];
@@ -403,7 +406,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     const added = !save.success && !fe?.grants ? (m.conditions ?? []).filter((x) => !t.conditions.includes(x)) : [];
     const ev: BattleEvent = {
       type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spell.name,
-      ability, dc: actor.spellSaveDc ?? 0, mode, reasons: reasons.map((r) => r.reason),
+      ability, dc, mode, reasons: reasons.map((r) => r.reason),
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: damage.rolls, rawDamage: damage.total, appliedDamage: adjusted.amount + adjusted2.amount, damageType: damageType ?? '',
       damageNote: adjusted.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: added,
@@ -413,7 +416,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     };
     events.push(ev);
     current = applyEvents(current, [ev]);
-    const timed = spellTimerEvents(current, spell.name, t.id, added, ability, actor.spellSaveDc ?? 0);
+    const timed = spellTimerEvents(current, spell.name, t.id, added, ability, (actor.spellSaveDc ?? 0) + durumluDcEk(actor, t, added));
     events.push(...timed);
     current = applyEvents(current, timed);
     if (fe && !save.success && fx.hpAfter > 0) {
@@ -705,7 +708,7 @@ function executeCastAt(state: BattleState, actor00: Combatant, cmd: CastCommand,
   // Görev P6: ek paket büyü dönüşümü (menzil eki, hasar türü).
   if (actor0.paket) spell0 = paketSpellTransform(actor0, spell0);
   // Görev SORCERER: Metamagic ve Innate Sorcery bu yapım için büyüyü ve büyücüyü dönüştürür; puan olayı başta.
-  const mm = castWithMetamagic(state, actor0, spell0, cmd.metamagic, cmd.transmute);
+  const mm = castWithMetamagic(state, actor0, spell0, cmd.metamagic, cmd.transmute, cmd.choice);
   if ('ok' in mm) return mm;
   if (mm.events.length) {
     const s1 = applyEvents(state, mm.events);
@@ -1109,8 +1112,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     // Three-Quarters Cover for this save." 82 ve altı: siper eklenir (aynen).
     const dexCover = ability === 'dex' && !m.ignoresCover ? cover : 0;
     // Kuyruk K70 (sürüm 54): türü save'i otomatik başaran (Flesh to Stone: Construct).
+    const dc = (actor.spellSaveDc ?? 0) + hedefDcEk(actor, target);
     const typeOk = autoSucceedsType(m.autoSuccessTypes, target);
-    const save = resolveSave({ ...((m.illusion && truesightSees(state, target, actor)) || typeOk ? { autoSuccess: true } : {}), extra: saveDice(target, ability), modifier: target.saves[ability] + dexCover, dc: actor.spellSaveDc ?? 0,
+    const save = resolveSave({ ...((m.illusion && truesightSees(state, target, actor)) || typeOk ? { autoSuccess: true } : {}), extra: saveDice(target, ability), modifier: target.saves[ability] + dexCover, dc,
       mode: saveMode(mode, target, ability, actor, { damage: m.damageType, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? [])] }), autoFail, against: [...(m.conditions ?? []), ...(m.failEffect?.grants ?? []), 'spell'] }, rollTag(rng, { by: target.id }));
     let raw = 0;
     let rolls: number[] = [];
@@ -1132,14 +1136,14 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
     const added = !save.success ? (m.conditions ?? []).filter((c) => !target.conditions.includes(c)) : [];
     events.push({
       type: 'save_resolved', actorId: actor.id, targetId: target.id, label: spell.name,
-      ability, dc: actor.spellSaveDc ?? 0, mode, reasons: reasons.map((r) => r.reason),
+      ability, dc, mode, reasons: reasons.map((r) => r.reason),
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
       damageRolls: rolls, rawDamage: raw, appliedDamage: adjusted.amount, damageType: m.damageType ?? '',
       damageNote: adjusted.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: added,
       ...(dexCover === 2 || dexCover === 5 ? { cover: dexCover } : {}),
       ...(save.extra ? { bonusDice: save.extra } : {}),
     });
-    events.push(...spellTimerEvents(state, spell.name, target.id, added, ability, actor.spellSaveDc ?? 0));
+    events.push(...spellTimerEvents(state, spell.name, target.id, added, ability, (actor.spellSaveDc ?? 0) + durumluDcEk(actor, target, added)));
     // A1: save'i başaran bu büyüyle yeniden hedeflenemez (Eyebite; işaret konsantrasyonla biter).
     if (save.success && m.repeat?.noRetarget && spell.concentration) {
       events.push({ type: 'effect_added', targetId: target.id, effect: { id: `${spell.srd}:resisted`, name: spell.name, sourceId: actor.id, concentration: spell.name, resisted: spell.srd } });
@@ -1239,7 +1243,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT)], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + cover, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
       if (saldiriSuzuldu({ targetId: t.id, mode, cover: cover === 2 || cover === 5 ? cover : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
@@ -1286,7 +1290,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       if (esyaEk?.extras.length) bonus = { ...bonus, extras: [...bonus.extras, ...esyaEk.extras] };
       const ac = effectiveAc(current, t) + cover;
       // Hedefin isabet tepkisi (Shield, Parry, Uncanny Dodge; Görev R1).
-      const hr = res.hit ? hitReactions(current, {
+      const hr = res.hit ? hitReactions(current, { spell: true,
         attacker: actor, target: dT, label: spell.name, total: res.total, ac, critical: res.critical, melee: !rangedSpell, ranged: rangedSpell,
         damage: adj.amount + bonus.extras.reduce((n, x) => n + x.applied, 0), damageType: m.damageType ?? '',
       }, rng) : null;
@@ -1308,7 +1312,9 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const total = hit ? hr?.damage ?? 0 : miss?.amount ?? 0;
       if (hr?.events.length) { events.push(...hr.events); current = applyEvents(current, hr.events); }
       if (miss?.events.length) { events.push(...miss.events); current = applyEvents(current, miss.events); }
-      const fx = damageEffects(dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
+      // METIN-DUZELT PR G (212 verisi, Ayna Yansıtması): isabette kullanılan tepki hasarda bir kez daha sorulmaz.
+      const ayna = !!hr?.events.length && !!dT.reactions?.some((q) => q.buyu);
+      const fx = damageEffects(ayna ? { ...dT, economy: { ...dT.economy, reaction: true } } : dT, total, m.damageType ?? '', hit && res.critical, rng, t.sakatlikOn && hit ? dominantType([{ amount: adj.amount, type: m.damageType }, ...bonus.extras.map((x) => ({ amount: x.applied, type: x.type }))]) : undefined, miss ? tekParca(miss.raw, miss.amount, m.damageType) : vurusParcalari(raw, adj.amount, m.damageType, bonus.extras));
       ev = {
         type: 'attack_resolved', actorId: actor.id, targetId: t.id, label: spell.name, mode,
         reasons: sources.map((s) => s.reason), d20: res.d20.rolls, natural: res.d20.kept, total: res.total,
@@ -1470,7 +1476,7 @@ function afterHitEvents(state: BattleState, actor: Combatant, targetId: string, 
   if (a && t && t.hp > 0) {
     let applies = true;
     if (a.save) {
-      const dc = actor.spellSaveDc ?? 10;
+      const dc = (actor.spellSaveDc ?? 10) + hedefDcEk(actor, t);
       const save = resolveSave({ extra: saveDice(t, a.save), modifier: t.saves[a.save], dc, mode: saveMode('normal', t, a.save) }, rollTag(rng, { by: t.id }));
       events.push({ type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spell.name, ability: a.save, dc, mode: 'normal', reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -1986,10 +1992,10 @@ function executeCalm(state: BattleState, actor: Combatant, cmd: CastCommand, spe
   const events: BattleEvent[] = [...slot.events, ...concentrationEvent(state, actor, spell, slot.slotLevel),
     { type: 'spell_cast', actorId: actor.id, targetId: null, label: spell.name, slotLevel: slot.slotLevel, note: pick.reached.map((x) => x.c.name).join(', ') }];
   let current = applyEvents(state, events);
-  const dc = actor.spellSaveDc ?? 10;
   const ability = spell.mechanics.save ?? 'cha';
   for (const { c } of pick.reached) {
     const t = current.combatants[c.id] as Combatant;
+    const dc = (actor.spellSaveDc ?? 10) + hedefDcEk(actor, t);
     if ((t.creatureType ?? 'humanoid') !== 'humanoid' || t.hp <= 0) continue;
     const evs: BattleEvent[] = [];
     // Kuyruk A6 (sürüm 35, `calmSaveAll`): dostlar da CHA save yapar (SRD'de isteyerek başarısız olma yok); başarısızsa
@@ -2057,7 +2063,7 @@ function executeSmite(state: BattleState, actor: Combatant, cmd: CastCommand, sp
     const bigSizes: string[] = matrisOn(state) ? ['L', 'H', 'G'] : ['Large', 'Huge', 'Gargantuan'];
     const big = ss.largeAdvantage && bigSizes.includes(hit.size) ? 'advantage' : 'normal';
     const autoFail = (ss.ability === 'str' || ss.ability === 'dex') && autoFailsStrDexSave(hit.conditions);
-    const dc = actor.spellSaveDc ?? 10;
+    const dc = (actor.spellSaveDc ?? 10) + hedefDcEk(actor, hit);
     const save = resolveSave({ extra: saveDice(hit, ss.ability), modifier: hit.saves[ss.ability], dc, mode: saveMode(big, hit, ss.ability), autoFail }, rollTag(rng, { by: hit.id }));
     events.push({ type: 'save_resolved', actorId: actor.id, targetId: hit.id, label: spell.name, ability: ss.ability, dc, mode: big, reasons: big === 'advantage' ? [hit.size] : [],
       d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
@@ -2276,10 +2282,11 @@ function executeEffect(state: BattleState, actor: Combatant, cmd: CastCommand, s
     const hostile = spec.side === 'enemy' || (spec.side === 'any' && t.side !== actor.side);
     if (hostile && ability) {
       const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(t.conditions);
+      const dcT = dc + hedefDcEk(actor, t);
       const base0 = spec.saveAdvantage ? 'advantage' : 'normal';
-      const save = resolveSave({ ...(m.illusion && truesightSees(state, t, actor) ? { autoSuccess: true } : {}), extra: saveDice(t, ability), modifier: t.saves[ability], dc, mode: saveMode(base0, t, ability, actor, m.illusion ? { kind: 'illusion' } : undefined), autoFail, against: [...(spec.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
+      const save = resolveSave({ ...(m.illusion && truesightSees(state, t, actor) ? { autoSuccess: true } : {}), extra: saveDice(t, ability), modifier: t.saves[ability], dc: dcT, mode: saveMode(base0, t, ability, actor, m.illusion ? { kind: 'illusion' } : undefined), autoFail, against: [...(spec.grants ?? []), 'spell'] }, rollTag(rng, { by: t.id }));
       const ev: BattleEvent = {
-        type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spell.name, ability, dc, mode: base0, reasons: [],
+        type: 'save_resolved', actorId: actor.id, targetId: t.id, label: spell.name, ability, dc: dcT, mode: base0, reasons: [],
         d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
         damageRolls: [], rawDamage: 0, appliedDamage: 0, damageType: '', damageNote: null, targetHpAfter: t.hp, effects: [], conditionsAdded: [],
         ...(save.extra ? { bonusDice: save.extra } : {}),
@@ -2512,9 +2519,10 @@ export function executeDispelEvil(state: BattleState, actor: Combatant, targetId
       ...timed.map((x): BattleEvent => ({ type: 'condition_changed', targetId: t.id, condition: x.condition, present: false, reason: sp.name })), end]);
   }
   if (!types.includes(t.creatureType ?? '')) return fail(`${sp.name}: Dismissal yalnızca ${types.join(', ')}.`);
-  const r = resolveSave({ extra: saveDice(t, 'cha'), modifier: t.saves.cha, dc: actor.spellSaveDc ?? 10, mode: saveMode('normal', t, 'cha') }, rollTag(rng, { by: t.id }));
+  const dc = (actor.spellSaveDc ?? 10) + hedefDcEk(actor, t);
+  const r = resolveSave({ extra: saveDice(t, 'cha'), modifier: t.saves.cha, dc, mode: saveMode('normal', t, 'cha') }, rollTag(rng, { by: t.id }));
   return finish(state, [{ type: 'spell_cast', actorId: actor.id, targetId: t.id, label: `${sp.name}: Dismissal`, slotLevel: null, note: t.name },
-    { type: 'map_note', text: `${t.name}: CHA save ${r.total}/${actor.spellSaveDc ?? 10} — ${r.success ? 'direndi' : 'kendi düzlemine gönderildi'}` },
+    { type: 'map_note', text: `${t.name}: CHA save ${r.total}/${dc} — ${r.success ? 'direndi' : 'kendi düzlemine gönderildi'}` },
     ...(r.success ? [] : [{ type: 'exiled', targetId: t.id, label: sp.name } as BattleEvent]),
     // Kuyruk K64b: sürgün edilen ele geçirenin bedeni serbest kalır (ele geçiren belirmez).
     ...(!r.success && viaBody && bodyAt ? possessionEndEvents(applyEvents(state, [{ type: 'exiled', targetId: t.id, label: sp.name }]), state.combatants[viaBody.possessing ?? ''] as Combatant, 'dispel', sp.name) : []), end]);

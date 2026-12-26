@@ -4,6 +4,7 @@
  * Saf; zar `rng` ile.
  */
 import type { Etki209 } from '../etki209';
+import type { Etki211 } from '../etki211';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
 import { levelIn } from '../classLevel';
 import { gap64 } from '../adjacency';
@@ -227,7 +228,9 @@ export function dugmeNeeds(d: Dugme): { target: 'ally' | 'enemy' | 'any' | null;
     const h = val<string>(p, 'hedef');
     const want = h === 'dusman' || h === 'vurulan' ? 'enemy' : h === 'dost' || h === 'dostVeyaKendi' ? 'ally' : null;
     if (want) target = target && target !== want ? 'any' : want;
-    if (h === 'alan' || p.tur === 'isinlan' || p.tur === 'yuzeyOlustur' || (p.tur === 'alanKurtulma' && p.sekil !== 'yayilim')) hex = true;
+    // METIN-DUZELT PR G (212): koşu yönü, sıçrama varışı; başkasını ışınlama (herhangi bir yaratık + varış).
+    if (p.tur === 'isinlan' && p.baskasi === true) target = 'any';
+    if (h === 'alan' || p.tur === 'isinlan' || p.tur === 'hucum' || p.tur === 'sicrayisSaldirisi' || p.tur === 'yuzeyOlustur' || (p.tur === 'alanKurtulma' && p.sekil !== 'yayilim')) hex = true;
   }
   return { target, hex };
 }
@@ -299,7 +302,9 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
       ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
     // METIN-DUZELT PR F (209 verisi): alan büyülerine hedef başına hasar (DC ve saldırı eki savaşçı kurulurken).
-    case 'buyuGucu': return typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
+    // METIN-DUZELT PR H (211 verisi): hedefin durumuna ya da büyünün hasar türüne bağlı DC eki.
+    case 'buyuGucu': return p.durumDc || p.turDc ? { e211: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
+      : typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
     case 'beceriBonusu': {
@@ -368,6 +373,10 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   if (p.cilginlik === true) out.berserk136 = true;
   // KANCA-122 (122+ verisi): bir sonraki turunun başına kadar tepki yok.
   if (p.tepkiYok === true) { out.noReactions = true; out.untilOwnTurnStart = true; }
+  // METIN-DUZELT PR H (211 verisi): büyü DC'si ve büyü saldırısı cezası, ateşle patlayan işaret, çevresindeki düşmanın zayıf noktası.
+  const e211: Etki211 = { ...(typeof p.buyuDc === 'number' ? { buyuDc: p.buyuDc } : {}), ...(typeof p.buyuSaldiri === 'number' ? { buyuSaldiri: p.buyuSaldiri } : {}),
+    ...(p.atesPatlar ? { atesPatlar: p.atesPatlar as Etki211['atesPatlar'] } : {}), ...(p.zayifNokta ? { zayifNokta: p.zayifNokta as Etki211['zayifNokta'] } : {}) };
+  if (Object.keys(e211).length) out.e211 = e211;
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
     out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };
@@ -411,7 +420,7 @@ export function reactionOf(p: Ilkel, c: Combatant, key: string, i: number, name:
   const base = { id: usedKey(key, i), name, ...(k ? { resource: k.id } : {}),
     ...(val<string>(p, 'saldiri') === 'yakin' ? { melee: true } : val<string>(p, 'saldiri') === 'menzilli' ? { ranged: true } : {}) };
   if (olay === 'banaIsabet') {
-    if (etki === 'acBonusu') return { ...base, kind: 'parry', acBonus: flatNum(p.miktar, c) } as ReactionSpec;
+    if (etki === 'acBonusu') return { ...base, kind: 'parry', acBonus: flatNum(p.miktar, c), ...(p.buyuyeKarsi === true ? { buyu: true } : {}), ...(typeof p.menzilFt === 'number' ? { menzilFt: p.menzilFt } : {}), ...(p.yariyaDa === true ? { yariya: true } : {}) } as ReactionSpec;
     if (etki === 'hasarAzalt') return { ...base, kind: 'reduce', dice: formul(p.miktar, c), ...(p.turler ? { types: p.turler as string[] } : {}) } as ReactionSpec;
     if (etki === 'yariya') return { ...base, kind: 'halve' } as ReactionSpec;
     if (etki === 'direnc') return { ...base, kind: 'resist' } as ReactionSpec;
@@ -439,6 +448,12 @@ function thrownOptions(c: Combatant, p: Ilkel, already: Combatant['weaponOptions
     const { reachFt: _r, twoHands: _t, minDie: _m, martialArts: _ma, ...rest } = base;
     return [{ ...rest, label: `${base.label} (fırlatma, döner)`, ranged: true, range: [normal, long] as [number, number], returns: true }];
   });
+}
+
+/** METIN-DUZELT PR G (212 verisi, Son Hüküm): yükü bitmiş `kritikYap.kirar` silahı kırıktır, saldırı seçeneği yok. */
+function kirikSilahsiz(c: Combatant): Combatant {
+  const kirik = (c.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller.filter((p) => p.tur === 'kritikYap' && p.kirar === true && !!f.silah && !canPay(c, p)).map(() => f.silah as string));
+  return kirik.length ? { ...c, weaponOptions: c.weaponOptions.filter((o) => !kirik.includes(o.weaponId ?? '')) } : c;
 }
 
 /**
@@ -521,6 +536,8 @@ export function withPaket(state: BattleState): BattleState {
     };
   }
   if (!changed) return state;
+  // METIN-DUZELT PR G (212 verisi): önceki savaşta kırılan silah.
+  for (const id of Object.keys(combatants)) combatants[id] = kirikSilahsiz(combatants[id] as Combatant);
   // Kuyruk P12 (sürüm 43+): büyü kitabı (`buyuDegisimi.kitapCikis`): sahibinin taşıdığı nesne (bırakılıp alınabilir).
   const books = p12On(state) && state.map ? Object.values(combatants).filter((c) => c.paket && hasBook(c) && !(state.map?.objects ?? []).some((o) => o.id === BOOK(c.id))) : [];
   const map = books.length && state.map ? { ...state.map, objects: [...(state.map.objects ?? []),

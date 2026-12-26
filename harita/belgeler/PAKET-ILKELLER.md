@@ -6,7 +6,7 @@ Bu belge `src/content/ilkelSema.ts` tablosundan üretilir (`npx vite-node script
 
 Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilkeller": [{ "tur": "ekHasar", ... }, ...]`. Eski alanlar (`effect`: stat, trait, reaction, effect) aynen çalışır; ikisi birlikte de yazılabilir. Paket düzeyinde `yaratiklar` dizisi `cagir` ilkelinin çağırdığı yaratıkları tanımlar.
 
-İlkeller (71; P6: zarMuhru, engeldenGec eklendi):
+İlkeller (76; P6: zarMuhru, engeldenGec eklendi):
 
 | İlkel | Ne yapar | Tetikler | Mevcut sistem |
 |---|---|---|---|
@@ -16,13 +16,18 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `tepki` | Tepkiyle çalışan koruma ya da karşılık. | `tepki` | P10: hedefAlindi hedef alınma kancasında (`registerTargeted`, zardan önce; avantajSifirla = hedefe bu komutluk `attackedAdv` + `attackedDis`), dusmanYaklasti yürüyüş adımı kancasında (`registerAfterStep`), buyuBasardi komut sonunda. P9: firsatSaldirisi/kurtulmaAttirildi komut sonu kancası (fırsat saldırısı `attack_resolved.opportunity`, `save_resolved.actorId`), isaretliVurdu/komsuHedefVuruldu saldırı sonrası kancası (`registerAfterAttack`), dusmanBuyuAtiyor büyü kancası (`registerCastHook`, Counterspell ile aynı an); hizSifir süren etki `speedZero` + `untilOwnTurnEnd` (yürüyüş fırsat saldırısından sonra durur, sürüm 38), hareketEt ışınlanma girişiyle yarı hız (`teleportEvent`; yol bulmaz, kısmi). Tepki sistemi (`reactions.ts`): banaIsabet → `ReactionSpec` (parry/reduce/halve/resist), hasarAldim+karsiVurus → retaliate; dostaIsabet etkileri ve iskalat/yonlendir/kritikIptal isabet tepki kancasında (`registerAllyHit`, hasar değiştirebilir); zorlaSonuc ikinci şans girişinde (`effectDice.ts` `secondChances`, `ExtraDie.reroll` success/forceFail). Karar `askReaction` (oyuncuya sorulur). |
 | `gecicCan` | Geçici can. | `eylem`, `bonus`, `serbest`, `savasBasi`, `turBasi`, `oldurunce`, `isabet`, `hasarAlinca`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu`, `buyuYuvasi` | `temp_hp` olayı (fazlası birikmez; yükseği kalır). |
 | `iyilestirme` | İyileştirme (ve isteğe bağlı durum kaldırma). | `eylem`, `bonus`, `serbest`, `turBasi`, `oldurunce`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | `healed` / `condition_ended` olayları (en çok HP aşılmaz; ölüyü kaldırmaz). |
-| `hasar` | Doğrudan hasar (kurtulmalı ya da kurtulmasız). | `eylem`, `bonus`, `serbest`, `turBasi`, `oldurunce`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | `save_resolved` olayı (imza eylemleriyle aynı yol: `resolveSave`, `saveDamage` Evasion, `adjustDamage`, `damageEffects`). |
+| `hasar` | Doğrudan hasar (kurtulmalı ya da kurtulmasız). | `eylem`, `bonus`, `serbest`, `turBasi`, `oldurunce`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu`, `temas` | `save_resolved` olayı (imza eylemleriyle aynı yol: `resolveSave`, `saveDamage` Evasion, `adjustDamage`, `damageEffects`). |
 | `durumUygula` | Durum uygular (kurtulmalı, süreli, tekrar kurtulmalı). | `eylem`, `bonus`, `isabet`, `oldurunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | Süren etki `grants` + `repeatSave` (`effects.ts`), Cesaret `resistImmunityEvent` (`auraCore.ts`). |
 | `isaret` | Hedefi işaretler; işaretliye avantaj ve diğer ilkellerin `isaretli:<id>` koşulu. | `bonus`, `eylem`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu`, `isaretliOlunce` | Hedefte süren etki (`attackedAdvBy` işaretleyene, `attackedAdv` herkese; `wardSources`). |
 | `cagir` | Paketin `yaratiklar` tanımından yaratık çağırır. | `eylem`, `bonus`, `savasBasi`, `sifirCan`, `oldurunce` | R3 çağırma (`summons.ts`): `summoned` olayı (yaratık olayın içinde, replay aynı), `summonCleanup` (0 HP, süre, sahip ölümü). |
 | `boyut` | Büyüme: L asıl boyuttan bir, H iki kademe (190+ gerçek boyut); ek hasar zarı, erişim. | `bonus`, `eylem`, `pasif` | 190+: süren etki `size` + kademe `k109.sizeStep` (`boyut.ts` `boyutluEtki`): yer darsa sığan kademe, toplam en çok +2, aynı alt sınıfın kademeleri toplanmaz; yalnız büyüten düğme yer yoksa kullanılamaz. Pasif tetikte yalnız etiket. 189 ve altı: `size` etiketi. `hitDie`, `reachPlus` aynen. |
 | `ucus` | Uçuş hızı. Kuyruk U1a (sürüm 61+) kademeleri: kalıcı (pasif), kısa süreli (bonus + `sureDakika` + `kullanim`), süzülme (`azamiIrtifaFt: 5` + `yeredegmez`), zorunlu inişli (`zorunluInis`); seviye eşiğinde parametre değişimi (`seviyeEsigi` + `esikSonrasi`). Sürüm 60 ve altında yalnız `hizFt` ve `sure`. | `pasif`, `bonus`, `eylem`, `savasBasi` | Süren etki `fly` (`flight.ts` `flySpeed`, `isAirborne`); U1a: `flightPrim.ts` `ucusAt`/`ucusBody` (etkide `flyCapFt`, `hover`, `pkGlide`), sınır `altitude.ts` `altitudeCapFt`, süzülme `flight.ts` `hovers`/`groundBound`, zorunlu iniş tur kancaları `glideTurnStartEvents`/`glideTurnEndEvents`, kullanım `content/paket.ts` örtük kaynak. |
-| `isinlan` | Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen. | `bonus`, `eylem`, `serbest`, `hasarAlinca` | K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`). |
+| `isinlan` | Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen. | `bonus`, `eylem`, `serbest`, `hasarAlinca`, `isabet` | K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`). |
+| `hucum` | 212: düz hatta `mesafeFt` koşu; yoldaki ilk düşman (en çok `boyutSiniri`) kurtulamazsa öne katılıp son altıgene sürüklenir, `hasarlar`ı alır; geçilen altıgenler yüzey olur. | `eylem`, `bonus` | `paket/p212.ts` `hucumEvents` (`executeMove` serbest hareketle, `forcedMove`, `surfaceEvent`). Sürüm 212+. |
+| `sicrayisSaldirisi` | 212: fırsat saldırısı tetiklemeden boş altıgene sıçrar, yolunun `menzilFt` yakınındaki düşmanlara toplam `enCok` silah saldırısı yapar. | `eylem`, `bonus` | `paket/p212.ts` `sicrayisEvents` (`teleportEvent`, `strikeApi`). Sürüm 212+. |
+| `kritikYap` | 212: tutan ve kritik olmayan saldırın yük harcayarak kritiğe döner (sahibine sorulur). | `pasif` | Saldırı zarının eki (`reactionHooks.ts` `hedefEkZarlari`, `rules/attack.ts` `kritik`); kırılan silah reducer ve `core.ts` `kirikSilahsiz`. Sürüm 212+. |
+| `ilkDarbe` | 212: silah sayılan kalkanınla (`kalkan` eşya kimliği) Attack eyleminde saldırınca (tutsun tutmasın) sonraki turunun başına dek aldığın ilk silah darbesi `miktar` azalır. | `pasif` | `paket/p212.ts` komut sonu kancası, süren etki `k109.flatReduce` + `e212.ilkDarbe` (reducer ilk silah isabetinde bitirir). Sürüm 212+. |
+| `buyuKaldir` | 211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim). | `isabet` | `paket/p211.ts` `buyuKaldirEvents` (`effect_ended`, `buff_removed`, `summon_vanished`, nedeni `dispelled`). Sürüm 211+. |
 | `zorlaHareket` | İtme/çekme/yana kaydırma (isabette ya da eylemle). | `isabet`, `eylem`, `bonus`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri). |
 | `olumdenDon` | 0 HP'ye düşecekken ayakta kalır. | `sifirCan` | Death Ward yolu (`damage-effects.ts` `deathWard` etkisi; kullanılınca kaynak harcanır, gerekirse `healed`). |
 | `ekSaldiri` | Ek silah saldırısı: kendin (bonus/öldürünce) ya da bir dostun (tepkisiyle); pasifte Saldırı eylemindeki saldırı sayısı. | `bonus`, `oldurunce`, `eylem`, `pasif`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` | Kayıtlı saldırı yolu (`reactions.ts` `strikeApi`); dost: dostun tepkisi harcanır (`reactionUsed`), en zayıf düşmana. |
@@ -84,7 +89,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 
 ## Ortak kurallar
 
-- **Tetik** (`tetik`): `pasif`, `eylem`, `bonus`, `serbest`, `isabet`, `turBasi`, `turSonu`, `savasBasi`, `oldurunce`, `hasarAlinca`, `sifirCan`, `tepki`, `buyuYuvasi`, `dusmanOlayi`, `isaretliOlunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`. Yazılmazsa ilkelin ilk izinli tetiği.
+- **Tetik** (`tetik`): `pasif`, `eylem`, `bonus`, `serbest`, `isabet`, `turBasi`, `turSonu`, `savasBasi`, `oldurunce`, `hasarAlinca`, `sifirCan`, `tepki`, `buyuYuvasi`, `dusmanOlayi`, `isaretliOlunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `temas`. Yazılmazsa ilkelin ilk izinli tetiği.
 - **Düğme:** aynı özellikte aynı düğme tetikli (`eylem`, `bonus`, `serbest`) ilkeller tek düğmede birleşir ve sırayla çalışır; düğme bir hedef (dost/düşman) ve/veya bir altıgen ister (ilkellerin ihtiyacına göre). Kaynağı düğmedeki ilk `kaynak` alanlı ilkel belirler; düğme başına bir kez harcanır. `eylem` eylem, `bonus` bonus eylem harcar, `serbest` harcamaz.
 - **Otomatik tetikler:** `isabet` (kendi saldırın isabet edince; ek hasar zarı hasardan önce, diğerleri sonra), `turBasi`/`turSonu` (kendi turun), `savasBasi` (savaş başlarken), `oldurunce` (komutunla bir düşman 0 HP'ye düşünce), `hasarAlinca` (hasar alınca), `sifirCan` (0 HP'ye düşecekken), `tepki` (tepki hakkı; oyuncuya sorulur). `pasif` sürekli (koşullu olanlar her komut sonunda eşitlenir).
 - **Formül:** sayı, zar ve belirteçler: `$pb (yeterlilik)`, `$pbYari (yarısı, en az 1)`, `$lvl (karakter seviyesi)`, `$lvl2 (iki katı)`, `$str…$cha (değiştirici, en az 0)`, `$buyu (büyü değiştiricisi)`. En çok bir zar terimi; yalnız `+` ve `-` (çarpma yok): `"1d8+$wis"`, `"$lvl+2"`. Seviye tablosu: `{ "3": "1d6", "11": "2d6" }` (karakter seviyesine göre en yüksek eşik).
@@ -99,7 +104,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 |---|---|---|---|---|
 | `tur` | metin | evet | — | İlkelin adı (aşağıdaki listeden). |
 | `id` | kimlik | hayır | — | Bu ilkelin kimliği (özellik içinde benzersiz; `bicim:<id>`, `isaretli:<id>` koşulları ve `kaynak` tanımı buna başvurur). |
-| `tetik` | seçenek: `pasif`, `eylem`, `bonus`, `serbest`, `isabet`, `turBasi`, `turSonu`, `savasBasi`, `oldurunce`, `hasarAlinca`, `sifirCan`, `tepki`, `buyuYuvasi`, `dusmanOlayi`, `isaretliOlunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum` | hayır | — | Ne zaman çalışır (ilkelin izin verdikleri; yazılmazsa ilki). |
+| `tetik` | seçenek: `pasif`, `eylem`, `bonus`, `serbest`, `isabet`, `turBasi`, `turSonu`, `savasBasi`, `oldurunce`, `hasarAlinca`, `sifirCan`, `tepki`, `buyuYuvasi`, `dusmanOlayi`, `isaretliOlunce`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `temas` | hayır | — | Ne zaman çalışır (ilkelin izin verdikleri; yazılmazsa ilki). |
 | `hedef` | seçenek: `kendi`, `dost`, `dostVeyaKendi`, `dostlar`, `dusman`, `dusmanlar`, `bitisikDusmanlar`, `alan`, `vurulan`, `olaydaki`, `vurulanCevresi`, `cagri` | hayır | — | Kime (ilkelin izin verdikleri; yazılmazsa ilki). |
 | `kaynak` | kaynak başvurusu | hayır | — | Harcanan kaynak: `{ "id": "<kaynak ilkeli id ya da sınıf kaynağı (rage, focus, channelDivinity…)>", "maliyet": 1 }`. Düğmede yalnızca ilk kaynaklı ilkel harcar (düğme başına bir kez). |
 | `kosul` | koşul listesi | hayır | — | Hepsi doğruysa çalışır: ofke, yarimCanAlti, zirhsiz, avantajli (isabet), dostBitisik (hedefe bitişik dost), konsantrasyon, buyuTurunda (bu tur büyü yaptın), seviyeliBuyuTurunda (bu tur slotlu büyü), hedefBuyuk (hedef senden büyük), bicim:<id>, isaretli:<id> (hedef bu işaretle işaretli), harita:<bölge> (savaş haritasının bölgesi); P9: flurryVurusu (bu tur Flurry of Blows kullanıldı), ilkTur (savaşın 1. turu); P11: zarYarisi (hedefe karşı `zarYarisi` kazanıldı); 110: yariCan (canın yarısı ya da altı), yarali, kalkansiz, hedefYariCan, hedefTamCan, kritik (isabet kritik), hedefOynamadi (savaşın 1. turunda hedef henüz oynamadı), hedefDurum:<A>/<B>, hedefTur:<a>/<b>, hedefBoyut:<boy> (en az); 122: kendiDurum:<A>/<B> (kendinde durumlardan biri), yutuldu (bir yaratığın midesindesin), hedefTutan (hedef seni tutuyor), hedefsiz bağlamda (pasif, düğme) dostBitisik = senin 5 ft içinde bilinci açık bir dost. |
@@ -113,6 +118,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `s199` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 199+ savaşta (`"kapali": true` ilkeli 199+ savaştan çıkarır); 198 ve altında atılır (`paket/paket155.ts`). |
 | `gorus` | true/false | hayır | `false` | 202 `hedef: dusman` düğmesi: hedefi görmen gerekir (menzil, engel, gizlenme, görünmezlik; `range.ts` `checkReach`). |
 | `s202` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 202+ savaşta (`"kapali": true` ilkeli 202+ savaştan çıkarır); 201 ve altında atılır (`paket/paket155.ts`). |
+| `s211` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 211+ savaşta (`"kapali": true` ilkeli 211+ savaştan çıkarır); 210 ve altında atılır (`paket/paket155.ts`). |
 | `dugme` | kimlik | hayır | — | 198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme). |
 | `buyuSaldirisi` | true/false | hayır | `false` | 198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır. |
 | `surumMin` | tamsayı | hayır | — | 156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli). |
@@ -141,6 +147,7 @@ Saldırı isabetinde ek hasar zarı.
 | `zar` | formül | evet | — | Ek hasar (`"1d8"`, `"2d6+$wis"`, seviye tablosu `{ "3": "1d6", "11": "2d6" }`); kritikte zarlar iki kat. |
 | `hasarTuru` | hasar türü | hayır | `"silah"` | Hasar türü; "silah" saldırının türü. |
 | `saldiri` | seçenek: `silah`, `yakin`, `menzilli`, `buyu`, `hepsi`, `firlatma` | hayır | `"silah"` | Hangi saldırılar: silah (yakın+menzilli silah), yakin, menzilli, buyu (büyü saldırısı), hepsi; 136 firlatma: fırlatılan silah (Thrown) ya da Sling gibi atış silahı. |
+| `nesneye` | true/false | hayır | `false` | 211: aynı ek zar nesneye ve büyü duvarı paneline isabette de (koşullara bakılmaz). |
 | `yanHedef` | true/false | hayır | `false` | P10: ek hasar vurulan yerine ona bitişik başka bir düşmana (yoksa vurulana). |
 
 Örnek:
@@ -239,6 +246,10 @@ Tepkiyle çalışan koruma ya da karşılık.
 | `depoyaEkle` | kaynak başvurusu | hayır | — | 136 dusmanBuyuAtiyor + buyuIptal + tekHedef: büyü emilince büyünün seviyesi kadar bu kaynağa eklenir (Rod of Absorption; cantrip 0). |
 | `sonraIsinlanFt` | tamsayı | hayır | — | 113 hasarAlinca + yariya: hasarı yarıladıktan sonra görüş hattındaki bu kadar ft içindeki boş altıgene ışınlanırsın (düşmanlardan en uzak; fırsat saldırısı yok). |
 | `suret` | nesne/liste (açıklamadaki biçim) | hayır | — | 113 hasarAlinca: bıraktığın altıgende kâbus sureti; sonraki turunun başında patlar: bitişik düşmanlar `save`; başarısızlıkta `zar` `hasarTuru` hasar ve `durum` (`sure` tur). `{ "save": {…}, "zar": "2d8", "hasarTuru": "psychic", "durum": "Frightened", "sure": 1 }`. |
+| `buyuyeKarsi` | true/false | hayır | `false` | 212 banaIsabet + acBonusu: yalnız `menzilFt` içinden gelen büyü saldırısında. |
+| `yariyaDa` | true/false | hayır | `false` | 212 banaIsabet + acBonusu: AC yetmezse hasar yarıya iner. |
+| `buyudan` | true/false | hayır | `false` | 212 hasarAlinca: yalnız `menzilFt` içindeki düşmanın büyüsünün hasarında. |
+| `sonra` | nesne/liste (açıklamadaki biçim) | hayır | — | 212: tepkinin ardından (komut sonunda) saldırgana ışın `{ "isin": { "zar", "hasarTuru", "save" } }`, çevrene yüzey `{ "yuzey": { "yuzey": "steam", "yaricapFt": 5, "sure": 2 } }`, sonraki turunun sonuna dek ilk isabetine azalan hasarın türünde ek zar `{ "isabetEk": "1d6" }`. |
 
 Örnek:
 
@@ -297,7 +308,7 @@ Geçici can.
 
 Doğrudan hasar (kurtulmalı ya da kurtulmasız).
 
-- Tetikler: `eylem`, `bonus`, `serbest`, `turBasi`, `oldurunce`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu` (varsayılan `eylem`).
+- Tetikler: `eylem`, `bonus`, `serbest`, `turBasi`, `oldurunce`, `isabet`, `hasarVerince`, `kurtulunca`, `iyilestirince`, `durumVerince`, `dashYapinca`, `ziplayinca`, `yakinVuruldum`, `iskalandim`, `iyilesince`, `saldirmadanTurSonu`, `kurtulamadi`, `buyuVerince`, `uzaktanIskalandim`, `bicimeGirince`, `flurryYapinca`, `destekVerince`, `vuruldum`, `turSonu`, `temas` (varsayılan `eylem`).
 - Hedefler: `dusman`, `dusmanlar`, `bitisikDusmanlar`, `alan`, `vurulan`, `olaydaki`, `vurulanCevresi`, `kendi` (varsayılan `dusman`).
 - Sistem ve kanca: `save_resolved` olayı (imza eylemleriyle aynı yol: `resolveSave`, `saveDamage` Evasion, `adjustDamage`, `damageEffects`).
 
@@ -320,6 +331,7 @@ Doğrudan hasar (kurtulmalı ya da kurtulmasız).
 | `basarisizHizCarpan` | sayı | hayır | — | 136 Tur 4: hız çarpanı (0,5 yarı, 0 durur; `speedMult`). |
 | `basarisizSurekli` | nesne/liste (açıklamadaki biçim) | hayır | — | 136: başarısızlıkta süregelen hasar `{ "zar": "1d6", "hasarTuru": "fire", "sure": 2, "yanma": true }` (tur başında; yanma söndürülebilir, iyilesinceBiter). |
 | `herkes` | true/false | hayır | `false` | 137 `vurulanCevresi`/`alan`: bütün yaratıklar (dostlar ve sen dahil; "tüm yaratıklar"). |
+| `yuzeye` | true/false | hayır | `false` | 211: hasar, isabet gibi, değdiği altıgendeki yüzeyi de etkiler (yıldırım bağlı suda yayılır, ateş yağı tutuşturur). |
 
 Örnek:
 
@@ -464,12 +476,16 @@ Uçuş hızı. Kuyruk U1a (sürüm 61+) kademeleri: kalıcı (pasif), kısa sür
 
 Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
 
-- Tetikler: `bonus`, `eylem`, `serbest`, `hasarAlinca` (varsayılan `bonus`).
+- Tetikler: `bonus`, `eylem`, `serbest`, `hasarAlinca`, `isabet` (varsayılan `bonus`).
 - Sistem ve kanca: K53 tek ışınlanma girişi (`teleport.ts` `teleportEvent`, `motion.ts` `withArrival`).
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
 | `mesafeFt` | tamsayı | evet | — | En çok uzaklık (ft). |
+| `baskasi` | true/false | hayır | `false` | 212: `menzilFt` içindeki seçilen yaratığı ışınlar (düşman `save` atar; varışı sen görmelisin). |
+| `menzilFt` | tamsayı | hayır | — | 212 `baskasi`: yaratığa uzaklık (ft). |
+| `save` | nesne | hayır | — | Kurtulma: `{ "yetenek": "wis", "dc": "buyu" \| 14 \| ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar. |
+| `hedefYani` | true/false | hayır | `false` | 211 `isabet`: `mesafeFt` içindeki vurulanın yanındaki boş yere (altı yandan biri; seçim). |
 | `gorus` | true/false | hayır | `true` | Varış görülmeli. |
 | `varisLos` | true/false | hayır | `false` | 180: varış altıgeni loş ya da karanlık olmalı (Shadowstep Cloak). |
 
@@ -477,6 +493,106 @@ Kendini görülen boş altıgene ışınlar. 156 `hasarAlinca` (`tepkiyle`): var
 
 ```json
 {"tur":"isinlan","tetik":"bonus","mesafeFt":30,"kaynak":{"id":"golge-adimi","maliyet":1}}
+```
+
+## `hucum`
+
+212: düz hatta `mesafeFt` koşu; yoldaki ilk düşman (en çok `boyutSiniri`) kurtulamazsa öne katılıp son altıgene sürüklenir, `hasarlar`ı alır; geçilen altıgenler yüzey olur.
+
+- Tetikler: `eylem`, `bonus` (varsayılan `eylem`).
+- Sistem ve kanca: `paket/p212.ts` `hucumEvents` (`executeMove` serbest hareketle, `forcedMove`, `surfaceEvent`). Sürüm 212+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `mesafeFt` | tamsayı | evet | — | Koşu (ft). |
+| `boyutSiniri` | seçenek: `L`, `M`, `H`, `G` | hayır | `"L"` | Sürüklenebilen en büyük boyut. |
+| `save` | nesne | hayır | — | Kurtulma: `{ "yetenek": "wis", "dc": "buyu" \| 14 \| ["wis","cha"], "yari": false }`. dc: "buyu" büyü DC'si (yoksa 8 + PB + en iyi INT/WIS/CHA), sayı sabit, liste 8 + PB + listedeki en iyi değiştirici. `yari`: başarıda yarım hasar. |
+| `hasarlar` | nesne/liste (açıklamadaki biçim) | evet | — | Sürüklenenin hasarları `[{ "zar": "3d6", "hasarTuru": "bludgeoning" }]`. |
+| `yereSer` | true/false | hayır | `false` | Sürüklenen Prone olur. |
+| `yuzey` | nesne/liste (açıklamadaki biçim) | hayır | — | Geçilen altıgenler `{ "yuzey": "fire", "sure": 2 }`. |
+
+Örnek:
+
+```json
+{"tur":"hucum","tetik":"eylem","mesafeFt":20,"boyutSiniri":"L","save":{"yetenek":"str","dc":15},"hasarlar":[{"zar":"3d6","hasarTuru":"bludgeoning"}],"yereSer":true}
+```
+
+## `sicrayisSaldirisi`
+
+212: fırsat saldırısı tetiklemeden boş altıgene sıçrar, yolunun `menzilFt` yakınındaki düşmanlara toplam `enCok` silah saldırısı yapar.
+
+- Tetikler: `eylem`, `bonus` (varsayılan `eylem`).
+- Sistem ve kanca: `paket/p212.ts` `sicrayisEvents` (`teleportEvent`, `strikeApi`). Sürüm 212+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `mesafeFt` | tamsayı | evet | — | Sıçrama (ft). |
+| `menzilFt` | tamsayı | hayır | `5` | Yolun iki yanı (ft). |
+| `enCok` | tamsayı | hayır | `4` | En çok saldırı. |
+| `hedefBasi` | tamsayı | hayır | `2` | Aynı hedefe en çok. |
+| `isabette` | nesne/liste (açıklamadaki biçim) | hayır | — | İsabet edene uygulanan `surekliHasar` ilkeli. |
+
+Örnek:
+
+```json
+{"tur":"sicrayisSaldirisi","tetik":"eylem","mesafeFt":20,"enCok":4,"hedefBasi":2}
+```
+
+## `kritikYap`
+
+212: tutan ve kritik olmayan saldırın yük harcayarak kritiğe döner (sahibine sorulur).
+
+- Tetikler: `pasif` (varsayılan `pasif`).
+- Sistem ve kanca: Saldırı zarının eki (`reactionHooks.ts` `hedefEkZarlari`, `rules/attack.ts` `kritik`); kırılan silah reducer ve `core.ts` `kirikSilahsiz`. Sürüm 212+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `saldiri` | seçenek: `silah`, `hepsi` | hayır | `"silah"` | silah: yalnız eşyanın kendi silahı; hepsi: büyü saldırıları da. |
+| `ekZar` | formül | hayır | — | Çevrilen vuruşa ek zar (iki kat atılmaz, dirençleri yok sayar). |
+| `ekTur` | hasar türü | hayır | — | Ek zarın türü. |
+| `kirar` | true/false | hayır | `false` | Vuruştan sonra silah kırılır; yükü bitmiş silah sonraki savaşlara kırık gelir. |
+
+Örnek:
+
+```json
+{"tur":"kritikYap","saldiri":"silah","ekZar":"6d8","ekTur":"force","kaynak":{"id":"golge-adimi","maliyet":1}}
+```
+
+## `ilkDarbe`
+
+212: silah sayılan kalkanınla (`kalkan` eşya kimliği) Attack eyleminde saldırınca (tutsun tutmasın) sonraki turunun başına dek aldığın ilk silah darbesi `miktar` azalır.
+
+- Tetikler: `pasif` (varsayılan `pasif`).
+- Sistem ve kanca: `paket/p212.ts` komut sonu kancası, süren etki `k109.flatReduce` + `e212.ilkDarbe` (reducer ilk silah isabetinde bitirir). Sürüm 212+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `kalkan` | metin | evet | — | Kalkanın eşya kimliği. |
+| `miktar` | tamsayı | evet | — | Azalma. |
+| `turler` | hasar türü listesi | evet | — | Azalan türler. |
+
+Örnek:
+
+```json
+{"tur":"ilkDarbe","kalkan":"ornek-kalkan","miktar":4,"turler":["bludgeoning","piercing","slashing"]}
+```
+
+## `buyuKaldir`
+
+211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim).
+
+- Tetikler: `isabet` (varsayılan `isabet`).
+- Hedefler: `vurulan` (varsayılan `vurulan`).
+- Sistem ve kanca: `paket/p211.ts` `buyuKaldirEvents` (`effect_ended`, `buff_removed`, `summon_vanished`, nedeni `dispelled`). Sürüm 211+.
+
+| Alan | Tip | Zorunlu | Varsayılan | Açıklama |
+|---|---|---|---|---|
+| `enCokSeviye` | tamsayı | evet | — | Kaldırılabilen en yüksek büyü seviyesi (1 ve üstü; cantrip değil). |
+
+Örnek:
+
+```json
+{"tur":"buyuKaldir","enCokSeviye":3,"saldiriTuru":"menzilli"}
 ```
 
 ## `zorlaHareket`
@@ -555,6 +671,10 @@ Zar ve savunma eklentileri: AC, kurtulma, avantaj/dezavantaj, bonus zar, inisiya
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
+| `buyuDc` | sayı | hayır | — | 211: yaptığı büyülerin kurtarma DC'sine eklenen (eksi: ceza). |
+| `buyuSaldiri` | sayı | hayır | — | 211: büyü saldırı zarına eklenen (eksi: ceza). |
+| `atesPatlar` | nesne/liste (açıklamadaki biçim) | hayır | — | 211: taşıyan ateş hasarı alınca çevresindeki herkese (kendisi dahil) DEX kurtarmalı ateş hasarı (geçene yarısı), işaret biter: `{ "zar": "2d6", "dc": 14, "yaricapFt": 5 }`. |
+| `zayifNokta` | nesne/liste (açıklamadaki biçim) | hayır | — | 211 pasif: bu kadar yakınındaki düşmana senin ve dostlarının bu türden silah isabetleri direnci yok sayar, hedef başına turda bir ek zar: `{ "yaricapFt": 5, "zar": "1d6", "tur": "piercing" }`. |
 | `acBonusu` | formül | hayır | — | AC eklentisi. |
 | `kurtulmaBonusu` | formül | hayır | — | Kurtulma eklentisi. |
 | `kurtulmalar` | yetenek listesi | hayır | — | kurtulmaBonusu/avantaj hangi yeteneklerde (yoksa hepsi). |
@@ -685,7 +805,7 @@ Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `yuzey` | seçenek: `oil`, `water`, `ice`, `fire`, `burningWeb`, `steam`, `slick`, `poison`, `engel:cizili-duvar`, `engel:dost-kalkani`, `engel:enkaz-yigini`, `alan` | evet | — | Yüzey türü (`data/yuzeyler.json`), `engel:<tür>` (`data/engeller.json`) ya da `alan` (yalnız zemin etkisi). |
+| `yuzey` | seçenek: `oil`, `water`, `ice`, `fire`, `burningWeb`, `steam`, `slick`, `poison`, `acid`, `engel:cizili-duvar`, `engel:dost-kalkani`, `engel:enkaz-yigini`, `alan` | evet | — | Yüzey türü (`data/yuzeyler.json`), `engel:<tür>` (`data/engeller.json`) ya da `alan` (yalnız zemin etkisi). |
 | `yaricapFt` | tamsayı | hayır | `5` | Yarıçap (ft; 0 tek altıgen). |
 | `menzilFt` | tamsayı | hayır | `30` | Hedef menzili (ft). |
 | `sure` | süre | hayır | — | Süre (yoksa verideki). |
@@ -699,6 +819,8 @@ Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.
 | `iyilestir` | formül | hayır | — | P7: zaman tetiğinde alandaki (hedefler) yaratıkları iyileştirir (hasar yerine). |
 | `karanlik` | true/false | hayır | `false` | 136 alan: büyülü karanlık (Darkness gibi; ışıkları kapatır, konsantrasyonsuz). |
 | `direncYokSay` | true/false | hayır | `false` | 209: zemin hasarı kendi türünün direncini yok sayar. |
+| `zemin` | seçenek: `ice`, `web` | hayır | — | 211 `alan`: bu zemin gerçek buz yüzeyi (ateşle erir) ya da Web ağıdır (yanar; tutulan eylemle Athletics'le kurtulur). DC, süre ve hedefler ilkelden. |
+| `hemen` | true/false | hayır | `false` | 211 `alan`: açılınca içindekiler kurtulmayı hemen atar. |
 
 Örnek:
 
@@ -1468,6 +1590,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `basarisizEtki` | nesne/liste (açıklamadaki biçim) | hayır | — | 136: başarısızlıkta süren etki `{ "tepkiYok": true, "konsDez": true, "acBonusu": -2, "hizFt": -10, "sure": 1 }`; Tur 5: `iyilesmeYok` (süre boyunca can kazanamaz), `konsKir` (konsantrasyonu hemen biter). |
 | `herkes` | true/false | hayır | `false` | 136: alandaki bütün yaratıklar (dostlar ve sen dahil değilsen dostların da; fırlatılan bomba). |
 | `iyilestirHer` | formül | hayır | — | 136: hasar alan her düşman başına kendine iyileşme zarı. |
+| `basariliEtki` | nesne/liste (açıklamadaki biçim) | hayır | — | 211: kurtulmayı geçende süren etki `{ "acBonusu": -1, "hizFt": -10, "sure": 3 }`. |
 | `yuzey` | nesne/liste (açıklamadaki biçim) | hayır | — | 136: alanın altıgenlerine yüzey `{ "yuzey": "fire", "sure": 2 }`. |
 | `siperYok` | true/false | hayır | `false` | 137: yarım ve üç çeyrek siper DEX kurtulmasına eklenmez (yüksek yaylı atış). |
 | `duvarAsar` | true/false | hayır | `false` | 137: duvar ve siper aşılır: alan altıgenlerindeki her hedef (görüş denetimi yok). |
@@ -1604,6 +1727,8 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 | `dcBonusu` | tamsayı | hayır | — | Büyü kurtarma DC'sine. |
 | `saldiriBonusu` | tamsayı | hayır | — | Büyü saldırı zarına. |
 | `alanHasar` | tamsayı | hayır | — | 209: alan büyülerinin hasarına hedef başına eklenen. |
+| `durumDc` | nesne/liste (açıklamadaki biçim) | hayır | — | 211: hedef bu durumlardan birindeyken büyülerinin DC'sine eklenen: `{ "durumlar": ["Frightened"], "ek": 1 }`. |
+| `turDc` | nesne/liste (açıklamadaki biçim) | hayır | — | 211: bu türde hasar veren büyülerinin DC'sine eklenen: `{ "tur": "cold", "ek": 1 }`. |
 | `yakinDezYok` | true/false | hayır | `false` | 136: yanında düşman varken menzilli büyü saldırısı dezavantajsız. |
 
 Örnek:

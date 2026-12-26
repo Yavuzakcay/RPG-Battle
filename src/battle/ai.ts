@@ -185,6 +185,8 @@ import { sarjBekler } from './nefesKip';
 import { sheetFoe } from './create';
 import { izliGizli, karanlikAdimi } from './ai/karanlik194';
 import { erteleCikis, lanetAdimi, sisAdimi } from './ai/kucukMotor202';
+import { agAdimi, okAdimi } from './ai/ok211';
+import { konumAdimi } from './ai/esya212';
 import { aramaAdimi, bulduYaklas, gizlenAdimi, menzilOf, siperYeri, uzakci, type GizliAraclari } from './ai/gizli191';
 import { yz121On } from './yz121Surum';
 import { kenarMi, yeniOzel } from './yeniImzaCore';
@@ -2791,6 +2793,15 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
   // Görev KUCUK-MOTOR 3 (202+): Lanetle (Kargış Bağı) saldırıdan önce.
   const lanet = lanetAdimi(state, actor, () => byPriority(actor, foesOf(state, actor), state), (c) => tryCmd(state, actor, c).ok);
   if (lanet) return lanet;
+  // Görev METIN-DUZELT PR H (211 eşya verisi): özel oku takar ve doğru hedefe atar.
+  const ozelOk = okAdimi(state, actor, Math.max(0, hexToFt(speedHexes(actor, state) - actor.movementUsed, state)), () => byPriority(actor, foesOf(state, actor), state),
+    (f) => partyOptions(actor, f, state).map((x) => x.cmd).find((c) => c.type === 'attack' && c.option.ranged && !c.option.spell && worthIt(state, actor, c) && !poorOdds(state, actor, c)) ?? null, (c) => tryCmd(state, actor, c).ok);
+  if (ozelOk) return ozelOk;
+  const ag = agAdimi(state, actor, () => byPriority(actor, foesOf(state, actor), state), (c) => { const r = tryCmd(state, actor, c); const z = r.ok ? r.events.find((e) => e.type === 'zone_created') : undefined; return z?.type === 'zone_created' ? z.zone.hexes : null; });
+  if (ag) return ag;
+  // Görev METIN-DUZELT PR G (212 eşya verisi): canı azalınca yanındaki tek düşmanı başka yere ışınlar.
+  const konum = konumAdimi(state, actor, () => foesOf(state, actor), (c) => tryCmd(state, actor, c).ok);
+  if (konum) return konum;
   // Kuyruk K48 (Moral tam modu, basit kural): eylemi duruyorsa menzildeki çökmüş dostu toparla.
   if (!actor.economy.action && actor.moralMax !== undefined) {
     for (const c of Object.values(state.combatants)) {

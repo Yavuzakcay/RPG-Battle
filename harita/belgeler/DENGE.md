@@ -2,6 +2,27 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR G (2026-12-26, kural sürümü 212) — Tarvok biraz güçlü, 11 eşya değişti; ölçülmedi
+
+**Ne değişti:** 11 eşyanın 12 gücü kartındaki gibi. Kâğıt bosslardan yalnız Tarvok bunlardan birini takıyor: Şampiyonun Kaya Koşumu'nun yankısı artık isabet tepkileriyle azalttığı hasarda da işler; Tarvok'un öyle bir tepkisi yoksa fark görülmez.
+
+**Oyuncu tarafında güçlenen:** Yüksek Emir Yüzüğü ve Kırılgan Hüküm (isabet gerçek kritiğe döner; kritiğe bağlı bütün güçler işler), Kor Sürükleyen Balyoz (koşar ve sürükler), Büyü Yansıtan Büyük Kalkan (3d8 ışın), Buhar Perdesi Pelerini (2 tur buhar), Örgü Kıvrımı Pelerini (+1d6), Dikenli Çelik Zırhı (yol boyunca geçilen her düşman), Delici Şövalye Kalkanı (silah olarak da vurur), Pusula Eldiveni (dostu ya da düşmanı ışınlar).
+
+**Zayıflayan:** Kırılgan Hüküm bir kez kullanılınca kırılır ve bir daha silah olarak da kullanılamaz (eskiden yalnız gücü tükeniyordu). Yüksek Emir Yüzüğü'nün hakkı uzun dinlenmede bir ve 3 tur sınırlı (eskiden her düşende dolar, savaş sonuna dek beklerdi). Girdap Katanası en çok dört kesim atar. Büyü Yansıtan Büyük Kalkan yalnız büyü hasarını yarıya indirir. Siperli Saplama yalnız kalkanla vurunca ve yalnız ilk darbede. Kızgın Hücum yalnız ilk düşmanı alır (eskiden çizgideki herkesi).
+
+## Not: METIN-DUZELT PR H (2026-12-26, kural sürümü 211) — Mora ve Hex biraz güçlü, 17 eşya değişti; ölçülmedi
+
+**Ne değişti:** 17 eşya gücünün kartında yazıp savaşta eksik kalan parçası işler oldu. İki kâğıt boss bu eşyalardan takıyor.
+
+| Kim | Kazandığı |
+|---|---|
+| Mora | Terk Edilmiş Filakteri Sarkacı: Frightened, Charmed ya da Unconscious hedefe büyü DC'si +2 yerine +3 (büyünün yineleyen kurtarmaları dahil) |
+| Hex | Sülfür Tufanı: kurtaranın da AC'si 3 tur 1 düşer, alan 3 tur asit yüzeyi olur (giren ya da turuna orada başlayan DC 10 DEX ya da 1d4 asit) |
+
+**Oyuncu tarafında güçlenen:** Koruyucu Ejderha Mührü (seçilen iki türe direnç; seçilmezse asit ve soğuk), Kızıl Suikastçı Derisi (dostların delici vuruşu da, direnç yok), Büyü Kıran Ok (1–3. seviye bir büyüyü kaldırır), Işınlanma Oku (bir saldırının yerine; düşmana da atılır), Yanıcı Reçine Yağı (işaret ve patlama), Büyü Bozan Zehir (büyü DC'si −2), Kar Cadısı Şapkası (soğuk büyüsünde DC +1), Çukur Delen Savaş Kazması (nesne ve duvar paneline +1d8), Çift Kıvılcım Baltası ve Ebedi Fırtına Pul Zırhı (suda yayılır), Kızıl Çekiç (asit yüzeyi), Element Kurbanı Kolyesi (asit yüzeyi).
+
+**Biraz değişen:** Büyü Bozan Zehir'in −2'si artık yalnız büyü saldırısına (eskiden bütün saldırılara). Ayaz Halka Yüzüğü'nün buzu ateşle erir, Ağkesen ve Ağ Kesesi Bombası'nın ağı ateşle yanar; ağa takılan tur başındaki DEX yerine eylemle Athletics ile kurtulur. Kızıl Çekiç'in ve Sülfür Tufanı'nın asit yüzeyi dostu da yakar.
+
 ## Not: METIN-DUZELT PR F (2026-12-26, kural sürümü 209) — Hex ve Tarvok biraz güçlü, 25 eşya değişti; ölçülmedi
 
 **Ne değişti:** 28 eşya gücünün kartında yazıp savaşta eksik kalan küçük parçası işler oldu. Kâğıt bosslar aynı eşyaları takıyor.

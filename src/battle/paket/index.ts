@@ -28,7 +28,7 @@ import { applyEvents } from '../reduce';
 import { turnKey } from '../economy';
 import { surfaceEvent } from '../surfaces';
 import { damageEffect, hitEffect } from '../maprules';
-import { terrainAt } from '../movement';
+import { occupantAt, terrainAt } from '../movement';
 import { isAirborne } from '../flight';
 import { barrierEvents } from '../barriers';
 import { sizeRank } from '../forced';
@@ -39,6 +39,8 @@ import { kucukMotorOn } from '../altSinifVeriSurum';
 import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
 import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor202';
+import { ozelOkDugmesi } from '../ai/ok211';
+import { konumAdaylari, konumDugmesi } from '../ai/esya212';
 import { bondRecallEvents } from '../heldItems';
 import { p11On } from './p11';
 import { castOrigins } from './p11cast';
@@ -55,7 +57,7 @@ import { abilityModifier, type Ability } from '../../rules/abilities';
 import { rollD20, rollDice, rollDie, rollTag, type Rng } from '../../rules/dice';
 import { distance, isInside, type Offset } from '../../rules/hex';
 import { getMonster, items as allItems, type Monster, type MonsterAttack } from '../../data';
-import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraDamage, SummonInfo, UsableFeature } from '../types';
+import type { ActiveEffect, BattleEvent, BattleState, Combatant, Command, ExtraDamage, SummonInfo, UsableFeature, SpellZone } from '../types';
 import {
   alive, amount, canPay, costOf, dcOf, dugmeNeeds, dugmeOf, effId, flatNum, formId, formul, kosulOk, markId, passiveBody, resKey, tetikOf,
   auraSpec, p10On, p9On, usedKey, usedThisTurn, val, within, zarBody, type Dugme, type Ilkel, type PaketOzellik,
@@ -90,7 +92,12 @@ import { escapeHex } from './kacis';
 import { temizlikOn } from '../temizlikSurum';
 import { harcanmisYuva, yuvaIadeOn } from '../yuvaIadeSurum';
 import { cmpCode } from '../../rules/order';
-import { uzak166 } from '../mesafe166';
+import { cevre166, uzak166 } from '../mesafe166';
+import { bodyInZone, triggerEvents } from '../zones';
+import { gercekZemin } from '../etki211';
+import { registerNesneHasari } from '../hitHooks';
+import { atesPatlamalari, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
+import { baskasiniIsinla, baskasiProblem, hucumEvents, p212Son, sicrayisEvents } from './p212';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -247,7 +254,9 @@ function saveEvent(state: BattleState, c: Ctx, t: Combatant, dice: string | null
     success,
     ev: { type: 'save_resolved', actorId: c.actor.id, targetId: t.id, label: nameOf(c), ability: ab, dc, mode: sv ? saveMode('normal', t, ab, c.actor, saveCtx77) : 'normal', reasons: [],
       d20: sv?.d20?.rolls ?? [], natural: sv?.d20?.kept ?? null, total: sv?.total ?? 0, success, damageRolls: roll.rolls, rawDamage: roll.total, appliedDamage: adj.amount + kb.geri,
-      damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv?.extra ? { bonusDice: sv.extra } : {}) },
+      damageType: type, damageNote: adj.note, targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv?.extra ? { bonusDice: sv.extra } : {}),
+      // METIN-DUZELT PR H (211 verisi): hasar değdiği altıgendeki yüzeyi de etkiler (suda yıldırım zinciri).
+      ...(c.p.yuzeye === true && roll.total > 0 ? { yuzeye: true as const } : {}) },
   };
 }
 
@@ -547,9 +556,18 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (p.gecicCan !== undefined) { const n = amount(p.gecicCan, a, rng); if (n > 0) out.push({ type: 'temp_hp', targetId: a.id, amount: n, label: name }); }
       return out;
     }
+    // Görev METIN-DUZELT PR G (212 verisi): koşu ve sıçrayış (`paket/p212.ts`).
+    case 'hucum': return hucumEvents(state, a, p, name, c.to, kurtulma212(c), rng);
+    case 'sicrayisSaldirisi': {
+      const api = strikeApi();
+      return api ? sicrayisEvents(state, a, c.feat, p, name, c.to, api, (s, t) => { const r = runPrim(s, { ...c, actor: s.combatants[a.id] as Combatant, p: p.isabette as Ilkel, hit: t, manual: false }); return typeof r === 'string' ? [] : r; }, rng) : 'Saldırı yok.';
+    }
+    case 'buyuKaldir': return c.hit ? buyuKaldirEvents(state, a, c.hit, flatNum(p.enCokSeviye, a), name, rng) : [];
     case 'isinlan': {
       if (!state.map || !a.pos) return 'Işınlanma yalnızca haritalı savaşta.';
+      if (p.hedefYani === true) return hedefYaninaIsinla(state, a, c.hit, ft(p, 'mesafeFt', a), name, rng);
       // PAKET-DUZELT-156 (156+): kendiliğinden tetikte (`hasarAlinca` tepkisi) varış, menzilde görülen ve düşmanlardan en uzak boş altıgen.
+      if (p.baskasi === true) return baskasiniIsinla(state, a, c.manual && c.targetId ? state.combatants[c.targetId] : undefined, p, name, c.to, kurtulma212(c), rng);
       const to = c.to ?? (!c.manual && paket156On(state) ? escapeHex(state, a, ft(p, 'mesafeFt', a)) ?? undefined : undefined);
       if (!to) return 'Varış altıgenini seç.';
       const why = teleportProblem(state, a, to, { rangeFt: ft(p, 'mesafeFt', a), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
@@ -593,9 +611,22 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           ...(p.iyilestir !== undefined ? { heal: formul(p.iyilestir, a) } : {}), ...(p.direncYokSay === true ? { direncYokSay: true as const } : {}), ground: true, icon: '◈',
         };
         let n = 1;
-        while ((state.map.zones ?? []).some((z) => z.id === `pk-zemin:${a.id}:${n}`)) n++;
-        evs.push({ type: 'zone_created', zone: { id: `pk-zemin:${a.id}:${n}`, spellId: `pk:${key}#${c.i}`, name, casterId: a.id, side: a.side, dc: save ? dcOf(save, a) : 0, slotLevel: 0, hexes,
-          ...(s0 === undefined ? { until: state.round + 9 } : s0 === 'kalici' ? {} : { until: state.round + s0 - 1 }), spec, ...(p.hasar !== undefined ? { damage: formul(p.hasar, a) } : {}) } });
+        const gercek = p.zemin as 'ice' | 'web' | undefined;
+        while ((state.map.zones ?? []).some((z) => z.id === (gercek === 'ice' ? `surface:ice:${n}` : `pk-zemin:${a.id}:${n}`))) n++;
+        const zone0: SpellZone = { id: `pk-zemin:${a.id}:${n}`, spellId: `pk:${key}#${c.i}`, name, casterId: a.id, side: a.side, dc: save ? dcOf(save, a) : 0, slotLevel: 0, hexes,
+          ...(s0 === undefined ? { until: state.round + 9 } : s0 === 'kalici' ? {} : { until: state.round + s0 - 1 }), spec, ...(p.hasar !== undefined ? { damage: formul(p.hasar, a) } : {}) };
+        // METIN-DUZELT PR H (211 verisi): gerçek buz ya da ağ; `hemen`: açılınca içindekiler zarını hemen atar.
+        const zone = gercek ? gercekZemin(gercek, zone0, spec, n) : zone0;
+        evs.push({ type: 'zone_created', zone });
+        if (p.hemen === true) {
+          let cur = applyEvents(state, evs);
+          for (const x of Object.values(cur.combatants)) {
+            if (!x.pos || x.hp <= 0 || !bodyInZone(cur, zone, x, x.pos)) continue;
+            const t = triggerEvents(cur, zone, x.id, rng);
+            evs.push(...t);
+            cur = applyEvents(cur, t);
+          }
+        }
       }
       return evs;
     }
@@ -1056,7 +1087,8 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
   // Hedef ve altıgen denetimi: ilk hedefli ilkelin hedefleri.
   for (const { p, i } of d.prims) {
     if (p.tur === 'isinlan' && to && state.map && actor.pos) {
-      const why = teleportProblem(state, actor, to, { rangeFt: ft(p, 'mesafeFt', actor), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
+      // METIN-DUZELT PR G (212): başkasını ışınlamada menzil seçilen yaratıktan ölçülür.
+      const why = p.baskasi === true ? baskasiProblem(state, actor, targetId ? state.combatants[targetId] : undefined, p, to) : teleportProblem(state, actor, to, { rangeFt: ft(p, 'mesafeFt', actor), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
       if (why) return why;
     }
     if (['dost', 'dostVeyaKendi', 'dusman', 'vurulan', 'alan'].includes(val<string>(p, 'hedef'))) {
@@ -1198,6 +1230,25 @@ registerHitHook((state, actor, target, ctx, rng) => {
 /** Görev KUCUK-MOTOR 1 (198+): büyü saldırısı isabeti: `isabet` tetikli `buyuSaldirisi` ilkelleri (silah isabetiyle aynı ilkel, aynı turda bir). */
 registerBuyuIsabet((state, actorId, targetId, info, rng) => (kucukMotorOn(state) && state.combatants[actorId]?.paket
   ? autoEvents(state, actorId, 'isabet', rng, state.combatants[targetId], (p) => p.buyuSaldirisi === true, { kind: { spell: true, ...info } }) : []));
+
+/** METIN-DUZELT PR G: `p212.ts`in kurtulma yolu (ilkelin `save`'i). */
+const kurtulma212 = (c: Ctx) => (s: BattleState, t: Combatant, dice: string | null, type: string, yari: boolean) => saveEvent(s, c, t, dice, type, yari);
+/** Görev METIN-DUZELT PR G (212 verisi): tepkinin ardı (geri tepme ışını, buhar, sonraki isabete element) ve Siperli Saplama. */
+p212Son({
+  isin: (s, me, foe, ad, x, rng) => [saveEvent(s, { actor: me, feat: { key: 'p212', ad, ilkeller: [] } as unknown as PaketOzellik, p: { tur: 'hasar', ad, save: x.save }, i: 0, rng, manual: true }, foe, x.zar, x.hasarTuru, x.save.yari === true).ev],
+  cevre: (s, me, ft2) => (s.map && me.pos ? cevre166(s, me, me.pos, ftToHex(ft2, s), { cols: s.map.tiles[0]?.length ?? 0, rows: s.map.tiles.length }) : []),
+  isabetEk: (s, me, r, zar, tur) => { const e = runPrim(s, { actor: me, feat: r.feat, p: { tur: 'sonrakiIsabet', zar, hasarTuru: tur, saldiri: 'hepsi', sure: 'hedefSonrakiTurSonu' } as unknown as Ilkel, i: r.i, rng: () => 0, manual: false }); return typeof e === 'string' ? [] : e; },
+});
+
+/** Görev METIN-DUZELT PR H (211 verisi): `ekHasar.nesneye`: aynı ek zar nesneye ve büyü duvarı paneline isabette de (Kaya Yaran). */
+registerNesneHasari((state, actor, option, critical, rng) => (actor.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller.filter((p) => p.tur === 'ekHasar' && p.nesneye === true
+  && !option.spell && featWeaponOk(state, f, option.weaponId))).reduce((n, p) => n + rollDice(formul(p.zar, actor), rollTag(rng, { kind: 'damage', by: actor.id }), critical).total, 0));
+
+/** Görev METIN-DUZELT PR H (211 verisi): ateşle patlayan işaret (`paket/p211.ts`; Yanıcı Reçine Yağı). */
+registerCommandEnd((before, next, events, _cmd, rng) => atesPatlamalari(before, next, events, (s, sahip, t, e) => {
+  const k = e.e211?.atesPatlar as { zar: string; dc: number };
+  return saveEvent(s, { actor: sahip, feat: { key: e.id, ad: e.name, ilkeller: [] } as unknown as PaketOzellik, p: { tur: 'hasar', ad: e.name, save: { yetenek: 'dex', dc: k.dc, yari: true } }, i: 0, rng, manual: true }, t, k.zar, 'fire', true).ev;
+}));
 
 /** P7: saldırı türü süzgeci (ekHasar ile aynı). */
 function attackKindOk(p: Ilkel, ctx: { spell: boolean; melee: boolean; ranged: boolean }): boolean {
@@ -1531,13 +1582,17 @@ registerAction({
       // Görev HARIS-ESYA (180+): tabanlı bossun eşyayla ışınlanması yerini `ai/esyaAi.ts` seçer.
       if (actor.tabanId && esya180On(state) && d.feat.key.startsWith('esya:') && d.prims.some((x) => x.p.tur === 'isinlan')) continue;
       // KUCUK-MOTOR 3 (202+): bu tur işe yaramayacak düğme (`ai/kucukMotor202.ts`).
-      if (dugmeGereksiz(state, actor, d)) continue;
+      if (dugmeGereksiz(state, actor, d) || ozelOkDugmesi(d)) continue;
       const need = dugmeNeeds(d);
       const base = { type: 'use_feature' as const, actorId: actor.id, feature: f.key };
       const targets = need.target === 'enemy' ? h.foes.slice(0, 3) : need.target === 'ally' ? h.allies.filter((x) => x.hp < x.maxHp || d.prims.some((y) => y.p.tur !== 'iyilestirme')).slice(0, 3)
         : need.target === 'any' ? [...h.foes.slice(0, 2), ...h.allies.slice(0, 2)] : [null];
       for (const t of targets) {
         if (t && bicakGereksiz(state, actor, d, t)) continue;
+        // METIN-DUZELT PR G (212): başkasını ışınlama yalnız düşmanı zararlı yüzeye koyarken aday; sıçrayış her düşmanın çevresine.
+        if (konumDugmesi(d)) { if (t && t.side !== actor.side) for (const hx of konumAdaylari(state, d, t)) out.push({ ...base, targetId: t.id, to: hx } as Command); continue; }
+        if (d.prims.some((x) => x.p.tur === 'hucum')) { for (const f of h.foes.slice(0, 3)) if (f.pos) out.push({ ...base, to: f.pos } as Command); continue; }
+        if (d.prims.some((x) => x.p.tur === 'sicrayisSaldirisi')) { for (const f of h.foes.slice(0, 2)) if (f.pos) for (const hx of hexesAround(state, f.pos, 1).filter((x) => !occupantAt(state, x)).slice(0, 4)) out.push({ ...base, to: hx } as Command); continue; }
         if (!need.hex) { out.push({ ...base, ...(t ? { targetId: t.id } : {}) }); continue; }
         // Altıgen adayları: düşmanın kendisi (alan/yüzey) ya da düşmana bitişik boş altıgen (ışınlanma).
         const foe = h.foes[0];

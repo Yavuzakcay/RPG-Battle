@@ -42,6 +42,12 @@
    "katman": "zemin",
    "etiket": []
   },
+  "acid": {
+   "katman": "zemin",
+   "etiket": [
+    "acid"
+   ]
+  },
   "warning": {
    "katman": "isaret",
    "etiket": []

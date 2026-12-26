@@ -1,0 +1,46 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "m211-ilkeller",
+ "name": {
+  "tr": "METIN-DUZELT PR H ilkelleri (kurgusal)",
+  "en": "METIN-DUZELT PR H primitives (fictional)"
+ },
+ "author": "Test",
+ "subclasses": [
+  {
+   "id": "esya-sinayici-211",
+   "class": "ranger",
+   "name": {
+    "tr": "Eşya Sınayıcı 211",
+    "en": "Item Tester 211"
+   },
+   "role": {
+    "tr": "Kurgusal sınayıcı (test)",
+    "en": "Fictional tester (test)"
+   },
+   "features": [
+    {
+     "id": "esya-isi",
+     "level": 3,
+     "name": {
+      "tr": "Eşya İşi",
+      "en": "Item Work"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "buyuKaldir",
+       "tetik": "isabet",
+       "enCokSeviye": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

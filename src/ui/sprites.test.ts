@@ -80,7 +80,7 @@ describe('sprite eşlemesi', () => {
     expect(hexHash({ col: 3, row: 5 })).toBe(hexHash({ col: 3, row: 5 }));
   });
   it('K16A: öncelik sırası; çakışan altıgen yalnızca yüksek öncelikli türün; sıvı/katı taban opak, yağ ≥ 0,92 ve koyu', () => {
-    expect(SURFACE_PRIORITY).toEqual(['alev', 'patlama', 'yag', 'gres', 'buz', 'su', 'zehir', 'buhar', 'sis', 'ag']);
+    expect(SURFACE_PRIORITY).toEqual(['alev', 'patlama', /** METIN-DUZELT PR H */ 'asit', 'yag', 'gres', 'buz', 'su', 'zehir', 'buhar', 'sis', 'ag']);
     const a = { col: 3, row: 3 }, b = { col: 4, row: 3 };
     const own = surfaceOwners([{ id: 'sis', kind: 'sis', hexes: [a, b] }, { id: 'su', kind: 'su', hexes: [b] }, { id: 'ag', kind: 'ag', hexes: [a] }]);
     expect(own.get('3,3')).toBe('sis');
