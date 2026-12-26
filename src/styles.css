@@ -518,6 +518,8 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-list { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; margin-bottom: 8px; }
 .monster-search { flex: 1; min-width: 0; box-sizing: border-box; }
 .monster-filter { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+/* Telefonda arama kutusu kendi satırında (yoksa yazılamayacak kadar daralır). */
+@media (max-width: 520px) { .monster-filter { flex-wrap: wrap; } .monster-search { flex-basis: 100%; } }
 .monster-scope { margin: 0 0 6px; font-size: 0.9em; }
 .monster-tier { margin: 8px 0 2px; font-size: 1em; position: sticky; top: 0; background: var(--card); padding: 2px 0; }
 .monster-tier small { color: var(--mute); font-weight: 400; }
@@ -526,6 +528,12 @@ li.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8p
 .monster-row .winter { color: #5aa9e6; }
 .monster-row > .warn, .monster-row > span > .warn { font-weight: 700; font-size: 0.9em; }
 .monster-row .roster-add { margin-left: auto; white-space: nowrap; }
+/* Uzun seçenekli menü (zar modu) dar ekranda sayfayı genişletmesin. */
+.gm-goals select { max-width: 100%; }
+/* 360 px: kadro düğmesi ve sayaç yan yana sığmaz; sayaç alt satırın sağına iner. */
+.monster-row:has(.roster-add) { flex-wrap: wrap; }
+.monster-row:has(.roster-add) > span:first-child { flex: 1 1 110px; min-width: 0; }
+.monster-row:has(.roster-add) > .stepper { margin-left: auto; }
 .custom-monster { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .custom-monster input { width: 110px; }
 .status-list { list-style: none; padding: 0; margin: 0; }

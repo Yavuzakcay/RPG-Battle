@@ -15,6 +15,26 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
 - **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
 - **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
+## HAZIR-SAVAS: Akın tablosundaki savaş tek başına (2026-12-26; yalnız kurulum; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Yer:** Game Master kurulumunda harita ile düşmanlar arasında "Kendim kurayım | Hazır savaş". Kapalı gelir; "Kendim kurayım" bugünkü akış. Odada ve odasız aynı ekran.
+- **Veri:** yeni liste yok. Tabloda her haritanın bant ve zorluk başına tek savaşı var; liste, ölçek, sığma ve görev Akın'ın kendi işlevlerinden. Kart ve görev şeridi de Akın'ınkiler; kart burada tema, düşmanlar, görev ve "Neredeyse yenilmez" yazar.
+- **Seçince** düşmanlar kurulumun sayaçlarına, görev hedef taslağına yazılır; can çarpanı kartların altında yazar. Game Master sonra düşman ekler, çıkarır, görevi kapatıp açar. Elle eklenen yeni türün canı ölçeklenmez.
+- **Parti ya da gündüz/gece değişince** dokunulmamış liste kendiliğinden yeniden ölçeklenir, dokunulmuş liste kalır. "Kendim kurayım" ve harita değişimi dokunulmamış seçimi seçimden önceki kuruluma çevirir.
+- **Harita mekanikleri** Game Master'ın kurulumundaki gibi kalır: Akın'ın on bir haritada kapattıkları (ör. ork kampının takviyesi) burada kendiliğinden kapanmaz (kullanıcı kabul etti).
+- **Savaş sonu:** ödül ve "akın sürüyor" cümlesi yok. Görev başarısızsa başlık yalnız "Görev başarısız: <ad>"; günlük de böyle yazar (Akın'da da).
+- **Tutsak Ejderha akınının kendi teması var** (kullanıcı kararı): "Tutsak Ejderha ve muhafızları" / "The Captive Dragon and its guardians". "Sfenksler" yalnız Sfenksin Sınavı'nda. Tek savaşta kart bütün akının temasını yazdığı için ejderhanın yanında "Sfenksler" okunuyordu.
+- **Tabloda olmayan görünen haritalar** (seçenek çizilmez; kullanıcı kabul etti): Kara Malek Krateri'nin sekiz haritası (Ayaz Ocağı, Şimşek Santrali, Neon Arena, Çekirdek Taht, Savaş Dökümhanesi, Saat Kulesi, Vaat Edilen Bahçe, Yaşayan Laboratuvar).
+- **360 px kurulum ekranında önceden kalan üç taşma da düzeldi:** kadro düğmeli kâğıt boss satırı, zar modu menüsü, ezilen canavar arama kutusu.
+- **Denge ölçülmedi, ayar yapılmadı.** Doğrulama: typecheck, ilgili testler, aktarıcı denetimi, build (ana parça 490,18 / 500 kB), `check:harita` 187/187; uçtan uca `scripts/hazir-savas-e2e.mjs` ve Akın'ın tablo bölümü, telefon ve masaüstü. `check:ses` atlandı (ilgisiz).
+## TEMIZLIK: kullanılmayan görseller, belge görselleri ve ölü kod (2026-12-26; oyun, kural ve kayıt sürümü aynı)
+
+- **Rapor görselleri depoya girmez** (kullanıcı kararı): sohbette gösterilir. Bugüne kadarki 1030 belge görseli (387 MB) ve 24 zemin önizlemesi (`*-zemin.png`, 119 MB) silindi; aşağıdaki eski kayıtlarda geçen yolları git geçmişinden açılır. Üreten betikler ve bütün metinler (md, csv, json) yerinde.
+- **`public/`:** hiç çizilmeyen 52 dosya silindi (4 Volkan v2, 4 eski harita, 7 eski gaz, 8 duman dokusu, 2 eski varil, 11 efekt şeridi, 16 simge). Kesim tablosunda adları durur, `atla` yüzünden kesilmez (ikon sayfalarında da); ham sayfaları `assets-ham/efekt/`'te.
+- **Bekleyen:** 144 çalgı ikonu, eşyaları eklenecek.
+- **Yeni test** `src/app/kullanilmayanPublic.test.ts`: `public/`'te oyunun anmadığı görsel, ses ya da video kalırsa kırmızı (karakter jetonları ve dünya karoları hariç).
+- **Ölü kod:** `celestialEnabled` (Celestial K49'dan beri kalıcı ırk) ve yinelenen `npm run efekt-tablosu` kalktı; `buyu-efekt-tablosu` aynı.
+
 ## METIN-DUZELT PR E: itilme koruması Shove ve sürüklemede de; kalan güçlerin tablosu (2026-12-26; kural sürümü 206, kayıt sürümü aynı)
 
 - **Ne vardı:** eşyanın ve özelliğin itilme koruması yalnız ortak itme yolunda (`motion.ts` `forcedMove`) soruluyordu. Shove, yakalayanın sürüklemesi ve Telekinesis kendi yolundan gittiği için korumaya hiç bakmıyordu.

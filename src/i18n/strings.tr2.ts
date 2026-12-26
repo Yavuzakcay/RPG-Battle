@@ -158,8 +158,8 @@ export const TR_EXTRA = {
     // AKIN-20: seviye bandı ve dört akın kartı.
     band: 'Seviye bandı', bandParty: 'partin', pickRun: 'Akını seç', finalLabel: 'Final', missions: 'Görevler', mission: (n: number, ad: string) => `${n}. savaş: ${ad}`, noMission: 'Görev yok',
     deadly: 'Neredeyse yenilmez',
-    under: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en az ${a}. seviyeye göre gelir, çok zorlanırsın.`,
-    over: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu akınlar ${a}–${b} için: düşmanlar en çok ${b}. seviyeye göre gelir, kolay geçer.`,
+    under: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu bant ${a}–${b} için: düşmanlar en az ${a}. seviyeye göre gelir, çok zorlanırsın.`,
+    over: (lv: number, a: number, b: number) => `Partin ${lv}. seviye, bu bant ${a}–${b} için: düşmanlar en çok ${b}. seviyeye göre gelir, kolay geçer.`,
     missionNext: (ad: string) => `Görev: ${ad}`, missionNote: 'Tamamlarsan ödül seçeneklerine bir eşya daha eklenir. Yapamasan da düşmanları yenmek savaşı kazandırır; görev başarısız olursa bu savaşın ödülü yok, akın sürer.',
     passed: (n: number) => `${n}. savaş geçildi`, resultPassed: (n: number, all: number) => `${n}/${all} savaş geçildi`, missionState: { tamam: 'tamamlandı', yapilmadi: 'tamamlanmadı', basarisiz: 'başarısız' } as Record<string, string>,
     rules: (kisa: number, uzun: number) => `Koşu boyunca ${kisa} kısa, ${uzun} uzun dinlenme. Karakterlerinin dinlenmiş kopyası oynar: buradaki ölüm ve kayıp asıl karaktere yazılmaz.`,
@@ -727,6 +727,12 @@ export const TR_EXTRA = {
     /** TEMIZLIK-DND C kararı: SRD 5.2.1 karşılaşma bütçesi (XP Budget per Character). */
     xpTier: (tier: string, xp: number, budget: number) => `SRD zorluğu: ${tier} (düşman XP ${xp}; partinin Yüksek bütçesi ${budget}).`,
     xpTiers: { low: 'Düşük', moderate: 'Orta', high: 'Yüksek', over: 'Yüksek bütçenin üstünde' } as Record<string, string>,
+    // Görev HAZIR-SAVAS: haritanın Akın'daki savaşı tek başına.
+    hazirSavas: {
+      title: 'Hazır savaş', own: 'Kendim kurayım', mission: 'Savaşın görevi',
+      hint: 'Bir zorluk seç: düşmanlar ve varsa görev kurulur. Aşağıda düşman ekleyip çıkarabilir, görevi kapatabilirsin.',
+      placed: 'Kuruldu; düşmanlar aşağıdaki listede.', scaled: (yuzde: number) => `Canları partine göre %${yuzde}.`,
+    },
     // Görev ODA-8b (ODA-TASARIM §11.7): hazır karşılaşma (bölge karşılaşma üreteci).
     hazir: {
       title: 'Hazır karşılaşma',

@@ -3,6 +3,7 @@
  * listeden düşmanlar, biten savaştan üye durumları. Simülasyon ya da Serüven verisi içe aktarmaz (Akın APK'da da çalışır).
  */
 import { combatantFromMonster, combatantFromSheet, type BattleState, type Combatant } from '../battle';
+import { swimSpeedAt } from '../battle/srdD1';
 import { getMonster, type Monster } from '../data';
 import type { SavedCharacter } from '../rules/builder';
 import type { CharacterStatus } from '../rules/characterRest';
@@ -32,6 +33,16 @@ export function durakDusmanlari(list: Record<string, number>, ozel: Record<strin
   }
   return foes;
 }
+
+/** Yalnız yüzen (karada en çok 10 ft sürünen) yaratık: suya yerleşir. */
+export function yalnizYuzer(id: string): boolean {
+  if (id.startsWith('kagit:')) return false;
+  const m = getMonster(id);
+  return !m.fly && m.speed <= 10 && (m.swim ?? swimSpeedAt(id) ?? 0) > m.speed;
+}
+
+/** Savaşçılardan suya yerleşecekler (`createMapBattle` `suda`). */
+export const suCanlilari = (foes: readonly Combatant[]): Set<string> => new Set(foes.filter((c) => c.monsterId && yalnizYuzer(c.monsterId)).map((c) => c.id));
 
 /** Biten savaştan üyelerin yeni durumu (normal savaştakiyle aynı hesap). */
 export function uyeDurumlari(j: JourneyState, final: BattleState): Record<string, CharacterStatus> {

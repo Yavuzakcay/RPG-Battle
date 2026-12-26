@@ -14,17 +14,18 @@ import { seededRng } from '../../rules/dice';
 import { B, FX, SPELL_FX, fxShots, groundFx } from './fxPlan';
 import { field, verifySpell } from './e2Verify';
 
-type Rec = { kare: number; sure: number; yol: string; kaynak: string; kullanilmiyor?: boolean; dongu: boolean };
+type Rec = { kare: number; sure: number; yol: string; kaynak: string; dongu: boolean };
 const recs = (e2 as unknown as { efektler: Record<string, Rec> }).efektler;
 const spell = (id: string) => spells.find((s) => s.id === id)!;
 
 describe('Kuyruk E4: içe aktarma', () => {
-  it('iki sayfa kayıtlı (klasör efekt); su satırı işaretli "kullanılmıyor" ve hiçbir bağlamada yok', () => {
-    const sh = (kesim as unknown as { sayfalar: Record<string, { klasor?: string; adlar: string[]; kullanilmiyor?: string[] }> }).sayfalar;
+  it('iki sayfa kayıtlı (klasör efekt); su satırı kesilmez (`atla`) ve hiçbir bağlamada yok', () => {
+    const sh = (kesim as unknown as { sayfalar: Record<string, { klasor?: string; adlar: string[]; atla?: string[] }> }).sayfalar;
     expect(sh['zemin-ek']?.klasor).toBe('efekt');
     expect(sh['zemin-ek']?.adlar).toEqual(['zemin-yag', 'zemin-dikenli', 'zemin-sulu-kar', 'zemin-bocek', 'zemin-su-eski', 'zemin-dokunac']);
     expect(sh['isin-ek']?.adlar).toEqual(['isin-prizma', 'isin-kuvvet', 'isin-nekrotik', 'isin-asit']);
-    expect(recs['efekt-zemin-su-eski']?.kullanilmiyor).toBe(true);
+    expect(sh['zemin-ek']?.atla).toEqual(['zemin-su-eski']);
+    expect(recs['efekt-zemin-su-eski']).toBeUndefined();
     const bound = JSON.stringify([B.zemin, B.isin, SPELL_FX]);
     expect(bound).not.toContain('zemin-su-eski');
     // Prizma satırının çıkış kıvılcımı olan ilk karesi döngüden çıkarıldı (3 kare); diğer ışınlar 4.
