@@ -206,6 +206,7 @@ import { breathOf } from './battle/breath';
 import { useEffectsDensity, useEffectsSetting, useSpriteAnimSetting } from './ui/effectsSetting';
 import { seyirciAnimasyonu } from './ui/arena/seyirciPlan';
 import { saveMapTint, storedMapTint } from './ui/mapTintSetting';
+import { storedHexRaw } from './ui/hexRawSetting';
 import { RageFlames } from './ui/RageFlames';
 import { LOOP_SCALE, MAX_ANIMATED, ROTATE_MS, beamFor, limitBadges, filterStyle, loopEffectsFor, outlineColor, placeLoops, tokenFilters, type BeamKind } from './ui/statusFx';
 import { useDiceFlow, type RemoteAsker } from './ui/diceFlow';
@@ -4424,7 +4425,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {/* Kuyruk MB6: altıgendeki bineğin binicisi ya da binicinin bineği (yalnız görsel). */}
                 {(() => { const who = occupantAt(state, infoHex); const rid = who?.rider ? state.combatants[who.rider] : undefined; const mnt = who?.riding ? state.combatants[who.riding] : undefined;
                   return rid ? `${B.mb6.ridden(displayName(rid))} · ` : mnt ? `${B.mb6.riding(displayName(mnt))} · ` : ''; })()}
-                {terrainInfo(state, infoHex, actor, { raw: import.meta.env.DEV })}</span>
+                {terrainInfo(state, infoHex, actor, { raw: storedHexRaw() })}</span>
               <button className="hud-btn small" aria-label={t().common.close} onClick={() => setInfoHex(null)}>✕</button>
             </div>
           )}

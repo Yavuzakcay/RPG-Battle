@@ -16,7 +16,7 @@ import { useGeri } from '../app/geriTusu';
 import { armor, classDataLoaded, classes, getClass, items, loadMonsters, monsters, monstersLoaded, races, spells, weapons } from '../data';
 import { classBlurb, featInfo, raceBlurb, raceTraitLines } from '../ui/descriptions';
 import { describeTr } from '../ui/trDesc';
-import { monsterAvatar, sheetAvatar } from '../battle/avatar';
+import { monsterAvatar, genericTokenRetired, sheetAvatar } from '../battle/avatar';
 import { ABILITIES, abilityModifier, type Ability } from '../rules/abilities';
 import {
   POINT_BUY_BUDGET, STANDARD_ARRAY, alternativeCantrips, tomeCantrips, assignScore, resetScores, suggestScores, rollAbilityScores, rolledScores, backgroundPattern, canRaiseBonus, characterIssues, discoveryCap, discoveredSpells, secretsOpen, pointBuyCost, spellCounts, usesStandardArray, spellLimits, spellOptions, suggestedScores,
@@ -37,7 +37,7 @@ import { uyelikleriOf } from '../rules/odaUyeligi';
 import { creationAlignment, manualEdit, manuallyEdited, pickSquare, registeredAlignment, setAxis, squareAxes, suggestedStart, withAxis } from '../rules/alignmentShift';
 import { DiceStep } from '../ui/DiceStep';
 import { RecoBar, RecoProvider, RecoTag, useRecoSets } from './builder/Reco';
-import { applyReco, clearReco } from './builderDefaults';
+import { applyReco, clearReco, emptyBoonIssues } from './builderDefaults';
 import '../app/alignDiceHook';
 import { axesOf, KATKI_CARPANI, labelOf, migrateAlignment, samePoint, squareCenter, squareOf, startContributions, startValue, type Alignment, type Axes, type Bucket, type Contribution } from '../rules/alignment';
 import { AWAKENING_OPTIONS, CELESTIAL, type AwakeningOption } from '../rules/celestialData';
@@ -201,7 +201,8 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   // Görev METIN-DUZELT PR C: uyum koşulu yalnız bu düzenlemede takılan eşyada (kayıtta olan eşya muaf); büyü adımının sorunlarından önce.
   const eskiEsya = [...props.initial.sheet.itemNames, ...(props.initial.sheet.canta ?? [])];
   const takma: CharacterIssue[] = takmaSorunlari(final.sheet, eskiEsya).map((x) => ({ step: 'equipment', text: `${x.ad}: ${takmaMetni(x.engel)}` }));
-  const kuralSorunlari = characterIssues(final, { carryRule });
+  // UNUTULANLAR-1: boş Epic Boon yuvası da sorun (yalnız oluşturucuda; seçim kipinde değil).
+  const kuralSorunlari = [...characterIssues(final, { carryRule }), ...(props.choices ? [] : emptyBoonIssues(final.sheet))];
   const son = kuralSorunlari.findIndex((x) => x.step === 'spells' || x.step === 'summary');
   const allIssues = takma.length === 0 ? kuralSorunlari : son < 0 ? [...kuralSorunlari, ...takma] : [...kuralSorunlari.slice(0, son), ...takma, ...kuralSorunlari.slice(son)];
   // Görev B93: seçim kipinde açılıştaki sorunlar (sayfada tutulmayan sınıf becerileri gibi) sayılmaz.
@@ -637,6 +638,11 @@ function IdentityStep({ c, setC, set, suggest }: StepProps) {
             onClick={() => pickGender(g)}>{g === 'erkek' ? T.male : T.female}</button>
         ))}
       </span>
+      {/* UNUTULANLAR-1: alt sınıf jetonu yerine sınıfın genel jetonu; genel jetonu olmayan ırkta (Dragonborn) ve özel avatarda yok. */}
+      {!s.avatar && !genericTokenRetired(s.raceId) && (
+        <label className="toggle klasik-gorunum" title={T.wiz.klasikYardim}><input type="checkbox" checked={!!s.klasikGorunum}
+          onChange={(e: { target: { checked: boolean } }) => set({ klasikGorunum: e.target.checked || undefined })} /> {T.wiz.klasik} <InfoPop text={T.wiz.klasikYardim} /></label>
+      )}
       {genderNote && <p className="soft-warn gender-subclass-note" role="status">{genderNote}</p>}
       {s.level >= experimentalFrom(s.classId, s.subclassId) && <p className="warn">{T.experimental(experimentalFrom(s.classId, s.subclassId))}</p>}
     </div>

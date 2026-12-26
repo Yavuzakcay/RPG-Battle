@@ -30,6 +30,7 @@ import { possessedEffect } from './possessionCore';
 import { registerAllyHit } from './reactionHooks';
 import { registerTurnStart } from './turnHooks';
 import { zihinAcilisOn, zihinOn } from './zihinSurum';
+import { mindWardOn } from './zihinSiper';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 
 import { DODGE_SAVE_SUFFIX, MIND_SAVE_LABEL } from './zihinCore';
@@ -53,6 +54,8 @@ export function mindTargetProblem(state: BattleState, j: Combatant, t: Combatant
   if (homeSide(t) === homeSide(j) || t.civilian) return 'düşman değil';
   if (t.hp <= 0 || t.life === 'dead' || !isTargetable(t) || isIntangible(t) || !t.pos) return 'ayakta değil';
   if (t.possessionImmune?.includes(j.id)) return 'bağışık';
+  const siper = mindWardOn(state, t);
+  if (siper) return siper;
   if (pfegWarded(state, t)) return 'Protection from Evil and Good';
   if (possessedEffect(t) || t.possessing) return 'ele geçirilmiş';
   if (Object.values(state.combatants).some((o) => o.id !== j.id && o.zihin?.konak === t.id && o.hp > 0)) return 'başka bir zihin içinde';

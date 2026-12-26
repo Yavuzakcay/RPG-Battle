@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 208, kayıt sürümü aynı)
+
+- **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı); bu yüzden Game Master kurulumunda "Hazır savaş" seçeneği de yok.
+- **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
+- **Anka Ateşi Meşalesi (208):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 208 = 207 (`src/sim/zihinSiperRegresyon.test.ts`).
+- **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
+- **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
+- **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
+## ESKI-HARITA-DISI: eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26; kural ve kayıt sürümü aynı)
+
+- Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
+- `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
+
 ## MENU-HASAR-HAK PR 2: menü satırlarında ⓘ açıklama kartı (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
 
 - Büyü, Saldır, Özel, Eşya ve nefes/alan satırlarının sağında ayrı bir ⓘ düğmesi var (44 px). Satır düğmesinin dışında durduğu için kapalı ya da hakkı bitmiş satırda da açılır ve nedeni en üstte yazar. Kart komut göndermez, satırı seçmez, menünün yerini değiştirmez.

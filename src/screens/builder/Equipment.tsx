@@ -35,6 +35,8 @@ import { GlyphBadges, GlyphText } from '../../ui/glyph/Glyph';
 import { itemGlyphs } from '../../ui/glyph/glyphs';
 import { RecoBar, RecoTag, useRecoSets } from './Reco';
 import { SocketPanel } from './Sockets';
+import { Instruments } from './Instruments';
+import { isCalgi } from '../../ui/calgi';
 import { isStone } from '../../rules/sockets';
 import type { Item } from '../../data';
 import { takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
@@ -135,8 +137,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const attuneFull = attuned >= attuneMax;
   const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));
   const engelMetni = (it: Item): string | null => { const e = engelOf(it); return e ? takmaMetni(e) : null; };
-  // Büyülü silah, zırh ve kalkan kendi bölümünde.
-  const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i && !kusanmaTuru(i));
+  // Çalgılar ile büyülü silah, zırh ve kalkan kendi bölümlerinde.
+  const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i && !isCalgi(i.id) && !kusanmaTuru(i));
   const eklenebilir = items.filter((it) => !kusanmaTuru(it) && !isStone(it.id) && !it.gizli);
   const satirlar = kusanmaSatirlari(s);
   const taslar = useTasNotu(s);
@@ -294,6 +296,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             </Fold>
           ) : null}
         </div>
+
+        <Instruments s={s} set={set} />
 
         {/* Eşyalar: yalnız uyum gerektirenler sayılır (en çok 3; Thief 13'te 4). */}
         <div className="eq-group">

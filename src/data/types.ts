@@ -1063,7 +1063,7 @@ export interface KatalogEsya {
   eskiAd?: string;
   /** Görev BUMERANG PR 1: `siradan` (Common; düz Boomerang). */
   nadirlik: 'siradan' | 'olagandisi' | 'nadir' | 'cokNadir' | 'efsanevi' | 'yadigar';
-  tur: 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli';
+  tur: 'silah' | 'zirh' | 'kalkan' | 'tuketilebilir' | 'aksesuar' | 'sihirli' | 'calgi';
   /** PDF başlığındaki sınıf/yuva ("Savaş silahı (yakın dövüş)", "başlık", "yüzük"…). */
   yuva: string;
   /** Uyum koşulu ("Büyücü", "Druid"); yoksa yalnız `Item.attunement`. */

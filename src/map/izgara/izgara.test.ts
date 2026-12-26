@@ -174,7 +174,7 @@ describe('pilot ızgaralar', () => {
     ['col-sutun-harabesi', { toplam: 630, icerde: 630, engel: 29, yariEngel: 78, cikis: 9 }],
     ['col-vaha', { toplam: 630, icerde: 630, engel: 202, yariEngel: 57, cikis: 9 }],
     ['yeralti-nehri', { toplam: 630, icerde: 273, engel: 6, yariEngel: 9, cikis: 10 }],
-    ['derinlikler-isinlanma-salonu', { toplam: 630, icerde: 419, engel: 79, yariEngel: 38, cikis: 10 }],
+    ['derinlikler-isinlanma-salonu', { toplam: 630, icerde: 419, engel: 80, yariEngel: 38, cikis: 11 }],
     ['derinlikler-kripta-buz', { toplam: 198, icerde: 198, engel: 19, yariEngel: 0, cikis: 8 }],
     ['derinlikler-kripta-donen-zemin', { toplam: 700, icerde: 229, engel: 0, yariEngel: 34, cikis: 8 }],
     ['derinlikler-kripta-galeri-a', { toplam: 1560, icerde: 604, engel: 0, yariEngel: 20, cikis: 11 }],

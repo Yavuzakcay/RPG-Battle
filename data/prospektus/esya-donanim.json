@@ -378,6 +378,36 @@
    "ne": "4 pint su alan su tulumu.",
    "risk": "Yeterince su içmeyen karakter susuzluk (dehydration) tehlikesiyle karşılaşır.",
    "maliyet": "2 SP"
+  },
+  "lute": {
+   "ne": "Sapı kısa, gövdesi armut biçimli telli çalgı; parmakla çalınır.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 35 GP.",
+   "maliyet": "Varies"
+  },
+  "flute": {
+   "ne": "Yandan üflenen ince nefesli çalgı.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 2 GP.",
+   "maliyet": "Varies"
+  },
+  "horn": {
+   "ne": "Uzaktan duyulan, gür sesli nefesli çalgı.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 3 GP.",
+   "maliyet": "Varies"
+  },
+  "bagpipes": {
+   "ne": "Hava tulumundan beslenen, sesi hiç kesilmeyen çok borulu nefesli çalgı.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 30 GP.",
+   "maliyet": "Varies"
+  },
+  "pan-flute": {
+   "ne": "Yan yana bağlanmış farklı boyda kamışlardan üflenen çalgı.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 12 GP.",
+   "maliyet": "Varies"
+  },
+  "lyre": {
+   "ne": "İki kollu küçük bir çerçeveye gerilmiş telleri parmakla çalınan çalgı.",
+   "nasil": "Çalgıda yeterliysen Utilize eylemiyle bilinen bir ezgiyi çalarsın (DC 10) ya da doğaçlama yaparsın (DC 15); kontrolde CHA kullanılır. Fiyatı 30 GP.",
+   "maliyet": "Varies"
   }
  }
 }

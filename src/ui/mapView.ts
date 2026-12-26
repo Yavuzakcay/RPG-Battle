@@ -254,8 +254,8 @@ export function areaPreview(state: BattleState, actor: Combatant, spell: Spell, 
 }
 
 /**
- * Altıgenin zemin bilgisi: harf, ad, siper, yükseklik, hareket, gizlenme. Görev ARAYUZ-SADE-5: ham zemin harfi (`"n"`) yalnız
- * `raw` ile (savaş ekranı geliştirme sunucusunda verir); oyuncu bilgi kutusunda yalnız adı görür.
+ * Altıgenin zemin bilgisi, oyuncu sırasıyla (UNUTULANLAR-1): zeminin adı → geçiş → siper → saklanma → tehlike, yükseklik, yüzey, nesne.
+ * Koordinat, ham zemin harfi (`"n"`) ve 0 yükseklik yalnız `raw` ile (Ayarlar ▸ Geliştirici "Altıgen ham bilgisi", `hexRawSetting.ts`).
  */
 export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, opts: { raw?: boolean } = {}): string {
   const V = t().view;
@@ -264,32 +264,36 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   // Görev MALEK-HARITA-V2: haritanın kendi zemin adı (asit) iki dilde.
   const zt = getLang() === 'en' ? zeminTuruOf(state, tt.char) : undefined;
   if (zt && zt.name === tt.name) tt.name = zt.nameEn;
-  // Kuyruk 26: yükseklik katmanlı haritada seviye ve ft; rampa.
-  const lvl = state.map?.heights ? V.heightLevel(heightAt(state, o), heightAt(state, o) * levelFeet(state)) : V.height(tt.height);
+  const raw = opts.raw ?? true;
   // Kuyruk K56: arazi × büyü açıkken zemin türü (etiketler) adın yanında.
   const tags = terrainSpellOn(state) ? terrainTags(state, o).map((x) => V.terrainTags[x] ?? x) : [];
-  const parts = [`${hexText(o)} · ${opts.raw ?? true ? `"${tt.char}" ` : ''}${tt.name}${tags.length ? ` (${tags.join(', ')})` : ''}`, lvl, V.move[tt.movement] ?? tt.movement];
+  const parts = [`${raw ? `${hexText(o)} · "${tt.char}" ` : ''}${tt.name}${tags.length ? ` (${tags.join(', ')})` : ''}`];
+  // Geçiş: maliyet, rampa, tırmanma, saplanma, batma, kayma, basamak.
+  parts.push(V.move[tt.movement] ?? tt.movement);
   if (state.map?.heights && isRamp(state, o)) parts.push(V.ramp);
-  if (tt.cover) parts.push(V.coverPlain(tt.cover));
-  // Kuyruk K68c (sürüm 52): yüksekliği bilinen engel (duvar, kapı, panel) görüşü tepesine dek keser.
-  if (tt.blocksSight) parts.push(((top) => (Number.isFinite(top) ? V.blocksSightTo(top) : V.blocksSight))(ruleVersion(state) >= 52 ? obstacleTopFt(state, o) : Infinity));
   // Kuyruk K71b (sürüm 57+): geçilmez engelde tırmanma bilgisi (yüzey DC'si ve çarpanı ya da tırmanılmaz).
   if (climbOn(state) && tt.movement === 'blocked' && !tt.outOfBounds && !tt.flyersPass) parts.push(((s) => (s ? V.climbable(s.topFt, s.dc, s.carpan) : V.unclimbable))(surfaceAt(state, o)));
-  // Gizlenme (Görev K): saklanılabilir mi, neden; sırası gelen savaşçıya göre (bitişik düşman, gece, gözcü).
-  const gizlen = state.map ? hideInfo(state, actor, o) : '';
-  if (gizlen) parts.push(gizlen);
-  // Görev SIPER-GIZLEN: burada hangi düşmana karşı siper alır.
-  const siper = siperInfo(state, actor, o);
-  if (siper) parts.push(siper);
-  if (tt.hazard) parts.push(`${tt.hazard.damage} ${tt.hazard.damageType}`);
   if (isBog(state, o)) parts.push(V.bog);
   else if (tt.rule === 'deepWater' || (ruleOf(state, 'moat')?.terrain === tt.char)) parts.push(V.deepWater);
   if (tt.rule === 'ice' && ruleOf(state, 'ice')) parts.push(V.ice);
+  if (tt.char === CONVEYOR_CHAR && ruleOf(state, 'conveyor')) parts.push(V.conveyor(conveyorFlow(state) !== null));
+  else if (tt.stairs) parts.push(V.stairs);
+  // Siper: zeminin verdiği, görüşü kesmesi, hangi düşmana karşı (Görev SIPER-GIZLEN).
+  if (tt.cover) parts.push(V.coverPlain(tt.cover));
+  // Kuyruk K68c (sürüm 52): yüksekliği bilinen engel (duvar, kapı, panel) görüşü tepesine dek keser.
+  if (tt.blocksSight) parts.push(((top) => (Number.isFinite(top) ? V.blocksSightTo(top) : V.blocksSight))(ruleVersion(state) >= 52 ? obstacleTopFt(state, o) : Infinity));
+  const siper = siperInfo(state, actor, o);
+  if (siper) parts.push(siper);
+  // Gizlenme (Görev K): saklanılabilir mi, neden; sırası gelen savaşçıya göre (bitişik düşman, gece, gözcü).
+  const gizlen = state.map ? hideInfo(state, actor, o) : '';
+  if (gizlen) parts.push(gizlen);
+  if (tt.hazard) parts.push(`${tt.hazard.damage} ${tt.hazard.damageType}`);
   // Görev MALEK-HARITA-V2: çukurun zararı (düşme; dibi yanıyorsa ateş de).
   const pit = tt.rule === 'pitFall' ? ruleOf(state, 'pitFall') : undefined;
   if (pit) parts.push(V.pit(String(pit.damage), (pit.burn as { damage?: string } | undefined)?.damage));
-  if (tt.char === CONVEYOR_CHAR && ruleOf(state, 'conveyor')) parts.push(V.conveyor(conveyorFlow(state) !== null));
-  else if (tt.stairs) parts.push(V.stairs);
+  // Kuyruk 26: yükseklik katmanlı haritada seviye ve ft.
+  const lv = state.map?.heights ? heightAt(state, o) : tt.height;
+  if (raw || lv) parts.push(state.map?.heights ? V.heightLevel(lv, lv * levelFeet(state)) : V.height(lv));
   const loot = ruleOf(state, 'loot');
   if (loot && (tt.char === 'h' || tt.char === 'k')) parts.push(V.loot(String(loot.note ?? V.lootDefault)));
   const marks = mapMarks(state);

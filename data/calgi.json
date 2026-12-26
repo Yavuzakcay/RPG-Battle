@@ -1,0 +1,33 @@
+{
+ "_aciklama": "UNUTULANLAR-1 PR 3: 24 çalgı. `siniflar`: donanım adımında çalgı bölümü açık gelen sınıflar. `calgilar`: eşya kimliği → `tr` ad ve `dosya` (public/esya/calgi/<dosya>-<1..3>.webp, 96 px kucuk/; üç görünüm yalnız çizim, karakterde `calgiGorunum`). Eşya kayıtları: SRD türleri data/items-srd.json (tools:musical-instrument), özgünler data/items-katalog.json (katalog.tur calgi). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok.",
+ "siniflar": [
+  "bard"
+ ],
+ "gorunum": 3,
+ "calgilar": {
+  "lute": { "tr": "Lavta", "dosya": "calgi-lavta" },
+  "flute": { "tr": "Flüt", "dosya": "calgi-flut" },
+  "horn": { "tr": "Boru", "dosya": "calgi-boru" },
+  "bagpipes": { "tr": "Gayda", "dosya": "calgi-gayda" },
+  "pan-flute": { "tr": "Pan flüt", "dosya": "calgi-pan-flut" },
+  "lyre": { "tr": "Lir", "dosya": "calgi-lir" },
+  "violin": { "tr": "Keman", "dosya": "calgi-keman" },
+  "tambourine": { "tr": "Tef", "dosya": "calgi-tef" },
+  "baglama": { "tr": "Bağlama", "dosya": "calgi-baglama" },
+  "oud": { "tr": "Ud", "dosya": "calgi-ud" },
+  "duduk": { "tr": "Duduk", "dosya": "calgi-duduk" },
+  "djembe": { "tr": "Cembe", "dosya": "calgi-cembe" },
+  "harp": { "tr": "Arp", "dosya": "calgi-arp" },
+  "sitar": { "tr": "Sitar", "dosya": "calgi-sitar" },
+  "koto": { "tr": "Koto", "dosya": "calgi-koto" },
+  "didgeridoo": { "tr": "Didgeridoo", "dosya": "calgi-didgeridoo" },
+  "turntable": { "tr": "Pikap", "dosya": "calgi-pikap" },
+  "guitar": { "tr": "Gitar", "dosya": "calgi-gitar" },
+  "erhu": { "tr": "Erhu", "dosya": "calgi-erhu" },
+  "balalaika": { "tr": "Balalayka", "dosya": "calgi-balalayka" },
+  "kalimba": { "tr": "Kalimba", "dosya": "calgi-kalimba" },
+  "virginal": { "tr": "Virjinal", "dosya": "calgi-virjinal" },
+  "accordion": { "tr": "Akordeon", "dosya": "calgi-akordeon" },
+  "hurdy-gurdy": { "tr": "Çarklı viyola", "dosya": "calgi-carkli-viyola" }
+ }
+}
