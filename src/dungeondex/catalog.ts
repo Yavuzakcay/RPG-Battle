@@ -16,7 +16,7 @@ import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
-import { itemTier, type ItemTier } from '../rules/itemCategory';
+import { itemTier } from '../rules/itemCategory';
 import { hizNotu, monsterSenses, suzulur } from '../rules/duyu';
 import { gemTam3Monster } from '../battle/gemTam3Core';
 import { gemHatOf } from '../battle/gemTam2Core';
@@ -69,7 +69,7 @@ export interface DexEntry {
   /** Görev UNUTULANLAR-1 PR 2: evrim şeridi, aynı hattın evreleri küçükten büyüğe (kendisi dahil). Yalnız kartı olan evreler. */
   evrim?: Array<{ id: string; name: string; cr: string; img: string }>;
   /** Görev CANAVAR-ESYA: canavarın üstünde taşıdığı eşyalar (kendi eşya sayfasına bağlantı). */
-  tasinan?: Array<{ id: string; name: string; tier: ItemTier; img: string }>;
+  tasinan?: Array<{ id: string; name: string; nadirlik: string; img: string }>;
   /** Görev KESIM-VE-EKLEME: sayfanın üst bandı (boss giriş kartı görseli; `public/` yolu). */
   banner?: string;
 }
@@ -529,8 +529,9 @@ function evrimSeridi(kartlar: DexEntry[], x: Omit<DexExtras, 'mapNames'>): void 
 function tasinanEsya(kartlar: DexEntry[], esyalar: readonly DexEntry[], tablo: Record<string, string[]>): void {
   const sayfa = new Map(esyalar.map((e) => [e.id, e]));
   const kayit = new Map(items.map((i) => [i.id, i]));
+  const ad = t().dex.pro.katNadirlik;
   for (const k of kartlar) {
-    const l = (tablo[k.id] ?? []).flatMap((id) => { const e = sayfa.get(id), it = kayit.get(id); return e ? [{ id, name: e.name, tier: it ? itemTier(it) : 'siradan' as const, img: `esya/kucuk/${id}.webp` }] : []; });
+    const l = (tablo[k.id] ?? []).flatMap((id) => { const e = sayfa.get(id), it = kayit.get(id); return e ? [{ id, name: e.name, nadirlik: ad[it ? itemTier(it) : 'siradan'] ?? '', img: `esya/kucuk/${id}.webp` }] : []; });
     if (l.length) k.tasinan = l;
   }
 }

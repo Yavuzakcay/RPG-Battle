@@ -424,7 +424,7 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
               <li key={v.id}>
                 <button type="button" onClick={() => props.onLink({ cat: 'esya', id: v.id, label: v.name })}>
                   <img src={`${BASE}${v.img}`} alt="" loading="lazy" decoding="async" draggable={false} />
-                  <strong>{v.name}</strong><small>{L.pro.katNadirlik[v.tier]}</small>
+                  <strong>{v.name}</strong><small>{v.nadirlik}</small>
                 </button>
               </li>
             ))}
