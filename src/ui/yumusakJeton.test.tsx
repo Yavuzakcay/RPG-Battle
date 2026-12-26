@@ -1,4 +1,4 @@
-/** CANAVAR-GORSEL: yeni çizimli canavar jetonları (uyuyanlar dahil) ve uyanık ejderhalar piksel kuralının dışında; piksel kalan yalnız sekiz uyuyan ejderha, listeler diskle tutarlı. */
+/** CANAVAR-GORSEL: yeni çizimli canavar jetonları (uyuyanlar dahil) ve renkli ejderhalar piksel kuralının dışında; piksel kalan jeton yok, listeler diskle tutarlı. */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import data from '../../data/canavar-sayfalar.json';
@@ -21,12 +21,12 @@ describe('CANAVAR-GORSEL sayfa verisi', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) { expect(getMonster(taban(id)), id).toBeTruthy(); expect(files.has(id), id).toBe(true); }
   });
-  it('`eski` = sekiz uyuyan kırmızı ve altın ejderha; sayfası olmayan diğer jetonlar uyanık 40 renkli ejderha', () => {
-    const cizim = new Set(ids);
-    const kalan = [...files].filter((f) => !cizim.has(f));
-    expect([...data.eski].sort()).toEqual(kalan.filter((f) => f !== taban(f)).sort());
-    expect(data.eski).toHaveLength(8);
-    for (const id of data.eski) expect(id).toMatch(/(red|gold)-dragon.*-uyku$/);
+  it('piksel kalan jeton yok; sayfası olmayan jetonlar uyanık 40 ve uyuyan 8 renkli ejderha', () => {
+    const cizim = new Set(ids), eski = data.eski as string[];
+    const uyuyan = [...files].filter((f) => !cizim.has(f) && f !== taban(f));
+    expect(eski).toEqual([]);
+    expect(uyuyan).toHaveLength(8);
+    for (const id of uyuyan) expect(id).toMatch(/(red|gold)-dragon.*-uyku$/);
     expect(uyanik).toHaveLength(40);
     for (const id of uyanik) expect(id).toMatch(/(black|blue|brass|bronze|copper|gold|green|red|silver|white)-dragon/);
   });
@@ -37,15 +37,15 @@ describe('CANAVAR-GORSEL sayfa verisi', () => {
 });
 
 describe('CANAVAR-GORSEL image-rendering', () => {
-  it('çizim jetonu, uykusu ve uyanık ejderha auto; uyuyan ejderha ve karakter değil', () => {
+  it('çizim jetonu, uykusu ve ejderhalar auto; karakter değil', () => {
     for (const id of [...ids, ...uyanik]) expect(softStyle(`monsters/${id}.webp`), id).toEqual({ imageRendering: 'auto' });
     for (const id of ids.filter((k) => k === taban(k))) expect(softStyle(monsterAvatar(getMonster(id)!).src), id).toEqual({ imageRendering: 'auto' });
-    for (const s of [...data.eski.map((k) => `monsters/${k}.webp`), 'characters/mage.webp', '', null, undefined]) expect(isSoftToken(s), String(s)).toBe(false);
+    for (const s of ['characters/mage.webp', '', null, undefined]) expect(isSoftToken(s), String(s)).toBe(false);
   });
-  it('savaş jetonu: yumuşak çizimde auto, uyuyan ejderhada kural eklenmez', () => {
+  it('savaş jetonu: yumuşak çizimde auto, uyuyan ejderha da', () => {
     expect(draw('monsters/air-elemental.webp')).toContain('image-rendering:auto');
     expect(draw('monsters/wolf-uyku.webp')).toContain('image-rendering:auto');
     expect(draw('monsters/adult-red-dragon.webp')).toContain('image-rendering:auto');
-    expect(draw('monsters/adult-red-dragon-uyku.webp')).not.toContain('image-rendering');
+    expect(draw('monsters/adult-red-dragon-uyku.webp')).toContain('image-rendering:auto');
   });
 });

@@ -22,6 +22,7 @@ import { bossFigure } from './tokenSize';
 
 const UYKU = Object.entries((gorsel as unknown as { uyku: Record<string, { dosya: string }> }).uyku);
 const ESIT = (figurler.olcu as unknown as { esitUzunluk: Record<string, string> }).esitUzunluk;
+const BUYUT = (figurler.olcu as unknown as { uykuBuyut: Record<string, number> }).uykuBuyut;
 const files = new Set(Object.keys(import.meta.glob('/public/boss/*.webp')).map((p) => p.replace('/public/', '')));
 const [ID, { dosya: SRC }] = UYKU[0]!;
 
@@ -65,15 +66,15 @@ describe('TUTSAK-UYKU', () => {
     const s = applyEvents(s0, [formGroupsEvent(s0) as BattleEvent]);
     expect(s.combatants.B).toMatchObject({ asleep: true, avatar: { asleepSrc: SRC } });
   });
-  it('uyku görseli kırpılmaz: figür orantılı, gövde uzunluğu uyanıkla eşit (jeton kutusundan kısa değil)', () => {
+  it('uyku görseli kırpılmaz: figür orantılı, gövde uzunluğu uyanıkla eşit, ejderhada `uykuBuyut` kadar uzun (jeton kutusundan kısa değil)', () => {
     for (const [uyku, uyanik] of Object.entries(ESIT)) {
-      const u = bossFigure(uyku)!, a = bossFigure(uyanik)!;
+      const u = bossFigure(uyku)!, a = bossFigure(uyanik); // kare uyanık jeton: tam kutu (eni 1)
       expect(u.sigdir!.en, uyku).toBeGreaterThanOrEqual(1);
-      expect(Math.abs(u.sigdir!.en / a.sigdir!.en - 1), uyku).toBeLessThan(0.05);
+      expect(Math.abs(u.sigdir!.en / (a?.sigdir!.en ?? 1) / (BUYUT[uyku] ?? 1) - 1), uyku).toBeLessThan(0.05);
       // Yatan figür altıgen merkezini örter (Lav Gölü: kraterin içinde), ayak çizgisine inmez.
       expect(u.ust, uyku).toBeLessThan(0.5);
       expect(u.alt, uyku).toBeGreaterThan(0.5);
-      expect(u.alt, uyku).toBeLessThan(a.alt);
+      expect(u.alt, uyku).toBeLessThan(a?.alt ?? figurler.olcu.ayak);
     }
     const el = draw({ avatar: monsterAvatar(getMonster(ID)), asleep: true });
     const boyut = (figurler.jeton as unknown as Record<string, { boyut: [number, number] }>)[SRC]!.boyut;

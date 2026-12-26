@@ -2,6 +2,12 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEX-TAKIM A: uyuyan kırmızı ve altın ejderhalar (2026-12-26; yalnız görünüm, sürümler aynı)
+
+- **Çizim:** renk başına tek çizim, dört yaş da onu kullanır; dosya boyu yaşa göre (256/384/512/768). Kesim `node scripts/ejderha-jeton.mjs --uyku` (uyanıklarla aynı çekirdek). Eski sekiz piksel dosya git dışı `assets-ham/_yedek/ejderha-uyku-eski/` altında; ham görsel depoda değil.
+- **Haritada boy:** yatan figür kendi kutusuyla çizilir (tutsak ejderha gibi, `data/jeton-figur.json`). Uzunluk uyanığın 1,25 katı (`olcu.uykuBuyut`; yavruda 1,05): baş boyları eşitleniyor. Ayak izi, tıklama alanı ve jeton ölçeği değişmedi.
+- **Piksel jeton kalmadı:** `data/canavar-sayfalar.json` `eski` listesi boş; sekiz dosya da yumuşak çizilir.
+
 ## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
 
 - **Zehirler (SRD s. 197–198):** `data/srd/poisons.json` ← `node scripts/srd-zehir-tuzak.mjs`; eşya kaydında `use.zehir`, motor `src/battle/zehir.ts`. Yara zehri Basic Poison yolundan (bonus eylem) sürülür, yalnız delici ya da kesici isabette bir kez işler, o ana dek kalır. Solunan zehir fırlatma yolundan 20 ft'e atılır (⚠ SRD menzil vermiyor), 5 ft küp = hedefin yeri. Yutulan ve temas zehirleri savaş dışı. Baygınlık Poisoned'a bağlı ayrı etki: hasar ya da sarsma uyandırır, Poisoned kalır. Kademe fiyattan: 400 GP üstü nadir, altı olağandışı.
