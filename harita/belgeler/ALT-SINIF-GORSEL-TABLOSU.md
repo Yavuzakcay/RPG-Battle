@@ -15,7 +15,7 @@ Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dı
 | SRD çekirdek | 12 | 58 | 2 | 1 | 4 | 51 | 0 |
 | imza | 12 | 78 | 7 | 7 | 18 | 46 | 0 |
 | imza (Karadul) | 1 | 6 | 2 | 3 | 1 | 0 | 0 |
-| kurgusal fikstür | 47 | 177 | 18 | 37 | 73 | 47 | 2 |
+| kurgusal fikstür | 47 | 177 | 19 | 39 | 68 | 49 | 2 |
 
 ### Aile özeti (aynı aile tek satır)
 
@@ -25,13 +25,13 @@ Kaynaklar: çekirdek 12 = SRD 5.2.1 alt sınıfları (Görev AS2: uygulamada dı
 | Tepki parıltısı (Shield, Feather Fall, paket tepkileri) (`tepki-koruma`) | 27 | 13 | kod | path-of-the-berserker/retaliation, college-of-lore/cutting-words, hunter/superior-hunters-defense, denge-muhafizi/denge-sozu, denge-muhafizi/siyrilan-adim, denge-muhafizi/av-takibi, denge-muhafizi/karsi-darbe, karsi-buyu/geri-tepen, karsi-buyu/basarili-buyu, el-cabuk/calma, kehanet-okulu/yazgi-sozu, demir-siper/siper-ol, kemik-cagirici/kemik-kalkan, kemik-cagirici/kemik-ayna, kemik-cagirici/kirik-kemik, tunc-kalkan/muhafiz-hatti, tunc-kalkan/diken, demir-nobet/durdurucu, demir-nobet/lanet-karsilik, demir-nobet/komsu-vurus, demir-nobet/siyrilma, demir-nobet/kacamaz, demir-nobet/buyu-kesici, demir-nobet/buyu-avcisi, kehribar-nobetci/kalkan-sozu, kehribar-nobetci/tas-deri, ruzgar-kartali/ruzgar-perdesi |
 | Güçlendirme/zayıflatma oku (sayı oku ikonları) (`ikon-ok`) | 25 | 19 | E2 + kod | imza_imparator/exalted-throne, imza_astrolog/star-reading, imza_birlik/forge-bond, imza_bilge/nimble-elder, imza_bilge/final-lesson, imza_hizir/hastening-road, imza_harita/birds-eye, kanca-muhafizi/kanca-izi, kanca-muhafizi/saf-tutmak, ocak-bekcisi/haykiris, ocak-bekcisi/yan-yana, denge-muhafizi/agirlik, nagme-okulu/iade, nagme-okulu/bedava, nagme-okulu/mars, tas-kani/yogunluk, taktik-zar/taktik, golge-taktik/golge, masal-yolu/calisan, kehanet-okulu/kehanet-zarlari, kehanet-okulu/sakin-zihin, tunc-kalkan/tunc-beden, demir-nobet/pusu-oncusu, kehribar-nobetci/tetik-gozu, ruzgar-kartali/kanat-cirpisi |
 | Aura bağlama (mevcut aura şeritleri, eksik bağ) (`aura-bagla`) | 10 | 9 | kod | imza_imparator/crown-presence, imza_hizir/aura-hard-times, kanca-muhafizi/kanca-cigligi, suru-cobani/komut, buyu-kalkani/kalkan-aura, birlik-yolu/kalkan-aurasi, birlik-yolu/isik-aurasi, suru-cemberi/suru-gucu, zaman-katibi/ruh-besleme, kul-cagirani/sicak-hale |
+| Tek hedef büyü darbesi (save’li, saldırısız) (`tek-hedef`) | 9 | 7 | kod | imza_ciftci/provisions, imza_ciftci/harvest, imza_sair/verse, imza_sair/master-poet, imza_bilge/greater-mind-might, karadul-cemberi/final-kiss, yakinda-sinayici/kanayan-iz, birlik-yolu/dokunulmaz, kul-cagirani/kul-patlamasi |
 | Paket çağrısının renkli portalı (`cagir-renk`) | 9 | 6 | kod | titan-yolcusu/titan-cagrisi, titan-yolcusu/yaban-cagrisi, kemik-cagirici/kemik-diriltme, suru-cemberi/suru, suru-cemberi/son-koruyucu, zaman-katibi/ruh-cagrisi, kul-cagirani/kul-surusu, kul-cagirani/kor-cagrisi, bulut-yolcusu/ejder-cagrisi |
-| Tek hedef büyü darbesi (save’li, saldırısız) (`tek-hedef`) | 8 | 6 | kod | imza_ciftci/provisions, imza_ciftci/harvest, imza_sair/verse, imza_sair/master-poet, imza_bilge/greater-mind-might, karadul-cemberi/final-kiss, birlik-yolu/dokunulmaz, kul-cagirani/kul-patlamasi |
 | Silah parıltısı (smite, büyülü silah) (`silah`) | 8 | 7 | E2 + kod | karadul-cemberi/widow-venom, kanca-muhafizi/kurtulus-vurusu, denge-muhafizi/yan-vurus, tunc-kalkan/buyulu-yumruk, tunc-kalkan/dev-avcisi, demir-nobet/pusu-oncusu, ruzgar-kartali/firtina-oku, bag-muhafizi/kilic-bagi |
+| Dönüşüm flaşı ve büyüme halkası (`donusum`) | 5 | 5 | E2 | karadul-cemberi/spider-shape, demir-siper/uzun-kol, kehribar-nobetci/dev-boyu, kul-cagirani/kul-kiligi, safak-bekcisi/safak-bicimi |
 | Kanat / havalanma (`kanat`) | 5 | 2 | E2 | ruzgar-kartali/kanat-cirpisi, bulut-yolcusu/kalici-kanat, bulut-yolcusu/kisa-kanat, bulut-yolcusu/suzulme, bulut-yolcusu/kirik-kanat |
+| Hasarsız alan büyüsüne alan patlaması (`alan-turu`) | 4 | 4 | kod | circle-of-the-land/lands-aid, imza_dunganga/call, imza_astrolog/comet, sarsinti-yolu/sarsinti-dalgasi |
 | Diriltme / durum temizleme (`diriltme`) | 4 | 4 | kod | imza_imparator/undying-throne, imza_geride_kalan/risen-from-ashes, ocak-bekcisi/son-hamle, safak-bekcisi/son-isik |
-| Dönüşüm flaşı ve büyüme halkası (`donusum`) | 4 | 4 | E2 | karadul-cemberi/spider-shape, demir-siper/uzun-kol, kehribar-nobetci/dev-boyu, safak-bekcisi/safak-bicimi |
-| Hasarsız alan büyüsüne alan patlaması (`alan-turu`) | 3 | 3 | kod | circle-of-the-land/lands-aid, imza_dunganga/call, imza_astrolog/comet |
 | Zemin kutuları (kalıcı büyü alanı dokusu) (`zemin-kutu`) | 2 | 2 | E2 + Gemini | circle-of-the-land/natures-sanctuary, imza_harita/rewrite-the-ground |
 | Görme büyüsü göz parıltısı (`goz`) | 2 | 2 | kod | karadul-cemberi/web-sense, tunc-kalkan/tunc-goz |
 | Jeton parıltısı / ana hatları (CSS) (`parilti-css`) | 1 | 1 | kod | demir-siper/duvar-yuruyusu |
@@ -101,6 +101,14 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | silahBagi | eksik | — | `silah` |
 | vertigo | genel | alan-kuvvet / isinlan (satıra göre) | — |
 | vertigoKontrol | gerekmez | — | — |
+| alanKurtulma | eksik | — | `alan-turu` |
+| canCal | hazır | iyilestir-kucuk/buyuk | — |
+| surekliHasar | genel | hasar şeridi (ateş/soğuk/asit/zehir) | `tek-hedef` |
+| vahsiSekil | genel | jeton biçime döner (geçiş yok) | `donusum` |
+| saldiriEtkisi | gerekmez | — | — |
+| sonrakiIsabet | gerekmez | — | — |
+| elementSec | gerekmez | — | — |
+| beceriBonusu | gerekmez | — | — |
 | kritik | hazır | kritik-vurus | — |
 | duvarCizili | hazır | duvar-cizili | — |
 | zeminAlan | genel | yer-tutucu (.spell-zone) | `zemin-kutu` |
@@ -271,7 +279,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 |---|---|---|---|---|---|---|---|---|
 | fighter | kanca-muhafizi | kanca-cigligi | Kanca Cigligi | 3 | aura | genel | `aura-altin (varsayılan; yalnız etkide aura alanı varsa)` | `aura-bagla` |
 | fighter | kanca-muhafizi | kapanmayan-yara | Kapanmayan Yara | 3 | iyilesmeYok | eksik | `bilinmeyen ilkel iyilesmeYok` | — |
-| fighter | kanca-muhafizi | kan-emme | Kan Emme | 3 | canCal | eksik | `bilinmeyen ilkel canCal` | — |
+| fighter | kanca-muhafizi | kan-emme | Kan Emme | 3 | canCal | hazır | `iyilestir-kucuk/buyuk` | — |
 | fighter | kanca-muhafizi | kanca-izi | Kanca Izi | 3 | zarEtkisi, isaret | eksik | `koruma-kutsama (yalnız dosta +zar)` | `ikon-ok`, `isaret-bag` |
 | fighter | kanca-muhafizi | kritik-darbe | Kritik Darbe | 3 | durumUygula | hazır | `durum döngüsü/CSS (durumun türüne göre)` | — |
 | fighter | kanca-muhafizi | kurtulus-vurusu | Kurtulus Vurusu | 3 | ekHasar | genel | `darbe-<silah> + hasar şeridi` | `silah` |
@@ -282,12 +290,12 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | fighter | ocak-bekcisi | maas | Maas | 3 | kaynakYenile | gerekmez | — | — |
 | fighter | ocak-bekcisi | takas | Takas | 3 | ekSaldiri | hazır | `darbe-<silah>` | — |
 | fighter | ocak-bekcisi | son-hamle | Son Hamle | 3 | kaynak, olumdenDon | eksik | — | `diriltme` |
-| rogue | yakinda-sinayici | kanayan-iz | Kanayan İz | 3 | surekliHasar | eksik | `bilinmeyen ilkel surekliHasar` | — |
-| rogue | yakinda-sinayici | golge-nisani | Gölge Nişanı | 3 | saldiriEtkisi | eksik | `bilinmeyen ilkel saldiriEtkisi` | — |
+| rogue | yakinda-sinayici | kanayan-iz | Kanayan İz | 3 | surekliHasar | genel | `hasar şeridi (ateş/soğuk/asit/zehir)` | `tek-hedef` |
+| rogue | yakinda-sinayici | golge-nisani | Gölge Nişanı | 3 | saldiriEtkisi | gerekmez | — | — |
 | rogue | yakinda-sinayici | odak-tasi | Odak Taşı | 3 | buyuGucu | eksik | `bilinmeyen ilkel buyuGucu` | — |
-| rogue | yakinda-sinayici | keskin-goz | Keskin Göz | 3 | beceriBonusu | eksik | `bilinmeyen ilkel beceriBonusu` | — |
+| rogue | yakinda-sinayici | keskin-goz | Keskin Göz | 3 | beceriBonusu | gerekmez | — | — |
 | rogue | yakinda-sinayici | hafif-kabza | Hafif Kabza | 3 | silahOzelligi | eksik | `bilinmeyen ilkel silahOzelligi` | — |
-| rogue | yakinda-sinayici | kan-bedeli | Kan Bedeli | 3 | bedel, sonrakiIsabet | eksik | `bilinmeyen ilkel bedel`, `bilinmeyen ilkel sonrakiIsabet` | — |
+| rogue | yakinda-sinayici | kan-bedeli | Kan Bedeli | 3 | bedel, sonrakiIsabet | eksik | `bilinmeyen ilkel bedel` | — |
 | rogue | yakinda-sinayici | sessiz-adim | Sessiz Adım | 3 | gizliKal | eksik | `bilinmeyen ilkel gizliKal` | — |
 | rogue | yakinda-sinayici | son-darbe | Son Darbe | 3 | aniOlum | eksik | `bilinmeyen ilkel aniOlum` | — |
 | ranger | bumerang-sinayici | donen-atis | Dönen Atış | 3 | bumerang | eksik | `bilinmeyen ilkel bumerang` | — |
@@ -333,7 +341,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | sorcerer | tas-kani | yogunluk | yogunluk | 1 | koruma, buyuDegisimi | genel | `koruma-* (etki alanı eşleşirse)`, `büyünün efekti` | `ikon-ok` |
 | fighter | taktik-zar | taktik-havuz | taktik-havuz | 3 | kaynak | gerekmez | — | — |
 | fighter | taktik-zar | taktik | taktik | 3 | zarHavuzu | eksik | — | `ikon-ok` |
-| barbarian | sarsinti-yolu | sarsinti-dalgasi | sarsinti-dalgasi | 3 | kaynak, alanKurtulma | eksik | `bilinmeyen ilkel alanKurtulma` | — |
+| barbarian | sarsinti-yolu | sarsinti-dalgasi | sarsinti-dalgasi | 3 | kaynak, alanKurtulma | eksik | — | `alan-turu` |
 | barbarian | sarsinti-yolu | tas-yankisi | tas-yankisi | 6 | tasYankisi | eksik | `bilinmeyen ilkel tasYankisi` | — |
 | wizard | kivilcim-okulu | kivilcim-havuz | kivilcim-havuz | 3 | kaynak | gerekmez | — | — |
 | wizard | kivilcim-okulu | kivilcim | kivilcim | 3 | gucDeposu | eksik | — | `isaret-bag` |
@@ -433,7 +441,7 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 | druid | kul-cagirani | kul-ustasi | Kül Ustası | 6 | yuzeyOlustur, buyuVer, buyuDegisimi | hazır | `yuzey-* (8 yüzey türünün hepsi eşlemede)`, `verilen büyünün efekti`, `büyünün efekti` | — |
 | druid | kul-cagirani | kul-patlamasi | Kül Patlaması | 10 | hasar | genel | `hasar şeridi (ateş/soğuk/asit/zehir)` | `tek-hedef` |
 | druid | kul-cagirani | kul-korkusu | Kül Korkusu | 10 | durumUygula, gorunmezlik | hazır | `durum döngüsü/CSS (durumun türüne göre)`, `css:invisible` | — |
-| druid | kul-cagirani | kul-kiligi | Kül Kılığı | 10 | vahsiSekil, elementSec | eksik | `bilinmeyen ilkel vahsiSekil`, `bilinmeyen ilkel elementSec` | — |
+| druid | kul-cagirani | kul-kiligi | Kül Kılığı | 10 | vahsiSekil, elementSec | genel | `jeton biçime döner (geçiş yok)` | `donusum` |
 | cleric | safak-bekcisi | safak-havuzu | Şafak Havuzu | 3 | kaynak | gerekmez | — | — |
 | cleric | safak-bekcisi | safak-eli | Şafak Eli | 3 | iyilestirme | hazır | `iyilestir-kucuk/buyuk` | — |
 | cleric | safak-bekcisi | zafer-nefesi | Zafer Nefesi | 3 | gecicCan, moralEtkisi | hazır | `koruma-kutsama (temp_hp; Kuyruk E2)`, `moral-yeniyol` | — |
@@ -449,11 +457,11 @@ Ek paket ilkelleri (`src/content/ilkelSema.ts`) ve imza/SRD verisinden türetile
 
 ## 4. Jeton görünümü
 
-Karakter jeton atlası `public/characters/<ırk>-<cinsiyet>-<sınıf>.webp`: 10 ırk × 2 cinsiyet × 12 sınıf = 240 hücre, depoda eksik 240 (celestial-male-barbarian, celestial-male-bard, celestial-male-cleric, celestial-male-druid, celestial-male-fighter, celestial-male-monk, celestial-male-paladin, celestial-male-ranger, celestial-male-rogue, celestial-male-sorcerer, celestial-male-warlock, celestial-male-wizard, celestial-female-barbarian, celestial-female-bard, celestial-female-cleric, celestial-female-druid, celestial-female-fighter, celestial-female-monk, celestial-female-paladin, celestial-female-ranger, celestial-female-rogue, celestial-female-sorcerer, celestial-female-warlock, celestial-female-wizard, dragonborn-male-barbarian, dragonborn-male-bard, dragonborn-male-cleric, dragonborn-male-druid, dragonborn-male-fighter, dragonborn-male-monk, dragonborn-male-paladin, dragonborn-male-ranger, dragonborn-male-rogue, dragonborn-male-sorcerer, dragonborn-male-warlock, dragonborn-male-wizard, dragonborn-female-barbarian, dragonborn-female-bard, dragonborn-female-cleric, dragonborn-female-druid, dragonborn-female-fighter, dragonborn-female-monk, dragonborn-female-paladin, dragonborn-female-ranger, dragonborn-female-rogue, dragonborn-female-sorcerer, dragonborn-female-warlock, dragonborn-female-wizard, dwarf-male-barbarian, dwarf-male-bard, dwarf-male-cleric, dwarf-male-druid, dwarf-male-fighter, dwarf-male-monk, dwarf-male-paladin, dwarf-male-ranger, dwarf-male-rogue, dwarf-male-sorcerer, dwarf-male-warlock, dwarf-male-wizard, dwarf-female-barbarian, dwarf-female-bard, dwarf-female-cleric, dwarf-female-druid, dwarf-female-fighter, dwarf-female-monk, dwarf-female-paladin, dwarf-female-ranger, dwarf-female-rogue, dwarf-female-sorcerer, dwarf-female-warlock, dwarf-female-wizard, elf-male-barbarian, elf-male-bard, elf-male-cleric, elf-male-druid, elf-male-fighter, elf-male-monk, elf-male-paladin, elf-male-ranger, elf-male-rogue, elf-male-sorcerer, elf-male-warlock, elf-male-wizard, elf-female-barbarian, elf-female-bard, elf-female-cleric, elf-female-druid, elf-female-fighter, elf-female-monk, elf-female-paladin, elf-female-ranger, elf-female-rogue, elf-female-sorcerer, elf-female-warlock, elf-female-wizard, gnome-male-barbarian, gnome-male-bard, gnome-male-cleric, gnome-male-druid, gnome-male-fighter, gnome-male-monk, gnome-male-paladin, gnome-male-ranger, gnome-male-rogue, gnome-male-sorcerer, gnome-male-warlock, gnome-male-wizard, gnome-female-barbarian, gnome-female-bard, gnome-female-cleric, gnome-female-druid, gnome-female-fighter, gnome-female-monk, gnome-female-paladin, gnome-female-ranger, gnome-female-rogue, gnome-female-sorcerer, gnome-female-warlock, gnome-female-wizard, goliath-male-barbarian, goliath-male-bard, goliath-male-cleric, goliath-male-druid, goliath-male-fighter, goliath-male-monk, goliath-male-paladin, goliath-male-ranger, goliath-male-rogue, goliath-male-sorcerer, goliath-male-warlock, goliath-male-wizard, goliath-female-barbarian, goliath-female-bard, goliath-female-cleric, goliath-female-druid, goliath-female-fighter, goliath-female-monk, goliath-female-paladin, goliath-female-ranger, goliath-female-rogue, goliath-female-sorcerer, goliath-female-warlock, goliath-female-wizard, halfling-male-barbarian, halfling-male-bard, halfling-male-cleric, halfling-male-druid, halfling-male-fighter, halfling-male-monk, halfling-male-paladin, halfling-male-ranger, halfling-male-rogue, halfling-male-sorcerer, halfling-male-warlock, halfling-male-wizard, halfling-female-barbarian, halfling-female-bard, halfling-female-cleric, halfling-female-druid, halfling-female-fighter, halfling-female-monk, halfling-female-paladin, halfling-female-ranger, halfling-female-rogue, halfling-female-sorcerer, halfling-female-warlock, halfling-female-wizard, human-male-barbarian, human-male-bard, human-male-cleric, human-male-druid, human-male-fighter, human-male-monk, human-male-paladin, human-male-ranger, human-male-rogue, human-male-sorcerer, human-male-warlock, human-male-wizard, human-female-barbarian, human-female-bard, human-female-cleric, human-female-druid, human-female-fighter, human-female-monk, human-female-paladin, human-female-ranger, human-female-rogue, human-female-sorcerer, human-female-warlock, human-female-wizard, orc-male-barbarian, orc-male-bard, orc-male-cleric, orc-male-druid, orc-male-fighter, orc-male-monk, orc-male-paladin, orc-male-ranger, orc-male-rogue, orc-male-sorcerer, orc-male-warlock, orc-male-wizard, orc-female-barbarian, orc-female-bard, orc-female-cleric, orc-female-druid, orc-female-fighter, orc-female-monk, orc-female-paladin, orc-female-ranger, orc-female-rogue, orc-female-sorcerer, orc-female-warlock, orc-female-wizard, tiefling-male-barbarian, tiefling-male-bard, tiefling-male-cleric, tiefling-male-druid, tiefling-male-fighter, tiefling-male-monk, tiefling-male-paladin, tiefling-male-ranger, tiefling-male-rogue, tiefling-male-sorcerer, tiefling-male-warlock, tiefling-male-wizard, tiefling-female-barbarian, tiefling-female-bard, tiefling-female-cleric, tiefling-female-druid, tiefling-female-fighter, tiefling-female-monk, tiefling-female-paladin, tiefling-female-ranger, tiefling-female-rogue, tiefling-female-sorcerer, tiefling-female-warlock, tiefling-female-wizard). Alt sınıf jeton yolunu etkilemez (`src/battle/avatar.ts` `characterTokenFile`; ayrıntı `harita/belgeler/ENVANTER-JETON-VE-BUYU.md` Bölüm 3e).
+Karakter jeton atlası `public/characters/<ırk>-<cinsiyet>-<sınıf>.webp`: 10 ırk × 2 cinsiyet × 12 sınıf = 240 hücre, depoda eksik 24 (dragonborn-male-barbarian, dragonborn-male-bard, dragonborn-male-cleric, dragonborn-male-druid, dragonborn-male-fighter, dragonborn-male-monk, dragonborn-male-paladin, dragonborn-male-ranger, dragonborn-male-rogue, dragonborn-male-sorcerer, dragonborn-male-warlock, dragonborn-male-wizard, dragonborn-female-barbarian, dragonborn-female-bard, dragonborn-female-cleric, dragonborn-female-druid, dragonborn-female-fighter, dragonborn-female-monk, dragonborn-female-paladin, dragonborn-female-ranger, dragonborn-female-rogue, dragonborn-female-sorcerer, dragonborn-female-warlock, dragonborn-female-wizard). Alt sınıf jeton yolunu etkilemez (`src/battle/avatar.ts` `characterTokenFile`; ayrıntı `harita/belgeler/ENVANTER-JETON-VE-BUYU.md` Bölüm 3e).
 
 `claude/karakter-jeton-uretim-plani.md` ve `jeton-alt-sinif-kontrol-listesi.md` bu depoda yok (aranan her yolda bulunamadı); çapraz kontrol `ENVANTER-JETON-VE-BUYU.md` (Bölüm 3–4) ve atlasın kendisiyle yapıldı. İki plan belgesi yerelde varsa bu bölüm onlarla yeniden karşılaştırılmalı.
 
-- Biçim değiştiren özellikler canavar jetonunu ödünç alır (`shape_changed` → `monsterAvatar`): Karadul Örümcek Biçimi `giant-wolf-spider` (YOK), `giant-spider` (YOK), `phase-spider` (YOK). Ayrı alt sınıf jetonu gerekmez; eksik olan geçiş flaşı (`donusum`).
+- Biçim değiştiren özellikler canavar jetonunu ödünç alır (`shape_changed` → `monsterAvatar`): Karadul Örümcek Biçimi `giant-wolf-spider` (var), `giant-spider` (var), `phase-spider` (var). Ayrı alt sınıf jetonu gerekmez; eksik olan geçiş flaşı (`donusum`).
 - Boyut büyümesi (Large Form vb.) jeton ölçeğini veriden değiştirir (`tokenScale`); ayrı jeton gerekmez, büyüme halkası eksik (`donusum`).
 - Kanat/uçuş: jetonda yalnız 🪽 rozeti; kanat katmanı E2 `donusum-kanat.jpg`’den (kod: jetonun arkasında katman). Ayrı jeton gerekmez.
 - Silah/kalkan değişimi (silah bağı, büyülü silah, ruhani silah): jetonda çizilmez; parıltı katmanı (`silah`), ayrı jeton gerekmez.
