@@ -2952,11 +2952,11 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, gosterilen), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
                         flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} uzama={uzama} />
-                      {/* UNUTULANLAR-1 PR 2: Hızır paladininin yüzünde hafif nur (baygınken yok). */}
-                      {fxOn && c.hp > 0 && <Suspense fallback={null}><JetonNuru src={c.avatar.src} cx={p.x} cy={p.y} w={2 * r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></Suspense>}
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
+                      {/* UNUTULANLAR-1 PR 2: Hızır paladininin yüzünde hafif nur (baygınken yok). */}
+                      {fxOn && c.hp > 0 && <Suspense fallback={null}><g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><JetonNuru src={c.avatar.src} cx={p.x} cy={p.y} w={2 * r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g></Suspense>}
                       {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir); figürle birlikte sallanır. */}
                       {lift > 0 && <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g>}
                     </g>
