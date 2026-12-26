@@ -21,5 +21,5 @@ export function describeTr(tur: AciklamaTuru, id: string): string | undefined {
  */
 /** Gücün adı ve metni, arayüz dilinde; İngilizcesi yazılmamışsa Türkçesi (`tr`: yalnız Türkçe). */
 export const gucYazisi = (o: KatalogOzellik, lang: string): { ad: string; metin: string; tr: boolean } =>
-  (lang === 'en' && o.en ? { ...o.en, tr: false } : { ad: o.ad, metin: gucMetni(o), tr: true });
-export const gucMetni = (o: KatalogOzellik): string => (o.oyuncuNotu ? `${o.metin} (${o.oyuncuNotu})` : o.metin);
+  (lang === 'en' && o.en ? { ad: o.en.ad, metin: gucMetni(o.en), tr: false } : { ad: o.ad, metin: gucMetni(o), tr: true });
+export const gucMetni = (o: Pick<KatalogOzellik, 'metin' | 'oyuncuNotu'>): string => (o.oyuncuNotu ? `${o.metin} (${o.oyuncuNotu})` : o.metin);

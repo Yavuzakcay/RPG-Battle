@@ -19,7 +19,7 @@ import kisa from '../../../data/aciklamalar.json';
 import { getLang, t } from '../../i18n';
 import { actionHint } from '../actionHints';
 import { propertyDescription, masteryDescription, weaponPropertyKeys } from '../descriptions';
-import { describeTr, gucMetni } from '../trDesc';
+import { describeTr, gucMetni, gucYazisi } from '../trDesc';
 import { esyaOf, gucOf, yetenekOf } from '../menuOge';
 
 const dolu = (l: Array<string | undefined>): string[] => [...new Set(l.map((x) => x?.trim() ?? '').filter(Boolean))];
@@ -67,8 +67,9 @@ export function esyaAciklamasi(id: string, guc?: string): string[] {
   const gucler = (it.katalog?.ozellikler ?? []).filter((o) => !guc || o.ad === guc);
   // SRD eşyasının Türkçesi prospektüste de var; ham SRD metni (`it.text`, kısaltılmış) hiç yazılmaz.
   const pro = ESYA_DATA.sihirli.kayitlar[id] ?? ESYA_DATA.donanim.kayitlar[id];
-  const acik = describeTr('esya', id) ?? yalnizTr(it.katalog?.ozet ?? pro?.ne);
-  if (getLang() === 'en') return dolu([acik]);
+  const en = getLang() === 'en';
+  const acik = describeTr('esya', id) ?? ((en && it.katalog?.ozetEn) || yalnizTr(it.katalog?.ozet ?? pro?.ne));
+  if (en) return dolu([guc && gucler.length ? '' : acik, ...gucler.map((o) => gucYazisi(o, 'en')).filter((g) => !g.tr).map((g) => `${g.ad}: ${g.metin}`)]);
   return dolu([guc && gucler.length ? '' : acik, [pro?.nasil, pro?.risk].filter(Boolean).join(' '), ...gucler.map((o) => `${o.ad}: ${gucMetni(o)}`)]);
 }
 

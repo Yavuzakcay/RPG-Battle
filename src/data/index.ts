@@ -12,7 +12,7 @@ import { betimlemeOf, descriptionShown, type Lang, type SpellDescriptions } from
 import { dilEkiAyarla, getLang } from '../i18n/dil';
 import { setMcImpl } from '../rules/mcHook';
 import type {
-  Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
+  Armor, CharacterClass, ClassMechanics, ClassProgression, ConditionList, Environment, Item, KatalogOzellik, Monster, Race, Spell, SpellSlotTables, SrdFeat, SrdMastery, SrdWeapon, SubclassDef, Weapon,
 } from './types';
 
 export * from './types';
@@ -203,15 +203,30 @@ export function loadEnMonsterDescriptions(): Promise<void> {
   return enMonsterLoading;
 }
 /**
+ * Görev METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (`data/katalog-en.json`; tanıtım yazısı ve güçler). Yalnız ekran metni:
+ * ayrı parça, yalnız İngilizcede iner (`loadDescriptions`). Eşyalar ile metin hangi sırayla gelirse gelsin bağlanır.
+ */
+let katalogEn: Record<string, { ozet?: string; gucler: Record<string, NonNullable<KatalogOzellik['en']>> }> | null = null;
+function katalogEnBagla(): void {
+  if (!katalogEn) return;
+  for (const { id, katalog: k } of items) {
+    const e = k && katalogEn[id];
+    if (!k || !e) continue;
+    if (e.ozet) k.ozetEn = e.ozet;
+    for (const o of k.ozellikler) if (e.gucler[o.ad]) o.en = e.gucler[o.ad];
+  }
+}
+const loadKatalogEn = (): Promise<void> => import('../../data/katalog-en.json').then((m) => { katalogEn = m.default.esyalar as unknown as typeof katalogEn; katalogEnBagla(); });
+/**
  * Görev HAFIF-ACILIS: bir dilin açıklamaları ve büyü betimlemeleri (canavar hariç). `loadClassData` seçili dilinkini yükler; dil
  * değişince `setLang` ötekini burada bekler, iki dili birden gösteren Dungeondex ikisini de ister.
  */
 const aciklamaYuk: Partial<Record<Lang, Promise<void>>> = {};
 const aciklamaHazir = new Set<Lang>();
 export function loadDescriptions(lang: Lang): Promise<void> {
-  const p = (aciklamaYuk[lang] ??= Promise.all(lang === 'tr'
+  const p = (aciklamaYuk[lang] ??= Promise.all([lang === 'en' ? loadKatalogEn() : null, Promise.all(lang === 'tr'
     ? [import('../../data/aciklamalar-tr.json'), import('../../data/buyu-betimleme.json')]
-    : [import('../../data/aciklamalar-en.json'), import('../../data/buyu-betimleme-en.json')]).then(([a, b]) => {
+    : [import('../../data/aciklamalar-en.json'), import('../../data/buyu-betimleme-en.json')])]).then(([, [a, b]]) => {
     const hedef = lang === 'tr' ? trDescriptions : enDescriptions;
     const turler = a.default as unknown as Record<string, Record<string, string>>;
     // Canavar özellikleri ayrı dosyada (yalnız Dungeondex).
@@ -254,6 +269,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     // Görev KATALOG-1: Dice & Hex özgün eşya kataloğu (SRD dışı; `kaynak: 'katalog-1'`, PDF birebir; tembel, ana parçaya girmez).
     const katalog = ((ikat.default as unknown as { esyalar: Item[] }).esyalar ?? []).filter((x) => !items.some((y) => y.id === x.id));
     items.push(...katalog);
+    katalogEnBagla();
     // Kuyruk 40: 4.–5. seviye büyüler (yalnızca 7+ seviye karakterler; ana parça sınırı) sınıf verisiyle gelir.
     // Kuyruk 19 (görev 3): 6.–9. seviye büyüler (`data/spells-69.json`, scripts/k19-buyu-69.py).
     // Kuyruk K57: 0–3. seviye büyüler önce (sıra eskisi gibi: 0–3, 4–5, 6–9).
