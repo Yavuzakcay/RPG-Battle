@@ -12,6 +12,7 @@
  * - Dokunulamaz çağrılar (Flaming Sphere, ruh sürüsü) alanlardan etkilenmez.
  */
 import { alanHasar209, direncsiz209, zeminYok209 } from './etki209';
+import { hedefDcEk } from './etki211';
 import { zoneSpellImmune } from './bossSavunma';
 import { gemHatOf } from './gemTam2Core';
 import { formMonsterId } from './shapeMonsterCore';
@@ -254,7 +255,9 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const ability = spec.save;
   const autoFail = (ability === 'str' || ability === 'dex') && autoFailsStrDexSave(victim.conditions);
   const cover = ability === 'dex' ? opts?.cover ?? 0 : 0;
-  const save = resolveSave({ extra: saveDice(victim, ability), modifier: victim.saves[ability] + cover, dc: z.dc, mode: saveMode('normal', victim, ability, state.combatants[z.casterId], { ...(dtype ? { damage: dtype } : {}), against: spec.conditions }), autoFail,
+  // METIN-DUZELT PR H (211 eşya verisi): büyü alanının DC'si de hedefin durumuna bakar.
+  const dc = z.dc + (buyuAlani && !z.esya ? hedefDcEk(state.combatants[z.casterId], victim) : 0);
+  const save = resolveSave({ extra: saveDice(victim, ability), modifier: victim.saves[ability] + cover, dc, mode: saveMode('normal', victim, ability, state.combatants[z.casterId], { ...(dtype ? { damage: dtype } : {}), against: spec.conditions }), autoFail,
     // Görev B94 (sürüm 94+): Countercharm (ve benzeri `against` ikinci şansları) alan save'lerinde de (SRD 5.2.1 s. 33).
     ...(b94On(state) && spec.conditions?.length ? { against: spec.conditions } : {}) },
     rollTag(rng, { by: victim.id }));
@@ -267,9 +270,9 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const plain = failed && !spec.hold ? (spec.conditions ?? []).filter((x) => !victim.conditions.includes(x) && !(x === 'Prone' && buzMu(z) && zeminYok209(victim, 'ice'))) : [];
   // Sleet Storm: başarısız save'de konsantrasyon biter (hasar save'i gibi `effects` içinde).
   const lose = failed && spec.dropConcentration && victim.concentration
-    ? [{ kind: 'concentration' as const, spell: victim.concentration.spell, dc: z.dc, natural: 0, total: 0, success: false }] : [];
+    ? [{ kind: 'concentration' as const, spell: victim.concentration.spell, dc, natural: 0, total: 0, success: false }] : [];
   events.push({
-    type: 'save_resolved', actorId: z.casterId, targetId: victim.id, label: z.name, ability, dc: z.dc, mode: 'normal', reasons: [],
+    type: 'save_resolved', actorId: z.casterId, targetId: victim.id, label: z.name, ability, dc, mode: 'normal', reasons: [],
     d20: save.d20?.rolls ?? [], natural: save.d20?.kept ?? null, total: save.total, success: save.success,
     damageRolls: d.rolls, rawDamage: d.total, appliedDamage: adj.amount, damageType: dtype ?? '', damageNote: adj.note,
     targetHpAfter: fx.hpAfter, effects: [...fx.effects, ...lose], conditionsAdded: plain, ...(save.extra ? { bonusDice: save.extra } : {}),
@@ -289,7 +292,7 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
     events.push({ type: 'effect_added', targetId: victim.id, effect: {
       id: `${z.spellId}:${z.id}`, name: z.name, sourceId: z.casterId, grants: spec.conditions,
       ...(spec.hold === 'turn' ? { until: state.round + 1, untilOwnTurnEnd: true } : {}),
-      ...(spec.hold === 'spell' && spell?.concentration ? { concentration: spell.name } : {}),
+      ...(spec.hold === 'spell' && spell?.concentration && !z.esya ? { concentration: spell.name } : {}),
       ...(spec.hold === 'spell' && z.until !== undefined ? { until: z.until } : {}),
       // Kuyruk A8 (Stinking Cloud): eylem ve bonus eylem yasak (tepki serbest).
       ...(spec.noActBonus ? { noActBonus: true } : {}),

@@ -18,6 +18,7 @@
  *   - kolu çek (eylem; yürüyen merdiveni durdurur, Kuyruk 21 D2b).
  * Bütün sonuçlar olaylarda; zarlar rng'den (zar defteri, replay). Saf.
  */
+import { nesneEkHasari } from './hitHooks';
 import { tekParca } from './elmasKabuk';
 import { canavarKimligi } from './shapeMonsterCore';
 import { beceriSrdOn } from './beceriSrdSurum';
@@ -198,7 +199,7 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   const lit = obj.outlined !== undefined && obj.outlined >= state.round;
   const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: def.ac, mode: lit ? 'advantage' : 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
   // Kuyruk 19 (srdK19 Siege Monster): nesnelere ve yapılara çift hasar.
-  const dealt = (r.hit ? r.damage?.total ?? 0 : 0) * (actor.traits?.includes('siege-monster') ? 2 : 1);
+  const dealt = (r.hit ? (r.damage?.total ?? 0) + nesneEkHasari(state, actor, option, r.critical, rng) : 0) * (actor.traits?.includes('siege-monster') ? 2 : 1);
   const roll = { d20: r.d20.kept, total: r.total, ac: def.ac, hit: r.hit };
   const evs = damageObjectEvents(state, obj, dealt, option.damageType ?? 'bludgeoning', actor.id, `${actor.name}: ${option.label}`, rng, 0, roll);
   // Görev YAKINDA-SIFIR (136): "If the target is a flammable object that isn't being worn or carried, it starts burning" (Hurl Flame):

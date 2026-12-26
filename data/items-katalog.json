@@ -4453,10 +4453,13 @@
      },
      {
       "ad": "Sıçrayan Kıvılcım",
-      "metin": "Kendi turunda ilk kez isabet ettiğinde hedefin 10 ft içindeki başka bir düşmana 1d8 yıldırım hasarı sıçrar (su yüzeyindeyse yıldırım zinciri tetiklenir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden).",
-      "oyuncuNotu": "Oyunda sıçrayan yıldırım suda yayılmaz."
+      "metin": "Kendi turunda ilk kez isabet ettiğinde hedefin 10 ft içindeki başka bir düşmana 1d8 yıldırım hasarı sıçrar (su yüzeyindeyse yıldırım bağlı su altıgenlerine yayılır).",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): sıçrama 10 ft içindeki bir düşmana (su zinciri yüzey çözücüsünden). METIN-DUZELT PR H (kural sürümü 211): suda yayılıyor.",
+      "en": {
+       "ad": "Leaping Spark",
+       "metin": "The first time you hit on your turn, another enemy within 10 feet of the target takes 1d8 Lightning damage (if it is on a water surface, the lightning spreads through the connected water hexes)."
+      }
      },
      {
       "ad": "Alev Halesi (2 yük, UD 1d2)",
@@ -4487,7 +4490,10 @@
          "kosul": [
           "kendiTurunda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s211": {
+          "yuzeye": true
+         }
         }
        ]
       },
@@ -5063,10 +5069,13 @@
      },
      {
       "ad": "İpek Bağ (2 yük, UD 1d2)",
-      "metin": "Bonus eylemle 1 yük harcayarak 15 ft içindeki bir hedefin altıgeninde 3 tur ağ yüzeyi açarsın (DC 14 DEX kurtarma zarını geçemeyen Restrained olur).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok).",
-      "oyuncuNotu": "Oyunda bu ağ yakılamaz."
+      "metin": "Bonus eylemle 1 yük harcayarak 15 ft içindeki bir hedefin altıgeninde ve 5 ft çevresinde 3 tur ağ yüzeyi açarsın (zorlu arazi; ateşle yanar). Alandaki ve alana giren düşmanlar DC 14 DEX kurtarma zarını geçemezse Restrained olur; eylemle DC 14 STR (Athletics) ile kurtulur.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ipek alanı Restrained kurtarmalı zorlu arazi (yakma yok). METIN-DUZELT PR H (kural sürümü 211): gerçek ağ yüzeyi.",
+      "en": {
+       "ad": "Silk Bind (2 charges, LR 1d2)",
+       "metin": "As a Bonus Action, you expend 1 charge to open a web surface in the hex of a target within 15 feet and within 5 feet of it for 3 rounds (Difficult Terrain; it burns). Enemies in the area, or that enter it, must succeed on a DC 14 Dexterity saving throw or have the Restrained condition; a creature can take an action to escape with a DC 14 Strength (Athletics) check."
+      }
      }
     ],
     "riskler": "Oluşan ağ yüzeyi ateş değdiğinde tutuşur (yanan ağ) ve suyla temas ettiğinde çözülür.",
@@ -5129,6 +5138,10 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s211": {
+          "zemin": "web",
+          "hemen": true
          }
         }
        ]
@@ -5595,7 +5608,7 @@
    "name": "Delver's War Pick",
    "kaynak": "katalog-1",
    "attunement": false,
-   "text": "Madenci ve tünel savaşçıları için sertleştirilmiş savaş kazması: taş/duvar nesnelerine ve Construct düşmanlara iki kat hasar vurur ve zırhlı hedefleri çatlatır.",
+   "text": "Madenci ve tünel savaşçıları için sertleştirilmiş savaş kazması: taş/duvar nesnelerine ve Construct düşmanlara ek hasar vurur ve zırhlı hedefleri çatlatır.",
    "effects": {},
    "weight": 2.0,
    "bonus": {
@@ -5615,7 +5628,7 @@
      "Versatile"
     ],
     "bonus": "+1",
-    "ozet": "Madenci ve tünel savaşçıları için sertleştirilmiş savaş kazması: taş/duvar nesnelerine ve Construct düşmanlara iki kat hasar vurur ve zırhlı hedefleri çatlatır.",
+    "ozet": "Madenci ve tünel savaşçıları için sertleştirilmiş savaş kazması: taş/duvar nesnelerine ve Construct düşmanlara ek hasar vurur ve zırhlı hedefleri çatlatır.",
     "ozellikler": [
      {
       "ad": "Silah",
@@ -5625,9 +5638,12 @@
      {
       "ad": "Kaya Yaran",
       "metin": "Nesnelere, duvar panellerine (Wall of Stone/Ice) ve Construct yaratıklara isabette ek 1d8 delici hasarı verir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok.",
-      "oyuncuNotu": "Oyunda ek hasar yalnız Construct'lara işler; nesnelere ve duvarlara işlemez."
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar Construct hedeflere; nesne ve duvar paneli saldırılarında yok. METIN-DUZELT PR H (kural sürümü 211): nesne ve duvar paneli.",
+      "en": {
+       "ad": "Rock Splitter",
+       "metin": "On a hit, it deals an extra 1d8 Piercing damage to objects, wall panels (Wall of Stone/Ice), and Constructs."
+      }
      },
      {
       "ad": "Zırh Çatlağı (2 yük, UD 1d2)",
@@ -5656,7 +5672,10 @@
          "hasarTuru": "piercing",
          "kosul": [
           "hedefTur:construct"
-         ]
+         ],
+         "s211": {
+          "nesneye": true
+         }
         }
        ]
       },
@@ -11434,10 +11453,13 @@
      },
      {
       "ad": "Çürük Darbesi (2 yük, UD 1d2)",
-      "metin": "Eylemle yere vurduğunda 10 ft çevrendeki düşmanlar DC 14 CON kurtarma zarı atar; geçemeyen 2d6 asit hasarı alır ve 2 tur boyunca her tur başında 1d4 asit hasarı yer (geçen yarı hasar alır, sürekli hasar olmaz). Alan 2 tur asit yüzeyine dönüşür.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak.",
-      "oyuncuNotu": "Oyunda alan asit yüzeyi sayılmaz; iki tur boyunca giren ya da turuna orada başlayan düşman 1d4 asit alır."
+      "metin": "Eylemle yere vurduğunda 10 ft çevrendeki düşmanlar DC 14 CON kurtarma zarı atar; geçemeyen 2d6 asit hasarı alır ve 2 tur boyunca her tur başında 1d4 asit hasarı yer (geçen yarı hasar alır, sürekli hasar olmaz). Alan 2 tur asit yüzeyine dönüşür: giren ya da turuna orada başlayan herkes DC 10 DEX kurtarma zarını geçemezse 1d4 asit hasarı alır. Kendi altıgenin dışındadır.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): asit yüzeyi alan tehlikesi (girişte 1d4 asit) olarak. METIN-DUZELT PR H (kural sürümü 211): asit yüzeyi.",
+      "en": {
+       "ad": "Rotting Blow (2 charges, LR 1d2)",
+       "metin": "As an action, you strike the ground, and enemies within 10 feet of you make a DC 14 Constitution saving throw. On a failed save, a creature takes 2d6 Acid damage and 1d4 Acid damage at the start of each of its turns for 2 rounds; on a success, it takes half as much damage and no ongoing damage. The area becomes an acid surface for 2 rounds: anyone who enters it or starts their turn there must succeed on a DC 10 Dexterity saving throw or take 1d4 Acid damage. Your own hex is not included."
+      }
      }
     ],
     "riskler": "11 lb ağırlığı ağırdır; oluşan asit yüzeyi yakın dövüşçü dostlarının hareket alanını daraltır.",
@@ -11481,6 +11503,12 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s211": {
+          "yuzey": {
+           "yuzey": "acid",
+           "sure": 2
+          }
          }
         },
         {
@@ -11496,7 +11524,8 @@
          ],
          "hasar": "1d4",
          "hasarTuru": "acid",
-         "hedefler": "dusmanlar"
+         "hedefler": "dusmanlar",
+         "surumMax": 210
         }
        ]
       }
@@ -13655,14 +13684,26 @@
          "zar": "1d6",
          "hasarTuru": "piercing",
          "saldiri": "yakin",
-         "turdaBir": true
+         "turdaBir": true,
+         "surumMax": 210
         },
         {
          "tur": "direnc",
          "tip": "del",
          "turler": [
           "piercing"
-         ]
+         ],
+         "surumMax": 210
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "pasif",
+         "zayifNokta": {
+          "yaricapFt": 5,
+          "zar": "1d6",
+          "tur": "piercing"
+         },
+         "surumMin": 211
         }
        ]
       }
@@ -13694,10 +13735,13 @@
      },
      {
       "ad": "Zayıf Nokta Aurası",
-      "metin": "Sana 5 ft (bitişik altıgen) mesafedeki düşmanlara yapılan delici silah saldırıları (senin veya dostlarının) hedef başına turda bir kez ek 1d6 delici hasarı verir ve delici direncini yok sayar.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): yalnız senin yakın dövüş silah isabetlerin (dostlarınınki yok) turda bir +1d6 delici; delici hasarın direnci deler.",
-      "oyuncuNotu": "Oyunda yalnız senin yakın dövüş silah isabetlerin +1d6 alır, dostlarınınki almaz."
+      "metin": "Sana 5 ft (bitişik altıgen) mesafedeki düşmanlara yapılan delici silah saldırıları (senin veya dostlarının) delici direncini yok sayar ve hedef başına turda bir kez ek 1d6 delici hasarı verir.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): yalnız senin yakın dövüş silah isabetlerin (dostlarınınki yok) turda bir +1d6 delici; delici hasarın direnci deler. METIN-DUZELT PR H (kural sürümü 211): dostların saldırıları da.",
+      "en": {
+       "ad": "Weak Point Aura",
+       "metin": "Piercing weapon attacks made by you or your allies against enemies within 5 feet of you (adjacent hex) ignore Resistance to Piercing damage and deal an extra 1d6 Piercing damage once per turn per target."
+      }
      }
     ],
     "riskler": "Zayıf Nokta Aurası kullanıcıyı düşmanla bitişik durmaya zorlar; düşük HP'li hafif zırhlı karakter için cephe riski taşır.",
@@ -14394,6 +14438,21 @@
      "type": "lightning"
     }
    },
+   "s211": {
+    "passive": {
+     "resist": [
+      "lightning"
+     ],
+     "immune": [
+      "Stunned"
+     ],
+     "retort": {
+      "dice": "1d4",
+      "type": "lightning",
+      "yuzeye": true
+     }
+    }
+   },
    "katalog": {
     "ref": "ZK#14",
     "tr": "Ebedi Fırtına Pul Zırhı",
@@ -14420,9 +14479,12 @@
      {
       "ad": "Şok Yansıması",
       "metin": "5 ft içinden sana isabet eden yakın dövüş saldırganı 1d4 yıldırım hasarı alır (su altıgenindeyse bağlı su altıgenlerinde yıldırım zinciri tetiklenir).",
-      "durum": "kismi",
-      "not": "1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok",
-      "oyuncuNotu": "Oyunda suda yıldırım yayılmaz."
+      "durum": "calisir",
+      "not": "1d4 yıldırım karşılığı çalışır (retort: 5 ft içinden yakın dövüş isabeti hasar verince); su altıgeninde yıldırım zinciri yok METIN-DUZELT PR H (kural sürümü 211): suda yayılıyor.",
+      "en": {
+       "ad": "Shock Reflection",
+       "metin": "A creature within 5 feet of you that hits you with a melee attack takes 1d4 Lightning damage (if it is on a water hex, the lightning chains through the connected water hexes)."
+      }
      }
     ],
     "riskler": "Su altıgeninde tetiklenen Şok Yansıması zinciri aynı sudaki dost yaratıklara da sıçrayabilir; Stealth dezavantajı taşır.",
@@ -18616,9 +18678,12 @@
      {
       "ad": "Büyü odağı",
       "metin": "Büyücü, Sorcerer ve Warlock büyülerinin tamamı için ortak odak sayılır. Büyü saldırı zarlarına +3, büyü kurtarma zarı DC'sine +2 bonus verir (hedef Frightened, Charmed veya Unconscious ise DC +3 olur).",
-      "durum": "kismi",
-      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok.",
-      "oyuncuNotu": "Oyunda Frightened, Charmed ya da Unconscious hedefe karşı da DC +2'dir."
+      "durum": "calisir",
+      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): büyü saldırısı +3, DC +2 ayrı bonus (`bonus.spellAttack`, `bonus.spellDc`; çoklu sınıfta her sınıfın değerine). Frightened/Charmed/Unconscious hedefe DC +3 koşulu yok. METIN-DUZELT PR H (kural sürümü 211): hedefin durumuna göre DC.",
+      "en": {
+       "ad": "Spellcasting focus",
+       "metin": "It counts as a shared focus for all your Wizard, Sorcerer, and Warlock spells. It gives you a +3 bonus to spell attack rolls and a +2 bonus to your spell save DC (the DC bonus becomes +3 if the target has the Frightened, Charmed, or Unconscious condition)."
+      }
      },
      {
       "ad": "Silah",
@@ -18898,6 +18963,25 @@
           "hedefDurum:Frightened"
          ],
          "surumMin": 205
+        }
+       ]
+      },
+      {
+       "id": "odak",
+       "ad": "Büyü odağı",
+       "bag": "yok",
+       "ilkeller": [
+        {
+         "tur": "buyuGucu",
+         "durumDc": {
+          "durumlar": [
+           "Frightened",
+           "Charmed",
+           "Unconscious"
+          ],
+          "ek": 1
+         },
+         "surumMin": 211
         }
        ]
       }
@@ -23614,10 +23698,13 @@
      },
      {
       "ad": "Kış İradesi",
-      "metin": "Soğuk hasarı veren büyü ve cantrip'lerinin kurtarma zarı DC'sine +1 bonus ve turda bir kez hasarına +1d4 soğuk hasarı eklersin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): soğuk hasarı verdiğin büyünün hedefine turda bir +1d4 soğuk; DC +1 yok.",
-      "oyuncuNotu": "Oyunda yalnız +1d4 soğuk var; DC artmaz."
+      "metin": "Soğuk hasarı veren büyü ve cantrip'lerinin kurtarma zarı DC'sine +1 bonus eklersin; bunlar turda bir kez +1d4 soğuk hasarı daha verir.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): soğuk hasarı verdiğin büyünün hedefine turda bir +1d4 soğuk; DC +1 yok. METIN-DUZELT PR H (kural sürümü 211): soğuk büyülerinde DC.",
+      "en": {
+       "ad": "Will of Winter",
+       "metin": "You add a +1 bonus to the save DC of your spells and cantrips that deal Cold damage, and once per turn they deal an extra 1d4 Cold damage."
+      }
      }
     ],
     "riskler": "Soğuk dışındaki diğer büyü türlerine herhangi bir bonus sağlamaz.",
@@ -23641,6 +23728,14 @@
          "zar": "1d4",
          "hasarTuru": "cold",
          "turdaBir": true
+        },
+        {
+         "tur": "buyuGucu",
+         "turDc": {
+          "tur": "cold",
+          "ek": 1
+         },
+         "surumMin": 211
         }
        ]
       }
@@ -23922,10 +24017,13 @@
     "ozellikler": [
      {
       "ad": "Kırağı Halkası",
-      "metin": "Kendi turunda ilk kez bir düşmana soğuk hasarı verdiğinde (silah, cantrip veya büyüyle) hedefin altıgeninde ve 5 ft çevresinde 2 tur süren buz yüzeyi oluşur; bu alana giren veya orada kalan yaratıklar DC 13 DEX kurtarma zarını geçemezse Prone olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda bu buz yavaşlatır ve kaydırır, ama ateşle erimez."
+      "metin": "Kendi turunda ilk kez bir düşmana soğuk hasarı verdiğinde (silah, cantrip veya büyüyle) hedefin altıgeninde ve 5 ft çevresinde 2 tur süren buz yüzeyi oluşur (zorlu arazi; ateşle erir); bu alana giren veya turuna orada başlayan yaratıklar DC 13 DEX kurtarma zarını geçemezse Prone olur.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): buz alanı (Prone kurtarmalı); harita buz yüzeyi değil. METIN-DUZELT PR D (kural sürümü 205): bağlandı. METIN-DUZELT PR H (kural sürümü 211): gerçek buz yüzeyi.",
+      "en": {
+       "ad": "Rime Ring",
+       "metin": "The first time on your turn that you deal Cold damage to an enemy (with a weapon, cantrip, or spell), an ice surface forms in the target's hex and within 5 feet of it for 2 rounds (Difficult Terrain; fire melts it). A creature that enters the area or starts its turn there must succeed on a DC 13 Dexterity saving throw or have the Prone condition."
+      }
      }
     ],
     "riskler": "Oluşan buz yüzeyi yakındaki dostları da kaydırır; ateş hasarı değdiğinde buz eriyerek su yüzeyine dönüşür.",
@@ -23985,7 +24083,10 @@
          ],
          "turdaBir": true,
          "zorluArazi": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s211": {
+          "zemin": "ice"
+         }
         }
        ]
       }
@@ -25394,10 +25495,13 @@
     "ozellikler": [
      {
       "ad": "Yüzey Aktarımı",
-      "metin": "Alev, asit, zehir bulutu, buz veya su yüzeyinin üstünde dururken hasar veren bir büyü veya cantrip yaptığında, turda bir kez büyünün hasarına yüzeyin türüne göre +1d4 ek hasar katılır (alev → ateş hasarı, buz → soğuk hasarı, su → yıldırım hasarı, zehir bulutu → zehir hasarı).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek zar büyünün ilk vurduğu hedefe (turda bir); asit yüzeyi oyunda yok.",
-      "oyuncuNotu": "Oyunda ek zar büyünün ilk vurduğu hedefe gelir; asit yüzeyi yoktur."
+      "metin": "Alev, asit, zehir bulutu, buz veya su yüzeyinin üstünde dururken hasar veren bir büyü veya cantrip yaptığında, turda bir kez büyünün hasar verdiği ilk hedefe yüzeyin türüne göre +1d4 ek hasar katılır (alev → ateş hasarı, asit → asit hasarı, buz → soğuk hasarı, su → yıldırım hasarı, zehir bulutu → zehir hasarı).",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ek zar büyünün ilk vurduğu hedefe (turda bir); asit yüzeyi oyunda yok. METIN-DUZELT PR H (kural sürümü 211): asit yüzeyi.",
+      "en": {
+       "ad": "Surface Conduit",
+       "metin": "When you cast a damaging spell or cantrip while standing on a fire, acid, poison cloud, ice, or water surface, once per turn the first target damaged by the spell takes an extra 1d4 damage based on the surface (fire → Fire, acid → Acid, ice → Cold, water → Lightning, poison cloud → Poison)."
+      }
      }
     ],
     "riskler": "Tehlikeli yüzeylerin üzerinde durmak taşıyıcıyı yüzey hasarına ve kayma/zehirlenme riskine açık bırakır; direnç veya koruma ekipmanıyla desteklenmelidir.",
@@ -25457,6 +25561,19 @@
           "kendiYuzey:poison"
          ],
          "turdaBir": true
+        },
+        {
+         "tur": "hasar",
+         "tetik": "hasarVerince",
+         "olayKaynagi": "buyu",
+         "hedef": "vurulan",
+         "zar": "1d4",
+         "hasarTuru": "acid",
+         "kosul": [
+          "kendiYuzey:acid"
+         ],
+         "turdaBir": true,
+         "surumMin": 211
         }
        ]
       }
@@ -28181,10 +28298,13 @@
      },
      {
       "ad": "Boss Savaş Sanatı — Sülfür Tufanı (1/UD, Eylem)",
-      "metin": "30 ft içindeki bir noktada 15 ft yarıçaplı yoğun asit patlaması açarsın; alandaki düşmanlar DC 16 DEX kurtarma zarı atar, geçemezse 5d6 asit hasarı alır ve 3 tur boyunca AC −3 cezası yer (geçerse yarı hasar, AC −1). Alan 3 tur asit yüzeyine dönüşür.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz).",
-      "oyuncuNotu": "Oyunda zarı geçenin AC'si düşmez ve alan asit yüzeyi bırakmaz."
+      "metin": "30 ft içindeki bir noktada 15 ft yarıçaplı yoğun asit patlaması açarsın; alandaki düşmanlar DC 16 DEX kurtarma zarı atar, geçemezse 5d6 asit hasarı alır ve 3 tur boyunca AC −3 cezası yer (geçerse yarı hasar, 3 tur AC −1). Alan 3 tur asit yüzeyine dönüşür: giren ya da turuna orada başlayan herkes DC 10 DEX kurtarma zarını geçemezse 1d4 asit hasarı alır.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): başarıda AC −1 yok; asit yüzeyi oyunda yok (alan iz bırakmaz). METIN-DUZELT PR H (kural sürümü 211): geçene AC −1, asit yüzeyi.",
+      "en": {
+       "ad": "Boss Battle Art: Sulfur Deluge (1/LR, Action)",
+       "metin": "You open a dense burst of acid with a 15-foot radius at a point within 30 feet. Enemies in the area make a DC 16 Dexterity saving throw, taking 5d6 Acid damage and a −3 penalty to AC for 3 rounds on a failed save, or half as much damage and a −1 penalty to AC for 3 rounds on a success. The area becomes an acid surface for 3 rounds: anyone who enters it or starts their turn there must succeed on a DC 10 Dexterity saving throw or take 1d4 Acid damage."
+      }
      }
     ],
     "riskler": "Geri sökülemez; Kararmayı kalıcı hızlandırır. Oluşan asit gölü dostların da yürüyüş hattını yakar.",
@@ -28227,6 +28347,16 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s211": {
+          "basariliEtki": {
+           "acBonusu": -1,
+           "sure": 3
+          },
+          "yuzey": {
+           "yuzey": "acid",
+           "sure": 3
+          }
          }
         }
        ],
@@ -28924,6 +29054,21 @@
      "Frightened"
     ]
    },
+   "direncSecimi": {
+    "adet": 2,
+    "turler": [
+     "acid",
+     "cold",
+     "fire",
+     "lightning",
+     "poison",
+     "thunder",
+     "force",
+     "necrotic",
+     "psychic",
+     "radiant"
+    ]
+   },
    "katalog": {
     "ref": "BOSS#19",
     "tr": "Koruyucu Ejderha Mührü",
@@ -28935,10 +29080,13 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Takılı ve uyumlu olduğun sürece tüm kurtarma zarlarına +1 bonus kazanırsın, Frightened durumuna bağışık olursun ve her uzun dinlenme sonunda on element/düzlem hasar türünden seçtiğin 2 türe Direnç kazanırsın.",
-      "durum": "kismi",
-      "not": "tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok",
-      "oyuncuNotu": "Oyunda dinlenmede seçilen iki direnç yok."
+      "metin": "Takılı ve uyumlu olduğun sürece tüm kurtarma zarlarına +1 bonus kazanırsın, Frightened durumuna bağışık olursun ve asit, soğuk, ateş, yıldırım, zehir, gök gürültüsü, kuvvet, nekrotik, psişik ve ışıltı türlerinden seçtiğin 2 türe direnç kazanırsın. Türleri uzun dinlenmeden sonra karakterinin Donanım adımında değiştirirsin; seçmezsen asit ve soğuktur.",
+      "durum": "calisir",
+      "not": "tüm kurtarma +1 ve Frightened bağışıklığı çalışır; uzun dinlenmede seçilen 2 türe direnç seçimi yok METIN-DUZELT PR H (kural sürümü 211): iki direnç seçiliyor.",
+      "en": {
+       "ad": "Base effect",
+       "metin": "While wearing it and attuned to it, you gain a +1 bonus to all saving throws, you have Immunity to the Frightened condition, and you have Resistance to 2 damage types you choose from Acid, Cold, Fire, Lightning, Poison, Thunder, Force, Necrotic, Psychic, and Radiant. After a Long Rest you can change the types in the Equipment step of your character; if you choose none, they are Acid and Cold."
+      }
      },
      {
       "ad": "Koruyucunun Nefesi (1/UD, Eylem)",
@@ -29800,10 +29948,13 @@
     "ozellikler": [
      {
       "ad": "Nasıl kullanılır",
-      "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçapta 3 tur süren örümcek ağı (Web) yüzeyi oluşturur (konsantrasyon gerekmez); giren veya orada kalan yaratıklar DC 13 DEX kurtarma zarını geçemezse Restrained olur (eylemle DC 13 STR Athletics ile kurtulur).",
-      "durum": "kismi",
-      "not": "TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok).",
-      "oyuncuNotu": "Oyunda ağdan eylemle kurtulunmaz; tutulan her tur başında yeniden DC 13 DEX atar."
+      "metin": "Attack eylemindeki saldırılarından birinin yerine 30 ft içinde görebildiğin bir altıgene fırlatılır. 10 ft yarıçapta 3 tur süren örümcek ağı (Web) yüzeyi oluşturur (konsantrasyon gerekmez; zorlu arazi; ateşle yanar); giren veya turuna orada başlayan yaratıklar DC 13 DEX kurtarma zarını geçemezse Restrained olur (eylemle DC 13 STR Athletics ile kurtulur).",
+      "durum": "calisir",
+      "not": "TEMIZLIK-DND (kural sürümü 137): ağdan kurtulma tur başındaki DEX kurtarmasıyla (eylemle Athletics kurtulması yok). METIN-DUZELT PR H (kural sürümü 211): gerçek ağ yüzeyi, eylemle kurtulma.",
+      "en": {
+       "ad": "How to use",
+       "metin": "In place of one of the attacks of your Attack action, you throw it at a hex you can see within 30 feet. It creates a web surface (Web) with a 10-foot radius for 3 rounds (no Concentration needed; Difficult Terrain; it burns). A creature that enters it or starts its turn there must succeed on a DC 13 Dexterity saving throw or have the Restrained condition (it can take an action to escape with a DC 13 Strength (Athletics) check)."
+      }
      }
     ],
     "riskler": "Ateş hasarı değdiğinde ağ tutuşarak yanan ağa dönüşür (2d4 ateş); su yüzeyi değdiğinde ağ çözülür.",
@@ -29842,6 +29993,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s211": {
+          "zemin": "web"
          }
         }
        ],
@@ -29882,7 +30036,10 @@
           "id": "y",
           "maliyet": 1
          },
-         "saldiriYerine": true
+         "saldiriYerine": true,
+         "s211": {
+          "zemin": "web"
+         }
         }
        ],
        "bag": "yok"
@@ -31252,10 +31409,13 @@
     "ozellikler": [
      {
       "ad": "Nasıl kullanılır",
-      "metin": "Attack eylemindeki saldırılarından birinin yerine en fazla 60 ft içinde görebildiğin boş bir altıgene (veya bir düşmana) ateşlenir. Boş altıgene atılırsa isabet zarı gerekmez ve anında o altıgene ışınlanırsın; düşmana atılıp isabet ederse normal ok hasarı verir ve hedefin bitişiğindeki boş bir altıgene ışınlanırsın (fırsat saldırısı tetiklemez).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok.",
-      "oyuncuNotu": "Oyunda bütün eylemini harcar ve yalnız görebildiğin boş bir altıgene ışınlar; düşmana atılamaz."
+      "metin": "İki yoldan kullanılır. Boş altıgene: Attack eylemindeki saldırılarından birinin yerine, 60 ft içinde görebildiğin boş bir altıgene atılır; isabet zarı gerekmez, anında oraya ışınlanırsın. Düşmana: eylemsiz takılır ve bir sonraki menzilli silah saldırında harcanır (ıskalasan da); 60 ft içindeki hedefe isabet edersen normal ok hasarı verir ve hedefin seçtiğin yanındaki boş yere ışınlanırsın. Işınlanma fırsat saldırısı tetiklemez.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): eylemle görülen boş altıgene (60 ft) ışınlanma; düşmana isabetle bitişiğe ışınlanma yok. METIN-DUZELT PR H (kural sürümü 211): bir saldırının yerine ve düşmana.",
+      "en": {
+       "ad": "How to use",
+       "metin": "You can use it in two ways. At an empty hex: in place of one of the attacks of your Attack action, you shoot it at an empty hex you can see within 60 feet; no attack roll is needed and you instantly teleport there. At an enemy: you nock it without using an action, and it is spent on your next ranged weapon attack (even on a miss); if you hit a target within 60 feet, it deals normal arrow damage and you teleport to an empty space on the side of the target you choose. The teleport doesn't provoke Opportunity Attacks."
+      }
      }
     ],
     "riskler": "60 ft ötesine ışınlanma çalışmaz; varış altıgeninin tehlikeli yüzey ve tuzak kuralları anında işler.",
@@ -31281,7 +31441,35 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s211": {
+          "saldiriYerine": true,
+          "ad": "Yer Değiştirme Oku: boş altıgene"
          }
+        },
+        {
+         "tur": "bicim",
+         "tetik": "serbest",
+         "id": "ok-yerdegistir",
+         "ad": "Yer Değiştirme Oku: düşmana",
+         "sure": "kalici",
+         "saldiridaBiter": "menzilli",
+         "kaynak": {
+          "id": "y",
+          "maliyet": 1
+         },
+         "surumMin": 211
+        },
+        {
+         "tur": "isinlan",
+         "tetik": "isabet",
+         "mesafeFt": 60,
+         "hedefYani": true,
+         "kosul": [
+          "bicim:ok-yerdegistir"
+         ],
+         "saldiriTuru": "menzilli",
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31309,10 +31497,13 @@
     "ozellikler": [
      {
       "ad": "Nasıl kullanılır",
-      "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d6 kuvvet hasarı verir; hedef üzerindeki 1–3. seviye 1 büyülü etkiyi otomatik kaldırır (Dispel Magic) ve bu isabetten doğan konsantrasyon kurtarma zarını dezavantajlı kılar.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). büyülü etki kaldırma (Dispel Magic) yok.",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. Büyü etkisini kaldırmaz."
+      "metin": "Eylemsiz takılır ve bir sonraki menzilli silah saldırında harcanır (ıskalasan da). İsabet hâlinde normal silah hasarına ek 1d6 kuvvet hasarı verir, hedef üzerindeki 1–3. seviye 1 büyü etkisini kontrol zarı olmadan kaldırır (birden çoksa sen seçersin) ve bu isabetten doğan konsantrasyon kurtarma zarını dezavantajlı kılar.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). büyülü etki kaldırma (Dispel Magic) yok. METIN-DUZELT PR H (kural sürümü 211): büyü etkisi kalkıyor.",
+      "en": {
+       "ad": "How to use",
+       "metin": "You nock it without using an action, and it is spent on your next ranged weapon attack (even on a miss). On a hit, it deals an extra 1d6 Force damage on top of the normal weapon damage, ends 1 spell effect of level 1–3 on the target without an ability check (your choice if there is more than one), and gives the target Disadvantage on the Concentration saving throw caused by this hit."
+      }
      }
     ],
     "riskler": "4. seviye ve üstü büyü etkilerini otomatik kaldırmaz (yalnız konsantrasyon dezavantajı uygular); ok ıskalarsa harcanır.",
@@ -31360,6 +31551,16 @@
           "bicim:ok-buyukiran"
          ],
          "saldiriTuru": "menzilli"
+        },
+        {
+         "tur": "buyuKaldir",
+         "tetik": "isabet",
+         "enCokSeviye": 3,
+         "kosul": [
+          "bicim:ok-buyukiran"
+         ],
+         "saldiriTuru": "menzilli",
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31702,10 +31903,13 @@
     "ozellikler": [
      {
       "ad": "Nasıl kullanılır",
-      "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Bu silahla isabet alan hedef 2 tur boyunca Yanıcı Yağ işareti taşır; işaretli hedef herhangi bir kaynaktan ateş hasarı aldığında işaret patlayarak hedefin 5 ft çevresindeki tüm yaratıklara DC 14 DEX kurtarma zarıyla 2d6 ateş hasarı verir (geçerse yarı hasar) ve işaret tüketilir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): işaret yok: yanan (Burning ya da yanma etkisi) hedefe isabette patlama (5 ft, DEX 14).",
-      "oyuncuNotu": "Oyunda işaret bırakmaz: zaten yanan bir hedefe vurduğunda 5 ft çevresinde patlar."
+      "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Silahınla isabet alan hedef 2 tur boyunca Yanıcı Yağ işareti taşır; işaretli hedef herhangi bir kaynaktan ateş hasarı aldığında işaret patlayarak kendisi dahil 5 ft çevresindeki tüm yaratıklara DC 14 DEX kurtarma zarıyla 2d6 ateş hasarı verir (geçerse yarı hasar) ve işaret tüketilir.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): işaret yok: yanan (Burning ya da yanma etkisi) hedefe isabette patlama (5 ft, DEX 14). METIN-DUZELT PR H (kural sürümü 211): işaret ve patlama bağlandı.",
+      "en": {
+       "ad": "How to use",
+       "metin": "You apply it to your weapon as a Bonus Action (it lasts 5 rounds). A target you hit with a weapon is marked with Combustible Oil for 2 rounds. When the marked target takes Fire damage from any source, the mark explodes: the target and every creature within 5 feet of it make a DC 14 Dexterity saving throw, taking 2d6 Fire damage on a failed save or half as much on a success, and the mark ends."
+      }
      }
     ],
     "riskler": "Patlama hedefin 5 ft yanındaki yakın dövüşçü dostları da yakar; ateş kaynağı olmayan partilerde patlama tetiklenmez.",
@@ -31750,7 +31954,24 @@
           "hedefYaniyor"
          ],
          "turdaBir": true,
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "surumMax": 210
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "atesPatlar": {
+          "zar": "2d6",
+          "dc": 14,
+          "yaricapFt": 5
+         },
+         "sure": 2,
+         "kosul": [
+          "bicim:yag-yanici"
+         ],
+         "saldiriTuru": "silah",
+         "surumMin": 211
         }
        ],
        "bag": "yok"
@@ -31778,10 +31999,13 @@
     "ozellikler": [
      {
       "ad": "Nasıl kullanılır",
-      "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Bu silahla isabet alan hedef DC 14 CON kurtarma zarı atar; geçemezse 2 tur boyunca konsantrasyon kurtarma zarlarında dezavantaj alır ve büyü saldırı zarları ile büyü kurtarma zarı DC'sine −2 ceza yer.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): büyü DC'si cezası yok; −2 bütün saldırı zarlarına.",
-      "oyuncuNotu": "Oyunda büyü DC'si düşmez; −2 hedefin bütün saldırı zarlarına işler."
+      "metin": "Bonus eylemle elindeki silaha sürülür (5 tur sürer). Silahınla isabet alan hedef DC 14 CON kurtarma zarı atar; geçemezse 2 tur boyunca konsantrasyon kurtarma zarlarında dezavantaj alır ve büyü saldırı zarları ile büyü kurtarma zarı DC'sine −2 ceza yer.",
+      "durum": "calisir",
+      "not": "YAKINDA-SIFIR (kural sürümü 136): büyü DC'si cezası yok; −2 bütün saldırı zarlarına. METIN-DUZELT PR H (kural sürümü 211): büyü DC'si ve büyü saldırısı cezası.",
+      "en": {
+       "ad": "How to use",
+       "metin": "You apply it to your weapon as a Bonus Action (it lasts 5 rounds). A target you hit with a weapon makes a DC 14 Constitution saving throw. On a failed save, for 2 rounds it has Disadvantage on Concentration saving throws and takes a −2 penalty to its spell attack rolls and spell save DC."
+      }
      }
     ],
     "riskler": "Büyü yapmayan canavarlarda etkisi boşa gider; zehir bağışıklığı olan yaratıklar etkilenmez.",
@@ -31827,7 +32051,26 @@
          "kosul": [
           "bicim:yag-buyukiran"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "surumMax": 210
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "isabet",
+         "hedef": "vurulan",
+         "save": {
+          "yetenek": "con",
+          "dc": 14
+         },
+         "konsantrasyonDez": true,
+         "sure": 2,
+         "kosul": [
+          "bicim:yag-buyukiran"
+         ],
+         "saldiriTuru": "silah",
+         "buyuDc": -2,
+         "buyuSaldiri": -2,
+         "surumMin": 211
         }
        ],
        "bag": "yok"

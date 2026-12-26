@@ -94,6 +94,8 @@ export interface ActiveEffect {
   k109?: import('./katalog109Types').K109Fx;
   /** Görev METIN-DUZELT PR F (209+ eşya verisi): eşyanın "sana işlemez" güçleri ve küçük parçaları (`etki209.ts`). */
   e209?: import('./etki209').Etki209;
+  /** Görev METIN-DUZELT PR H (211+ eşya verisi): eşya güçlerinin hedefe, türe ve yakınlığa bağlı parçaları (`etki211.ts`). */
+  e211?: import('./etki211').Etki211;
   /** Kuyruk K54 (sürüm 25): hareketi fırsat saldırısı doğurmaz (Çevik Yaşlı). */
   noProvoke?: boolean;
   /** Kuyruk K54b (sürüm 27): zor zemin ve zemin (yüzey) hasarı yok sayılır (Kuşbakışı Plan; `groundWard.ts`). */
@@ -367,7 +369,8 @@ export interface ActiveEffect {
   /** Kuyruk 19 (SRD Ice Walk): buz ve kar zorlu arazi sayılmaz. */
   iceWalker?: true;
   /** Kuyruk 19: Fire Shield: 5 ft içinden yakın dövüşle vurana karşılık hasarı. */
-  retort?: { dice: string; type: string; /** Görev HAZIRLA-HEDEF (186+): büyünün yapım seviyesi (yoksa büyünün temel seviyesi). */ seviye?: number };
+  retort?: { dice: string; type: string; /** Görev HAZIRLA-HEDEF (186+): büyünün yapım seviyesi (yoksa büyünün temel seviyesi). */ seviye?: number;
+    /** METIN-DUZELT PR H (211+): hasar vurulanın altıgenindeki yüzeyi de etkiler (yıldırım suda yayılır). */ yuzeye?: true };
   /** Kuyruk 19: Aura of Life (taşıyanın çevresindeki dostlara direnç; 0 HP'deki dosta tur başında 1 HP). */
   auraLife?: { radiusFt: number; resist: string[]; revive: boolean };
   /** Kuyruk 19: süren etkinin bonus eylemle yaptırdıkları (Conjure Woodland Beings: Disengage). */
@@ -1783,6 +1786,8 @@ export interface SpellZone {
   concentration?: string;
   until?: number;
   hits?: Record<string, string>;
+  /** METIN-DUZELT PR H (211+): eşyadan gelen ağ: `spellId` web (yanar, çözünür), ama büyü ve konsantrasyon değil. */
+  esya?: true;
   /** Görev Y1: yüzey (yağ, su, buz, alev, yanan ağ, buhar, zehir bulutu); kuralı `data/yuzeyler.json`, `spellId` = `surface:<tür>`. */
   surface?: SurfaceKind;
   /** Kuyruk 18 H2: alanın hasar türü büyüdeki yerine (Conjure Elemental: seçilen element). */
@@ -1828,7 +1833,9 @@ export interface SpellZone {
 /** Görev Y1: yüzey türleri (`src/battle/surfaces.ts`). */
 export type SurfaceKind = 'oil' | 'water' | 'ice' | 'fire' | 'burningWeb' | 'steam' | 'poison' | 'slick'
   /** Görev K26: etkisiz tehlike uyarısı (çığ şeridi; yapay zekâ kaçınır). */
-  | 'warning';
+  | 'warning'
+  /** Görev METIN-DUZELT PR H: eşyanın bıraktığı asit gölü. */
+  | 'acid';
 /** Görev Y1: yüzey tepkimesi (günlük için; durumu değiştirmez, değişiklik ardından gelen alan olaylarında). */
 export type SurfaceReaction = 'ignite' | 'webBurn' | 'melt' | 'steam' | 'freeze' | 'explode' | 'chain' | 'douse'
   /** Kuyruk 18b */ | 'fogBurn' | 'crack' | 'condense' | 'splash' | 'dissolve' | 'wash' | 'dilute'
@@ -2529,6 +2536,8 @@ export type BattleEvent =
       save?: { ability: Ability; dc: number; d20: number[]; total: number; success: boolean; extra?: RolledExtra[] };
       /** Mekanik matris B20 (sürüm 83+): alan tetiğinin hasarı (yüzey çözücüsü değdiği altıgende element üretir). */
       zoneId?: string;
+      /** METIN-DUZELT PR H (211+): eşya gücünün hasarı da değdiği altıgende element üretir (veri isterse); hasarı verenin kimliği. */
+      yuzeye?: string;
     }
   /** Komut (Command): sırası gelen yaratık turunu kaybetti (Grovel: önce yere düşer). */
   | { type: 'turn_lost'; actorId: string; label: string; command: CommandWord }
@@ -2716,6 +2725,8 @@ export type BattleEvent =
       conditionsAdded: string[];
       effects: DamageEffect[];
       rider?: string;
+      /** METIN-DUZELT PR H (211+): eşya gücünün hasarı değdiği altıgendeki yüzeyi de etkiler (veri isterse). */
+      yuzeye?: true;
       /** Görev NEFES-IKI-KIP (171+): saldırı hedefin her zayıflığını tetikler (`saveWhy.ts` kurtarma kipinin nedeni). */
       herZayiflik?: true;
       /** DEX save'ine eklenen siper bonusu. */

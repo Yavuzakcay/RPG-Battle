@@ -4,7 +4,7 @@
  * eklenir) ve saldırı olayından sonra uygulanacak olaylar (`after`) döner. Kayıt yoksa etkisiz. Saf.
  */
 import type { Rng } from '../rules/dice';
-import type { BattleEvent, BattleState, Combatant, ExtraDamage } from './types';
+import type { AttackOption, BattleEvent, BattleState, Combatant, ExtraDamage } from './types';
 
 export interface HitContext {
   spell: boolean;
@@ -48,6 +48,11 @@ const BUYU: BuyuIsabetHook[] = [];
 export const registerBuyuIsabet = (h: BuyuIsabetHook): void => { if (!BUYU.includes(h)) BUYU.push(h); };
 export const buyuIsabetEvents = (state: BattleState, actorId: string, targetId: string, info: { melee: boolean; ranged: boolean }, rng: Rng): BattleEvent[] =>
   BUYU.flatMap((h) => h(state, actorId, targetId, info, rng));
+/** Görev METIN-DUZELT PR H (211): nesneye ve büyü duvarı paneline isabette ek silah hasarı (paket `ekHasar.nesneye`). */
+export type NesneHook = (state: BattleState, actor: Combatant, option: AttackOption, critical: boolean, rng: Rng) => number;
+const NESNE: NesneHook[] = [];
+export const registerNesneHasari = (h: NesneHook): void => { if (!NESNE.includes(h)) NESNE.push(h); };
+export const nesneEkHasari = (state: BattleState, actor: Combatant, option: AttackOption, critical: boolean, rng: Rng): number => NESNE.reduce((n, h) => n + h(state, actor, option, critical, rng), 0);
 const HOOKS: HitHook[] = [];
 export const registerHitHook = (h: HitHook): void => { if (!HOOKS.includes(h)) HOOKS.push(h); };
 

@@ -2,6 +2,21 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## METIN-DUZELT PR H: eşyanın zemini, hedefe göre DC, oklar ve yağlar (2026-12-26; kural sürümü 211, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosunun "orta" kalan 17 satırı. PR G (12 satır) ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
+- **Eşyanın zemini gerçek zemin:** buz ateşle erir, ağ yanar ve tutulan eylemle Athletics'le kurtulur, eşyanın yıldırımı suda yayılır. Yeni yüzey türü **asit**: giren ya da turuna orada başlayan DC 10 DEX kurtarmasını geçemezse 1d4 asit hasarı alır (dost da). Game Master'ın yüzey aracında yok.
+- **Hedefe göre DC:** Filakteri Sarkacı'nın +3'ü, büyünün yineleyen kurtarmalarında ve kalıcı alanında da hedefin o anki durumuna bakar. Büyü Bozan Zehir büyü DC'sini ve büyü saldırısını 2 düşürür; silah saldırısına artık işlemez.
+- **Oklar:** Büyü Kıran Ok isabette 1–3. seviye tek büyüyü kaldırır (Dispel Magic'in kaldırabildikleri; birden çoksa oyuncuya sorulur). Işınlanma Oku eylemi harcamaz, bir saldırının yerine geçer; düşmana isabette hangi yanına ışınlanacağın sorulur (var olan seçim paneli).
+- **Yorumlar (kart açık değildi):**
+  - *Asit yüzeyinin değerleri* kartta yoktu: kartlarda geçen 1d4 asit ve oyundaki öbür yüzeylerin DC 10'u kullanıldı.
+  - *Koruyucu Ejderha Mührü:* iki tür karakterin Donanım adımında seçilir (`CharacterSheet.esyaDirenc`); seçilmezse listenin ilk ikisi, asit ve soğuk. Uzun dinlenme ayrıca denetlenmez.
+  - *Zayıf Nokta Aurası:* yalnız silah saldırıları. Ek 1d6 hedef başına turda bir kez, kim vurursa vursun.
+  - *Kaya Yaran:* sandık, kapı gibi nesneler ve Wall of Stone / Wall of Ice paneli.
+- **Yapay zekâ:** iki oku ve ağ bombasını yerinde kullanır (`src/battle/ai/ok211.ts`): büyülü düşmana Büyü Kıran Ok, yürüyerek yetişemediğine Işınlanma Oku, en az iki düşmanı alan ve dosta değmeyen yere ağ. Öbür güçleri genel puanlama zaten seçiyor.
+- **Kartlar:** 17 gücün metni iki dilde, "Oyunda …" notları kalktı.
+- **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Mora, Hex) DENGE.md'de.
+- Testler `src/battle/metinDuzelt211.test.ts`, regresyon `src/sim/metinDuzelt211Regresyon.test.ts` (bu eşyalar yoksa 211 = 210; dört harita 5 ft, Orman 3 ft).
 ## HAFIF-ACILIS: site daha hızlı açılır (2026-12-26; görünüm, oyun, kural ve kayıt sürümü aynı)
 
 - **Menü müziği çalarken iner:** dosya bütün inip açılmaz; `src/ui/audio/mp3Akis.ts` sırası gelen ≈8 sn'yi ister, `akisDongu.ts` uç uca ekler. `<audio>` öğesi bilerek yok (telefonda başka uygulamanın sesini keser, bildirim çıkarır, otomatik oynatma kuralı farklı). Eski ve yeni çıktı iki parçada da örnek örnek karşılaştırıldı: parça ekinde sıçrama yok, 4 sn'lik döngü geçişinin düzeyi aynı. Savaş müziği, ortam ve efektler eskisi gibi. Sunucu dosyadan aralık vermezse gövde akarken okunur; parça açılamazsa eski yol çalışır.

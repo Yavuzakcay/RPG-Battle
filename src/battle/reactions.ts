@@ -47,6 +47,7 @@ import { hiddenTo } from './k74Surum';
 import { saveVs } from './te99Surum';
 import { tepki183On } from './tepki183Surum';
 import { tepki184On } from './tepki184Surum';
+import { buyuEk, hedefDcEk } from './etki211';
 import { hazirla186On } from './hazirla186Surum';
 // Görev KALE-DONGU-DUZELT: kanca kayıtları yaprak modülde (`reactionHooks.ts`); eski içe aktarmalar için yeniden dışa aktarılır.
 import { korumaliVurus } from './korumaVurus';
@@ -505,7 +506,7 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
   const fx = damageEffects(a, adj.amount, e.retort.type, false, rng, undefined, tekParca(d.total, adj.amount, e.retort.type));
   return [{ type: 'effect_tick', targetId: attackerId, effectId: e.id, name: e.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: e.retort.type,
-    targetHpAfter: fx.hpAfter, effects: fx.effects }];
+    targetHpAfter: fx.hpAfter, effects: fx.effects, ...(e.retort.yuzeye ? { yuzeye: holderId } : {}) }];
 }
 
 // ---------------------------------------------------------------- Kuyruk 19: SRD canavar tepkileri (srdK19)
@@ -732,7 +733,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const slot = spendSlot(yapan(spec), spec, answer, 1);
     events.push(...slot.events, reactionUsed(yapan(spec), spec, 'damaged', src.id));
     const extra = Math.max(0, slot.level - 1);
-    const dc = spec.dc ?? v.spellSaveDc ?? 10;
+    const dc = (spec.dc ?? v.spellSaveDc ?? 10) + buyuEk(v, 'buyuDc') + hedefDcEk(v, src);
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
     events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
     return events;
@@ -783,7 +784,7 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
     const slot = spendSlot(yapan, spec, answer, 3);
     events.push(...slot.events, reactionUsed(yapan, spec, 'cast', caster.id));
     const ability = spec.save ?? 'con';
-    const dc = spec.dc ?? r.spellSaveDc ?? 10;
+    const dc = (spec.dc ?? r.spellSaveDc ?? 10) + buyuEk(r, 'buyuDc') + hedefDcEk(r, caster);
     const save = resolveSave({ extra: saveDice(caster, ability), modifier: caster.saves[ability], dc, mode: saveMode('normal', caster, ability) }, rollTag(rng, { by: caster.id }));
     events.push({
       type: 'save_resolved', actorId: r.id, targetId: caster.id, label: spec.name, ability, dc, mode: 'normal', reasons: [],

@@ -7,6 +7,8 @@
  *   alan hasarı. Konsantrasyon tam süre sürerse duvar kalıcı olur (`permanent`).
  * - Wall of Fire: hasar veren yüz (büyücünün seçtiği yan, 10 ft) `endHexes`.
  */
+import { nesneEkHasari } from './hitHooks';
+import { hedefDcEk } from './etki211';
 import { barriersOn } from './barriers';
 import { resolveAttack } from '../rules/attack';
 import { formatDice, parseDice, rollTag, type Rng } from '../rules/dice';
@@ -72,8 +74,9 @@ export function wallOpenEvents(state: BattleState, actor: Combatant, zone: Spell
       if (!c.pos || c.hp <= 0) continue;
       const region = reach(after, c.pos, wallKeys, 40);
       if (region.size >= 40) continue;
-      const r = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc: actor.spellSaveDc ?? 10, mode: saveMode('normal', c, 'dex') }, rollTag(rng, { by: c.id }));
-      out.push({ type: 'map_note', text: `${c.name}: duvarla kapatıldı, DEX save ${r.total}/${actor.spellSaveDc ?? 10} — ${r.success ? 'kaçtı' : 'içeride kaldı'}` });
+      const dc = (actor.spellSaveDc ?? 10) + hedefDcEk(actor, c);
+      const r = resolveSave({ extra: saveDice(c, 'dex'), modifier: c.saves.dex, dc, mode: saveMode('normal', c, 'dex') }, rollTag(rng, { by: c.id }));
+      out.push({ type: 'map_note', text: `${c.name}: duvarla kapatıldı, DEX save ${r.total}/${dc} — ${r.success ? 'kaçtı' : 'içeride kaldı'}` });
       if (!r.success || !canReact(c)) continue;
       const speed = Math.floor(ftToHex(c.speed, after));
       const exit = withinRange(c.pos, speed, size).filter((h) => !region.has(hexKey(h)) && free(h, c.id)).sort((a, b) => distance(c.pos as Offset, a) - distance(c.pos as Offset, b))[0];
@@ -150,7 +153,7 @@ export function executeAttackPanel(state: BattleState, actor: Combatant, id: str
   const d = uzak166(state, actor, p.hex);
   if (option.ranged ? hexToFt(d, state) > (option.range?.[1] ?? Infinity) : hexToFt(d, state) > (option.reachFt ?? 5)) return fail('Panel erişim dışında.');
   const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: panelStats(p.zone).ac, mode: 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
-  const dealt = r.hit ? r.damage?.total ?? 0 : 0;
+  const dealt = r.hit ? (r.damage?.total ?? 0) + nesneEkHasari(state, actor, option, r.critical, rng) : 0;
   return finish(state, [{ type: 'map_note', text: `${actor.name}: ${option.label} → ${p.zone.name} (d20 ${r.d20.kept}, ${r.total}/${panelStats(p.zone).ac}) ${r.hit ? `${dealt} hasar` : 'ıska'}` },
     { type: 'action_used', actorId: actor.id, kind: 'attack', what: option.label },
     ...panelDamageEvents(state, p.zone, p.hex, dealt, option.damageType ?? 'bludgeoning')]);
