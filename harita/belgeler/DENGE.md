@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## Not: METIN-DUZELT PR D (2026-12-26, kural sürümü 204) — Hex, Tarvok, Mora ve Kara Malek biraz güçlü; ölçülmedi
+
+**Ne değişti:** katalog eşyalarının kartında yazıp savaşta olmayan güçleri işler oldu; Ray of Sickness isabette Poisoned da yapıyor. Kâğıt bosslar aynı eşyaları takıyor.
+
+| Kim | Kazandığı |
+|---|---|
+| Hex | Zırhındaki taşlardan: Blinded, Deafened, Poisoned, Charmed ve Frightened olmaz; Shove dışında itilmez. En çok değişen o: körleştirme, büyüleme ve korkutma büyüleri artık boşa gider |
+| Tarvok | Prone olmaz; devirdiği hedefin altındaki zemin çatlar |
+| Mora | Sarkacın isabeti hedefi 10 ft iter; korkan hedefe psişik ve nekrotik büyüleri +1d8 |
+| Kara Malek, Green Hag | Ray of Sickness'ı isabet ederse Poisoned |
+
+Bu eşyaları takan oyuncu karakteri de aynı ölçüde güçlenir. Boss ölçümünün `boss-hedef-legendary` partisindeki iki eşya da değişti, ama ikisinin AC'si aynı kaldı (gelen yalnız Stealth avantajı).
+
+Ölçüm yapılmadı (kullanıcı kararı); Hex, Tarvok ve Mora satırları bir sonraki boss ölçümünde yeniden okunmalı.
+
 ## Not: METIN-DUZELT PR C (2026-12-25, kural sürümü 203) — 26 efsanevi düşman büyüye karşı biraz dayanıklı; ölçülmedi
 
 **Ne değişti:** Magic Resistance (ya da başka bir avantaj) ile Legendary Resistance'ı birlikte taşıyan yaratık önce avantajlı zarını atıyor, o da tutmazsa hakkını harcıyor. 202 ve altında avantaj ancak haklar bitince geliyordu.
