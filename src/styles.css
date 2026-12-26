@@ -2266,7 +2266,9 @@ input[type="range"]:disabled { accent-color: var(--off); }
 /* Görev KUSANMA PR 2: büyülü silah, zırh ve kalkan kartları, kuşanma paneli. */
 .esya-ikonu { flex: none; object-fit: contain; vertical-align: middle; }
 .pick-card.buyulu { flex-direction: row; align-items: flex-start; gap: 8px; border-left-width: 3px; }
-.pick-card.buyulu:disabled { opacity: .6; }
+.pick-card.buyulu:disabled, .pick-card.soluk { opacity: 1; }
+.pick-card:is(:disabled.buyulu, .soluk) :is(b, img, small:not(.error)) { opacity: .55; }
+.buyulu-kapsam { font-style: italic; }
 /* HEX-TAKIM C: kartın ⓘ düğmesi kartın üstünde ayrı düğme (kart düğmesinin içine konamaz); kutusu sağa yaslı ve kaydırılır. */
 .buyulu-hucre { position: relative; display: flex; min-width: 0; }
 .buyulu-hucre > .pick-card { flex: 1; min-width: 0; padding-right: 40px; }

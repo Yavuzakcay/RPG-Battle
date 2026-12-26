@@ -719,9 +719,16 @@ export const TR_EXTRA = {
       attuneFull: (max: number) => `Uyum doldu (${max}/${max}): yeni uyumlu eşya için birini çıkar.`,
       // Görev METIN-DUZELT PR C: uyum koşulu (`src/rules/takmaKosulu.ts`; yalnız eşya yeni takılırken).
       takma: {
-        sinif: (who: string) => `Takılamaz: yalnız ${who} uyumlanabilir.`, ya: 'ya da',
-        ozellik: 'Takılamaz: Spellcasting ya da Pact Magic özelliği gerekir.', yapan: 'Takılamaz: yalnız büyü yapabilen bir karakter uyumlanabilir.',
-        tur: (tur: string, esya: string) => `Takılamaz: yalnız ${tur} ya da ${esya} takan uyumlanabilir.`,
+        sinif: (who: string) => `Yalnız ${who}`, ya: 'ya da', pakt: 'Pact of the Blade gerekir',
+        ozellik: 'Büyü yapan bir sınıf gerekir', yapan: 'Büyü yapabilmek gerekir', tur: (tur: string, esya: string) => `Yalnız ${tur} ya da ${esya} takan`,
+        sart: (yetenek: string, n: number) => `${yetenek} ${n} gerekir`,
+        yetkinDegil: { silah: 'Bu silahta yetkinliğin yok', zirh: 'Bu zırhta eğitimin yok', kalkan: 'Kalkan eğitimin yok' },
+      },
+      /** HEX-TAKIM D: kartta eşyanın kimin için olduğu. */
+      kapsam: {
+        pakt: 'Yalnız Warlock (Pact of the Blade)', ozellik: 'Büyü yapan sınıflar', yapan: 'Büyü yapabilenler', silah: (ad: string) => `${ad} yetkinliği olan`, secilen: 'Seçilen silahta yetkin olan',
+        zirh: { light: 'Hafif zırh eğitimi olan', medium: 'Orta zırh eğitimi olan', heavy: 'Ağır zırh eğitimi olan', shield: 'Kalkan eğitimi olan' }, secilenZirh: 'Seçilen zırhta eğitimi olan', herkes: 'Herkes',
+        gorunum: 'Gösterilen silah ve zırhlar', benim: 'Kullanabildiklerim', hepsi: 'Hepsi',
       },
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
@@ -791,7 +798,7 @@ export const TR_EXTRA = {
       lockedGroup: (n: number) => `${n} büyü · bu seviyede erişilemez`, spellBookTag: 'Kitaba ekle', spellPrepTag: 'Hazırla',
       tomeCantrips: (n: number, max: number) => `Pact of the Tome: her sınıftan cantrip (${n} / ${max})`,
       spellKnowTag: 'Öğren', spellBookOn: 'Kitapta', spellPrepOn: 'Hazırlandı', spellKnowOn: 'Öğrenildi', altCantrips: 'Seçenekten gelen cantrip\'ler', countAlt: (n: number, max: number): string => `Seçenek cantrip: ${n}/${max}`,
-      proficient: 'yetkin', notProficient: 'yetkin değil', onlyProficient: 'Yalnızca yetkin olduklarım',
+      proficient: 'yetkin', notProficient: 'yetkin değil',
       armorConfirm: 'Bu zırh için eğitimin yok: büyü yapamazsın, Güç ve Çeviklik D20 testlerinde dezavantajın olur.',
       shieldConfirm: 'Bu kalkan için eğitimin yok: kalkanın AC bonusunu alamazsın.',
       wearAnyway: 'Yine de kuşan',

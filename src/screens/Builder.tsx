@@ -66,9 +66,10 @@ import onerilen from '../../data/onerilen-baslangic.json';
 import { mainAttack } from './builder/anaSaldiri';
 import { degisti } from './builder/degisti';
 import { CikisKutusu } from '../ui/CikisSorusu';
-import { EquipmentStep, takmaMetni } from './builder/Equipment';
+import { EquipmentStep } from './builder/Equipment';
+import { takmaMetni } from '../ui/takmaMetni';
 import { takmaSorunlari } from '../rules/takmaKosulu';
-import { eskidenKusan, girdiAdi, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
+import { eskidenKusan, girdiAdi, kilitliyiCantaya, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { FeaturesPanel } from './builder/Features';
 import { MulticlassPanel } from './builder/Multiclass';
@@ -173,17 +174,19 @@ export function Builder(props: { initial: SavedCharacter; onSave: (c: SavedChara
   const L = t();
   const T = L.builder;
   const W = T.wiz;
+  // HEX-TAKIM D: sınıf kilidi tutmayan aile silahı (eski kayıt ya da burada değişen sınıf) çantada durur; nedeni satırında yazar.
+  const kilit = (x: CharacterSheet) => (props.choices ? x : kilitliyiCantaya(x));
   // Görev K17: eski kayıttaki başka sınıfa ait seçimler açılışta düşer (uyarı üretmezler, kayda yazılmazlar).
   const [boot] = useState(() => {
     const b = clearInvalidSubclass(props.initial);
     // Görev K20: eski kayıtta Skilled becerileri diğer becerilerin içinde: ayrılır.
     if (!classDataLoaded()) return b;
-    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: yuvaDuzelt(eskidenKusan(classScoped(b.character.sheet)).sheet).sheet }));
+    const scoped = settleAdvancements(normalizeFeatSkills({ ...b.character, sheet: yuvaDuzelt(kilit(eskidenKusan(classScoped(b.character.sheet)).sheet)).sheet }));
     return { ...b, character: props.suggest ? withSuggestions(scoped, props.takenNames) : scoped };
   });
   const [c, setC0] = useState<SavedCharacter>(props.taslak?.c ?? boot.character);
   // Görev OLUSTURUCU-YUVA-HATASI: her adımdan sonra seçimler yuvalara oturur (`afterStep`); yuvasız seçim sayfada kalmaz.
-  const setC = (f: (x: SavedCharacter) => SavedCharacter) => setC0((x) => afterStep(x, f(x), !!props.suggest));
+  const setC = (f: (x: SavedCharacter) => SavedCharacter) => setC0((x) => { const y = afterStep(x, f(x), !!props.suggest), sheet = kilit(y.sheet); return sheet === y.sheet ? y : { ...y, sheet }; });
   const s = c.sheet;
   // ARAYUZ-SADE-2: yeni karakterde tür değişince önerilen kültür/soy ve türün ek köken feat'i (Human Versatile) yenilenir.
   const set = (patch: Partial<CharacterSheet>) => setC((x) => {

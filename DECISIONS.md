@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HEX-TAKIM D: kullanamayacağın silahı seçemezsin (2026-12-26; yalnız seçim ve gösterim, sürümler aynı)
+
+- **Tek kapı:** `takmaEngeli` (`src/rules/takmaKosulu.ts`) artık 12 silah ailesinin sınıf kilidini ve pakt kılıcının Pact of the Blade koşulunu da denetler. Oluşturucu, Akın ödülü, çantadan kuşanma (panel ve `equip_item`) ve kazanılan eşya aynı kapıdan geçer. Çoklu sınıfta sınıflardan biri yeter. Oda'da ayrı bir eşya verme yolu yok: Game Master oda kopyasını aynı oluşturucuda düzenler.
+- **Liste:** varsayılan "Kullanabildiklerim" (sınıfı, koşulu, giyme şartı ve yetkinliği tutanlar; kendi sınıfının ailesi en üstte). "Hepsi"nde ötekiler soluk ve nedeniyle. Sınıf kilidi ve koşul seçimi kapatır; yetkinlik eksiği yalnız uyarır (SRD).
+- **Kartta kapsam:** "Yalnız Ranger", "Büyü yapan sınıflar", "Longsword yetkinliği olan" (`src/ui/takmaMetni.ts` `kapsamMetni`). Düz Boomerang basit silah yetkinliği olan herkese açık.
+- **Eski kayıt:** kuşanılmış ama kilidi tutmayan aile silahı oluşturucuda çantaya geçer (`kilitliyiCantaya`), nedeni satırında yazar, × ile çıkarılır. Silinmez; oluşturucuda sınıf değişince de aynısı olur.
+- Türkçe arayüzde "I" ile başlayan İngilizce eşya adları aramada bulunmuyordu (I → ı); düzeldi.
+- Test: `src/screens/kullanabilir.test.tsx` (12 sınıf × 12 aile, çoklu sınıf, pakt kılıcı, Akın ödülü, çanta, eski kayıt; TR ve EN).
+
 ## HEX-TAKIM C: büyülü eşya kartı savaştakini söyler (2026-12-26; yalnız görünüm, sürümler aynı)
 
 - **Tür adı:** `data/esya-tur-adi.json` ve `src/rules/turAdi.ts` tek kaynak (Boomerang, Medallion, War Fan, Chakram, Censer, Katana…). Taban silah, yetkinlik, ustalık ve kayıt değişmez; ⓘ kutusunda "Dart yetkinliği ve ustalığıyla kullanılır" yazar.

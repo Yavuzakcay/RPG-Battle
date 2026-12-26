@@ -508,6 +508,7 @@
   "Güney": "South",
   "Güneybatı": "Southwest",
   "Kuzeybatı": "Northwest",
+  "Bu karakter bu eşyayı kuşanamaz.": "This character can't equip this item.",
   "Uyum dolu.": "Attunement is full.",
   "Bu eşya burada değil.": "That item isn't there.",
   "Savaş sürerken kuşanılmaz.": "You can't change gear while the battle is going on.",

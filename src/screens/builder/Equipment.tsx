@@ -40,7 +40,8 @@ import { Instruments } from './Instruments';
 import { isCalgi } from '../../ui/calgi';
 import { isStone } from '../../rules/sockets';
 import type { Item } from '../../data';
-import { takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
+import { sinifKilidi, takmaEngeli, type TakmaEngeli } from '../../rules/takmaKosulu';
+import { kapsamMetni, takmaMetni } from '../../ui/takmaMetni';
 
 /** Ortak simgeler (glif): eşya özeti ham SRD metnine (`it.text`) düşmediyse simgeli; düştüyse metin aynen. */
 const rawFallback = (it: Item): boolean => !!it.text && itemSummary(it).includes(it.text);
@@ -52,13 +53,6 @@ const LISTE_TURLERI = ITEM_KINDS.filter((k) => k !== 'silah' && k !== 'zirh' && 
 const listeTuru = (it: Item): ItemKind => { const k = itemKind(it); return k === 'silah' ? 'tuketilebilir' : k === 'zirh' || k === 'kalkan' ? 'aksesuar' : k; };
 
 type SetFn = (patch: Partial<CharacterSheet>) => void;
-
-/** Görev METIN-DUZELT PR C: eşyanın neden takılamadığı (geçerli dilde). */
-export function takmaMetni(x: TakmaEngeli): string {
-  const T = t().builder.wiz.takma;
-  if (x.neden === 'sinif') return T.sinif(x.siniflar.length < 2 ? x.siniflar.join('') : `${x.siniflar.slice(0, -1).join(', ')} ${T.ya} ${x.siniflar[x.siniflar.length - 1]}`);
-  return x.neden === 'tur' ? T.tur(x.tur, x.esya) : T[x.neden];
-}
 
 /** Silahın tek satırlık özeti: hasar + tür + yakın/menzilli (özellik terimleri ⓘ'de). */
 function weaponLine(w: (typeof weapons)[number]): string {
@@ -123,10 +117,11 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const chosenWeapons = (s.weapons ?? []).map((x) => weapons.find((w) => w.name === x.name)).filter((w): w is (typeof weapons)[number] => !!w);
   const addable = weapons.filter((w) => obtainable(w) && !chosenWeapons.some((c) => c.name === w.name));
   const [onlyProficient, setOnlyProficient] = useState(true);
-  /** Düz ve büyülü listelerin ortak süzgeci. */
-  const yetkinSuzgeci = <label className="toggle prof-filter"><input type="checkbox" checked={onlyProficient}
-    onChange={(e: { target: { checked: boolean } }) => setOnlyProficient(e.target.checked)} /> {W.onlyProficient}</label>;
-  const addShown = addable.filter((w) => !onlyProficient || weaponProficient(s.classId, w, s.featureChoices, s));
+  /** Düz ve büyülü listelerin ortak görünümü: "Kullanabildiklerim" (varsayılan) ya da "Hepsi" (ötekiler soluk ve nedeniyle). */
+  const yetkinSuzgeci = <div className="chips kullanim-suzgeci" role="group" aria-label={W.kapsam.gorunum}>{([true, false] as const).map((b) => (
+    <button key={String(b)} type="button" className={`chip${onlyProficient === b ? ' on' : ''}`} aria-pressed={onlyProficient === b} onClick={() => setOnlyProficient(b)}>{b ? W.kapsam.benim : W.kapsam.hepsi}</button>))}</div>;
+  const yetkin = (w: (typeof weapons)[number]) => weaponProficient(s.classId, w, s.featureChoices, s);
+  const addShown = onlyProficient ? addable.filter(yetkin) : [...addable.filter(yetkin), ...addable.filter((w) => !yetkin(w))];
   const setWeapon = (w: (typeof weapons)[number], on: boolean) => set({
     weapons: on ? [...(s.weapons ?? []), { name: w.name }] : (s.weapons ?? []).filter((x) => x.name !== w.name),
     // Yan el silahı çıkarılınca ya da iki elli silah eklenince yan el boşalır.
@@ -136,7 +131,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const attuned = attunementCount(kusanili(s).itemNames, kusanili(s));
   const attuneMax = maxAttuned(s);
   const attuneFull = attuned >= attuneMax;
-  const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? null : takmaEngeli(s, it));
+  const engelOf = (it: Item): TakmaEngeli | null => (eskiEsya.includes(it.name) ? sinifKilidi(s, it) : takmaEngeli(s, it));
   const engelMetni = (it: Item): string | null => { const e = engelOf(it); return e ? takmaMetni(e) : null; };
   // Çalgılar ile büyülü silah, zırh ve kalkan kendi bölümlerinde.
   const chosenItems = s.itemNames.map((n) => items.find((i) => i.name === n)).filter((i): i is (typeof items)[number] => !!i && !isCalgi(i.id) && !kusanmaTuru(i));
@@ -277,8 +272,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             {yetkinSuzgeci}
             <div className="card-grid weapons">
               {addShown.map((w) => (
-                <button key={w.name} className="pick-card weapon" title={weaponDetail(w)} onClick={() => setWeapon(w, true)}>
-                  <b>{w.name}</b><small>{weaponLine(w)}</small>
+                <button key={w.name} className={`pick-card weapon${yetkin(w) ? '' : ' soluk'}`} title={weaponDetail(w)} onClick={() => setWeapon(w, true)}>
+                  <b>{w.name}</b><small>{weaponLine(w)}</small>{!yetkin(w) && <small className="error">{W.takma.yetkinDegil.silah}</small>}
                 </button>
               ))}
             </div>
@@ -357,14 +352,14 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {(s.canta?.length ?? 0) > 0 && <><p className="counters"><b>{W.bag}</b> <span>{s.canta?.length}</span></p>
             <ul className="eq-list eq-bag">
               {s.canta?.map((n, i) => {
-                const x = satirlar.canta.find((y) => y.ad === n), dolu = uyumDolu(s, n);
+                const x = satirlar.canta.find((y) => y.ad === n), dolu = uyumDolu(s, n), engel = x?.it ? engelOf(x.it) : null;
                 // Eğitimi olmayan zırh ve kalkan listeden eklenirken olduğu gibi sorulur.
                 const sor = !!x?.it && kusanmaTuruAd(n) !== 'silah' && !kusanmaYetkin(s, x.it);
                 return (
                   <li key={`${n}:${i}`} className="eq-row" data-esya={x?.id}>
                     {x && <EsyaIkonu id={x.id} />}
-                    <span className="eq-main"><b>{x?.gorunen ?? n}</b>{x && <small>{satirDegeri(x)}</small>}{x?.tur !== 'tas' && <small>{dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
-                    {x?.tur !== 'tas' && <button type="button" disabled={dolu} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
+                    <span className="eq-main"><b>{x?.gorunen ?? n}</b>{x && <small>{satirDegeri(x)}</small>}{x?.tur !== 'tas' && <small className={engel ? 'error' : undefined}>{engel ? takmaMetni(engel) : dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
+                    {x?.tur !== 'tas' && <button type="button" disabled={dolu || !!engel} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
                     <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>
                   </li>
                 );
@@ -404,7 +399,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                           {/* Görev K4: uyum (attunement) sınırı: dördüncü uyumlu eşya seçilemez; nedeni ipucunda ve listenin üstünde. */}
                           <input type="checkbox" checked={false} disabled={locked || !!engel}
                             onChange={() => set({ itemNames: toggle(s.itemNames, it.name, true) })} />
-                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel && <small className="error">{takmaMetni(engel)}</small>}{lb(it.weight, it.weightApprox)}</span>
+                          <span><b>{it.name}<GlyphBadges list={itemGlyphs(it)} /></b><small>{itemSumNode(it)}</small>{engel ? <small className="error">{takmaMetni(engel)}</small> : kapsamMetni(it) && <small className="buyulu-kapsam">{kapsamMetni(it)}</small>}{lb(it.weight, it.weightApprox)}</span>
                           <InfoPop text={itemDetail(it)} label={W.itemInfo(it.name)} />
                         </label>
                       );

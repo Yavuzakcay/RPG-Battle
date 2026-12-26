@@ -15,7 +15,8 @@ import tasima from '../../data/tasima.json';
 import { armor, items, obtainable, weapons, type Item, type Weapon } from '../data';
 import { sheetWeaponProficient } from './mastery';
 import { socketImpl } from './socketHook';
-import { activeItemNames, attunementCount, deriveStats, finalScores, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
+import { activeItemNames, attunementCount, bareScores, deriveStats, finalScores, maxAttuned, requirementMet, sheetArmorProficient, type CharacterSheet } from './stats';
+import { sinifKilidi, takmaEngeli } from './takmaKosulu';
 
 type Kural = 'any' | 'melee' | string[];
 type ZirhKurali = 'hepsi' | 'orta-agir' | string[];
@@ -451,10 +452,16 @@ export function kusanmaUygun(raw: CharacterSheet, it: Item): boolean {
 export function esyaKazan(raw: CharacterSheet, ad: string, taban?: string): CharacterSheet {
   const it = esyaOf(ad);
   if (!it || !kusanmaTuru(it)) return { ...raw, itemNames: [...raw.itemNames, ad] };
-  if (kusanmaUygun(raw, it)) return kusan(raw, ad, { duzSakla: true, ...(taban ? { taban } : {}) });
+  if (!takmaEngeli(raw, it) && kusanmaUygun(raw, it)) return kusan(raw, ad, { duzSakla: true, ...(taban ? { taban } : {}) });
   const s = eskidenKusan(raw).sheet;
   return cantaya({ ...s, kusanma: 1, ...(taban ? { esyaTaban: { ...s.esyaTaban, [ad]: taban } } : {}) }, ad);
 }
+
+/** HEX-TAKIM D: kuşanılan ama sınıf kilidi tutmayan aile silahı çantaya döner (oluşturucu; silinmez). Değişiklik yoksa aynı nesne. */
+export const kilitliyiCantaya = (s: CharacterSheet): CharacterSheet => {
+  const kilitli = s.itemNames.filter((n) => { const it = esyaOf(n); return !!it?.uyumSinif && !!sinifKilidi(s, it); });
+  return kilitli.reduce(cikar, s);
+};
 
 /** Karakterde bu eşya var mı (kuşanılan ya da çantada). */
 export const esyasiVar = (s: Pick<CharacterSheet, 'itemNames' | 'canta'>, ad: string): boolean => s.itemNames.includes(ad) || !!s.canta?.includes(ad);
@@ -481,6 +488,10 @@ export function zirhKarti(it: Item, taban: string): (typeof armor)[number] | nul
 }
 /** Büyülü kalkanın toplam AC'si (kalkanın +2'si dahil). */
 export const kalkanAc = (it: Item): number => 2 + (it.effects.shieldAcBonus ?? 0) + (it.effects.acBonus ?? 0);
+/** Bu zırh eğitim istemez mi (kart satırı). */
+export const egitimIstemez = (it: Item): boolean => !!D.muaf[it.id]?.egitim;
+/** HEX-TAKIM D, "Kullanabildiklerim": engeli yok, yetkinliği ve giyme şartı tutuyor (uyum hakkı ayrı). `engel` verilirse o sayılır. */
+export const kullanabilir = (s: CharacterSheet, it: Item, engelli = !!takmaEngeli(s, it)): boolean => !engelli && kusanmaYetkin(s, it) && (!it.requires || requirementMet(it, bareScores(s)));
 /** Eşyanın eğitimi ya da yetkinliği var mı (tabanlarından biri yeter; liste süzgeci). */
 export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
   const t = kusanmaTuru(it);
