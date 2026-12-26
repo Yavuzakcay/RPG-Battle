@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HAZIR-TANITIM: hazır karakterler kendi ağzından konuşur (2026-12-26; yalnız metin ve veri, sürümler aynı)
+
+- 30 tanıtımın TR ve EN metni kullanıcının verdiği hâliyle, kaynak `scripts/hazir-karakter-tip.ts`. Kart ve seçilen ekranı 360 px'te metin kadar uzar; uçtan uca betik kesilmediğini denetler.
+- **13 "Kalkanlı Paladin" / "Shield Paladin"** (kimlik aynı): kalkan seviyeyle büyür, aynı anda tek kalkan: 5–10 Shield, +1; 11–16 Sunward Shield; 17–20 Deflector Knight Shield. Sentinel Shield ve Manual of Bodily Health kalktı; 11. seviyede boşalan olağandışı hakkı Javelin of Lightning doldurur (taşıdığı Javelin'in yerine; uyum istemez). 11–16'da nadir hak kalkanın olduğu için Armor, +1 17. seviyede gelir.
+- Katalog eşyası yalnız bu karakterde. Eşya planında yeni alan `birak`: eşya o seviyede plandan çıkar (tip tablosunda `Ad<11`).
+- AC (test savaşta sınar): 5'te 21, 11'de 24, 17 ve 20'de 26.
+
 ## HEX-TAKIM E: üç ikonun kesimi (2026-12-26; yalnız görsel, sürümler aynı)
 
 - **nine-lives-stealer:** kılıcın üstündeki tırpan ucu silindi, mor parıltı sürüyor. Parça komşu hücreden taşmamış, ham sayfada bu hücrenin içine çizilmişti; kullanıcı kararıyla silindi. Yeni öğe alanı `kopya` (`data/esya-ikon-sayfalar.json`): çokgenin içi sayfanın kaydırılmış yerinden dolar.
