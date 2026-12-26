@@ -40,7 +40,7 @@ const KARAR: Record<string, [number, string]> = {
   'battle/ai.ts': [7, 'kâğıt dalı; canavar adaylarıyla tek havuz PR2'],
   'battle/ai/behaviors.ts': [1, 'saldırısı olan herkes zaten aday'],
   // Arayüz ve XP: boss kâğıt olarak görünür
-  'app/akinBattle.ts': [1, 'suya yerleşen yalnız yüzen canavar; kâğıt düşman hep karada (yalnizYuzer)'],
+  'app/durakSavasi.ts': [1, 'suya yerleşen yalnız yüzen canavar; kâğıt düşman hep karada (yalnizYuzer)'],
   'app/diceUnlock.ts': [1, 'zar teması: profil görseli'],
   'app/itemVariant.ts': [1, 'yenilen canavar varyantı'],
   'app/seruvenBattle.ts': [2, 'XP: profildeki CR'],

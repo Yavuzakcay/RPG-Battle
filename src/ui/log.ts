@@ -571,7 +571,7 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     case 'mind_returned':
       return L.mindReturned(n(event.jumperId), n(event.hostId), event.reason, mindName(state, event.jumperId));
     case 'battle_finished':
-      return event.retreat ? L.finishedRetreat(event.winner === 'party') : gorevKaldi(state) ? t().goals.mission.headFailed : `${L.finished(event.winner === 'party')}${ozgurUyesizBitti(state) ? ` ${L.ozgurUyeYok}.` : ''}`;
+      return event.retreat ? L.finishedRetreat(event.winner === 'party') : gorevKaldi(state) ? `${t().goals.mission.failed} ${state.goals?.ad?.[getLang()]}.` : `${L.finished(event.winner === 'party')}${ozgurUyesizBitti(state) ? ` ${L.ozgurUyeYok}.` : ''}`;
     case 'dragon_woke':
       return event.byId === 'gm' ? L.gmWoke(n(event.actorId))
         : L.woke(n(event.actorId), event.reason, event.byId && event.reason !== 'hasar aldı' && !event.reason.startsWith('Algı') ? n(event.byId) : '');

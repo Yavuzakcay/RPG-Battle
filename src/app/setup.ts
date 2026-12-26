@@ -102,12 +102,12 @@ export interface BattlePlan {
   /** Oyuncu karakterleri; `status` savaşlar arası durum (yaralı başlama, Görev N). */
   party: Array<{ id: string; sheet: CharacterSheet; status?: CharacterStatus; /** Görev YOLDAS-SAVAS: yoldaşları (götürdüğü ayrı savaşçı). */ yoldaslar?: Yoldas[]; yoldasSecili?: string }>;
   /** Düşmanlar: canavar ve adedi. */
-  enemies: Array<{ monster: Monster; count: number; /** Kendi adı (Mahşer kadrosunun hayvanı); yoksa canavarın adı. */ name?: string }>;
+  enemies: Array<{ monster: Monster; count: number; /** Kendi adı (Mahşer kadrosunun hayvanı); yoksa canavarın adı. */ name?: string; /** Can çarpanı (Akın'ın ölçeği; yoksa 1). */ can?: number }>;
   /**
    * Görev DUSMAN-KAGIT-1: karakter kâğıdından düşmanlar (`id` kayıtlı karakterin kimliği: partiyle çakışma denetimi).
    * Savaşçı kâğıdın tam kopyası; savaş sonu karaktere yazılmaz.
    */
-  sheetEnemies?: Array<{ id: string; sheet: CharacterSheet; count?: number }>;
+  sheetEnemies?: Array<{ id: string; sheet: CharacterSheet; count?: number; can?: number }>;
   mapId: string;
   variantId: string;
   /** Kuyruk 19: yalnızca eski kurulumlar (kural sürümü < 16); yeni savaşta yok sayılır. */
@@ -236,6 +236,9 @@ export function planProblems(plan: BattlePlan): string[] {
   return out;
 }
 
+/** Savaşçının canı çarpanla (Akın ve hazır savaş; en az 1). */
+export const canCarpani = (c: Combatant, k = 1): Combatant => { const hp = Math.max(1, Math.round(c.maxHp * k)); return k === 1 ? c : { ...c, hp, maxHp: hp }; };
+
 /** Plandaki savaşçılar: her karakterin sahibi kendisi (tek cihaz), düşmanlar numaralı. */
 export function planParticipants(plan: BattlePlan): Combatant[] {
   const party = plan.party.map((p, i) => withStatus(combatantFromSheet(p.sheet, { id: `pc${i + 1}`, ownerId: p.id, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), p));
@@ -245,7 +248,7 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
   for (const e of plan.enemies) {
     for (let i = 1; i <= e.count; i++) {
       const n = enemies.length + 1;
-      enemies.push(combatantFromMonster(e.monster, { id: `foe${n}`, name: e.count > 1 ? `${e.name ?? e.monster.name} ${i}` : e.name ?? e.monster.name }));
+      enemies.push(canCarpani(combatantFromMonster(e.monster, { id: `foe${n}`, name: e.count > 1 ? `${e.name ?? e.monster.name} ${i}` : e.name ?? e.monster.name }), e.can));
     }
   }
   // Görev DUSMAN-KAGIT-1: kâğıt düşmanlar canavarlardan sonra, aynı numaralamayla (kayıtlı durumu değil, tam kopya).
@@ -253,7 +256,7 @@ export function planParticipants(plan: BattlePlan): Combatant[] {
     const count = e.count ?? 1;
     for (let i = 1; i <= count; i++) {
       const n = enemies.length + 1;
-      enemies.push(sheetFoeCombatant(e.sheet, { id: `foe${n}`, name: count > 1 ? `${e.sheet.name} ${i}` : e.sheet.name, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }));
+      enemies.push(canCarpani(sheetFoeCombatant(e.sheet, { id: `foe${n}`, name: count > 1 ? `${e.sheet.name} ${i}` : e.sheet.name, ...(plan.carryRule ? { carryRule: plan.carryRule } : {}) }), e.can));
     }
   }
   return [...party, ...yoldaslar, ...enemies];
