@@ -95,5 +95,9 @@
     {"ad": "patika-kuzeybati", "hedef": null, "poligon": [[340, 0], [590, 0], [590, 60], [340, 60]]},
     {"ad": "guney-kiyi", "hedef": null, "poligon": [[1640, 1585], [1860, 1585], [1860, 1622], [1640, 1622]]}
   ],
-  "not": "Gece ışıkları görselde üç kulübenin kapı ve pencerelerinde. v1'in dördüncü ışığı (güney yolu) görselde yok: doğu kulübesinin önüne kondu."
+  "not": "Gece ışıkları görselde üç kulübenin kapı ve pencerelerinde. v1'in dördüncü ışığı (güney yolu) görselde yok: doğu kulübesinin önüne kondu.",
+  "gorevler": {
+    "gecis": {"ad": {"tr": "Karşıya geç", "en": "Get across"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[44, 20], [44, 19], [43, 20], [45, 20], [43, 21], [44, 21], [45, 21], [44, 18], [42, 19], [43, 19], [45, 19], [46, 19], [42, 20], [46, 20], [42, 21], [46, 21], [43, 22], [44, 22], [45, 22], [42, 18], [45, 18], [46, 18], [41, 19], [47, 19], [41, 20], [47, 20], [41, 21], [47, 21], [41, 22], [46, 22]]}]},
+    "dayan": {"ad": {"tr": "Oduncu kampını 6 tur tut", "en": "Hold the lumber camp for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

@@ -79,5 +79,13 @@
    {"id":"dogu","kind":"reach","who":"all","hexes":[[31,9],[33,10],[34,9],[30,10],[33,9],[30,11],[31,11],[33,12],[30,8],[32,9],[31,10],[35,9],[35,10],[30,9],[29,10],[32,8],[29,12],[30,12],[32,10],[32,11],[33,11],[29,8],[29,9]]}
   ]
  },
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "dayan": {
+   "ad": {"tr":"Heykelin dibinde 6 tur dayan","en":"Hold at the statue for 6 rounds"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
+ }
 }

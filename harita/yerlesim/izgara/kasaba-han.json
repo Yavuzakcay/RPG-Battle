@@ -54,5 +54,8 @@
   "cikis": [
     { "ad": "guney-gecidi", "hedef": "meydan", "poligon": [[1060, 1370], [1280, 1370], [1280, 1445], [1060, 1445]] }
   ],
-  "not": "Kuzeydeki patika (1560, 230) görselde devam ediyor; v1'de kapı değildi, çıkış yazılmadı."
+  "not": "Kuzeydeki patika (1560, 230) görselde devam ediyor; v1'de kapı değildi, çıkış yazılmadı.",
+  "gorevler": {
+    "kasa": {"ad": {"tr": "Hanın kasasını kurtar", "en": "Save the inn's strongbox"}, "list": [{"id": "al", "kind": "retrieve", "objectId": "han-kasasi", "hexes": [[17, 16], [18, 16], [17, 17], [18, 17], [17, 15], [18, 15], [16, 16], [19, 16], [16, 17], [19, 17]]}], "nesneler": [{"id": "han-kasasi", "kind": "chest", "at": [23, 10]}]}
+  }
 }

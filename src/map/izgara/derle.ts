@@ -254,6 +254,7 @@ function bitir(model: IzgaraModeli, h: RawMap, raw: RawMap, sorunlar: string[], 
   if (kenar.length) h.kenar = { ft: Math.max(...kenar.map((b) => b.dusmeFt ?? 0)), pay: Object.fromEntries(kenar.map((b) => [`${b.hex.col},${b.hex.row}`, b.kenar!])) };
   if (new Set(kenar.map((b) => b.dusmeFt)).size > 1) notlar.push('dar kenarda birden çok derinlik: en büyüğü yazıldı');
   if (model.veri.zeminAdlari) h.zeminAdlari = model.veri.zeminAdlari;
+  if (model.veri.gorevler) h.gorevler = structuredClone(model.veri.gorevler) as NonNullable<RawMap['gorevler']>;
   delete (h as { notes?: unknown }).notes;
   return { harita: h, sorunlar, notlar };
 }

@@ -47,5 +47,9 @@
     {"ad": "guney", "hedef": null, "poligon": [[1110, 1580], [1430, 1580], [1430, 1696], [1110, 1696]]},
     {"ad": "muhurlu-kapi", "hedef": null, "poligon": [[1130, 350], [1400, 350], [1400, 440], [1130, 440]]}
   ],
-  "not": "Orta kaide üç alçak basamaklı; v1 gibi düz sayıldı. Platformun taş yüzüne düşen lava düşer. Kuzeydeki mühürlü kapı kapalıdır."
+  "not": "Orta kaide üç alçak basamaklı; v1 gibi düz sayıldı. Platformun taş yüzüne düşen lava düşer. Kuzeydeki mühürlü kapı kapalıdır.",
+  "gorevler": {
+    "malzeme": {"ad": {"tr": "Üç malzemeyi portala taşı", "en": "Bring the three materials to the portal"}, "hazir": true},
+    "portal": {"ad": {"tr": "Portal kapanana dek dayan (6 tur)", "en": "Hold until the portal closes (6 rounds)"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

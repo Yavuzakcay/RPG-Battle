@@ -74,5 +74,16 @@
    {"id":"dayan","kind":"survive","rounds":6}
   ]
  },
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "sandik": {
+   "ad": {"tr":"Harabedeki sandığı al","en":"Take the chest from the ruins"},
+   "list": [
+    {"id":"al","kind":"retrieve","objectId":"harabe-sandigi","hexes":[[5,9],[5,7],[6,8],[4,10],[6,9],[5,10],[6,7],[3,10],[4,6],[5,6]]}
+   ],
+   "nesneler": [
+    {"id":"harabe-sandigi","kind":"chest","at":[18,10]}
+   ]
+  }
+ }
 }

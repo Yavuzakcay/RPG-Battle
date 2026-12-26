@@ -66,5 +66,8 @@
     {"ad": "kuzey", "hedef": null, "poligon": [[1640, 0], [1840, 0], [1840, 60], [1640, 60]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 640], [2576, 640], [2576, 1110], [2510, 1110]]}
   ],
-  "not": "Harita dışı (boşluk) v1’deki gibi oyun alanı değil. Görselde kılıç aşağıyı, parmak doğuyu gösteriyor; gizli niş v1’deki gibi heykelin güneyindeki kaya kümesinde."
+  "not": "Harita dışı (boşluk) v1’deki gibi oyun alanı değil. Görselde kılıç aşağıyı, parmak doğuyu gösteriyor; gizli niş v1’deki gibi heykelin güneyindeki kaya kümesinde.",
+  "gorevler": {
+    "dayan": {"ad": {"tr": "Heykelin dibinde 6 tur dayan", "en": "Hold at the statue for 6 rounds"}, "list": [{"id": "dayan", "kind": "survive", "rounds": 6}]}
+  }
 }

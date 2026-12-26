@@ -91,5 +91,64 @@
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
- ]
+ ],
+ "gorevler": {
+  "dayan": {
+   "ad": {"tr":"Güverteyi 6 tur tut","en":"Hold the deck for 6 rounds"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  },
+  "ambar": {
+   "ad": {"tr":"Ambardaki sandığı al","en":"Take the chest from the hold"},
+   "list": [
+    {"id":"al","kind":"retrieve","objectId":"ambar-sandigi","hexes":[[5,3],[5,2],[3,3],[3,2],[6,3],[6,2],[4,1],[5,1],[6,4],[3,1]]}
+   ],
+   "nesneler": [
+    {"id":"ambar-sandigi","kind":"chest","at":[17,7]}
+   ]
+  },
+  "anahtar": {
+   "ad": {"tr":"Kaptanın anahtarını al","en":"Take the captain's key"},
+   "list": [
+    {"id":"al","kind":"retrieve","objectId":"kaptan-anahtari","hexes":[[5,3],[5,2],[3,3],[3,2],[6,3],[6,2],[4,1],[5,1],[6,4],[3,1]]}
+   ],
+   "nesneler": [
+    {"id":"kaptan-anahtari","kind":"key","at":[19,5]}
+   ]
+  },
+  "gecis": {
+   "ad": {"tr":"Karşıya geç ya da 6 tur dayan","en":"Get across or hold for 6 rounds"},
+   "mode": "any",
+   "list": [
+    {
+     "id": "karar",
+     "kind": "veya",
+     "options": [
+      [
+       {"id":"bas","kind":"reach","who":"all","hexes":[[24,6],[24,7],[24,4],[25,8],[25,7],[25,4],[24,8],[25,5],[25,6],[24,5],[25,9],[24,9],[25,3],[24,3],[23,3],[23,4],[25,10],[24,10],[23,9],[23,10],[22,9],[22,10],[21,9],[21,10],[20,9],[20,10],[19,9],[19,10],[20,8],[21,8]]}
+      ],
+      [
+       {"id":"dayan","kind":"survive","rounds":6}
+      ]
+     ]
+    }
+   ]
+  },
+  "ambar-agzi": {
+   "ad": {"tr":"Ambar ağzına ulaş","en":"Reach the hold hatch"},
+   "list": [
+    {"id":"ulas","kind":"reach","who":"all","hexes":[[17,7],[16,6],[17,6],[16,7],[18,7],[17,8],[18,5],[19,6],[18,8],[19,8],[17,9],[16,4],[17,4],[18,4],[19,5],[20,5],[20,6],[20,7],[20,8],[15,9]]}
+   ]
+  },
+  "barut": {
+   "ad": {"tr":"Barut fıçısını patlat","en":"Blow up the powder keg"},
+   "list": [
+    {"id":"yok-1","kind":"destroy","objectId":"gemi-barutu"}
+   ],
+   "nesneler": [
+    {"id":"gemi-barutu","kind":"powderKeg","at":[16,9]}
+   ]
+  }
+ }
 }

@@ -52,5 +52,8 @@
   "cikis": [
     {"ad": "bati", "hedef": null, "poligon": [[0, 700], [60, 700], [60, 900], [0, 900]]},
     {"ad": "dogu", "hedef": null, "poligon": [[2510, 600], [2576, 600], [2576, 1100], [2510, 1100]]}
-  ]
+  ],
+  "gorevler": {
+    "sandik": {"ad": {"tr": "Adadaki sandığı al", "en": "Take the chest from the island"}, "list": [{"id": "al", "kind": "retrieve", "objectId": "ada-sandigi", "hexes": [[3, 9], [4, 9], [4, 8], [3, 10], [4, 10], [2, 9], [5, 9], [2, 8], [5, 8], [2, 10]]}], "nesneler": [{"id": "ada-sandigi", "kind": "chest", "at": [20, 9]}]}
+  }
 }

@@ -49,5 +49,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[60, 1220], [170, 1110], [440, 1390], [330, 1500]]},
     {"ad": "dogu-kapi", "hedef": null, "poligon": [[2090, 420], [2290, 500], [2290, 600], [2090, 520]]}
   ],
-  "not": "Köprü çaprazdır, üç altıgen genişliğinde. Köprünün taş yüzü ızgara dışı; lav iki yanda ayrı çizildi. Batı çıkışı aşağı inen merdiven."
+  "not": "Köprü çaprazdır, üç altıgen genişliğinde. Köprünün taş yüzü ızgara dışı; lav iki yanda ayrı çizildi. Batı çıkışı aşağı inen merdiven.",
+  "gorevler": {
+    "kopru": {"ad": {"tr": "Köprüyü geç", "en": "Cross the bridge"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[5, 14], [4, 13], [5, 13], [6, 13], [4, 14], [6, 14], [5, 15], [4, 12], [5, 12], [6, 12], [3, 13], [7, 13], [3, 14], [7, 14], [4, 15], [6, 15], [7, 15], [5, 16], [4, 11], [5, 11], [6, 11], [3, 12], [7, 12], [8, 12], [2, 13], [8, 13]]}]}
+  }
 }

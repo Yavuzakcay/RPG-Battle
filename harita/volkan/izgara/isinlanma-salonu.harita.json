@@ -98,5 +98,17 @@
    ]
   }
  ],
- "izgara": 2
+ "izgara": 2,
+ "gorevler": {
+  "malzeme": {
+   "ad": {"tr":"Üç malzemeyi portala taşı","en":"Bring the three materials to the portal"},
+   "hazir": true
+  },
+  "portal": {
+   "ad": {"tr":"Portal kapanana dek dayan (6 tur)","en":"Hold until the portal closes (6 rounds)"},
+   "list": [
+    {"id":"dayan","kind":"survive","rounds":6}
+   ]
+  }
+ }
 }

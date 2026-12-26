@@ -51,5 +51,8 @@
     {"ad": "bati", "hedef": null, "poligon": [[250, 660], [345, 660], [330, 980], [250, 980]]},
     {"ad": "mora", "hedef": "derinlikler-magara-karakol", "poligon": [[2420, 680], [2520, 680], [2520, 860], [2420, 860]]}
   ],
-  "not": "Lav akıntısı üç köprüyle geçilir; ortadaki yıkık (moloz, v1 ile aynı). Rün çemberinin alçak kürsüsü düz sayıldı."
+  "not": "Lav akıntısı üç köprüyle geçilir; ortadaki yıkık (moloz, v1 ile aynı). Rün çemberinin alçak kürsüsü düz sayıldı.",
+  "gorevler": {
+    "bati": {"ad": {"tr": "Batı kapısına ulaş", "en": "Reach the western door"}, "list": [{"id": "ulas", "kind": "reach", "who": "all", "hexes": [[5, 10], [5, 9], [6, 9], [4, 10], [6, 10], [5, 11], [5, 8], [6, 8], [7, 9], [7, 10], [4, 11], [6, 11], [7, 11], [5, 12], [6, 7], [7, 8], [8, 8], [8, 9], [8, 10], [8, 11], [4, 12], [6, 12], [7, 12], [5, 13]]}]}
+  }
 }
