@@ -65,8 +65,6 @@ it('İngilizce kartta kısa alanlar "yalnız Türkçe" işareti taşımaz; taban
  */
 const RISK_TR = new Set(['kaltakkirans-maw-chain-greatsword', 'kaltakkirans-paladin-armor']);
 const PARAGRAF = [...new Set(KATALOG.filter((x) => !RISK_TR.has(x.id)).flatMap(({ katalog: k }) => [k!.riskler, k!.kimlerKullanamaz]).filter((s): s is string => !!s))];
-/** Türkçesi PDF'ten bozuk gelmiş tek metin: araya karışan "3 tur Haste" çevrilmedi. */
-const SAYI_FARKI = PARAGRAF.filter((s) => s.startsWith('Bonus eylem 3 tur Haste DEX 13 altında'));
 it('Riskler ve Kimler kullanamaz paragrafları İngilizcede İngilizce, sayılar aynı, fazladan kayıt yok', () => {
   expect(PARAGRAF.length).toBeGreaterThan(650);
   for (const s of PARAGRAF) {
@@ -75,10 +73,10 @@ it('Riskler ve Kimler kullanamaz paragrafları İngilizcede İngilizce, sayılar
     expect(turkce(en.metin), en.metin).toBe(false);
     expect(en.metin, 'çevrilmemiş sözcük').not.toMatch(/(?<!\p{L})(ve|veya|ile|bir|olan|olmayan|karakter|uyum|yapmayan|silah|hasar|zarar|dost|dezavantaj|avantaj|kalkan|kullanamaz|tur|yok|Maliyet)(?!\p{L})/iu);
     // SRD terimi "D20 Test": Türkçesi yalnız "test" der.
-    if (!SAYI_FARKI.includes(s)) expect(sayilar(en.metin.replace(/D20 Tests/g, '')), s).toEqual(sayilar(s.replace(/d20 test/g, '')));
+    expect(sayilar(en.metin.replace(/D20 Tests/g, '')), s).toEqual(sayilar(s.replace(/d20 test/g, '')));
     expect(paragrafYazi(s, 'tr').metin).toBe(s);
+    expect(s, 'yarım kalmış cümle').toMatch(/^[\p{Lu}\d+−].*(?<!\()[.)]$|· Ağırlık: [\d,]+ lb$/su);
   }
-  expect(SAYI_FARKI).toHaveLength(1);
   expect(Object.keys(enJson.paragraf).filter((s) => !PARAGRAF.includes(s))).toEqual([]);
 });
 it('İngilizce kartta bu iki bölüm "yalnız Türkçe" işareti taşımaz ve Türkçe metin göstermez', () => {
