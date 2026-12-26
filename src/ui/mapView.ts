@@ -17,7 +17,8 @@ import { concealed } from '../battle/hiddenObjects';
 import { zeminAdi } from './zeminAdi';
 import { nesneDurumMetni } from './mapObjectLook';
 import { bodyOf, isMultiHex } from '../battle/body';
-import { spells, type Spell } from '../data';
+import { spells, weapons, type Spell } from '../data';
+import { silahEsyasi } from '../rules/silahKimlik';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
 import { isTargetable } from '../battle/common';
 import { heightOf, highGroundOf, obstacleTopFt } from '../battle/cover';
@@ -145,7 +146,12 @@ export interface AttackChoice {
   /** Görev OYUNCU-HEDEF-DOST: zararlı eylem dosta (`ally`) ya da yardım düşmana (`foe`): arayüz bir kez onay ister. */
   cross?: 'ally' | 'foe';
   detail: string;
+  /** Görev KUSANMA PR 2: silahın ikonu (`EsyaIkonu`; büyülüde kendi eşyası, düzde silah kimliği). */
+  ikon?: string;
 }
+
+/** Silah seçeneğinin ikon kimliği (`public/esya/kucuk`); silahsız vuruş, doğaçlama ve doğal silahta yok. */
+export const silahIkonu = (weaponId: string | undefined): string | undefined => (!weaponId ? undefined : silahEsyasi(weaponId) ?? (weapons.some((w) => w.id === weaponId) ? weaponId : undefined));
 
 /** Tek hedefli büyü mü (alan büyüleri haritada hedef altıgen ister). */
 export function isAreaSpell(spell: Spell): boolean {
@@ -199,8 +205,11 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
     out.push({ id, label, command: p.ok ? command : null, detail: p.text, ...(cross ? { cross } : {}) });
   };
   const hostile = sameSide ? 'ally' as const : undefined;
-  actor.weaponOptions.forEach((o, i) =>
-    add(`w${i}`, motorText(o.label), optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile));
+  actor.weaponOptions.forEach((o, i) => {
+    add(`w${i}`, motorText(o.label), optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile);
+    const ikon = silahIkonu(o.weaponId);
+    if (ikon) out[out.length - 1]!.ikon = ikon;
+  });
   // Görev TE99 (99+): kalkanla kullanılamayan iki elli silah kapalı, nedeniyle.
   (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: motorText(o.label), command: null, detail: t().view.shieldTwoHanded }));
   actor.attacks.forEach((a, i) => {

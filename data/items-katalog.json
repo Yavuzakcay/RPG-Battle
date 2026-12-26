@@ -32615,7 +32615,7 @@
       "ad": "Zihin Siperi",
       "metin": "Meşaleyi taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Mora'nın Zihin Bükücü'süne ve ele geçirilmeye bağışıktır. Başlamış bir ele geçirmeyi bitirmez.",
       "durum": "calisir",
-      "not": "kural sürümü 207: `passive.mindWardFt` (zihinSiper.ts); yapay zekâ bağışık hedefe atlamaz"
+      "not": "kural sürümü 208: `passive.mindWardFt` (zihinSiper.ts); yapay zekâ bağışık hedefe atlamaz"
      },
      {
       "ad": "Ankayı Diriltme",

@@ -2,19 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 208, kayıt sürümü aynı)
+
+- **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı).
+- **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
+- **Anka Ateşi Meşalesi (208):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 208 = 207 (`src/sim/zihinSiperRegresyon.test.ts`).
+- **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
+- **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
+- **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
 ## ESKI-HARITA-DISI: eski (v1) haritalar yok sayılır (kullanıcı kararı 2026-12-26; kural ve kayıt sürümü aynı)
 
 - Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
 - `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
 
-## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
+## KUSANMA PR 2: kuşanma arayüzü ve tek Mühür Taşı yuvası (2026-12-26; kural sürümü 207, kayıt sürümü aynı)
 
-- **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı).
-- **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
-- **Anka Ateşi Meşalesi (207):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 207 = 206 (`src/sim/zihinSiperRegresyon.test.ts`).
-- **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
-- **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
-- **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
+- **Oluşturucu:** büyülü silah, zırh ve kalkan "Silah ekle" ve "Zırhı değiştir" katlarının "Büyülü" bölümünde (arama, taban türü, nadirlik; ilk 24 kart, şu an takılabilenler önce). "Eşya ekle"de yalnız aksesuar, tüketilebilir, sihirli ve araç; zırhsız cüppeler aksesuarda, büyülü cephane tüketilebilirde. Yetkinlik süzgeci, uyum sayacı ve uyum koşulu ortak.
+- **Kuşan / Çıkar:** karakter kartında "Kuşandıkları" katı, oluşturucuda çanta satırı, Akın'da yalnız savaş arasında (yolculuk komutu `equip_item`, olay `item_equipped`).
+- **Tek yuva (kullanıcı kararı):** Mühür Taşı yuvası yalnız gerçekten giyilen gövde zırhında ve tutulan kalkanda. Büyülü zırh giyiliyorsa taban zırhınki, zırhsızken hiçbiri sayılmaz (eskiden "Zırhsız" da yuva taşıyordu). SRD'nin büyülü zırhında yuva düz zırhınki gibi kademe 1. Cüppe, Koruyucu Ejderha Mührü ve sınıf silahı yuvaları aynen.
+- **Açıkta kalan taş:** silinmez, çantaya döner ve not çıkar (eski karakterde açılışta bir kez, zırh ya da kalkan değişince ekranda). Kaltakkıran'ın kaynaşmış taşları zırhıyla kalır; sınıf silahı ailesinin taşı eskisi gibi ailesini bekler. Düz zırhtan düz zırha geçince taş yeni zırhta kalır.
+- **Eski kayıt:** 206 ve altında kurulan savaşçı iki yuvayla; kayıtlı savaş savaşçıyı içinde taşır. Hazır kâğıtlar ve sim partileri 207'de aynı.
+- **Hasar türleri** oyuncunun dilinde: kart, eşya özeti ve savaş çekmecesi (`equipmentText.ts` `hasarAdi`; canavar saldırısının SRD metni `hasarMetni`). Rapor görüntüsü depoya girmez, sohbette gösterilir (kullanıcı kuralı).
+## Kart hatası: kâğıt boss Akın ve Hazır savaş kartında kendi çizimiyle (2026-12-26; yalnız görünüm; sürümler aynı)
+
+- Kartlar kâğıt bossu (iblis, melek, Malek, Mora, Tarvok, Hex) alt sınıf jetonuyla çiziyordu; savaşta doğruydu. Boss profilinden jeton üreten tek işlev artık `src/battle/bossFazlar.ts` `bossAvatar`: savaş (`withBossProfil`) ve kart (`src/app/sheetFoe.ts` `sheetFoeAvatar`) ikisi de onu kullanır. Kâğıt düşmanı savaş dışında çizen yeni ekran `sheetFoeAvatar` kullanır, `sheetAvatar` değil.
+- Öbür ekranlarda hata yok: sonuç kartları ve sıra şeridi savaşçının jetonunu, Dungeondex aynı görsel kaydını okur; kurulum ve seçim listeleri jeton çizmez.
+- Test `src/app/kagitJeton.test.tsx`: `data/kagit-dusmanlar.json`'daki bütün kâğıtlarda kart = savaş = (varsa) Dungeondex.
+
 ## HAZIR-SAVAS: Akın tablosundaki savaş tek başına (2026-12-26; yalnız kurulum; kural, kayıt ve oda protokolü sürümü aynı)
 
 - **Yer:** Game Master kurulumunda harita ile düşmanlar arasında "Kendim kurayım | Hazır savaş". Kapalı gelir; "Kendim kurayım" bugünkü akış. Odada ve odasız aynı ekran.

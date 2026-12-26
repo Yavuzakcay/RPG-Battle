@@ -1301,6 +1301,8 @@ export interface Combatant {
   metalArmor?: boolean;
   /** Kuyruk A7: kalkan taşıyor (karakterde; Flame Blade boş el denetimi). */
   shieldHeld?: boolean;
+  /** Görev KUSANMA PR 2: giyilen büyülü zırh ve kalkan (ikon kimliği ve görünen ad; yalnız çekmecede yazar, kural okumaz). */
+  giyilen?: Array<{ id: string; ad: string }>;
   /** KARAR101 (sürüm 101+): kalkanın AC katkısı (kalkan + eşya `shieldAcBonus`; tak/çıkar komutu `shield_toggle`). */
   shieldAc?: number;
   /** KARAR101: kalkan çıkarıldı (taşınıyor ama takılı değil; `shieldAc` kadar AC düşük). */
