@@ -58,6 +58,8 @@ export const ESIK = { alt: 45, ust: 160, delik: 55, delikMinPx: 3, yesilFark: 20
   /** Cam nötrleme (manifest `camNotr`, IKON-KUCUK-TUR): ton aralığı (derece; 300°–360° ve 0°–20°: macenta-pembe ve despill sonrası
    *  kalan somon), en az parlaklık, en çok doygunluk (altın sıvı ve mantar tıpa ton > 20°, dışarıda kalır). */
   camTon: [300, 20], camL: 110, camS: 0.6,
+  /** Duman nötrleme (manifest `dumanNotr`): en çok doygunluk. */
+  dumanS: 0.42,
   /** Gölgeli macenta delik (manifest `macentaDelik`, IKON-KUCUK-TUR): çekirdek ve gevşek büyüme eşikleri, bileşen boyu (kaynak px; golgeliDelikler). */
   delikG: 0.3, delikMin: 25, delikBG: 20, delikOran: 0.2, delikGevsekR: 40, delikGevsekB: -15, delikGevsekS: 0.75, delikGevsekPembe: 15, delikBGSoluk: 5, delikS: 0.65, delikBuyu: 4, delikEnAz: 4, delikEnCok: 2500 };
 
@@ -322,6 +324,23 @@ function camNotrle(out, n) {
 }
 
 /**
+ * Görev SRD-KALAN (manifest `dumanNotr`): yeşil zeminin zeytin tonuna çektiği soluk duman nötr sıcak griye çekilir. Yalnız ton 40°–170° ve
+ * doygunluk ≤ dumanS pikseller; doygun metal ve kor değişmez.
+ */
+function dumanNotrle(out, n) {
+  for (let i = 0; i < n; i++) {
+    if (!out[i * 4 + 3]) continue;
+    const r = out[i * 4]; const g = out[i * 4 + 1]; const b = out[i * 4 + 2];
+    const mx = Math.max(r, g, b); const c = mx - Math.min(r, g, b);
+    if (!c || mx === b || c / mx > ESIK.dumanS) continue;
+    const h = mx === r ? 60 * ((g - b) / c) : 60 * ((b - r) / c + 2);
+    if (h < 40 || h > 170) continue;
+    const L = 0.299 * r + 0.587 * g + 0.114 * b;
+    out[i * 4] = Math.round(L + 3); out[i * 4 + 1] = Math.round(L); out[i * 4 + 2] = Math.round(L - 3);
+  }
+}
+
+/**
  * Uygulama planı: kimlik → { sayfa, hucre (1'den), kaynakId } (sonraki sayfa öncekini ezer; `ayniGorsel` kopyaları en sonda).
  * `var(dosya)` sayfa dosyası var mı; yoksa atlanır. Dönen `ezilen`: [kimlik, eski konum, yeni konum]; `etkisiz`: uygulanamayan kopyalar.
  */
@@ -572,6 +591,7 @@ export function anahtarla(rgb, w, h, zemin, hepsi = false, ic = { x0: 0, y0: 0, 
     if (etiket[i] ? !cekirdek[i] : !tut[i]) out[i * 4 + 3] = 0; // atılan bileşen ya da ondan kalan yarı saydam kenar
   }
   if (secenek.cam) camNotrle(out, n);
+  if (secenek.duman) dumanNotrle(out, n);
   if (secenek.asinma !== false) asindir(out, w, h);
   return out;
 }
@@ -663,7 +683,7 @@ async function kare(rgba, w, h, kutu, boyut) {
 }
 
 /** Bir sayfanın bütün hücrelerini işle: [{ hucre, id, buyuk, kucuk }] (boş/atlanan hücre id: null). */
-export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new Set(), cepTemizle = new Set(), boslukKapali = new Set(), boslukZorla = new Set(), camNotr = new Set(), macentaDelik = new Set()) {
+export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new Set(), cepTemizle = new Set(), boslukKapali = new Set(), boslukZorla = new Set(), camNotr = new Set(), macentaDelik = new Set(), dumanNotr = new Set()) {
   const { data, info } = await sharp(dosyaYolu).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width; const H = info.height;
   // Görev BOSS-IMZA-GORSEL: `zeminBoya` [[x0, y0, x1, y1], …] (kaynak px, uçlar hariç) sayfa çerçevesi ve hücre ayracı; zemin
@@ -697,7 +717,7 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
     // Renk bazlı kapalı boşluk: manifest `boslukKapali` kimliğinde kapalı, `boslukZorla` kimliğinde eşleşme şartsız (eşik 0: kapalı
     // her zemin tonlu bileşen zemin; gölgeli zemin, ör. yüzük içi), sayfa `boslukEslesme` eşiği ezer (riskli sayfa).
     const bosluk = secili(boslukKapali) ? false : secili(boslukZorla) ? 0 : (sayfa.boslukEslesme ?? true);
-    const rgba = anahtarla(rgb, w, h, zemin, secili(hepsiniTut), { x0: c.x - x, y0: c.y - y, x1: c.x - x + c.w, y1: c.y - y + c.h }, secili(tamDespill), secili(cepTemizle), { bosluk, cam: secili(camNotr), delik: secili(macentaDelik) });
+    const rgba = anahtarla(rgb, w, h, zemin, secili(hepsiniTut), { x0: c.x - x, y0: c.y - y, x1: c.x - x + c.w, y1: c.y - y + c.h }, secili(tamDespill), secili(cepTemizle), { bosluk, cam: secili(camNotr), delik: secili(macentaDelik), duman: secili(dumanNotr) });
     const kutu = sinirKutusu(rgba, w, h);
     if (!kutu) { out.push({ hucre: k + 1, id: o.id, bos: true }); continue; }
     const kenar = opakKenar(rgba, w, h, { ust: y > 0, alt: y + h < H, sol: x > 0, sag: x + w < W });
@@ -801,6 +821,7 @@ async function main() {
   const cepTemizle = new Set(manifest.cepTemizle ?? []);
   const camNotr = new Set(manifest.camNotr ?? []);
   const macentaDelik = new Set(manifest.macentaDelik ?? []);
+  const dumanNotr = new Set(manifest.dumanNotr ?? []);
   const boslukKapali = new Set(manifest.boslukKapali ?? []);
   const boslukZorla = new Set(manifest.boslukZorla ?? []);
   const yoksay = new Set(manifest.yoksay ?? []);
@@ -813,7 +834,7 @@ async function main() {
   for (const s of manifest.sayfalar) {
     const ad = sayfaAdi(s.dosya);
     if (yoksay.has(ad) || !varMi(s.dosya) || (yalniz && !yalniz.includes(ad))) continue;
-    const { out, zemin } = await sayfaIsle(path.join(kaynak, s.dosya), s, hepsiniTut, tamDespill, cepTemizle, boslukKapali, boslukZorla, camNotr, macentaDelik);
+    const { out, zemin } = await sayfaIsle(path.join(kaynak, s.dosya), s, hepsiniTut, tamDespill, cepTemizle, boslukKapali, boslukZorla, camNotr, macentaDelik, dumanNotr);
     for (const c of out) {
       if (!c.id) continue;
       if (c.bos) uyarilar.push(`${ad}#${c.hucre} ${c.id}: hücre boş çıktı`);

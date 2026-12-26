@@ -21,6 +21,8 @@ export function itemKind(it: Pick<Item, 'srd' | 'name' | 'use'> & Partial<Pick<I
   // Görev KATALOG-1: özgün eşyanın türü PDF'ten (SRD kaydı yok).
   if (it.katalog) return it.katalog.tur;
   if (it.srd === 'tools:musical-instrument') return 'calgi';
+  // Görev SRD-KALAN: savaşta kullanılmayan zehirler de sarf.
+  if (it.srd?.startsWith('poisons:')) return 'tuketilebilir';
   const m = srdOf(it);
   if (!m) return it.use || has(it.name, cat.tuketilebilirSozcukleri) ? 'tuketilebilir' : 'arac';
   const map = cat.turEsleme as Record<string, ItemKind>;
@@ -31,5 +33,5 @@ export function itemKind(it: Pick<Item, 'srd' | 'name' | 'use'> & Partial<Pick<I
 export function itemTier(it: Pick<Item, 'srd'> & Partial<Pick<Item, 'katalog'>>): ItemTier {
   if (it.katalog) return KATALOG_TIER[it.katalog.nadirlik] ?? 'olagandisi';
   const m = srdOf(it);
-  return m ? (cat.nadirlik as Record<string, ItemTier>)[m[1] ?? ''] ?? 'olagandisi' : 'siradan';
+  return m ? (cat.nadirlik as Record<string, ItemTier>)[m[1] ?? ''] ?? 'olagandisi' : (cat.donanimSeviye as Record<string, ItemTier>)[it.srd?.split(':')[1] ?? ''] ?? 'siradan';
 }

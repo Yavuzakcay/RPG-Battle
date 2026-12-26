@@ -505,6 +505,7 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
       return L.objectDestroyed(event.label);
     case 'object_changed':
       return L.objectChanged(event.label, event.check ? `${event.check.d20} → ${event.check.total} / DC ${event.check.dc}` : '');
+    case 'trap_set':
     case 'patrol_moved':
       return '';
     case 'groups_formed':

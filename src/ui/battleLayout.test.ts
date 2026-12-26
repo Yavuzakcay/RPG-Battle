@@ -4,8 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  MAP_MIN_RATIO, PORTRAIT_MAX_W, SHEET_BAR_H, SHEET_MAX_RATIO, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox,
-} from './battleLayout';
+  MAP_MIN_RATIO, PORTRAIT_MAX_W, SHEET_BAR_H, SHEET_MAX_RATIO, TOP_STRIP_H, isPortraitPhone, portraitScaleScreen, sheetOpenFor, sheetOpenHeight, stageBox, bilgiKutusuYeri } from './battleLayout';
 import { clampCamera, fitZoom, scaleOf, viewSize, zoomAt, zoomLimits } from './camera';
 import { HEX_W, VIEW } from './mapView';
 
@@ -89,5 +88,23 @@ describe('Görev D: dikey kamera penceresi (Camera.v1)', () => {
     const sk = portraitScaleScreen(640, false, 285, RATIO);
     const lim = zoomLimits(sk, HEX_W);
     expect(HEX_W * scaleOf(sk, lim.min)).toBeGreaterThanOrEqual(44 - 1e-9);
+  });
+});
+
+describe('SRD-KALAN: yan telefonda bilgi kutusu', () => {
+  const menu = (x: number, y: number) => [[0, -75], [65, -37], [65, 37], [0, 75], [-65, 37], [-65, -37]].map(([a, b]) => ({ x: x + a!, y: y + b! }));
+  it('menü kutunun yüksekliğindeyse kutu menüye değmeyen geniş yana geçer', () => {
+    for (const w of [667, 698, 844]) for (let x = 100; x <= w - 100; x += 20) {
+      const r = bilgiKutusuYeri({ w, h: 390 }, menu(x, 150), 56)!;
+      const [a, b] = r.sol ? [6, 6 + r.maxWidth] : [w - 56 - r.maxWidth, w - 56];
+      expect(b <= x - 65 - 28 || a >= x + 65 + 28, `${w} ${x}`).toBe(true);
+      expect(r.maxWidth).toBeGreaterThan(120);
+    }
+  });
+  it('menü aşağıdaysa, masaüstünde ve dikey telefonda yeri aynı', () => {
+    expect(bilgiKutusuYeri({ w: 844, h: 390 }, menu(400, 320), 56)).toBeNull();
+    expect(bilgiKutusuYeri({ w: 1440, h: 900 }, menu(1100, 150), 56)).toBeNull();
+    expect(bilgiKutusuYeri({ w: 390, h: 844 }, menu(200, 150), 56)).toBeNull();
+    expect(bilgiKutusuYeri({ w: 844, h: 390 }, [], 56)).toBeNull();
   });
 });

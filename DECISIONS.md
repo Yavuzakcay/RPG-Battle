@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## SRD-KALAN: 14 zehir, iki eyer, 8 örnek tuzak, yan telefonda bilgi kutusu (2026-12-26; kural sürümü aynı, kayıt sürümü 46)
+
+- **Zehirler (SRD s. 197–198):** `data/srd/poisons.json` ← `node scripts/srd-zehir-tuzak.mjs`; eşya kaydında `use.zehir`, motor `src/battle/zehir.ts`. Yara zehri Basic Poison yolundan (bonus eylem) sürülür, yalnız delici ya da kesici isabette bir kez işler, o ana dek kalır. Solunan zehir fırlatma yolundan 20 ft'e atılır (⚠ SRD menzil vermiyor), 5 ft küp = hedefin yeri. Yutulan ve temas zehirleri savaş dışı. Baygınlık Poisoned'a bağlı ayrı etki: hasar ya da sarsma uyandırır, Poisoned kalır. Kademe fiyattan: 400 GP üstü nadir, altı olağandışı.
+- **Eyerler (s. 100):** Military Saddle binekte kalma zarına avantaj verir (mevcut `binekte-tutunur` işareti). Exotic Saddle savaş dışı: uçan/yüzen bineğe binmek için motor eyer istemez (mevcut davranış değişmedi).
+- **Örnek tuzaklar (s. 199–201):** `data/ornek-tuzaklar.json` (4 seviye kademesi), motor `src/battle/ornekTuzak.ts`, komut `place_trap` (yalnız Game Master), olay `trap_set`, durumda `map.traps`; harita aracında "Tuzak". Bulma, işaret ve pasif Algı haritaların kendi tuzaklarıyla ortak; haritaların tuzaklarına dokunulmadı.
+- ⚠ Tuzak yorumları: çöken tavanın yarıçapı 10 ft (SRD vermiyor); çukura düşen derinliğe bakılmadan sonraki turunu yitirir (haritaların `pitFall` kuralı; SRD tırmanma takımı ister); Study isteyen tuzak Arama eyleminde Investigation bonusuyla aranır; yuvarlanan taş inisiyatif (+8) yerine her tur başında yürür, yön değiştirmez, taşı yavaşlatma yok; parti bulduğu tetik ipine takılmaz; sökme (iğne dışında), kapağı takozlama ve ağı kesme yok, Game Master tuzağı kaldırır.
+- **Bilgi kutusu:** yan telefonda kutu açık savaş menüsünün yüksekliğindeyse menünün geniş boş yanına, sığacak enle geçer (`bilgiKutusuYeri`, `src/ui/battleLayout.ts`).
+- **İkonlar:** `zehir-eyer-1` sayfası; yeni manifest anahtarı `dumanNotr` soluk dumandaki yeşili griye çeker.
+
 ## METIN-DUZELT PR I: katalog eşyalarının İngilizcesi (2026-12-26; yalnız metin, sürümler aynı)
 
 - **Kapsam (kullanıcı kararı):** İngilizcesi olmayan 1.084 güç (67 ayrı oyuncu notuyla) ve 492 tanıtım yazısı çevrildi, #305 ile gelen 18 çalgı ve bir güç de eklendi; katalogun bütün güçleri (1.184) artık iki dilde. Türkçe metinlere dokunulmadı.

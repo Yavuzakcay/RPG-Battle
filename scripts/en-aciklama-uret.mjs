@@ -75,6 +75,8 @@ function section(name, { from = 1, after } = {}) {
 const srdSpells = new Map(read('data/srd/spells.json').spells.map((s) => [s.id, s]));
 const srdMagic = new Map(read('data/srd/magic-items.json').items.map((s) => [s.id, s]));
 const srdGear = new Map(read('data/srd/gear.json').gear.map((s) => [s.id, s]));
+const srdPoisons = new Map(read('data/srd/poisons.json').poisons.map((s) => [s.id, s]));
+const srdSaddles = new Map(read('data/srd/saddles.json').saddles.map((s) => [s.id, s]));
 const srdSpecies = new Map(read('data/srd/species.json').species.map((s) => [s.id, s]));
 const srdClasses = new Map(read('data/srd/classes.json').classes.map((c) => [c.id, c]));
 const gameSpells = [...read('data/spells.json'), ...read('data/spells-45.json'), ...read('data/spells-69.json')];
@@ -99,7 +101,7 @@ function itemText(id) {
   const g = gameItems.get(id);
   if (!g || (itemRefCount.get(g.srd) ?? 0) > 1) return undefined;
   const [file, sid] = g.srd.split(':');
-  const s = file === 'magic-items' ? srdMagic.get(sid) : file === 'gear' ? srdGear.get(sid) : undefined;
+  const s = file === 'magic-items' ? srdMagic.get(sid) : file === 'gear' ? srdGear.get(sid) : file === 'poisons' ? srdPoisons.get(sid) : file === 'saddles' ? srdSaddles.get(sid) : undefined;
   return s?.text ? clean(s.text) : undefined;
 }
 function traitText(id) {

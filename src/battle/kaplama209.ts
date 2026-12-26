@@ -8,15 +8,19 @@ import { ayak169 } from './govde169';
 import { saveEffect } from './maprules';
 import { applyEvents } from './reduce';
 import { isWater, surfaceEvent } from './surfaces';
+import { yaraAcar, zehirEvents } from './zehir';
 import type { ActiveEffect, AttackOption, BattleEvent, BattleState, Combatant } from './types';
 
 /** Bu silahla işleyen kaplama. */
 export const kaplamaOf = (actor: Combatant, option: AttackOption): ActiveEffect | undefined =>
-  (actor.effects ?? []).find((e) => e.coated && (e.coated.silah === undefined || e.coated.silah === option.weaponId));
+  (actor.effects ?? []).find((e) => e.coated && (e.coated.silah === undefined || e.coated.silah === option.weaponId)
+    && (!e.coated.zehir || yaraAcar(option.damageType)));
 
 /** İsabetten sonra: tek kullanımlık kaplama biter; kalıcı olan silaha bağlanır ve ek etkisini yapar. */
 export function kaplamaSonrasi(state: BattleState, actor: Combatant, targetId: string, option: AttackOption, coat: ActiveEffect, rng: Rng): BattleEvent[] {
   const k = coat.coated;
+  // Görev SRD-KALAN: yara zehri bir kez işler ve biter.
+  if (k?.zehir) return [{ type: 'effect_ended', targetId: actor.id, effectId: coat.id, name: coat.name, reason: 'used' }, ...zehirEvents(state, actor.id, targetId, coat.name, coat.id.replace(/^item:/, ''), k.zehir, rng)];
   if (!k?.kalici) return [{ type: 'effect_ended', targetId: actor.id, effectId: coat.id, name: coat.name, reason: 'used' }];
   const out: BattleEvent[] = [];
   if (k.silah === undefined && option.weaponId) out.push({ type: 'effect_added', targetId: actor.id, effect: { ...coat, coated: { ...k, silah: option.weaponId } } });

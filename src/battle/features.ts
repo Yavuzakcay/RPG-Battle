@@ -421,7 +421,7 @@ export function weaponAttackEvents(
     bonus = { ...bonus, extras: [...bonus.extras, { label: cevrilen.label, rolls: kr.rolls, raw: kr.total, applied: ka.amount, type: cevrilen.kritikEk.tur, note: ka.note }] };
   }
   const coat = result.hit && !option.spell ? kaplamaOf(actor, option) : undefined;
-  if (coat?.coated) {
+  if (coat?.coated && !coat.coated.zehir) {
     const cd = rollDice(coat.coated.dice, rollTag(rng, { kind: 'damage', by: actor.id }), result.critical);
     const ca = adjustDamage(cd.total, coat.coated.type, tprof);
     bonus = { ...bonus, extras: [...bonus.extras, { label: coat.name, rolls: cd.rolls, raw: cd.total, applied: ca.amount, type: coat.coated.type, note: ca.note }] };

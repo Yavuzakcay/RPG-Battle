@@ -142,7 +142,7 @@ registerTurnStart((state, id) => {
   const r = ftHex(prm.yaricapFt, state);
   const out: BattleEvent[] = [{ type: 'trait_turn', actorId: c.id, trait: 'imza:arazi', key: 'bilindi' }];
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
-  for (const h of [...trapHexes(state), ...vineHexes(state)]) {
+  for (const h of [...trapHexes(state), ...vineHexes(state), ...(state.map.traps ?? []).filter((t) => !t.bitti).map((t) => t.at)]) {
     if (known.has(hexKey(h)) || uzak166(state, c, h) > r) continue;
     known.add(hexKey(h));
     out.push({ type: 'map_note', text: `${c.name} araziyi okudu: tuzak (${h.col + 1},${h.row + 1}).`, trapFound: h });
