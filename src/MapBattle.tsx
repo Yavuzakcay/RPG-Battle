@@ -155,6 +155,7 @@ const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => 
 import { BinekIsigi } from './ui/BinekIsigi';
 import { biniciYeri } from './ui/binekFigur';
 import { binekliDurum } from './ui/binekGorsel';
+import { gorunumluDurum } from './ui/gorunumDegisim';
 import { ayakY, bossFigure, drawOrder, tokenScaleAt, uzunOf, uzunSigdir, uzunTepe } from './ui/tokenSize';
 import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
@@ -256,6 +257,8 @@ const EffectsLayer = sus(() => import('./ui/EffectsLayer'));
 const WeatherLayer = sus(() => import('./ui/weather/WeatherLayer'));
 // Görev LAV-ANIM-1: görsele çizilmiş lavın animasyonu (yalnız görsel; tembel parça).
 const LavaLayer = sus(() => import('./ui/lava/LavaLayer'));
+const HaritaSprite = sus(() => import('./ui/fx/HaritaSprite').then((m) => ({ default: m.HaritaSprite })));
+const JetonNuru = sus(() => import('./ui/fx/JetonNuru').then((m) => ({ default: m.JetonNuru })));
 /** ARENA-SEYIRCI: tribün seyircileri (yalnız `seyirci` alanlı haritada yüklenir). */
 const SeyirciLayer = sus(() => import('./ui/arena/SeyirciLayer'));
 // Savaş sonu efekti (Görev U): yalnızca savaş bu ekranda bitince yüklenir.
@@ -1051,7 +1054,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const seenLines = useRef(session.lines.length);
 
   // Görev BINEK-GORSEL: çağrılan bineğin görseli de yalnız çizilen durumda.
-  const state = binekliDurum(gorunenDurum(session.state));
+  const state = gorunumluDurum(binekliDurum(gorunenDurum(session.state)));
   // Görev D: dikey çekmece. Karar bekleyen balon/soru (DOM'dan) açar, hedeflemede kapanır; elle seçim aynı bağlamda geçerli.
   const [ptTop, setPtTop] = useState<HTMLDivElement | null>(null);
   const [ptBar, setPtBar] = useState<HTMLDivElement | null>(null);
@@ -1146,7 +1149,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     // Odada tur komut komut gelir: bu cihazın yapay zekâya bıraktığı ya da başka cihazın çağrısı ve yoldaşı.
     otomatik: (once) => { const c = once.combatants[once.order[once.turnIndex] ?? '']; return !!uzakYz || (!!c && !!(c.summon ?? c.yoldas) && (odaHost ? !!odaId && !!odaMod.current?.uzakSahipMi(odaId, once, c.id) : !!iz && !kendiSavascilari(once, iz).some((x) => x.id === c.id))); },
     hemen: tabHidden || bitti || !!(dice.pending ?? dice.reaction ?? uzakFlow.pending ?? uzakFlow.reaction) });
-  const gosterilen = cizilenHam === session.state ? state : binekliDurum(gorunenDurum(cizilenHam));
+  const gosterilen = cizilenHam === session.state ? state : gorunumluDurum(binekliDurum(gorunenDurum(cizilenHam)));
   // Durum/zemin hasarı, eylem sonucu (✔ isabet / ✖ ıska, kurtarma…), ortaya çıkma tozu ve patlama: yalnızca canlı gelen yeni olaylar.
   const [floats, floatEkle] = useAnlik<DamageHit>(OUTCOME_MS + 100, oneCek);
   const [outcomes, outcomeEkle] = useAnlik<OutcomeMark>(OUTCOME_MS + 100, oneCek);
@@ -2586,6 +2589,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               filter={props.mapFilter && mapTint ? props.mapFilter : undefined} />
           </Suspense>
         )}
+        {/* UNUTULANLAR-1 PR 2: görseldeki portal döner (Sütun Harabesi gecesi; veri `haritaSprite`). */}
+        {state.map && variant && fxOn && spriteAnim && !reduceMotion && (
+          <Suspense fallback={null}><HaritaSprite image={variant.image} base={BASE} mirrored={state.map.mirrored} running={!tabHidden} /></Suspense>
+        )}
         {state.map && variant && (
           <Suspense fallback={null}>
             <EffectsLayer effects={canvasFx} tiles={state.map.tiles} mirrored={state.map.mirrored} enabled={fxOn} density={fxDensity} />
@@ -2951,6 +2958,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
+                      {/* UNUTULANLAR-1 PR 2: Hızır paladininin yüzünde hafif nur (baygınken yok). */}
+                      {fxOn && c.hp > 0 && <Suspense fallback={null}><g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><JetonNuru src={c.avatar.src} cx={p.x} cy={p.y} w={2 * r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g></Suspense>}
                       {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir); figürle birlikte sallanır. */}
                       {lift > 0 && <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g>}
                     </g>

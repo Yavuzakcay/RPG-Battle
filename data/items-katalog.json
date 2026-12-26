@@ -32056,7 +32056,8 @@
       "ad": "Zırh",
       "metin": "Temel AC 15 + DEX (en çok +2); Stealth kontrollerinde dezavantaj verir.",
       "durum": "calisir",
-      "not": "taban Half Plate Armor (15); kural sürümü 204 (KUSANMA) ile kendi başına giyilir."
+      "not": "taban Half Plate Armor (15); kural sürümü 204 (KUSANMA) ile kendi başına giyilir.",
+      "oyuncuNotu": "Oyunda Half Plate Armor kuralları geçerlidir."
      },
      {
       "ad": "Hazır Duruş",
@@ -32847,7 +32848,8 @@
      {
       "ad": "Yuva Tazeleme (günde bir)",
       "metin": "Bonus eylemle en çok 4. seviye bir büyü yuvanı geri kazanırsın. Uzun dinlenmede yenilenir.",
-      "durum": "calisir"
+      "durum": "calisir",
+      "oyuncuNotu": "Oyunda harcanmış yuvaya bakılmaz: hep 4. seviye bir yuva gelir."
      }
     ],
     "riskler": "Harcanmış yuvan yokken kullanılamaz; 5. ve üstü seviye yuvaları geri getirmez.",

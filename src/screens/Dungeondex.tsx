@@ -415,6 +415,21 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
           </ul>
         </section>
       ))}
+      {e.evrim && (
+        <section className="dex-sec">
+          <h3>{L.evrim}</h3>
+          <ol className="dex-evrim" data-testid="dex-evrim">
+            {e.evrim.map((v) => (
+              <li key={v.id}>
+                <button type="button" className={v.id === e.id ? 'on' : ''} aria-current={v.id === e.id ? 'true' : undefined} onClick={() => { if (v.id !== e.id) props.onLink({ cat: 'canavar', id: v.id, label: v.name }); }}>
+                  <img src={`${BASE}${v.img}`} alt="" loading="lazy" decoding="async" draggable={false} style={softStyle(v.img)} />
+                  <strong>{v.name}</strong><small>CR {v.cr}</small>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {e.links.length > 0 && (
         <section className="dex-sec">
           <h3>{L.sec.links}</h3>

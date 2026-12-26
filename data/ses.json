@@ -20,6 +20,17 @@
       "gunduz": { "ambient": ["ortam-col-gunduz-a", "ortam-col-gunduz-b"], "music": "gunduz" },
       "gece": { "ambient": ["ortam-col-firtina-a", "ortam-col-firtina-b"], "music": "gece" }
     },
+    "col-ejder-mezari": {
+      "gunduz": { "ambient": ["ortam-col-gunduz-a", "ortam-col-gunduz-b"], "music": "gunduz" },
+      "gece": { "ambient": ["ortam-col-firtina-a", "ortam-col-firtina-b"], "music": "gece" }
+    },
+    "orman-aciklik": {
+      "gunduz": { "ambient": ["ortam-orman-gunduz-a", "ortam-orman-gunduz-b"], "music": "gunduz" },
+      "gece": { "ambient": ["ortam-orman-gece-a", "ortam-orman-gece-b"], "music": "gece" }
+    },
+    "derinlikler-buyuk-magara": {
+      "karanlik": { "ambient": ["ortam-magara-a", "ortam-magara-b"], "music": "gece" }
+    },
     "col-vaha": {
       "gunduz": { "ambient": ["ortam-col-gunduz-a", "ortam-col-gunduz-b"], "music": "gunduz" },
       "gece": { "ambient": ["ortam-col-firtina-a", "ortam-col-firtina-b"], "music": "gece" }

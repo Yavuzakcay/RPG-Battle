@@ -104,11 +104,16 @@
     },
     {
       "tema": "dusman-devoruer",
-      "id": []
+      "tur": [
+        "ooze"
+      ]
     },
     {
       "tema": "dusman-flumph",
-      "id": []
+      "id": [
+        "octopus",
+        "giant-octopus"
+      ]
     },
     {
       "tema": "dusman-bosluk",
@@ -261,13 +266,21 @@
       "tr": "Serüven ödül duraklarından ya da hazine odalarından kazan.",
       "en": "Earn it from Adventure reward stops or treasure rooms."
     },
+    "dusman-beholder": {
+      "tr": "Darkmantle ya da Roper'ı savaşta ilk kez yen.",
+      "en": "Defeat a Darkmantle or a Roper in battle for the first time."
+    },
+    "dusman-illithid": {
+      "tr": "Aboleth, Cloaker, Grick ya da Grimlock'u savaşta ilk kez yen.",
+      "en": "Defeat an Aboleth, Cloaker, Grick, or Grimlock in battle for the first time."
+    },
     "dusman-devoruer": {
-      "tr": "Devourer'ı yen (SRD'de yok: yalnız Game Master/test anahtarıyla açılır).",
-      "en": "Defeat a Devourer (not in the SRD: unlocked only with the Game Master/test switch)."
+      "tr": "Bir balçığı (Ooze) savaşta ilk kez yen.",
+      "en": "Defeat an Ooze in battle for the first time."
     },
     "dusman-flumph": {
-      "tr": "Flumph'ı yen (SRD'de yok: yalnız Game Master/test anahtarıyla açılır).",
-      "en": "Defeat a Flumph (not in the SRD: unlocked only with the Game Master/test switch)."
+      "tr": "Bir ahtapotu (Octopus) savaşta ilk kez yen.",
+      "en": "Defeat an Octopus in battle for the first time."
     }
   },
   "haritalar": {

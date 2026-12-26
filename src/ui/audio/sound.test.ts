@@ -28,6 +28,8 @@ describe('eşleme verisi (data/ses.json)', () => {
         for (const a of s.ambient) expect(onDisk.has(a), a).toBe(true);
       }
     }
+    // Görev UNUTULANLAR-1 PR 2: seçicide görünen v2 haritaları (v1'i olmayan yeniler dahil) sessiz kalmaz.
+    for (const m of Object.values(V2_FILES)) if (!m.gizli) for (const v of m.variants) expect(mapSound(m.id, v.id).silent, `${m.id}/${v.id}`).toBeUndefined();
     for (const [mapId, vs] of Object.entries(SOUND.maps)) {
       for (const [vid, s] of Object.entries(vs)) {
         if (s.ambient.length === 0) expect(s.silent, `${mapId}/${vid}`).toBeTruthy();

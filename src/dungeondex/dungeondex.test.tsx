@@ -116,6 +116,22 @@ describe('Dungeondex kataloğu', () => {
     expect(dexFilters('canavar', dex.canavar).map((f) => f.key)).toEqual(['cr', 'type']);
     for (const c of DEX_CATS) expect(dexFilters(c, dex[c]).length).toBeLessThanOrEqual(DEX_VISIBLE_FILTERS);
   });
+  // UNUTULANLAR-1 PR 2: evrim şeridi.
+  it('evrim şeridi: 10 Mühür çizgisi, 5 mücevher hattı, 9 Cuggul kabilesi ve Bükrek; CR artar, hatsız kartta şerit yok', () => {
+    const hatlar = new Map(dex.canavar.flatMap((e) => (e.evrim ? [[e.evrim.map((v) => v.id).join('>'), e.evrim] as const] : [])));
+    expect(hatlar.size).toBe(10 + 5 + 9 + 1);
+    for (const [k, l] of hatlar) {
+      const cr = l.map((v) => (v.cr.includes('/') ? 0.5 : Number(v.cr)));
+      expect([...cr].sort((a, b) => a - b), k).toEqual(cr);
+      for (const v of l) expect(dex.canavar.find((e) => e.id === v.id)?.evrim, v.id).toBe(l);
+    }
+    // Verideki her hat eksiksiz karta geçer (yazım hatalı kimlik burada yakalanır).
+    for (const h of extras.evrimHatlari ?? []) expect(hatlar.has(h.join('>')), h.join()).toBe(true);
+    expect(dex.canavar.find((e) => e.id === 'gonca-i-bukrek')!.evrim!.map((v) => v.id)).toEqual(['bukrek-yavrusu', 'gonca-i-bukrek']);
+    expect(dex.canavar.find((e) => e.id === 'wolf')!.evrim).toBeUndefined();
+    const h = html({ cat: 'canavar', id: 'alphyr' });
+    expect(h).toContain('data-testid="dex-evrim"'); expect(h.match(/aria-current="true"/g)).toHaveLength(1);
+  });
   // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartı: evrim çizgisi Sv.1 → Sv.2 → Sv.3, tür, hasar bağışıklığı/zayıflık, eylemler, Faz 2.
   it('Mühür Ruhu kartı: evrim sırası, savunma satırları, eylemler ve Faz 2 notu', () => {
     const c = dex.canavar.find((e) => e.id === 'cimbombom')!;
@@ -125,7 +141,9 @@ describe('Dungeondex kataloğu', () => {
     expect(facts['Evrim']).toBe('Sv.3 · Ateş çizgisi');
     expect(facts['Hasar bağışıklığı']).toBe('ateş');
     expect(facts['Zayıflık']).toBe('soğuk');
-    expect(c.links.filter((l) => l.cat === 'canavar').map((l) => l.id)).toEqual(['cim', 'cimbom', 'cimbombom']);
+    // UNUTULANLAR-1 PR 2: evrim çizgisi bağlantı düğmeleri yerine görselli şerit.
+    expect(c.links.filter((l) => l.cat === 'canavar')).toEqual([]);
+    expect(c.evrim?.map((v) => [v.id, v.img])).toEqual([['cim', 'boss/cim.webp'], ['cimbom', 'boss/cimbom.webp'], ['cimbombom', 'boss/cimbombom.webp']]);
     const rows = c.sections[0]!.rows;
     expect(rows.map((r) => r.name)).toEqual(expect.arrayContaining(['Bite', 'Claw', 'Hellfire Roar']));
     expect(rows.some((r) => r.tag?.startsWith('Efsanevi'))).toBe(true);

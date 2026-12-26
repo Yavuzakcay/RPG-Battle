@@ -33,8 +33,6 @@ const RAW63 = [
 /** ZAR-100-KES: boss/özel zarlar (ham dosya zar-boss-<ad>.jpg; kategori `boss`). */
 const BOSS8 = ['mora', 'tarvok', 'hex', 'titan-nightmare', 'cimbombom', 'anka', 'hexonia', 'tutsak-ejderha'].map((x) => `boss-${x}`);
 const mapIds = new Set(Object.values(import.meta.glob('../../harita/*/*.json', { eager: true }) as Record<string, { default?: { id?: string }; id?: string }>).map((m) => (m.default ?? m).id));
-/** Kaynağı SRD'de olmayan düşman temaları: kural boş, yalnız Game Master/test anahtarıyla açılır. */
-const NO_SRD = ['dusman-devoruer', 'dusman-flumph'];
 
 describe('SD9: temalar', () => {
   it('63 ham kimlik + 9 Alignment (hizalanma-<kare>) + 8 boss/özel (ZAR-100-KES); Kemik/Obsidyen ve uydurma kimlik yok; kimlik küçük harf/tire', () => {
@@ -62,19 +60,17 @@ describe('SD9: temalar', () => {
     for (const c of classes) { const id = E.siniflar[c.id]; expect(ids.has(id as string), c.id).toBe(true); expect(alwaysOpen(id as string)).toBe(true); }
     for (const r of races) { const id = E.irklar[r.id]; expect(ids.has(id as string), r.id).toBe(true); expect(alwaysOpen(id as string)).toBe(true); }
   });
-  it('her eşleme geçerli tema kimliğine gider; her açılabilir tema bir yoldan açılır (SRD karşılığı olmayan iki düşman zarı hariç)', () => {
+  it('her eşleme geçerli tema kimliğine gider; her açılabilir tema bir yoldan açılır ', () => {
     const all = [...E.dusmanlar.map((r) => r.tema), ...Object.values(E.haritalar), ...Object.values(E.bolgeler), ...Object.values(E.seruvenSayfalar), ...Object.values(E.yerlesimler),
       ...Object.values(E.oduller), ...E.hazineSirasi, ...Object.values(E.esyalar), ...Object.values(E.buyuler)];
     for (const id of all) expect(ids.has(id), id).toBe(true);
-    const reach = new Set(all.filter((id) => !NO_SRD.includes(id) || false));
+    const reach = new Set(all);
     // HS1: harita-space yalnız silinen Ortamlar Diyarı'na bağlıydı; bağlanacak harita yok (Deniz haritalarını kullanıcı bağlayacak) — tema kalır, açılma yolu henüz yok.
     const NO_MAP = ['harita-space'];
-    for (const x of gorseller.themes) if (!alwaysOpen(x.id) && !NO_SRD.includes(x.id) && !NO_MAP.includes(x.id)) expect(reach.has(x.id), x.id).toBe(true);
-    for (const id of NO_SRD) expect(E.dusmanlar.find((r) => r.tema === id)?.id ?? []).toEqual([]);
+    for (const x of gorseller.themes) if (!alwaysOpen(x.id) && !NO_MAP.includes(x.id)) expect(reach.has(x.id), x.id).toBe(true);
   });
   it('düşman kuralları gerçek canavarlara denk gelir; harita/bölge/sayfa/yerleşim/ödül anahtarları gerçek', () => {
     for (const r of E.dusmanlar) {
-      if (NO_SRD.includes(r.tema)) continue;
       // ZAR-100-KES: katalog canavarları (Kadim, Mühür Ruhu) ve kâğıt bosslar (`kagit` = boss profilinin `gorsel` anahtarı) da gerçek.
       const katalog = [...(kadim as unknown as { canavarlar: Array<{ id: string }> }).canavarlar, ...(muhur as unknown as { canavarlar: Array<{ id: string }> }).canavarlar].map((m) => m.id);
       const gorseller = Object.values((kagit as unknown as { kagitlar: Record<string, { sheet: { bossProfili?: { gorsel?: string } } }> }).kagitlar).map((k) => k.sheet.bossProfili?.gorsel);
@@ -84,6 +80,9 @@ describe('SD9: temalar', () => {
     }
     expect(monsterTheme('young-red-dragon')).toBe('dusman-ejderha'); expect(monsterTheme('lich')).toBe('dusman-lich');
     expect(monsterTheme('shadow')).toBe('dusman-bosluk'); expect(monsterTheme('couatl')).toBe('dusman-couatl'); expect(monsterTheme('gibbering-mouther')).toBe('dusman-gibbering');
+    // UNUTULANLAR-1 PR 2: Yutan balçıkla, Denizanası ahtapotla kazanılır (eskiden hiç kazanılamıyordu).
+    for (const m of ['gray-ooze', 'gelatinous-cube', 'ochre-jelly', 'black-pudding']) expect(monsterTheme(m), m).toBe('dusman-devoruer');
+    for (const m of ['octopus', 'giant-octopus']) expect(monsterTheme(m), m).toBe('dusman-flumph');
     expect(monsterTheme('goblin-warrior')).toBeNull(); expect(monsterTheme('vampire')).toBeNull();
     // ZAR-100-KES: boss kuralları tür kuralından önce (Hexonia ejderi Ejderha değil kendi zarı).
     expect(monsterTheme('dragon-of-hexonia-a')).toBe('boss-hexonia'); expect(monsterTheme('tutsak-dragon')).toBe('boss-tutsak-ejderha');
@@ -106,7 +105,7 @@ describe('SD9: temalar', () => {
   it('kilitli temanın ipucu var (TR/EN); açıklar için boş', () => {
     expect(unlockHint('dusman-ejderha', 'tr')).toContain('Ejderha'); expect(unlockHint('dusman-ejderha', 'en')).toContain('Dragon');
     expect(unlockHint('item-kum-saati', 'tr')).toContain('Time Stop'); expect(unlockHint('sinif-wizard', 'tr')).toBe(''); expect(unlockHint('klasik', 'en')).toBe('');
-    for (const id of ['harita-space', 'harita-coral', 'harita-cyberpunk', 'dusman-devoruer']) { expect(unlockHint(id, 'tr'), id).not.toBe(''); expect(unlockHint(id, 'en'), id).not.toBe(''); }
+    for (const id of ['harita-space', 'harita-coral', 'harita-cyberpunk', 'dusman-devoruer', 'dusman-flumph', 'dusman-beholder', 'dusman-illithid']) { expect(unlockHint(id, 'tr'), id).not.toBe(''); expect(unlockHint(id, 'en'), id).not.toBe(''); }
   });
 });
 
