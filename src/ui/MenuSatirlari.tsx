@@ -1,4 +1,5 @@
 /** Görev MENU-HASAR-HAK (yalnız arayüz): savaş menüsünün satır parçaları. Metin `menuOzetMetin.ts` ve `menuOge.ts`'ten; burada yalnız çizim. */
+import type { ReactNode } from 'react';
 import type { BattleState, Combatant, Command } from '../battle';
 import type { Spell } from '../data';
 import { t } from '../i18n';
@@ -6,6 +7,7 @@ import type { MenuItem } from './actionMenu';
 import { esyaOf, kalanVurus, ogeOzeti, saldiriSatirlari } from './menuOge';
 import { buyuSatiri, ilkCumle, sekmeMetni, slotsuzMetni } from './menuOzetMetin';
 import { describeTr } from './trDesc';
+import type { KartIstegi } from './bilgi/kart';
 
 type Slot = Partial<Extract<Command, { type: 'cast_spell' }>>;
 
@@ -40,18 +42,25 @@ export function OgeOzeti(p: { state: BattleState; actor: Combatant; item: MenuIt
   return <>{p.item.hak && !p.haksiz && <small className="menu-kalan">{p.item.hak}</small>}<Satir {...ogeMetni(p.state, p.actor, p.item, p.haksiz)} /></>;
 }
 
-/** Hedef seçilmeden önceki bilgi: "Saldır"da bütün silahlar ve kalan vuruş, büyüde seçilen büyünün (ve slotun) özeti. Dokunuş istemez. */
-export function HedefOncesi(p: { state: BattleState; actor: Combatant; buyu?: Spell | null; slot?: Slot; secim?: string | null; /** Dar yerde en çok bu kadar silah; kalanı çekmecede. */ enCok?: number }) {
+/** PR 2: satırın yanındaki ⓘ (açıklama kartını açar). Satır düğmesinin dışında: satır soluk ya da kapalıyken de çalışır. */
+export function BilgiDugmesi(p: { ad: string; onAc: () => void }) {
+  return <button type="button" className="menu-bilgi" aria-haspopup="dialog" aria-label={t().battle.menuKart.ac(p.ad)} onClick={(e) => { e.stopPropagation(); p.onAc(); }}>ⓘ</button>;
+}
+/** Menü satırı + ⓘ. */
+export const Kap = (p: { ad: string; onAc: () => void; children: ReactNode }) => <div className="menu-kap">{p.children}<BilgiDugmesi ad={p.ad} onAc={p.onAc} /></div>;
+
+/** Hedef seçilmeden önceki bilgi: "Saldır"da bütün silahlar ve kalan vuruş, büyüde seçilen büyünün (ve slotun) özeti. Dokunuş istemez; ⓘ kartı, "+N silah" çekmeceyi açar. */
+export function HedefOncesi(p: { state: BattleState; actor: Combatant; buyu?: Spell | null; slot?: Slot; secim?: string | null; /** Dar yerde en çok bu kadar silah; kalanı çekmecede (`onDaha` açar). */ enCok?: number; onDaha?: () => void; onAc: (istek: KartIstegi) => void }) {
   const M = t().battle.menuOzet;
-  if (p.buyu) { const s = buyuSatiri(p.state, p.actor.id, p.buyu, p.slot, p.secim); return s.kisa ? <div className="hedef-oncesi"><p><b>{p.buyu.name}</b> <span>{s.kisa}</span></p></div> : null; }
+  if (p.buyu) { const s = buyuSatiri(p.state, p.actor.id, p.buyu, p.slot, p.secim); const sp = p.buyu; return s.kisa ? <div className="hedef-oncesi"><Kap ad={sp.name} onAc={() => p.onAc({ tur: 'buyu', spell: sp, slot: p.slot, secim: p.secim })}><p><b>{sp.name}</b> <span>{s.kisa}</span></p></Kap></div> : null; }
   const n = kalanVurus(p.actor);
   const satirlar = saldiriSatirlari(p.state, p.actor);
   const fazla = p.enCok ? satirlar.length - p.enCok : 0;
   return (
     <div className="hedef-oncesi" data-testid="silah-ozeti">
       {n > 0 && <p className="vurus">{M.vurus(n)}</p>}
-      {satirlar.slice(0, p.enCok).map((x, i) => <p key={i}><b>{x.ad}</b> <span>{x.ozet}</span></p>)}
-      {fazla > 0 && <p>{M.dahaSilah(fazla)}</p>}
+      {satirlar.slice(0, p.enCok).map((x, i) => <Kap key={i} ad={x.ad} onAc={() => p.onAc({ tur: 'silah', sira: i })}><p><b>{x.ad}</b> <span>{x.ozet}</span></p></Kap>)}
+      {fazla > 0 && <button type="button" className="daha-silah" onClick={p.onDaha}>{M.dahaSilah(fazla)}</button>}
     </div>
   );
 }
