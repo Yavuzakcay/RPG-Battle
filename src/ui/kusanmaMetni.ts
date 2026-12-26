@@ -26,6 +26,7 @@ export function silahKartMetni(k: SilahKarti): string {
 export function kusanmaDegeri(it: Item, taban: string | null): string {
   const tur = kusanmaTuru(it), ad = turAdi(it, taban);
   if (tur === 'kalkan') return `AC +${kalkanAc(it)}`;
+  if (tur === 'kol') return t().equip.kol(it.effects.acBonus ?? 0);
   if (tur === 'zirh') { const a = taban ? zirhKarti(it, taban) : null; return a ? `${ad} · ${armorSummary(a)}` : ''; }
   const k = taban ? silahKarti(it, taban) : null;
   return k ? `${ad} · ${silahKartMetni(k)}` : it.bonus?.weapon ? `+${it.bonus.weapon}` : '';

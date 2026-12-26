@@ -5,17 +5,17 @@
  * Saf fonksiyonlar; veri `loadClassData()` ile yüklenmiş olmalı.
  */
 import { classData, getClass, obtainable, weapons, type MasteryId, type MasteryMechanic, type SrdMastery, type Weapon } from '../data';
-import { classKit, optionTraining, packTraining } from './classFeatures';
+import { classKit, optionTraining, packTraining, paketSilahi } from './classFeatures';
 import type { CharacterSheet } from './stats';
 import { I } from './issueText';
 import { isMultiSheet, mcImpl } from './mcHook';
 
 /** Sınıf bu silahta yetkin mi (Simple hep; Martial sınıfa ya da Finesse/Light özelliğine göre). */
-export function weaponProficient(classId: string, weapon: Weapon, choices?: Record<string, string>, who?: { subclassId?: string; level?: number }): boolean {
+export function weaponProficient(classId: string, weapon: Weapon, choices?: Record<string, string>, who?: { subclassId?: string; level?: number; silahEgitimiEski?: true }): boolean {
   const cls = getClass(classId);
   return weapon.category === 'simple' || cls.weaponProficiency === 'martial'
     || cls.martialWeaponProperties.some((p) => weapon[p]) || optionTraining(classId, choices).martialWeapons
-    || (!!who && packTraining(classId, who).martialWeapons);
+    || (!!who && paketSilahi(packTraining(classId, who), weapon));
 }
 
 /**
@@ -23,7 +23,7 @@ export function weaponProficient(classId: string, weapon: Weapon, choices?: Reco
  * sınıfın bütün silah yetkinliği; sonraki sınıflardan yalnız "As a Multiclass Character" kutusundaki Martial silahlar
  * (`data/cok-sinif.json` `ek.silah`) ve o sınıfın kazanılmış özelliklerinden gelenler (seçenekli özellik, paket ilkeli).
  */
-export function sheetWeaponProficient(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices'>, weapon: Weapon): boolean {
+export function sheetWeaponProficient(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices' | 'silahEgitimiEski'>, weapon: Weapon): boolean {
   return isMultiSheet(sheet) ? mcImpl().weaponProficient(sheet, weapon) : weaponProficient(sheet.classId, weapon, sheet.featureChoices, sheet);
 }
 

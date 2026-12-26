@@ -727,8 +727,8 @@
             "en": "Master Weapons"
           },
           "description": {
-            "tr": "Özel silah seçer; aynı turda önce kılıç, sonra tekme isabet ederse sonraki turunun başına dek +2 AC alır. Bonus eylemle o turdaki ilk ok isabetine +1d4 ekler.",
-            "en": "You choose special weapons; if a sword strike and then a kick hit on the same turn, you gain +2 AC until the start of your next turn. As a bonus action you add +1d4 to your first arrow hit that turn."
+            "tr": "Özel silah seçer; aynı turda önce kılıç, sonra tekme isabet ederse sonraki turunun başına dek +2 AC alır. Bonus eylemle o turdaki ilk ok isabetine +1d4 ekler. Longsword ve Katana'larda yetkinsin; bunlar senin için Monk silahı sayılır.",
+            "en": "You choose special weapons; if a sword strike and then a kick hit on the same turn, you gain +2 AC until the start of your next turn. As a bonus action you add +1d4 to your first arrow hit that turn. You are proficient with the Longsword and Katanas, and they count as Monk weapons for you."
           },
           "status": "calisir",
           "ilkeller": [
@@ -782,6 +782,11 @@
               "saldiri": "menzilli",
               "sure": "tur",
               "surumMin": 196
+            },
+            {
+              "tur": "yetkinlik",
+              "silahKimlikleri": ["longsword"],
+              "monkSilahi": true
             }
           ]
         },

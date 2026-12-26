@@ -2568,6 +2568,569 @@
    ]
   },
   {
+   "dosya": "kilic-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "knight-sword-l1",
+     "ad": "Militia Longsword"
+    },
+    {
+     "id": "knight-sword-l2",
+     "ad": "Steel Longsword"
+    },
+    {
+     "id": "knight-sword-l3",
+     "ad": "Sentinel Longsword"
+    },
+    {
+     "id": "knight-sword-l4",
+     "ad": "Bannerlord Longsword"
+    },
+    {
+     "id": "knight-sword-l5",
+     "ad": "Lionheart Longsword"
+    },
+    {
+     "id": "knight-sword-l6",
+     "ad": "Warmaster's Longsword"
+    },
+    {
+     "id": "knight-sword-l7",
+     "ad": "Blade of the Last Stand"
+    }
+   ]
+  },
+  {
+   "dosya": "ninja-yildizi-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Ortadaki delik saydam.",
+   "ogeler": [
+    {
+     "id": "throwing-star-l1",
+     "ad": "Initiate's Throwing Star"
+    },
+    {
+     "id": "throwing-star-l2",
+     "ad": "Steel Throwing Star"
+    },
+    {
+     "id": "throwing-star-l3",
+     "ad": "Nightfall Throwing Star"
+    },
+    {
+     "id": "throwing-star-l4",
+     "ad": "Shadowleaf Throwing Star"
+    },
+    {
+     "id": "throwing-star-l5",
+     "ad": "Silent Moon Throwing Star"
+    },
+    {
+     "id": "throwing-star-l6",
+     "ad": "Grandmaster's Throwing Star"
+    },
+    {
+     "id": "throwing-star-l7",
+     "ad": "Star of the Unseen Hand"
+    }
+   ]
+  },
+  {
+   "dosya": "bilek-bicagi-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "wrist-blade-l1",
+     "ad": "Cutpurse's Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l2",
+     "ad": "Steel Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l3",
+     "ad": "Hushed Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l4",
+     "ad": "Viper Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l5",
+     "ad": "Nightveil Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l6",
+     "ad": "Assassin's Wrist Blade"
+    },
+    {
+     "id": "wrist-blade-l7",
+     "ad": "The Last Whisper"
+    }
+   ]
+  },
+  {
+   "dosya": "kristal-hancer-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "crystal-dagger-l1",
+     "ad": "Crystal Shard Dagger"
+    },
+    {
+     "id": "crystal-dagger-l2",
+     "ad": "Steel-Hilted Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l3",
+     "ad": "Murmuring Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l4",
+     "ad": "Dreamer's Crystal Dagger"
+    },
+    {
+     "id": "crystal-dagger-l5",
+     "ad": "Mindglass Dagger"
+    },
+    {
+     "id": "crystal-dagger-l6",
+     "ad": "Soulprism Dagger"
+    },
+    {
+     "id": "crystal-dagger-l7",
+     "ad": "Dagger of Pure Thought"
+    }
+   ]
+  },
+  {
+   "dosya": "kalkan-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Sıradan Shield evre 1 çizimiyle görünür (data/alt-sinif-esya.json `kalkanCizimi`).",
+   "ogeler": [
+    {
+     "id": "knight-shield-l1",
+     "ad": "Kalkan L1"
+    },
+    {
+     "id": "knight-shield-l2",
+     "ad": "Kalkan L2"
+    },
+    {
+     "id": "knight-shield-l3",
+     "ad": "Kalkan L3"
+    },
+    {
+     "id": "knight-shield-l4",
+     "ad": "Kalkan L4"
+    },
+    {
+     "id": "knight-shield-l5",
+     "ad": "Kalkan L5"
+    },
+    {
+     "id": "knight-shield-l6",
+     "ad": "Kalkan L6"
+    },
+    {
+     "id": "knight-shield-l7",
+     "ad": "Kalkan L7"
+    }
+   ]
+  },
+  {
+   "dosya": "savas-baltasi-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Sapın yanındaki boşluk saydam.",
+   "ogeler": [
+    {
+     "id": "war-axe-l1",
+     "ad": "Raider's Battleaxe"
+    },
+    {
+     "id": "war-axe-l2",
+     "ad": "Steel Battleaxe"
+    },
+    {
+     "id": "war-axe-l3",
+     "ad": "Wolfpack Battleaxe"
+    },
+    {
+     "id": "war-axe-l4",
+     "ad": "Warchief's Battleaxe"
+    },
+    {
+     "id": "war-axe-l5",
+     "ad": "Blood Moon Battleaxe"
+    },
+    {
+     "id": "war-axe-l6",
+     "ad": "Ironrage Battleaxe"
+    },
+    {
+     "id": "war-axe-l7",
+     "ad": "Axe of the Last Howl"
+    }
+   ]
+  },
+  {
+   "dosya": "yay-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Kirişin içi saydam.",
+   "ogeler": [
+    {
+     "id": "war-bow-l1",
+     "ad": "Trapper's Longbow"
+    },
+    {
+     "id": "war-bow-l2",
+     "ad": "Steelbound Longbow"
+    },
+    {
+     "id": "war-bow-l3",
+     "ad": "Falconer's Longbow"
+    },
+    {
+     "id": "war-bow-l4",
+     "ad": "Windsong Longbow"
+    },
+    {
+     "id": "war-bow-l5",
+     "ad": "Moonstring Longbow"
+    },
+    {
+     "id": "war-bow-l6",
+     "ad": "Skypiercer Longbow"
+    },
+    {
+     "id": "war-bow-l7",
+     "ad": "Bow of the Unerring Star"
+    }
+   ]
+  },
+  {
+   "dosya": "yatagan-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "war-yataghan-l1",
+     "ad": "Recruit's Yataghan"
+    },
+    {
+     "id": "war-yataghan-l2",
+     "ad": "Steel Yataghan"
+    },
+    {
+     "id": "war-yataghan-l3",
+     "ad": "Vanguard Yataghan"
+    },
+    {
+     "id": "war-yataghan-l4",
+     "ad": "Horsetail Yataghan"
+    },
+    {
+     "id": "war-yataghan-l5",
+     "ad": "Crescent Yataghan"
+    },
+    {
+     "id": "war-yataghan-l6",
+     "ad": "Conqueror's Yataghan"
+    },
+    {
+     "id": "war-yataghan-l7",
+     "ad": "Yataghan of the Last Charge"
+    }
+   ]
+  },
+  {
+   "dosya": "savas-cekici-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Sapın yanındaki boşluk saydam.",
+   "ogeler": [
+    {
+     "id": "siege-hammer-l1",
+     "ad": "Mason's Warhammer"
+    },
+    {
+     "id": "siege-hammer-l2",
+     "ad": "Steel Warhammer"
+    },
+    {
+     "id": "siege-hammer-l3",
+     "ad": "Stonebreaker Warhammer"
+    },
+    {
+     "id": "siege-hammer-l4",
+     "ad": "Rampart Warhammer"
+    },
+    {
+     "id": "siege-hammer-l5",
+     "ad": "Thunderhead Warhammer"
+    },
+    {
+     "id": "siege-hammer-l6",
+     "ad": "Mountainheart Warhammer"
+    },
+    {
+     "id": "siege-hammer-l7",
+     "ad": "Hammer of the First Forge"
+    }
+   ]
+  },
+  {
+   "dosya": "cellat-baltasi-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Sapın yanındaki boşluk saydam.",
+   "ogeler": [
+    {
+     "id": "headsman-axe-l1",
+     "ad": "Novice Headsman's Axe"
+    },
+    {
+     "id": "headsman-axe-l2",
+     "ad": "Steel Headsman's Axe"
+    },
+    {
+     "id": "headsman-axe-l3",
+     "ad": "Hooded Headsman's Axe"
+    },
+    {
+     "id": "headsman-axe-l4",
+     "ad": "Gallows Axe"
+    },
+    {
+     "id": "headsman-axe-l5",
+     "ad": "Duskfall Axe"
+    },
+    {
+     "id": "headsman-axe-l6",
+     "ad": "Verdict Axe"
+    },
+    {
+     "id": "headsman-axe-l7",
+     "ad": "Axe of the Final Sentence"
+    }
+   ]
+  },
+  {
+   "dosya": "zipkin-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden.",
+   "ogeler": [
+    {
+     "id": "harpoon-gun-l1",
+     "ad": "Diver's Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l2",
+     "ad": "Steel Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l3",
+     "ad": "Reefhunter Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l4",
+     "ad": "Tidewinch Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l5",
+     "ad": "Stormline Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l6",
+     "ad": "Deepwarden Harpoon Gun"
+    },
+    {
+     "id": "harpoon-gun-l7",
+     "ad": "Harpoon of the Lightless Deep"
+    }
+   ]
+  },
+  {
+   "dosya": "katlanir-kalkan-acik.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Takılıyken görünen açık hâl.",
+   "ogeler": [
+    {
+     "id": "folding-buckler-l1",
+     "ad": "Tinker's Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l2",
+     "ad": "Steel Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l3",
+     "ad": "Spring-Latched Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l4",
+     "ad": "Gearwork Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l5",
+     "ad": "Fanleaf Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l6",
+     "ad": "Dragonscale Folding Buckler"
+    },
+    {
+     "id": "folding-buckler-l7",
+     "ad": "Buckler of the Unfolding Dawn"
+    }
+   ]
+  },
+  {
+   "dosya": "katlanir-kalkan-kapali.jpg",
+   "kolon": 7,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden (çizim 7 eşit kolona oturmuyor). Yalnız üst sıra kesilir, alt sıranın 7 nesnesi null. Çantadaki kapalı hâl.",
+   "ogeler": [
+    {
+     "id": "folding-buckler-l1-kapali",
+     "ad": "Tinker's Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l2-kapali",
+     "ad": "Steel Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l3-kapali",
+     "ad": "Spring-Latched Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l4-kapali",
+     "ad": "Gearwork Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l5-kapali",
+     "ad": "Fanleaf Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l6-kapali",
+     "ad": "Dragonscale Folding Buckler (kapalı)"
+    },
+    {
+     "id": "folding-buckler-l7-kapali",
+     "ad": "Buckler of the Unfolding Dawn (kapalı)"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "dosya": "ucan-kilic-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "birlesme": 140,
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. L7'nin çevresindeki 6 küçük buz parçası ve kabza püskülleri ikonun parçasıdır (`birlesme` onları hücreye alır, `hepsiniTut` silmez).",
+   "ogeler": [
+    {
+     "id": "flying-sword-l1",
+     "ad": "Pupil's Flying Sword"
+    },
+    {
+     "id": "flying-sword-l2",
+     "ad": "Steel Flying Sword"
+    },
+    {
+     "id": "flying-sword-l3",
+     "ad": "Ringing Flying Sword"
+    },
+    {
+     "id": "flying-sword-l4",
+     "ad": "Windsong Flying Sword"
+    },
+    {
+     "id": "flying-sword-l5",
+     "ad": "Frostnote Flying Sword"
+    },
+    {
+     "id": "flying-sword-l6",
+     "ad": "Maestro's Flying Sword"
+    },
+    {
+     "id": "flying-sword-l7",
+     "ad": "Keen Melody Sword"
+    }
+   ]
+  },
+  {
+   "dosya": "katana-ailesi.jpg",
+   "kolon": 7,
+   "satir": 1,
+   "yerlesim": "bilesen",
+   "not": "Görev ALT-SINIF-ESYA: 7 evre, okuma sırası L1–L7; hücre bağlı bileşenden. Kabza püskülleri ikonun parçasıdır (`hepsiniTut`).",
+   "ogeler": [
+    {
+     "id": "katana-l1",
+     "ad": "Disciple's Katana"
+    },
+    {
+     "id": "katana-l2",
+     "ad": "Steel Katana"
+    },
+    {
+     "id": "katana-l3",
+     "ad": "Morning Dew Katana"
+    },
+    {
+     "id": "katana-l4",
+     "ad": "Falling Blossom Katana"
+    },
+    {
+     "id": "katana-l5",
+     "ad": "Mountain Mist Katana"
+    },
+    {
+     "id": "katana-l6",
+     "ad": "Swordmaster's Katana"
+    },
+    {
+     "id": "katana-l7",
+     "ad": "Katana of the Final Cut"
+    }
+   ]
+  },
+  {
    "dosya": "bumerang-ikonlari.jpg",
    "kolon": 4,
    "satir": 3,
@@ -3638,6 +4201,48 @@
   ],
   "void-fracture": [
    "primal-elemental-stone-force"
+  ],
+  "pact-blade-l1": [
+   "duelist-rapier-l1"
+  ],
+  "pact-blade-l2": [
+   "duelist-rapier-l2"
+  ],
+  "pact-blade-l3": [
+   "duelist-rapier-l3"
+  ],
+  "pact-blade-l4": [
+   "duelist-rapier-l4"
+  ],
+  "pact-blade-l5": [
+   "duelist-rapier-l5"
+  ],
+  "pact-blade-l6": [
+   "duelist-rapier-l6"
+  ],
+  "pact-blade-l7": [
+   "duelist-rapier-l7"
+  ],
+  "arcane-staff-l1": [
+   "wayfarer-staff-l1"
+  ],
+  "arcane-staff-l2": [
+   "wayfarer-staff-l2"
+  ],
+  "arcane-staff-l3": [
+   "wayfarer-staff-l3"
+  ],
+  "arcane-staff-l4": [
+   "wayfarer-staff-l4"
+  ],
+  "arcane-staff-l5": [
+   "wayfarer-staff-l5"
+  ],
+  "arcane-staff-l6": [
+   "wayfarer-staff-l6"
+  ],
+  "arcane-staff-l7": [
+   "wayfarer-staff-l7"
   ]
  },
  "zeminMesru": {
@@ -3659,7 +4264,21 @@
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
  "hepsiniTut": [
-  "phoenix-whistle"
+  "phoenix-whistle",
+  "flying-sword-l1",
+  "flying-sword-l2",
+  "flying-sword-l3",
+  "flying-sword-l4",
+  "flying-sword-l5",
+  "flying-sword-l6",
+  "flying-sword-l7",
+  "katana-l1",
+  "katana-l2",
+  "katana-l3",
+  "katana-l4",
+  "katana-l5",
+  "katana-l6",
+  "katana-l7"
  ],
  "boslukZorla": [
   "wooden-whistle",
@@ -3669,7 +4288,45 @@
   "diamond-whistle",
   "sapphire-whistle",
   "ruby-whistle",
-  "amethyst-whistle"
+  "amethyst-whistle",
+  "throwing-star-l1",
+  "throwing-star-l2",
+  "throwing-star-l3",
+  "throwing-star-l4",
+  "throwing-star-l5",
+  "throwing-star-l6",
+  "throwing-star-l7",
+  "war-axe-l1",
+  "war-axe-l2",
+  "war-axe-l3",
+  "war-axe-l4",
+  "war-axe-l5",
+  "war-axe-l6",
+  "war-axe-l7",
+  "war-bow-l1",
+  "war-bow-l2",
+  "war-bow-l3",
+  "war-bow-l4",
+  "war-bow-l5",
+  "war-bow-l6",
+  "war-bow-l7",
+  "siege-hammer-l1",
+  "siege-hammer-l2",
+  "siege-hammer-l3",
+  "siege-hammer-l4",
+  "siege-hammer-l5",
+  "siege-hammer-l6",
+  "siege-hammer-l7",
+  "headsman-axe-l1",
+  "headsman-axe-l2",
+  "headsman-axe-l3",
+  "headsman-axe-l4",
+  "headsman-axe-l5",
+  "headsman-axe-l6",
+  "headsman-axe-l7",
+  "harpoon-gun-l1",
+  "harpoon-gun-l6",
+  "flying-sword-l3"
  ],
  "dudukNot": "Görev YOLDAS-DUDUK: Phoenix'in gövdeden ayrı kıvılcımları tutulur (hepsiniTut); yeşil sayfada ip ve halka arasındaki gölgeli zemin saydam (boslukZorla).",
  "cepTemizle": [

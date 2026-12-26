@@ -60,7 +60,7 @@ describe('Klasik görünüm', () => {
     expect(sheetAvatar(s).src).toMatch(/human-kadin-wizard-/);
     expect(sheetAvatar({ ...s, klasikGorunum: false })).toEqual(sheetAvatar(s));
     expect(sheetAvatar({ ...s, level: 2, klasikGorunum: true }).src).toBe(sheetAvatar({ ...s, level: 2 }).src);
-    expect(combatantFromSheet({ ...s, klasikGorunum: true }, { id: 'A', ownerId: 'p1' }).avatar).toEqual(acik);
+    expect(combatantFromSheet({ ...s, klasikGorunum: true }, { id: 'A', ownerId: 'p1' }).avatar).toMatchObject(acik);
   });
   it('genel jetonu olmayan Dragonborn\'da etkisiz; çoklu sınıfta görünüm sınıfının jetonu', () => {
     const d = { ...s, raceId: 'dragonborn' };

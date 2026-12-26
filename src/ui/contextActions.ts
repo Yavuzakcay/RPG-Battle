@@ -20,6 +20,7 @@ import { groundItemsNear } from '../battle/heldItems';
 import { ruleVersion } from '../battle/ruleVersion';
 import { adjacentFt, dikeyHexes } from '../rules/hexScale';
 import { droppableWeapons, heldItemName, isNaturalWeapon } from './heldItemName';
+import { savasSilahAdi } from './esyaGorunumu';
 import { t } from '../i18n';
 import { nesneUzak166 } from '../battle/mesafe166';
 
@@ -66,7 +67,7 @@ export function contextStarters(state: BattleState, actor: Combatant | undefined
   }
   // Doğal/biçim silahı (Wild Shape `beast:`, Karadul) bırakılmaz (`droppableWeapons`).
   const dw = ruleVersion(state) >= 41 && !actor.shape?.possession ? droppableWeapons(actor)[0] : undefined;
-  if (dw) out.push({ key: 'held-drop', label: B.s2.drop(heldItemName(dw, actor.weaponOptions)), cmd: { type: 'drop_item', actorId, item: dw } });
+  if (dw) out.push({ key: 'held-drop', label: B.s2.drop(savasSilahAdi(actor, heldItemName(dw, actor.weaponOptions))), cmd: { type: 'drop_item', actorId, item: dw } });
   for (const o of state.map?.objects ?? []) {
     if (o.kind !== 'spellbook' || o.hp <= 0) continue;
     const put = o.carriedBy === actorId;
@@ -75,7 +76,7 @@ export function contextStarters(state: BattleState, actor: Combatant | undefined
     }
   }
   if (ruleVersion(state) >= 41) for (const o of groundItemsNear(state, actor).filter((x) => !isNaturalWeapon(x.item ?? ''))) {
-    out.push({ key: `held-pick-${o.id}`, label: B.s2.pick(heldItemName(o.item ?? '')), cmd: { type: 'pick_up', actorId, objectId: o.id } });
+    out.push({ key: `held-pick-${o.id}`, label: B.s2.pick(savasSilahAdi(actor, heldItemName(o.item ?? ''))), cmd: { type: 'pick_up', actorId, objectId: o.id } });
   }
   return out;
 }

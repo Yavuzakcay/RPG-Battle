@@ -14,6 +14,7 @@ import { objectCommand } from './gm/objectActions';
 import { OBJECTS } from '../battle/objectData';
 import { getLang, t } from '../i18n';
 import { motorText } from './motorText';
+import { savasSilahAdi } from './esyaGorunumu';
 
 export interface ReadyDraft {
   trigger: string; sourceId?: string; hex?: Offset;
@@ -108,7 +109,7 @@ export function ReadyPanel(props: {
           <select value={d.weapon ?? (d.attackIndex !== undefined ? `#${d.attackIndex}` : '')}
             onChange={(e) => (e.target.value.startsWith('#') ? set({ weapon: undefined, attackIndex: Number(e.target.value.slice(1)) }) : set({ weapon: e.target.value || undefined, attackIndex: undefined }))}>
             <option value="">—</option>
-            {weapons.map((o) => <option key={o.label} value={o.label}>{motorText(o.label)}</option>)}
+            {weapons.map((o) => <option key={o.label} value={o.label}>{savasSilahAdi(actor, motorText(o.label))}</option>)}
             {monsterAttacks.map(({ a, i }) => <option key={`#${i}`} value={`#${i}`}>{a.name}</option>)}
           </select>
         </label>

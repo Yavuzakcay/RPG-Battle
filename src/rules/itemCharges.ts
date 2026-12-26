@@ -7,6 +7,7 @@
  */
 import { items as itemList } from '../data';
 import { rollDice, seededRng, type Rng } from './dice';
+import { yukSahibi } from './esyaYuk';
 import { socketImpl } from './socketHook';
 import { activeItemNames, type CharacterSheet } from './stats';
 
@@ -31,7 +32,7 @@ function itemRules(sheet: Pick<CharacterSheet, 'itemNames'>): Map<string, { max:
       // Görev YAKINDA-SIFIR (136): depo kaynağı savaşa özel (her savaş boş başlar), karakter durumunda tutulmaz.
       if (y === 'depo') continue;
       const zar = typeof q.uzunZar === 'string' ? q.uzunZar : undefined;
-      out.set(`pk-esya-${it.id}-${q.id}`, { max: typeof q.sayi === 'number' ? q.sayi : 1,
+      out.set(`pk-esya-${yukSahibi(it)}-${q.id}`, { max: typeof q.sayi === 'number' ? q.sayi : 1,
         rule: y === 'kisa' ? { long: zar ?? 'all', short: true } : y === 'uzun' ? { long: zar ?? 'all' } : {} });
     }
   }

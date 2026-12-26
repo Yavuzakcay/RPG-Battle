@@ -5,3 +5,10 @@
 .yadigar-satir p { margin: 2px 0 0; }
 .yadigar-not { margin: 8px 0 0; font-size: 0.85rem; }
 .yadigar-kompakt .yadigar-baslik { display: block; margin-bottom: 6px; }
+/* Görev ALT-SINIF-ESYA: Donanım adımı ve karakter kartındaki blok, "Büyülü eşyalarla" kutusu. */
+.yadigar-satir > div { min-width: 0; overflow-wrap: anywhere; }
+.yadigar-kompakt .yadigar-satir p { font-size: 0.9rem; }
+.yadigar-satir p.yadigar-bicim { font-size: 0.85rem; }
+.eq-oneri-buyulu { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.eq-oneri-buyulu input { width: 22px; height: 22px; flex: none; }
+.eq-armor-now .shield-btn { display: inline-flex; align-items: center; gap: 6px; }

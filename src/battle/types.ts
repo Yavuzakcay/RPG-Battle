@@ -969,6 +969,8 @@ export interface Avatar {
   scale?: number;
   /** Görev MALEK-CAGIRMA: yarı saydam jeton (0–1; Çekirdek Yankısı). Yalnız çizim. */
   opacity?: number;
+  /** Görev ALT-SINIF-ESYA: oyuncu karakterinin eşyalarının görünümü (yadigâr silahı, gövde çizimi; `src/ui/esyaGorunumu.ts`). Yalnız çizim, kural okumaz. */
+  esya?: import('../rules/altSinifEsya').EsyaSahibi & { zirh?: string; duzKalkan?: true };
 }
 
 /** Savaştaki bir yaratık (karakter veya düşman). */

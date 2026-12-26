@@ -53,6 +53,7 @@ import { bilgiKutusuYeri, SHEET_BAR_H, TOP_STRIP_H, isPortraitPhone, portraitSca
 import { EsyaIkonu } from './ui/EsyaIkonu';
 import { hasarAdi, hasarMetni } from './ui/equipmentText';
 import { groupName } from './ui/heldItemName';
+import { savasciSahibi, savasGiyilen, savasSilahAdi, silahKimlikIkonu } from './ui/esyaGorunumu';
 import type { Spell } from './data';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type Command, type CunningOption } from './battle';
 import { resourceUsable } from './rules/classFeatures';
@@ -126,7 +127,7 @@ import { bosses, legendaryLeft } from './battle/boss';
 import { cagriSayaclari } from './battle/cagirma';
 import { consumablesOf } from './battle/items';
 import {
-  VIEW, allHexes, attackChoices, conveyorArrows, gmMapActions, hexCenter, hexPoints, jumpHexes, mapMarks, movableHexes, silahIkonu, tokenCenter,
+  VIEW, allHexes, attackChoices, conveyorArrows, gmMapActions, hexCenter, hexPoints, jumpHexes, mapMarks, movableHexes, tokenCenter,
   placeHexes, terrainInfo, HEX_W,
 } from './ui/mapView';
 import {
@@ -516,9 +517,9 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
         {' '}{D.stealth(mod(skillBonus(c, 'stealth')), c.stealthDisadvantage, mod(skillBonus(c, 'perception')))}</p>
       <p>{D.saves}: {(['str', 'dex', 'con', 'int', 'wis', 'cha'] as const).map((a) => `${a.toUpperCase()} ${mod(c.saves[a])}`).join(' · ')}</p>
       {/* Görev KUSANMA PR 2: giyilen büyülü zırh ve kalkan kendi adı ve ikonuyla. */}
-      {c.giyilen && <p className="giyilen">{c.giyilen.map((x) => <span key={x.id}><EsyaIkonu id={x.id} size={22} /> {x.ad}</span>)}</p>}
+      {((l) => l.length > 0 && <p className="giyilen">{l.map((x) => <span key={x.ad}>{x.ikon && <EsyaIkonu id={x.ikon} size={22} />} {x.ad}</span>)}</p>)(savasGiyilen(c))}
       {c.weaponOptions.length > 0 && (
-        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{((id) => id && <EsyaIkonu id={id} size={22} />)(silahIkonu(o.weaponId))} {D.weapon(motorText(o.label), mod(o.attackBonus), o.damage, hasarAdi(o.damageType ?? ''), o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
+        <ul>{c.weaponOptions.map((o) => <li key={o.label}>{((id) => id && <EsyaIkonu id={id} size={22} />)(silahKimlikIkonu(savasciSahibi(c), o.weaponId))} {D.weapon(savasSilahAdi(c, motorText(o.label)), mod(o.attackBonus), o.damage, hasarAdi(o.damageType ?? ''), o.range ? D.range(o.range[0], o.range[1]) : D.reach(o.reachFt ?? 5))}</li>)}</ul>
       )}
       {c.attacks.length > 0 && (
         <ul>{c.attacks.map((a, i) => <li key={i}>{attackLabel(a)}: {a.save ? `DC ${a.save.dc} ${a.save.ability.toUpperCase()}` : mod(a.bonus)} · {hasarMetni(a.text)}{a.repeat > 1 ? ` ×${a.repeat}` : ''}</li>)}</ul>
@@ -4242,7 +4243,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 <strong>{B.gate}</strong>
                 {actor.weaponOptions.map((w) => (
                   <div className="choice" key={w.label}>
-                    <div><span>{motorText(w.label)}</span><small>{w.damage}</small></div>
+                    <div><span>{savasSilahAdi(actor, motorText(w.label))}</span><small>{w.damage}</small></div>
                     <button onClick={() => gm.gate && run({ type: 'attack_gate', actorId, at: gm.gate.at, option: w })}>{B.hit}</button>
                   </div>
                 ))}

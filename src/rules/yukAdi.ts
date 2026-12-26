@@ -22,7 +22,11 @@ export function yukAdi(id: string): string | undefined {
   const [on, kalan] = id.startsWith('item:') ? ['item:', id.slice(5)] : id.startsWith('pk-esya-') ? ['pk-esya-', id.slice(8)] : ['', ''];
   // Eşya kimliği de havuz kimliği de tire taşır: en uzun eşleşen eşya.
   const it = on && items.filter((i) => kalan === i.id || (on !== 'item:' && kalan.startsWith(`${i.id}-`))).sort((a, b) => b.id.length - a.id.length)[0];
-  if (!it) return undefined;
+  if (!it) {
+    // Evreli ailenin yükü aile anahtarlı: evrenin adı bilinmez, gücün adı yazılır.
+    const g = items.filter((i) => i.aile && kalan.startsWith(`${i.aile}-`)).flatMap((i) => gruplar(i).filter((x) => x.ilkeller.some((p) => p.tur === 'kaynak' && kalan === `${i.aile}-${p.id as string}`)))[0];
+    return g?.ad?.replace(/ \([^)]*\)$/, '');
+  }
   const gr = gruplar(it);
   const havuzlar = new Set([...gr.flatMap((g) => g.ilkeller).filter((p) => p.tur === 'kaynak').map((p) => p.id as string), ...(it.spells?.length ? ['item:'] : [])]);
   if (on === 'item:' || havuzlar.size < 2) return it.name;

@@ -52,9 +52,9 @@ describe('Alt sınıf yadigârları', () => {
   it('yalnız Wizard alt sınıflarının asası var (15)', () => {
     expect(KAYIT.filter((x) => x.k.asa).map((x) => x.c)).toEqual(Array(15).fill('wizard'));
   });
-  it('bölüm: ad, metin ve Serüven notu; kompakt görünümde asa yok; kaydı olmayan alt sınıfta boş', async () => {
+  it('bölüm: ad, metin ve "güç vermez" notu; kompakt görünümde asa yok; kaydı olmayan alt sınıfta boş', async () => {
     const tam = renderToStaticMarkup(<YadigarKarti classId="wizard" subclassId="evoker" />);
-    expect(tam).toContain('Yanık Parşömen'); expect(tam).toContain('Azap Asası'); expect(tam).toContain('etkisi Serüven');
+    expect(tam).toContain('Yanık Parşömen'); expect(tam).toContain('Azap Asası'); expect(tam).toContain('Güç vermez');
     expect(renderToStaticMarkup(<YadigarKarti classId="wizard" subclassId="evoker" kompakt />)).not.toContain('Azap Asası');
     expect(renderToStaticMarkup(<YadigarKarti classId="warlock" subclassId="paradoks" kompakt />)).toContain('Paradoks Değneği');
     expect(yadigarOf('wizard', undefined)).toBeNull();

@@ -4,7 +4,7 @@ import { armor, getClass, getProgression, getRace, items, weapons, type Weapon }
 import { kusanmaAdi, type SilahGirdisi } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahKimligi } from '../rules/silahKimlik';
-import { classKit } from '../rules/classFeatures';
+import { classKit, packTraining } from '../rules/classFeatures';
 import { findSubclass } from '../rules/subclasses';
 import { classesOf } from '../rules/mcHook';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
@@ -138,11 +138,13 @@ function martialArtsDie(sheet: CharacterSheet): { die: string; simpleMelee: bool
   return ma && unarmored ? ma : null;
 }
 
-/** Silah Monk silahıysa (basit yakın dövüş ya da Light martial yakın dövüş) Martial Arts zarı; değilse null. */
+/** Silah Monk silahıysa (basit yakın dövüş, Light martial yakın dövüş ya da alt sınıfın saydırdığı) Martial Arts zarı; değilse null. */
 function martialArtsFor(sheet: CharacterSheet, weapon: Weapon): string | null {
   const ma = martialArtsDie(sheet);
   if (!ma || weapon.ranged) return null;
-  const monk = (weapon.category === 'simple' && ma.simpleMelee) || (weapon.category === 'martial' && weapon.light && ma.martialLight);
+  const monk = (weapon.category === 'simple' && ma.simpleMelee) || (weapon.category === 'martial' && weapon.light && ma.martialLight)
+    // ALT-SINIF-ESYA (216, Keskinlik Disiplini): alt sınıfın Monk silahı saydırdığı silahlar.
+    || classesOf(sheet).some((e) => packTraining(e.classId, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true } : {}) }).monkSilahlari.includes(weapon.id));
   return monk ? ma.die : null;
 }
 

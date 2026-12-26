@@ -418,8 +418,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Tabanca kabzalı, yaylı ve halatlı zıpkın fırlatıcın bir özelliktir, envanter silahı değildir (ateşli silah değil). Zıpkını saplayıp halatla kendini çekerek tırmanırsın: yürüme hızına eşit tırmanma hızın vardır; duvar, sur ve uçurumda tırmanma kontrolü atmazsın.",
-      "en": "Your pistol-gripped, spring-loaded, line-fed harpoon launcher is a feature, not an inventory weapon (not a firearm). You climb by planting the harpoon and hauling yourself up: you have a climbing speed equal to your walking speed and make no climbing checks on walls, ramparts and cliffs."
+      "tr": "Tabanca kabzalı, yaylı ve halatlı zıpkın fırlatıcın bu özellikle tırmanma aracındır (ateşli silah değil); savaşta attığın zıpkın tabancası ayrı bir silahtır, Donanım'dan kuşanılır. Zıpkını saplayıp halatla kendini çekerek tırmanırsın: yürüme hızına eşit tırmanma hızın vardır; duvar, sur ve uçurumda tırmanma kontrolü atmazsın.",
+      "en": "Your pistol-gripped, spring-loaded, line-fed harpoon launcher is your climbing gear with this feature (not a firearm); the harpoon gun you fire in combat is a separate weapon, equipped from Equipment. You climb by planting the harpoon and hauling yourself up: you have a climbing speed equal to your walking speed and make no climbing checks on walls, ramparts and cliffs."
      }
     },
     {

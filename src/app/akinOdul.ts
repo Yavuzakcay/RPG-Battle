@@ -49,7 +49,7 @@ export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
   // Görev KUSANMA: büyülü silah, zırh ve kalkan kuşanılınca işlemeli (yetkinlik, eğitim, AC düşmemesi, boş el); yerinden çıkanın uyumu boşalır.
   const tur = kusanmaTuru(it);
   if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name], kusanili(sheet)) > maxAttuned(sheet)) return false;
-  if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
+  if (it.aile && sheet.itemNames.some((n) => { const x = items.find((i) => i.name === n); return !!x?.aile && x.katalog?.tur === it.katalog?.tur; })) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
   if (tur && !kusanmaUygun(sheet, it)) return false;
   if (!tur && itemKind(it) === 'zirh') {

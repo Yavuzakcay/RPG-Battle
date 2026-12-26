@@ -8,6 +8,7 @@ import type { BattleState } from '../battle';
 import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { getLang, t } from '../i18n';
 import { motorText } from './motorText';
+import { savasSilahAdi } from './esyaGorunumu';
 import { tepkiSonucu } from './tepkiSonucu';
 import hazirla from '../../data/hazirla.json';
 
@@ -21,7 +22,8 @@ function readyTriggerLabel(tr: string): string {
 export function reactionAskText(req: ReactionRequest, state: BattleState): { title: string; line: string } {
   const R = t().reactions;
   const n = (id?: string) => (id ? state.combatants[id]?.name ?? id : '');
-  const i = req.info ?? {};
+  // ALT-SINIF-ESYA: saldıranın silahı yadigârıysa kendi adıyla.
+  const i = { ...req.info, ...(req.info?.label ? { label: savasSilahAdi(state.combatants[req.sourceId ?? ''], req.info.label) } : {}) };
   const T = R.trigger as unknown as Record<string, (...a: Array<string | number>) => string>;
   const line = req.trigger === 'hit' ? T.hit?.(n(req.sourceId), i.label ?? '', i.total ?? 0, i.ac ?? 0, i.damage ?? 0)
     : req.trigger === 'targeted' ? T.targeted?.(n(req.sourceId), i.label ?? '')

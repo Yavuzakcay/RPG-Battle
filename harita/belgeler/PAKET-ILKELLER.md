@@ -1414,7 +1414,9 @@ Alt sınıfın verdiği zırh/kalkan ve silah eğitimi (oluşturucu ve savaş: A
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
 | `zirhlar` | seçenek listesi: `hafif`, `orta`, `agir`, `kalkan` | hayır | — | Zırh eğitimi. |
-| `silahlar` | seçenek listesi: `basit`, `harp` | hayır | — | Silah yetkinliği (harp: bütün harp silahları). |
+| `silahlar` | seçenek listesi: `basit`, `harp`, `cevikHarp` | hayır | — | Silah yetkinliği (harp: bütün harp silahları; cevikHarp, 216+: Finesse özellikli yakın dövüş harp silahları). |
+| `silahKimlikleri` | nesne/liste (açıklamadaki biçim) | hayır | — | ALT-SINIF-ESYA (216+ savaşta): adıyla yetkin olunan silahlar (`data/weapons.json` kimlikleri; o tabandan büyülü silahlar da): `["longsword"]`. |
+| `monkSilahi` | true/false | hayır | `false` | ALT-SINIF-ESYA (216+ savaşta): `silahKimlikleri` Monk silahı da sayılır (Martial Arts: DEX ve zarı). |
 | `yakinSilah` | seçenek: `cha` | hayır | — | KUCUK-MOTOR 3: yakın dövüş silahıyla (fırlatma ve yan el dahil) saldırı ve hasarda bu yetenek, yüksekse (karakter kâğıdı ve savaş). |
 | `kontrolEki` | nesne/liste (açıklamadaki biçim) | hayır | — | KUCUK-MOTOR 2: bir yeteneğin bütün beceri kontrollerine başka bir yetenek değiştiricisi (en az 0) eklenir: `{ "yetenek": "cha", "ek": "wis" }` (karakter kâğıdı ve savaş). |
 

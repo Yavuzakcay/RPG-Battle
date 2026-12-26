@@ -19,25 +19,26 @@ import { BuyuluListe } from './builder/Buyulu';
 const esya = (id: string) => items.find((x) => x.id === id)!;
 const kayit = (patch: Partial<CharacterSheet>): SavedCharacter => { const c = newCharacter('kul'); return { ...c, sheet: { ...c.sheet, raceId: 'human', lineageId: undefined, level: 5, itemNames: [], weapons: [], shield: false, ...patch } }; };
 const PAKT = { classId: 'warlock', invocations: ['pact-of-the-blade'] };
-const aileler = [...new Set(items.filter((i) => i.aile).map((i) => i.aile!))];
+const aileler = [...new Set(items.filter((i) => i.aile && i.uyumSinif).map((i) => i.aile!))];
 const liste = (s: CharacterSheet, ilkArama: string, yalnizYetkin: boolean, tur: 'silah' | 'zirh' = 'silah') => renderToStaticMarkup(<BuyuluListe ilkArama={ilkArama} sheet={s} tur={tur} yalnizYetkin={yalnizYetkin}
   engel={(it) => { const e = takmaEngeli(s, it); return e ? takmaMetni(e) : null; }} onSec={() => {}} />);
 const kartlar = (h: string) => [...h.matchAll(/<button[^>]*class="pick-card buyulu[^>]*data-esya="([^"]+)"[^>]*>/g)].map((m) => ({ id: m[1]!, kapali: m[0].includes('disabled'), soluk: m[0].includes('soluk') }));
 afterEach(() => setLang('tr'));
 
 describe('tek kapı', () => {
-  it('12 sınıf × 12 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
-    expect(aileler).toHaveLength(12); expect(classes).toHaveLength(12);
+  it('12 sınıf × 26 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
+    expect(aileler).toHaveLength(26); expect(classes).toHaveLength(12);
     const acik: string[] = [];
     for (const k of classes) for (const a of aileler) {
       const evreler = items.filter((i) => i.aile === a);
       const s = kayit(k.id === 'warlock' ? PAKT : { classId: k.id }).sheet;
       const sonuc = new Set(evreler.map((it) => !takmaEngeli(s, it)));
       expect(sonuc.size, `${k.id}/${a}`).toBe(1);
-      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id));
+      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id) && !evreler[0]!.uyumAltSinif?.[k.id]);
       if ([...sonuc][0]) acik.push(`${k.id}/${a}`);
     }
-    expect(acik).toHaveLength(12);
+    // ALT-SINIF-ESYA: 14 aile daha, kimi birkaç sınıfa açık; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na.
+    expect(acik).toHaveLength(34);
     expect(takmaEngeli(kayit({ classId: 'warlock' }).sheet, esya('pact-blade-l1'))).toEqual({ neden: 'pakt' });
     expect(takmaEngeli(kayit({ classId: 'bard' }).sheet, esya('pact-blade-l1'))).toMatchObject({ neden: 'sinif', siniflar: ['Warlock'] });
   });

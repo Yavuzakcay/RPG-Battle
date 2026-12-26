@@ -1,0 +1,66 @@
+{
+ "format": "rpg-battle-icerik",
+ "version": 1,
+ "id": "m214-ilkeller",
+ "name": {
+  "tr": "HEX-TAKIM ilkelleri (kurgusal)",
+  "en": "HEX-TAKIM primitives (fictional)"
+ },
+ "author": "Test",
+ "subclasses": [
+  {
+   "id": "esya-sinayici-214",
+   "class": "ranger",
+   "name": {
+    "tr": "Eşya Sınayıcı 214",
+    "en": "Item Tester 214"
+   },
+   "role": {
+    "tr": "Kurgusal sınayıcı (test)",
+    "en": "Fictional tester (test)"
+   },
+   "features": [
+    {
+     "id": "esya-isi",
+     "level": 3,
+     "name": {
+      "tr": "Eşya İşi",
+      "en": "Item Work"
+     },
+     "description": {
+      "tr": "Kurgusal test özelliği.",
+      "en": "Fictional test feature."
+     },
+     "status": "calisir",
+     "ilkeller": [
+      {
+       "tur": "silahFormu",
+       "tetik": "bonus",
+       "form": "zincir"
+      },
+      {
+       "tur": "kiskac",
+       "tetik": "eylem",
+       "hedef": "dusman",
+       "menzilFt": 15,
+       "save": {
+        "yetenek": "str",
+        "dc": 15
+       },
+       "digerYetenek": "dex",
+       "zar": "2d6",
+       "tasZar": "3d6",
+       "yuzey": {
+        "fire": "fire"
+       },
+       "kaynak": {
+        "id": "rage",
+        "maliyet": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

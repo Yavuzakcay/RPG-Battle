@@ -16,7 +16,7 @@ function esyaKullanimi(boss: BattleState['combatants'][string], e: BattleEvent):
   const x = e as Record<string, unknown>; const out: string[] = [];
   const ad = (id: string) => items.find((i) => i.id === id)?.name ?? id;
   if (e.type === 'feature_used' && e.actorId === boss.id && isItemResource(e.feature)) {
-    const id = e.feature.startsWith('item:') ? e.feature.slice(5) : items.filter((i) => e.feature.startsWith(`pk-esya-${i.id}-`)).sort((a, b) => b.id.length - a.id.length)[0]?.id ?? e.feature;
+    const id = e.feature.startsWith('item:') ? e.feature.slice(5) : items.filter((i) => e.feature.startsWith(`pk-esya-${i.aile ?? i.id}-`)).sort((a, b) => b.id.length - a.id.length)[0]?.id ?? e.feature;
     out.push(`${ad(id)}: yük`);
   }
   if (e.type === 'effect_added' && e.effect.id.startsWith('pk:esya:') && e.effect.sourceId === boss.id) out.push(`${ad(e.effect.id.slice(8).split(/[/#]/)[0]!)}: ${e.effect.name}`);

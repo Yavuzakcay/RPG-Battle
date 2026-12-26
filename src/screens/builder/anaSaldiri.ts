@@ -8,6 +8,7 @@ import { kartSecenekleri } from '../../battle/weapons';
 import type { Combatant } from '../../battle/types';
 import { spells } from '../../data';
 import { t } from '../../i18n';
+import { savasSilahAdi } from '../../ui/esyaGorunumu';
 import { classKit } from '../../rules/classFeatures';
 import { averageDamage } from '../../rules/crEstimate';
 import { formatDice, parseDice } from '../../rules/dice';
@@ -51,6 +52,6 @@ export function mainAttack(sheet: CharacterSheet): string {
   const best = options.reduce((x, y) => (averageDamage(y.damage) > averageDamage(x.damage) ? y : x));
   if (cantrip && cantrip.beklenen > averageDamage(best.damage) * vurus) return cantrip.metin;
   const offHand = cb?.offHandOption;
-  return b.sumAttack(best.twoHands ? `${best.label} ${b.twoHanded}` : best.label, mod(best.attackBonus), `${best.damage} ${tur(best.damageType)}`.trim())
-    + (offHand ? ` ${b.sumOffHand(offHand.label.replace(/ \(.*\)$/, ''), offHand.damage)}` : '');
+  return b.sumAttack(best.twoHands ? `${savasSilahAdi(cb!, best.label)} ${b.twoHanded}` : savasSilahAdi(cb!, best.label), mod(best.attackBonus), `${best.damage} ${tur(best.damageType)}`.trim())
+    + (offHand ? ` ${b.sumOffHand(savasSilahAdi(cb!, offHand.label.replace(/ \(.*\)$/, '')), offHand.damage)}` : '');
 }

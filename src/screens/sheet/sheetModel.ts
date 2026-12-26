@@ -17,7 +17,10 @@ import { lineageName, lineageOf } from '../../rules/lineage';
 import { carryLoad, type CarryRule } from '../../rules/carry';
 import { combatantFromSheet } from '../../battle/create';
 import { kartSecenekleri } from '../../battle/weapons';
+import { acikAltSiniflar, esyaSahibi } from '../../rules/altSinifEsya';
 import { kusanilanlar } from '../../rules/kusanma';
+import { gorunenKusam, silahAdi } from '../../ui/esyaGorunumu';
+import { yadigarMetni, yadigarOf } from '../../ui/yadigar';
 import { kaliciOzellik } from '../../battle/boyutSurum';
 import { featureSummary } from '../../ui/descriptions';
 import { hasarAdi } from '../../ui/equipmentText';
@@ -39,10 +42,10 @@ export interface SheetModel {
   proficiency: number; ac: number; maxHp: number; speed: number; initiative: number; passivePerception: number;
   saves: Array<{ ability: Ability; bonus: number; proficient: boolean }>;
   skills: Array<{ skill: Skill; name: string; bonus: number; proficient: boolean; expertise: boolean }>;
-  attacks: Array<{ name: string; attack: number; damage: string; type: string; /** Tür adı (kendi adı olan eşyada), erişim ve menzil. */ menzil: string }>;
+  attacks: Array<{ /** Görünen adı (yadigâr silahında kendi adı). */ name: string; attack: number; damage: string; type: string; /** Tür adı (kendi adı olan eşyada; yadigâr adıyla görünen silahta gerçek adı), erişim ve menzil. */ menzil: string }>;
   features: Array<{ name: string; level: number; text: string; from: 'class' | 'subclass' | 'species' }>;
   spells: null | { dc: number | null; attack: number | null; slots: number[]; groups: Array<{ level: number; list: Array<{ name: string; comps: string }> }> };
-  gear: { armor: string; shield: boolean; weapons: string[]; items: string[]; weight: number; capacity: number;
+  gear: { armor: string; /** Kalkanın adı (yoksa boş). */ shield: string; weapons: string[]; items: string[]; /** Alt sınıf eşyaları (adları). */ relics: string[]; weight: number; capacity: number;
     /** Zırh ve kalkan eğitimi (sınıf + alt sınıf; KUCUK-MOTOR 3). */ training: Array<'light' | 'medium' | 'heavy' | 'shield'> };
   alignment: string | null;
   /** Görev HEROIC-INSPIRATION-TAM: kayıtlı (ya da dinlenmiş) durumda Heroic Inspiration var mı. */
@@ -80,6 +83,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   const passive = 10 + skillBonus(d, 'perception');
   // Silah satırları: savaşçının saldırı seçenekleri (aynı hesap: yeterlilik, yetenek, büyülü bonus).
   let attacks: SheetModel['attacks'] = [];
+  const sahip = esyaSahibi(sheet), kusam = kusanilanlar(sheet);
   try {
     const cb = combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' });
     const liste = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised');
@@ -88,7 +92,8 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
       const it = items.find((x) => x.id === silahEsyasi(o.weaponId)), k = it && savastaki(it, weapons.find((w) => w.id === silahTabani(o.weaponId ?? ''))?.name ?? '');
       const ek = !o.range && k?.menzil && !liste.some((x) => x.weaponId === o.weaponId && x.range) ? k : null;
       const menzil = menzilMetni({ erisimFt: o.range ? [] : [o.reachFt ?? 5], menzil: o.range ?? ek?.menzil ?? null, doner: !!(o.returns || o.bumerang || ek?.doner) });
-      return { name: o.label, attack: o.attackBonus, damage: o.damage, type: hasarAdi(o.damageType ?? ''), menzil: [saldiriTurAdi(o.weaponId), menzil].filter(Boolean).join(' · ') };
+      const name = silahAdi(sahip, o.label), gercek = name === o.label ? saldiriTurAdi(o.weaponId) : o.label.replace(/ \(.*$/, '');
+      return { name, attack: o.attackBonus, damage: o.damage, type: hasarAdi(o.damageType ?? ''), menzil: [gercek, menzil].filter(Boolean).join(' · ') };
     });
   } catch { /* sınıf verisi yüklü değil: silah satırı yok */ }
   // Özellikler: sınıf/alt sınıf (ad İngilizce, açıklama Türkçe) + tür özellikleri.
@@ -130,7 +135,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
     proficiency: d.proficiency, ac: d.ac, maxHp: d.maxHp, speed: d.speed, initiative: d.initiative, passivePerception: passive,
     saves: ABILITIES.map((ab) => ({ ability: ab, bonus: d.saves[ab], proficient: d.saveProficiencies.includes(ab) })),
     skills, attacks, features, spells: spellsBlock,
-    gear: { ...kusanilanlar(sheet), weight: load.weight, capacity: load.capacity,
+    gear: { ...kusam, ...gorunenKusam(sahip, kusam), relics: acikAltSiniflar(sheet).flatMap((e) => { const k = yadigarOf(e.classId, e.subclassId); return k ? [k.subclassRelic, ...(k.ek ?? [])].map((o) => yadigarMetni(o).ad) : []; }), weight: load.weight, capacity: load.capacity,
       training: (['light', 'medium', 'heavy', 'shield'] as const).filter((x) => sheetArmorProficient(sheet, x)) },
     alignment: a, heroic: (() => { try { return hasHeroic(currentStatus(sheet, c.status)); } catch { return false; } })(), story: filledStory(c.hikaye).map(([field, text]) => ({ field, text })), missing,
   };

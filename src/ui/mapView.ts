@@ -18,8 +18,7 @@ import { concealed } from '../battle/hiddenObjects';
 import { zeminAdi } from './zeminAdi';
 import { nesneDurumMetni } from './mapObjectLook';
 import { bodyOf, isMultiHex } from '../battle/body';
-import { spells, weapons, type Spell } from '../data';
-import { silahEsyasi } from '../rules/silahKimlik';
+import { spells, type Spell } from '../data';
 import { execute, type BattleState, type Combatant, type Command } from '../battle';
 import { isTargetable } from '../battle/common';
 import { heightOf, highGroundOf, obstacleTopFt } from '../battle/cover';
@@ -40,6 +39,7 @@ import { GM_CONTEXT, contextFor } from './session';
 import { hexText } from './log';
 import { getLang, t } from '../i18n';
 import { motorText } from './motorText';
+import { savasciSahibi, savasSilahAdi, silahKimlikIkonu } from './esyaGorunumu';
 import { SURFACES, surfacesAt } from '../battle/surfaces';
 import { CONVEYOR_CHAR, conveyorFlow, flowAngle } from '../battle/conveyor';
 import { uzak166 } from '../battle/mesafe166';
@@ -152,9 +152,6 @@ export interface AttackChoice {
   ikon?: string;
 }
 
-/** Silah seçeneğinin ikon kimliği (`public/esya/kucuk`); silahsız vuruş, doğaçlama ve doğal silahta yok. */
-export const silahIkonu = (weaponId: string | undefined): string | undefined => (!weaponId ? undefined : silahEsyasi(weaponId) ?? (weapons.some((w) => w.id === weaponId) ? weaponId : undefined));
-
 /** Tek hedefli büyü mü (alan büyüleri haritada hedef altıgen ister). */
 export function isAreaSpell(spell: Spell): boolean {
   // Görev HEDEF-SOR: Prismatic Spray ve Reverse Gravity (`aimHex`; alanı `aimArea`).
@@ -208,12 +205,12 @@ export function attackChoices(state: BattleState, actorId: string, targetId: str
   };
   const hostile = sameSide ? 'ally' as const : undefined;
   actor.weaponOptions.forEach((o, i) => {
-    add(`w${i}`, motorText(o.label), optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile);
-    const ikon = silahIkonu(o.weaponId);
+    add(`w${i}`, savasSilahAdi(actor, motorText(o.label)), optionReach(o), { type: 'attack', actorId, targetId, option: o }, hostile);
+    const ikon = silahKimlikIkonu(savasciSahibi(actor), o.weaponId);
     if (ikon) out[out.length - 1]!.ikon = ikon;
   });
   // Görev TE99 (99+): kalkanla kullanılamayan iki elli silah kapalı, nedeniyle.
-  (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: motorText(o.label), command: null, detail: t().view.shieldTwoHanded }));
+  (actor.shieldBlocked ?? []).forEach((o, i) => out.push({ id: `wb${i}`, label: savasSilahAdi(actor, motorText(o.label)), command: null, detail: t().view.shieldTwoHanded }));
   // Görev HEX-TAKIM (214): zırhı giyilmeyen silah kapalı, nedeniyle.
   if (actor.kilitliSilah) out.push({ id: 'wk', label: actor.kilitliSilah.esya, command: null, detail: motorText(kilitNedeni(actor.kilitliSilah)) });
   actor.attacks.forEach((a, i) => {

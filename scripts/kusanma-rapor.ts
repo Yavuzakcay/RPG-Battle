@@ -83,7 +83,7 @@ function eskiUygun(s: Sheet, it: Item): boolean {
   const sheet = { ...s, kusanmaKapali: true as const };
   if (sheet.itemNames.includes(it.name) || !classLockMet(it, sheet) || takmaEngeli(sheet, it)) return false;
   if (it.attunement && attunementCount([...sheet.itemNames, it.name], sheet) > maxAttuned(sheet)) return false;
-  if (it.aile && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.aile)) return false;
+  if (it.aile && sheet.itemNames.some((n) => { const x = items.find((i) => i.name === n); return !!x?.aile && x.katalog?.tur === it.katalog?.tur; })) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
   if (bindableItem(it.name) && eligibleWeaponsOf(sheet, it.name).length === 0) return false;
   const kind = itemKind(it);

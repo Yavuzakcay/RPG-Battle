@@ -537,6 +537,582 @@
    "tr": "Hami Pakt Kılıcı",
    "en": "Patron's Pact Blade",
    "fiyat": 5000
+  },
+  {
+   "id": "knight-sword-l1",
+   "tr": "Milis Kılıcı",
+   "en": "Militia Longsword",
+   "fiyat": 10
+  },
+  {
+   "id": "knight-sword-l2",
+   "tr": "Çelik Uzun Kılıç",
+   "en": "Steel Longsword",
+   "fiyat": 400
+  },
+  {
+   "id": "knight-sword-l3",
+   "tr": "Nöbetçi Kılıcı",
+   "en": "Sentinel Longsword",
+   "fiyat": 450
+  },
+  {
+   "id": "knight-sword-l4",
+   "tr": "Sancak Beyi Kılıcı",
+   "en": "Bannerlord Longsword",
+   "fiyat": 500
+  },
+  {
+   "id": "knight-sword-l5",
+   "tr": "Aslan Yürek Kılıcı",
+   "en": "Lionheart Longsword",
+   "fiyat": 4000
+  },
+  {
+   "id": "knight-sword-l6",
+   "tr": "Savaş Ustası Kılıcı",
+   "en": "Warmaster's Longsword",
+   "fiyat": 5000
+  },
+  {
+   "id": "throwing-star-l1",
+   "tr": "Çömez Yıldızı",
+   "en": "Initiate's Throwing Star",
+   "fiyat": 10
+  },
+  {
+   "id": "throwing-star-l2",
+   "tr": "Çelik Yıldız",
+   "en": "Steel Throwing Star",
+   "fiyat": 400
+  },
+  {
+   "id": "throwing-star-l3",
+   "tr": "Alaca Karanlık Yıldızı",
+   "en": "Nightfall Throwing Star",
+   "fiyat": 450
+  },
+  {
+   "id": "throwing-star-l4",
+   "tr": "Gölge Yaprağı Yıldızı",
+   "en": "Shadowleaf Throwing Star",
+   "fiyat": 500
+  },
+  {
+   "id": "throwing-star-l5",
+   "tr": "Sessiz Ay Yıldızı",
+   "en": "Silent Moon Throwing Star",
+   "fiyat": 4000
+  },
+  {
+   "id": "throwing-star-l6",
+   "tr": "Büyük Usta Yıldızı",
+   "en": "Grandmaster's Throwing Star",
+   "fiyat": 5000
+  },
+  {
+   "id": "wrist-blade-l1",
+   "tr": "Yankesici Bilek Bıçağı",
+   "en": "Cutpurse's Wrist Blade",
+   "fiyat": 10
+  },
+  {
+   "id": "wrist-blade-l2",
+   "tr": "Çelik Bilek Bıçağı",
+   "en": "Steel Wrist Blade",
+   "fiyat": 400
+  },
+  {
+   "id": "wrist-blade-l3",
+   "tr": "Suskun Bilek Bıçağı",
+   "en": "Hushed Wrist Blade",
+   "fiyat": 450
+  },
+  {
+   "id": "wrist-blade-l4",
+   "tr": "Engerek Bilek Bıçağı",
+   "en": "Viper Wrist Blade",
+   "fiyat": 500
+  },
+  {
+   "id": "wrist-blade-l5",
+   "tr": "Gece Peçesi Bilek Bıçağı",
+   "en": "Nightveil Wrist Blade",
+   "fiyat": 4000
+  },
+  {
+   "id": "wrist-blade-l6",
+   "tr": "Suikastçı Bilek Bıçağı",
+   "en": "Assassin's Wrist Blade",
+   "fiyat": 5000
+  },
+  {
+   "id": "crystal-dagger-l1",
+   "tr": "Kristal Kırığı Hançer",
+   "en": "Crystal Shard Dagger",
+   "fiyat": 10
+  },
+  {
+   "id": "crystal-dagger-l2",
+   "tr": "Çelik Kabzalı Kristal Hançer",
+   "en": "Steel-Hilted Crystal Dagger",
+   "fiyat": 400
+  },
+  {
+   "id": "crystal-dagger-l3",
+   "tr": "Mırıldanan Kristal Hançer",
+   "en": "Murmuring Crystal Dagger",
+   "fiyat": 450
+  },
+  {
+   "id": "crystal-dagger-l4",
+   "tr": "Düşçü Kristal Hançeri",
+   "en": "Dreamer's Crystal Dagger",
+   "fiyat": 500
+  },
+  {
+   "id": "crystal-dagger-l5",
+   "tr": "Zihin Camı Hançer",
+   "en": "Mindglass Dagger",
+   "fiyat": 4000
+  },
+  {
+   "id": "crystal-dagger-l6",
+   "tr": "Ruh Prizması Hançer",
+   "en": "Soulprism Dagger",
+   "fiyat": 5000
+  },
+  {
+   "id": "duelist-rapier-l1",
+   "tr": "Eskrimci Meçi",
+   "en": "Fencer's Rapier",
+   "fiyat": 10
+  },
+  {
+   "id": "duelist-rapier-l2",
+   "tr": "Çelik Meç",
+   "en": "Steel Rapier",
+   "fiyat": 400
+  },
+  {
+   "id": "duelist-rapier-l3",
+   "tr": "Meydan Okuyan Meç",
+   "en": "Challenger's Rapier",
+   "fiyat": 450
+  },
+  {
+   "id": "duelist-rapier-l4",
+   "tr": "Çevik Adım Meçi",
+   "en": "Swiftstep Rapier",
+   "fiyat": 500
+  },
+  {
+   "id": "duelist-rapier-l5",
+   "tr": "Mehtap Meçi",
+   "en": "Moonlit Rapier",
+   "fiyat": 4000
+  },
+  {
+   "id": "duelist-rapier-l6",
+   "tr": "Düello Ustası Meçi",
+   "en": "Duelmaster's Rapier",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-axe-l1",
+   "tr": "Akıncı Baltası",
+   "en": "Raider's Battleaxe",
+   "fiyat": 10
+  },
+  {
+   "id": "war-axe-l2",
+   "tr": "Çelik Savaş Baltası",
+   "en": "Steel Battleaxe",
+   "fiyat": 400
+  },
+  {
+   "id": "war-axe-l3",
+   "tr": "Kurt Sürüsü Baltası",
+   "en": "Wolfpack Battleaxe",
+   "fiyat": 450
+  },
+  {
+   "id": "war-axe-l4",
+   "tr": "Savaş Şefi Baltası",
+   "en": "Warchief's Battleaxe",
+   "fiyat": 500
+  },
+  {
+   "id": "war-axe-l5",
+   "tr": "Kanlı Ay Baltası",
+   "en": "Blood Moon Battleaxe",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-axe-l6",
+   "tr": "Demir Öfke Baltası",
+   "en": "Ironrage Battleaxe",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-bow-l1",
+   "tr": "Tuzakçı Yayı",
+   "en": "Trapper's Longbow",
+   "fiyat": 10
+  },
+  {
+   "id": "war-bow-l2",
+   "tr": "Çelik Kuşaklı Yay",
+   "en": "Steelbound Longbow",
+   "fiyat": 400
+  },
+  {
+   "id": "war-bow-l3",
+   "tr": "Doğancı Yayı",
+   "en": "Falconer's Longbow",
+   "fiyat": 450
+  },
+  {
+   "id": "war-bow-l4",
+   "tr": "Rüzgâr Ezgisi Yayı",
+   "en": "Windsong Longbow",
+   "fiyat": 500
+  },
+  {
+   "id": "war-bow-l5",
+   "tr": "Ay Kirişi Yayı",
+   "en": "Moonstring Longbow",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-bow-l6",
+   "tr": "Gök Delen Yayı",
+   "en": "Skypiercer Longbow",
+   "fiyat": 5000
+  },
+  {
+   "id": "war-yataghan-l1",
+   "tr": "Acemi Yatağanı",
+   "en": "Recruit's Yataghan",
+   "fiyat": 10
+  },
+  {
+   "id": "war-yataghan-l2",
+   "tr": "Çelik Yatağan",
+   "en": "Steel Yataghan",
+   "fiyat": 400
+  },
+  {
+   "id": "war-yataghan-l3",
+   "tr": "Öncü Yatağanı",
+   "en": "Vanguard Yataghan",
+   "fiyat": 450
+  },
+  {
+   "id": "war-yataghan-l4",
+   "tr": "Tuğlu Yatağan",
+   "en": "Horsetail Yataghan",
+   "fiyat": 500
+  },
+  {
+   "id": "war-yataghan-l5",
+   "tr": "Hilal Yatağanı",
+   "en": "Crescent Yataghan",
+   "fiyat": 4000
+  },
+  {
+   "id": "war-yataghan-l6",
+   "tr": "Fatih Yatağanı",
+   "en": "Conqueror's Yataghan",
+   "fiyat": 5000
+  },
+  {
+   "id": "siege-hammer-l1",
+   "tr": "Taşçı Çekici",
+   "en": "Mason's Warhammer",
+   "fiyat": 10
+  },
+  {
+   "id": "siege-hammer-l2",
+   "tr": "Çelik Savaş Çekici",
+   "en": "Steel Warhammer",
+   "fiyat": 400
+  },
+  {
+   "id": "siege-hammer-l3",
+   "tr": "Taş Kıran Çekici",
+   "en": "Stonebreaker Warhammer",
+   "fiyat": 450
+  },
+  {
+   "id": "siege-hammer-l4",
+   "tr": "Sur Döven Çekici",
+   "en": "Rampart Warhammer",
+   "fiyat": 500
+  },
+  {
+   "id": "siege-hammer-l5",
+   "tr": "Gök Gürültüsü Çekici",
+   "en": "Thunderhead Warhammer",
+   "fiyat": 4000
+  },
+  {
+   "id": "siege-hammer-l6",
+   "tr": "Dağ Yüreği Çekici",
+   "en": "Mountainheart Warhammer",
+   "fiyat": 5000
+  },
+  {
+   "id": "headsman-axe-l1",
+   "tr": "Çırak Cellat Baltası",
+   "en": "Novice Headsman's Axe",
+   "fiyat": 10
+  },
+  {
+   "id": "headsman-axe-l2",
+   "tr": "Çelik Cellat Baltası",
+   "en": "Steel Headsman's Axe",
+   "fiyat": 400
+  },
+  {
+   "id": "headsman-axe-l3",
+   "tr": "Kukuletalı Cellat Baltası",
+   "en": "Hooded Headsman's Axe",
+   "fiyat": 450
+  },
+  {
+   "id": "headsman-axe-l4",
+   "tr": "Darağacı Baltası",
+   "en": "Gallows Axe",
+   "fiyat": 500
+  },
+  {
+   "id": "headsman-axe-l5",
+   "tr": "Gün Batımı Baltası",
+   "en": "Duskfall Axe",
+   "fiyat": 4000
+  },
+  {
+   "id": "headsman-axe-l6",
+   "tr": "Hüküm Baltası",
+   "en": "Verdict Axe",
+   "fiyat": 5000
+  },
+  {
+   "id": "harpoon-gun-l1",
+   "tr": "Dalgıç Zıpkın Tabancası",
+   "en": "Diver's Harpoon Gun",
+   "fiyat": 10
+  },
+  {
+   "id": "harpoon-gun-l2",
+   "tr": "Çelik Zıpkın Tabancası",
+   "en": "Steel Harpoon Gun",
+   "fiyat": 400
+  },
+  {
+   "id": "harpoon-gun-l3",
+   "tr": "Resif Avcısı Zıpkın Tabancası",
+   "en": "Reefhunter Harpoon Gun",
+   "fiyat": 450
+  },
+  {
+   "id": "harpoon-gun-l4",
+   "tr": "Gelgit Makaralı Zıpkın Tabancası",
+   "en": "Tidewinch Harpoon Gun",
+   "fiyat": 500
+  },
+  {
+   "id": "harpoon-gun-l5",
+   "tr": "Fırtına Halatlı Zıpkın Tabancası",
+   "en": "Stormline Harpoon Gun",
+   "fiyat": 4000
+  },
+  {
+   "id": "harpoon-gun-l6",
+   "tr": "Derin Su Bekçisi Zıpkın Tabancası",
+   "en": "Deepwarden Harpoon Gun",
+   "fiyat": 5000
+  },
+  {
+   "id": "wayfarer-staff-l1",
+   "tr": "Yolcu Değneği",
+   "en": "Traveler's Staff",
+   "fiyat": 10
+  },
+  {
+   "id": "wayfarer-staff-l2",
+   "tr": "Demir Uçlu Değnek",
+   "en": "Ironshod Staff",
+   "fiyat": 400
+  },
+  {
+   "id": "wayfarer-staff-l3",
+   "tr": "Dağ Yolu Değneği",
+   "en": "Mountain Path Staff",
+   "fiyat": 450
+  },
+  {
+   "id": "wayfarer-staff-l4",
+   "tr": "Akan Irmak Değneği",
+   "en": "Flowing River Staff",
+   "fiyat": 500
+  },
+  {
+   "id": "wayfarer-staff-l5",
+   "tr": "Dingin Zihin Değneği",
+   "en": "Still Mind Staff",
+   "fiyat": 4000
+  },
+  {
+   "id": "wayfarer-staff-l6",
+   "tr": "Bin Adım Değneği",
+   "en": "Thousand Steps Staff",
+   "fiyat": 5000
+  },
+  {
+   "id": "flying-sword-l1",
+   "tr": "Talebe Uçan Kılıcı",
+   "en": "Pupil's Flying Sword",
+   "fiyat": 10
+  },
+  {
+   "id": "flying-sword-l2",
+   "tr": "Çelik Uçan Kılıç",
+   "en": "Steel Flying Sword",
+   "fiyat": 400
+  },
+  {
+   "id": "flying-sword-l3",
+   "tr": "Çınlayan Uçan Kılıç",
+   "en": "Ringing Flying Sword",
+   "fiyat": 450
+  },
+  {
+   "id": "flying-sword-l4",
+   "tr": "Rüzgâr Ezgisi Uçan Kılıcı",
+   "en": "Windsong Flying Sword",
+   "fiyat": 500
+  },
+  {
+   "id": "flying-sword-l5",
+   "tr": "Ayaz Notası Uçan Kılıcı",
+   "en": "Frostnote Flying Sword",
+   "fiyat": 4000
+  },
+  {
+   "id": "flying-sword-l6",
+   "tr": "Üstat Uçan Kılıcı",
+   "en": "Maestro's Flying Sword",
+   "fiyat": 5000
+  },
+  {
+   "id": "katana-l1",
+   "tr": "Çırak Katanası",
+   "en": "Disciple's Katana",
+   "fiyat": 10
+  },
+  {
+   "id": "katana-l2",
+   "tr": "Çelik Katana",
+   "en": "Steel Katana",
+   "fiyat": 400
+  },
+  {
+   "id": "katana-l3",
+   "tr": "Sabah Çiyi Katanası",
+   "en": "Morning Dew Katana",
+   "fiyat": 450
+  },
+  {
+   "id": "katana-l4",
+   "tr": "Düşen Çiçek Katanası",
+   "en": "Falling Blossom Katana",
+   "fiyat": 500
+  },
+  {
+   "id": "katana-l5",
+   "tr": "Dağ Sisi Katanası",
+   "en": "Mountain Mist Katana",
+   "fiyat": 4000
+  },
+  {
+   "id": "katana-l6",
+   "tr": "Kılıç Üstadı Katanası",
+   "en": "Swordmaster's Katana",
+   "fiyat": 5000
+  },
+  {
+   "id": "knight-shield-l1",
+   "tr": "Milis Kalkanı",
+   "en": "Militia Shield",
+   "fiyat": 10
+  },
+  {
+   "id": "knight-shield-l2",
+   "tr": "Çelik Kalkan",
+   "en": "Steel Shield",
+   "fiyat": 400
+  },
+  {
+   "id": "knight-shield-l3",
+   "tr": "Nöbetçi Kalkanı",
+   "en": "Vigilant Shield",
+   "fiyat": 450
+  },
+  {
+   "id": "knight-shield-l4",
+   "tr": "Sancak Beyi Kalkanı",
+   "en": "Bannerlord Shield",
+   "fiyat": 500
+  },
+  {
+   "id": "knight-shield-l5",
+   "tr": "Aslan Yürek Kalkanı",
+   "en": "Lionheart Shield",
+   "fiyat": 4000
+  },
+  {
+   "id": "knight-shield-l6",
+   "tr": "Savaş Ustası Kalkanı",
+   "en": "Warmaster's Shield",
+   "fiyat": 5000
+  },
+  {
+   "id": "folding-buckler-l1",
+   "tr": "Tamirci Katlanır Kalkanı",
+   "en": "Tinker's Folding Buckler",
+   "fiyat": 10
+  },
+  {
+   "id": "folding-buckler-l2",
+   "tr": "Çelik Katlanır Kalkan",
+   "en": "Steel Folding Buckler",
+   "fiyat": 400
+  },
+  {
+   "id": "folding-buckler-l3",
+   "tr": "Yaylı Katlanır Kalkan",
+   "en": "Spring-Latched Folding Buckler",
+   "fiyat": 450
+  },
+  {
+   "id": "folding-buckler-l4",
+   "tr": "Dişlili Katlanır Kalkan",
+   "en": "Gearwork Folding Buckler",
+   "fiyat": 500
+  },
+  {
+   "id": "folding-buckler-l5",
+   "tr": "Yelpaze Yapraklı Katlanır Kalkan",
+   "en": "Fanleaf Folding Buckler",
+   "fiyat": 4000
+  },
+  {
+   "id": "folding-buckler-l6",
+   "tr": "Ejder Pullu Katlanır Kalkan",
+   "en": "Dragonscale Folding Buckler",
+   "fiyat": 5000
   }
  ],
  "satisOrani": 0.5,

@@ -7,6 +7,8 @@ import type { MenuItem } from './actionMenu';
 import { esyaOf, kalanVurus, ogeOzeti, saldiriSatirlari } from './menuOge';
 import { buyuSatiri, ilkCumle, sekmeMetni, slotsuzMetni } from './menuOzetMetin';
 import { describeTr } from './trDesc';
+import { EsyaIkonu } from './EsyaIkonu';
+import { savasciSahibi, silahKimlikIkonu } from './esyaGorunumu';
 import type { KartIstegi } from './bilgi/kart';
 
 type Slot = Partial<Extract<Command, { type: 'cast_spell' }>>;
@@ -59,7 +61,7 @@ export function HedefOncesi(p: { state: BattleState; actor: Combatant; buyu?: Sp
   return (
     <div className="hedef-oncesi" data-testid="silah-ozeti">
       {n > 0 && <p className="vurus">{M.vurus(n)}</p>}
-      {satirlar.slice(0, p.enCok).map((x, i) => <Kap key={i} ad={x.ad} onAc={() => p.onAc({ tur: 'silah', sira: i })}><p><b>{x.ad}</b> <span>{x.ozet}</span></p></Kap>)}
+      {satirlar.slice(0, p.enCok).map((x, i) => <Kap key={i} ad={x.ad} onAc={() => p.onAc({ tur: 'silah', sira: i })}><p>{((id) => id && <EsyaIkonu id={id} size={18} />)(silahKimlikIkonu(savasciSahibi(p.actor), x.silah?.weaponId))} <b>{x.ad}</b> <span>{x.ozet}</span></p></Kap>)}
       {fazla > 0 && <button type="button" className="daha-silah" onClick={p.onDaha}>{M.dahaSilah(fazla)}</button>}
     </div>
   );

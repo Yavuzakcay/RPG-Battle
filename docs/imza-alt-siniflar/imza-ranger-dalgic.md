@@ -13,7 +13,7 @@ DC: 8 + yeterlilik + WIS.
 - **S3 · Derin Nefes / Deep Breath:** yüzme hızı = yürüme hızı (etki `swim`: derin su sınırı `deepWaterLimit` durdurmaz, dalma
   maliyeti tek kat), su soluma (`waterBreathing`: nefes sayacı yok), batıkken/derin sudayken silah saldırısında su altı
   dezavantajı yok (`suAltiSaldiri`; normal menzil ötesi otomatik ıska kalır), derin suda zorlu arazi yok.
-- **S3 · Zıpkın Tabancası / Harpoon Gun:** bir özellik (envanter silahı değil, ateşli silah değil). Tırmanma hızı = yürüme hızı
+- **S3 · Zıpkın Tabancası / Harpoon Gun:** tırmanma aracı (ateşli silah değil); savaşta atılan zıpkın tabancası ayrı silahtır (`harpoon-gun` ailesi, Donanım'dan kuşanılır). Tırmanma hızı = yürüme hızı
   (etki `climb`): duvar, sur ve uçurumda tırmanma kontrolü yok; tırmanma hızının mevcut kuralları geçerli.
 - **S3 · Zıpkın / Harpoon:** turda bir kez silah isabetinde +1d6 delici ve hedef zıpkınlı: Dalgıç'ın sonraki turunun sonuna dek
   ondan 30 ft'ten fazla uzaklaşamaz (tasma `leash`, `endAfterSourceTurn`). Aynı anda tek zıpkınlı hedef (yenisi eskisini bitirir).

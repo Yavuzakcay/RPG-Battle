@@ -1,6 +1,6 @@
 /**
  * Görev HAZIR-24 uçtan uca (npm test dışında), telefon dikey 360×780, dokunmatik, derlenmiş sayfada (önce `npm run build`), TR ve EN:
- * Yeni karakter → ilk seçim → "Hazır karakter" (parça ancak o an iner) → 30 kart, jetonlar yüklü, yatay taşma yok → sınıf süzgeci, 1. seviye
+ * Yeni karakter → ilk seçim → "Hazır karakter" (parça ancak o an iner) → 32 kart, jetonlar yüklü, yatay taşma yok → sınıf süzgeci, 1. seviye
  * notu → kart → Kaydet; Düzenle → ad ve seviye değişir, "Hazır hâline dön" → kaydedilir; Zehirli Çiçek erkek yapılınca uyarı; geri tuşu;
  * Akın kurulumundan yeni karakter (önerilen seviye, koşuya dönüş).
  *
@@ -45,11 +45,11 @@ async function dene(lang) {
   await tasma('ilk seçim');
   await cek('1-ilk-secim');
   await hazir();
-  bekle(await kart().count() === 30 && parca.length === 1, `${await kart().count()} kart, ${parca.length} parça`);
+  bekle(await kart().count() === 32 && parca.length === 1, `${await kart().count()} kart, ${parca.length} parça`);
   await tasma('kartlar');
   await metinTam('kartlar');
   for (const k of await kart().all()) await k.scrollIntoViewIfNeeded();
-  await p.waitForFunction(() => [...document.querySelectorAll('[data-hazir] .avatar img')].filter((g) => g.complete && g.naturalWidth > 0).length === 30);
+  await p.waitForFunction(() => [...document.querySelectorAll('[data-hazir] .avatar img')].filter((g) => g.complete && g.naturalWidth > 0).length === 32);
   await p.evaluate(() => scrollTo(0, 0));
   await cek('2-kartlar');
   await cek('2-kartlar-tam', true);
@@ -126,7 +126,7 @@ async function dene(lang) {
   await dugme('Kaydet', 'Save').tap();
   await p.waitForSelector('[data-testid="akin-biyom-orman"][aria-checked="true"]');
   bekle(hatalar.length === 0, hatalar.join(' | '));
-  console.log(`· ${lang}: 30 kart, kayıt, düzenleme, cinsiyet uyarısı, Akın önerisi (${oneri}. seviye) tamam`);
+  console.log(`· ${lang}: 32 kart, kayıt, düzenleme, cinsiyet uyarısı, Akın önerisi (${oneri}. seviye) tamam`);
   await ctx.close();
 }
 

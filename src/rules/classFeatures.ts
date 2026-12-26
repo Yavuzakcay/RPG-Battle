@@ -6,7 +6,7 @@
  * Saf fonksiyonlar; veri `loadClassData()` ile yüklenmiş olmalı.
  */
 import featureIdTraits from '../../data/ozellik-isaret.json';
-import { classData, getProgression, type FeatureAlternative, type FeatureEffect, type FeatureMechanic, type FocusAction, type ReactionMechanic, type ResourceDef, type SubclassFeatureDef } from '../data';
+import { classData, getProgression, type FeatureAlternative, type FeatureEffect, type FeatureMechanic, type FocusAction, type ReactionMechanic, type ResourceDef, type SubclassFeatureDef, type Weapon } from '../data';
 import type { Ability } from './abilities';
 import { defaultSubclassId, findSubclass, subclassMechanic, visibleSubclasses } from './subclasses';
 
@@ -197,8 +197,9 @@ export interface ClassKit {
  * Kuyruk P11 (ek paket `yetkinlik` ilkeli): alt sınıfın verdiği zırh/kalkan ve silah eğitimi (oluşturucu ve savaş;
  * özelliğin etkin seviyesinden). Paketsiz alt sınıfta boş.
  */
-export function packTraining(classId: string, who?: { subclassId?: string; level?: number }): { armor: string[]; martialWeapons: boolean } {
-  const out = { armor: [] as string[], martialWeapons: false };
+export interface PaketEgitimi { armor: string[]; martialWeapons: boolean; /** Finesse özellikli yakın dövüş harp silahları. */ cevikHarp: boolean; /** Adıyla yetkin olunan silahlar (`data/weapons.json` kimlikleri). */ silahlar: string[]; /** Bunlardan Monk silahı sayılanlar. */ monkSilahlari: string[] }
+export function packTraining(classId: string, who?: { subclassId?: string; level?: number; silahEgitimiEski?: true }): PaketEgitimi {
+  const out: PaketEgitimi = { armor: [], martialWeapons: false, cevikHarp: false, silahlar: [], monkSilahlari: [] };
   const sub = who?.subclassId ? findSubclass(classId, who.subclassId) : undefined;
   if (!sub) return out;
   const p = getProgression(classId);
@@ -209,10 +210,19 @@ export function packTraining(classId: string, who?: { subclassId?: string; level
       const z = Array.isArray(q.zirhlar) ? q.zirhlar as string[] : [];
       out.armor.push(...z.map((x) => ({ hafif: 'light', orta: 'medium', agir: 'heavy', kalkan: 'shield' } as Record<string, string>)[x] ?? x));
       out.martialWeapons ||= Array.isArray(q.silahlar) && (q.silahlar as string[]).includes('harp');
+      // ALT-SINIF-ESYA (216): 215 ve altında kurulan savaşçıda yok.
+      if (who?.silahEgitimiEski) continue;
+      out.cevikHarp ||= Array.isArray(q.silahlar) && (q.silahlar as string[]).includes('cevikHarp');
+      const ad = Array.isArray(q.silahKimlikleri) ? q.silahKimlikleri as string[] : [];
+      out.silahlar.push(...ad);
+      if (q.monkSilahi === true) out.monkSilahlari.push(...ad);
     }
   }
   return out;
 }
+
+/** Paketin eğitimi bu silahı kapsıyor mu. */
+export const paketSilahi = (e: PaketEgitimi, w: Pick<Weapon, 'id' | 'category' | 'ranged' | 'finesse'>): boolean => e.martialWeapons || (e.cevikHarp && w.category === 'martial' && !w.ranged && !!w.finesse) || e.silahlar.includes(w.id);
 
 /** KUCUK-MOTOR 2 (paket `yetkinlik.kontrolEki`): alt sınıfın bir yeteneğin bütün beceri kontrollerine eklediği yetenek (Peri Cazibesi: CHA'ya WIS). */
 export function packCheckAdds(classId: string, who: { subclassId?: string; level: number }): Array<{ yetenek: string; ek: string }> {

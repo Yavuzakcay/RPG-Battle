@@ -77,6 +77,8 @@ export interface CharacterSheet {
   soyKapali?: true;
   /** Görev HARIS-ESYA: savaş sürümü < 180'de kurulan savaşçıda uyum sınırı 3 (yalnız motor yazar; kayda girmez). */
   uyumEski?: true;
+  /** Görev ALT-SINIF-ESYA: savaş sürümü < 216'da kurulan savaşçıda alt sınıfın yeni silah yetkinliği yok (yalnız motor yazar; kayda girmez). */
+  silahEgitimiEski?: true;
   /** Görev HEX-TAKIM: savaş sürümü < 214'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
   uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
@@ -284,11 +286,11 @@ export function effectItemNames(sheet: Parameters<typeof activeItemNames>[0] & P
  * (yalnız eşya listesi) denetlenmez. Çoklu sınıfta sınıflardan biri yeter. `uyumKosul: pact-of-the-blade` ayrıca Warlock'un
  * Pact of the Blade Invocation'ını ister.
  */
-export function classLockMet(it: Pick<Item, 'uyumSinif' | 'uyumKosul'> | undefined, sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): boolean {
+export function classLockMet(it: Pick<Item, 'uyumSinif' | 'uyumAltSinif' | 'uyumKosul'> | undefined, sheet: Partial<Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'invocations'>>): boolean {
   const lock = it?.uyumSinif;
   if (!lock?.length || !sheet.classId) return true;
   const cls = classesOf({ classId: sheet.classId, level: sheet.level ?? 1, subclassId: sheet.subclassId, classes: sheet.classes });
-  if (!cls.some((c) => lock.includes(c.classId))) return false;
+  if (!cls.some((c) => { const alt = it?.uyumAltSinif?.[c.classId]; return lock.includes(c.classId) && (!alt || (!!c.subclassId && alt.includes(c.subclassId))); })) return false;
   if (it?.uyumKosul === 'pact-of-the-blade') return (sheet.invocations ?? []).some((x) => x.split(':')[0] === 'pact-of-the-blade');
   return true;
 }
@@ -581,7 +583,10 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     if (ar.type !== 'heavy') acParts.push({ kind: 'dex', value: dexPart });
   }
   // Görev K9d: kalkanın AC'si yalnızca eğitimle (SRD 5.2.1 Armor Training: Shield).
-  if (sheet.shield && (mv ? mv.shieldTrained : armorProficient(cls.id, 'shield', sheet.featureChoices, sheet))) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
+  const kalkanEgitimi = !!sheet.shield && (mv ? mv.shieldTrained : armorProficient(cls.id, 'shield', sheet.featureChoices, sheet));
+  // Görev ALT-SINIF-ESYA: kalkan ailesinin büyülü eki de eğitim ister (kartındaki gibi; öbür büyülü kalkanlar eskisi gibi).
+  const kalkanEki = (n: string): number => { const it = findItem(n); return sheet.shield && (kalkanEgitimi || !it.aile) ? it.effects.shieldAcBonus ?? 0 : 0; };
+  if (kalkanEgitimi) acParts.push({ kind: 'shield', value: SHIELD.baseAc });
   const feats = featEffects(sheetFeats(sheet));
   // Defense (Fighting Style): zırh giyerken +1.
   if (feats.armoredAcBonus && ar.type !== 'none') acParts.push({ kind: 'feat', value: feats.armoredAcBonus, name: 'Defense' });
@@ -589,13 +594,13 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     const e = findItem(n).effects;
     // Kuyruk 19: Armor/Shield +N yalnızca zırh/kalkan varken.
     const v = (e.acBonus ?? 0) + (ar.type === 'none' && !sheet.shield ? (e.unarmoredAcBonus ?? 0) : 0)
-      + (ar.type !== 'none' ? (e.armorAcBonus ?? 0) : 0) + (sheet.shield ? (e.shieldAcBonus ?? 0) : 0);
+      + (ar.type !== 'none' ? (e.armorAcBonus ?? 0) : 0) + kalkanEki(n);
     if (v) acParts.push({ kind: 'item', value: v, name: n });
   }
   const ac = acParts.reduce((n, p) => n + p.value, 0);
   // KARAR101: kalkanın AC katkısı (kalkan parçası + eşyaların `shieldAcBonus`'u); kalkan tak/çıkar komutu bu kadar değiştirir.
   const shieldAc = !sheet.shield ? 0 : acParts.filter((p) => p.kind === 'shield').reduce((n, p) => n + p.value, 0)
-    + effectItemNames(sheet).reduce((n, x) => n + (findItem(x).effects.shieldAcBonus ?? 0), 0);
+    + effectItemNames(sheet).reduce((n, x) => n + kalkanEki(x), 0);
 
   // HP
   const hd = cls.hitDie;

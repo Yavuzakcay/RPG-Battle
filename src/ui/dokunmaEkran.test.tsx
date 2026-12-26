@@ -85,7 +85,9 @@ describe('savaş bitince ve küçükler', () => {
     const buyulu = { ...w, spellNames: [...new Set([...(w.spellNames ?? []), 'Fire Bolt'])], weapons: [{ name: 'Quarterstaff' }] };
     expect(mainAttack({ ...buyulu, level: 1 })).toMatch(/^Ana saldırı: Fire Bolt \+\d+ isabet, 1d10 /);
     expect(mainAttack({ ...buyulu, level: 5 })).toContain('2d10');
-    expect(mainAttack({ ...buyulu, spellNames: ['Light'] })).toContain('Quarterstaff');
+    // ALT-SINIF-ESYA: taşınan Quarterstaff alt sınıfın kendi asasının adıyla yazılır.
+    expect(mainAttack({ ...buyulu, spellNames: ['Light'] })).toContain('Azap Asası');
+    expect(mainAttack({ ...buyulu, subclassId: undefined, spellNames: ['Light'] })).toContain('Quarterstaff');
     expect(mainAttack({ ...buyulu, spellNames: ['Sacred Flame'], weapons: [] })).toMatch(/Sacred Flame, DEX DC \d+/);
     const f = demoCharacters().find((c) => ['fighter', 'barbarian', 'paladin', 'ranger', 'rogue', 'monk'].includes(c.sheet.classId))!.sheet;
     expect(mainAttack(f)).not.toMatch(/DC/);

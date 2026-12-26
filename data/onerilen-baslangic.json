@@ -7,6 +7,21 @@
       "silahlar": [
         "Greataxe",
         "Handaxe"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "varis-yolu"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": true,
+          "silahlar": [
+            "Battleaxe",
+            "Handaxe"
+          ]
+        }
       ]
     },
     "bard": {
@@ -26,8 +41,21 @@
           "zirh": "Chain Shirt",
           "kalkan": true,
           "silahlar": [
-            "Rapier",
+            "Longsword",
             "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "akrobat-koleji"
+            ]
+          },
+          "zirh": "Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Dagger",
+            "Shortbow"
           ]
         }
       ]
@@ -39,6 +67,56 @@
         "Mace"
       ],
       "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "savas-alani"
+            ]
+          },
+          "zirh": "Chain Mail",
+          "kalkan": true,
+          "silahlar": [
+            "Mace",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "savas-alani"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Mace",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "demirci-alani"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Warhammer"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "demirci-alani"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": true,
+          "silahlar": [
+            "Light hammer"
+          ]
+        },
         {
           "kosul": {
             "yetenek": "str"
@@ -68,6 +146,107 @@
         "Javelin"
       ],
       "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "sancaktar",
+              "hissi-kablel"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Halberd",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "pehlivan",
+              "samuray"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Longsword",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "samuray"
+            ],
+            "yetenek": "dex"
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ninja"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Dart",
+            "Shortsword",
+            "Scimitar"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ninja"
+            ]
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Dart",
+            "Shortsword",
+            "Scimitar"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "hokkabaz"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Longsword",
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "hokkabaz"
+            ],
+            "yetenek": "dex"
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Rapier",
+            "Dagger"
+          ]
+        },
         {
           "kosul": {
             "altSinif": [
@@ -114,6 +293,49 @@
       "silahlar": [
         "Spear",
         "Dagger"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "keskinlik-disiplini"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": false,
+          "silahlar": [
+            "Longsword",
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "keskinlik-disiplini"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": false,
+          "silahlar": [
+            "Scimitar",
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ayyaslik-disiplini",
+              "isik-disiplini",
+              "imza_bilge"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": false,
+          "silahlar": [
+            "Quarterstaff",
+            "Dagger"
+          ]
+        }
       ]
     },
     "paladin": {
@@ -124,6 +346,35 @@
         "Javelin"
       ],
       "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "imza_hizir"
+            ]
+          },
+          "zirh": "Chain Mail",
+          "kalkan": true,
+          "silahlar": [
+            "Quarterstaff",
+            "Javelin"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "asi-yemin-bozan",
+              "intikam-yemini",
+              "kefaret-yemini"
+            ],
+            "yetenek": "str"
+          },
+          "zirh": "Chain Mail",
+          "kalkan": false,
+          "silahlar": [
+            "Greatsword",
+            "Javelin"
+          ]
+        },
         {
           "kosul": {
             "yetenek": "dex"
@@ -147,6 +398,60 @@
       "setler": [
         {
           "kosul": {
+            "altSinif": [
+              "imza_dalgic"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Longbow",
+            "Spear"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "hunter",
+              "izci"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Longbow",
+            "Shortsword"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "seyyah"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Scimitar",
+            "Longbow"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "ibliskiran",
+              "ejder-muhafizi"
+            ]
+          },
+          "zirh": "Chain Shirt",
+          "kalkan": false,
+          "silahlar": [
+            "Rapier",
+            "Longbow"
+          ]
+        },
+        {
+          "kosul": {
             "yetenek": "str"
           },
           "zirh": "Chain Shirt",
@@ -164,6 +469,37 @@
       "silahlar": [
         "Rapier",
         "Shortbow"
+      ],
+      "setler": [
+        {
+          "kosul": {
+            "altSinif": [
+              "suikastci",
+              "psisik-hancerler-kirpi",
+              "kamufle"
+            ]
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Dagger",
+            "Shortbow"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
+              "taktisyen"
+            ]
+          },
+          "zirh": "Studded Leather Armor",
+          "kalkan": false,
+          "silahlar": [
+            "Quarterstaff",
+            "Shortsword",
+            "Shortbow"
+          ]
+        }
       ]
     },
     "sorcerer": {
@@ -332,12 +668,24 @@
     ]
   },
   "invocationOnceligi": {
-    "_aciklama": "Görev ONERI-ROL: Eldritch Invocation öneri sırası (kimlikler). Ön koşulu (seviye, gereken Invocation, cantrip, pact silahı) tutmayan atlanır; gereken Invocation zincirle birlikte seçilir. altSinif: o alt sınıfın önceliği genelden önce. Yazılmayanlar SRD sırasıyla sona.",
+    "_aciklama": "Görev ONERI-ROL: Eldritch Invocation öneri sırası (kimlikler). Ön koşulu (seviye, gereken Invocation, cantrip, pact silahı) tutmayan atlanır; gereken Invocation zincirle birlikte seçilir. altSinif: o alt sınıfın önceliği genelden önce. Yazılmayanlar SRD sırasıyla sona. ALT-SINIF-ESYA: Pact of the Blade, Eldritch Blast'i güçlendirenlerin ardından; kendi asasını taşıyan paradoks, muhterem ve imza_astrolog'a önerilmez (`haric`: alt sınıf → önerilmeyenler).",
+    "haric": {
+      "paradoks": [
+        "pact-of-the-blade"
+      ],
+      "muhterem": [
+        "pact-of-the-blade"
+      ],
+      "imza_astrolog": [
+        "pact-of-the-blade"
+      ]
+    },
     "genel": [
       "agonizing-blast",
+      "repelling-blast",
+      "pact-of-the-blade",
       "pact-of-the-tome",
       "eldritch-mind",
-      "repelling-blast",
       "fiendish-vigor",
       "devils-sight",
       "gift-of-the-protectors",
@@ -367,7 +715,16 @@
     "human": "tenhausser"
   },
   "stil": {
-    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Gladyatör (kimlik `champion`) gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir.",
+    "_aciklama": "ARAYUZ-SADE-2: Fighting Style yuvalarının önerilen feat'leri sırayla (sınıf → feat kimlikleri; Fighting Style kategorisinde olmalı). Gladyatör (kimlik `champion`) gibi ikinci yuva alan alt sınıfta sıradaki alınmamış feat önerilir. ALT-SINIF-ESYA: önce asıl silahın tutuşu: `ikiElli`, `menzilli`, `tekElli`; sonra sınıfınki.",
+    "ikiElli": [
+      "great-weapon-fighting"
+    ],
+    "menzilli": [
+      "archery"
+    ],
+    "tekElli": [
+      "defense"
+    ],
     "fighter": [
       "defense",
       "archery"
@@ -383,19 +740,52 @@
   },
   "destansi": {
     "_aciklama": "UNUTULANLAR-1: 19. seviye Epic Boon yuvasının öneri sırası (sınıf → feat kimlikleri; sonra `genel`). Ön koşulu tutmayan ya da alınmış olan atlanır; +1 sınıfın ilk uygun yeteneğine.",
-    "genel": ["boon-of-fate", "boon-of-truesight"],
-    "barbarian": ["boon-of-irresistible-offense", "boon-of-combat-prowess"],
-    "bard": ["boon-of-spell-recall"],
-    "cleric": ["boon-of-spell-recall"],
-    "druid": ["boon-of-spell-recall"],
-    "fighter": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
-    "monk": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
-    "paladin": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
-    "ranger": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
-    "rogue": ["boon-of-combat-prowess", "boon-of-irresistible-offense"],
-    "sorcerer": ["boon-of-spell-recall"],
-    "warlock": ["boon-of-fate"],
-    "wizard": ["boon-of-spell-recall"]
+    "genel": [
+      "boon-of-fate",
+      "boon-of-truesight"
+    ],
+    "barbarian": [
+      "boon-of-irresistible-offense",
+      "boon-of-combat-prowess"
+    ],
+    "bard": [
+      "boon-of-spell-recall"
+    ],
+    "cleric": [
+      "boon-of-spell-recall"
+    ],
+    "druid": [
+      "boon-of-spell-recall"
+    ],
+    "fighter": [
+      "boon-of-combat-prowess",
+      "boon-of-irresistible-offense"
+    ],
+    "monk": [
+      "boon-of-combat-prowess",
+      "boon-of-irresistible-offense"
+    ],
+    "paladin": [
+      "boon-of-combat-prowess",
+      "boon-of-irresistible-offense"
+    ],
+    "ranger": [
+      "boon-of-combat-prowess",
+      "boon-of-irresistible-offense"
+    ],
+    "rogue": [
+      "boon-of-combat-prowess",
+      "boon-of-irresistible-offense"
+    ],
+    "sorcerer": [
+      "boon-of-spell-recall"
+    ],
+    "warlock": [
+      "boon-of-fate"
+    ],
+    "wizard": [
+      "boon-of-spell-recall"
+    ]
   },
   "turFeat": {
     "_aciklama": "ARAYUZ-SADE-2: türün ek köken feat'i (Human Versatile) için öneri sırası; geçmişin feat'iyle aynı olan atlanır. Seçim isteyen feat (Magic Initiate, Skilled) listede yok.",

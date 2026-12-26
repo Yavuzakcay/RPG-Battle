@@ -17,17 +17,20 @@ import aileler from '../../data/esya-aileleri.json';
 import bag from '../../data/esya-silah-bagi.json';
 import type { AttackOption, BattleState, Combatant } from './types';
 
-type Aile = { id: string; sinif: string; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
+type Aile = { id: string; sinif: string; siniflar?: Array<[string, string]>; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
 const AILELER = aileler.silah as unknown as Aile[];
+/** Sınıf başına ilk on iki aile; ALT-SINIF-ESYA alt sınıflar için on dört aile daha ekledi. */
+const EK = ['knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier', 'war-axe', 'war-bow', 'war-yataghan', 'siege-hammer', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff', 'flying-sword', 'katana'];
+const ILK = AILELER.filter((f) => !EK.includes(f.id));
 const nm = (id: string) => (items.find((i) => i.id === id) as { name: string }).name;
-const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow' };
+const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow', Push: 'push' };
 
-describe('SILAH-AILELERI 3b: 12 aile × 7 evre', () => {
+describe('SILAH-AILELERI 3b: 26 aile × 7 evre', () => {
   it('kullanıcının sınıf eşlemesi; 4 yakın, 4 menzilli, 4 hibrit; menzilli olanlar Asa, Göz Madalyonu, Yelpaze, Bumerang', () => {
-    const sinif = Object.fromEntries(AILELER.map((f) => [f.sinif, f.id]));
+    const sinif = Object.fromEntries(ILK.map((f) => [f.sinif, f.id]));
     expect(sinif).toEqual({ paladin: 'oath-greatsword', fighter: 'war-halberd', barbarian: 'rage-flail', cleric: 'censer-mace', wizard: 'arcane-staff',
       sorcerer: 'eye-medallion', bard: 'war-fan', ranger: 'boomerang', monk: 'chakram', rogue: 'shadow-whip', druid: 'moon-sickle', warlock: 'pact-blade' });
-    const grup = (g: string) => AILELER.filter((f) => f.grup === g).map((f) => f.id).sort();
+    const grup = (g: string) => ILK.filter((f) => f.grup === g).map((f) => f.id).sort();
     expect(grup('yakin')).toHaveLength(4);
     expect(grup('menzilli')).toEqual(['arcane-staff', 'boomerang', 'eye-medallion', 'war-fan']);
     expect(grup('hibrit')).toHaveLength(4);
@@ -36,22 +39,23 @@ describe('SILAH-AILELERI 3b: 12 aile × 7 evre', () => {
   for (const f of AILELER) it(`${f.id}: 7 evre, taban ${f.taban}, ustalık tabanınki, sınıfa kilitli`, () => {
     const w = weapons.find((x) => x.id === f.taban)!;
     expect(w, f.taban).toBeDefined();
-    expect(weaponMasteryId(w.id)).toBe(MASTERY[f.ustalik]);
+    // Katana'nın ustalığı katalog katanalarınınki (Vex): eşyanın ilkeli değiştirir.
+    expect(weaponMasteryId(w.id)).toBe(f.id === 'katana' ? 'sap' : MASTERY[f.ustalik]);
     for (let n = 1; n <= 7; n++) {
       const it = items.find((i) => i.id === `${f.id}-l${n}`)!;
       expect(it, `${f.id}-l${n}`).toBeDefined();
       expect(it.aile).toBe(f.id);
       expect(it.evre).toBe(n);
-      expect(it.uyumSinif).toEqual([f.sinif]);
+      expect(it.uyumSinif).toEqual(f.siniflar ? f.siniflar.map(([id]) => id) : [f.sinif]);
       expect(it.attunement).toBe(true);
       expect(it.katalog?.taban).toBe(f.taban);
       expect((bag.esyalar as Record<string, unknown>)[it.id]).toEqual([f.taban]);
       expect(it.bonus?.weapon ?? 0).toBe(aileler.evreler[n - 1]!.bonus);
     }
     expect(familySpellWeapon(f.id)).toBe(f.buyuSilahi);
-    // Yetkinlik: sınıf taban silahta yetkin (Warlock hariç: Pact of the Blade'in pakt silahı).
+    // Yetkinlik: sınıf taban silahta yetkin (Warlock hariç: Pact of the Blade'in pakt silahı; Uçan Kılıç ve Monk'un katanasında alt sınıftan).
     const s = { ...blankCharacter('y').sheet, classId: f.sinif, level: 5 } as CharacterSheet;
-    if (f.sinif !== 'warlock') expect(sheetWeaponProficient(s, w), `${f.sinif} ${w.name}`).toBe(true);
+    if (f.sinif !== 'warlock' && !['flying-sword', 'katana'].includes(f.id)) expect(sheetWeaponProficient(s, w), `${f.sinif} ${w.name}`).toBe(true);
   });
 });
 

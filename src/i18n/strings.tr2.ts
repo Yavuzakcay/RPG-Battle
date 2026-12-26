@@ -84,6 +84,7 @@ export const TR_EXTRA = {
       strength: (n: number) => `Güç ${n}: Güç skoru daha düşükse hız 10 ft azalır.`,
       stealth: 'Gizlenme (Dexterity/Stealth) zarlarında dezavantaj.',
     },
+    /** Katlanır Kalkan. */ kol: (ac: number): string => (ac ? `AC +${ac} · iki el boş` : 'iki el boş'),
     shield: '+2 AC', shieldDetail: 'Kalkan: AC +2. Bir elini kullanır; Monk zırhsız savunmasını kapatır.',
     category: { simple: 'basit', martial: 'savaş' },
     damageType: { slashing: 'kesici', piercing: 'delici', bludgeoning: 'ezici', fire: 'ateş', cold: 'soğuk', acid: 'asit', poison: 'zehir', lightning: 'yıldırım', thunder: 'gök gürültüsü', necrotic: 'nekrotik', radiant: 'ışıltı', force: 'kuvvet', psychic: 'psişik' } as Record<string, string>,
@@ -549,7 +550,7 @@ export const TR_EXTRA = {
   // TEMIZLIK-DND F2: ana parçadan taşındı (ilk çizimden önce `loadTrExtra` ile yüklenir; davranış aynı).
   builder: {
     // Görev HAZIR-24: yeni karakterin ilk seçimi ve hazır karakterler (başlık ve tanıtımlar data/hazir-karakterler.json'da).
-    hazir: { dugme: 'Hazır karakter', dugmeAlt: '30 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
+    hazir: { dugme: 'Hazır karakter', dugmeAlt: '32 karakterden birini seç; büyüsü, silahı ve eşyası hazır gelir.', sifirdan: 'Sıfırdan yarat', sifirdanAlt: 'Türünü ve sınıfını kendin seç; gerisini öneririz.',
       baslik: 'Hazır karakterler', sinif: 'Sınıf', hepsi: 'Bütün sınıflar', esyali: 'Büyülü eşyalarla', esyaYok: '(1. seviyede eşya yok)', altSinif: (n: number) => `Alt sınıf ${n}. seviyede gelir`,
       oneri: (n: number) => `Burada ${n}. seviye öneriliyor.`, silah: 'Silahlar', esya: 'Eşyalar', buyu: 'Büyüler', duzenle: 'Düzenle',
       duzenNot: 'Hazır karakteri düzenliyorsun: dokunmadığın seçimler seviyeyle birlikte değişir.', don: 'Hazır hâline dön', donSor: 'Hazır hâline dönülsün mü?', donMetin: 'Bu karakterde yaptığın bütün değişiklikler silinir.' },
@@ -736,7 +737,7 @@ export const TR_EXTRA = {
       },
       // Görev KATALOG-GUC-TAM D: mühür taşı yuvaları.
       sockets: 'Yuvalar', socketsSum: (n: number, max: number) => `${n}/${max} taş`, socketEmpty: 'Boş yuva', socketSlot: (i: number) => `Yuva ${i}`,
-      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir; L7 İlkel Element Taşı alır. Bir taş tek yuvada durur.',
+      socketTier: (t: number) => `kademe ${t}`, socketPermanent: 'kalıcı kaynaşma (sökülemez)', socketWeapon: 'silah yuvası: taş bu silahın isabetine ek hasar verir', socketNone: 'Yuva taşıyan zırh, kalkan, cübbe ya da sınıf silahı yok.', socketInfo: 'Mühür taşı yuvaya takılınca etkisini zırhı giyene verir; yuvada olmayan taş etkisizdir. Sv.1 zırh ve kalkana, Sv.2 nadir ve üstü zırh/kalkan/cübbeye, Sv.3 yalnız Kaltakkıran\'ın Paladin Zırhı ve Koruyucu Ejderha Mührü\'ne. Sınıf silahında (L3 ve üstü) taş savunma vermez, silahın isabetine kendi türünden ek hasar verir. Kalkan ailesinde ve Katlanır Kalkan\'da (L3 ve üstü) taş savunma verir. Hepsinin L7\'si İlkel Element Taşı alır. Bir taş tek yuvada durur.',
       itemResist: (n: number) => `${n}. direnç`, itemBase: 'Türü', itemBasePick: 'Seç', bag: 'Çantada', bagNote: 'Taşınıyor, etkisi yok', equip: 'Kuşan', unequip: 'Çıkar', gearFold: 'Kuşandıkları', nothingWorn: 'Zırh, kalkan ya da silah yok.',
       equipNamed: (n: string) => `${n}: kuşan`, toBag: (n: string) => `${n}: çıkar ve çantaya koy`,
       // Görev KUSANMA PR 2: silah ve zırh listelerindeki büyülü bölüm.
@@ -808,6 +809,7 @@ export const TR_EXTRA = {
       wearAnyway: 'Yine de kuşan',
       armorUntrained: '⚠ Bu zırhta eğitimin yok: Güç ve Çeviklik d20 testleri (saldırı, save, kontrol) dezavantajlı, büyü yapılamaz.',
       shieldUntrained: '⚠ Kalkan eğitimin yok: kalkan AC vermez.',
+      shieldDropped: (names: string): string => `Kalkan bir elini doldurur, ${names} iki elle tutulur: çantaya kondu.`, shieldDrops: (names: string): string => `Kalkan bir elini doldurur: ${names} çantaya girer.`,
       shieldTwoHanded: (names: string): string => `⚠ Kalkan takılıyken iki elli silahla saldırılamaz (SRD: Two-Handed): ${names}.`,
       itemKinds: { silah: 'Silahlar', zirh: 'Zırhlar', kalkan: 'Kalkanlar', tuketilebilir: 'Tüketilebilir', aksesuar: 'Aksesuar ve takı', sihirli: 'Sihirli eşyalar', calgi: 'Çalgılar', arac: 'Araç gereç' } as Record<string, string>,
       itemTiers: { siradan: 'Sıradan', olagandisi: 'Olağandışı', nadir: 'Nadir', cokNadir: 'Çok nadir', efsanevi: 'Efsanevi' } as Record<string, string>,
@@ -2347,7 +2349,8 @@ export const TR_EXTRA = {
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
     /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
-    yadigar: { title: 'Yadigâr', note: 'Bu eşyanın etkisi Serüven\'de açılacak.', staff: 'Öğretinin asası. Wizard\'ın asası son evresinde, Serüven\'de bu hâle dönüşecek.' },
+    yadigar: { title: 'Yadigâr', own: 'Alt sınıf eşyan', note: 'Güç vermez; ağırlığı yok, uyum ve eşya hakkı harcamaz.', staff: 'Öğretinin asası.',
+      /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, buyur: (w: string) => `Taşıdığın ${w} bu adla görünür; çizimi seviyeyle büyür, 17. seviyede bu hâlini alır.`, aile: (w: string) => `Taşıdığın ${w} 17. seviyede bu adı alır; ailenin 7. evresi de budur.` },
     noDesc: 'Türkçe açıklama henüz yok.',
     monsterSummary: (size: string, type: string, cr: string, ac: number, hp: number) => `${size} ${type}; CR ${cr}, AC ${ac}, ${hp} HP.`,
     /** KATALOG-F2: katalog canavarının hız türleri ve haritadaki kaplaması (altıgen). */

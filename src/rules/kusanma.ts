@@ -24,7 +24,8 @@ const D = data as unknown as { silah: Record<string, Kural>; buyusuzSilah: strin
 const BAG = (bagData as unknown as { esyalar: Record<string, Kural> }).esyalar;
 const ZIRHSIZ = 'Zırhsız';
 
-export type KusanmaTuru = 'silah' | 'zirh' | 'kalkan';
+/** `kol`: kola takılan Katlanır Kalkan (`Item.kolKalkani`): kalkanın yerine geçer ama kalkan sayılmaz, eller boş kalır. */
+export type KusanmaTuru = 'silah' | 'zirh' | 'kalkan' | 'kol';
 /** `weapons` görünüm girdisi: `esya` büyülü silahın eşya adı (yalnız görünümde). */
 export type SilahGirdisi = NonNullable<CharacterSheet['weapons']>[number];
 
@@ -38,6 +39,7 @@ const esyaOf = (ad: string): Item | undefined => {
 /** Eşya silah, zırh ya da kalkan mı (Mühür Taşı, efsun, cephane ve zırhsız cüppe değil). */
 export function kusanmaTuru(it: Item | undefined): KusanmaTuru | null {
   if (!it || it.muhur || it.cerceve) return null;
+  if (it.kolKalkani) return 'kol';
   if (D.zirh[it.id]) return 'zirh';
   if (D.kalkan.includes(it.id) || it.katalog?.tur === 'kalkan') return 'kalkan';
   if (it.katalog?.tur === 'zirh') return it.katalog.taban && it.katalog.taban !== ZIRHSIZ ? 'zirh' : null;
@@ -228,13 +230,16 @@ export function kusanmaGorunumu<T extends object>(raw: T): T {
 function gorunumKur(raw: CharacterSheet): CharacterSheet {
   if (!raw.itemNames.some(kusanmaTuruAd)) return raw;
   const s = eskidenKusan(raw).sheet;
-  const zirh: Item[] = [], kalkan: Item[] = [], sil: Item[] = [];
+  const zirh: Item[] = [], kalkan: Item[] = [], sil: Item[] = [], kol: Item[] = [];
+  const kalkanli = s.shield || s.itemNames.some((n) => kusanmaTuruAd(n) === 'kalkan');
   const itemNames = s.itemNames.filter((n) => {
     const it = esyaOf(n), t = kusanmaTuru(it);
     if (t === 'silah') sil.push(it as Item);
     // Aynı anda tek gövde zırhı ve tek kalkan; tabanı seçilmemiş zırh giyilmiş sayılmaz.
     if (t === 'zirh') { if (zirh.length || !esyaTabani(s, it as Item)) return false; zirh.push(it as Item); }
     if (t === 'kalkan') { if (kalkan.length) return false; kalkan.push(it as Item); }
+    // Kol kalkanı kalkanla birlikte olmaz ve tektir.
+    if (t === 'kol') { if (kalkanli || kol.length) return false; kol.push(it as Item); }
     return true;
   });
   const out: CharacterSheet = { ...s, kusanma: 1, itemNames: itemNames.length === s.itemNames.length ? s.itemNames : itemNames };
@@ -264,11 +269,11 @@ export const girdiAdi = (w: SilahGirdisi): string => w.esya ?? w.name;
 /** Karakterin elindeki silahlar: düz ve büyülü (görünümden). */
 export const silahGirdileri = (s: CharacterSheet): SilahGirdisi[] => kusanmaGorunumu(s).weapons ?? [];
 /** Giyilen büyülü zırh ve tutulan büyülü kalkan. */
-export function giyilenler(s: CharacterSheet): { zirh?: Item; kalkan?: Item } {
+export function giyilenler(s: CharacterSheet): { zirh?: Item; kalkan?: Item; kol?: Item } {
   const v = kusanmaGorunumu(s);
   const bul = (t: KusanmaTuru) => v.itemNames.map(esyaOf).find((i) => kusanmaTuru(i) === t);
-  const zirh = bul('zirh'), kalkan = bul('kalkan');
-  return { ...(zirh ? { zirh } : {}), ...(kalkan ? { kalkan } : {}) };
+  const zirh = bul('zirh'), kalkan = bul('kalkan'), kol = bul('kol');
+  return { ...(zirh ? { zirh } : {}), ...(kalkan ? { kalkan } : {}), ...(kol ? { kol } : {}) };
 }
 
 /** Kart satırları: giyilen zırh, düz kalkan, eldeki silahlar (görünen adlarıyla), kalan eşyalar ve çanta. */
@@ -367,7 +372,7 @@ function kusan0(raw: CharacterSheet, ad: string, sec: { taban?: string; duzSakla
   const it = esyaOf(ad);
   if (!it) {
     // Çantadaki düz zırh, silah ya da kalkan.
-    if (ad === 'Shield') return { ...(({ offHand: _o, ...r }) => r)(cikarTur(s, 'kalkan')), shield: true };
+    if (ad === 'Shield') return { ...(({ offHand: _o, ...r }) => r)(cikarTur(cikarTur(s, 'kol'), 'kalkan')), shield: true };
     if (armor.some((a) => a.name === ad)) { s = cikarTur(s, 'zirh'); return { ...(s.armorName !== ZIRHSIZ && sec.duzSakla ? cantaya(s, s.armorName) : s), armorName: ad }; }
     return (s.weapons ?? []).some((w) => w.name === ad) ? s : { ...s, weapons: [...(s.weapons ?? []), { name: ad }] };
   }
@@ -386,8 +391,12 @@ function kusan0(raw: CharacterSheet, ad: string, sec: { taban?: string; duzSakla
   }
   if (t === 'kalkan') {
     const duz = !!s.shield && !giyilenler(s).kalkan && sec.duzSakla;
-    const { offHand: _o, ...rest } = cikarTur(s, 'kalkan');
+    const { offHand: _o, ...rest } = cikarTur(cikarTur(s, 'kol'), 'kalkan');
     s = { ...(duz ? cantaya(rest, 'Shield') : rest), shield: true };
+  }
+  if (t === 'kol') {
+    const duz = !!s.shield && !giyilenler(s).kalkan && sec.duzSakla, bos = cikarTur(cikarTur(s, 'kalkan'), 'kol');
+    s = duz ? cantaya(bos, 'Shield') : bos;
   }
   if (t === 'silah' && s.offHand && s.offHand !== ad) {
     const w = weapons.find((x) => x.name === taban);
@@ -396,10 +405,11 @@ function kusan0(raw: CharacterSheet, ad: string, sec: { taban?: string; duzSakla
   return s.itemNames.includes(ad) ? s : { ...s, itemNames: [...s.itemNames, ad] };
 }
 
-/** Giyilen büyülü zırhı ya da tutulan büyülü kalkanı çantaya koyar (zırhsız / kalkansız kalır). */
-function cikarTur(s: CharacterSheet, t: 'zirh' | 'kalkan'): CharacterSheet {
+/** Giyilen büyülü zırhı, tutulan büyülü kalkanı ya da kol kalkanını çantaya koyar (zırhsız / kalkansız kalır). */
+function cikarTur(s: CharacterSheet, t: 'zirh' | 'kalkan' | 'kol'): CharacterSheet {
   const ads = s.itemNames.filter((n) => kusanmaTuruAd(n) === t);
   const out = ads.reduce(cantaya, { ...s, itemNames: without(s.itemNames, ads) });
+  if (t === 'kol') return ads.length ? out : s;
   return t === 'zirh' ? (ads.length ? { ...out, armorName: ZIRHSIZ } : out) : { ...out, shield: false };
 }
 
@@ -410,11 +420,24 @@ const birak = (s: CharacterSheet, ad: string): CharacterSheet => {
   return out;
 };
 
+/** Kalkan tutarken kullanılamayan (Two-Handed) eldeki silahlar; Lance binekte tek elle olduğundan sayılmaz. */
+export const ikiElliler = (s: CharacterSheet): string[] => silahGirdileri(s)
+  .filter((x) => { const w = weapons.find((y) => y.name === x.name); return !!(w?.twoHanded || x.ikiEl) && !w?.twoHandedUnlessMounted; }).map(girdiAdi);
+/** Görev ALT-SINIF-ESYA: `eski` hâlden `yeni`ye geçerken kalkan alındıysa iki elli silahlar çantaya konur (kullanıcı kararı: tek dokunuş). */
+export function kalkanaYerAc(eski: CharacterSheet, yeni0: CharacterSheet): { sheet: CharacterSheet; birakilan: string[] } {
+  // Kalkan düğmesiyle alınan düz kalkan da kol kalkanını çantaya yollar.
+  const yeni = yeni0.shield ? cikarTur(yeni0, 'kol') : yeni0;
+  const birakilan = !kusanmaGorunumu(eski).shield && kusanmaGorunumu(yeni).shield ? ikiElliler(yeni) : [];
+  return { sheet: birakilan.reduce(cikar, yeni), birakilan };
+}
+/** Karakter kartında ve Akın'da kuşan / çıkar: düz zırh da çantada saklanır, kalkan alınca iki elli silah bırakılır. */
+export const kusanmaIsle = (s: CharacterSheet, ad: string, giy: boolean): CharacterSheet => (giy ? kalkanaYerAc(s, kusan(s, ad, { duzSakla: true })).sheet : cikar(s, ad));
+
 /** Kuşanılan silahı, zırhı ya da kalkanı çantaya koyar. Düz zırh ve silah da ad ile. */
 export const cikar = (raw: CharacterSheet, ad: string): CharacterSheet => oturt(cikar0(raw, ad));
 function cikar0(raw: CharacterSheet, ad: string): CharacterSheet {
   const s = eskidenKusan(raw).sheet, t = kusanmaTuruAd(ad);
-  if (t === 'zirh' || t === 'kalkan') return s.itemNames.includes(ad) ? cikarTur(s, t) : s;
+  if (t === 'zirh' || t === 'kalkan' || t === 'kol') return s.itemNames.includes(ad) ? cikarTur(s, t) : s;
   if (t === 'silah') return s.itemNames.includes(ad) ? cantaya(birak(s, ad), ad) : s;
   if (ad === s.armorName && ad !== ZIRHSIZ) return cantaya({ ...s, armorName: ZIRHSIZ }, ad);
   if (ad === 'Shield' && s.shield) return cantaya({ ...s, shield: false }, ad);
@@ -443,6 +466,7 @@ export function kusanmaUygun(raw: CharacterSheet, it: Item): boolean {
   const s = eskidenKusan(raw).sheet, t = kusanmaTuru(it);
   if (t === 'silah') return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n) as Weapon; return sheetWeaponProficient(s, w) && !(kusanmaGorunumu(s).shield && w.twoHanded && !w.twoHandedUnlessMounted); });
   if (t === 'kalkan') return sheetArmorProficient(s, 'shield') && (!!s.shield || (!s.offHand && !ikiElliVar(kusanmaGorunumu(s))));
+  if (t === 'kol') return !kusanmaGorunumu(s).shield;
   if (t !== 'zirh') return true;
   const best = enIyiZirh({ ...s, itemNames: s.itemNames.filter((n) => kusanmaTuruAd(n) !== 'zirh') }, [{ it, tabanlar: tabanAdaylari(it) }]);
   return !!best && best.ac >= deriveStats(s).ac;
@@ -495,6 +519,7 @@ export const kullanabilir = (s: CharacterSheet, it: Item, engelli = !!takmaEngel
 /** Eşyanın eğitimi ya da yetkinliği var mı (tabanlarından biri yeter; liste süzgeci). */
 export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
   const t = kusanmaTuru(it);
+  if (t === 'kol') return true;
   if (t === 'kalkan') return sheetArmorProficient(s, 'shield');
   if (t === 'zirh') return tabanAdaylari(it).some((n) => egitimli(s, it, n));
   return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n); return !!w && sheetWeaponProficient(s, w); });
@@ -508,7 +533,7 @@ export function uyumDolu(raw: CharacterSheet, ad: string): boolean {
 }
 
 /** Kart satırı: kuşanılan ya da çantadaki tek parça. `id` ikon kimliği (`public/esya/kucuk/<id>.webp`). */
-export interface KusanmaSatiri { ad: string; gorunen: string; id: string; tur: KusanmaTuru | 'tas'; taban: string | null; it?: Item }
+export interface KusanmaSatiri { ad: string; gorunen: string; id: string; tur: KusanmaTuru | 'tas'; taban: string | null; it?: Item; /** Katlanır Kalkan çantada: kapalı çizim. */ kapali?: true }
 const kimlik = (ad: string): string => weapons.find((w) => w.name === ad)?.id ?? ad.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const satir = (ad: string, s: Pick<CharacterSheet, 'esyaTaban'>): KusanmaSatiri | null => {
   const it = kusanmaEsyasi(ad);
@@ -523,7 +548,7 @@ const satir = (ad: string, s: Pick<CharacterSheet, 'esyaTaban'>): KusanmaSatiri 
 /** Karakterin kuşandıkları (zırh, kalkan, silahlar) ve çantadakiler; kart, Akın ve oluşturucu bunu çizer. */
 export function kusanmaSatirlari(raw: CharacterSheet): { ustunde: KusanmaSatiri[]; canta: KusanmaSatiri[] } {
   const s = kusanmaGorunumu(raw), g = giyilenler(raw);
-  const ads = [g.zirh?.name ?? (s.armorName === ZIRHSIZ ? null : s.armorName), g.kalkan?.name ?? (s.shield ? 'Shield' : null), ...(s.weapons ?? []).map(girdiAdi)];
+  const ads = [g.zirh?.name ?? (s.armorName === ZIRHSIZ ? null : s.armorName), g.kalkan?.name ?? g.kol?.name ?? (s.shield ? 'Shield' : null), ...(s.weapons ?? []).map(girdiAdi)];
   const f = (l: Array<string | null>) => l.flatMap((n) => { const x = n ? satir(n, s) : null; return x ? [x] : []; });
-  return { ustunde: f(ads), canta: f(s.canta ?? []) };
+  return { ustunde: f(ads), canta: f(s.canta ?? []).map((x) => (x.tur === 'kol' ? { ...x, kapali: true as const } : x)) };
 }

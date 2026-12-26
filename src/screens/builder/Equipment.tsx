@@ -20,7 +20,7 @@ import { sheetArmorProficient, attunementCount, maxAttuned, type CharacterSheet 
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../../rules/mastery';
 import { offHandOptionProblem, offHandProblem } from '../../rules/hands';
 import { bindableItem, eligibleWeaponsOf } from '../../rules/itemBinding';
-import { cikar, esyaSil, esyaTabani, girdiAdi, giyilenler, kusan, kusanmaSatirlari, kusanmaTuru, kusanmaTuruAd, kusanmaYamasi, kusanmaYetkin, silahGirdileri, tabanAdaylari, uyumDolu, type KusanmaSatiri } from '../../rules/kusanma';
+import { cikar, esyaSil, esyaTabani, girdiAdi, giyilenler, ikiElliler, kalkanaYerAc, kusan, kusanmaSatirlari, kusanmaTuru, kusanmaTuruAd, kusanmaYamasi, kusanmaYetkin, silahGirdileri, tabanAdaylari, uyumDolu, type KusanmaSatiri } from '../../rules/kusanma';
 import { kusanili } from '../../rules/kusanmaHook';
 import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllowsBind, type MuhurYuva } from '../../rules/sigilSlot';
 import { getClass } from '../../data';
@@ -28,13 +28,16 @@ import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTie
 import { armorDetail, armorSummary, itemDetail, itemSummary, weaponDetail } from '../../ui/equipmentText';
 import { getLang, t } from '../../i18n';
 import { EsyaIkonu } from '../../ui/EsyaIkonu';
-import { satirDegeri } from '../../ui/kusanmaMetni';
+import { cuppeGorunumu, satirGorunumu, zirhAdi } from '../../ui/esyaGorunumu';
+import { AltSinifEsyan } from '../../ui/YadigarKarti';
+import { esyaSahibi } from '../../rules/altSinifEsya';
+import { buyuluOneriSec } from '../builderDefaults';
 import { useTasNotu } from '../../ui/tasNotu';
 import { BuyuluListe } from './Buyulu';
 import { Fold, InfoPop, toggle } from './shared';
 import { GlyphBadges, GlyphText } from '../../ui/glyph/Glyph';
 import { itemGlyphs } from '../../ui/glyph/glyphs';
-import { RecoBar, RecoTag, useRecoSets } from './Reco';
+import { RecoBar, RecoTag, useReco, useRecoSets } from './Reco';
 import { SocketPanel } from './Sockets';
 import { Instruments } from './Instruments';
 import { isCalgi } from '../../ui/calgi';
@@ -76,10 +79,15 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const W = T.wiz;
   const lang = getLang();
   const reco = useRecoSets();
+  const oneri = useReco();
+  // Görev ALT-SINIF-ESYA: yadigâr silahının adı ve ikonu, zırhın sınıf çizimi (ortak işlev).
+  const sahip = esyaSahibi(s);
   const cls = getClass(s.classId);
   // Görev KUSANMA: giyilen büyülü zırh tabanının kurallarıyla, kendi adıyla.
   const giy = giyilenler(s);
-  const uygula = (next: CharacterSheet) => set(kusanmaYamasi(next));
+  /** Kalkan alınınca çantaya konan iki elli silahlar (nedeni yazar). */
+  const [birakilan, setBirakilan] = useState<string[]>([]);
+  const uygula = (next: CharacterSheet) => { const x = kalkanaYerAc(s, next); setBirakilan(x.birakilan); set(kusanmaYamasi(x.sheet)); };
   const chosenArmor = armor.find((a) => a.name === kusanili(s).armorName);
   const kind = chosenArmor?.type ?? 'none';
   const right = masteryRight(s);
@@ -96,7 +104,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   const toggleShield = () => {
     if (!s.shield && !trained('shield')) { setPending({ shield: true }); return; }
     setPending(null);
-    if (giy.kalkan) uygula(cikar(s, giy.kalkan.name)); else set({ shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
+    if (giy.kalkan) uygula(cikar(s, giy.kalkan.name)); else uygula({ ...s, shield: !s.shield, ...(!s.shield ? { offHand: undefined } : {}) });
   };
   /** Büyülü silah, zırh ya da kalkan ekler; eğitimi olmayan zırh ve kalkan önce sorulur. */
   const buyuluSec = (it: Item) => {
@@ -147,7 +155,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
 
   // Büyülü Light silah da yan ele alınır (kendi adıyla).
   const handOptions = silahGirdileri(s).map(girdiAdi).filter((ad) => offHandOptionProblem(s, ad) === null);
-  const ikiElli = silahGirdileri(s).filter((x) => { const w = weapons.find((y) => y.name === x.name); return !!(w?.twoHanded || x.ikiEl) && !w?.twoHandedUnlessMounted; }).map(girdiAdi);
+  const ikiElli = ikiElliler(s);
 
   /** Türü seçilen büyülü silah ya da zırh (Weapon, +1; Armor of Resistance). */
   const tabanSecici = (it: Item) => {
@@ -169,25 +177,33 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
   };
   /** Kuşanılan büyülü parça: ikon, ad, değer, etki; çantaya koy ya da bütünüyle çıkar. */
   const buyuluSatir = (x: KusanmaSatiri & { it: Item }) => {
+    const g = satirGorunumu(sahip, x);
     const w = x.tur === 'silah' ? weapons.find((y) => y.name === x.taban) : undefined;
     return (
       <li key={x.ad} className="eq-row on buyulu" data-esya={x.id}>
-        <EsyaIkonu id={x.id} />
-        <span className="eq-main"><b>{x.gorunen}<GlyphBadges list={itemGlyphs(x.it)} /></b><small>{satirDegeri(x)}</small><small>{itemSumNode(x.it, true)}</small>
+        {g.ikon && <EsyaIkonu id={g.ikon} />}
+        <span className="eq-main"><b>{g.ad}<GlyphBadges list={itemGlyphs(x.it)} /><RecoTag show={!!reco?.weapons.includes(x.ad)} /></b><small>{g.deger}</small><small>{itemSumNode(x.it, true)}</small>
           {((e) => e && <small className="error">{e}</small>)(engelMetni(x.it))}
           {tabanSecici(x.it)}
-          <span className="eq-eylem">{w && yildiz(w.id)}<button type="button" aria-label={W.toBag(x.gorunen)} onClick={() => uygula(cikar(s, x.ad))}>{W.unequip}</button></span></span>
-        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} label={W.itemInfo(x.gorunen)} />
+          <span className="eq-eylem">{w && yildiz(w.id)}<button type="button" aria-label={W.toBag(g.ad)} onClick={() => uygula(cikar(s, x.ad))}>{W.unequip}</button></span></span>
+        <InfoPop text={itemDetail(x.it)} desc={itemDescPart(x.it)} label={W.itemInfo(g.ad)} />
         <button className="ghost eq-remove" aria-label={W.removeItem(x.ad)} onClick={() => uygula(esyaSil(s, x.ad))}>×</button>
       </li>
     );
   };
+  const duzGorunum = (ad: string) => { const x = satirlar.ustunde.find((y) => y.ad === ad); return x && satirGorunumu(sahip, x); };
+  const zirhG = duzGorunum(s.armorName) ?? cuppeGorunumu(sahip), kalkanG = duzGorunum('Shield');
   const giyili = satirlar.ustunde.filter((x): x is KusanmaSatiri & { it: Item } => x.tur !== 'silah' && !!x.it);
 
   return (
     <>
       {carryNear(load, carryRule) && <CarryBar load={load} rule={carryRule} />}
+      <AltSinifEsyan sheet={s} />
       <RecoBar part="kit" />
+      {oneri?.suggest && oneri.c.buyuluOneri !== undefined && (
+        <label className="toggle eq-oneri-buyulu"><input type="checkbox" checked={oneri.c.buyuluOneri} onChange={(e: { target: { checked: boolean } }) => oneri.setC((x) => buyuluOneriSec(x, e.target.checked))} />
+          <span>{T.hazir.esyali}{s.level < 2 && <small className="mute"> {T.hazir.esyaYok}</small>}</span></label>
+      )}
 
       <section className="eq-block eq-chosen">
         <h3>{W.eqChosen}</h3>
@@ -198,10 +214,10 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {/* S13: açıkta yalnız seçili zırh (+ kalkan); tür düğmeleri ve kartlar "Zırhı değiştir" katında. */}
           <div className="eq-armor-now">
             {giy.zirh ? null : chosenArmor
-              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}><b>{chosenArmor.name}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
+              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}>{zirhG.ikon && <EsyaIkonu id={zirhG.ikon} size={48} />}<b>{zirhAdi(chosenArmor.name)}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
               : <span className="mute">{W.armorKinds.none}</span>}
             {shieldOk && !giy.kalkan && (
-              <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{W.shieldBtn}</button>
+              <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{s.shield && kalkanG?.ikon && <EsyaIkonu id={kalkanG.ikon} size={28} />}{s.shield && sahip.kalkan ? kalkanG?.ad ?? W.shieldBtn : W.shieldBtn}</button>
             )}
           </div>
           {giyili.length > 0 && <ul className="eq-list">{giyili.map(buyuluSatir)}</ul>}
@@ -213,7 +229,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
               <div className="card-grid">
                 {armor.filter((a) => (a.type ?? 'none') === kind).map((a) => (
                   <button key={a.name} className={`pick-card${!giy.zirh && a.name === s.armorName ? ' on' : ''}`} aria-pressed={!giy.zirh && a.name === s.armorName} title={armorDetail(a)}
-                    onClick={() => wearArmor(a.name)}><b>{a.name}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
+                    onClick={() => wearArmor(a.name)}><b>{zirhAdi(a.name)}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
                 ))}
               </div>
             )}
@@ -233,7 +249,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             <div className="warn armor-confirm" role="alertdialog" aria-label={pending.shield ? W.shieldConfirm : W.armorConfirm}>
               <p>⚠ {pending.shield ? W.shieldConfirm : W.armorConfirm}</p>
               <button type="button" onClick={() => {
-                if (pending.esya) uygula(kusan(s, pending.esya)); else if (pending.shield) set({ shield: true, offHand: undefined }); else if (pending.armorName) uygula(kusan(s, pending.armorName));
+                if (pending.esya) uygula(kusan(s, pending.esya)); else if (pending.shield) uygula({ ...s, shield: true, offHand: undefined }); else if (pending.armorName) uygula(kusan(s, pending.armorName));
                 setPending(null);
               }}>{W.wearAnyway}</button>
               <button type="button" onClick={() => setPending(null)}>{L.common.cancel}</button>
@@ -243,6 +259,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {!sheetArmorProficient(s, chosenArmor?.type) && <p className="warn armor-warn">{W.armorUntrained}</p>}
           {s.shield && !trained('shield') && <p className="warn armor-warn">{W.shieldUntrained}</p>}
           {/* Görev TE99: kalkan + Two-Handed silah (savaşta kural sürümü 99+ saldırı yok; Lance binekte serbest). */}
+          {s.shield && birakilan.some((n) => s.canta?.includes(n)) && <p className="limit-note" role="status">{W.shieldDropped(birakilan.map((n) => satirlar.canta.find((x) => x.ad === n)).map((x, i) => (x ? satirGorunumu(sahip, x).ad : birakilan[i])).join(', '))}</p>}
           {s.shield && ikiElli.length > 0 && (
             <p className="warn armor-warn">{W.shieldTwoHanded(ikiElli.join(', '))}</p>
           )}
@@ -256,10 +273,11 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           <ul className="eq-list">
             {buyuluSilah.map((x) => buyuluSatir(x as KusanmaSatiri & { it: Item }))}
             {chosenWeapons.map((w) => {
+              const g = duzGorunum(w.name), kendi = g && g.ad !== w.name;
               return (
                 <li key={w.name} className="eq-row on" data-esya={w.id}>
-                  <EsyaIkonu id={w.id} />
-                  <span className="eq-main"><b>{w.name}<RecoTag show={!!reco?.weapons.includes(w.name)} /></b><small>{weaponLine(w)}</small>{lb(w.weight)}
+                  <EsyaIkonu id={g?.ikon ?? w.id} />
+                  <span className="eq-main"><b>{kendi ? g.ad : w.name}<RecoTag show={!!reco?.weapons.includes(w.name)} /></b><small>{kendi ? `${w.name} · ` : ''}{weaponLine(w)}</small>{lb(w.weight)}
                     {right && eligible.has(w.id) && <span className="eq-eylem">{yildiz(w.id)}</span>}</span>
                   <InfoPop text={weaponTip(w)} />
                   <button className="ghost eq-remove" aria-label={W.removeItem(w.name)} onClick={() => setWeapon(w, false)}>×</button>
@@ -357,8 +375,8 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
                 const sor = !!x?.it && kusanmaTuruAd(n) !== 'silah' && !kusanmaYetkin(s, x.it);
                 return (
                   <li key={`${n}:${i}`} className="eq-row" data-esya={x?.id}>
-                    {x && <EsyaIkonu id={x.id} />}
-                    <span className="eq-main"><b>{x?.gorunen ?? n}</b>{x && <small>{satirDegeri(x)}</small>}{x?.tur !== 'tas' && <small className={engel ? 'error' : undefined}>{engel ? takmaMetni(engel) : dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
+                    {((ikon) => ikon && <EsyaIkonu id={ikon} />)(x && satirGorunumu(sahip, x).ikon)}
+                    <span className="eq-main"><b>{x ? satirGorunumu(sahip, x).ad : n}</b>{x && <small>{satirGorunumu(sahip, x).deger}</small>}{x?.tur !== 'tas' && <small className={engel ? 'error' : undefined}>{engel ? takmaMetni(engel) : dolu ? W.attuneFull(attuneMax) : W.bagNote}</small>}</span>
                     {x?.tur !== 'tas' && <button type="button" disabled={dolu || !!engel} aria-label={W.equipNamed(x?.gorunen ?? n)} onClick={() => (sor && x?.it ? buyuluSec(x.it) : uygula(kusan(s, n, { duzSakla: true })))}>{W.equip}</button>}
                     <button className="ghost eq-remove" aria-label={W.removeItem(n)} onClick={() => uygula(esyaSil(s, n))}>×</button>
                   </li>

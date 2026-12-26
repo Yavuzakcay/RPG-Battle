@@ -92,6 +92,8 @@ export interface SavedCharacter {
    * yerine döner. Kayıtlı karaktere yazılmaz (`savableCharacter`).
    */
   looseAdvancements?: Advancement[];
+  /** Görev ALT-SINIF-ESYA: oluşturucu taslağı; "Büyülü eşyalarla" kutusu (yeni karakterde açık): sınıfın silah ailesi önerilir. Kayda yazılmaz. */
+  buyuluOneri?: boolean;
 }
 
 /** Görev K17: sınıfa bağlı seçimler (büyüler, Invocation, Metamagic, pact silahı, biçimler, alt sınıf, seviye yuvaları…). */
@@ -406,7 +408,7 @@ export function switchClass(c: SavedCharacter, id: string, opts: { baseScores?: 
 
 /** Görev K17: kayda giden karakter: taslak alanı ve başka sınıfa ait seçimler yazılmaz. */
 export function savableCharacter(c: SavedCharacter): SavedCharacter {
-  const { classDrafts: _drafts, looseAdvancements: _loose, hazirIz: _iz, hikaye: story, ...rest } = c;
+  const { classDrafts: _drafts, looseAdvancements: _loose, hazirIz: _iz, buyuluOneri: _b, hikaye: story, ...rest } = c;
   const hikaye = cleanStory(story);
   return { ...rest, ...(hikaye ? { hikaye } : {}), sheet: classScoped(c.sheet) };
 }
