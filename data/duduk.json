@@ -1,0 +1,173 @@
+{
+ "_aciklama": "Görev YOLDAS-DUDUK: yoldaş düdükleri (eşya kimliği → neyi çağırır). tur: genel (hayvan ve füzyon, crEnCok yoksa sınırsız), tas (taş ejderha hattı; kimlikleri data/gem-tam2.json), ejder (SRD ejderhası, renk çağırırken seçilir; kimlikler `ejder`), tek (tek yaratık, tekSeviye). Evre sırası yavru, genç, yetişkin, kadim; evreSeviye o evrenin açıldığı sahip seviyesi. Okuyan src/rules/duduk.ts, src/app/duduk.ts.",
+ "menzilFt": 60,
+ "evreSeviye": [
+  5,
+  10,
+  15,
+  20
+ ],
+ "tekSeviye": 20,
+ "yz": {
+  "_not": "Yapay zekânın çağırması: en geç bu turda; düşmanların toplam canı partinin toplam canının bu katına ulaşıyorsa (ya da efsanevi düşman varsa); CR sırasında ilk bu kadar sığan yaratık; havadaki düşmana uçan, sudakine yüzen bu kadar CR öne geçer.",
+  "turEnCok": 2,
+  "ciddiCanOrani": 0.75,
+  "aday": 6,
+  "uyumPuani": 4
+ },
+ "dudukler": {
+  "wooden-whistle": {
+   "ad": "Wooden Whistle",
+   "tur": "genel",
+   "crEnCok": "1/2"
+  },
+  "steel-whistle": {
+   "ad": "Steel Whistle",
+   "tur": "genel",
+   "crEnCok": "2"
+  },
+  "silver-whistle": {
+   "ad": "Silver Whistle",
+   "tur": "genel",
+   "crEnCok": "4"
+  },
+  "golden-whistle": {
+   "ad": "Golden Whistle",
+   "tur": "genel",
+   "crEnCok": "6"
+  },
+  "diamond-whistle": {
+   "ad": "Diamond Whistle",
+   "tur": "genel"
+  },
+  "sapphire-whistle": {
+   "ad": "Sapphire Whistle",
+   "tur": "tas",
+   "hat": "alpha"
+  },
+  "ruby-whistle": {
+   "ad": "Ruby Whistle",
+   "tur": "tas",
+   "hat": "omega"
+  },
+  "emerald-whistle": {
+   "ad": "Emerald Whistle",
+   "tur": "tas",
+   "hat": "delta"
+  },
+  "crystal-whistle": {
+   "ad": "Crystal Whistle",
+   "tur": "tas",
+   "hat": "sigma"
+  },
+  "amethyst-whistle": {
+   "ad": "Amethyst Whistle",
+   "tur": "tas",
+   "hat": "gamma"
+  },
+  "chromatic-whistle": {
+   "ad": "Chromatic Whistle",
+   "tur": "ejder",
+   "renkler": [
+    "black",
+    "blue",
+    "green",
+    "red",
+    "white"
+   ]
+  },
+  "metallic-whistle": {
+   "ad": "Metallic Whistle",
+   "tur": "ejder",
+   "renkler": [
+    "brass",
+    "bronze",
+    "copper",
+    "gold",
+    "silver"
+   ]
+  },
+  "whistle-of-hexonia": {
+   "ad": "Whistle of Hexonia",
+   "tur": "tek",
+   "canavar": "dragon-of-hexonia-a"
+  },
+  "phoenix-whistle": {
+   "ad": "Phoenix Whistle",
+   "tur": "tek",
+   "canavar": "kozmik-anka"
+  },
+  "bukrek-whistle": {
+   "ad": "Bükrek Whistle",
+   "tur": "tek",
+   "canavar": "gonca-i-bukrek"
+  },
+  "tarrasque-whistle": {
+   "ad": "Tarrasque Whistle",
+   "tur": "tek",
+   "canavar": "tarrasque"
+  }
+ },
+ "ejder": {
+  "black": [
+   "black-dragon-wyrmling",
+   "young-black-dragon",
+   "adult-black-dragon",
+   "ancient-black-dragon"
+  ],
+  "blue": [
+   "blue-dragon-wyrmling",
+   "young-blue-dragon",
+   "adult-blue-dragon",
+   "ancient-blue-dragon"
+  ],
+  "green": [
+   "green-dragon-wyrmling",
+   "young-green-dragon",
+   "adult-green-dragon",
+   "ancient-green-dragon"
+  ],
+  "red": [
+   "red-dragon-wyrmling",
+   "young-red-dragon",
+   "adult-red-dragon",
+   "ancient-red-dragon"
+  ],
+  "white": [
+   "white-dragon-wyrmling",
+   "young-white-dragon",
+   "adult-white-dragon",
+   "ancient-white-dragon"
+  ],
+  "brass": [
+   "brass-dragon-wyrmling",
+   "young-brass-dragon",
+   "adult-brass-dragon",
+   "ancient-brass-dragon"
+  ],
+  "bronze": [
+   "bronze-dragon-wyrmling",
+   "young-bronze-dragon",
+   "adult-bronze-dragon",
+   "ancient-bronze-dragon"
+  ],
+  "copper": [
+   "copper-dragon-wyrmling",
+   "young-copper-dragon",
+   "adult-copper-dragon",
+   "ancient-copper-dragon"
+  ],
+  "gold": [
+   "gold-dragon-wyrmling",
+   "young-gold-dragon",
+   "adult-gold-dragon",
+   "ancient-gold-dragon"
+  ],
+  "silver": [
+   "silver-dragon-wyrmling",
+   "young-silver-dragon",
+   "adult-silver-dragon",
+   "ancient-silver-dragon"
+  ]
+ }
+}

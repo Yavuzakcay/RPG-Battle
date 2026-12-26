@@ -9,11 +9,12 @@ import { distance, type Offset } from '../rules/hex';
 import { hexesWithin } from '../rules/hexScale';
 import { leafBody } from './riderCore';
 import type { BattleState, Combatant } from './types';
+import { cagriliYoldas } from './dudukSurum';
 import { yoldasOn } from './yoldasSurum';
 
 const asilTaraf = (c: Combatant) => c.allegiance?.side ?? c.side;
 /** Partinin kendi üyesi mi (karakter ya da yoldaş; masum, çağrı ve yönetilen düşman değil). */
-export const partiUyesi = (c: Combatant): boolean => asilTaraf(c) === 'party' && !c.civilian && !c.summon;
+export const partiUyesi = (c: Combatant): boolean => asilTaraf(c) === 'party' && !c.civilian && (!c.summon || cagriliYoldas(c)) && !c.summon?.gone;
 
 /** Bu hattan güç veren yoldaşlar (sıra sabit: inisiyatif sırası). */
 export function gucluYoldaslar(state: BattleState, hat: Hat): Array<{ c: Combatant; evre: number; ad: string }> {

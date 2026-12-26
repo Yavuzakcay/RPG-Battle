@@ -2859,6 +2859,68 @@
    ]
   },
   {
+   "dosya": "duduk-1.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "ogeler": [
+    {
+     "id": "wooden-whistle"
+    },
+    {
+     "id": "steel-whistle"
+    },
+    {
+     "id": "silver-whistle"
+    },
+    {
+     "id": "golden-whistle"
+    },
+    {
+     "id": "diamond-whistle"
+    },
+    {
+     "id": "sapphire-whistle"
+    },
+    {
+     "id": "ruby-whistle"
+    },
+    {
+     "id": "amethyst-whistle"
+    }
+   ]
+  },
+  {
+   "dosya": "duduk-2.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "ogeler": [
+    {
+     "id": "emerald-whistle"
+    },
+    {
+     "id": "crystal-whistle"
+    },
+    {
+     "id": "chromatic-whistle"
+    },
+    {
+     "id": "metallic-whistle"
+    },
+    {
+     "id": "whistle-of-hexonia"
+    },
+    {
+     "id": "phoenix-whistle"
+    },
+    {
+     "id": "bukrek-whistle"
+    },
+    {
+     "id": "tarrasque-whistle"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
@@ -3596,6 +3658,20 @@
   "homing-forge-hammer": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)",
   "luster-twinblade": "kırmızı-turuncu ateş ya da ışık parıltısı, kırmızımsı kahve dış çizgi (macenta/pembe hale değil)"
  },
+ "hepsiniTut": [
+  "phoenix-whistle"
+ ],
+ "boslukZorla": [
+  "wooden-whistle",
+  "steel-whistle",
+  "silver-whistle",
+  "golden-whistle",
+  "diamond-whistle",
+  "sapphire-whistle",
+  "ruby-whistle",
+  "amethyst-whistle"
+ ],
+ "dudukNot": "Görev YOLDAS-DUDUK: Phoenix'in gövdeden ayrı kıvılcımları tutulur (hepsiniTut); yeşil sayfada ip ve halka arasındaki gölgeli zemin saydam (boslukZorla).",
  "cepTemizle": [
   "spellstrike-ring",
   "springvault-boots",

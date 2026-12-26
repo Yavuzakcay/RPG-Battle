@@ -23,6 +23,7 @@ import { masteryProblems } from './mastery';
 import { carryLoad, type CarryRule } from './carry';
 import { offHandProblem } from './hands';
 import type { CharacterStatus } from './characterRest';
+import type { DudukDurumu, SikYoldas, YoldasIzni } from './duduk';
 import type { Yoldas } from './yoldas';
 import { I } from './issueText';
 import { kusanili, kusanmaImpl } from './kusanmaHook';
@@ -57,6 +58,11 @@ export interface SavedCharacter {
   /** Görev YOLDAS-SAVAS: karakterin yoldaşları ve savaşa götürdüğü (`rules/yoldas.ts`). */
   yoldaslar?: Yoldas[];
   yoldasSecili?: string;
+  /** Görev YOLDAS-DUDUK: özel düdüklerin hâli, sık çağrılanlar, Game Master'ın verdiği yaratıklar, seviye muafiyeti (`rules/duduk.ts`). */
+  dudukDurum?: Record<string, DudukDurumu>;
+  sikYoldas?: SikYoldas[];
+  yoldasIzni?: YoldasIzni;
+  evreMuaf?: string[];
   /** Kuyruk K49: Game Master seviye değişiklikleri (olay günlüğü; yalnızca eklenir). Yoksa değişiklik yapılmamış. */
   levelLog?: Array<{ from: number; to: number; at: string; by: 'gm' }>;
   /** Kuyruk K51: hizalanma (ev kuralı `hizalanma`); yoksa 0/0 (eski kayıt). */

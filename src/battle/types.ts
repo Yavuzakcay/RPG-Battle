@@ -810,7 +810,10 @@ export interface BreathSpec {
   shapes: Array<{ shape: 'cone' | 'line'; sizeFt: number; widthFt?: number }>;
 }
 
-export type SummonVanishReason = 'hp' | 'concentration' | 'owner' | 'replaced' | 'duration' | 'dispelled' | /** Kuyruk MB7 (70+): Phantom Steed hasar alınca. */ 'damaged';
+/** Görev YOLDAS-DUDUK: savaşçıdaki çağırma bilgisi. `izinDegisti`: Game Master savaşta izni değiştirdi (savaş sonunda kayda yazılır). */
+export type DudukBilgisi = import('../rules/dudukKural').CagiranBilgisi & { dudukler: string[]; sik?: import('../rules/duduk').SikYoldas[]; cagrildi?: true; izinDegisti?: true };
+
+export type SummonVanishReason = /** Görev YOLDAS-DUDUK: düdüğe geri alındı. */ 'recalled' | 'hp' | 'concentration' | 'owner' | 'replaced' | 'duration' | 'dispelled' | /** Kuyruk MB7 (70+): Phantom Steed hasar alınca. */ 'damaged';
 
 /** Kuyruk MB7 (70+): çağrılan yaratığın binek kuralı (data/summons.json `mount`, paket yaratığında `binek`). */
 export interface MountRule {
@@ -1132,7 +1135,11 @@ export interface Combatant {
    * Görev YOLDAS-SAVAS: karakterin yoldaşı (`rules/yoldas.ts`; `no` kayıttaki numara, sahibi `ownerId`). `kaynak`: kayıtlı kalan haklar
    * (savaş başında uygulanır); `dolu`, `tam`: savaş başındaki dolu haklar ve can sınırı (savaş sonunda azalanı bulmak için). `ayaktaTutmaz`: yalnız Akın koşar: karakterlerin hepsi düşünce savaş biter (kurulumda yazılır; yoksa yoldaş tarafını tutar).
    */
-  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number; ayaktaTutmaz?: true };
+  yoldas?: { no: string; kaynak?: Record<string, number>; dolu?: Record<string, number>; tam?: number; ayaktaTutmaz?: true;
+    /** Görev YOLDAS-DUDUK (215): çağıran düdük (`summon` bağıyla birlikte; `no` boş); geri alınınca kalan canı; yeniden doğuşunun canı (Rebirth). */
+    duduk?: string; geriHp?: number; dogus?: number };
+  /** Görev YOLDAS-DUDUK (215): karakterin çağırma bilgisi (kurulumda kayıttan; yalnız düdüğü olanda). `izin` yoksa izin aranmaz. */
+  duduk?: DudukBilgisi;
   /** Görev TE99: alet yetkinlikleri (`data/srd/tools.json` kimliği; yalnız Thieves' Tools kilit açmada kullanılır). */
   toolProfs?: string[];
   /** Görev BECERI-SRD (144+): `skills` tablosunda olup yetkin olunmayan beceriler (alt soy beceri eki); Reliable Talent ve kontrole
@@ -1921,8 +1928,6 @@ export interface BattleState {
   turnIndex: number;
   combatants: Record<string, Combatant>;
   winner?: Side;
-  /** Görev YOLDAS-SIGMA: haritaya sığmadığı için bu savaşa giremeyen yoldaşların adları (yalnız gösterim; `yoldasYeri.ts`). */
-  yoldasBekleyen?: string[];
   /** Görev TESLIM (182+): savaş sonunda teslim olanlar için verilen karar ve verildiği an (hizalanmaya bir kez yazılır: `src/app/teslimSonuc.ts`). */
   teslimKarari?: { choice: import('./teslimSurum').TeslimKarari; zaman: string };
   /** Zar modu (Görev J): otomatik ya da fiziksel zar (yalnızca oyuncular / herkes). Eski kayıtta yok = otomatik. */
@@ -2332,6 +2337,10 @@ export type Command =
   | { type: 'grant_inspiration'; targetId: string; passToId?: string }
   /** Görev TESLIM (182+, yalnız Game Master): düşmanlar teslim oldu; savaş bitince akıbetleri (`teslim.ts`). */
   | { type: 'surrender'; ids: string[] }
+  /** Görev YOLDAS-DUDUK (215; `duduk.ts`): düdükle yoldaş çağır, düdüğe geri al; Game Master'ın savaştaki izin değişikliği. */
+  | { type: 'call_companion'; actorId: string; duduk: string; canavar: string; targetHex?: Offset; ad?: string }
+  | { type: 'recall_companion'; actorId: string }
+  | { type: 'companion_permission'; targetId: string; izin: import('../rules/duduk').YoldasIzni }
   | { type: 'surrender_fate'; choice: import('./teslimSurum').TeslimKarari; zaman: string }
   /** Görev A1: Game Master birden çok yaratığı tek can havuzunda birleştirir (`hp`/`max` verilmezse üyelerin toplamı). */
   | { type: 'create_hp_pool'; memberIds: string[]; poolId?: string; hp?: number; max?: number; label?: string }
@@ -2962,6 +2971,9 @@ export type BattleEvent =
   | { type: 'retreated'; actorId: string; ids: string[]; label: string; /** KARAR104-KALAN: çekilme yeri (yoksa `duzlem`; likantropi `likantrop`). */ floor?: string }
   /** Görev TESLIM (182+): haritadan çıkarlar (`offFloor: 'teslim'`), etkileri, alanları ve çağrıları biter; savaş sonunda seçilen akıbet. */
   | { type: 'surrendered'; ids: string[] }
+  /** Görev YOLDAS-DUDUK (215): düdük çalındı (savaştaki tek çağrı harcandı; yaratık `summoned` ile gelir), izin değişti. */
+  | { type: 'companion_called'; actorId: string; duduk: string; canavar: string }
+  | { type: 'companion_permission'; targetId: string; izin: import('../rules/duduk').YoldasIzni }
   | { type: 'surrender_fate'; choice: import('./teslimSurum').TeslimKarari; zaman: string }
   /** Kuyruk K64a (sürüm 48): ele geçirme başladı (bedene etki, ele geçiren `offFloor: 'beden'`). */
   | { type: 'possessed'; possessorId: string; hostId: string; label: string; incap: boolean; until: number }

@@ -22,7 +22,7 @@ const KARAR: Record<string, [number, string]> = {
   'battle/karadul.ts': [2, 'hedef türü ve CR: kâğıtta seviye'],
   'battle/sakatlik.ts': [1, 'yalnız parti'],
   'battle/lycanthrope.ts': [1, 'ölen karakter/canavar ayrımı'],
-  'battle/katalog109Ozel.ts': [1, 'avcı karakter arar'],
+  'battle/katalog109Ozel.ts': [2, 'avcı karakter arar; düdükle çağrılan yoldaş (canavar kaydı)'],
   'battle/yeniImza.ts': [1, 'karakter rakip arar'],
   'battle/monsterAbilities.ts': [2, 'taş ejderha imzası yalnız gerçek ejderhada'],
   'app/akinBattle.ts': [1, 'yenilen canavarın taşıdığı eşya: asıl kimlik; kâğıt bossun eşyası kendi kâğıdında'],
@@ -42,6 +42,8 @@ const KARAR: Record<string, [number, string]> = {
   'battle/ai/behaviors.ts': [1, 'saldırısı olan herkes zaten aday'],
   // Arayüz ve XP: boss kâğıt olarak görünür
   'app/durakSavasi.ts': [1, 'suya yerleşen yalnız yüzen canavar; kâğıt düşman hep karada (yalnizYuzer)'],
+  'app/akinKosu.ts': [1, 'YOLDAS-DUDUK: çağrılan yoldaş (canavar kaydı) güçlü mü'],
+  'app/yoldasSonuc.ts': [3, 'YOLDAS-DUDUK: çağrılan yoldaşın canavar kaydı düdüğe yazılır; kâğıt yoldaş olmaz'],
   'app/diceUnlock.ts': [1, 'zar teması: profil görseli'],
   'app/itemVariant.ts': [1, 'yenilen canavar varyantı'],
   'app/seruvenBattle.ts': [2, 'XP: profildeki CR'],

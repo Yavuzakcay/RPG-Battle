@@ -19,7 +19,7 @@ import type { ReactionAnswer, ReactionRequest } from '../rules/reactionChoice';
 import { komutYetkisi } from './auth';
 import type { SavedCharacter } from '../rules/builder';
 import { kadroYaz } from '../rules/kadro';
-import { yoldasGoc, yoldasKilidi } from '../rules/yoldas';
+import { dudukKilidi, dudukNormal } from '../rules/duduk';
 import { uyelikleriOf, uyelikYaz } from '../rules/odaUyeligi';
 import { anahtarUret } from './code';
 import { kanonikJson, ozet } from './hash';
@@ -141,8 +141,10 @@ export interface HostSecenek {
   katilimOnayi?: boolean;
   /** Görev ODA-4 (madde 8): savaş bitince kopyanın yeni durumu (`applyBattleResult`; ölümün nedeni olay günlüğünden); null: savaşta değil. */
   sonuc?: (kopya: SavedCharacter, state: BattleState, olaylar: readonly BattleEvent[]) => unknown;
-  /** Görev YOLDAS-SAVAS: savaş bitince yoldaşı işlenmiş kopya (`yoldasSonucu`); değişmediyse aynı nesne. */
-  yoldasSonucu?: (kopya: SavedCharacter, state: BattleState, olaylar: readonly BattleEvent[]) => SavedCharacter;
+  /** Görev YOLDAS-DUDUK: savaş bitince düdüğü ve izni işlenmiş kopya (`dudukSonucu`); değişmediyse aynı nesne. */
+  dudukSonucu?: (kopya: SavedCharacter, state: BattleState) => SavedCharacter;
+  /** Eski yoldaş kaydı → düdükler (`yoldasGecisi`; canavar verisi yüklüyken). */
+  kopyaGecisi?: (kopya: SavedCharacter) => SavedCharacter;
   /** Görev ODA-6a: kopyanın sorunları (`characterProblems`); oyuncunun değişikliği yeni sorun getirirse reddedilir. */
   karakterSorunlari?: (kopya: SavedCharacter) => string[];
   /** Görev ODA-6b: saat (ms; mesaj zamanı ve yanıt sınırı). Varsayılan `Date.now`. */
@@ -245,8 +247,8 @@ export class OdaHost {
     this.zarlar = [...(s.oncekiZarlar ?? [])];
     for (const k of s.oncekiSisler ?? []) if (sisKaydiMi(k)) this.sisler.set(k.haritaAnahtari, k);
     for (const u of s.oncekiUyeler ?? []) {
-      this.uyeler.set(u.istemciId, { istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, bagli: false, kopyalar: new Map(u.kopyalar.map((k) => [k.id, k])), ...(u.oyuncuId ? { oyuncuId: u.oyuncuId } : {}) });
-      for (const k of u.kopyalar) this.surumBaslat(k, u.revler?.[k.id] ?? 0);
+      this.uyeler.set(u.istemciId, { istemciId: u.istemciId, ad: u.ad, anahtar: u.anahtar, rol: u.rol, bagli: false, kopyalar: new Map(u.kopyalar.map((k) => [k.id, s.kopyaGecisi?.(k) ?? k])), ...(u.oyuncuId ? { oyuncuId: u.oyuncuId } : {}) });
+      for (const k of this.uyeler.get(u.istemciId)!.kopyalar.values()) this.surumBaslat(k, u.revler?.[k.id] ?? 0);
     }
   }
 
@@ -387,8 +389,8 @@ export class OdaHost {
     for (const u of this.uyeler.values()) {
       const liste = [...u.kopyalar.values()].flatMap((k0) => {
         if (!Object.values(st.combatants).some((c) => c.ownerId === k0.id && c.side === 'party')) return [];
-        // Görev YOLDAS-SAVAS: yoldaşın canı ve ölümü kopyaya ve `karakter_degisti` ile sahibine (sonuç mesajı yalnız karakterin durumu).
-        const k = this.s.yoldasSonucu?.(k0, st, this.log) ?? k0;
+        // Görev YOLDAS-DUDUK: özel düdüğün yaratığının canı ve savaşta değişen izin kopyaya ve `karakter_degisti` ile sahibine (sonuç mesajı yalnız karakterin durumu).
+        const k = this.s.dudukSonucu?.(k0, st) ?? k0;
         if (k !== k0) this.surumYaz(u, k, 'oda', []);
         const durum = f(k, st, this.log);
         if (!durum || typeof durum !== 'object') return [];
@@ -832,7 +834,10 @@ export class OdaHost {
   }
 
   /** Karakterin bu odadaki süren üyeliği (yoksa yenisi); kopyaya yalnız bu odanınki yazılır, `karakter_degisti` ile oyuncunun kaydına gider. */
-  private uyelikVer(u: HostUye, gelen: SavedCharacter): SavedCharacter {
+  private gecis(k: SavedCharacter): SavedCharacter { return this.s.kopyaGecisi?.(k) ?? k; }
+
+  private uyelikVer(u: HostUye, gelen0: SavedCharacter): SavedCharacter {
+    const gelen = this.gecis(gelen0);
     const oda = this.s.odaId;
     if (!oda) return gelen;
     const eski = this.defter.find((x) => !x.atildi && x.karakterId === gelen.id && (uyelikleriOf(gelen).some((y) => y.no === x.no) || x.uyeId === u.istemciId || (!!u.oyuncuId && x.oyuncuId === u.oyuncuId)));
@@ -847,10 +852,10 @@ export class OdaHost {
     return uyelikYaz(kopya, [{ oda, no: kayit.no, ad: this.oda.ad }]);
   }
 
-  /** Üyenin gönderdiği kâğıtta üyelik, kadro durumu, yoldaş listesi ve kilitli hizalanma odadakinden (yalnız Game Master değiştirir); ölü kâğıt salt okunur. */
+  /** Üyenin gönderdiği kâğıtta üyelik, kadro durumu, yoldaş izni, düdükler ve kilitli hizalanma odadakinden (yalnız Game Master değiştirir); ölü kâğıt salt okunur. */
   private uyeKilidi(simdiki: SavedCharacter, gelen0: SavedCharacter): SavedCharacter {
     if (simdiki.status?.dead) return simdiki;
-    const gelen = kadroYaz(yoldasKilidi(simdiki, gelen0), simdiki.kadro === 'yedek' || !!gelen0.status?.dead);
+    const gelen = kadroYaz(dudukKilidi(simdiki, gelen0), simdiki.kadro === 'yedek' || !!gelen0.status?.dead);
     const { uyelikler: _u, hizalanma: _h, ...r } = gelen;
     const uyelikler = uyelikleriOf(simdiki);
     const hizalanma = uyelikler.length && this.s.hizalanmaKilidi ? this.s.hizalanmaKilidi(simdiki, gelen) : gelen.hizalanma;
@@ -1238,7 +1243,7 @@ export class OdaHost {
   }
 
   private karakterAl(u: HostUye, gelen: SavedCharacter): void {
-    let kopya = yoldasGoc(gelen);
+    let kopya = this.gecis(dudukNormal(gelen));
     const asama = this.asama;
     const red = asama === 'savas' || asama === 'kurulum' ? { neden: 'kilitli' as const } : this.s.karakterKabul?.(u.istemciId, kopya, asama) ?? null;
     if (red) { this.gonder({ t: 'karakter_red', karakterId: kopya.id, ...red }, u.istemciId); return; }

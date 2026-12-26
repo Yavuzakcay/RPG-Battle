@@ -43,6 +43,7 @@ import { lateSummonEvents } from './monsterSetup';
 import { ftToHex, hexToFt, hexesWithin, adjacentFt, adjacentHexes } from '../rules/hexScale';
 import { mesafe166On, uzak166 } from './mesafe166';
 import { teslimOldu } from './teslimSurum';
+import { DOGUS_ISARETI, yumurtasi } from './yoldasHak';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -484,6 +485,8 @@ export function summonCleanup(state: BattleState): BattleEvent[] {
     if (!s || s.gone) continue;
     const owner = state.combatants[s.by];
     let reason: SummonVanishReason | null = null;
+    // Görev YOLDAS-DUDUK: küllerinden doğacak yoldaş (Cosmic Phoenix) yumurtası ayaktayken düdüğe dönmez.
+    if (c.hp <= 0 && c.yoldas?.dogus && ((c.pos && !c.traitTurns?.[DOGUS_ISARETI]) || yumurtasi(state, c.id))) continue;
     if (c.hp <= 0) reason = 'hp';
     else if (s.concentration && owner?.concentration?.spell !== s.spell) reason = 'concentration';
     else if (s.endsOnOwnerDeath && (!owner || owner.life === 'dead')) reason = 'owner';

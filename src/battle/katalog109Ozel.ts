@@ -11,6 +11,8 @@
  *   inince kalkar.
  * 108 ve altında hiçbiri yok. Saf; `rng` enjekte.
  */
+import { cagriliYoldas } from './dudukSurum';
+import { DOGUS_ISARETI } from './yoldasHak';
 import { sarjBekler, sarjIndex } from './nefesKip';
 import { type Offset } from '../rules/hex';
 import { getMonster } from '../data';
@@ -29,7 +31,7 @@ interface SoulBond { sinif: string; radiusFt: number; pay: number }
 const rebirthOf = (s: BattleState, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.rebirth as Rebirth | undefined;
 const bondOf = (s: Pick<BattleState, 'kuralSurumu'>, c: Combatant) => gucOf(s, gucKimligi(c))?.ozel?.soulBond as SoulBond | undefined;
 const near = (a: Combatant, b: Combatant, ft: number, S: HexScaleSrc) => !!a.pos && !!b.pos && hexToFt(uzak166(S, a, b), S) <= ft;
-const MARK = 'k109:rebirth';
+const MARK = DOGUS_ISARETI;
 
 /** Faz 2 bloğu bu yaratıkta yeniden doğuşla değişti mi (faz2.ts atlar). */
 export const rebirthReplacesPhase = (s: BattleState, c: Combatant): boolean => !!rebirthOf(s, c);
@@ -40,7 +42,7 @@ export function rebirthEvents(state: BattleState, rng: import('../rules/dice').R
   const out: BattleEvent[] = [];
   for (const c of Object.values(state.combatants)) {
     const r = rebirthOf(state, c);
-    if (!r || c.hp > 0 || !c.pos || c.traitTurns?.[MARK] || c.summon) continue;
+    if (!r || c.hp > 0 || !c.pos || c.traitTurns?.[MARK] || (c.summon && !cagriliYoldas(c))) continue;
     out.push({ type: 'trait_turn', actorId: c.id, trait: MARK, key: `r${state.round}` },
       { type: 'map_note', text: `${c.name}: Rebirth from Ashes — Supernova!` });
     for (const o of Object.values(state.combatants)) {
@@ -55,7 +57,9 @@ export function rebirthEvents(state: BattleState, rng: import('../rules/dice').R
     let id = `${c.id}-ember-egg`;
     for (let n = 2; state.combatants[id]; n++) id = `${c.id}-ember-egg-${n}`;
     const base = combatantFromMonster(m, { id, name: `${m.name} (${c.name})`, kuralSurumu: state.kuralSurumu ?? 1 });
-    const egg: Combatant = { ...base, side: c.side, pos: c.pos as Offset, initiative: c.initiative, speed: 0,
+    const egg: Combatant = { ...base, side: c.side,
+      // Görev YOLDAS-DUDUK: yoldaşın yumurtası da sahibinin yaratığıdır ve partiyi ayakta tutmaz.
+      ...(cagriliYoldas(c) ? { ownerId: c.ownerId, avatar: { ...base.avatar, bg: c.avatar.bg }, yoldas: { no: '', ayaktaTutmaz: true as const } } : {}), pos: c.pos as Offset, initiative: c.initiative, speed: 0,
       effects: [...(base.effects ?? []), { id: `k109:egg:${id}`, name: m.name, sourceId: c.id, k109: { eggOf: c.id } } as ActiveEffect] };
     out.push(...lateSummonEvents(state, { type: 'summoned', ownerId: c.id, spell: 'Rebirth from Ashes', combatant: egg, index: state.order.indexOf(c.id) + 1 }));
   }
@@ -75,6 +79,15 @@ export function eggHatchEvents(state: BattleState, id: string): BattleEvent[] {
     { type: 'hp_adjusted', targetId: o.id, hpAfter: Math.min(o.maxHp, r.hp), life: 'alive' },
     ...(i >= 0 && sarjBekler(o, i) ? [{ type: 'recharge_rolled', actorId: o.id, attackIndex: sarjIndex(o, i), d6: 6, recharged: true } as BattleEvent] : []),
     { type: 'hp_adjusted', targetId: egg.id, hpAfter: 0, life: 'dead' }];
+}
+
+/** Görev YOLDAS-DUDUK: savaş ortasında çağrılan bağlı yaratık: aynı iki etki (sırası sahibinin ardında kalır). */
+export function soulBondEvents(state: BattleState, id: string): BattleEvent[] {
+  const c = state.combatants[id], b = c && katalog109On(state) ? bondOf(state, c) : undefined;
+  const avci = b && state.order.map((x) => state.combatants[x]!).find((h) => h.side === c!.side && !h.monsterId && h.hp > 0 && h.avatar?.look?.classId === b.sinif);
+  if (!c || !avci) return [];
+  return [{ type: 'effect_added', targetId: c.id, effect: { id: 'k109:soul-bond', name: 'Hunter Soul Bond', sourceId: avci.id, k109: { soulBondOf: avci.id } } as ActiveEffect },
+    { type: 'effect_added', targetId: avci.id, effect: { id: `k109:soul-bond:${c.id}`, name: 'Hunter Soul Bond', sourceId: c.id, concAdv: true } as ActiveEffect }];
 }
 
 /** Savaş başı: Soul Bond (Avcı ardına sıra, aynı inisiyatif; iki tarafa süren etki). `startBattle` sıralamadan sonra çağırır. */

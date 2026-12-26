@@ -1,18 +1,27 @@
-/** Görev YOLDAS-SAVAS: biten savaştan yoldaşın kaydı (ana parçada: motoru içe aktarmaz; savaşa giriş `app/yoldas.ts`). */
-import type { BattleEvent, BattleState } from '../battle/types';
-import { olumNedeni } from '../battle/olumNedeni';
-import { kalanHaklar } from '../battle/yoldasHak';
+/** Görev YOLDAS-DUDUK: biten savaştan düdüğün kaydı (ana parçada: motoru içe aktarmaz; savaşa giriş `battle/duduk.ts`). */
+import type { BattleState, Combatant } from '../battle/types';
+import { kalanHaklar, yumurtasi } from '../battle/yoldasHak';
 import type { SavedCharacter } from '../rules/builder';
-import { yoldasDurumYaz, yoldaslarOf, type YoldasDurumu } from '../rules/yoldas';
+import { DUDUKLER, dudukDurumYaz, izinYaz, ozelDuduk, type DudukDurumu } from '../rules/duduk';
+import { yaratiginDudugu } from '../rules/dudukKural';
 
-/** Sahibinin kaydındaki yoldaş: kalan can, Exhaustion, azalan haklar; öldüyse zaman, harita ve neden. Yoldaş savaşta değilse aynı nesne. */
-export function yoldasSonucu(ch: SavedCharacter, state: BattleState, ek?: { olaylar?: readonly BattleEvent[]; zaman?: string }): SavedCharacter {
-  const c = Object.values(state.combatants).find((x) => x.yoldas && (x.allegiance?.ownerId ?? x.ownerId) === ch.id);
-  const y = c && yoldaslarOf(ch).find((k) => k.no === c.yoldas!.no);
-  if (!c || !y || state.status !== 'finished') return ch;
-  const harita = state.map?.id, kaynak = kalanHaklar(c);
-  const d: YoldasDurumu = c.life === 'dead'
-    ? { hp: 0, olu: true, olum: { zaman: ek?.zaman ?? new Date().toISOString(), neden: 'savas', ...(harita ? { harita } : {}), ...olumNedeni(state, ek?.olaylar, c.id) } }
-    : { ...(c.hp < (c.yoldas!.tam ?? c.maxHp) ? { hp: Math.max(0, c.hp) } : {}), ...((c.exhaustion ?? 0) > 0 ? { bitkinlik: c.exhaustion } : {}), ...(kaynak ? { kaynak } : {}) };
-  return yoldasDurumYaz(ch, y.no, d);
+const sahibi = (c: Combatant): string | null => c.allegiance?.ownerId ?? c.ownerId;
+/**
+ * Sahibin kaydı: özel düdüğün yaratığı kalan canını, Exhaustion'ını ve azalan haklarını korur (dinlenmişse kayıt silinir), düştüyse uzun
+ * dinlenme ister; hayvan ve füzyonun kaydı yoktur. Eski düzende (214 ve altı) süren savaşın yoldaşı da kendi düdüğüne yazılır. Game
+ * Master'ın savaşta değiştirdiği izin karaktere geçer. Değişen yoksa aynı nesne.
+ */
+export function dudukSonucu(ch: SavedCharacter, state: BattleState): SavedCharacter {
+  if (state.status !== 'finished') return ch;
+  const benim = Object.values(state.combatants).filter((c) => sahibi(c) === ch.id && !c.civilian);
+  const izinli = benim.find((c) => c.duduk?.izinDegisti);
+  const out = izinli ? izinYaz(ch, izinli.duduk!.izin) : ch;
+  const c = benim.find((x) => x.yoldas && !!x.monsterId && (x.yoldas.duduk || x.yoldas.no));
+  const duduk = c && (c.yoldas!.duduk ?? yaratiginDudugu(c.monsterId!));
+  if (!c || !duduk || !DUDUKLER[duduk] || !ozelDuduk(duduk)) return out;
+  // Geri alınan canını saklar; küllerinden doğacak olan (yumurtası ayakta) doğuş canıyla döner.
+  const hp = c.yoldas!.geriHp ?? (c.hp > 0 || !c.yoldas!.dogus || !yumurtasi(state, c.id) ? Math.max(0, c.hp) : c.yoldas!.dogus);
+  const tam = c.yoldas!.tam ?? c.maxHp, kaynak = kalanHaklar(c), bitkinlik = c.exhaustion ?? 0;
+  const d: DudukDurumu = { canavar: c.monsterId!, ...(hp <= 0 ? { dustu: true as const } : hp < tam ? { hp, tam } : {}), ...(bitkinlik ? { bitkinlik } : {}), ...(kaynak ? { kaynak } : {}) };
+  return dudukDurumYaz(out, duduk, Object.keys(d).length > 1 ? d : null);
 }

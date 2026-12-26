@@ -8,6 +8,8 @@ import data from '../../data/gem-tam2.json';
 export type Hat = 'alpha' | 'omega' | 'delta' | 'sigma' | 'gamma';
 const D = data as unknown as { kimlikler: Record<Hat, string[]>; yoldas: Record<Hat, Record<string, unknown> & { ad: string }> };
 
+/** Hat → evre sırasıyla canavar kimlikleri. */
+export const HATLAR: Record<Hat, string[]> = D.kimlikler;
 /** Yoldaş ejderhanın hattı, evresi (0 Yavru … 3 Kadim) ve yoldaş gücünün adı; taş ejderha değilse undefined. */
 export function gemYoldasOf(monsterId: string): { hat: Hat; evre: number; ad: string } | undefined {
   for (const [hat, ids] of Object.entries(D.kimlikler) as Array<[Hat, string[]]>) {
@@ -16,6 +18,8 @@ export function gemYoldasOf(monsterId: string): { hat: Hat; evre: number; ad: st
   }
   return undefined;
 }
+/** Hattın yoldaş gücünün adı. */
+export const hatGucu = (hat: Hat): string => D.yoldas[hat].ad;
 /** Sigma "Radiant Mending": zaferden sonra bir kez partideki herkese iyileştirme zarı. */
 export const radiantMendingDice = (evre: number): string => (D.yoldas.sigma.zafer as string[])[evre] ?? '2d8';
 /** Gamma "Force Bulwark": savaş başında partideki herkese geçici can. */
