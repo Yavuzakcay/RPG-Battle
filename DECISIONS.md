@@ -2,15 +2,16 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## KARAKTER-SABLON: 24 hazır karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
+## HAZIR-24: 1–20. seviye planı hazır 30 karakter (2026-12-26; yalnız arayüz ve veri, kural, kayıt ve oda sürümü aynı)
 
-- **Yer:** Hızlı kurun üstünde "Hazır karakterden başla"; kart seçilince Hızlı kura dolu karakterle dönülür. Her adım sonra değişir; oyuncunun kendi yazdığı ad ve yükselttiği seviye korunur.
-- **Seviye 3 ile gelir** (⚠ görevde yazmıyordu): karttaki alt sınıf ve jetonu 3. seviyede açılır, 1. seviyede hepsi sade kıyafetli görünürdü. Hızlı kurda seviye seçimi yalnız hazır karakterde çıkar (veri `seviye`).
-- **Tek öneri yolu:** şablon yalnız kimlik ve donanım taşır, gerisi `withSuggestions`. İki boşluğu kapandı (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar.
-- **Donanım:** 24'ünde de zırh ve silah eğitimi tutar. Harp Koleji'nin zırhı 3. seviyenin altında sınıfın önerilen donanımına iner, 3'te geri gelir. Keskin Ezgi silah yetkinliği vermediği için şablonu kılıç yerine hançerle.
-- **Dağın Baltası Barbarian:** cüce Fighter jetonlarının hiçbirinde balta yok, Varis Yolu'nunkinde var. "Savaşçı" araması onu da bulur.
-- **Korunan figürler:** ad, yer ve evren adı hiçbir metinde yok. Tanıdık bir figürü andıran alt sınıf jetonları (Silahşör, Asi, Öncü, Sessiz Ecel, insan Element Disiplini ve İbliskıran) şablonlarda kullanılmadı.
-- **Arama:** başlık, etiket, tür, sınıf, alt sınıf ve silah adında sözcük başından, iki dilde birden; tanıtım cümlesi aranmaz. Sonuç yoksa harf ikilisi benzerliğiyle en yakın üçü.
+- **İlk seçim:** yeni karakter "Hazır karakter" ya da "Sıfırdan yarat" ile başlar; ikincisi eski Hızlı kur. KARAKTER-SABLON'un araması, etiketleri ve en yakın eşleşmesi kalktı, yerine sınıf süzgeci ve seviye seçici (varsayılan 3).
+- **Tek plan:** her seçim geldiği seviyeyle yazılı, N. seviye süzülerek çıkar; bu yüzden 5'teki feat 12'de değişemez. Yalnız büyü değişir (seviye başına bir değişim). İlk hâli öneri yolundan, tip düzeltmeleri `scripts/hazir-karakter-tip.ts`'ten.
+- **Eşyalar:** SRD tablosu kadar. Oyunda çalışan yalnız iki Common eşya var (Potion of Healing, Potion of Climbing), herkeste aynı. Nadirliği SRD'de "Varies" olanların (iksirler, +1/+3) kendi nadirliği esas alındı.
+- **Düz Human:** kültür boş gelir, öneri doldurmaz; kaydedilince açılışta "alt soy seç" bildirimi de çıkmaz.
+- **Düzenle:** seviye değişince dokunulmamış seçim plandan gelir, değiştirilen kalır; o seviyede seçilemeyen seçim (ör. 1. seviyede 3. seviye büyü) bekler, seviye çıkınca döner. Oyuncunun seçimi plandaki bir feat'i ya da 20 sınırını bozarsa plan yuvası öneriyle dolar. Başka alt sınıf seçilince yeni alt sınıfta geçersiz kalan büyüler düşer.
+- **Zehirli Çiçek erkek yapılınca** Karadul Çemberi yerine druid'in önerilen alt sınıfı gelir, uyarı çıkar; yeniden kadın yapılınca önceki hâl döner.
+- **Buzul Akıncısı'nın iki baltası** Greataxe ve Handaxe: aynı silahtan iki tane taşınamıyor, Battleaxe de yan elde kullanılamıyor.
+- **Öneri yolunda düzelen** (yeni karakterin hepsinde): Skilled feat'inin becerileri önerilir, hazır gelen donanımda boş Weapon Mastery hakkı dolar, alt sınıf değişince fazla kalan sınıf becerisi düşer.
 
 ## METIN-SON: turda tek tepki, Uzman Kahin'in yuvası, temiz yazılar (2026-12-26; kural sürümü 213, kayıt sürümü aynı)
 
