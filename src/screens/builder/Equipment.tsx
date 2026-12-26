@@ -324,7 +324,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
             </div>
             {ITEM_KINDS.filter((k) => !kindF || kindF === k).map((k) => {
               // Görev KATALOG-GUC-TAM D: mühür taşları yalnız yuvadan takılır (gevşek taş etkisiz), eşya listesinde yok.
-              const all = items.filter((it) => itemKind(it) === k && !isStone(it.id));
+              const all = items.filter((it) => itemKind(it) === k && !isStone(it.id) && !it.gizli);
               const list = all.filter((it) => !s.itemNames.includes(it.name) && !s.canta?.includes(it.name) && (!tierF || itemTier(it) === tierF)
                 && (!itemQ || it.name.toLowerCase().includes(itemQ.toLowerCase())));
               if (!list.length) return null;
