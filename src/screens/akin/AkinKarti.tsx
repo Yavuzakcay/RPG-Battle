@@ -1,7 +1,7 @@
 /** Görev AKIN-20: tablodaki bir akının kartı (zorluk başına bir): ad, tema, final bossu ve çizimi, savaş sayısı, görevler, en iyi derece. */
 import { kadroHayvani } from '../../app/kadro';
-import { isKagitKey, kagitSheet } from '../../app/sheetFoe';
-import { monsterAvatar, sheetAvatar } from '../../battle/avatar';
+import { isKagitKey, kagitSheet, sheetFoeAvatar } from '../../app/sheetFoe';
+import { monsterAvatar } from '../../battle/avatar';
 import type { Avatar } from '../../battle/types';
 import { getMonster } from '../../data';
 import { getLang, t } from '../../i18n';
@@ -11,7 +11,7 @@ import { AvatarBadge } from '../../ui/Avatar';
 
 /** Yaratığın adı ve rozeti (kâğıt boss kendi kâğıdından). */
 export function yaratik(id: string): { ad: string; avatar: Avatar | null } {
-  if (isKagitKey(id)) { const k = kagitSheet(id); return { ad: k?.name ?? '', avatar: k ? sheetAvatar(k) : null }; }
+  if (isKagitKey(id)) { const k = kagitSheet(id); return { ad: k?.name ?? '', avatar: k ? sheetFoeAvatar(k) : null }; }
   const m = getMonster(id);
   return { ad: m.name, avatar: monsterAvatar(m) };
 }

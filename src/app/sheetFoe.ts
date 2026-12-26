@@ -7,6 +7,9 @@
  */
 import registry from '../../data/kagit-dusmanlar.json';
 import { combatantFromSheet, type Combatant } from '../battle';
+import { sheetAvatar } from '../battle/avatar';
+import { bossAvatar } from '../battle/bossFazlar';
+import type { Avatar } from '../battle/types';
 import { spells } from '../data';
 import type { CarryRule } from '../rules/carry';
 import { averageDamage, estimateCr, type CrEstimate } from '../rules/crEstimate';
@@ -45,6 +48,9 @@ export const bossMapsOf = <M extends { id: string }>(sheets: CharacterSheet[], a
 export function kayitSheet(k: { sheet: CharacterSheet; cr?: string }): CharacterSheet {
   return k.cr ? { ...k.sheet, bossProfili: { ...(k.sheet.bossProfili ?? {}), cr: k.cr } } : k.sheet;
 }
+
+/** Kâğıt düşmanın jetonu, savaşçı kurmadan (kartlar): savaştakiyle aynı, boss profilinin görseli yoksa karakter jetonu. */
+export const sheetFoeAvatar = (sheet: CharacterSheet): Avatar => bossAvatar(sheet.bossProfili?.gorsel, sheet.name) ?? sheetAvatar(sheet);
 
 /** Kâğıttan düşman savaşçı (tam can, dolu kaynak; sahibi yok). */
 export function sheetFoeCombatant(sheet: CharacterSheet, opts: { id: string; name?: string; carryRule?: CarryRule }): Combatant {
