@@ -16,6 +16,7 @@ import { armorDetail, itemSummary, weaponDetail } from '../ui/equipmentText';
 import { featInfo, featureSummary, masteryDescription } from '../ui/descriptions';
 import { allInvocations } from '../rules/invocations';
 import { hexCount } from '../rules/footprint';
+import { itemTier } from '../rules/itemCategory';
 import { hizNotu, monsterSenses, suzulur } from '../rules/duyu';
 import { gemTam3Monster } from '../battle/gemTam3Core';
 import { gemHatOf } from '../battle/gemTam2Core';
@@ -67,6 +68,8 @@ export interface DexEntry {
   views?: Array<{ id: string; label: string; img: string; battle?: boolean }>;
   /** Görev UNUTULANLAR-1 PR 2: evrim şeridi, aynı hattın evreleri küçükten büyüğe (kendisi dahil). Yalnız kartı olan evreler. */
   evrim?: Array<{ id: string; name: string; cr: string; img: string }>;
+  /** Görev CANAVAR-ESYA: canavarın üstünde taşıdığı eşyalar (kendi eşya sayfasına bağlantı). */
+  tasinan?: Array<{ id: string; name: string; nadirlik: string; img: string }>;
   /** Görev KESIM-VE-EKLEME: sayfanın üst bandı (boss giriş kartı görseli; `public/` yolu). */
   banner?: string;
 }
@@ -110,6 +113,8 @@ export interface DexExtras {
   fuzyonEbeveyn?: Record<string, Array<{ tr: string; en: string }>>;
   /** Görev UNUTULANLAR-1 PR 2: evrim hatları (kimlikler, küçükten büyüğe; `data/evrim-hatlari.json` + mücevher `hatlar`). Mühür Ruhları kayıttan. */
   evrimHatlari?: string[][];
+  /** Görev CANAVAR-ESYA: canavar → taşıdığı eşya kimlikleri (`data/canavar-esya.json`). */
+  canavarEsya?: Record<string, string[]>;
   /** ANLATI-VE-MEKANIK 6: yeni yaratık ve füzyonun anlatı metni (TR/EN; kartın açıklaması). */
   katalogAnlati?: Record<string, { tr: string; en: string }>;
 }
@@ -194,8 +199,8 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
     loadEnMonsterDescriptions().then(() => enDescriptions as unknown as Record<string, Record<string, string>>),
     import('../../data/srd/classes.json'),
   ]);
-  const [feats, kadimJson, yeniJson, fuzyonJson, cuggulJson, cekirdekJson, evrimJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),
-    import('../../data/canavarlar-yeni.json'), import('../../data/canavarlar-fuzyon.json'), import('../../data/canavarlar-cuggul.json'), import('../../data/canavarlar-cekirdek.json'), import('../../data/evrim-hatlari.json'),
+  const [feats, kadimJson, yeniJson, fuzyonJson, cuggulJson, cekirdekJson, evrimJson, esyaJson] = await Promise.all([import('../../data/canavar-ozellik.json'), import('../../data/canavarlar-kadim.json'),
+    import('../../data/canavarlar-yeni.json'), import('../../data/canavarlar-fuzyon.json'), import('../../data/canavarlar-cuggul.json'), import('../../data/canavarlar-cekirdek.json'), import('../../data/evrim-hatlari.json'), import('../../data/canavar-esya.json'),
     loadMonsterDescriptions()]);
   const placeList = places.default as unknown as Array<{ id: string; tema?: string; ortam?: string[] }>;
   // KATALOG-F2: kadim yaratıkların yan tabloları (tür/hizalanma/durum bağışıklığı, tema, özellik listesi) SRD tablolarıyla aynı biçimde.
@@ -222,6 +227,7 @@ export async function loadDexExtras(): Promise<Omit<DexExtras, 'mapNames'>> {
     katalogViews: Object.assign({}, ...ekler.map((e) => e.gorunumler ?? {})),
     katalogBanner: Object.assign({}, ...ekler.map((e) => e.giris ?? {})),
     fuzyonEbeveyn: Object.assign({}, ...ekler.map((e) => e.ebeveyn ?? {})),
+    canavarEsya: esyaJson.default.canavarlar as Record<string, string[]>,
     evrimHatlari: [...Object.values(kadim.hatlar).map((h) => h.kimlikler), ...evrimJson.default.hatlar],
     katalogAnlati: Object.assign({}, ...ekler.map((e) => e.anlati ?? {})),
     ...(await loadKatalogExtras()),
@@ -519,6 +525,17 @@ function evrimSeridi(kartlar: DexEntry[], x: Omit<DexExtras, 'mapNames'>): void 
   }
 }
 
+/** Görev CANAVAR-ESYA: canavar kartına "Üstünde taşıdığı" (yalnız Dungeondex'te sayfası olan eşyalar). */
+function tasinanEsya(kartlar: DexEntry[], esyalar: readonly DexEntry[], tablo: Record<string, string[]>): void {
+  const sayfa = new Map(esyalar.map((e) => [e.id, e]));
+  const kayit = new Map(items.map((i) => [i.id, i]));
+  const ad = t().dex.pro.katNadirlik;
+  for (const k of kartlar) {
+    const l = (tablo[k.id] ?? []).flatMap((id) => { const e = sayfa.get(id), it = kayit.get(id); return e ? [{ id, name: e.name, nadirlik: ad[it ? itemTier(it) : 'siradan'] ?? '', img: `esya/kucuk/${id}.webp` }] : []; });
+    if (l.length) k.tasinan = l;
+  }
+}
+
 /** Faz 2 bölümünün başlığı: eşiği yarı canın altında olan (Cosmic Phoenix, 0 HP) "yarı can" yazmaz. */
 const fazBaslik = (m: Monster): string => ((m.faz2?.esik ?? 0.5) < 0.5 ? t().dex.kat.phaseOnly : t().dex.kat.phase2);
 
@@ -682,6 +699,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     };
   });
   evrimSeridi(canavar, x);
+  tasinanEsya(canavar, esya, x.canavarEsya ?? {});
   // Görev BOSS-ADLARI-DEX: kâğıt bosslar (Hex, Tarvok, Mora; yalnız Dungeondex, savaştaki canavar listesinde yok).
   canavar.push(...(x.bosslar ?? []).map((b) => ('pending' in b ? bossStubCard(b) : bossCard(b, condName, typeName, spellsByName, x.katalogAdlar))));
 

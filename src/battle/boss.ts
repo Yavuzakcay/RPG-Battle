@@ -519,7 +519,7 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
     if (Object.keys(fx).length) out.push({ type: 'effect_added', targetId: t.id, effect: { id: `leg:${b.id}:${a.id}:${t.id}`, name: a.tr, sourceId: b.id, until, ...fx } as ActiveEffect });
     if (m201 && a.dagit) out.push(...buyuleriDagit(applyEvents(s, out), t.id));
     if (a.exhaustion) out.push({ type: 'exhaustion_changed', targetId: t.id, level: Math.min(6, (t.exhaustion ?? 0) + a.exhaustion), reason: a.tr });
-    if (a.push && t.pos && b.pos) out.push(...pushAway(applyEvents(s, out), b, t, Math.floor(ftToHex(a.push, s)), rng));
+    if (a.push && t.pos && b.pos) out.push(...pushAway(applyEvents(s, out), b, t, Math.floor(ftToHex(a.push, s)), rng, a.damageType === 'thunder'));
     // GECE-KATALOG-KALAN (110; yalnız `data/katalog-gucler.json` `s110` efsanevi eklemesi): başarısızda bossa doğru çekme ve
     // elde tutulan silahları düşürme (Titan Dream Call; el modeli açıkken).
     if (a.pull && t.pos && b.pos) out.push(...forcedMove(applyEvents(s, out), t.id, 'pull', a.pull, b.id, rng, { origin: b.pos }));
@@ -594,9 +594,9 @@ export function legendaryTeleport(s: BattleState, b: Combatant, a: LegendaryActi
 }
 
 /** Düz itme (Cold Gale): kaynaktan uzağa `hexes` altıgen, engelde durur. */
-export function pushAway(s: BattleState, src: Combatant, t: Combatant, hexes: number, rng: Rng): BattleEvent[] {
+export function pushAway(s: BattleState, src: Combatant, t: Combatant, hexes: number, rng: Rng, /** Ses dalgası mı. */ ses = false): BattleEvent[] {
   // Kuyruk K53: sürüm 24+ tek zorla hareket girişi (varış kuralları, çarpma).
-  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'push', hexToFt(hexes, s), 'legendary', rng, { origin: src.pos });
+  if (ruleVersion(s) >= MOTION_VERSION && src.pos) return forcedMove(s, t.id, 'push', hexToFt(hexes, s), 'legendary', rng, { origin: src.pos, ...(ses ? { ses } : {}) });
   let at = hexOf(t);
   const size = sizeOfMap(s);
   for (let i = 0; i < hexes; i++) {

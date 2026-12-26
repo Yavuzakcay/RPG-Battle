@@ -10,7 +10,8 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { getClass, items } from '../data';
 import { currentStatus, fullStatus, longRestStatus, shortRestStatus, type CharacterStatus, type ZeroHpRest, zeroHpWakeHours } from '../rules/characterRest';
 import { dirilenDurum } from '../rules/kadro';
-import { deneme, dirilisHp, dirilterekDinlen, diriltenler, kosuKisaKalan, kosuOdulleri, kosuUzunKalan, yuvaHarca } from './kosu';
+import { dirilenYoldas, type Yoldas } from '../rules/yoldas';
+import { deneme, dirilisHp, dirilterekDinlen, diriltenler, kosuKisaKalan, kosuOdulleri, kosuUzunKalan, yoldaslaDinlen, yuvaHarca } from './kosu';
 import type { JourneyCommand, JourneyEvent, JourneyMember, JourneyResult, JourneyState, JourneyStop } from './types';
 
 export const JOURNEY_RULES = ayar as {
@@ -98,7 +99,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       id: cmd.id, route: cmd.route, seed: cmd.seed, difficulty: cmd.difficulty, progression: cmd.progression,
       stop: 0, stopDone: settledOnArrival(first), hour: JOURNEY_RULES.startHour + (first?.travelHours ?? 0), lastLongRest: JOURNEY_RULES.startHour,
       shortRests: 0, gold: 0, potions: 0, xp: 0, level: cmd.route.level,
-      party: cmd.party.map((p) => ({ id: p.id, name: p.name, sheet: p.sheet, status: currentStatus(p.sheet, p.status) })),
+      party: cmd.party.map((p) => ({ id: p.id, name: p.name, sheet: p.sheet, status: currentStatus(p.sheet, p.status), ...(cmd.route.kosu && p.yoldas ? { yoldas: p.yoldas } : {}) })),
       result: null,
       ...(cmd.route.branching && first ? { path: [first.id] } : {}),
       ...(cmd.route.kosu ? { kosu: { kisaEk: 0, uzun: 0 } } : {}),
@@ -117,7 +118,8 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       const kosu = !!state.route.kosu;
       // Görev AKIN: kazanılan savaştan sonra baygın üye 1 HP ile ayılır (SRD 5.2.1: Stable yaratık 1d4 saatte 1 HP kazanır).
       const statuses = kosu && won ? Object.fromEntries(Object.entries(cmd.statuses).map(([id, st]) => [id, !st.dead && st.hp <= 0 ? { ...st, hp: 1 } : st])) : cmd.statuses;
-      const oduller = kosu && won && !state.route.kosu?.odulsuz && cmd.gorev !== 'basarisiz' && !isFinalStop(state) ? kosuOdulleri(cmd.oduller ?? [], state.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status }))) : [];
+      const yoldaslar = !kosu || !cmd.yoldaslar ? {} : won ? Object.fromEntries(Object.entries(cmd.yoldaslar).map(([id, y]) => [id, !y.olu && y.hp !== undefined && y.hp <= 0 ? { ...y, hp: 1 } : y])) : cmd.yoldaslar;
+      const oduller = kosu && won && !state.route.kosu?.odulsuz && cmd.gorev !== 'basarisiz' && !isFinalStop(state) ? kosuOdulleri(cmd.oduller ?? [], state.party.map((m) => ({ ...m, status: statuses[m.id] ?? m.status, ...(yoldaslar[m.id] ? { yoldas: yoldaslar[m.id] as Yoldas } : {}) }))) : [];
       const events: JourneyEvent[] = [{
         type: 'battle_recorded', stopId: stop.id, outcome: cmd.outcome, statuses, xp: won ? cmd.xp : 0,
         gold: won ? Math.round(cmd.xp * JOURNEY_RULES.altinKatsayi) : 0, potions: won ? stop.potions ?? 0 : 0,
@@ -125,6 +127,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
         ...(kosu && cmd.harcanan && Object.keys(cmd.harcanan).length ? { harcanan: cmd.harcanan } : {}),
         ...(oduller.length ? { oduller } : {}),
         ...(kosu && won && cmd.gorev ? { gorev: cmd.gorev } : {}),
+        ...(Object.keys(yoldaslar).length ? { yoldaslar } : {}),
       }];
       // Kuyruk 21 D3: ödüllü savaş durağı (hazine): kazanınca ganimet.
       if (won && stop.reward) events.push({ type: 'reward_claimed', stopId: stop.id, gold: stop.reward.gold, potions: stop.reward.potions, items: [...stop.reward.items] });
@@ -148,7 +151,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
         rolls[m.id] = r.rolls;
       }
       const free = freeShortRest(state);
-      return done(state, [{ type: 'short_rested', statuses, rolls, hour: state.hour + JOURNEY_RULES.shortRestHours, ...(free ? { free: currentStop(state)?.id as string } : {}) }]);
+      return done(state, [{ type: 'short_rested', ...yoldaslaDinlen(state.party, statuses, 'kisa'), rolls, hour: state.hour + JOURNEY_RULES.shortRestHours, ...(free ? { free: currentStop(state)?.id as string } : {}) }]);
     }
     case 'long_rest': {
       const why = longRestBlock(state);
@@ -159,7 +162,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       const statuses = Object.fromEntries(state.party.filter(alive).map((m) => [m.id, longRestStatus(m.sheet, m.status, undefined, mode)]));
       // Görev KARAR104-KALAN (SRD 5.2.1 s. 18): 0 HP'de biri varsa kalkışı 1d4 saat sürer, saate eklenir (SRD kipinde).
       const wake = zeroHpWakeHours(state.party.filter(alive).map((m) => m.status), mode, rng);
-      const events: JourneyEvent[] = [{ type: 'long_rested', statuses, hour: state.hour + JOURNEY_RULES.longRestHours + wake, ...(wake ? { wakeHours: wake } : {}) }];
+      const events: JourneyEvent[] = [{ type: 'long_rested', ...yoldaslaDinlen(state.party, statuses, 'uzun'), hour: state.hour + JOURNEY_RULES.longRestHours + wake, ...(wake ? { wakeHours: wake } : {}) }];
       // XP kipinde seviye yalnızca uzun dinlenmede (TASARIM §3).
       const need = nextLevelXp(state.level);
       if (state.progression === 'xp' && need !== null && state.xp >= need) events.push({ type: 'leveled', level: state.level + 1 });
@@ -232,6 +235,7 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       if (prize.tur === 'kisa') return done(state, [{ type: 'prize_picked', prize }]);
       const m = state.party.find((x) => x.id === cmd.memberId);
       if (!m) return fail('Üye seçilmeli.');
+      if (prize.tur === 'diriltme' && cmd.yoldas) return m.yoldas?.olu ? done(state, [{ type: 'prize_picked', prize, memberId: m.id, yoldas: true }]) : fail('Bu üyenin ölü yoldaşı yok.');
       if (prize.tur === 'diriltme') return alive(m) ? fail('Bu üye ölü değil.') : done(state, [{ type: 'prize_picked', prize, memberId: m.id }]);
       if (!alive(m)) return fail('Ölü üye eşya alamaz.');
       if (esyasiVar(m.sheet, prize.ad)) return fail('Bu üyede bu eşya zaten var.');
@@ -252,6 +256,10 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
 const setStatuses = (s: JourneyState, statuses: Record<string, CharacterStatus>): JourneyState =>
   ({ ...s, party: s.party.map((m) => (statuses[m.id] ? { ...m, status: statuses[m.id] as CharacterStatus } : m)) });
 
+/** Görev AKIN-YOLDAS: yoldaşların yeni hâli. */
+const setYoldaslar = (s: JourneyState, l: Record<string, Yoldas> | undefined): JourneyState =>
+  (l ? { ...s, party: s.party.map((m) => (l[m.id] ? { ...m, yoldas: l[m.id] as Yoldas } : m)) } : s);
+
 /** Görev AKIN: harcanan eşyalar üyenin (kopya) çantasından düşer. */
 const withoutItems = (s: JourneyState, harcanan: Record<string, string[]>): JourneyState => (Object.keys(harcanan).length === 0 ? s
   : { ...s, party: s.party.map((m) => (harcanan[m.id]?.length ? { ...m, sheet: { ...m.sheet, itemNames: m.sheet.itemNames.filter((n) => !harcanan[m.id]?.includes(n)) } } : m)) });
@@ -263,16 +271,16 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
     case 'reward_claimed':
       return { ...s, stopDone: true, gold: s.gold + e.gold, potions: s.potions + e.potions, items: [...(s.items ?? []), ...e.items] };
     case 'battle_recorded':
-      return { ...withoutItems(setStatuses(s, e.statuses), e.harcanan ?? {}), stopDone: true, xp: s.xp + e.xp, gold: s.gold + e.gold, potions: s.potions + e.potions,
+      return { ...withoutItems(setYoldaslar(setStatuses(s, e.statuses), e.yoldaslar), e.harcanan ?? {}), stopDone: true, xp: s.xp + e.xp, gold: s.gold + e.gold, potions: s.potions + e.potions,
         ...((e.oduller?.length || e.gorev) && s.kosu ? { kosu: { ...s.kosu, ...(e.oduller?.length ? { oduller: e.oduller } : {}), ...(e.gorev ? { gorevler: { ...s.kosu.gorevler, [e.stopId]: e.gorev } } : {}) } } : {}),
         ...(e.flags?.length ? { flags: [...new Set([...(s.flags ?? []), ...e.flags])] } : {}) };
     case 'leveled':
       return { ...s, level: e.level, party: s.party.map((m) => (m.sheet.level < e.level ? { ...m, sheet: { ...m.sheet, level: e.level } } : m)) };
     case 'short_rested':
       // V6: durağın serbest kısa dinlenmesi sınıra sayılmaz.
-      return e.free ? { ...setStatuses(s, e.statuses), hour: e.hour, freeRestAt: e.free } : { ...setStatuses(s, e.statuses), hour: e.hour, shortRests: s.shortRests + 1 };
+      return e.free ? { ...setStatuses(s, e.statuses), hour: e.hour, freeRestAt: e.free } : { ...setYoldaslar(setStatuses(s, e.statuses), e.yoldaslar), hour: e.hour, shortRests: s.shortRests + 1 };
     case 'long_rested': {
-      const dinlenen = setStatuses(s, e.statuses);
+      const dinlenen = setYoldaslar(setStatuses(s, e.statuses), e.yoldaslar);
       if (e.dirilen && s.kosu) return { ...dinlenen, hour: e.hour, lastLongRest: e.hour, kosu: { ...s.kosu, kamp: dinlenen.party } };
       return { ...dinlenen, hour: e.hour, lastLongRest: e.hour,
         // Görev AKIN: koşunun hakları bütün güzergâh için; uzun dinlenme kısaları yenilemez.
@@ -302,6 +310,7 @@ export function reduceJourney(s: JourneyState | null, e: JourneyEvent): JourneyS
       const { oduller: _o, ...kosu } = s.kosu ?? { kisaEk: 0, uzun: 0 };
       const p = e.prize;
       if (p.tur === 'kisa') return { ...s, kosu: { ...kosu, kisaEk: kosu.kisaEk + 1 } };
+      if (p.tur === 'diriltme' && e.yoldas) return { ...s, kosu, party: s.party.map((m) => (m.id === e.memberId && m.yoldas ? { ...m, yoldas: dirilenYoldas(m.yoldas) } : m)) };
       if (p.tur === 'diriltme') return { ...s, kosu, party: s.party.map((m) => (m.id === e.memberId ? { ...m, status: dirilenDurum(m.status) } : m)) };
       return { ...s, kosu, ...(p.tur === 'esya' ? { items: [...(s.items ?? []), p.id] } : {}),
         party: s.party.map((m) => (m.id === e.memberId ? { ...m, sheet: e.kusan ? esyaKazan(m.sheet, p.ad) : { ...m.sheet, itemNames: [...m.sheet.itemNames, p.ad] } } : m)) };

@@ -29,7 +29,9 @@ export function kademeSheet(sheet: CharacterSheet, k: Kademe): CharacterSheet {
 }
 
 /** Kademenin en yüksek büyü seviyesinin üstündeki slotlar harcanmış başlar (alan yoksa savaşçı aynen). */
-export function kademeSavasci<T extends { spellSlots: number[] }>(c: T, k: Kademe): T {
+export function kademeSavasci<T extends { spellSlots: number[]; yuvaTam?: number[] }>(c: T, k: Kademe): T {
   const en = k.enYuksekBuyu;
-  return en === undefined ? c : { ...c, spellSlots: c.spellSlots.map((n, i) => (i + 1 > en ? 0 : n)) };
+  const kirp = (l: number[]) => l.map((n, i) => (i + 1 > en! ? 0 : n));
+  // Kademenin kapattığı seviye eşyayla da geri gelmez (`yuvaTam`).
+  return en === undefined ? c : { ...c, spellSlots: kirp(c.spellSlots), ...(c.yuvaTam ? { yuvaTam: kirp(c.yuvaTam) } : {}) };
 }

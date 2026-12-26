@@ -14,6 +14,11 @@
 .akin-kadro, .akin-parti { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .akin-uye { display: flex; align-items: center; gap: 10px; text-align: left; opacity: 0.55; border-width: 2px; }
 .akin .akin-uye.on { opacity: 1; border-color: #e8781e; background: var(--card); color: var(--ink); font-weight: inherit; }
+.akin-uye-kutu { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.akin-uye-kutu > .yoldas-dugme { min-height: 40px; }
+.akin-yoldas { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.akin-yoldas > div:last-child { flex: 1; min-width: 0; }
+.akin-yoldas.olu { opacity: 0.75; }
 .akin-uye:disabled { cursor: default; }
 .akin-uye > span, .akin-odul > button > span:last-child, .akin-odul-bas > span { display: grid; gap: 2px; min-width: 0; }
 .akin-uye small, .akin-kart small, .akin-odul small { color: var(--mute); }
@@ -113,12 +118,15 @@
 .akin-tablo td.bu { font-weight: 700; color: #e8781e; }
 @media (max-width: 520px) {
   .akin-kadro, .akin-parti { grid-template-columns: 1fr; }
+  .akin-uye-kutu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; }
+  .akin-uye-kutu > :only-child { grid-column: 1 / -1; }
   .akin-biyomlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .akin-kartlar { grid-template-columns: 1fr; }
   .akin-tablolar .akin-seg button { padding-inline: 4px; }
   .akin-biyom.karisik { grid-column: 1 / -1; }
   .akin-seg { flex: 1 1 100%; }
   .akin-seg button { flex: 1; }
+  .akin-satir .akin-seg button { flex: 1 1 auto; padding-inline: 10px; }
   .akin-yol li { width: 32px; height: 32px; }
   .akin-yol li + li { margin-left: 10px; }
   .akin-yol li + li::before { width: 10px; }

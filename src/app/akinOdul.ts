@@ -4,6 +4,7 @@
  * dışarıda bırakılanlar `data/akin.json`. Saf; zar `rng` ile.
  */
 import data from '../../data/akin.json';
+import tasinan from '../../data/canavar-esya.json';
 import { armor, items, type Item } from '../data';
 import { seededRng, type Rng } from '../rules/dice';
 import { bindableItem } from '../rules/itemBinding';
@@ -14,6 +15,7 @@ import { itemHasMechanic, itemTone } from '../rules/itemWorks';
 import { isStone } from '../rules/sockets';
 import { attunementCount, bareScores, classLockMet, deriveStats, maxAttuned, requirementMet, type CharacterSheet } from '../rules/stats';
 import { takmaEngeli } from '../rules/takmaKosulu';
+import { dirilecekVar } from '../journey/kosu';
 import type { JourneyMember, JourneyPrize, JourneyState } from '../journey/types';
 
 const HARIC = new Set<string>(data.haricEsya.idler);
@@ -24,6 +26,9 @@ const YUVA_TUR: Record<string, string> = { 'ağır': 'heavy', orta: 'medium', ha
 
 /** Tek kullanımlık mı: savaşta bitince kopyanın çantasından düşer (iksir, yağ, bomba; yüklü ya da her savaş dolan eşya değil). */
 export const tekKullanimlik = (it: Item): boolean => !!it.use && (it.katalog?.tur === 'tuketilebilir' || !!it.srd?.startsWith('gear:') || new RegExp(data.tukenenKalibi).test(it.name));
+
+/** Görev CANAVAR-ESYA: bu canavarların üstünde taşıdığı eşyalar (`data/canavar-esya.json`). */
+export const canavarEsyasi = (ids: readonly string[]): Set<string> => new Set(ids.flatMap((id) => (tasinan.canavarlar as Record<string, string[]>)[id] ?? []));
 
 /** Ödül havuzu: çalışan, tek kullanımlık olmayan, tek parça ve satılabilir büyülü eşyalar (kim kullanır bakılmadan). */
 let havuz: Item[] | null = null;
@@ -68,14 +73,16 @@ function agirlikli<T extends { agirlik: number }>(list: readonly T[], rng: Rng):
   return list.find((x) => (left -= x.agirlik) < 0) ?? list[list.length - 1];
 }
 
-function esyaSec(party: readonly JourneyMember[], level: number, verilen: readonly string[], rng: Rng): JourneyPrize | null {
+/** `once`: varsa önce bunlardan (yenilen canavarların eşyası); kademe, havuz ve kullanabilme süzgeçleri aynı, zar sayısı da. */
+function esyaSec(party: readonly JourneyMember[], level: number, verilen: readonly string[], rng: Rng, once: ReadonlySet<string> = new Set()): JourneyPrize | null {
   const acik = ITEM_TIERS.filter((k) => level >= (SEVIYE[k] ?? 99));
   const ust = acik.slice(-2);
   const uyan = odulHavuzu().filter((it) => ust.includes(itemTier(it)) && !verilen.includes(it.id) && alabilenler(party, it).length > 0);
   // En üst nadirlik daha seyrek (aynı seçim zarı: önce kademe, sonra eşya).
   const kademe = rng() < data.ustNadirlikOrani ? ust[ust.length - 1] : ust[0];
   const list = uyan.filter((it) => itemTier(it) === kademe);
-  const it = sec(list.length ? list : uyan, rng);
+  const tasidigi = uyan.filter((it) => once.has(it.id));
+  const it = sec(tasidigi.length ? tasidigi : list.length ? list : uyan, rng);
   return it ? { tur: 'esya', id: it.id, ad: it.name } : null;
 }
 
@@ -100,12 +107,12 @@ export function akinEkOdulleri(j: JourneyState): string[] {
   return out;
 }
 
-/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü varsa onun yerine Diriltme) ve ek kısa dinlenme. `gorevPayi`: tamamlanan görev için sona ikinci bir eşya. */
-export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[], gorevPayi = false): JourneyPrize[] {
+/** Zaferden sonra sunulan üç ödül: eşya, iksir (partide ölü üye ya da yoldaş varsa onun yerine Diriltme) ve ek kısa dinlenme. `gorevPayi`: tamamlanan görev için sona ikinci bir eşya. `yenilen`: yenilen canavarların kimlikleri; üstlerindeki eşya ilk teklifte önceliklidir. */
+export function akinOdulleri(j: JourneyState, party: readonly JourneyMember[], gorevPayi = false, yenilen: readonly string[] = []): JourneyPrize[] {
   const rng = seededRng((j.seed ^ ((j.stop + 1) * 0x9e3779b1)) >>> 0);
-  const olu = party.some((m) => m.status.dead);
+  const olu = dirilecekVar(party);
   const iksir = iksirSec(party, j.level, rng);
-  const esya = esyaSec(party, j.level, j.items ?? [], rng) ?? (olu ? iksir : iksirSec(party, j.level, rng, iksir && 'id' in iksir ? iksir.id : undefined));
+  const esya = esyaSec(party, j.level, j.items ?? [], rng, canavarEsyasi(yenilen)) ?? (olu ? iksir : iksirSec(party, j.level, rng, iksir && 'id' in iksir ? iksir.id : undefined));
   const pay = gorevPayi ? esyaSec(party, j.level, [...(j.items ?? []), ...(esya && 'id' in esya ? [esya.id] : [])], rng) : null;
   return [esya, olu ? { tur: 'diriltme' } as const : iksir, { tur: 'kisa' } as const, pay].filter((x): x is JourneyPrize => !!x);
 }

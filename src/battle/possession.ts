@@ -14,6 +14,7 @@
  *   save"ine avantaj verir, Ghost Possession'da yeni save olmadığı için etkisi yoktur (kendiliğinden bitiş yok).
  */
 import { mindWardOn } from './zihinSiper';
+import { var209 } from './etki209';
 import { asilBoyut } from './boyutSurum';
 import data from '../../data/ele-gecirme.json';
 import { monsters } from '../data';
@@ -325,7 +326,8 @@ export function wardTeleportEvents(next: BattleState, events: readonly BattleEve
   for (const e of events) {
     if (e.type !== 'teleported') continue;
     const c = next.combatants[e.actorId];
-    if (!c?.creatureType || c.hp <= 0 || !c.pos || c.pos.col !== e.to.col || c.pos.row !== e.to.row) continue;
+    // METIN-DUZELT PR F (209 eşya verisi, Boşluk Kırığı): isteği dışında ışınlanmaz.
+    if (var209(c, 'isinlanmaz') || !c?.creatureType || c.hp <= 0 || !c.pos || c.pos.col !== e.to.col || c.pos.row !== e.to.row) continue;
     const type = c.creatureType;
     const z = (next.map?.zones ?? []).find((w) => w.ward?.kind === 'circle' && w.ward.types.includes(type)
       && (w.ward.reverse ? has(w.hexes, e.from) && !has(w.hexes, e.to) : !has(w.hexes, e.from) && has(w.hexes, e.to)));

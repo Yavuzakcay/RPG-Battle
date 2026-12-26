@@ -12,6 +12,7 @@
  * - `tasYankisi`: Stone's Endurance zarına ek + azaltılanın yarısı saldırgana.
  * Saf; zar `rng` ile. Kancasız (s113'süz) savaşta olay üretmez.
  */
+import { direncsiz209 } from '../etki209';
 import { tekParca } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { bestAim, pickArea, type AreaTargetSpec } from '../areaAttack';
@@ -151,7 +152,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const local: BattleEvent[] = [];
     const first = rolls[0];
     const raw0 = first ? saveDamage(t0, ab, r.success, first.roll.total, half) : 0;
-    const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, profileOf(t0)) : { amount: 0, note: null };
+    const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, p.direncYokSay === true ? direncsiz209(profileOf(t0), first.hasarTuru) : profileOf(t0)) : { amount: 0, note: null };
     const fx = damageEffects(t0, adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''));
     local.push({ type: 'save_resolved', actorId: a.id, targetId: t0.id, label: name, ability: ab, dc, mode, reasons: [],
       d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total, success: r.success, damageRolls: first?.roll.rolls ?? [], rawDamage: first?.roll.total ?? 0,
@@ -204,7 +205,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
       // Tur 5 (136 verisi): `merkezden`: küre merkezinden itme / merkezine çekme (fırlatılan bomba).
       const origin = itme?.merkezden === true && aim && yakindaOn(state) ? aim : a.pos;
       if (itme && origin && (s1.combatants[t0.id]?.hp ?? 0) > 0) {
-        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin });
+        const mv = forcedMove(s1, t0.id, itme.yon === 'it' ? 'push' : 'pull', itme.mesafeFt, a.id, rng, { origin, ...(rolls.some((x) => x.hasarTuru === 'thunder') ? { ses: true } : {}) });
         local.push(...mv);
         s1 = applyEvents(s1, mv);
       }

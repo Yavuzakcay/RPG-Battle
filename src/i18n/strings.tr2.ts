@@ -171,6 +171,9 @@ export const TR_EXTRA = {
     fight: 'Savaşa başla', back: 'Savaşa dön', next: 'Sonraki savaş', nextBoss: 'Boss savaşı', prizeFirst: 'Önce ödülünü seç.',
     won: (n: number) => `${n}. savaş kazanıldı`, prizes: 'Bir ödül seç', prizeKind: { esya: 'Eşya', iksir: 'İksir', kisa: 'Dinlenme', diriltme: 'Diriltme' },
     prizeRest: 'Ek kısa dinlenme', prizeRestDesc: 'Koşuda bir kısa dinlenme hakkı daha.', prizeRevive: 'Diriltme', prizeReviveDesc: 'Seçtiğin ölü 1 HP ile döner.',
+    // AKIN-YOLDAS.
+    companion: (ad: string) => `${ad} (yoldaş)`, companionNote: 'Yoldaş dinlenmiş kopyasıyla gelir; canı ve hakları savaştan savaşa taşınır. Düşmanlar ona göre artmaz. Karakterlerin hepsi düşünce savaş biter.',
+    companionStrong: 'Güçlü yoldaşla koşu oynanır ve eşya verir, ama en iyi dereceye yazılmaz.', companionStrongEnd: 'Güçlü yoldaşla oynandı: en iyi dereceye yazılmadı.', companionWaits: 'sahibi dönene dek savaşa gelmez', companionNoRoom: (harita: string) => `${harita} haritasına sığmıyor, o savaşta bekler`,
     toWhom: 'Kime?', reviveWho: 'Kim dönsün?', take: 'Al',
     partyTitle: 'Parti', dead: 'ölü', down: 'baygın', hp: (n: number, max: number) => `${n}/${max} HP`, slots: (s: string) => `Büyü hakkı ${s}`, pact: (n: number) => `Pact ${n}`,
     drink: (ad: string) => `${ad} iç`, revive: (caster: string, spell: string, slot: number) => `${caster}: ${spell} ile dirilt (${slot}. seviye hak)`,
@@ -762,9 +765,11 @@ export const TR_EXTRA = {
   /** Görev MC2/MC3: çoklu sınıf oluşturucu sorunları (SRD 5.2.1 s. 24–26; yalnız tembel `rules/mcImpl.ts` okur, `IMc()`). */
   /** Görev YOLDAS-SAVAS: karakterin yoldaşları (kart, Game Master kurulumu, savaş). */
   yoldas: {
-    fold: (n: number, giden: string | null): string => `Yoldaşlarım${n ? ` (${n})` : ''}${giden ? ` · savaşa: ${giden}` : ''}`,
+    fold: (n: number, giden: string | null): string => (n ? `Yoldaşlarım (${n})${giden ? ` · savaşa: ${giden}` : ''}` : 'Yoldaş ekle'),
+    tek: 'Yoldaş', dugme: (kim: string, ad: string): string => `${kim}, yoldaşı ${ad}: değiştir`, dugmeBos: (kim: string): string => `${kim} için yoldaş seç`, pencere: (kim: string): string => `${kim}: yoldaşlar`, tamam: 'Tamam',
     gmTitle: 'Yoldaşlar', gmHelp: 'Yoldaş partide ayrı savaşçıdır, parti sınırına sayılmaz ve sahibinin oyuncusu yönetir. Odadaki oyunculara yoldaşı yalnız Game Master verir ya da alır.',
     help: 'Savaşa bir yoldaş götürebilirsin. Canı ve durumu savaşlar arasında kalır; uzun dinlenme doldurur.',
+    helpKosu: 'Seçtiğin yoldaş Akın\'a dinlenmiş kopyasıyla gelir. Koşudaki yarası ve ölümü buradaki yoldaşa yazılmaz.',
     bos: 'Henüz yoldaş yok.', gider: 'Savaşa gelir', gitmez: 'Savaşa yoldaş götürme',
     turler: { hepsi: 'Hepsi', hayvan: 'Hayvan', fuzyon: 'Füzyon', tas: 'Taş ejderha', dost: 'Yalnız dost' } as Record<string, string>,
     cr: (cr: string): string => `CR ${cr}`, can: (hp: number, max: number): string => `HP ${hp}/${max}`, bitkinlik: (n: number): string => `Bitkinlik ${n}`, hak: 'günlük hakları eksik',
@@ -2057,6 +2062,7 @@ export const TR_EXTRA = {
       hitDie: 'Can zarı', primary: 'Birincil yetenek', saves: 'Kurtarma yetkinlikleri', armorTraining: 'Zırh eğitimi', weaponProf: 'Silah yetkinliği',
       spellcasting: 'Büyü', minLevel: 'En düşük seviye', cost: 'Bedel' },
     evrim: 'Evrim',
+    tasinan: 'Üstünde taşıdığı',
     sec: { features: 'Özellikler', traits: 'Tür özellikleri', links: 'İlgili kayıtlar', places: 'Ortamlar', desc: 'Açıklama', buff: 'Artı', debuff: 'Eksi', classFeatures: 'Seviye 1–20 sınıf özellikleri', classOptions: 'Sınıf seçenekleri', monsterFeatures: 'Özellikler ve eylemler' },
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },

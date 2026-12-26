@@ -11,7 +11,7 @@ import { classes, katalogMonsters, monsters, obtainable, races, weapons } from '
 import { lineageLine } from '../ui/lineageText';
 import { carriedWeight, carryLoad, type LoadLevel } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
-import { sheetAvatar } from '../battle/avatar';
+import { monsterAvatar, sheetAvatar } from '../battle/avatar';
 import { newCharacter, characterIssues, type CharacterIssue, type SavedCharacter } from '../rules/builder';
 import { deriveStats } from '../rules/stats';
 import { currentStatus, defaultDiePlan, fontOfMagicStatus, fullStatus, hitDiceLeftBy, isRested, longRestStatus, magicalCunningStatus, recoveryOptions, shortRestStatus } from '../rules/characterRest';
@@ -26,7 +26,7 @@ import { KADRO_DURUMLARI, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type Kad
 import { uyelikleriOf } from '../rules/odaUyeligi';
 import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
 import { olumMetni } from '../ui/olumText';
-import { CharacterFigure } from '../ui/Avatar';
+import { AvatarBadge, CharacterFigure } from '../ui/Avatar';
 import { useTheme } from '../ui/theme';
 import { SoundPanel } from '../ui/SoundPanel';
 import { IconAuto, IconBook, IconDoorEnter, IconGear, IconHexDie, IconOnslaught, IconMoon, IconPlay, IconWarning, IconSound, IconSun, IconUser } from '../ui/icons';
@@ -444,10 +444,10 @@ const dinlendir = (c: SavedCharacter, tur: 'kisa' | 'uzun', kaydet: (c: SavedCha
 function YoldasKati(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void; savas: boolean }) {
   const Y = t().yoldas, [acik, setAcik] = useState(false);
   const odalar = uyelikleriOf(props.c), giden = savasYoldasi(props.c);
-  const ad = giden ? giden.ad ?? [...katalogMonsters, ...monsters].find((m) => m.id === giden.canavar)?.name ?? null : null;
+  const m = giden && [...katalogMonsters, ...monsters].find((x) => x.id === giden.canavar), ad = giden?.ad ?? m?.name ?? null;
   return (
     <details className="card-more yoldas-kati" data-testid="yoldas-kati" onToggle={(e: { currentTarget: { open: boolean } }) => { if (e.currentTarget.open) setAcik(true); }}>
-      <summary>{Y.fold(yoldaslarOf(props.c).length, ad)}</summary>
+      <summary>{m ? <AvatarBadge avatar={monsterAvatar(m)} size={32} /> : <b aria-hidden="true">+</b>}<span className="yoldas-ozet">{Y.fold(yoldaslarOf(props.c).length, ad)}</span></summary>
       {acik && <Suspense fallback={null}><YoldasPanel c={props.c} onUpdate={props.onUpdate} kapali={props.savas ? Y.savas : null} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} /></Suspense>}
     </details>
   );

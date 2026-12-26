@@ -72,6 +72,7 @@ import { uyelikleriOf } from '../rules/odaUyeligi';
 import { savasYoldasi, yoldaslarOf, yoldasYorgun } from '../rules/yoldas';
 import { yoldasDinlenmesi } from '../rules/yoldasDinlenme';
 import { gidenYoldas, yoldasAdi } from '../app/yoldas';
+import { YoldasDugmesi } from '../ui/YoldasDugmesi';
 import { YoldasPanel, YoldasUyarisi } from '../ui/YoldasPanel';
 import { savedBattleActive } from '../app/saveKey';
 import { olumMetni } from '../ui/olumText';
@@ -151,6 +152,8 @@ export function GmScreen(props: {
   const ready = valid.filter((c) => aktifMi(c) && statusBlock(c) === null);
   const blocked = valid.filter((c) => aktifMi(c) && statusBlock(c) !== null);
   const tired = valid.filter((c) => aktifMi(c) && (!isRested(c.sheet, c.status) || yoldaslarOf(c).some(yoldasYorgun)));
+  const kopyalar = new Set(room?.cevrimici.map((g) => g.karakterId));
+  const yoldasYaz = (c: SavedCharacter) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? c : x)));
   // Seçim yapılana kadar ilk dört hazır karakter (sonradan eklenenler de) partide.
   const [chosen, setParty] = useState<string[] | null>(null);
   const party = room ? ready.filter((c) => room.parti.includes(c.id)).map((c) => c.id) : chosen ?? ready.slice(0, Math.min(4, MAX_PARTY)).map((c) => c.id);
@@ -473,13 +476,17 @@ export function GmScreen(props: {
           <p className={`mute party-limit${partyFull ? ' full' : ''}`}>{G.partyLimit(MAX_PARTY, partyFull)}</p>
           <div className="chips">
             {ready.map((c) => (
-              <label key={c.id} data-testid="party-chip" className={`chip${party.includes(c.id) ? ' on' : ''}${partyFull && !party.includes(c.id) ? ' off' : ''}`}>
+              <span key={c.id} className="gm-parti-uye">
+              <label data-testid="party-chip" className={`chip${party.includes(c.id) ? ' on' : ''}${partyFull && !party.includes(c.id) ? ' off' : ''}`}>
                 <input type="checkbox" checked={party.includes(c.id)} disabled={partyFull && !party.includes(c.id)}
                   onChange={(e: { target: { checked: boolean } }) => (room
                     ? rm((o) => (e.target.checked ? joinRoom(partiAktif(o, props.characters), c.id) : leaveRoom(o, c.id)))
                     : setParty(e.target.checked ? (partyFull ? party : [...party, c.id]) : party.filter((x) => x !== c.id)))} />
                 {c.sheet.name} ({sheetClassLevel(c.sheet)}){c.status ? ` · ${hpText(c)}` : ''}{heroicOf(c) ? ' ✦' : ''}
               </label>
+              {/* Görev AKIN-YOLDAS: savaşa götürdüğü yoldaş karakterin yanında. */}
+              {props.onUpdateCharacters && <YoldasDugmesi c={c} gm onUpdate={yoldasYaz} kapali={roomLocked ? t().yoldas.savas : null} kilit={yoldasKilitNedeni(c, kopyalar)} />}
+              </span>
             ))}
             {blocked.map((c) => (
               <span key={c.id} className="chip off">{c.sheet.name} · {G.blocked[statusBlock(c) ?? ''] ?? ''}</span>
@@ -518,8 +525,7 @@ export function GmScreen(props: {
               onIslem={(c, islem) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? kadroIslemi(x, islem) : x)))} />
           )}
           {props.onUpdateCharacters && valid.some((c) => kadroOf(c) !== 'olu') && (
-            <YoldaslarPanel characters={valid.filter((c) => kadroOf(c) !== 'olu')} kopyalar={new Set(room?.cevrimici.map((g) => g.karakterId))} kilitli={roomLocked}
-              onUpdate={(c) => props.onUpdateCharacters?.(props.characters.map((x) => (x.id === c.id ? c : x)))} />
+            <YoldaslarPanel characters={valid.filter((c) => kadroOf(c) !== 'olu')} kopyalar={kopyalar} kilitli={roomLocked} onUpdate={yoldasYaz} />
           )}
           {/* Kuyruk K51: hizalanma paneli (ev kuralı açıkken). Ölü kâğıt salt okunur. */}
           {props.onUpdateCharacters && alignmentEnabled() && props.characters.some((c) => kadroOf(c) !== 'olu') && (
@@ -918,6 +924,11 @@ export function KadroPanel(props: { characters: SavedCharacter[]; kopyalar: Read
   );
 }
 
+/** Başka bir odanın üyesi olan karakterde yoldaş kilidi (odadaki kopyada kilit yok). */
+const yoldasKilitNedeni = (c: SavedCharacter, kopyalar: ReadonlySet<string>): string | null => {
+  const odalar = kopyalar.has(c.id) ? [] : uyelikleriOf(c);
+  return odalar.length ? t().yoldas.oda(odalar.map((x) => x.ad).join(', ')) : null;
+};
 /** Görev YOLDAS-SAVAS: Game Master'ın yoldaş katı: her karakterin yoldaşları (odadaki kopyada yalnız buradan verilir, alınır, geri getirilir). */
 export function YoldaslarPanel(props: { characters: SavedCharacter[]; kopyalar: ReadonlySet<string>; kilitli: boolean; onUpdate: (c: SavedCharacter) => void }) {
   const Y = t().yoldas;
@@ -926,11 +937,11 @@ export function YoldaslarPanel(props: { characters: SavedCharacter[]; kopyalar: 
       <summary>{Y.gmTitle}</summary>
       <small className="mute">{Y.gmHelp}</small>
       {props.characters.map((c) => {
-        const odalar = props.kopyalar.has(c.id) ? [] : uyelikleriOf(c), giden = savasYoldasi(c);
+        const giden = savasYoldasi(c);
         return (
           <details key={c.id} data-testid="gm-yoldas-satir">
             <summary>{c.sheet.name} <small className="mute">({sheetClassLevel(c.sheet)}){giden ? ` · ${yoldasAdi(giden)}` : ''}</small></summary>
-            <YoldasPanel c={c} gm onUpdate={props.onUpdate} kapali={props.kilitli ? Y.savas : null} kilit={odalar.length ? Y.oda(odalar.map((x) => x.ad).join(', ')) : null} />
+            <YoldasPanel c={c} gm onUpdate={props.onUpdate} kapali={props.kilitli ? Y.savas : null} kilit={yoldasKilitNedeni(c, props.kopyalar)} />
           </details>
         );
       })}

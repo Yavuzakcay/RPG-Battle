@@ -8,7 +8,10 @@ import { getMonster, type Monster } from '../data';
 import type { SavedCharacter } from '../rules/builder';
 import type { CharacterStatus } from '../rules/characterRest';
 import type { JourneyState } from '../journey/types';
+import type { Yoldas } from '../rules/yoldas';
 import { applyBattleResult, withStatus } from './partyStatus';
+import { yoldasSavascisi } from './yoldas';
+import { yoldasSonucu } from './yoldasSonuc';
 import { KAGIT_PREFIX, isKagitKey, kagitSheet, sheetFoeCombatant } from './sheetFoe';
 
 /** Savaşa girebilen üyeler (ölü ve 0 HP'deki savaşamaz). */
@@ -17,6 +20,23 @@ export const fighters = (j: JourneyState) => j.party.filter((m) => !m.status.dea
 /** Savaşabilen üyelerin savaşçıları (`pc1`…; `ownerId` üye kimliği). */
 export const durakPartisi = (j: JourneyState): Combatant[] =>
   fighters(j).map((m, i) => withStatus(combatantFromSheet(m.sheet, { id: `pc${i + 1}`, ownerId: m.id }), m));
+
+/** Üyenin yoldaşı karakter kaydındaki biçimde (savaşa giriş ve savaş sonu ortak işlevleri için). */
+const sahip = (m: JourneyState['party'][number]) => ({ id: m.id, sheet: m.sheet, yoldaslar: m.yoldas ? [m.yoldas] : [], ...(m.yoldas ? { yoldasSecili: m.yoldas.no } : {}) });
+/**
+ * Görev AKIN-YOLDAS: savaşabilen üyelerin yoldaşları (`yol1`…; sahibi olmayan ya da ölen yoldaş gelmez). Partiyi ayakta tutmaz: karakterlerin
+ * hepsi düşünce savaş biter.
+ */
+export const durakYoldaslari = (j: JourneyState): Combatant[] => fighters(j).flatMap((m, i) => {
+  const c = yoldasSavascisi(sahip(m), `yol${i + 1}`);
+  return c?.yoldas ? [{ ...c, yoldas: { ...c.yoldas, ayaktaTutmaz: true as const } }] : [];
+});
+
+/** Biten savaştan yoldaşların yeni hâli (yalnız savaşa girenler). */
+export const yoldasDurumlari = (j: JourneyState, final: BattleState): Record<string, Yoldas> => Object.fromEntries(j.party.flatMap((m) => {
+  const once = sahip(m), y = yoldasSonucu(once as SavedCharacter, final).yoldaslar?.[0];
+  return y && y !== once.yoldaslar[0] ? [[m.id, y]] : [];
+}));
 
 /** Düşman listesinden savaşçılar (Görev DUSMAN-KAGIT-1: `kagit:<kimlik>` karakter kâğıdından; kayıt yoksa atlanır). `ozel`: kendi adı ve jetonuyla gelen canavar (Mahşer kadrosunun hayvanı). */
 export function durakDusmanlari(list: Record<string, number>, ozel: Record<string, { monster: Monster; name: string }> = {}): Combatant[] {

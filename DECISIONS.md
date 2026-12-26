@@ -2,11 +2,11 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 208, kayıt sürümü aynı)
+## UNUTULANLAR-1 PR 3: Işınlanma Salonu, bilgi kutusu, meşale, Epic Boon, çalgılar, Klasik görünüm (2026-12-26; kural sürümü 210, kayıt sürümü aynı)
 
 - **Işınlanma Salonu seçicide** (`derinlikler-isinlanma-salonu`, v2 35×18, lav kuralı Lav Salonu ile aynı, ses kaydı var, hedef önerisi doğu kapısı). Yıkık köprü: kırık bölüm lav, kalan moloz zorlu zemin; boşluk koşusuz Long Jump ile iki yönde geçilir (STR 12 ve üstü, Medium). Medium gövde üç altıgen olduğundan batı ucuna bir moloz altıgeni eklendi (duracak yer yoktu). Kuzey ve güney köprüsü normal yol. Çıkış altıgenleri kapının önünde. Akın'a girmez (AKIN-20 tablosu aynı); bu yüzden Game Master kurulumunda "Hazır savaş" seçeneği de yok.
 - **Altıgen bilgi kutusu oyuncu diliyle:** ad → geçiş → siper → saklanma → gerisi. Koordinat, zemin harfi ve 0 yükseklik yalnız Ayarlar ▸ Geliştirici "Altıgen ham bilgisi" açıkken (`src/ui/hexRawSetting.ts`, varsayılan kapalı; geliştirme sunucusunda da artık ayara bakar). Kutu yakınlaştırma düğmelerinin soluna çekildi.
-- **Anka Ateşi Meşalesi (208):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 208 = 207 (`src/sim/zihinSiperRegresyon.test.ts`).
+- **Anka Ateşi Meşalesi (210):** eşyada `passive.mindWardFt: 10`; taşıyan ayaktayken kendisi ve 10 ft içindeki dostları Zihin Bükücü'ye ve ele geçirmeye bağışık (`src/battle/zihinSiper.ts`). ⚠ Yorum: yalnız yeni atlamayı ve ele geçirmeyi engeller, başlamış olan sürer (Protection from Evil and Good ile aynı). Meşalesiz savaşta 210 = 209 (`src/sim/zihinSiperRegresyon.test.ts`).
 - **Epic Boon önerisi:** 19. seviye yuvası `data/onerilen-baslangic.json` `destansi`'den dolar; boş kalırsa oluşturucu sorun listesinde söyler (yalnız oluşturucuda; kayıtlı karakter engellenmez). Akın hazır partilerine 20. seviye eklendi.
 - **24 çalgı eşya oldu** (`data/calgi.json`; savaş etkisi yok, `offCombat`): çizimi olan altı SRD türü (Lute, Flute, Horn, Bagpipes, Pan Flute, Lyre) `tools:musical-instrument` kaydına, 18'i özgün kayda (`katalog.tur: calgi`). SRD'nin drum, dulcimer, shawm ve viol türlerinin çizimi yok, eklenmedi; benzerleri (Cembe, Duduk, Keman) özgün sayıldı. ⚠ Özgün çalgıların fiyatı ve ağırlığı bizim tahminimiz. Bard'ın Donanım adımında ayrı bölüm, öbür sınıflarda eşya listesinde "Çalgılar"; üç çizimden biri seçilir (`calgiGorunum`, yalnız görünüm).
 - **Klasik görünüm:** karakterde `klasikGorunum`; `sheetAvatar` alt sınıfsız çizer (3+ seviyede sınıfın genel jetonu, alt sınıf kanadı yok). Harita, kart ve oda aynı çözücüden. Dragonborn'da anahtar görünmez ve etkisiz. Varsayılan kapalı.
@@ -15,6 +15,47 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Eski haritalar denetime, ölçüme, görsel teste ve yeni işlere girmez. Dosyaları eski kayıtlar için durur, silinmez.
 - `npm run check:harita` varsayılan olarak yalnız v2 haritaları dener; eskiler yalnız `-- --v1` ya da `-- --hepsi` ile.
 
+## METIN-DUZELT PR F: kalan küçük eşya güçleri, 24 kart metni, İngilizce kartlar (2026-12-26; kural sürümü 209, kayıt sürümü aynı)
+
+- **Kapsam (kullanıcı kararı):** `METIN-DENETIM-2.md` tablosundaki önerilerin hepsi onaylandı, üç PR'a bölündü. F: "kartı düzelt" 24 satır ve "küçük" "oyunu düzelt" 28 satır (74 hariç). G ve H ayrı onay bekler, "beklesin" satırlarına dokunulmadı.
+- **28 güç (209):** kaymama, Burning bağışıklığı, sonraki ilk büyüde biten odak, en yüksek canın düşmesi ve buna bağışıklık, direnç delme, silahta kalan kaplama, serbest içilen çay ve tek tek küçük parçalar. 208 ve altında başlamış savaş, kayıt ve replay aynen.
+- **Yorumlar (kart açık değildi):**
+  - *Buzda kaymaz:* haritanın buzu, buz yüzeyi ve Sleet Storm'un devirmesi. Sleet Storm konsantrasyonu yine bozabilir.
+  - *AC düşüren aşındırma:* süren AC düşüşü. Slow ve tek saldırılık açıklar aşındırma sayılmaz.
+  - *Ses dalgası:* gürültü hasarı verip iten güçler (Thunderwave, Tarvok ve Rezonans güçleri, Continent Roar, Violet Soundwave). Shove ve öbür itmeler iter.
+  - *İsteğin dışında ışınlanma:* bugün tek örneği Magic Circle'ın ışınlanmayı geri çevirmesi. Banishment ve Maze başka düzleme gönderir, ışınlama sayılmadı.
+  - *Yapacağın ilk büyü:* cantrip de sayılır; süren büyünün yinelenmesi (Call Lightning gibi) sayılmaz.
+  - *Alan büyüsünde +2:* zara eklenir, kurtulan hedefte hasarla birlikte yarılanır.
+  - *Buzul Kaplama Yağı:* süresi boyunca ilk isabet eden silahta kalır, başka silaha geçmez.
+- **Üç kısalma:** Odak Kıvılcımı Miğferi, Alev Yutan Başlık ve Gök Gürültüsü Şapkası karttan fazlasını yapıyordu, artık yalnız ilk büyüye işler. Yeşil Bakır Hisar Plakası uzun atlatmaz.
+- **Kartlar (sürümsüz):** 52 gücün metni oyundaki hâlini söylüyor, "Oyunda …" notu kalktı. İngilizcesi de yazıldı (`KatalogOzellik.en`); öbür katalog güçlerinin İngilizcesi hâlâ yok, onlarda "yalnız Türkçe" notu duruyor.
+- **Akın:** kartı oyunla birebir aynı olan eşya ödül havuzuna girdiği için 39 eşya daha girdi (386 → 425).
+- **CLAUDE.md:** `tabanTarama` testi her PR'da koşulur.
+- **PR D'den kalan kırmızı kapandı:** `bossAtolyeRegresyon` testinde Mora ve Tarvok #306'dan beri kırmızıydı. Savaşın bütün olayları aynı; fark yalnız eşya kopyasına yazılan dinlenme bilgisiydi, test onu artık süzüyor (`yukBilgisi`).
+- **Denge ölçülmedi;** güçlenen eşyalar ve bosslar (Hex, Tarvok) DENGE.md'de.
+- Testler `src/battle/metinDuzelt209.test.ts`, `src/dungeondex/gucEn.test.ts`, regresyon `src/sim/metinDuzelt209Regresyon.test.ts` (bu eşyalar yoksa 209 = 208; dört harita 5 ft, Orman 3 ft).
+## CANAVAR-ESYA PR 2: canavarların üstündeki eşyalar; yuva geri veren eşyalar (2026-12-26; kural sürümü 208, kayıt ve oda protokolü sürümü aynı)
+
+- **Tek tablo** `data/canavar-esya.json`: jetonunda eşya görünen 109 canavar, 190 eşya. Seçim 508 jetona bakılarak yapıldı; yeni eşya yok. Canavarların savaş değerleri buradan okunmaz.
+- **Nadirlik:** CR 1/2 ve altı sıradan, 1–4 olağandışı, 5–10 nadir, 11–16 çok nadir, 17+ efsanevi. Benzeyeni yoksa bir basamak altı (33 satır); üstü ve iki basamak altı yok (test denetler).
+- **Tabloda olmayanlar:** eşyanın kendisi olan canavarlar (Animated Armor, Flying Sword, Rug of Smothering, Taht-ı Yağma), yalnız eyer ya da tasma taşıyan hayvanlar, kâğıt bosslar (eşyaları zaten kâğıtlarında). Uygun basamakta benzeyen eşya bulunamayanlar: Cursed Jailer (piramit miğfer, kafesler), Gongi ve Gongar (çan).
+- **Büyüsüz kalkan** Dungeondex'te sayfası olmadığı için yazılmadı (Guard, Skeleton, Kobold Warrior, Hobgoblin Warrior, Warrior Infantry).
+- **Dungeondex:** canavar kartında "Üstünde taşıdığı" / "Carried items": ikon, ad, nadirlik; dokununca eşyanın sayfası.
+- **Akın ödülü:** savaşta yenilen (çağrılanlar hariç) canavarların eşyasından partinin kademesine giren, havuzda olan ve bir üyenin kullanabildiği varsa ilk teklif ondan. Süzgeçler ve zar sayısı aynı; uygun eşya yoksa teklif eskisiyle birebir aynı. Görev payı ve koşu sonu eşyası değişmedi.
+- **Yuva geri veren eşyalar (208+):** yalnız gerçekten harcanmış yuvayı geri verir. Harcanmış uygun yuva yoksa düğme soluk durur, nedenini yazar, hak harcanmaz; otomatik sorulan eşya sorulmaz, yapay zekâ kullanmaz. 207 ve altı kayıtlar aynı. Çoklu sınıflı Warlock'un ayrı Pact yuvası eşyayla dolmaz (önceden de dolmuyordu).
+- **Alt sınıf ve sınıf özelliklerinde aynı hata (yalnız listelendi, düzeltilmedi):** Uzman Kâhin (Wizard, Kehanet Öğretisi), Wild Resurgence ve Nature Magician (Druid).
+- **Marksman's Eyepatch açıldı:** Perception avantajı ve turda bir menzilli silah isabetinde +1d4 (silahın kendi hasar türünde); olağandışı, uyumsuz, 450 gp. **Barding gizli kalır.**
+- **Denge ölçülmedi.** `check:harita` ve `check:ses` atlandı (ilgisiz).
+## AKIN-YOLDAS: yoldaşlar Akın'da (2026-12-26; yalnız koşu kipi; kural, kayıt ve oda protokolü sürümü aynı)
+
+- **Giriş (kullanıcı kararı):** karakterin "Savaşa gelir" yoldaşı Akın'a (Karışık, tablo, Malek Koşusu) dinlenmiş kopyasıyla girer, karakter başına bir. Asıl kayıttaki yoldaşa hiçbir şey yazılmaz. 0 HP'deki yoldaş da, 0 HP'deki karakter gibi, dinlenmiş gelir; ölü yoldaş gelmez.
+- **Koşu boyunca** canı, Exhaustion'ı ve günlük hakları taşınır. Kısa ve uzun dinlenme savaşlar arasındaki kuralla işler (kısa can vermez; Delta'nın gücü partiye de işler). Kazanılan savaşta baygın kalan yoldaş üye gibi 1 HP ile ayılır. Ölürse o koşuda yoktur; Diriltme ödülü o zaman da sunulur ve yoldaşı seçebilir (1 HP). Sahibi savaşamayan yoldaş bekler. Malek Koşusu'nun uzun dinlenmesi onu da kaldırır, yenilgiden dönüş onu da geri getirir.
+- **Partiyi ayakta tutmaz (kullanıcı kararı):** karakterlerin hepsi düşünce savaş biter. Kural yalnız Akın'ın kurduğu savaşçıdaki işaretten (`yoldas.ayaktaTutmaz`); Game Master savaşında yoldaş eskisi gibi partiyi tutar.
+- **Ölçek:** harita, düşman ve can çarpanı yoldaşsız kurulumdan gelir, yoldaşsız koşuyla aynıdır. Gargantuan yoldaş Buzul Tapınağı ve Ork Kampı'na sığmaz: o savaşta bekler, savaş arasında yazar.
+- **Güçlü yoldaş** (CR, sahibinin seviyesinin yarısından büyük): başlamadan önce ve sonuçta söylenir. Koşu oynanır, eşya ve zar teması verir; en iyi dereceye yazılmaz.
+- **Görünürlük:** Akın ve Game Master kurulumunda her karakterin yanında yoldaşı (jeton + ad) ya da "+ Yoldaş"; ikisi de "Yoldaşlarım" panelini pencerede açar. Karakter kartındaki kat çerçeveli ve jetonlu, boşken "Yoldaş ekle". Odaya üye karakterde ve süren kayıtlı savaşta panel eskisi gibi kilitli.
+- **Dragon of Hexonia listede bir kez** (kullanıcı kararı): yalnız çizimi farklı ikiz (`-b`) gizli; onu daha önce almış karakterde ve eski savaşlarda çalışır. Listedeki tek ikiz buydu; Hepsi 161, Yalnız dost 1.
+- Doğrulama: typecheck, ilgili testler (`src/app/akinYoldas.test.ts` dahil), `tabanTarama`, aktarıcı denetimi, build; uçtan uca `scripts/akin-e2e.mjs --bolum yoldas` (360 px ve masaüstü) ve `scripts/yoldas-e2e.mjs`. Denge ölçülmedi. `check:harita` ve `check:ses` atlandı (ilgisiz).
 ## MENU-HASAR-HAK PR 2: menü satırlarında ⓘ açıklama kartı (2026-12-26; yalnız arayüz; kural, kayıt ve oda sürümü aynı)
 
 - Büyü, Saldır, Özel, Eşya ve nefes/alan satırlarının sağında ayrı bir ⓘ düğmesi var (44 px). Satır düğmesinin dışında durduğu için kapalı ya da hakkı bitmiş satırda da açılır ve nedeni en üstte yazar. Kart komut göndermez, satırı seçmez, menünün yerini değiştirmez.

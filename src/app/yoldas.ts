@@ -1,7 +1,7 @@
 /**
  * Görev YOLDAS-SAVAS: yoldaşın canavar verisiyle birleştiği yer (saf): seçilebilir yoldaşlar, savaşa giriş ve güçlü yoldaş uyarısı.
- * Kayıt biçimi `rules/yoldas.ts`, dinlenme `rules/yoldasDinlenme.ts`, savaş sonu `app/yoldasSonuc.ts`, savaş güçleri `battle/yoldas179.ts`. Yoldaş yalnız Game Master savaşına ve odaya gider;
- * Serüven ve Yolculuk partinin kendi kopyasını oynar.
+ * Kayıt biçimi `rules/yoldas.ts`, dinlenme `rules/yoldasDinlenme.ts`, savaş sonu `app/yoldasSonuc.ts`, savaş güçleri `battle/yoldas179.ts`. Yoldaş Game Master savaşına, odaya ve (dinlenmiş
+ * kopyayla) Akın'a gider; Serüven ve Yolculuk partinin kendi kopyasını oynar.
  */
 import yoldasData from '../../data/yoldas.json';
 import { combatantFromMonster, type Combatant } from '../battle';
@@ -9,7 +9,7 @@ import { gemTam3Monster } from '../battle/gemTam3Core';
 import { allyOnlyMonster } from '../battle/katalog109Data';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { creatureTypeAt } from '../battle/srdD1';
-import { getMonster, isFusionMonster, katalogMonsters, monsters, type Monster } from '../data';
+import { getMonster, gizliIkizler, isFusionMonster, katalogMonsters, monsters, type Monster } from '../data';
 import { crNumber } from '../data/monsterEnv';
 import type { SavedCharacter } from '../rules/builder';
 import { gemYoldasOf } from '../rules/gemYoldas';
@@ -25,9 +25,9 @@ export function yoldasTuru(m: Monster): YoldasTuru | null {
   if (isFusionMonster(m)) return 'fuzyon';
   return (creatureTypeAt(m.id) ?? m.creatureType) === 'beast' ? 'hayvan' : null;
 }
-/** Seçilebilir bütün yoldaşlar (canavar verisi yüklüyken): tür sırasıyla, içinde CR ve ad. */
+/** Seçilebilir bütün yoldaşlar (canavar verisi yüklüyken): tür sırasıyla, içinde CR ve ad. Yalnız çizimi farklı ikiz listede yok; onu daha önce almış karakterde çalışır. */
 export function yoldasAdaylari(): Array<{ m: Monster; tur: YoldasTuru }> {
-  return [...monsters, ...katalogMonsters].flatMap((m) => { const tur = yoldasTuru(m); return tur ? [{ m, tur }] : []; })
+  return [...monsters, ...katalogMonsters].flatMap((m) => { const tur = gizliIkizler.has(m.id) ? null : yoldasTuru(m); return tur ? [{ m, tur }] : []; })
     .sort((a, b) => YOLDAS_TURLERI.indexOf(a.tur) - YOLDAS_TURLERI.indexOf(b.tur) || crNumber(a.m.cr) - crNumber(b.m.cr) || a.m.name.localeCompare(b.m.name));
 }
 /** Kayıttaki yoldaşın canavarı (veride yoksa undefined: kayıt durur, savaşa girmez). */
