@@ -8,7 +8,7 @@
 | `assets-ham/zarlar/zar-dusman-lich.jpg` | 1.7 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-harita-coral.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-irk-orc.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
-| `assets-ham/zarlar/zar-dusman-flumph.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
+| `assets-ham/zarlar/zar-dusman-denizanasi.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-dusman-iblis.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-dusman-gibbering.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-item-potion.jpg` | 1.6 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
@@ -48,7 +48,7 @@
 | `assets-ham/zarlar/zar-irk-goliath.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-sinif-barbarian.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-inci.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
-| `assets-ham/zarlar/zar-dusman-illithid.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
+| `assets-ham/zarlar/zar-dusman-zihin-agi.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-sinif-fighter.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-sinif-monk.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-item-kum-saati.jpg` | 1.2 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
@@ -61,7 +61,7 @@
 | `assets-ham/zarlar/zar-sinif-ranger.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-gumus.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-harita-volkan.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
-| `assets-ham/zarlar/zar-dusman-beholder.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
+| `assets-ham/zarlar/zar-dusman-cok-gozlu.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-harita-col.jpg` | 1.1 MB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-harita-space.jpg` | 462 kB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |
 | `assets-ham/zarlar/zar-irk-dwarf.jpg` | 424 kB | işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) |

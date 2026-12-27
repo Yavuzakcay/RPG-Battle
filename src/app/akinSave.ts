@@ -9,6 +9,7 @@ import { restoreSession, saveBattle } from './battleSave';
 import type { Session } from '../ui/session';
 import { AKIN_KEY, AKIN_SAVAS_KEY, type AkinOzet } from './akinKayit';
 import { tasi, yaz, yerelDepo, type Depo } from './depo';
+import { kimlikleriYenile } from './eskiKimlik';
 
 export const AKIN_VERSION = 1;
 
@@ -43,7 +44,7 @@ export function loadAkin(s: Pick<Storage, 'getItem'> = localStorage): AkinKayit 
   try {
     const raw = s.getItem(AKIN_KEY);
     if (!raw) return null;
-    const f = JSON.parse(raw) as Dosya;
+    const f = JSON.parse(kimlikleriYenile(raw)) as Dosya;
     const state = f.version === AKIN_VERSION ? replayJourney(f.events) : null;
     return state?.route.kosu ? { events: f.events, state, ek: f.ek ?? {} } : 'bozuk';
   } catch { return 'bozuk'; }

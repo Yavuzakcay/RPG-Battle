@@ -6,6 +6,8 @@
  *   yazmaya kilitlenir (yedek alınana dek üstüne yazılmaz).
  * - Yazma: `yaz`. Yazılamayan değer bellekte tutulur ("Yedek al" dosyasına girer) ve bildirilir (`depoDinle` → `ui/kayitUyarisi.ts`).
  */
+import { kimlikleriYenile } from './eskiKimlik';
+
 export type Depo = Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>;
 export const yerelDepo = (): Storage | null => { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } };
 export const nesneMi = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -72,10 +74,10 @@ export function kopyaAyir(anahtar: string, d: Depo | null = yerelDepo()): void {
 export function jsonOku<T>(anahtar: string, d: Depo | null = yerelDepo(), uygun: (v: unknown) => boolean = nesneMi, depodan = false): T | null {
   let ham: string | null = null;
   const bekleyen = !depodan && d === yerelDepo() ? yazilamayan.get(anahtar) : undefined;
-  if (bekleyen) try { const v: unknown = JSON.parse(bekleyen); if (uygun(v)) return v as T; } catch { /* depodaki okunur */ }
+  if (bekleyen) try { const v: unknown = JSON.parse(kimlikleriYenile(bekleyen)); if (uygun(v)) return v as T; } catch { /* depodaki okunur */ }
   try { ham = d?.getItem(anahtar) ?? null; } catch { /* depo kapalı */ }
   if (!ham) return null;
-  try { const v: unknown = JSON.parse(ham); if (uygun(v)) return v as T; } catch { /* aşağıda ayrılır */ }
+  try { const v: unknown = JSON.parse(kimlikleriYenile(ham)); if (uygun(v)) return v as T; } catch { /* aşağıda ayrılır */ }
   tasi(anahtar, ham, d);
   return null;
 }
