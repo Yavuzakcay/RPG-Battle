@@ -17,7 +17,7 @@ import { olumDez218, savasDurusu218 } from './etki218';
 import type { DiceHook, Rng } from '../rules/dice';
 import registry from '../../data/kagit-dusmanlar.json';
 import type { CharacterSheet } from '../rules/stats';
-import type { ReactionRequest } from '../rules/reactionChoice';
+import { decideBy, type ReactionRequest } from '../rules/reactionChoice';
 import type { BattleEvent, Command } from './types';
 
 const MORA = (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar.mora!.sheet;
@@ -464,6 +464,11 @@ describe('özel oklar: yay ya da arbalet atışında seçilir', () => {
   it('yalnız yay ve arbalet: arbaletle sorulur, sapan ve fırlatılan silahla sorulmaz', () => {
     const sorar = (silah: string, wid: string) => { const r = yayla('blightbone-arrow', V, { place: { ...YER, B: o(4, 3) } }, silah), q: ReactionRequest[] = []; vurdu(r, wid, sec(undefined, q), 'B', true); return q.some((x) => x.trigger === 'ammo'); };
     expect([sorar('Light crossbow', 'light-crossbow'), sorar('Sling', 'sling'), sorar('Dart', 'dart')]).toEqual([true, false, false]);
+  });
+
+  it('ok seçimi tepki değil: tepki ayarı "Asla" ya da "Her zaman" iken de sorulur, yapay zekâ öneriyi kullanır', () => {
+    const q: ReactionRequest = { reactorId: 'A', trigger: 'ammo', options: [{ id: 'x', name: 'x' }], suggested: { option: 'x' } };
+    expect((['ask', 'never', 'always', 'ai'] as const).map((p) => decideBy(p, q))).toEqual(['ask', 'ask', 'ask', { option: 'x' }]);
   });
 
   it('birden çok ok: seçilen işler, bir atışta tek ok', () => {

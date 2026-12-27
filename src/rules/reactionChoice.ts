@@ -107,6 +107,8 @@ export function decideBy(policy: ReactionPolicy, req: ReactionRequest): Reaction
   if (policy === 'ask') return 'ask';
   // Kuyruk S1: seçim istemi tepki değildir: "Asla" / "Her zaman" ayarında öneri.
   if (req.trigger === 'choice') return req.suggested;
+  // KATALOG-GUC: özel ok da tepki değildir: ayar "Asla" / "Her zaman" olsa da oyuncu seçer (ok harcanır).
+  if (req.trigger === 'ammo') return policy === 'ai' ? req.suggested : 'ask';
   if (policy === 'never') return null;
   if (policy === 'always') return req.sor && !req.suggested ? 'ask' : alwaysAnswer(req);
   return req.suggested;

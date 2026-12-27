@@ -50,10 +50,10 @@ export function kacisSec(state: BattleState, c: Combatant, feet: number, name: s
   if (!oneri || !c.pos) return null;
   const pos = c.pos, id = (h: Offset) => `${h.col},${h.row}`;
   const yonler = YONLER.map((ad, i) => ({ ad, i, yer: l.filter((x) => yan(pos, x.at) === i) })).filter((y) => y.yer.length);
-  const y = askChoice(rng, { actorId: c.id, label: `${name}: yön`, options: yonler.map((q) => ({ id: String(q.i), label: q.ad })), suggested: String(yan(pos, oneri.at)) });
+  const y = askChoice(rng, { actorId: c.id, label: `${name}, yön`, options: yonler.map((q) => ({ id: String(q.i), label: q.ad })), suggested: String(yan(pos, oneri.at)) });
   const secilen = yonler.find((q) => String(q.i) === y);
   if (!secilen) return null;
-  const at = askChoice(rng, { actorId: c.id, label: `${name}: varış altıgeni`, options: secilen.yer.map((x) => ({ id: id(x.at), label: `${hexToFt(distance(pos, x.at), state)} ft: ${hexLabel(x.at)}` })),
+  const at = askChoice(rng, { actorId: c.id, label: `${name}, varış altıgeni`, options: secilen.yer.map((x) => ({ id: id(x.at), label: `${hexToFt(distance(pos, x.at), state)} ft: ${hexLabel(x.at)}` })),
     suggested: id((secilen.yer.includes(oneri) ? oneri : enUzak(secilen.yer) as Kacis).at) });
   return secilen.yer.find((x) => id(x.at) === at)?.at ?? null;
 }

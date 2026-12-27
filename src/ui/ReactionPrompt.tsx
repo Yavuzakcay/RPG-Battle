@@ -41,7 +41,7 @@ export function reactionAskText(req: ReactionRequest, state: BattleState): { tit
             : req.trigger === 'ammo' ? T.ammo?.(n(req.sourceId), i.label ?? '')
             : req.trigger === 'power' ? T.power?.(i.label ?? '', i.item ?? '', i.left ?? 0, i.cost ?? 1)
             : T[req.trigger]?.(n(req.sourceId));
-  return { title: req.trigger === 'choice' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
+  return { title: req.trigger === 'choice' || req.trigger === 'ammo' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
 }
 
 /** Görev BAGISIK-TEPKI-2: hedefin bağışık olduğu seçenek varsa istemdeki not (yoksa null). */
