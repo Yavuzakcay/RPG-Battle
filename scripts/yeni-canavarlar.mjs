@@ -112,6 +112,13 @@ export const YARATIKLAR = [
     saldiri: [['Cage Slam', 'Kafes Darbesi', 'bludgeoning', 10], ['Chain', 'Zincir', 'bludgeoning', 8, { erisim: 15 }]] },
   { id: 'koro-yi-nisyan', en: 'Choir of Oblivion', tr: 'Koro-yı Nisyan', rol: 'boss', size: 'H', tur: 'aberration', cr: 17, tema: 'Yerleşimler', ortam: ['kasaba-lagim', 'derinlikler-mantar-magarasi'],
     saldiri: [['Bite', 'Isırık', 'piercing', 10], ['Slam', 'Darbe', 'bludgeoning', 8]] },
+  // Görev BINEK-DENIZ-HAVA: iki binek kuş (sayılar kullanıcı kararı; isabet ve hasar CR tahmini etiketle aynı çıksın diye). Füzyon değil.
+  { id: 'night-raven', en: 'Night Raven', tr: 'Gece Kuzgunu', rol: 'siradan', size: 'L', tur: 'beast', cr: 2, tema: 'Dağ',
+    ortam: [...DAG, ...ORMAN, ...BATAKLIK], hiz: { yurume: 10, ucma: 80 }, karanlikGorus: 120, yetenek: { dex: 16 }, beceri: ['stealth'], ozellik: ['Flyby'],
+    sabit: { ac: 14, hp: 45, atk: 6, dc: 12, tur: 17, vurus: 2 }, saldiri: [['Beak', 'Gaga', 'piercing', 8], ['Talons', 'Pençeler', 'slashing', 8]] },
+  { id: 'white-eagle', en: 'White Eagle', tr: 'Ak Kartal', rol: 'siradan', size: 'L', tur: 'beast', cr: 2, tema: 'Dağ',
+    ortam: [...DAG, ...BUZUL, 'gemi', 'ada'], hiz: { yurume: 10, ucma: 80 }, karanlikGorus: 0, yetenek: { dex: 14 }, beceri: ['perception'],
+    sabit: { ac: 13, hp: 59, atk: 6, dc: 12, tur: 17, vurus: 2 }, saldiri: [['Beak', 'Gaga', 'piercing', 8], ['Talons', 'Pençeler', 'slashing', 8]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
   { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },
     sabit: { ac: 24, hp: 610, atk: 18, dc: 25, tur: 120 }, jeton: { dosya: 'boss/gonca-i-bukrek-bas.webp', olcek: 3.3 },
@@ -131,7 +138,7 @@ const BOYUT = {
 };
 /** Türün zihin puanları (INT, WIS, CHA). */
 const ZIHIN = { construct: [3, 10, 1], humanoid: [10, 11, 10], monstrosity: [4, 12, 6], fey: [10, 14, 14], undead: [8, 10, 6], giant: [8, 10, 8],
-  aberration: [14, 14, 12], plant: [4, 12, 6] };
+  aberration: [14, 14, 12], plant: [4, 12, 6], beast: [3, 14, 7] };
 /** Rol eki (yetenek → artı). */
 const ROL_EK = { pusu: { dex: 4 }, kacak: { dex: 4 }, suru: { dex: 2, wis: 2 }, destek: { wis: 2, cha: 4 }, boluk: { con: 2 }, boss: { con: 2, wis: 2, cha: 2 },
   buyukBoss: { con: 2, wis: 2, cha: 2 }, tekil: {}, siradan: {} };
@@ -148,7 +155,7 @@ function yetenekler(y, atkMod) {
   for (const [k, v] of Object.entries(ROL_EK[y.rol])) ab[k] += v;
   ab.con = Math.min(28, ab.con + Math.floor(y.cr / 3));
   ab[y.ana ?? 'str'] = 10 + 2 * atkMod;
-  return ab;
+  return { ...ab, ...(y.yetenek ?? {}) };
 }
 
 const ABIL_EN = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
@@ -169,13 +176,18 @@ function riderYaz(im, ekZar, T, vurus) {
     out.grapple = { escapeDc: T.dc, restrained: !!r.grapple.restrained, ...(r.grapple.maxSize ? { maxSize: r.grapple.maxSize } : {}) };
     text.push(`The target has the Grappled condition (escape DC ${T.dc})${r.grapple.restrained ? ' and the Restrained condition while grappled' : ''}`);
   }
+  // BINEK-DENIZ-HAVA: yalnız ek zarlı hücum (Talons; Prone ve kurtarma yok).
+  if (r.charge?.zar) {
+    out.charge = { feet: r.charge.feet, extra: [{ dice: r.charge.zar, type: r.charge.tur }] };
+    text.push(`If it moved at least ${r.charge.feet} feet straight toward the target, +${r.charge.zar} ${EN_TUR(r.charge.tur)}`);
+  }
   // YAKINDA-SIFIR Tur 7 (136+): Prone hedefe ek hasar (Hooves on the Fallen; `when: targetProne`, 135 ve altında koşul tutmaz).
   if (r.yerde) {
     const n = Math.max(1, Math.round((vurus * r.yerde.extraFrac) / 4.5));
     out.conditional = [{ dice: `${n}d8`, type: 'bludgeoning', when: 'targetProne' }];
     text.push(`If the target is Prone, +${n}d8 Bludgeoning`);
   }
-  if (r.charge) {
+  if (r.charge && !r.charge.zar) {
     const n = Math.max(1, Math.round((vurus * r.charge.extraFrac) / 4.5));
     out.charge = { feet: r.charge.feet, extra: [{ dice: `${n}d8`, type: 'bludgeoning' }], ...(r.charge.prone ? { prone: true } : {}), ...(r.charge.save ? { save: { ability: r.charge.save, dc: T.dc } } : {}) };
     text.push(`If it moved at least ${r.charge.feet} feet straight toward the target, +${n}d8 Bludgeoning and a DC ${T.dc} Strength save or Prone`);
@@ -205,6 +217,11 @@ function gucYaz(I, coklu, n) {
   return g;
 }
 
+/** BINEK-DENIZ-HAVA: SRD özelliği (motor `unsupported` "Trait: …" satırından okur, `src/battle/monsterTraits.ts`). */
+const OZELLIK = {
+  Flyby: ['trait', 'Flyby', 'Uçarak düşmanın erişiminden çıkınca fırsat saldırısı almaz.', 'It doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.'],
+};
+
 /** Bir yaratığın kaydı ve Dungeondex özellikleri. */
 function kayit(y) {
   const boss = BOSS.has(y.rol);
@@ -216,7 +233,7 @@ function kayit(y) {
   const am = T.atk - pb; // saldırı yeteneğinin değiştiricisi (saldırı bonusu = değiştirici + yeterlilik)
   const ab = yetenekler(y, am);
   const B = BOYUT[y.size];
-  const n = vurus(y.cr);
+  const n = y.sabit?.vurus ?? vurus(y.cr);
   const coklu = y.saldiri.filter((s) => !s[4]?.tek);
   // Vuruşların saldırılara dağılımı: tek saldırı türünde hepsi onda; iki türde ana saldırıya fazlası (2 → 1/1, 3 → 2/1, 4 → 2/2).
   const tekrar = coklu.length === 1 ? [n] : [Math.ceil(n / 2), Math.floor(n / 2)];
@@ -278,14 +295,23 @@ function kayit(y) {
       ? ` ${boy ? `If the target is ${boy} or smaller, it` : 'The target'} has the Grappled condition (escape DC ${g.escapeDc})${g.restrained ? ' and the Restrained condition until the grapple ends' : ''}.`
       : ` ${boy ? `${boy} ya da daha küçük hedef` : 'Hedef'} yakalanır (Grappled, kaçış DC ${g.escapeDc})${g.restrained ? '; tutulurken Restrained olur' : ''}.`;
   };
+  // BINEK-DENIZ-HAVA: ek zarlı hücum kartta da yazar.
+  const hucum = (a, dil) => {
+    const c = riders[a.name]?.charge;
+    if (!c || c.prone) return '';
+    const x = c.extra[0];
+    return dil === 'en' ? ` If it moved ${c.feet}+ feet straight toward the target immediately before the hit, the target takes an extra ${avg(x.dice)} (${x.dice}) ${EN_TUR(x.type)} damage.`
+      : ` Hemen önce hedefe doğru düz ${c.feet}+ ft ilerlediyse ayrıca ${x.dice} ${TR_TUR[x.type]} hasar.`;
+  };
   const trSaldiri = (a) => (a.ranged
     ? `Menzilli saldırı +${a.bonus}, menzil ${a.range[0]}/${a.range[1]} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`
-    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.${tutma(a, 'tr')}`);
-  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}${tutma(a, 'en')}`);
+    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.${tutma(a, 'tr')}${hucum(a, 'tr')}`);
+  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}${tutma(a, 'en')}${hucum(a, 'en')}`);
   const efsAtk = attacks.find((a) => !a.ranged) ?? attacks[0];
   const efsTr = y.saldiri[efsAtk._k][1];
   const features = [
     ...(yuzucu ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.']] : []),
+    ...(y.ozellik ?? []).map((o) => OZELLIK[o]),
     ...(lr ? [['trait', `Legendary Resistance (${lr}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${lr} kez).`,
       `If the ${y.en} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
     ...(multi ? [['action', 'Multiattack', cokluMetin('tr'), cokluMetin('en')]] : []),
@@ -309,11 +335,11 @@ function kayit(y) {
   return {
     y, T, turHasar, lr,
     rec: {
-      id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
+      id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(y.hiz?.ucma ? { fly: y.hiz.ucma } : {}), ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
       ...(y.jeton ? { avatar: y.jeton.dosya, jetonOlcek: y.jeton.olcek } : {}),
       abilities: ab,
       ...(boss ? { saves: Object.fromEntries([y.ana ?? 'str', 'con', 'wis'].map((k) => [k, mod(ab[k]) + pb])) } : {}),
-      skills: { perception: mod(ab.wis) + pb, ...(['pusu', 'kacak', 'suru'].includes(y.rol) ? { stealth: mod(ab.dex) + pb } : {}) },
+      skills: { perception: mod(ab.wis) + pb, ...(['pusu', 'kacak', 'suru'].includes(y.rol) || y.beceri?.includes('stealth') ? { stealth: mod(ab.dex) + pb } : {}) },
       darkvision: I.darkvision ?? y.karanlikGorus ?? (y.tur === 'humanoid' ? 0 : y.tur === 'aberration' ? 120 : 60),
       cr: String(y.cr), multiattack: multi,
       attacks: [...attacks.map(({ _k, _ek, _ekZar, ...a }) => a), ...yeniSaldiri.map((x) => x.atk)],
@@ -327,6 +353,7 @@ function kayit(y) {
       unsupported: [
         ...(kazma ? [`Hız: Burrow ${kazma} ft (yalnızca yürüme/uçma kullanılır)`] : []),
         ...(yuzucu ? ['Trait: Amphibious'] : []),
+        ...(y.ozellik ?? []).map((o) => `Trait: ${o}`),
         ...(I.durum?.length ? [`Durum bağışıklığı: ${I.durum.join(', ')}`] : []),
         ...Object.entries(I.duyu ?? {}).map(([k, v]) => `Duyu: ${k[0].toUpperCase()}${k.slice(1)} ${v} ft`),
         ...(I.iz ?? []),
@@ -444,7 +471,7 @@ const efs = efsaneviYaz(DEFS.map((d) => ({ id: d.y.id, efsanevi: d.efsanevi })),
 // Belgenin üretilen bölümü: taban stat tablosu.
 const satir = (d) => {
   const R = d.rec;
-  const hiz = [`${R.speed} ft`, ...(R.swim ? [`yüzme ${R.swim}`] : []), ...(d.dex.kazma ? [`kazma ${d.dex.kazma}`] : [])].join(', ');
+  const hiz = [`${R.speed} ft`, ...(R.fly ? [`uçma ${R.fly}`] : []), ...(R.swim ? [`yüzme ${R.swim}`] : []), ...(d.dex.kazma ? [`kazma ${d.dex.kazma}`] : [])].join(', ');
   const atk = R.attacks.map((a) => `${a.name} ${a.damageDice}${a.repeat > 1 ? ` ×${a.repeat}` : a.repeat === 0 ? ' (tek)' : ''}`).join('; ');
   return `| ${d.y.id} | ${d.y.en} / ${d.y.tr} | ${ROL_AD[d.y.rol]} | ${d.y.size} | ${d.y.tur} | ${d.y.cr} | ${R.ac} | ${R.hp} | +${d.T.atk} | ${d.T.dc} | ${d.T.tur} / ${d.turHasar} | ${hiz} | ${atk} | ${d.lr || '—'} | ${d.y.tema} |`;
 };

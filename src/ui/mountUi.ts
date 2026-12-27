@@ -6,7 +6,7 @@
  * - tur şeridinde kontrollü bineğin binicinin kutusunda gösterilmesi,
  * - Game Master kurulumunda "binmiş başla" adayları (`mountProblem` ile).
  */
-import { controlledMountOf, controlledNow } from '../battle/binekMb2';
+import { binekEylemSirasi, controlledMountOf, controlledNow } from '../battle/binekMb2';
 import { mountProblem } from '../battle/mounted';
 import { steedActions, type SteedAction } from '../battle/steed';
 import { globalRule } from '../battle/ruleControl';
@@ -42,7 +42,8 @@ export function ridersOnTop<T extends { c: Combatant }>(state: BattleState, xs: 
   return rest;
 }
 
-export interface MountAction { key: 'dash' | 'disengage' | 'dodge' | SteedAction; cmd: Command | null; steed?: SteedAction }
+/** `saldiri`: binek bağının bonus eylem saldırısının sırası (alan nişanı arayüzde). */
+export interface MountAction { key: 'dash' | 'disengage' | 'dodge' | 'saldiri' | SteedAction; cmd: Command | null; steed?: SteedAction; saldiri?: number }
 
 /** Binicinin "Binek" bölümü: kontrollü bineğin eylemleri (komut `actorId` = binek). Kontrollü binek yoksa boş. */
 export function mountActions(state: BattleState, rider: Combatant): { mount: Combatant; actions: MountAction[] } | null {
@@ -55,7 +56,8 @@ export function mountActions(state: BattleState, rider: Combatant): { mount: Com
   ];
   // Bineğin bonus eylemleri (Find Steed: Fey Step…): hedef/altıgen seçimiyle (komut seçimde kurulur).
   const steed = steedActions(state, m).map((k) => ({ key: k, cmd: null, steed: k }) as MountAction);
-  return { mount: m, actions: [...base, ...steed] };
+  const s = binekEylemSirasi(state, m);
+  return { mount: m, actions: [...base, ...steed, ...(s >= 0 ? [{ key: 'saldiri', cmd: null, saldiri: s } as MountAction] : [])] };
 }
 
 /** Hareket önizlemesinin yaratığı: kontrollü binekteki binicinin yürüyüşü bineğe gider (motor `move` yönlendirmesi). */

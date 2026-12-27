@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56: 52 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.",
+ "_not": "Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56, BINEK-DENIZ-HAVA: 55 füzyon hayvanın 57 taban kaydı (Mercan Ejderi üç evre, `aile`) (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.",
  "canavarlar": [
   {
    "id": "tuskwolf",
@@ -2827,6 +2827,327 @@
      "status": "uygulandı"
     }
    }
+  },
+  {
+   "id": "manta-otter",
+   "name": "Manta Otter",
+   "size": "H",
+   "ac": 13,
+   "hp": 60,
+   "speed": 10,
+   "swim": 60,
+   "avatar": "boss/manta-otter.webp",
+   "abilities": {
+    "str": 17,
+    "dex": 16,
+    "con": 15,
+    "int": 3,
+    "wis": 11,
+    "cha": 4
+   },
+   "darkvision": 60,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "8 (1d10 + 3) Piercing damage.",
+     "damageDice": "1d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Bludgeoning damage.",
+     "damageDice": "1d8+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Manta Otter makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "Duyu: Blindsight 30 ft",
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "coral-tortoise",
+   "name": "Coral Tortoise",
+   "size": "H",
+   "ac": 18,
+   "hp": 115,
+   "speed": 30,
+   "swim": 40,
+   "avatar": "boss/coral-tortoise.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 8,
+    "con": 18,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 8,
+     "damage": "15 (3d6 + 5) Piercing damage.",
+     "damageDice": "3d6+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Stomp",
+     "bonus": 8,
+     "damage": "16 (2d10 + 5) Bludgeoning damage.",
+     "damageDice": "2d10+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Coral Tortoise makes one Bite attack and one Stomp attack.",
+   "unsupported": [
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "coral-seadragon-young",
+   "name": "Young Coral Seadragon",
+   "size": "L",
+   "ac": 14,
+   "hp": 60,
+   "speed": 30,
+   "swim": 40,
+   "avatar": "boss/coral-seadragon.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "8 (1d10 + 3) Piercing damage.",
+     "damageDice": "1d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Bludgeoning damage.",
+     "damageDice": "1d8+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Water Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 12, each creature in a 30-foot-long, 5-foot-wide Line. Failure: 13 (3d8) Bludgeoning damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 12,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "3d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 30,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Young Coral Seadragon makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "coral-seadragon",
+   "name": "Coral Seadragon",
+   "size": "H",
+   "ac": 16,
+   "hp": 125,
+   "speed": 30,
+   "swim": 60,
+   "avatar": "boss/coral-seadragon.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 8,
+     "damage": "23 (4d8 + 5) Piercing damage.",
+     "damageDice": "4d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 8,
+     "damage": "18 (3d8 + 5) Bludgeoning damage.",
+     "damageDice": "3d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Water Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 15, each creature in a 60-foot-long, 5-foot-wide Line. Failure: 27 (6d8) Bludgeoning damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 15,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "6d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 60,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Coral Seadragon makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "coral-seadragon-elder",
+   "name": "Elder Coral Seadragon",
+   "size": "H",
+   "ac": 18,
+   "hp": 200,
+   "speed": 30,
+   "swim": 80,
+   "avatar": "boss/coral-seadragon.webp",
+   "jetonOlcek": 2.5,
+   "abilities": {
+    "str": 26,
+    "dex": 14,
+    "con": 22,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "cr": "12",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "41 (6d10 + 8) Piercing damage.",
+     "damageDice": "6d10+8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 12,
+     "damage": "35 (6d8 + 8) Bludgeoning damage.",
+     "damageDice": "6d8+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Water Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 18, each creature in a 90-foot-long, 5-foot-wide Line. Failure: 45 (10d8) Bludgeoning damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 18,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "10d8",
+     "damageType": "bludgeoning",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 90,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Amphibious. Multiattack: The Elder Coral Seadragon makes one Bite attack and one Tail attack.",
+   "unsupported": [
+    "Trait: Amphibious"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
   }
  ],
  "kaynak": {
@@ -3037,6 +3358,26 @@
   "unlucky-wasp": [
    "giant-wasp",
    "giant-centipede"
+  ],
+  "manta-otter": [
+   "giant-weasel",
+   "giant-crab"
+  ],
+  "coral-tortoise": [
+   "archelon",
+   "ankylosaurus"
+  ],
+  "coral-seadragon-young": [
+   "plesiosaurus",
+   "archelon"
+  ],
+  "coral-seadragon": [
+   "plesiosaurus",
+   "archelon"
+  ],
+  "coral-seadragon-elder": [
+   "plesiosaurus",
+   "archelon"
   ]
  },
  "vekil": {
@@ -3304,6 +3645,52 @@
    "giant-centipede": {
     "tr": "Uğur böceği",
     "en": "Ladybug"
+   }
+  },
+  "manta-otter": {
+   "giant-weasel": {
+    "tr": "Su samuru",
+    "en": "Otter"
+   },
+   "giant-crab": {
+    "tr": "Manta vatozu",
+    "en": "Manta ray"
+   }
+  },
+  "coral-tortoise": {
+   "archelon": {
+    "tr": "Dev kaplumbağa",
+    "en": "Giant tortoise"
+   }
+  },
+  "coral-seadragon-young": {
+   "plesiosaurus": {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   "archelon": {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
+   }
+  },
+  "coral-seadragon": {
+   "plesiosaurus": {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   "archelon": {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
+   }
+  },
+  "coral-seadragon-elder": {
+   "plesiosaurus": {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   "archelon": {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
    }
   }
  },
@@ -4370,6 +4757,70 @@
     "yeralti-nehri",
     "malek-yesim"
    ]
+  },
+  "manta-otter": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "orman-yolu",
+    "ada",
+    "gemi",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-tortoise": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "orman",
+    "orman-yolu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon-young": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon-elder": {
+   "tema": "Füzyon",
+   "ortam": [
+    "gemi",
+    "ada",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
   }
  },
  "dex": {
@@ -4602,6 +5053,26 @@
   "unlucky-wasp": {
    "type": "beast",
    "conditionImmunities": []
+  },
+  "manta-otter": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "coral-tortoise": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "coral-seadragon-young": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "coral-seadragon": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "coral-seadragon-elder": {
+   "type": "beast",
+   "conditionImmunities": []
   }
  },
  "adlar": {
@@ -4812,6 +5283,26 @@
   "unlucky-wasp": {
    "tr": "Uğursuz Arı",
    "en": "Unlucky Wasp"
+  },
+  "manta-otter": {
+   "tr": "Samur Vatoz",
+   "en": "Manta Otter"
+  },
+  "coral-tortoise": {
+   "tr": "Mercan Kaplumbağası",
+   "en": "Coral Tortoise"
+  },
+  "coral-seadragon-young": {
+   "tr": "Genç Mercan Ejderi",
+   "en": "Young Coral Seadragon"
+  },
+  "coral-seadragon": {
+   "tr": "Mercan Ejderi",
+   "en": "Coral Seadragon"
+  },
+  "coral-seadragon-elder": {
+   "tr": "Ulu Mercan Ejderi",
+   "en": "Elder Coral Seadragon"
   }
  },
  "ebeveyn": {
@@ -5334,6 +5825,56 @@
     "tr": "Uğur böceği",
     "en": "Ladybug"
    }
+  ],
+  "manta-otter": [
+   {
+    "tr": "Su samuru",
+    "en": "Otter"
+   },
+   {
+    "tr": "Manta vatozu",
+    "en": "Manta ray"
+   }
+  ],
+  "coral-tortoise": [
+   {
+    "tr": "Dev kaplumbağa",
+    "en": "Giant tortoise"
+   },
+   {
+    "tr": "Ankylosaurus",
+    "en": "Ankylosaurus"
+   }
+  ],
+  "coral-seadragon-young": [
+   {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
+   }
+  ],
+  "coral-seadragon": [
+   {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
+   }
+  ],
+  "coral-seadragon-elder": [
+   {
+    "tr": "Plesiozor",
+    "en": "Plesiosaur"
+   },
+   {
+    "tr": "Deniz kaplumbağası",
+    "en": "Sea turtle"
+   }
   ]
  },
  "anlati": {
@@ -5544,6 +6085,26 @@
   "unlucky-wasp": {
    "tr": "Eşek arısının iğnesini ve ince belini, uğur böceğinin benekli kırmızı kabuğunu taşır; orman yollarında uçar ve konduğu kimseye uğur getirmez. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
    "en": "It has the wasp's stinger and narrow waist and the ladybug's spotted red shell; it flies along forest paths and brings no luck to anyone it lands on. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "manta-otter": {
+   "tr": "Su samurunun oyuncu yüzünü ve kürkünü, manta vatozunun geniş yüzgeçlerini taşır; uysaldır, insana alışkındır, kıyı köylerinde balıkçıları sırtında gezdirir. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the otter's playful face and fur and the manta ray's broad fins; gentle and used to people, it carries fishers on its back around coastal villages. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "coral-tortoise": {
+   "tr": "Dev kaplumbağanın mercan tutmuş kabuğunu ve ankilozorun dikenli bacaklarını taşır; uysaldır, insana alışkındır, ada kıyılarında yükü ve yolcuyu sırtında taşır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the giant tortoise's coral-crusted shell and the ankylosaur's spiked legs; gentle and used to people, it hauls cargo and travelers along island shores. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "coral-seadragon-young": {
+   "tr": "Plesiozorun uzun boynunu ve deniz kaplumbağasının kabuğunu taşır; kabuğunda ilk mercanlar yeni filizlenir; uysaldır, insana alışkındır, sığ koylarda çocuklarla yüzer. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the plesiosaur's long neck and the sea turtle's shell, where the first corals are just sprouting; gentle and used to people, it swims with children in shallow coves. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "coral-seadragon": {
+   "tr": "Plesiozorun uzun boynunu ve deniz kaplumbağasının mercan bahçesine dönmüş kabuğunu taşır; uysaldır, insana alışkındır, açık denizde binicisini kabuğunun üstünde taşır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the plesiosaur's long neck and the sea turtle's shell, grown into a coral garden; gentle and used to people, it carries its rider on its shell across the open sea. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "coral-seadragon-elder": {
+   "tr": "Plesiozorun uzun boynunu ve deniz kaplumbağasının kabuğunu taşır; kabuğundaki mercanlar yüzyıllıktır, denizciler onu yüzen ada sanır; uysaldır, insana alışkındır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the plesiosaur's long neck and the sea turtle's shell; the corals on it are centuries old, and sailors take it for a floating island; it is gentle and used to people. A fusion of two creatures, one of Kara Malek's experiments."
   }
  },
  "ozellikler": {
@@ -6460,8 +7021,174 @@
     "ad": "Sting",
     "tur": "action"
    }
+  ],
+  "manta-otter": [
+   {
+    "anahtar": "manta-otter/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "manta-otter/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "manta-otter/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "manta-otter/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   }
+  ],
+  "coral-tortoise": [
+   {
+    "anahtar": "coral-tortoise/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-tortoise/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-tortoise/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-tortoise/action:stomp",
+    "ad": "Stomp",
+    "tur": "action"
+   }
+  ],
+  "coral-seadragon-young": [
+   {
+    "anahtar": "coral-seadragon-young/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon-young/trait:coral-shell",
+    "ad": "Coral Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon-young/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-young/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-young/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-young/action:water-jet",
+    "ad": "Water Jet",
+    "tur": "action"
+   }
+  ],
+  "coral-seadragon": [
+   {
+    "anahtar": "coral-seadragon/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon/trait:coral-shell",
+    "ad": "Coral Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon/action:water-jet",
+    "ad": "Water Jet",
+    "tur": "action"
+   }
+  ],
+  "coral-seadragon-elder": [
+   {
+    "anahtar": "coral-seadragon-elder/trait:amphibious",
+    "ad": "Amphibious",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon-elder/trait:coral-shell",
+    "ad": "Coral Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "coral-seadragon-elder/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-elder/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-elder/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "coral-seadragon-elder/action:water-jet",
+    "ad": "Water Jet",
+    "tur": "action"
+   }
   ]
  },
+ "aile": [
+  {
+   "id": "coral-seadragon",
+   "tr": "Mercan Ejderi",
+   "en": "Coral Seadragon",
+   "uyeler": [
+    "coral-seadragon-young",
+    "coral-seadragon",
+    "coral-seadragon-elder"
+   ],
+   "evre": [
+    {
+     "tr": "Genç",
+     "en": "Young"
+    },
+    {
+     "tr": "Yetişkin",
+     "en": "Adult"
+    },
+    {
+     "tr": "Ulu",
+     "en": "Elder"
+    }
+   ]
+  }
+ ],
  "cr": {
   "tuskwolf": {
    "etiket": "1/4",
@@ -6774,6 +7501,36 @@
    "tahmin": "1/8",
    "savunma": "1/8",
    "saldiri": "1/4"
+  },
+  "manta-otter": {
+   "etiket": "2",
+   "tahmin": "2",
+   "savunma": "1/2",
+   "saldiri": "3"
+  },
+  "coral-tortoise": {
+   "etiket": "5",
+   "tahmin": "5",
+   "savunma": "5",
+   "saldiri": "5"
+  },
+  "coral-seadragon-young": {
+   "etiket": "2",
+   "tahmin": "2",
+   "savunma": "1/2",
+   "saldiri": "3"
+  },
+  "coral-seadragon": {
+   "etiket": "6",
+   "tahmin": "6",
+   "savunma": "5",
+   "saldiri": "7"
+  },
+  "coral-seadragon-elder": {
+   "etiket": "12",
+   "tahmin": "12",
+   "savunma": "10",
+   "saldiri": "14"
   }
  },
  "secenek": {
@@ -7042,6 +7799,283 @@
    "yalnizStat": [
     "giant-centipede"
    ]
+  },
+  "manta-otter": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "2",
+    "size": "H",
+    "hp": 60,
+    "ac": 13,
+    "multi": true,
+    "hiz": {
+     "walk": 10,
+     "swim": 60,
+     "climb": 0
+    },
+    "yetenek": {
+     "str": 17,
+     "dex": 16,
+     "con": 15
+    },
+    "saldiri": {
+     "Bite": {
+      "ad": "Bite",
+      "zar": "1d10"
+     },
+     "Claw": {
+      "ad": "Tail",
+      "tur": "bludgeoning",
+      "zar": "1d8",
+      "erisim": 10,
+      "eksiz": true
+     }
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-tortoise": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "5",
+    "size": "H",
+    "hp": 115,
+    "ac": 18,
+    "hiz": {
+     "walk": 30,
+     "swim": 40
+    },
+    "yetenek": {
+     "str": 20,
+     "dex": 8,
+     "con": 18
+    },
+    "saldiri": {
+     "Bite": {
+      "ad": "Bite",
+      "zar": "3d6"
+     },
+     "Tail": {
+      "ad": "Stomp",
+      "tur": "bludgeoning",
+      "zar": "2d10",
+      "erisim": 5,
+      "eksiz": true
+     }
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon-young": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "2",
+    "size": "L",
+    "hp": 60,
+    "ac": 14,
+    "hiz": {
+     "walk": 30,
+     "swim": 40
+    },
+    "yetenek": {
+     "str": 16,
+     "dex": 14,
+     "con": 15
+    },
+    "ozellikYok": [
+     "Hold Breath"
+    ],
+    "saldiri": {
+     "plesiosaurus:Bite": {
+      "ad": "Bite",
+      "zar": "1d10",
+      "erisim": 10
+     },
+     "archelon:Bite": {
+      "ad": "Tail",
+      "tur": "bludgeoning",
+      "zar": "1d8",
+      "erisim": 5
+     }
+    },
+    "nefes": {
+     "ad": "Water Jet",
+     "yetenek": "dex",
+     "dc": 12,
+     "zar": "3d8",
+     "tur": "bludgeoning",
+     "uzunlukFt": 30,
+     "enFt": 5,
+     "recharge": 5
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "6",
+    "size": "H",
+    "hp": 125,
+    "ac": 16,
+    "hiz": {
+     "walk": 30,
+     "swim": 60
+    },
+    "yetenek": {
+     "str": 20,
+     "dex": 14,
+     "con": 18
+    },
+    "ozellikYok": [
+     "Hold Breath"
+    ],
+    "saldiri": {
+     "plesiosaurus:Bite": {
+      "ad": "Bite",
+      "zar": "4d8",
+      "erisim": 10
+     },
+     "archelon:Bite": {
+      "ad": "Tail",
+      "tur": "bludgeoning",
+      "zar": "3d8",
+      "erisim": 10
+     }
+    },
+    "nefes": {
+     "ad": "Water Jet",
+     "yetenek": "dex",
+     "dc": 15,
+     "zar": "6d8",
+     "tur": "bludgeoning",
+     "uzunlukFt": 60,
+     "enFt": 5,
+     "recharge": 5
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "coral-seadragon-elder": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "12",
+    "size": "H",
+    "hp": 200,
+    "ac": 18,
+    "hiz": {
+     "walk": 30,
+     "swim": 80
+    },
+    "yetenek": {
+     "str": 26,
+     "dex": 14,
+     "con": 22
+    },
+    "ozellikYok": [
+     "Hold Breath"
+    ],
+    "jetonOlcek": 2.5,
+    "saldiri": {
+     "plesiosaurus:Bite": {
+      "ad": "Bite",
+      "zar": "6d10",
+      "erisim": 10
+     },
+     "archelon:Bite": {
+      "ad": "Tail",
+      "tur": "bludgeoning",
+      "zar": "6d8",
+      "erisim": 10
+     }
+    },
+    "nefes": {
+     "ad": "Water Jet",
+     "yetenek": "dex",
+     "dc": 18,
+     "zar": "10d8",
+     "tur": "bludgeoning",
+     "uzunlukFt": 90,
+     "enFt": 5,
+     "recharge": 5
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  }
+ },
+ "gucler": {
+  "coral-seadragon-young": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
+  },
+  "coral-seadragon": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
+  },
+  "coral-seadragon-elder": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
   }
  }
 }

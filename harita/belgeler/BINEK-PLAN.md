@@ -813,3 +813,14 @@ Binek hattı (MB1–MB8) kapandı; kalan yalnız MB6b arayüzü ve YZ önerisi.
 - Game Master kurulumunda "binmiş başla" (B22): kurulumda yalnız GM bağlamıyla `mount`/`dismount` (yeni kural/olay yok).
 - Testler `src/ui/binekMb6b.test.ts`; ekran görüntüsü `docs/mb6b/binekli-sahne-mobil.png`.
 - Kalan: kurulumda eğitimli anahtarı, YZ savaş içi binme, binekli sim senaryoları.
+
+---
+
+## 20. BINEK-DENIZ-HAVA sonucu (kural sürümü 218)
+
+- Eğitimli liste 218+ on bir binekle genişledi (`egitimli218`); 217 ve altı eski liste.
+- Binicinin dikey komutları kontrollü bineğe gider; arayüzde Hava paneli ve bağlam satırı bineğin hareketini gösterir.
+- Düdükle gelen eğitimli ya da binek bağlı yaratık binilince kontrollü (`mountControlled`).
+- Kontrollü bineğin tek saldırı istisnası `binekBag.binekEylemi` (Mercan Ejderi, Water Jet): binicinin turunda, bineğin bonus eylemiyle.
+- Binici jetonu `data/binici-yeri.json` ile bineğin sırtında.
+- Kalan: kurulumda eğitimli anahtarı, YZ savaş içi binme, Serüven'de deniz yolculuğu.

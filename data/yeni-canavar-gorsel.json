@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.",
+ "_not": "Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz; `ayni`: çizimi o kayıtla ortak, BINEK-DENIZ-HAVA). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.",
  "yaratik": {
   "scarecrow": {
    "dosya": "boss/scarecrow.webp",
@@ -709,6 +709,46 @@
    ],
    "icBosluk": 1,
    "atilanParca": 76,
+   "kenarSizinti": 0
+  },
+  "night-raven": {
+   "dosya": "boss/night-raven.webp",
+   "kaynak": "binek-gece-kuzgunu.jpg",
+   "boyut": [
+    512,
+    484
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fb03fa",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 13,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "white-eagle": {
+   "dosya": "boss/white-eagle.webp",
+   "kaynak": "binek-ak-kartal.jpg",
+   "boyut": [
+    499,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 3,
+   "atilanParca": 0,
    "kenarSizinti": 0
   }
  },
@@ -2313,6 +2353,138 @@
    "icBosluk": 12,
    "atilanParca": 3,
    "kenarSizinti": 0
+  },
+  "manta-otter": {
+   "dosya": "boss/manta-otter.webp",
+   "kaynak": "binek-samur-vatoz.jpg",
+   "kutu": [
+    0,
+    0,
+    2304,
+    1728
+   ],
+   "boyut": [
+    512,
+    273
+   ],
+   "hamBoyut": [
+    2304,
+    1728
+   ],
+   "zemin": "#fd04fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 30,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "coral-tortoise": {
+   "dosya": "boss/coral-tortoise.webp",
+   "kaynak": "binek-mercan-kaplumbaga.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    421
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe01fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 14,
+   "atilanParca": 40,
+   "kenarSizinti": 0
+  },
+  "coral-seadragon-young": {
+   "dosya": "boss/coral-seadragon.webp",
+   "kaynak": "binek-mercan-ejderi.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    506
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe01fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 22,
+   "atilanParca": 56,
+   "kenarSizinti": 0,
+   "ayni": "coral-seadragon"
+  },
+  "coral-seadragon": {
+   "dosya": "boss/coral-seadragon.webp",
+   "kaynak": "binek-mercan-ejderi.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    506
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe01fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 22,
+   "atilanParca": 56,
+   "kenarSizinti": 0
+  },
+  "coral-seadragon-elder": {
+   "dosya": "boss/coral-seadragon.webp",
+   "kaynak": "binek-mercan-ejderi.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    506
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe01fb",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 22,
+   "atilanParca": 56,
+   "kenarSizinti": 0,
+   "ayni": "coral-seadragon"
   }
  }
 }

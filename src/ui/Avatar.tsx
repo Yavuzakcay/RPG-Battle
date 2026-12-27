@@ -173,7 +173,10 @@ export function AvatarBadge(props: { avatar: AvatarData; size: number; ring?: st
         <>
           <img key={src} src={shown ?? assetSrc(src)} alt="" width={size} height={size} loading={props.eager ? 'eager' : 'lazy'} decoding="async"
             className={loaded ? undefined : 'pending'} style={imgFilter ? { filter: imgFilter } : undefined}
-            onLoad={(e) => { measureHull(src, e.currentTarget); cache.set(src, true); setState({ key, i, loaded: true }); }}
+            onLoad={(e) => { measureHull(src, e.currentTarget);
+              // BINEK-DENIZ-HAVA: çok geniş çizim (eni boyunun 1,7 katından çok) dairede ortadan kesilmez, bütünü sığar (başı görünsün).
+              if (e.currentTarget.naturalWidth > 1.7 * e.currentTarget.naturalHeight) e.currentTarget.style.objectFit = 'contain';
+              cache.set(src, true); setState({ key, i, loaded: true }); }}
             onError={() => { cache.set(src, false); setState({ key, i: i + 1, loaded: false }); }} />
           {/* KQ6-19: Celestial yıldız tacı (savaş jetonuyla aynı çözücü `crownSpec` + aynı çizim `StarCrownShape`) */}
           {crown && loaded && <StarCrownLayer crown={crown} />}

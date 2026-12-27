@@ -32,7 +32,7 @@ export function mountDecision(state: BattleState, actor: Combatant, ok: (c: Comm
   // Düşman kendi hızıyla zaten ulaşılabilir uzaklıktaysa binmeye hareket harcanmaz.
   if (nearest <= Math.floor(ftToHex(actor.speed, state))) return null;
   for (const m of Object.values(state.combatants)) {
-    if (m.side !== actor.side || m.hp <= 0 || m.rider || m.id === actor.id || !m.pos || !mountControlled(m)) continue;
+    if (m.side !== actor.side || m.hp <= 0 || m.rider || m.id === actor.id || !m.pos || !mountControlled(m, state)) continue;
     if (!adjacentFt(uzak166(state, actor, m), state)) continue;
     const cmd: Command = { type: 'mount', actorId: actor.id, mountId: m.id };
     if (ok(cmd)) return cmd;

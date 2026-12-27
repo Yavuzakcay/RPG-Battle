@@ -1,5 +1,5 @@
 /**
- * Görev FUZYON-GOSTERMELIK: FUZYON-50'nin 20 ve FUZYON-56'nın 6 füzyonunda kartta yazan her etki motorda çalışır. Göstermelik kilidi
+ * Görev FUZYON-GOSTERMELIK: FUZYON-50'nin 20 ve FUZYON-56'nın 6 füzyonunda, BINEK-DENIZ-HAVA'nın beş kaydında kartta yazan her etki motorda çalışır. Göstermelik kilidi
  * (`src/data/gostermelikYok.test.ts`) yalnız saldırı ekini görür; motorun canavar kimliğiyle okuduğu diğer ebeveyn verileri
  * (süreli durum, pasif, atlama) burada taranır ve düzeltilen davranışlar gerçek savaşta sınanır.
  */
@@ -17,6 +17,8 @@ import { attackEffect } from './durations';
 import { jumpRangeFeet } from './movement';
 import { breathesWater } from './underwaterCore';
 import { traitSources } from './classTraits';
+import { gucOf } from './katalog109Data';
+import { CURRENT_RULES } from './ruleVersion';
 import fuzyonJson from '../../data/canavarlar-fuzyon.json';
 import tr from '../../data/aciklamalar-tr-canavar.json';
 import en from '../../data/aciklamalar-en-canavar.json';
@@ -47,9 +49,9 @@ const vur = (s: BattleState, actorId: string, name: string, targetId = 'A') =>
   run(s, { type: 'monster_attack', actorId, targetId, attackIndex: s.combatants[actorId]!.attacks.findIndex((a) => a.name === name) });
 const saldiri = (r: ReturnType<typeof run>) => r.events.find((e) => e.type === 'attack_resolved') as Extract<(typeof r.events)[number], { type: 'attack_resolved' }>;
 
-describe('26 füzyonun taraması', () => {
+describe('31 füzyonun taraması', () => {
   it('seçilen saldırının ebeveyndeki motor etkisi (A2 eki, süreli durum) füzyonda da var', () => {
-    expect(YENI).toHaveLength(26);
+    expect(YENI).toHaveLength(31);
     let bagli = 0;
     for (const id of YENI) for (const a of getMonster(id).attacks) {
       const ad = a.name.replace(/ \(.*\)$/, '');
@@ -76,6 +78,8 @@ describe('26 füzyonun taraması', () => {
       Jumper: (c) => !!c.effects?.some((e) => e.leap?.dex),
       Flyby: (c) => !!c.traits?.includes('flyby'),
       'Running Leap': (c) => !!c.effects?.some((e) => e.leap),
+      // Bağın kendisi `src/battle/binekDenizHava.test.ts`'te; burada kuralının veride olduğu.
+      'Coral Shell': (_c, id) => !!gucOf({ kuralSurumu: CURRENT_RULES }, id)?.ozel?.binekBag,
       'Beast of Burden': (_c, id) => /Savaş dışı/.test(TR[`${id}/trait:beast-of-burden`]!) && /Out of combat/.test(EN[`${id}/trait:beast-of-burden`]!),
     };
     const oz = (fuzyonJson as unknown as { ozellikler: Record<string, Array<{ ad: string; tur: string }>> }).ozellikler;

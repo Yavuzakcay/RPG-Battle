@@ -14,6 +14,14 @@
 .duduk-kart.kapali .avatar { filter: grayscale(1); opacity: 0.55; }
 .duduk-kart.kapali strong { color: var(--mute); }
 .duduk-kart.kapali .duduk-sec { cursor: not-allowed; }
+.duduk-aile { grid-column: 1 / -1; display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }
+/* Evreler geniş pencerede üçü yan yana (kart dikey), telefonda alt alta. */
+@media (min-width: 640px) {
+  .duduk-aile .duduk-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .duduk-aile .duduk-kart { position: relative; align-items: stretch; }
+  .duduk-aile .duduk-sec { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .duduk-aile .duduk-yildiz { position: absolute; top: 4px; right: 4px; }
+}
 .duduk-neden { color: var(--enemy); font-weight: 600; }
 .duduk-yildiz { flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 22px; color: var(--mute); }
 .duduk-yildiz.on { color: var(--sel); }

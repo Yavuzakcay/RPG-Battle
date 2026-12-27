@@ -77,6 +77,8 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | walking-grove | Walking Grove / Yürüyen Koru | boss | H | plant | 15 | 19 | 210 | +12 | 19 | 71 / 71 | 40 ft | Branch Slam 3d10+7 ×2; Root Lash 4d8+7; Boulder Throw 3d10+7 (tek) | 2 | Orman |
 | cursed-jailer | Cursed Jailer / Lanetli Zindancı | boss | H | aberration | 19 | 20 | 307 | +14 | 21 | 83 / 80 | 40 ft | Cage Slam 2d10+8 ×2; Chain 3d8+8 ×2 | 3 | Lanetliler |
 | koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2; Frost Breath 17d8 (tek) | 3 | Yerleşimler |
+| night-raven | Night Raven / Gece Kuzgunu | sıradan | L | beast | 2 | 14 | 45 | +6 | 12 | 17 / 16 | 10 ft, uçma 80 | Beak 1d8+4; Talons 1d8+4 | — | Dağ |
+| white-eagle | White Eagle / Ak Kartal | sıradan | L | beast | 2 | 13 | 59 | +6 | 12 | 17 / 16 | 10 ft, uçma 80 | Beak 1d8+4; Talons 1d8+4 | — | Dağ |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 
@@ -156,6 +158,11 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | butterlizard | Kertenkelebek | Kertenkele (vekil Giant Lizard) + Kelebek (vekil Giant Wasp) | M | 13 | 38 | 25, uçma 50, tırmanma 40 | Bite +3 2d8+1 | Spider Climb | 1/2 | 1/2 |
 | parrot-gull | Martağan | Martı (vekil Pteranodon) + Papağan (vekil Eagle) | M | 13 | 16 | 10, uçma 60, yüzme 20 | Beak +4 1d6+2; Talons +4 1d4+2 | Flyby | 1/4 | 1/4 |
 | unlucky-wasp | Uğursuz Arı | Eşek arısı (vekil Giant Wasp) + Uğur böceği (vekil Giant Centipede) | S | 14 | 12 | 20, uçma 50 | Sting +4 1 | Flyby | 1/8 | 1/8 |
+| manta-otter | Samur Vatoz | Su samuru (vekil Giant Weasel) + Manta vatozu (vekil Giant Crab) | H | 13 | 60 | 10, yüzme 60 | Bite +5 1d10+3; Tail +5 1d8+3 (Multiattack) | Amphibious | 2 | 2 |
+| coral-tortoise | Mercan Kaplumbağası | Dev kaplumbağa (vekil Archelon) + Ankylosaurus | H | 18 | 115 | 30, yüzme 40 | Bite +8 3d6+5; Stomp +8 2d10+5 (Multiattack) | Amphibious | 5 | 5 |
+| coral-seadragon-young | Genç Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | L | 14 | 60 | 30, yüzme 40 | Bite +5 1d10+3; Tail +5 1d8+3; Water Jet +0 3d8 (Multiattack) | Amphibious | 2 | 2 |
+| coral-seadragon | Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | H | 16 | 125 | 30, yüzme 60 | Bite +8 4d8+5; Tail +8 3d8+5; Water Jet +0 6d8 (Multiattack) | Amphibious | 6 | 6 |
+| coral-seadragon-elder | Ulu Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | H | 18 | 200 | 30, yüzme 80 | Bite +12 6d10+8; Tail +12 6d8+8; Water Jet +0 10d8 (Multiattack) | Amphibious | 12 | 12 |
 
 Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): reachhorse: Compression; ravenbaboon: Mimicry; walrus-yak: Beast of Burden.
 <!-- /uret:fuzyon-stat -->

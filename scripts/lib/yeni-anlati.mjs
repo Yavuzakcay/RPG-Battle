@@ -149,6 +149,8 @@ export const ANLATI = {
     tr: 'Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.',
     en: 'The giant worm beneath the desert. People are wary of speaking its name; when the sand swells like a wave, the desert villages put out their lights. When its head opens, it blooms like a flower.',
   },
+  'night-raven': { tr: 'Dağ geçitlerinde ve bataklık sislerinde gece uçan dev bir kuzgun; haberciler onu eyerleyip karanlıkta yol alır.', en: 'A giant raven that flies by night through mountain passes and swamp mists; messengers saddle it to travel in the dark.' },
+  'white-eagle': { tr: 'Karlı zirvelerde ve deniz kayalıklarında yuva yapan dev bir kartal; yavruyken alışan, binicisini ömür boyu taşır.', en: 'A giant eagle that nests on snowy peaks and sea cliffs; one raised by hand carries its rider for life.' },
 };
 
 /**
@@ -166,6 +168,12 @@ export const FUZYON_EK_NOT = { tr: "İki yaratığın füzyonu, Kara Malek'in de
 
 /** Füzyonlar: kıtanın hayvanları iki türün karışımı; halk sıradan hayvan sayar. Tek cümle: iki ebeveynden ne aldığı + yaşadığı yer. */
 export const FUZYON_ANLATI = {
+  // Görev BINEK-DENIZ-HAVA (üretici sonuna FUZYON_EK_NOT ekler).
+  'manta-otter': { tr: 'Su samurunun oyuncu yüzünü ve kürkünü, manta vatozunun geniş yüzgeçlerini taşır; uysaldır, insana alışkındır, kıyı köylerinde balıkçıları sırtında gezdirir.', en: 'It has the otter\'s playful face and fur and the manta ray\'s broad fins; gentle and used to people, it carries fishers on its back around coastal villages.' },
+  'coral-tortoise': { tr: 'Dev kaplumbağanın mercan tutmuş kabuğunu ve ankilozorun dikenli bacaklarını taşır; uysaldır, insana alışkındır, ada kıyılarında yükü ve yolcuyu sırtında taşır.', en: 'It has the giant tortoise\'s coral-crusted shell and the ankylosaur\'s spiked legs; gentle and used to people, it hauls cargo and travelers along island shores.' },
+  'coral-seadragon-young': { tr: 'Plesiozorun uzun boynunu ve deniz kaplumbağasının kabuğunu taşır; kabuğunda ilk mercanlar yeni filizlenir; uysaldır, insana alışkındır, sığ koylarda çocuklarla yüzer.', en: 'It has the plesiosaur\'s long neck and the sea turtle\'s shell, where the first corals are just sprouting; gentle and used to people, it swims with children in shallow coves.' },
+  'coral-seadragon': { tr: 'Plesiozorun uzun boynunu ve deniz kaplumbağasının mercan bahçesine dönmüş kabuğunu taşır; uysaldır, insana alışkındır, açık denizde binicisini kabuğunun üstünde taşır.', en: 'It has the plesiosaur\'s long neck and the sea turtle\'s shell, grown into a coral garden; gentle and used to people, it carries its rider on its shell across the open sea.' },
+  'coral-seadragon-elder': { tr: 'Plesiozorun uzun boynunu ve deniz kaplumbağasının kabuğunu taşır; kabuğundaki mercanlar yüzyıllıktır, denizciler onu yüzen ada sanır; uysaldır, insana alışkındır.', en: 'It has the plesiosaur\'s long neck and the sea turtle\'s shell; the corals on it are centuries old, and sailors take it for a floating island; it is gentle and used to people.' },
   tuskwolf: { tr: 'Kurdun sürü aklını ve yaban domuzunun azı dişlerini taşır; orman ve dağ yamaçlarında sürüyle dolaşır.', en: 'It has the wolf\'s pack cunning and the boar\'s tusks, and roams forests and mountain slopes in packs.' },
   finjaw: { tr: 'Timsahın çenesini ve köpekbalığının yüzgecini taşır; bataklıklarda ve ada kıyılarında avlanır.', en: 'It has the crocodile\'s jaws and the shark\'s fin, and hunts in swamps and along island shores.' },
   'sky-jackal': { tr: 'Çakalın leş kokusunu alan burnunu ve şahinin kanatlarını taşır; çölün üstünde süzülür.', en: 'It has the jackal\'s nose for carrion and the hawk\'s wings, and glides above the desert.' },

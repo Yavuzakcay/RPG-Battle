@@ -225,7 +225,8 @@ faz2_110('lightaur', alan={"name": "Kör Güneş Işığı", "radiusFt": 1000, "
 # ANLATI-VE-MEKANIK: yeni yaratıkların güç verisi (tek kaynak scripts/lib/yeni-imza.mjs; `node scripts/yeni-canavarlar.mjs` hem bu tabloyu
 # hem katalog-gucler.json'daki kendi satırlarını yazar). Burada yalnız birleştirilir; yeniden çalışınca kaybolmasın.
 # CUGGUL-KAYIT: Cugguller de (`node scripts/cuggul-canavarlar.mjs`).
-for dosya in ('data/canavarlar-yeni.json', 'data/canavarlar-cuggul.json'):
+# BINEK-DENIZ-HAVA: Mercan Ejderi'nin binek bağı (`npx vite-node scripts/fuzyon-canavarlar.ts`).
+for dosya in ('data/canavarlar-yeni.json', 'data/canavarlar-cuggul.json', 'data/canavarlar-fuzyon.json'):
     for mid, g in json.load(open(dosya, encoding='utf-8')).get('gucler', {}).items():
         C[mid] = g
 

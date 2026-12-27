@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BINEK-DENIZ-HAVA: deniz ve hava binekleri, Mercan Ejderi (2026-12-27; kural sürümü 218, kayıt sürümü aynı)
+
+- **Yedi yeni kayıt:** füzyon Samur Vatoz (H, CR 2), Mercan Kaplumbağası (H, CR 5) ve Mercan Ejderi'nin üç evresi (Genç L CR 2, yetişkin H CR 6, Ulu H CR 12); füzyon olmayan Gece Kuzgunu ve Ak Kartal (L, CR 2, `data/canavarlar-yeni.json`). Üç evre tek çizimi kullanır ve füzyon sayısında bir hayvandır: 57 kayıt, 55 hayvan. CR tahmini yedisinde de etiketle aynı.
+- **Eğitimli binekler (218+):** `data/binek.json` `egitimli218` on bir kimlik. Genç ve Ulu Mercan Ejderi de listede (aile bir bütün). 217 ve altında eski liste. Boy kuralı ve tek binici kuralı değişmedi.
+- **Kontrollü binekle tam hareket:** binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu bineğine gider (218+). Düşme, nefes ve yığın boyu kuralları aynı. Derin sudaki binici mevcut su altı silah kuralına tabi kalır.
+- **Mercan Kabuğu (Coral Shell):** `binekBag` verisi (`scripts/fuzyon-canavarlar.ts` `MERCAN_KABUGU`): binici +2 AC, soğuk direnci, su altında nefes; inince biter. Kodda yaratık kimliği yok.
+- **Kontrollü binek istisnası:** bağında `binekEylemi` yazan bineğin o saldırısı binicinin turunda kullanılır. Harcanan bonus eylem bineğindir, binicinin bonus eylemi durur. Recharge bineğindir ve binicinin tur başında atılır. Öteki saldırılar yalnız binicisizken.
+- **Düdük:** genel düdükler CR sınırıyla Hippogriff, Griffon ve Pegasus'u da çağırır (`data/duduk.json` `ekYaratik`); yeni düdük yok, Game Master izni aynı. Düdükle gelen yaratık eğitimliyse ya da binek bağı varsa binilince kontrollü; taş ejderhalar da. Pencerede evreler "Mercan Ejderi" ailesi olarak yan yana, "Binek" süzgeci.
+- **Binicinin yeri:** `data/binici-yeri.json` (yalnız görünüm, elle): dokuz görselde kalçanın oturduğu nokta; sola bakan binekte aynalanır.
+- **İleride (kapsam dışı):** Serüven'de deniz yolculuğu. Samur Vatoz, Mercan Kaplumbağası ve Mercan Ejderi iskele aramadan bütün partiyi taşıyacak, gemiden yavaş gidecek.
+- Denge ölçülmedi (kullanıcı kararı).
+
 ## FUZYON-56: altı yeni füzyon ve bütün Beast füzyonlar Wild Shape havuzunda (2026-12-27; kural sürümü 217 aynı, kayıt sürümü aynı)
 
 - **Altı füzyon:** Panda Ayı (L, CR 4), Vaşincap (L, CR 2), Tavuskuğu (M, CR 1), Kertenkelebek (M, CR 1/2), Martağan (M, CR 1/4), Uğursuz Arı (S, CR 1/8). Boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna` alanında (yeni alanlar `hiz`, `saldiri.*.zar`, `saldiri.*.ekZar`). CR tahmini altısında da etiketle aynı.

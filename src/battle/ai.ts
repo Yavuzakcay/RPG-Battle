@@ -41,7 +41,7 @@ import { bandGap, bandOf, cellsOn, heightLevels, levelOf, levelToFt } from './ce
 import { foeField, wallClimbCommand } from './ai/climbAi';
 import { bodyUnfit, riderStays } from './ai/binekMb5';
 import { mountDecision } from './ai/k75';
-import { controlledMountOf } from './binekMb2';
+import { binekEylemSirasi, controlledMountOf } from './binekMb2';
 import { approachField, engaged, highGroundBonus, k73aOn, K73A, landingWanted, riseFt, concentrationFlight } from './ai/k73a';
 import { K73B } from './ai/k73b';
 import { K73C } from './ai/k73c';
@@ -2782,6 +2782,16 @@ const MOUNT_STEPS = new Set<string>(['move', 'jump', 'dash', 'disengage', 'dodge
 function controlledMountStep(state: BattleState, rider: Combatant): Command | null {
   const m = controlledMountOf(state, rider);
   if (!m || m.hp <= 0) return null;
+  // Görev BINEK-DENIZ-HAVA (218+): bağın bonus eylem saldırısı (Tazyikli Su): dost vurmadan en az bir düşmanı kapsayan en iyi yön.
+  const i = binekEylemSirasi(state, m), alan = i >= 0 && !m.economy.bonus && !sarjBekler(m, i) ? monsterAreaOf(m, i, state)?.spec : undefined;
+  if (alan) {
+    const gorunen = new Set(foesOf(state, rider).map((f) => f.id));
+    const best = bestAim(state, m, alan, alan.rangeFt ?? 0, (x) => gorunen.has(x.id), { enAz: 1 });
+    if (best && best.allies === 0 && best.foes > 0) {
+      const cmd: Command = { type: 'monster_attack', actorId: m.id, targetId: '', attackIndex: i, ...(best.aim ? { targetHex: best.aim } : {}) };
+      if (tryCmd(state, m, cmd).ok) return cmd;
+    }
+  }
   const c = decide(state, m, { type: 'end_turn', actorId: m.id });
   return MOUNT_STEPS.has(c.type) && tryCmd(state, m, c).ok ? c : null;
 }

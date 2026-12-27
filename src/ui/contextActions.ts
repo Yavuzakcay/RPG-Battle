@@ -21,6 +21,7 @@ import { ruleVersion } from '../battle/ruleVersion';
 import { adjacentFt, dikeyHexes } from '../rules/hexScale';
 import { droppableWeapons, heldItemName, isNaturalWeapon } from './heldItemName';
 import { savasSilahAdi } from './esyaGorunumu';
+import { moverFor } from './mountUi';
 import { t } from '../i18n';
 import { nesneUzak166 } from '../battle/mesafe166';
 
@@ -35,9 +36,12 @@ export interface ContextStarter {
 }
 
 /** Sıradaki yaratığın bağlam başlatıcıları (yoksa boş). */
-export function contextStarters(state: BattleState, actor: Combatant | undefined): ContextStarter[] {
-  if (!actor?.pos) return [];
+export function contextStarters(state: BattleState, sira: Combatant | undefined): ContextStarter[] {
+  if (!sira?.pos) return [];
   const B = t().battle;
+  // Görev BINEK-DENIZ-HAVA: kontrollü bineğin binicisinde havalanma, dalma ve tırmanma bineğin (yürüyüş gibi); elindekiler binicinin.
+  const actor = state.combatants[moverFor(state, sira.id)] ?? sira;
+  if (!actor.pos) return [];
   const actorId = actor.id;
   const out: ContextStarter[] = [];
   const alt = actor.altitudeFt ?? 0;
@@ -61,22 +65,22 @@ export function contextStarters(state: BattleState, actor: Combatant | undefined
       tip: B.k68.highJump(Math.min(highJumpFt(state, actor), altitudeCapFt(state, actor))) });
   }
   if (ruleVersion(state) >= 41) for (const c of Object.values(state.combatants)) {
-    if ((c.altitudeFt ?? 0) === 0 && c.effects?.some((e) => e.levitate && e.sourceId === actorId)) {
-      out.push({ key: `vert-lev-${c.id}`, label: `${c.name} ${B.s2.up}`, cmd: { type: 'vertical_move', actorId, targetId: c.id, toFt: 5 } });
+    if ((c.altitudeFt ?? 0) === 0 && c.effects?.some((e) => e.levitate && e.sourceId === sira.id)) {
+      out.push({ key: `vert-lev-${c.id}`, label: `${c.name} ${B.s2.up}`, cmd: { type: 'vertical_move', actorId: sira.id, targetId: c.id, toFt: 5 } });
     }
   }
   // Doğal/biçim silahı (Wild Shape `beast:`, Karadul) bırakılmaz (`droppableWeapons`).
-  const dw = ruleVersion(state) >= 41 && !actor.shape?.possession ? droppableWeapons(actor)[0] : undefined;
-  if (dw) out.push({ key: 'held-drop', label: B.s2.drop(savasSilahAdi(actor, heldItemName(dw, actor.weaponOptions))), cmd: { type: 'drop_item', actorId, item: dw } });
+  const dw = ruleVersion(state) >= 41 && !sira.shape?.possession ? droppableWeapons(sira)[0] : undefined;
+  if (dw) out.push({ key: 'held-drop', label: B.s2.drop(savasSilahAdi(sira, heldItemName(dw, sira.weaponOptions))), cmd: { type: 'drop_item', actorId: sira.id, item: dw } });
   for (const o of state.map?.objects ?? []) {
     if (o.kind !== 'spellbook' || o.hp <= 0) continue;
-    const put = o.carriedBy === actorId;
-    if (put || (!o.carriedBy && adjacentFt(nesneUzak166(state, actor, o), state))) {
-      out.push({ key: `held-book-${o.id}`, label: put ? B.p12.bookPut : B.p12.bookTake, cmd: { type: 'object_use', actorId, objectId: o.id, action: put ? 'put' : 'take' } });
+    const put = o.carriedBy === sira.id;
+    if (put || (!o.carriedBy && adjacentFt(nesneUzak166(state, sira, o), state))) {
+      out.push({ key: `held-book-${o.id}`, label: put ? B.p12.bookPut : B.p12.bookTake, cmd: { type: 'object_use', actorId: sira.id, objectId: o.id, action: put ? 'put' : 'take' } });
     }
   }
-  if (ruleVersion(state) >= 41) for (const o of groundItemsNear(state, actor).filter((x) => !isNaturalWeapon(x.item ?? ''))) {
-    out.push({ key: `held-pick-${o.id}`, label: B.s2.pick(savasSilahAdi(actor, heldItemName(o.item ?? ''))), cmd: { type: 'pick_up', actorId, objectId: o.id } });
+  if (ruleVersion(state) >= 41) for (const o of groundItemsNear(state, sira).filter((x) => !isNaturalWeapon(x.item ?? ''))) {
+    out.push({ key: `held-pick-${o.id}`, label: B.s2.pick(savasSilahAdi(sira, heldItemName(o.item ?? ''))), cmd: { type: 'pick_up', actorId: sira.id, objectId: o.id } });
   }
   return out;
 }

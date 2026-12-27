@@ -106,7 +106,7 @@ export function executeMount(state: BattleState, actor: Combatant, mountId: stri
   if (why) return fail(why);
   // Kuyruk MB2 (74+): eğitimli/kontrollü binek (veriden) kontrollü olur.
   const m = state.combatants[mountId] as Combatant;
-  return finish(state, [{ type: 'mounted', actorId: actor.id, mountId, cost: halfSpeed(state, actor), ...(binekMb2On(state) && mountControlled(m) ? { control: 'kontrollu' as const } : {}) }]);
+  return finish(state, [{ type: 'mounted', actorId: actor.id, mountId, cost: halfSpeed(state, actor), ...(binekMb2On(state) && mountControlled(m, state) ? { control: 'kontrollu' as const } : {}) }]);
 }
 
 export function executeDismount(state: BattleState, actor: Combatant, to?: Offset, toFt?: number): CommandResult {

@@ -155,13 +155,16 @@ import { LookFrame } from './ui/LookFrame';
 /** Kuyruk AS1c: alt soyu olan oyuncu karakterinin rozetine alt soy görünümü (oran, hale, filtre, kanat); diğerleri aynen. */
 const framedBadge = (c: Combatant, size: number, node: ReactNode): ReactNode => (c.avatar.look ? <LookFrame sheet={c.avatar.look} size={size} flying={isAirborne(c)}>{node}</LookFrame> : node);
 import { BinekIsigi } from './ui/BinekIsigi';
-import { biniciYeri } from './ui/binekFigur';
+import { oturmaYeri } from './ui/binekFigur';
+import { seatedRiderOf } from './battle/riderCore';
 import { binekliDurum } from './ui/binekGorsel';
 import { gorunumluDurum } from './ui/gorunumDegisim';
 import { ayakY, bossFigure, drawOrder, tokenScaleAt, uzunOf, uzunSigdir, uzunTepe } from './ui/tokenSize';
 import { ucurumDibi } from './ui/ucurumDibi';
 import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
+import { sarjBekler } from './battle/nefesKip';
+import { mountControlled } from './battle/binekMb2';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
 import { BuyuOzeti, BuyuSekmesi, HedefOncesi, Kap, OgeOzeti, ogeMetni, ortakHak } from './ui/MenuSatirlari';
 import type { KartIstegi } from './ui/bilgi/kart';
@@ -438,6 +441,8 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.asleep && <p><b>{D.asleep}</b> {D.asleepText}</p>}
       {c.summon && !c.yoldas && <p>{t().summons.ownedBy(props.state.combatants[c.summon.by]?.name ?? c.summon.by, c.summon.bekle === undefined ? c.summon.spell : '')}</p>}
       {c.yoldas && <p>{t().duduk.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
+      {/* Görev BINEK-DENIZ-HAVA: eğitimli binek (binince kontrollü). */}
+      {c.rider === undefined && mountControlled(c, props.state) && <p className="mount-line"><small className="mount-badge kontrollu" title={t().duduk.binekAciklama}>{t().duduk.binek}</small></p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
@@ -1215,6 +1220,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const actorReal = state.combatants[actorId];
   // Görev B93: Divine Intervention kipinde büyü menüsü yalnız hazırlanmamış listeli büyüler (sanal büyücü; komutlar slotsuz).
   const actor = diMode && actorReal ? anyListActor(state, actorReal) ?? actorReal : actorReal;
+  /** Görev BINEK-DENIZ-HAVA: hareketi yapan: kontrollü bineğin binicisinde binek, değilse sıradaki yaratık. */
+  const mv = state.combatants[moverFor(state, actorId)];
   // Görev F: saldırı balonunda seçilen Cunning Strike seçenekleri (tur değişince sıfırlanır) ve Horde Breaker silahı.
   const [cunningPicks, setCunningPicks] = useState<CunningOption[]>([]);
   useEffect(() => { setCunningPicks([]); setBrutalPicks([]); setTacticalPick(''); }, [actorId, state.round]);
@@ -1485,7 +1492,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   const egitimIzle = !!egitim && active && actor?.side !== 'party';
   const movable = useMemo(() => (egitimIzle ? new Map<string, number>() : exploreOn && explorerId ? movableHexes(exploreView(state, explorerId), explorerId)
     // Kuyruk K71c: Hava görünümünde uçabilen yaratık seçili düzeye birleşik uçuşla (yoksa vurgu yok).
-    : active && mode === 'idle' && airOn ? new Map((state.combatants[actorId] ? airReach(state, state.combatants[actorId] as Combatant, airLevel) : []).map((x) => [hexKey(x.to), x.cost] as [string, number]))
+    : active && mode === 'idle' && airOn ? new Map((state.combatants[actorId] ? airReach(state, state.combatants[moverFor(state, actorId)] as Combatant, airLevel) : []).map((x) => [hexKey(x.to), x.cost] as [string, number]))
     // Görev MB6b: kontrollü bineğin binicisinde hareket menzili bineğin hızıyla (yürüyüş komutu bineğe gider).
     : active && mode === 'idle' ? movableHexes(state, moverFor(state, actorId)) : new Map<string, number>()), [state, active, actorId, mode, exploreOn, explorerId, airOn, airLevel]);
   // Görev DOKUNMA: boşta kendi gövdesinin altıgenleri yürüme hedefi değil (dokunmak menüyü açar); "Yürü" seçiliyken hedef.
@@ -1529,13 +1536,13 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   }, [state, exploreOn, explorerId, onExit]);
   // Kuyruk 26: yükseklik katmanında tırmanılabilir/atlanabilir uçurum komşuları (Atletizm ya da düşme).
   const climbKeys = useMemo(() => {
-    const me = state.combatants[actorId];
+    const me = state.combatants[moverFor(state, actorId)];
     // Kuyruk K72: sur tepesi (katmansız haritada da).
     return new Set(active && mode === 'idle' && me && (state.map?.heights || hasStandData(state)) ? climbTargets(state, me).map(hexKey) : []);
   }, [state, active, actorId, mode]);
   // Kuyruk K73b (sürüm 63+): gönüllü düşme hedefleri (menü düğmesi ve seçimde ft/zar etiketi).
   const dropPlans = useMemo(() => {
-    const me = state.combatants[actorId];
+    const me = state.combatants[moverFor(state, actorId)];
     return active && me && (mode === 'idle' || (mode === 'pickHex' && pickHexCmd?.drop)) ? dropTargets(state, me) : [];
   }, [state, active, actorId, mode, pickHexCmd]);
   const heightTint = state.map?.heights && heightShowRule(state) ? state.map.heights : null;
@@ -1676,7 +1683,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     return cl ? { id: 'onizleme', hexes: cloudRing(state, me.pos, Math.floor(ftToHex(cl.radiusFt, state))), base: cloudBaseFt(state, cl, me.pos) } : null;
   }, [state, active, actorId, mode, areaAct]);
   const aimKeys = useMemo(() => {
-    const me = state.combatants[actorId];
+    const me = state.combatants[areaAct?.kind === 'monster' && areaAct.by ? areaAct.by : actorId];
     if (!active || mode !== 'aim' || !areaAct || !me || !state.map) return null;
     // Kuyruk K66a: yarık seçicisi: seçili yönde geçerli başlangıç altıgenleri vurgulu (motorun `fissureProblem`'i).
     if (areaAct.kind === 'fissure') {
@@ -1718,15 +1725,16 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
   // Seçili hedef öldü ya da kaldırıldıysa (Görev U) işareti kalmasın.
   useEffect(() => { if (targetId && !glowing.has(targetId)) setTargetId(null); }, [glowing, targetId]);
   // Alan önizlemesi motorla aynı (menzil, görüş, siper); yayılımda nişan gerekmez.
+  const alanSahibi = areaAct?.kind === 'monster' && areaAct.by ? state.combatants[areaAct.by] : actor;
   const areaInfo = useMemo(() => (mode === 'aim' && areaAct && actor
-    ? areaActPreview(state, actor, areaAct, areaActSpec(actor, areaAct)?.spec.shape === 'emanation' ? null : areaPointCount(state, areaAct, choicePick, wallShape) > 1 ? aimPts[0] ?? null : aimHex, wallShape === 'line' || wallShape === 'path' ? null : wallShape,
+    ? areaActPreview(state, alanSahibi ?? actor, areaAct, areaActSpec(alanSahibi ?? actor, areaAct)?.spec.shape === 'emanation' ? null : areaPointCount(state, areaAct, choicePick, wallShape) > 1 ? aimPts[0] ?? null : aimHex, wallShape === 'line' || wallShape === 'path' ? null : wallShape,
       areaPointCount(state, areaAct, choicePick, wallShape) > 1 ? aimPts : undefined, choicePick, airFt) : null),
   [state, actor, areaAct, aimHex, aimPts, mode, wallShape, choicePick, airFt]);
   const area = areaInfo?.hexes ?? [];
   const areaFriends = new Set((areaInfo?.friends ?? []).map((c) => c.id));
   const areaFoes = new Set((areaInfo?.foes ?? []).map((c) => c.id));
   // NEFES-IKI-KIP: iyileşecek dostlar (yeşil) ve zayıflığı tetiklenen hedefler.
-  const areaExtras = areaInfo && !areaInfo.error && areaAct && actor ? areaActExtras(state, actor, areaAct, aimHex, areaInfo.foes) : null;
+  const areaExtras = areaInfo && !areaInfo.error && areaAct && actor ? areaActExtras(state, alanSahibi ?? actor, areaAct, aimHex, areaInfo.foes) : null;
   const areaHeals = new Set((areaExtras?.heals ?? []).map((h) => h.c.id));
 
   // Görev H1: geniş haritada (dünya standart pencereden büyük) kamera; 15×7'de eski formül (bit bit aynı).
@@ -2051,7 +2059,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       setMoveAim(null); setWalkAim(false);
       run(cmd);
     }
-    else if (climbKeys.has(key)) run({ type: 'climb', actorId, to: h });
+    else if (climbKeys.has(key)) run({ type: 'climb', actorId: moverFor(state, actorId), to: h });
     else if (jumps.some((j) => sameHex(j, h))) {
       if (jumpRisks.has(key)) setJumpAim(h);
       else run({ type: 'jump', actorId, to: h });
@@ -2468,7 +2476,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       const ma = mountActions(state, actor);
       if (!ma) return [];
       const m = ma.mount;
-      return ma.actions.map((a) => (a.cmd
+      return ma.actions.map((a) => (a.saldiri !== undefined
+        // Görev BINEK-DENIZ-HAVA: binek bağının bonus eylem saldırısı (Tazyikli Su): alan nişanıyla, sahibi binek.
+        ? { key: 'mountSaldiri', label: B.mb6b.steed(m.attacks[a.saldiri]?.name ?? ''), cost: 'bonus' as const,
+          reason: (sarjBekler(m, a.saldiri) ? t().area.recharge : loc(economyBlock(state, m, { type: 'monster_attack', actorId: m.id, targetId: '', attackIndex: a.saldiri }))) ?? undefined,
+          act: () => { reset(); setAreaAct({ kind: 'monster', index: a.saldiri as number, by: m.id }); setMode('aim'); setMenuOpen(false); } }
+        : a.cmd
         ? { key: `mount${a.key[0]?.toUpperCase()}${a.key.slice(1)}`, label: B.mb6b.act[a.key] ?? a.key, reason: loc(tryWhy(a.cmd)) ?? undefined, act: () => run(a.cmd as Command) }
         : { key: `mountSteed-${a.key}`, label: B.mb6b.steed(N.steed[a.key] ?? a.key), reason: m.economy.bonus ? Y.steerBonus : undefined,
           act: () => { reset(); if (a.key === 'fey-step') { setPickHexCmd({ make: (h) => ({ type: 'steed_action', actorId: m.id, kind: a.key as 'fey-step', to: h }) }); setMode('pickHex'); }
@@ -2528,7 +2541,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...((fb) => (fb?.open && fb.placed < fb.count
       ? [{ key: 'fissure', label: B.k66.menu(fb.placed, fb.count), act: () => { reset(); setAreaAct({ kind: 'fissure', zoneId: fb.quake.id }); setChoicePick('fissure:4'); setMode('aim'); setMenuOpen(false); } }] : []))(fissureBudget(state, actor)),
     // Kuyruk K73b (sürüm 63+): gönüllü düşme (sur tepesi, kat kenarı/deliği, uçurum, duvarda bırakma).
-    ...(dropPlans.length ? [{ key: 'drop', label: B.k73b.drop, act: () => { reset(); setPickHexCmd({ make: (h) => ({ type: 'jump_down', actorId, to: h }), hint: B.k73b.dropHint, drop: true }); setMode('pickHex'); setMenuOpen(false); } }] : []),
+    ...(dropPlans.length ? [{ key: 'drop', label: B.k73b.drop, act: () => { reset(); setPickHexCmd({ make: (h) => ({ type: 'jump_down', actorId: moverFor(state, actorId), to: h }), hint: B.k73b.dropHint, drop: true }); setMode('pickHex'); setMenuOpen(false); } }] : []),
     // Kuyruk K66a: yarıktan tırmanma (çift maliyet); hareket yetiyorsa çıkış altıgeni seçilir, yetmiyorsa yetebildiği kadar.
     ...(inFissure(state, actor) ? [{ key: 'fissureClimb', label: B.k66.climb(-(actor.altitudeFt ?? 0)), act: () => {
       const alt = actor.altitudeFt ?? 0;
@@ -2622,7 +2635,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     .filter((ch) => (mode === 'spell' && spell ? ch.id === `s-${spell.name}` : !isSpellChoice(ch))) : [];
   const modeHint: Record<Mode, string> = {
     idle: '', gmTrap: B.gm.surfaceTool.hint, gmSurface: B.gm.surfaceTool.hint, gmObject: B.gm.surfaceTool.hint, object: B.hint.object, attack: B.hint.attack, spells: B.hint.spells,
-    spell: spell && (spell.area || spell.mechanics.zone) ? B.hint.spellArea(spell.name) : spell && freeHexAnyOn(state) && hexCastable(state, spell) ? B.hint.spellHex(spell.name) : B.hint.spell(spell?.name ?? ''), aim: areaFreeShape(state, areaAct, choicePick) ? B.k65.hint : B.hint.aim(actor && areaAct ? areaActSpec(actor, areaAct)?.label ?? '' : ''),
+    spell: spell && (spell.area || spell.mechanics.zone) ? B.hint.spellArea(spell.name) : spell && freeHexAnyOn(state) && hexCastable(state, spell) ? B.hint.spellHex(spell.name) : B.hint.spell(spell?.name ?? ''), aim: areaFreeShape(state, areaAct, choicePick) ? B.k65.hint : B.hint.aim(actor && areaAct ? areaActSpec(alanSahibi ?? actor, areaAct)?.label ?? '' : ''),
     areas: t().area.pickHint,
     ready: t().readyUi.title, readyHex: t().readyUi.pickHint,
     pull: B.hint.pull, help: B.hint.help, stabilize: B.hint.stabilize, distract: B.hint.distract, item: B.hint.item, erupt: B.hint.erupt, offhand: B.hint.offhand, horde: B.hint.horde, feature: B.hint.feature, strike: B.hint.strike,
@@ -3002,8 +3015,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const p1 = drawnAt(c, gosterilen);
                 // Görev BINEK-GORSEL: kendi görseli olan bineğin binicisi eyerde oturur.
                 const at = c.riding ? gosterilen.combatants[c.riding] : undefined;
-                const sele = stack && at ? biniciYeri(bossFigure(at.avatar.src), at.avatar.src, r * readableScale(tokenScaleAt(at, gosterilen), readable), r * scale) : null;
-                const p = stack ? { x: p1.x, y: p1.y + (sele ?? -r * stack.lift) } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
+                const sele = stack && at ? oturmaYeri(bossFigure(at.avatar.src), at.avatar.src, r * readableScale(tokenScaleAt(at, gosterilen), readable), r * scale, facesLeft(at)) : null;
+                const p = stack ? { x: p1.x + (sele?.x ?? 0), y: p1.y + (sele?.y ?? -r * stack.lift) } : shared ? { x: p1.x + r * SHARE_SHIFT.x, y: p1.y + r * SHARE_SHIFT.y } : p1;
                 const mk0 = c.hp > 0 && !c.summon?.gone && view === 'normal' ? moteKindOf(c) : null;
                 if (mk0) moteItems.push({ id: c.id, x: p.x, y: p.y, r: r * Math.max(1, scale), kind: mk0 });
                 const offLevel = (airOn && !inLevel(c)) || (katFt !== null && (c.altitudeFt ?? 0) !== katFt);
@@ -3137,7 +3150,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                         </g>
                       );
                     })()}
-                    {(c.altitudeFt ?? 0) > 0 && (() => {
+                    {/* BINEK-DENIZ-HAVA: üstünde binicisi oturan bineğin irtifası binicinin rozetinde (aynı sayı iki kez yazılmaz). */}
+                    {(c.altitudeFt ?? 0) > 0 && !seatedRiderOf(gosterilen, c) && (() => {
                       // GARGANTUAN-UCUS: irtifa rozeti jetonun tepesinde, koyu zeminli ve okunur (okunabilirlik çarpanıyla büyür).
                       const label = `${climbingAloft(c) ? '⇡' : '↑'}${c.altitudeFt} ft`;
                       const fs = HAVADA.rozet.yazi, w = label.length * fs * 0.58 + fs * 0.9, h = fs * 1.35;
@@ -3951,7 +3965,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {active && actor && actorPx && mode === 'aim' && areaAct && (() => {
             // Alan önizlemesi (Görev R4): etkilenecek düşman/dost sayısı ve adları, yön okları, slot, onay.
             const A = t().area;
-            const sp = areaActSpec(actor, areaAct, mmPick);
+            const sp = areaActSpec(alanSahibi ?? actor, areaAct, mmPick);
             if (!sp) return null;
             const selfShape = sp.spec.origin === 'self' && sp.spec.shape !== 'emanation';
             const needAim = sp.spec.shape !== 'emanation';
@@ -4256,9 +4270,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {/* Kuyruk K71c (sürüm 58+): Hava görünümü: düğme ve düzey seçici (0'dan üst sınıra; kaydırılır). Seçili düzeyde
               olmayan jetonlar soluk ve dokunulmaz; uçabilen sıradaki yaratık vurgulu altıgene o düzeyde birleşik uçuşla gider. */}
           {havaVar && (() => {
-            const flyer = !!actor && active && canAirMove(state, actor);
+            // Görev BINEK-DENIZ-HAVA: kontrollü bineğin binicisinde uçuş bineğin (`mv`).
+            const flyer = !!mv && active && canAirMove(state, mv);
             const ceil = ceilingFt(state);
-            const capFt = flyer && actor ? altitudeCapFt(state, actor) : ceil !== null ? Math.max(0, ceil - 5) : flyCapFt(state);
+            const capFt = flyer && mv ? altitudeCapFt(state, mv) : ceil !== null ? Math.max(0, ceil - 5) : flyCapFt(state);
             const top = Math.floor(capFt / 5);
             const levels = Array.from({ length: top + 1 }, (_, i) => top - i);
             const count = (l: number) => Object.values(state.combatants).filter((c) => c.pos && c.hp > 0 && !c.summon?.gone && ((b) => b.lo <= l && l <= b.hi)(bandOf(c))).length;
@@ -4305,54 +4320,54 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               <span className={engel || (actor.economy.action && actor.economy.attacksLeft === 0) ? 'spent' : ''}>{B.economy.action(actor.economy.attacksLeft)}</span>
               <span className={engel || actor.economy.bonus ? 'spent' : ''}>{B.economy.bonus}</span>
               <span className={engel || actor.economy.reaction ? 'spent' : ''}>{B.economy.reaction}</span>
-              <span className={engel?.hareketYok ? 'spent' : ''}>{B.economy.move(Math.max(0, speedHexes(actor, state) - actor.movementUsed), speedHexes(actor, state))}</span>
+              <span className={engel?.hareketYok ? 'spent' : ''}>{B.economy.move(Math.max(0, speedHexes(mv ?? actor, state) - (mv ?? actor).movementUsed), speedHexes(mv ?? actor, state))}</span>
             </div>
           )}
           {/* SD2: alt şerit tek satır (Eylem · Hızlı eylem · Tepki · Hareket); irtifa, tırmanma, bırak/al düğmeleri ayrı bir satırda. */}
-          {active && actor && !engel?.hareketYok && (
+          {active && actor && mv && !engel?.hareketYok && (
             <div className="economy economy-extra" aria-label={B.economy.label}>
               {/* Kuyruk S2 (sürüm 41): irtifa, dikey hareket (uçan), elindekini bırak, yerden al. */}
-              {ruleVersion(state) >= 41 && (actor.altitudeFt ?? 0) > 0 && <span>{climbingAloft(actor) ? B.k68.climbing(actor.altitudeFt ?? 0, atCeiling(state, actor)) : B.s2.altitude(actor.altitudeFt ?? 0)}</span>}
+              {ruleVersion(state) >= 41 && (mv.altitudeFt ?? 0) > 0 && <span>{climbingAloft(mv) ? B.k68.climbing(mv.altitudeFt ?? 0, atCeiling(state, mv)) : B.s2.altitude(mv.altitudeFt ?? 0)}</span>}
               {/* Kuyruk K68b (sürüm 52): tavanlı haritada üst sınır (tavan − boy); düğme sınırda kapalı, nedeni ipucunda. */}
-              {(flySpeed(actor) > 0 || climbingAloft(actor)) && ceilingFt(state, actor.pos) !== null && <span>{B.k68.cap(altitudeCapFt(state, actor))}</span>}
+              {(flySpeed(mv) > 0 || climbingAloft(mv)) && ceilingFt(state, mv.pos) !== null && <span>{B.k68.cap(altitudeCapFt(state, mv))}</span>}
               {/* Kuyruk U1a: süzülme ve yaratık başına uçuş sınırı, zorunlu iniş. */}
-              {hovers(actor) ? <span title={B.u1a.hover(altitudeCapFt(state, actor))}>{B.u1a.hoverShort(altitudeCapFt(state, actor))}</span>
-                : ownFlyCapFt(actor) !== null && ceilingFt(state, actor.pos) === null ? <span>{B.u1a.cap(altitudeCapFt(state, actor))}</span> : null}
-              {actor.effects?.some((e) => e.pkGlide) && flySpeed(actor) > 0 && <span>{B.u1a.glide}</span>}
+              {hovers(mv) ? <span title={B.u1a.hover(altitudeCapFt(state, mv))}>{B.u1a.hoverShort(altitudeCapFt(state, mv))}</span>
+                : ownFlyCapFt(mv) !== null && ceilingFt(state, mv.pos) === null ? <span>{B.u1a.cap(altitudeCapFt(state, mv))}</span> : null}
+              {mv.effects?.some((e) => e.pkGlide) && flySpeed(mv) > 0 && <span>{B.u1a.glide}</span>}
               {/* Görev ARAYUZ-SADE-5: yerden kalkış Hareket menüsünde (`vert-flyUp`); satırda yalnız havadayken. */}
-              {ruleVersion(state) >= 41 && flySpeed(actor) > 0 && (actor.altitudeFt ?? 0) > 0 && (
+              {ruleVersion(state) >= 41 && flySpeed(mv) > 0 && (mv.altitudeFt ?? 0) > 0 && (
                 <>
-                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.s2.up}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) + 5 })}
-                  {<button className="hud-btn small" onClick={() => run({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) - 5 })}>{B.s2.down}</button>}
+                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.s2.up}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) + 5 })}
+                  {<button className="hud-btn small" onClick={() => run({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) - 5 })}>{B.s2.down}</button>}
                 </>
               )}
               {/* Kuyruk K68b (sürüm 52): tırmanma hızıyla duvara/tavana (Spider Climb…): duvar dibinde ya da duvarda/tavanda. */}
               {/* SADE-5: duvar dibinde başlangıç Hareket menüsünde (`vert-climbUp`); satırda yalnız duvarda/tavandayken. */}
-              {ruleVersion(state) >= 52 && !fliesOrHovers(actor) && climbs(actor, state) && actor.pos && climbingAloft(actor) && (
+              {ruleVersion(state) >= 52 && !fliesOrHovers(mv) && climbs(mv, state) && mv.pos && climbingAloft(mv) && (
                 <>
-                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k68.climbUp}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) + 5 })}
-                  {(actor.altitudeFt ?? 0) > 0 && ((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k68.climbDown}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) - 5 })}
+                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k68.climbUp}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) + 5 })}
+                  {(mv.altitudeFt ?? 0) > 0 && ((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k68.climbDown}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) - 5 })}
                 </>
               )}
               {/* Kuyruk K71b (sürüm 57+): tırmanma hızı olmayan (Çeviklik tırmanıcısı): duvar dibinde onaylı başlangıç (Çeviklik
                   kontrolü), duvarda tırman/in (çarpanlı). */}
               {/* SADE-5: Çeviklik tırmanışının başlangıcı (kontrollü) Hareket menüsünde (`vert-climbStart`, açıklamada DC); satırda
                   yalnız duvardayken tırman/in. */}
-              {dexClimber(state, actor) && climbingAloft(actor) && ((k: number) => (
+              {dexClimber(state, mv) && climbingAloft(mv) && ((k: number) => (
                 <>
-                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k71.climbUp(k)}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) + 5 })}
-                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k71.climbDown(k)}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) - 5 })}
+                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k71.climbUp(k)}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) + 5 })}
+                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k71.climbDown(k)}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) - 5 })}
                 </>
-              ))(holdSurface(state, actor)?.carpan ?? 2)}
+              ))(holdSurface(state, mv)?.carpan ?? 2)}
               {/* Kuyruk K73c (sürüm 64+): kazma (yer altına in / yüzeye çık) ve dalış (derin suda 5 ft aşağı/yukarı), nefes sayacı. */}
               {/* SADE-5: kazmaya ve dalışa başlama Hareket menüsünde (`vert-burrow`, `vert-dive`); satırda yer altındayken/batıkken. */}
-              {canBurrow(state, actor) && actor.burrowed && ((cmd: Command) => (
+              {canBurrow(state, mv) && mv.burrowed && ((cmd: Command) => (
                 <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? B.k73c.burrowHint} onClick={() => run(cmd)}>{B.k73c.surface}</button>
-              ))({ type: 'vertical_move', actorId, toFt: 0 })}
-              {k73cOn(state) && inWater(state, actor) && (actor.altitudeFt ?? 0) < 0 && (
+              ))({ type: 'vertical_move', actorId: mv.id, toFt: 0 })}
+              {k73cOn(state) && inWater(state, mv) && (mv.altitudeFt ?? 0) < 0 && (
                 <>
-                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? B.k73c.diveHint} onClick={() => run(cmd)}>{B.k73c.dive}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) - 5 })}
-                  {(actor.altitudeFt ?? 0) < 0 && ((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k73c.rise}</button>)({ type: 'vertical_move', actorId, toFt: (actor.altitudeFt ?? 0) + 5 })}
+                  {((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? B.k73c.diveHint} onClick={() => run(cmd)}>{B.k73c.dive}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) - 5 })}
+                  {(mv.altitudeFt ?? 0) < 0 && ((cmd: Command) => <button className="hud-btn small" disabled={!!tryWhy(cmd)} title={loc(tryWhy(cmd)) ?? undefined} onClick={() => run(cmd)}>{B.k73c.rise}</button>)({ type: 'vertical_move', actorId: mv.id, toFt: (mv.altitudeFt ?? 0) + 5 })}
                   {submerged(state, actor) && <span className="breath-note" title={B.k73c.breathHint}>{breathesWater(actor) ? B.k73c.breathWater : B.k73c.breath(actor.mapStatus.breath ?? 0, breathLimit(actor))}</span>}
                 </>
               )}
