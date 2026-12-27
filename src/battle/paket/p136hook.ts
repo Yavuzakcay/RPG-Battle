@@ -3,6 +3,7 @@
  * modülden okur; `p136.ts` kaydeder (döngüsel içe aktarma olmadan). Kayıt yoksa koşul bilinmez (`undefined`), saldırı
  * eklentisi yok. Saf.
  */
+import type { Rng } from '../../rules/dice';
 import type { ModeSource } from '../../rules/modes';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from '../types';
 
@@ -19,6 +20,14 @@ export const registerAttackMods136 = (f: ModsFn): void => { modsFn = f; };
 /** Silah saldırısının paket kip kaynakları ve saldırı zarı eklentisi (136+; kayıt yoksa boş). */
 export const attackMods136 = (state: BattleState, actor: Combatant, target: Combatant, option: AttackOption, opportunity: boolean): AttackMods136 =>
   modsFn?.(state, actor, target, option, opportunity) ?? { sources: [], bonus: 0 };
+
+/** Görev KATALOG-GUC (218+): atıştan önce seçilen özel ok ve ıskada çalışan ilkeller (kayıt `index.ts`). */
+type AtisFn = (state: BattleState, actor: Combatant, target: Combatant, option: AttackOption, rng: Rng) => BattleEvent[];
+type IskaFn = (state: BattleState, actorId: string, targetId: string, rng: Rng) => BattleEvent[];
+let atisFn: { once: AtisFn; iska: IskaFn } | null = null;
+export const registerAtis218 = (f: { once: AtisFn; iska: IskaFn }): void => { atisFn = f; };
+export const atisOncesi218: AtisFn = (...a) => atisFn?.once(...a) ?? [];
+export const iska218: IskaFn = (...a) => atisFn?.iska(...a) ?? [];
 
 /** Görev KUCUK-MOTOR 1 (198+): "sonraki saldırın avantajlı" etkisi (`p136Next.herSaldiri`) büyü saldırısında; silah yolu `attackMods136`'dan okur. */
 export const sonrakiAvantaj = (c: Combatant | undefined): ModeSource[] =>

@@ -7,7 +7,7 @@ import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
 import { buyuKapsamiAc, buyuKapsamiKapat, buyuYeriYaz } from './buyuKapsam';
-import { ilkBuyuDezavantaji } from './paket/core';
+import { ilkBuyuDezavantaji, okulDezleri } from './paket/core';
 import { spellBaseLevel, spellImmuneFilter } from './bossSavunma';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
@@ -23,6 +23,7 @@ import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds
 import { binekMb2On } from './binekMb2Surum';
 import { binekMb3On, binekOn } from './binekSurum';
 import { climbs, fliesOrHovers } from './flight';
+import { olumDez218 } from './etki218';
 import { stairsAt } from './stand';
 import { inWater } from './underwaterCore';
 import { brutalOptions } from './brutal';
@@ -202,7 +203,9 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
     // Kuyruk K53 S5: aura ölüm save dezavantajı; avantajla birlikte normal.
     // Mekanik matris B13 (sürüm 83+): Holy Aura "Advantage on all saving throws" ölüm save'ini de kapsar.
     const dsAdv = survivor || !!c.effects?.some((e) => e.deathSaveAdv) || !!c.auraDeathAdv || !!c.allyAura?.saveAdvAll;
-    const dsMode = dsAdv && c.auraDeathDis ? 'normal' : dsAdv ? 'advantage' : c.auraDeathDis ? 'disadvantage' : 'normal';
+    // KATALOG-GUC (218 verisi): Kumar Bedeli ölüm kurtarmasını da dezavantajlı kılar.
+    const dsDis = !!c.auraDeathDis || olumDez218(c);
+    const dsMode = dsAdv && dsDis ? 'normal' : dsAdv ? 'advantage' : dsDis ? 'disadvantage' : 'normal';
     const rolledSave = rollD20(dsMode, rollTag(rng, { kind: 'deathSave', by: c.id })).kept;
     let natural = survivor && rolledSave >= 18 ? 20 : rolledSave;
     // Bitkinlik (Görev S1): ölüm save'i de d20 Testi, −2 × seviye (doğal 20 ve 1 değişmez).
@@ -309,10 +312,17 @@ function executeOuter(state: BattleState, cmd: Command, ctx: CommandContext, rng
 /** Görev BAGISIK-TEPKI: büyü komutunun kapsamı (yapan ve seviye) açıkken çalışır (`buyuKapsam.ts`). */
 function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng: Rng): CommandResult {
   if (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup') return executeInner(state, cmd, ctx, rng);
+  const dezler = cmd.type === 'cast_spell' ? okulDezleri(state, cmd.actorId, cmd.spellName) : [];
   const once = buyuKapsamiAc(cmd.actorId, cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : state.combatants[cmd.actorId]?.concentration?.slotLevel ?? null,
-    cmd.type === 'cast_spell' && ilkBuyuDezavantaji(state, cmd.actorId));
+    cmd.type === 'cast_spell' && ilkBuyuDezavantaji(state, cmd.actorId), dezler.map((x) => x.id));
   buyuYeriYaz(state.combatants[cmd.actorId]?.pos ?? undefined, hexToFt(1, state));
-  try { return executeInner(state, cmd, ctx, rng); } finally { buyuKapsamiKapat(once); }
+  try {
+    const r = executeInner(state, cmd, ctx, rng);
+    if (!r.ok || !dezler.length) return r;
+    const son = dezler.filter((x) => r.state.combatants[x.id]?.effects?.some((e) => e.id === x.effectId))
+      .map((x): BattleEvent => ({ type: 'effect_ended', targetId: x.id, effectId: x.effectId, name: x.name, reason: 'used' }));
+    return son.length ? { ...r, state: applyEvents(r.state, son), events: [...r.events, ...son] } : r;
+  } finally { buyuKapsamiKapat(once); }
 }
 
 /** Komutun ateş, soğuk ve yıldırımının zemine ve alandaki nesnelere yaptığı (tutuşan yağ, patlayan fıçı); hazırlanan büyünün ölçümü de kullanır (`ready.ts`). */

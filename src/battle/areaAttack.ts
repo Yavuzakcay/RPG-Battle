@@ -326,7 +326,7 @@ export function areaSaveEvents(state: BattleState, actor: Combatant, pick0: Area
     const prof0 = save.herZayiflik ? herZayiflikProfili(profGercek, save.damageType) : profGercek;
     const prof = shd.length && save.damageType ? { ...prof0, resistances: [...prof0.resistances, save.damageType] } : prof0;
     const adj = amount > 0 ? adjustDamage(amount, save.damageType, prof) : { amount: 0, note: null };
-    const fx = damageEffects(tepkisiBitti(shd.length ? applyEvents(current, shd) : current, t, r.extra), adj.amount, save.damageType ?? '', false, rng, undefined, tekParca(amount, adj.amount, save.damageType ?? ''));
+    const fx = damageEffects(tepkisiBitti(shd.length ? applyEvents(current, shd) : current, t, r.extra), adj.amount, save.damageType ?? '', false, rng, undefined, [...tekParca(amount, adj.amount, save.damageType ?? ''), ...extraRolls.map((x) => ({ raw: 0, applied: 0, type: x.type }))]);
     const ev: BattleEvent = {
       type: 'save_resolved', actorId: actor.id, targetId: t.id, label: save.label,
       ability: save.ability, dc: save.dc, mode, reasons: reasons.map((x) => x.reason),

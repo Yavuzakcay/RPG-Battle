@@ -251,7 +251,9 @@ function restState(sheet: CharacterSheet, s: CharacterStatus): RestState {
   return {
     hp: s.hp, maxHp: d.maxHp, level: sheet.level, hitDie: getClass(sheet.classId).hitDie,
     hitDiceLeft: sheet.level - s.hitDiceSpent, conMod: d.modifiers.con,
-    spellSlots: s.slots, maxSpellSlots: d.spellSlots, pactMagic: pactArray(sheet),
+    spellSlots: s.slots, pactMagic: pactArray(sheet),
+    // KATALOG-GUC: eşyanın ek 1. seviye yuvası Pact yuvalarıyla kısa dinlenmede dolmaz (kalan yuva korunur).
+    maxSpellSlots: pactArray(sheet) ? deriveStats({ ...sheet, katalogEski: true }).spellSlots.map((n, i) => (i === 0 ? Math.min(d.spellSlots[0] ?? n, Math.max(n, s.slots[0] ?? 0)) : n)) : d.spellSlots,
   };
 }
 

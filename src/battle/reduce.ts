@@ -3,6 +3,7 @@
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
 import { gecici209, olay209, var209 } from './etki209';
+import { gecici218, catlakYamasi, catlakta } from './etki218';
 import { SUZULME_ID } from './suzulmeCore';
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
@@ -386,6 +387,8 @@ function withEffects(state: BattleState, id: string, effects: DamageEffect[]): B
       const h = next.combatants[id];
       if (h?.effects) next = withCombatant(next, id, { effects: h.effects.map((x) => (x.id === e.effectId && x.reduce ? { ...x, reduce: { ...x.reduce, spent: true } } : x)) });
     }
+    // Görev KATALOG-GUC (218+): Kozmik Alev Çatlağı: işaret o turun sonuna dek.
+    if (e.kind === 'kozmik_catlak') { const h = next.combatants[id]; const y = h ? catlakYamasi(h) : null; if (y) next = withCombatant(next, id, y); }
     // Görev GEM-IMZA-HAREKET (130+): kalkanın kalanı; kırılınca biter.
     if (e.kind === 'gem_kalkan') {
       const h = next.combatants[id];
@@ -564,7 +567,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
     s = syncRiders(s, state);
     s = syncAuthority(s);
     s = syncSwallowed(s, state);
-    s = gecici209(state, s);
+    s = gecici218(gecici209(state, s));
   }
   const next = esnekEsitle(state, s);
   esitlenmis.add(next);
@@ -857,6 +860,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
           next = { ...next, combatants: { ...next.combatants, [ender.id]: batik ? { ...rest, batikTur: (ender.batikTur ?? 0) + 1 } : rest } };
         }
       }
+      // KATALOG-GUC (218+): Kozmik Alev Çatlağı o turla biter.
+      for (const c of Object.values(next.combatants)) if (catlakta(c)) next = dropEffects(next, c.id, (e) => !!e.e218?.catlak);
       // YZ-BAGISIKLIK (170+): tur içi yer izi biten turla silinir (alan kalkar).
       if (yzBagisikOn(next)) for (const c of Object.values(next.combatants)) {
         if (!c.turIzi) continue;
@@ -1306,6 +1311,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'slot_created': {
       const c = state.combatants[event.actorId];
       if (!c) return state;
+      if (event.pact) return c.pactSlots ? withCombatant(state, event.actorId, { pactSlots: { ...c.pactSlots, left: Math.min(c.pactSlots.max, c.pactSlots.left + 1) } }) : state;
       const slots = [...c.spellSlots];
       slots[event.level - 1] = (slots[event.level - 1] ?? 0) + 1;
       // Görev B93: yaratılan slotlar sayılır (savaş sonunda tablonun üstüne çıkabilir; uzun dinlenmede kaybolur).

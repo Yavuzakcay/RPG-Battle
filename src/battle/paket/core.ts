@@ -3,6 +3,7 @@
  * düğme gruplama ve savaş başı kurulumu (`withPaket`). Ağır bağımlılık yok (oluşturucu `create.ts` buradan içe aktarır).
  * Saf; zar `rng` ile.
  */
+import { spells } from '../../data';
 import type { Etki209 } from '../etki209';
 import type { Etki211 } from '../etki211';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
@@ -91,6 +92,7 @@ export function formul(v: unknown, c: Combatant): string {
   return flat ? `${dice}${flat > 0 ? '+' : ''}${flat}` : dice;
 }
 /** Sayı (zarlıysa ortalama değil: zar atılır). */
+export const enCokla = (expr: string, enCok: unknown): string => (typeof enCok === 'number' && /^-?\d+$/.test(expr) ? String(Math.min(enCok, Number(expr))) : expr);
 export function amount(v: unknown, c: Combatant, rng?: Rng, kind: 'damage' | 'heal' = 'heal'): number {
   const f = formul(v, c);
   if (!f.includes('d')) return Number(f) || 0;
@@ -225,9 +227,11 @@ export const dugmeOf = (c: Combatant, key: string): Dugme | undefined => dugmele
 
 /** Düğmenin hedef ihtiyacı: yaratık (tek hedef) ve/veya altıgen. */
 export function dugmeNeeds(d: Dugme): { target: 'ally' | 'enemy' | 'any' | null; hex: boolean } {
-  let target: 'ally' | 'enemy' | 'any' | null = null;
+  let target = null as 'ally' | 'enemy' | 'any' | null;
   let hex = false;
   for (const { p } of d.prims) {
+    // KATALOG-GUC (218): büyü etkisi kaldıran düğme: herhangi bir yaratık ya da altıgen.
+    if (p.tur === 'buyuKaldir') { if (p.alan === true) hex = true; else target = 'any'; continue; }
     const h = val<string>(p, 'hedef');
     const want = h === 'dusman' || h === 'vurulan' ? 'enemy' : h === 'dost' || h === 'dostVeyaKendi' ? 'ally' : null;
     if (want) target = target && target !== want ? 'any' : want;
@@ -271,6 +275,8 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       if (tip === 'azalt') return { k109: { flatReduce: Object.fromEntries(turler.map((t) => [t, flatNum(p.miktar, c)])) } } as Partial<ActiveEffect>;
       // Görev YAKINDA-SIFIR (136 verisi): direnç delme (`zones.ts` `profileIn` → `pierced`; bağışıklık kalır).
       if (tip === 'del') return { k109: { pierceResist: { types: turler } } } as Partial<ActiveEffect>;
+      // KATALOG-GUC (218 verisi): yalnız yüzey tepkimesinin hasarına.
+      if (p.tepkime === true) return { e218: { tepkimeBagisik: turler[0] } };
       return tip === 'bagisiklik' ? { immuneDamage: turler } : tip === 'zaaf' ? { vulnerable: turler } : { resist: turler };
     }
     case 'zarEtkisi': return zarBody(p, c);
@@ -294,7 +300,7 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(typeof p.itmeAzaltFt === 'number' ? { pushShorten136: p.itmeAzaltFt } : {}),
       ...(typeof p.kolayZemin === 'string' && p.kolayZemin ? { normalTiles: [...p.kolayZemin] } : {}),
       ...(p.suUstu === true ? { waterWalk: true as const } : {}),
-      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}), ...koruma209(p) } as Partial<ActiveEffect>;
+      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}), ...(typeof p.itmeEnCokFt === 'number' ? { e218: { itmeEnCokFt: p.itmeEnCokFt } } : {}), ...koruma209(p) } as Partial<ActiveEffect>;
     case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}),
       // METIN-DUZELT PR F (209 verisi): yaratığın kendi karanlık görüşüne eklenir.
       ...(typeof p.karanlikEkFt === 'number' ? { darkvision: Math.max(0, c.darkvision) + p.karanlikEkFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
@@ -303,10 +309,13 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
       ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}),
       // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
-      ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
+      ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}),
+      // KATALOG-GUC (218 verisi): buhar görüşünü kesmez.
+      ...(typeof p.buharGozuFt === 'number' ? { e218: { buharGozuFt: p.buharGozuFt } } : {}) };
     // METIN-DUZELT PR F (209 verisi): alan büyülerine hedef başına hasar (DC ve saldırı eki savaşçı kurulurken).
     // METIN-DUZELT PR H (211 verisi): hedefin durumuna ya da büyünün hasar türüne bağlı DC eki.
-    case 'buyuGucu': return p.durumDc || p.turDc ? { e211: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
+    case 'buyuGucu': if (p.yalnizMenzilli === true) return { e218: { menzilliBuyu: Number(p.saldiriBonusu ?? 0) } };
+      return p.durumDc || p.turDc ? { e211: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
       : typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
@@ -342,7 +351,9 @@ export const paketInitAdv = (c: Combatant): boolean => !!c.paket?.ozellikler.som
  * KANCA-122 D (122+): silaha bağlı eşya özelliğinin pasif saldırı avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi
  * Kurtuluş Dişi). Bağsız özellik ve 121 ve altı: gövde aynen (`attackAdv` bütün saldırılara).
  */
-export function boundPassive(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, body: Partial<ActiveEffect> | null): Partial<ActiveEffect> | null {
+export function boundPassive(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, body0: Partial<ActiveEffect> | null, p?: Ilkel): Partial<ActiveEffect> | null {
+  // KATALOG-GUC (218 verisi): Kozmik Alev Çatlağı'nın kapattığı pasif.
+  const body = body0 && p?.catlakKapatir === true ? { ...body0, e218: { ...body0.e218, catlakKapatir: true as const } } : body0;
   if (!body?.attackAdv || feat.silah === undefined || !kanca122On(state)) return body;
   const { attackAdv: _a, ...rest } = body;
   return { ...rest, attackAdvWeapon: feat.silah ?? '' };
@@ -380,9 +391,13 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   const e211: Etki211 = { ...(typeof p.buyuDc === 'number' ? { buyuDc: p.buyuDc } : {}), ...(typeof p.buyuSaldiri === 'number' ? { buyuSaldiri: p.buyuSaldiri } : {}),
     ...(p.atesPatlar ? { atesPatlar: p.atesPatlar as Etki211['atesPatlar'] } : {}), ...(p.zayifNokta ? { zayifNokta: p.zayifNokta as Etki211['zayifNokta'] } : {}) };
   if (Object.keys(e211).length) out.e211 = e211;
+  // KATALOG-GUC (218 verisi): ölüm kurtarması da dezavantajlı.
+  if (p.olumDez === true) out.e218 = { olumDez: true };
+  if (typeof p.buyuOkulu === 'string') out.e218 = { okulDez: p.buyuOkulu };
+  if (p.buyuyeBagli === true && typeof p.olayBuyu === 'string') out.concentration = p.olayBuyu;
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
-    out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };
+    out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on, ...(p.yalnizBuyuSaldirisi === true ? { buyu: true } : {}) };
   }
   return out as Partial<ActiveEffect>;
 }
@@ -504,6 +519,7 @@ export function withPaket(state: BattleState): BattleState {
         const k = costOf(c, p);
         if (k) poolMin[k.id] = Math.max(poolMin[k.id] ?? c.resources[k.id] ?? 0, flatNum(p.savasBasiEnAz, c));
       }
+      if (p.tur === 'silahBagi' && p.yalnizPakt === true && !c.weaponOptions.some((o) => o.pact && o.weaponId === f.silah)) return;
       if (p.tur === 'silahBagi' && ruleVersion(state) >= 41) bonded.push(...weaponIdsFor(c, p.silah as string | undefined, false, f.silah));
       if (p.tur === 'silahFirlat' && ruleVersion(state) >= 41) thrownAdd.push(...thrownOptions(c, p, thrownAdd, f.silah));
       if (p.tur === 'tepki') { const r = reactionOf(p, c, f.key, i, (p.ad as string | undefined) ?? f.ad); if (r) reactions.push(r); }
@@ -514,7 +530,7 @@ export function withPaket(state: BattleState): BattleState {
       // YAKINDA-SIFIR (136+): eksi can artışı (eşya bedeli: azami HP düşer, en az 1).
       if (p.tur === 'algi' && typeof p.titresimFt === 'number' && yakindaOn(state)) tremor = Math.max(tremor, p.titresimFt);
       if (p.tur === 'canArtisi' && p9On(state)) hpPlus += yakindaOn(state) ? flatNum(p.miktar, c) : Math.max(0, flatNum(p.miktar, c));
-      const body = boundPassive(state, f, passiveBody(p, c, state));
+      const body = boundPassive(state, f, passiveBody(p, c, state), p);
       if (body && Object.keys(body).length) effects.push({ ...body, id: effId(f.key, i), name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id } as ActiveEffect);
     });
     combatants[id] = {
@@ -549,6 +565,14 @@ export function withPaket(state: BattleState): BattleState {
 }
 
 /** KUCUK-MOTOR 2 (199 verisi `buyuDegisimi.turIlkBuyu`): bu turun ilk büyüsü mü (hedefler kurtulmayı dezavantajlı atar). */
+/** KATALOG-GUC (218+): bu büyüye karşı kurtarmalarını dezavantajlı atacak yaratıklar ve bitecek etkileri (Çürütme: etkiyi koyanın o okuldan ilk büyüsü). */
+export function okulDezleri(state: BattleState, id: string, spellName: string): Array<{ id: string; effectId: string; name: string }> {
+  const hepsi = Object.values(state.combatants).flatMap((t) => (t.effects ?? []).filter((e) => e.e218?.okulDez && e.sourceId === id).map((e) => ({ id: t.id, effectId: e.id, name: e.name, okul: e.e218!.okulDez })));
+  if (!hepsi.length) return [];
+  const okul = spells.find((s) => s.name === spellName)?.school;
+  return hepsi.filter((x) => x.okul === okul).map(({ okul: _o, ...x }) => x);
+}
+
 export function ilkBuyuDezavantaji(state: BattleState, id: string): boolean {
   const c = state.combatants[id];
   return !!c?.paket && c.traitTurns?.['pk-buyu'] !== turnKey(state)

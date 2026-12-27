@@ -200,8 +200,6 @@
   "Seviye 1 soket": "Level 1 socket",
   "Seviye 2 soket": "Level 2 socket",
   "Silah / Büyü Odağı · Sarkaçlı Asa": "Weapon / spellcasting focus · pendulum staff",
-  "Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)": "Counts your Unarmed Strike as a weapon (1d6 Bludgeoning, Finesse/Light, Push)",
-  "Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)": "Counts your Unarmed Strike as a weapon (1d8 Bludgeoning, Finesse/Light, Topple)",
   "Yumurta (taşınır)": "Egg (carried)",
   "Zırha Kilitli (Ek Uyum İstemez)": "bound to the armor (needs no extra attunement)",
   "Zırhsız": "Unarmored",
@@ -216,7 +214,6 @@
   "hafif": "Light",
   "hasar türü kuvvet": "Force damage type",
   "hasar türü nekrotik": "Necrotic damage type",
-  "hasar zarı 2d8 (Maul 2d6); Reach 10 ft ve Thrown 20/60 ft (zincirle geri döner) yok; ustalıkta Push seçimi yok (Maul: Topple)": "damage die 2d8 (Maul 2d6); no Reach 10 ft or Thrown 20/60 ft (returns on its chain); no Push choice for its mastery (Maul: Topple)",
   "iksir": "Potion",
   "isabette 10 ft geri itme taban silahta yok; Büyücü, Sorcerer ve Warlock ortak büyü odağı": "the base weapon has no 10 ft push on a hit; shared spellcasting focus for Wizards, Sorcerers, and Warlocks",
   "kalkan": "Shield",
@@ -225,7 +222,6 @@
   "mühür çerçevesi": "Seal frame",
   "nadir çay": "Rare tea",
   "orta": "Medium",
-  "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)": "the Medium armor DEX cap stays (at most +2 to AC)",
   "pelerin": "Cloak",
   "serbest (elde tutulmaz)": "Free (not held)",
   "silah kaplaması": "Weapon coating",
@@ -854,9 +850,7 @@
   "Şafak Patlaması 10 ft çevredeki düşmanlara uygulanır ancak tam siper arkasındakileri etkilemez; eylem harcar.": "Dawn Burst affects enemies within 10 feet of you but not those behind Total Cover; it takes an action.",
   "Parlak ışıktaki hedefe karşı Gölge Avcısı avantajı çalışmaz.": "Shadow Hunter gives no Advantage against targets in Bright Light.",
   "Canı tam olmayan hedefte İlk Çizik bonusu tetiklenmez; silahın düz +1 saldırı bonusu yoktur.": "First Scratch gives nothing against a target that isn't at full Hit Points; the weapon has no flat +1 bonus to attack rolls.",
-  "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır.": "Below Dexterity 13, you have Disadvantage on attack rolls because it is a Heavy Ranged weapon; shots beyond 150 feet or with an enemy within 5 feet have Disadvantage.",
   "Uyum yapmayan karakter Alev Halesi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't use Halo of Flame; without Martial weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
-  "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.": "Choosing a new element ends the previous element's Resistance and extra damage.",
   "Büyü yapma özelliği (Spellcasting veya Pact Magic) taşımayan karakterler bu asayla uyum yapamaz.": "Characters without Spellcasting or Pact Magic can't attune to this staff.",
   "STR 13 altında saldırı dezavantajı vardır; binekte değilken iki el ister ve kalkanla kullanılamaz.": "Below Strength 13, you have Disadvantage on attack rolls; while you aren't mounted, it needs two hands and can't be used with a Shield.",
   "Bağlı (Restrained) bir hedef varken kamçıyla başka bir hedefe Zincir Çekişi yapılırsa önceki bağ çözülür; Huge ve Gargantuan yaratıklar çekilemez.": "If you use Chain Pull on another target while one is bound (Restrained), the first is freed; Huge and Gargantuan creatures can't be pulled.",
@@ -865,21 +859,6 @@
   "Zırh Çatlağı düşük AC'li hedeflere karşı kullanılamaz; etki birden çok vuruşta üst üste binmez.": "Armor Crack can't be used against targets with low AC; the effect doesn't stack over several hits.",
   "20 ft ötesi fırlatmalar dezavantajlıdır; Huge ve Gargantuan hedefler itilemez.": "Throws beyond 20 feet have Disadvantage; Huge and Gargantuan targets can't be pushed.",
   "Her isabet kullanıcıya ve yanındaki dostlara da 1d6 nekrotik hasarı vurur; konsantrasyon sürdüren bir karakterde kendi konsantrasyonunu bozma riski taşır.": "Every hit also deals 1d6 Necrotic damage to you and allies next to you; if you are concentrating, you risk breaking your own Concentration.",
-  "Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.": "The light it sheds makes hiding harder on night maps.",
-  "Parlak ışıkta Gölge Zırhı işlemez: hasar azalmaz, Stealth avantajı da yoktur.": "In Bright Light, Shadow Armor does nothing: it neither reduces damage nor gives Advantage on Stealth.",
-  "Uyumlu Tını kısa dinlenmede bir kez açılır ve 5 tur sürer.": "Harmonic Tone can be used once per Short Rest and lasts 5 rounds.",
-  "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz.": "Hits on Constructs and Undead don't add Radiance charges.",
-  "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.": "In water, its Lightning damage can jump to nearby allies.",
-  "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.": "Ending spell effects above level 3 takes an ability check that can fail; the water surface conducts Lightning attacks for both sides.",
-  "AC'ye DEX'ten en çok +2 eklenir; daha yüksek DEX, AC'yi artırmaz.": "Dexterity adds at most +2 to AC; a higher Dexterity doesn't raise it further.",
-  "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan kurtarma ve hız bonuslarını alamaz.": "Without Medium armor training, you have Disadvantage on Strength and Dexterity D20 Tests and can't cast spells; without attunement, you don't gain the saving throw or Speed bonuses.",
-  "Element direnci veya aktif savunma gücü bulunmaz; AC'ye DEX'ten en çok +2 eklenir.": "It has no elemental Resistance or active defense; Dexterity adds at most +2 to AC.",
-  "0 HP'ye düşmüş karakteri ayağa kaldırmaz; canı yalnız %25'in altındayken yeniler; STR 15 altında hız 10 ft düşer.": "It doesn't bring back a character at 0 Hit Points and heals only while you are below 25% of your maximum; below Strength 15, your Speed is reduced by 10 feet.",
-  "Suyun içinde değilken yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı bağışıklık değil, yalnızca direnç verir.": "While you aren't in water, it gives only Resistance, not Immunity, against Lightning spells (such as Lightning Bolt and Call Lightning).",
-  "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.": "It reduces only Bludgeoning, Piercing, and Slashing damage; it does nothing against elemental damage.",
-  "Mevcut geçici canla üst üste birikmez.": "It doesn't stack with Temporary Hit Points you already have.",
-  "Alan büyülerinin kurtarma zarlarını engellemez.": "It doesn't spare you the saving throws of area spells.",
-  "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.": "Faint Presence: it gives Disadvantage on Persuasion checks with NPCs who aren't friendly (and Advantage on Stealth and Intimidation).",
   "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't unlock Ancient Lightning Shot; without Simple weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
   "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.": "A companion doesn't keep the party standing: if every character falls, the battle ends. If there isn't enough room for the companion, you can't call it.",
   "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
@@ -931,7 +910,24 @@
   "Rogue, Bard ya da Fighter sınıfı olmayan karakter kullanamaz.": "A character who isn't a Rogue, Bard, or Fighter can't use it.",
   "Büyü yapan bir sınıfı olmayan karakter kullanamaz.": "A character without a class that casts spells can't use it.",
   "Kalkan eğitimi olmayan kalkanın AC'sini alamaz. Uyum istemez.": "Without Shield training, you don't gain the Shield's AC. It needs no attunement.",
-  "Herkes takabilir; eğitim, sınıf ya da uyum istemez.": "Anyone can wear it; it needs no training, class, or attunement."
+  "Herkes takabilir; eğitim, sınıf ya da uyum istemez.": "Anyone can wear it; it needs no training, class, or attunement.",
+  "Kullanıcı derin su altıgenindeyken alev söner ve ek 1d4 ateş hasarı devre dışı kalır. Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.": "While the wielder is in a deep water hex, the flame goes out and the extra 1d4 Fire damage is lost. The light it sheds makes hiding harder on night maps.",
+  "Element Uyumu seçildiğinde önceki elementin direnci ve harcanmamış ücretsiz büyü hakkı kaybolur.": "When you choose an element with Elemental Attunement, the previous element's Resistance and an unspent free spell are lost.",
+  "3. seviye ve üstü büyü etkilerini bozmaz; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.": "It doesn't end spell effects of level 3 or higher; the water surface conducts Lightning attacks for both sides.",
+  "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır. Gök İvmesi konsantrasyon kırılırsa erken biter.": "Below Dexterity 13, you have Disadvantage on attack rolls because it is a Heavy Ranged weapon; shots beyond 150 feet or with an enemy within 5 feet have Disadvantage. Sky Haste ends early if your Concentration is broken.",
+  "Performance kontrolü başarısız olursa kısa dinlenme yükü harcanır ve bonus açılmaz; Silence alanı içinde Uyumlu Tını başlatılamaz.": "If the Performance check fails, the Short Rest charge is spent and you gain no bonus; Harmonic Tone can't be started inside a Silence area.",
+  "Silah bağı olmayan karakterlerde yalnızca +1 savaş çekici olarak çalışır; yıldırım hasarı suda yakındaki dostlara sıçrayabilir.": "For a character without a pact weapon bond it works only as a +1 warhammer; in water, its Lightning damage can jump to nearby allies.",
+  "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz; kalkanla kullanılamaz.": "Hits on Constructs and Undead don't add Radiance charges; it can't be used with a Shield.",
+  "Yüksek AC yalnızca DEX skoru yüksek karakterlerde zirveye ulaşır; STR odaklı düşük DEX'li karakterlerde standart plaka kadar verim vermez.": "Its high AC peaks only on characters with a high Dexterity score; on Strength-focused characters with low Dexterity it falls short of ordinary plate.",
+  "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan tam DEX ve kurtarma bonuslarını alamaz.": "Without Medium armor training, you have Disadvantage on Strength and Dexterity D20 Tests and can't cast spells; without attunement, you don't gain the full Dexterity and saving throw bonuses.",
+  "Karanlık Kalkanı konsantrasyon gerektirir; mevcut konsantrasyon büyünü sonlandırır ve parlak ışıkta hasar azaltma pasifi kapanır.": "Shield of Darkness requires Concentration and ends the spell you are concentrating on; in Bright Light, the passive damage reduction shuts off.",
+  "Element direnci veya aktif savunma gücü bulunmaz; tüm değeri yüksek DEX savunmasına dayanır.": "It has no elemental Resistance or active defense; all of its value rests on the AC a high Dexterity gives.",
+  "0 HP'ye düşmüş karakteri ayağa kaldırmaz ve %25 canın üstüne çıkarmaz; STR 15 altında hız 10 ft düşer.": "It doesn't bring back a character at 0 Hit Points and doesn't heal you above 25% of your maximum; below Strength 15, your Speed is reduced by 10 feet.",
+  "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.": "Faint Presence: it gives Disadvantage on Persuasion checks with NPCs who aren't friendly (and Advantage on Stealth and Intimidation). Cosmic Flame Crack: under a cosmic effect that deals Fire and Radiant damage together (phoenix flame), Erased from Sight and Mind Veil shut off and the +3 Concentration bonus doesn't apply until the end of that turn.",
+  "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.": "Against Lightning spells aimed directly at you (such as Lightning Bolt and Call Lightning) it gives only Resistance, not full Immunity.",
+  "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.": "The moment the 12 Temporary Hit Points are gone, the −2 damage reduction ends too; it doesn't reduce spell or elemental damage.",
+  "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.": "When the Temporary Hit Points are gone, the Advantage on saving throws against spells ends too; it doesn't stack with Temporary Hit Points you already have.",
+  "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.": "The dodge benefit shuts off while you are Restrained, Grappled, or at Speed 0; it doesn't spare you the saving throws of area spells."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -1003,8 +999,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 2d6 Slashing damage plus 1d4 Fire damage. It uses your Strength modifier.",
-     "oyuncuNotu": "In the game, the 1d4 Fire damage also works in deep water."
+     "metin": "Damage: 2d6 Slashing damage plus 1d4 Fire damage. It uses your Strength modifier."
     },
     "Silahın ek etkisi": {
      "ad": "Extra weapon effect",
@@ -1132,8 +1127,7 @@
     },
     "Silahın ek etkisi": {
      "ad": "Extra weapon effect",
-     "metin": "If you roll a 1 or 2 on the weapon's base damage die, you can reroll the die once (you must use the new roll).",
-     "oyuncuNotu": "In the game, you can reroll all of the weapon's damage dice, not only the base die."
+     "metin": "If you roll a 1 or 2 on the weapon's base damage die, you can reroll the die once (you must use the new roll)."
     },
     "Gölge Avcısı": {
      "ad": "Shadow Hunter",
@@ -1184,8 +1178,7 @@
     },
     "Acı Yeri": {
      "ad": "Sore Spot",
-     "metin": "Critical Hits with this weapon deal an extra 1d8 Piercing damage.",
-     "oyuncuNotu": "In the game, this extra die is also doubled on a Critical Hit."
+     "metin": "Critical Hits with this weapon deal an extra 1d8 Piercing damage."
     },
     "Donduran Mühür": {
      "ad": "Freezing Seal",
@@ -1473,8 +1466,7 @@
     },
     "Element Uyumu (1 yük, kısa dinlenme)": {
      "ad": "Elemental Attunement (1 charge, Short Rest)",
-     "metin": "As a Bonus Action, you choose one of five elements (Acid, Fire, Cold, Lightning, or Thunder). Until a Long Rest or a new choice, you have Resistance to that element, your damaging spells of that element deal an extra 1d6 damage once per turn, and you can cast one level 3 spell of that element for free (Fireball, Lightning Bolt, or Sleet Storm, with your own spell save DC).",
-     "oyuncuNotu": "In the game, you cast the elemental spell with the staff's charge, whatever element you chose."
+     "metin": "As a Bonus Action, you choose one of five elements (Acid, Fire, Cold, Lightning, or Thunder). Until a Long Rest or a new choice, you have Resistance to that element, your damaging spells of that element deal an extra 1d6 damage once per turn, and you can cast one level 3 spell of that element for free (Fireball, Lightning Bolt, or Sleet Storm, with your own spell save DC)."
     }
    }
   },
@@ -1495,8 +1487,7 @@
     },
     "Çürütme (2 yük, uzun dinlenme 1d2)": {
      "ad": "Decay (2 charges, Long Rest 1d2)",
-     "metin": "You can expend 1 charge to give a single target Disadvantage on its saving throw against a Necromancy spell you cast this turn, or expend 2 charges to cast a level 4 Blight (30 feet, DC 15 Constitution, 8d8 Necrotic damage).",
-     "oyuncuNotu": "In the game, the target has Disadvantage on all saving throws that turn, not only against your spell."
+     "metin": "You can expend 1 charge to give a single target Disadvantage on its saving throw against a Necromancy spell you cast this turn, or expend 2 charges to cast a level 4 Blight (30 feet, DC 15 Constitution, 8d8 Necrotic damage)."
     }
    }
   },
@@ -1547,8 +1538,7 @@
     },
     "Su ve Arındırma (3 yük, uzun dinlenme 1d3)": {
      "ad": "Water and Cleansing (3 charges, Long Rest 1d3)",
-     "metin": "As an action, you expend 1 charge to create a water surface with a 10-foot radius within 30 feet that lasts 3 rounds and puts out flames in the area (this makes steam); or you expend 2 charges to cast a Dispel Magic that automatically ends a level 1–2 spell effect on a creature or hex within 30 feet.",
-     "oyuncuNotu": "In the game, Dispel Magic is cast at level 3; for higher-level spells you make an ability check."
+     "metin": "As an action, you expend 1 charge to create a water surface with a 10-foot radius within 30 feet that lasts 3 rounds and puts out flames in the area (this makes steam); or you expend 2 charges to cast a Dispel Magic that automatically ends a level 1–2 spell effect on a creature or hex within 30 feet."
     }
    }
   },
@@ -1569,8 +1559,7 @@
     },
     "Gök İvmesi (1 yük, uzun dinlenme)": {
      "ad": "Sky Haste (1 charge, Long Rest)",
-     "metin": "As a Bonus Action, you gain the effect of Haste for 3 rounds (no lethargy when it ends, no Concentration needed).",
-     "oyuncuNotu": "In the game, it doesn't need Concentration."
+     "metin": "As a Bonus Action, you gain the effect of Haste for 3 rounds (no lethargy when it ends, no Concentration needed)."
     }
    }
   },
@@ -1621,8 +1610,7 @@
     },
     "Ağır Çekiş": {
      "ad": "Heavy Draw",
-     "metin": "If your Strength score is 14 or higher, you also add your Strength modifier to the damage of shots that hit (up to +5).",
-     "oyuncuNotu": "In the game, the bonus doesn't stop at +5."
+     "metin": "If your Strength score is 14 or higher, you also add your Strength modifier to the damage of shots that hit (up to +5)."
     },
     "Sarsan Ok": {
      "ad": "Jolting Arrow",
@@ -1694,8 +1682,7 @@
     },
     "Buhar Gözü": {
      "ad": "Steam Sight",
-     "metin": "You are not affected by the sight penalty of steam surfaces within 10 feet of you.",
-     "oyuncuNotu": "In the game, it gives you Truesight out to 10 feet: it works against darkness and invisibility too, not only against steam."
+     "metin": "You are not affected by the sight penalty of steam surfaces within 10 feet of you."
     },
     "Kaynayan Kesim (2 yük, UD 1d2)": {
      "ad": "Boiling Cut (2 charges, LR 1d2)",
@@ -1716,8 +1703,7 @@
     },
     "Batak Dumanı (2 yük, UD 1d2)": {
      "ad": "Swamp Smoke (2 charges, LR 1d2)",
-     "metin": "Once per turn when you hit, you can expend 1 charge to create a poison cloud surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 14 Constitution saving throw has the Poisoned condition).",
-     "oyuncuNotu": "In the game, the cloud has DC 13 and affects a creature that starts its turn inside it: on a failure it is Poisoned and Incapacitated for that turn. It also blocks sight."
+     "metin": "Once per turn when you hit, you can expend 1 charge to create a poison cloud surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 14 Constitution saving throw has the Poisoned condition)."
     }
    }
   },
@@ -1777,8 +1763,7 @@
     },
     "Metal Çekimi": {
      "ad": "Metal Pull",
-     "metin": "You have a +1 bonus to attack rolls against targets that wear metal armor or stand in a water hex. A hit in a water hex triggers the lightning reaction.",
-     "oyuncuNotu": "In the game, the bonus becomes +2 if the target both wears metal armor and is in water."
+     "metin": "You have a +1 bonus to attack rolls against targets that wear metal armor or stand in a water hex. A hit in a water hex triggers the lightning reaction."
     }
    }
   },
@@ -2082,8 +2067,7 @@
     },
     "Pusu Alevi": {
      "ad": "Ambush Flame",
-     "metin": "A shot that hits while you are hidden or Invisible forces the target to make a DC 15 Dexterity saving throw; on a failure it takes 1d6 Fire damage and starts Burning.",
-     "oyuncuNotu": "In the game, the burning lasts 3 rounds."
+     "metin": "A shot that hits while you are hidden or Invisible forces the target to make a DC 15 Dexterity saving throw; on a failure it takes 1d6 Fire damage and starts Burning."
     },
     "Alev Salvosu (2 yük, UD 1d2)": {
      "ad": "Flame Salvo (2 charges, LR 1d2)",
@@ -2198,8 +2182,7 @@
     },
     "Silahın ek etkisi": {
      "ad": "Extra weapon effect",
-     "metin": "You have Resistance to Fire damage, a +1 bonus to ranged spell attack rolls, and the Fire Bolt cantrip at will.",
-     "oyuncuNotu": "In the game, the +1 also applies to melee spell attacks."
+     "metin": "You have Resistance to Fire damage, a +1 bonus to ranged spell attack rolls, and the Fire Bolt cantrip at will."
     },
     "Alev Küresi (1 yük, UD)": {
      "ad": "Orb of Flame (1 charge, LR)",
@@ -2258,8 +2241,7 @@
     },
     "Uyumlu Tını (1 yük, KD)": {
      "ad": "Harmonic Tone (1 charge, SR)",
-     "metin": "As a Bonus Action, you make a DC 15 Performance check. On a success, you add your Charisma modifier (minimum +1) to the damage of melee attacks you make with this rapier for 5 rounds.",
-     "oyuncuNotu": "In the game, no Performance check is made; the power always works."
+     "metin": "As a Bonus Action, you make a DC 15 Performance check. On a success, you add your Charisma modifier (minimum +1) to the damage of melee attacks you make with this rapier for 5 rounds."
     }
    }
   },
@@ -2272,8 +2254,7 @@
     },
     "Güçlü Kutsama": {
      "ad": "Strong Blessing",
-     "metin": "Allies under a Bless spell you cast add another 1d4 to their spell attack rolls, on top of the usual 1d4 bonus to attack rolls and saving throws.",
-     "oyuncuNotu": "In the game, the extra 1d4 applies to all attack rolls, not only to spell attacks."
+     "metin": "Allies under a Bless spell you cast add another 1d4 to their spell attack rolls, on top of the usual 1d4 bonus to attack rolls and saving throws."
     },
     "Kutsama Yükü (2 yük, UD 1d2)": {
      "ad": "Stored Blessing (2 charges, LR 1d2)",
@@ -2371,8 +2352,7 @@
     },
     "Bağ Gücü": {
      "ad": "Power of the Bond",
-     "metin": "If this hammer is a Pact weapon (Pact of the Blade) or a weapon bonded to you, its bonus to attack and damage becomes +2, every hit deals an extra 1d6 Lightning damage, and it can't be forced out of your hand.",
-     "oyuncuNotu": "In the game, the hammer starts the battle bonded to you; Pact of the Blade isn't needed."
+     "metin": "If this hammer is a Pact weapon (Pact of the Blade) or a weapon bonded to you, its bonus to attack and damage becomes +2, every hit deals an extra 1d6 Lightning damage, and it can't be forced out of your hand."
     }
    }
   },
@@ -2781,8 +2761,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d8 + 3 Slashing damage plus 1d4 Radiant damage. It has the Finesse and Two-Handed properties.",
-     "oyuncuNotu": "In the game, you can also use it while your other hand holds a Shield."
+     "metin": "Damage: 1d8 + 3 Slashing damage plus 1d4 Radiant damage. It has the Finesse and Two-Handed properties."
     },
     "Parlaklık Yükü": {
      "ad": "Radiance Charge",
@@ -2816,8 +2795,7 @@
     },
     "Kadim Şimşek Atışı (2 yük, UD 1d2)": {
      "ad": "Ancient Lightning Shot (2 charges, LR 1d2)",
-     "metin": "As an action, you hurl a spear of crimson lightning at a target you can see within 100 feet (a ranged attack roll with no Disadvantage for long range). On a hit it deals 6d8 Lightning damage, pushes a Large or smaller target 10 feet and knocks it Prone, and triggers the lightning chain in a water hex.",
-     "oyuncuNotu": "In the game, your Dexterity modifier is also added to the shot's damage."
+     "metin": "As an action, you hurl a spear of crimson lightning at a target you can see within 100 feet (a ranged attack roll with no Disadvantage for long range). On a hit it deals 6d8 Lightning damage, pushes a Large or smaller target 10 feet and knocks it Prone, and triggers the lightning chain in a water hex."
     }
    }
   },
@@ -2852,8 +2830,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d6 + 1 Bludgeoning damage (a Monk's Martial Arts die applies if it is higher). It has the Finesse and Light properties. Your hands count as free (you can Grapple).",
-     "oyuncuNotu": "In the game, it counts as a weapon held in your hand; your Unarmed Strike features don't work with it."
+     "metin": "Damage: 1d6 + 1 Bludgeoning damage (a Monk's Martial Arts die applies if it is higher). It has the Finesse and Light properties. Your hands count as free (you can Grapple)."
     },
     "Avuç Patlaması (2 yük, KD)": {
      "ad": "Palm Burst (2 charges, SR)",
@@ -2866,8 +2843,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d8 + 2 Bludgeoning damage. It has the Finesse and Light properties (your hands stay completely free).",
-     "oyuncuNotu": "In the game, it counts as a Flail held in your hand: the Martial Arts die and a Monk's weapon proficiency don't apply to it."
+     "metin": "Damage: 1d8 + 2 Bludgeoning damage. It has the Finesse and Light properties (your hands stay completely free)."
     },
     "Silahın ek etkisi": {
      "ad": "Extra weapon effect",
@@ -3124,8 +3100,7 @@
    "gucler": {
     "Zırh": {
      "ad": "Armor",
-     "metin": "Its base AC is 16, and unlike standard Medium armor it adds your full Dexterity modifier to AC. It doesn't impose Disadvantage on Stealth checks.",
-     "oyuncuNotu": "In the game, it counts as a Breastplate and adds no more than +2 from Dexterity to AC."
+     "metin": "Its base AC is 16, and unlike standard Medium armor it adds your full Dexterity modifier to AC. It doesn't impose Disadvantage on Stealth checks."
     },
     "Zırh ek etkisi": {
      "ad": "Extra armor effect",
@@ -3151,8 +3126,7 @@
     },
     "Karanlık Kalkanı (1 yük, UD)": {
      "ad": "Shield of Darkness (1 charge, LR)",
-     "metin": "As a Bonus Action, you gain +2 AC for 3 rounds (it requires Concentration).",
-     "oyuncuNotu": "In the game, it doesn't need Concentration."
+     "metin": "As a Bonus Action, you gain +2 AC for 3 rounds (it requires Concentration)."
     }
    }
   },
@@ -3197,8 +3171,7 @@
    "gucler": {
     "Zırh": {
      "ad": "Armor",
-     "metin": "Its base AC is 15; instead of the +2 Dexterity limit of standard Medium armor, it adds your full Dexterity modifier to AC, and it doesn't impose Disadvantage on Stealth checks.",
-     "oyuncuNotu": "In the game, it counts as a Breastplate and adds no more than +2 from Dexterity to AC."
+     "metin": "Its base AC is 15; instead of the +2 Dexterity limit of standard Medium armor, it adds your full Dexterity modifier to AC, and it doesn't impose Disadvantage on Stealth checks."
     },
     "Zırh ek etkisi": {
      "ad": "Extra armor effect",
@@ -3337,8 +3310,7 @@
     },
     "Kaya Duruşu": {
      "ad": "Rock Stance",
-     "metin": "You have Advantage on Strength saving throws against effects that would push or pull you 10 feet or less against your will (Shove, Push, Thunderwave, and so on), and even on a failure the distance is reduced by 5 feet.",
-     "oyuncuNotu": "In the game, it also works against pushes and pulls longer than 10 feet."
+     "metin": "You have Advantage on Strength saving throws against effects that would push or pull you 10 feet or less against your will (Shove, Push, Thunderwave, and so on), and even on a failure the distance is reduced by 5 feet."
     }
    }
   },
@@ -3640,8 +3612,7 @@
     },
     "Kalkan ek etkisi": {
      "ad": "Extra shield effect",
-     "metin": "While attuned, you have 1 extra level 1 spell slot (it returns after a Long Rest).",
-     "oyuncuNotu": "In the game, this slot replaces a level 1 slot you have expended."
+     "metin": "While attuned, you have 1 extra level 1 spell slot (it returns after a Long Rest)."
     },
     "Dehşet Yüzü": {
      "ad": "Face of Dread",
@@ -3680,8 +3651,7 @@
    "gucler": {
     "Kalkan": {
      "ad": "Shield",
-     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total) and Advantage on Perception checks.",
-     "oyuncuNotu": "In the game, it works while you carry a Shield."
+     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total) and Advantage on Perception checks."
     },
     "Karanlık Perdesi (1 yük, KD)": {
      "ad": "Curtain of Darkness (1 charge, SR)",
@@ -3777,8 +3747,7 @@
     },
     "Atlayış Kesimi": {
      "ad": "Leaping Cut",
-     "metin": "No more than once per turn, the first weapon attack you hit with right after a jump on your turn, or the first attack you hit with from ground at least 10 feet higher than the target, deals an extra 1d6 damage (of the weapon's type).",
-     "oyuncuNotu": "In the game, the jump and the higher ground count separately; if both apply, you deal an extra 2d6."
+     "metin": "No more than once per turn, the first weapon attack you hit with right after a jump on your turn, or the first attack you hit with from ground at least 10 feet higher than the target, deals an extra 1d6 damage (of the weapon's type)."
     }
    }
   },
@@ -3842,8 +3811,7 @@
     },
     "Kraliyet Dirilişi": {
      "ad": "Royal Revival",
-     "metin": "While your current Hit Points are below 25% (one quarter) of your Hit Point maximum and you have at least 1 Hit Point, you automatically regain 1d6 + 2 Hit Points at the start of each of your turns (healing stops at the 25% mark).",
-     "oyuncuNotu": "In the game, the healing doesn't stop at the one-quarter mark."
+     "metin": "While your current Hit Points are below 25% (one quarter) of your Hit Point maximum and you have at least 1 Hit Point, you automatically regain 1d6 + 2 Hit Points at the start of each of your turns (healing stops at the 25% mark)."
     }
    }
   },
@@ -3966,18 +3934,15 @@
     },
     "Yüzyıllık Nöbet": {
      "ad": "Vigil of Centuries",
-     "metin": "A flat +3 bonus to all Concentration saving throws.",
-     "oyuncuNotu": "In the game, there is no Cosmic Flame Crack; the bonus always works."
+     "metin": "A flat +3 bonus to all Concentration saving throws."
     },
     "Algıdan Silinme": {
      "ad": "Erased from Sight",
-     "metin": "All attack rolls by enemies 30 feet or farther from you have Disadvantage (this distance shrinks to 15 feet for a Frightened enemy).",
-     "oyuncuNotu": "In the game, there is no Cosmic Flame Crack; this power never shuts off."
+     "metin": "All attack rolls by enemies 30 feet or farther from you have Disadvantage (this distance shrinks to 15 feet for a Frightened enemy)."
     },
     "Gölge Kayması (2/UD, Tepki)": {
      "ad": "Shadow Slip (2/LR, Reaction)",
-     "metin": "When you take damage, it is halved, you leave a black-smoke nightmare image in your hex, and you teleport to an empty hex within 20 feet in your line of sight without provoking Opportunity Attacks. The image explodes at the start of your next turn: enemies within 5 feet of it take 2d8 Psychic damage and have the Frightened condition for 1 round if they fail a DC 19 Wisdom saving throw.",
-     "oyuncuNotu": "In the game, the hex you arrive in is chosen for you (the empty spot farthest from enemies)."
+     "metin": "When you take damage, it is halved, you leave a black-smoke nightmare image in your hex, and you teleport to an empty hex within 20 feet in your line of sight without provoking Opportunity Attacks. The image explodes at the start of your next turn: enemies within 5 feet of it take 2d8 Psychic damage and have the Frightened condition for 1 round if they fail a DC 19 Wisdom saving throw."
     },
     "Zihin Perdesi (1/UD, Bonus Eylem)": {
      "ad": "Mind Veil (1/LR, Bonus Action)",
@@ -3994,8 +3959,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "It gives a +3 bonus to attack and damage and has the Heavy, Two-Handed, Reach (10 feet), and Thrown (20/60 feet) properties (after a throw you pull it back by its chain for free). Each hit deals 2d8 + 3 + Strength Bludgeoning damage and 1d8 Thunder damage; when you attack, you choose the Topple or Push (10 feet) mastery.",
-     "oyuncuNotu": "In the game, it strikes like a Maul: its die is 2d6 and its reach is 5 feet; it can't be thrown, and you can't choose Push."
+     "metin": "It gives a +3 bonus to attack and damage and has the Heavy, Two-Handed, Reach (10 feet), and Thrown (20/60 feet) properties (after a throw you pull it back by its chain for free). Each hit deals 2d8 + 3 + Strength Bludgeoning damage and 1d8 Thunder damage; when you attack, you choose the Topple or Push (10 feet) mastery."
     },
     "Sütun Sarsıntısı": {
      "ad": "Pillar Quake",
@@ -4020,8 +3984,7 @@
     },
     "Dağın Derisi": {
      "ad": "Skin of the Mountain",
-     "metin": "While a Barbarian's Rage (or a similar battle stance) is active, you have Resistance to all damage types except Psychic.",
-     "oyuncuNotu": "In the game, only a Barbarian's Rage counts."
+     "metin": "While a Barbarian's Rage (or a similar battle stance) is active, you have Resistance to all damage types except Psychic."
     },
     "Kaya Yankısı": {
      "ad": "Rock Echo",
@@ -4176,8 +4139,7 @@
     },
     "Sönmeyen Hırs": {
      "ad": "Undying Greed",
-     "metin": "If you end your turn in battle without dealing damage to an enemy, you take 1d4 Necrotic damage.",
-     "oyuncuNotu": "In the game, an attack that misses also counts as having attacked."
+     "metin": "If you end your turn in battle without dealing damage to an enemy, you take 1d4 Necrotic damage."
     }
    }
   },
@@ -4199,8 +4161,7 @@
    "gucler": {
     "Büyüsel Ahenk": {
      "ad": "Magical Harmony",
-     "metin": "When you give an enemy a condition on your turn (such as Prone, Frightened, Blinded, Poisoned, Restrained, or a Slow/Sap/Vex mark), the first weapon attack you hit with before the end of your next turn deals extra damage equal to your spellcasting ability modifier (minimum +1, maximum +5; it renews no more than once per turn).",
-     "oyuncuNotu": "In the game, the bonus doesn't stop at +5."
+     "metin": "When you give an enemy a condition on your turn (such as Prone, Frightened, Blinded, Poisoned, Restrained, or a Slow/Sap/Vex mark), the first weapon attack you hit with before the end of your next turn deals extra damage equal to your spellcasting ability modifier (minimum +1, maximum +5; it renews no more than once per turn)."
     }
    }
   },
@@ -4310,8 +4271,7 @@
     },
     "Ayaz Tepkisi": {
      "ad": "Frost Reaction",
-     "metin": "When you take a melee hit from within 5 feet, the attacker takes 1d4 Cold damage, and no more than once per turn its Speed is reduced by 10 feet until the end of its next turn if it fails a DC 13 Constitution saving throw (if it is in a water hex, the hex turns to ice).",
-     "oyuncuNotu": "In the game, the water under the attacker freezes even if it succeeds on the save."
+     "metin": "When you take a melee hit from within 5 feet, the attacker takes 1d4 Cold damage, and no more than once per turn its Speed is reduced by 10 feet until the end of its next turn if it fails a DC 13 Constitution saving throw (if it is in a water hex, the hex turns to ice)."
     }
    }
   },
@@ -4381,8 +4341,7 @@
     },
     "Ruh Akışı": {
      "ad": "Spirit Flow",
-     "metin": "The first time you hit with an Unarmed Strike on your turn, you choose one of two effects. Soul Healing: you regain 1d8 Hit Points. Soul Focus: the next attack roll you make this turn has Advantage.",
-     "oyuncuNotu": "In the game, you aren't asked to choose; both effects work on the first hit."
+     "metin": "The first time you hit with an Unarmed Strike on your turn, you choose one of two effects. Soul Healing: you regain 1d8 Hit Points. Soul Focus: the next attack roll you make this turn has Advantage."
     }
    }
   },
@@ -4404,8 +4363,7 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "While you wear it, you have a +1 bonus to spell attack rolls, a +1 bonus to your spell save DC, and a +1 bonus to Strength saving throws. Your weapon attacks deal an extra 1d4 Fire damage, and your Unarmed Strikes deal an extra 1d6 Fire damage.",
-     "oyuncuNotu": "In the game, the 1d4 added to the weapon isn't doubled on a Critical Hit."
+     "metin": "While you wear it, you have a +1 bonus to spell attack rolls, a +1 bonus to your spell save DC, and a +1 bonus to Strength saving throws. Your weapon attacks deal an extra 1d4 Fire damage, and your Unarmed Strikes deal an extra 1d6 Fire damage."
     },
     "Kızgın Tırnak": {
      "ad": "Red-Hot Claw",
@@ -4480,8 +4438,7 @@
    "gucler": {
     "Donan Ayaklar": {
      "ad": "Freezing Feet",
-     "metin": "The first time on your turn that you deal Cold damage to an enemy, the target makes a DC 14 Constitution saving throw; on a failure it has Disadvantage on Dexterity saving throws until the end of its next turn, and its hex becomes an ice surface for 2 rounds.",
-     "oyuncuNotu": "In the game, the target's hex turns to ice even if it succeeds on the save."
+     "metin": "The first time on your turn that you deal Cold damage to an enemy, the target makes a DC 14 Constitution saving throw; on a failure it has Disadvantage on Dexterity saving throws until the end of its next turn, and its hex becomes an ice surface for 2 rounds."
     }
    }
   },
@@ -4517,8 +4474,7 @@
    "gucler": {
     "İletken Darbe": {
      "ad": "Conductive Strike",
-     "metin": "Your Unarmed Strikes against targets that wear metal armor or stand in a water hex have Advantage and deal an extra 1d4 Lightning damage on a hit (in a water hex they trigger the lightning chain).",
-     "oyuncuNotu": "In the game, the extra damage becomes 2d4 if the target both wears metal armor and is in water."
+     "metin": "Your Unarmed Strikes against targets that wear metal armor or stand in a water hex have Advantage and deal an extra 1d4 Lightning damage on a hit (in a water hex they trigger the lightning chain)."
     }
    }
   },
@@ -4750,8 +4706,7 @@
     },
     "Kumar Bedeli": {
      "ad": "Price of the Gamble",
-     "metin": "During the same time, you have Disadvantage on all saving throws you make (including Death Saving Throws and Concentration).",
-     "oyuncuNotu": "In the game, your Death Saving Throws aren't affected."
+     "metin": "During the same time, you have Disadvantage on all saving throws you make (including Death Saving Throws and Concentration)."
     }
    }
   },
@@ -4787,8 +4742,7 @@
    "gucler": {
     "Aydınlık Avı": {
      "ad": "Hunt in the Light",
-     "metin": "When you deal damage with a weapon or spell to a creature that stands in a hex in Bright Light (open ground by day, a torch, Daylight, or a glowing effect), it takes an extra 2 Radiant damage (on every hit with a weapon, once per turn with a spell).",
-     "oyuncuNotu": "In the game, with an area spell it is added to only one target."
+     "metin": "When you deal damage with a weapon or spell to a creature that stands in a hex in Bright Light (open ground by day, a torch, Daylight, or a glowing effect), it takes an extra 2 Radiant damage (on every hit with a weapon, once per turn with a spell)."
     }
    }
   },
@@ -4797,8 +4751,7 @@
    "gucler": {
     "Cantrip Ahengi": {
      "ad": "Cantrip Harmony",
-     "metin": "When you deal damage to an enemy with a damaging cantrip on your turn, you add your spellcasting ability modifier (minimum +1, maximum +5) to the damage of the first weapon attack you hit with before the end of your next turn.",
-     "oyuncuNotu": "In the game, the bonus doesn't stop at +5."
+     "metin": "When you deal damage to an enemy with a damaging cantrip on your turn, you add your spellcasting ability modifier (minimum +1, maximum +5) to the damage of the first weapon attack you hit with before the end of your next turn."
     }
    }
   },
@@ -4833,8 +4786,7 @@
     },
     "Yalıtımlı Taban": {
      "ad": "Insulated Sole",
-     "metin": "While you are in a water hex, you are completely immune to the secondary Lightning damage of the lightning + water surface reaction and to the conditions that come from it.",
-     "oyuncuNotu": "In the game, you are immune to all Lightning damage while you are in water."
+     "metin": "While you are in a water hex, you are completely immune to the secondary Lightning damage of the lightning + water surface reaction and to the conditions that come from it."
     }
    }
   },
@@ -4931,8 +4883,7 @@
     },
     "Yuva Pınarı (1 yük, UD)": {
      "ad": "Slot Spring (1 charge, LR)",
-     "metin": "As a Bonus Action, you regain 1 expended spell slot of level 6 or lower (or, for a Warlock, 1 Pact Magic slot).",
-     "oyuncuNotu": "In the game, the Pact Magic slot of a Warlock who has more than one class isn't restored."
+     "metin": "As a Bonus Action, you regain 1 expended spell slot of level 6 or lower (or, for a Warlock, 1 Pact Magic slot)."
     }
    }
   },
@@ -4963,8 +4914,7 @@
    "gucler": {
     "Ek Güdümlü Ok": {
      "ad": "Extra Guided Dart",
-     "metin": "When you cast Magic Missile at any level, the spell creates 1 more dart of force (1d4 + 1 Force damage).",
-     "oyuncuNotu": "In the game, the extra dart goes to the first target you hit."
+     "metin": "When you cast Magic Missile at any level, the spell creates 1 more dart of force (1d4 + 1 Force damage)."
     },
     "Element Güçlendirmesi": {
      "ad": "Elemental Boost",
@@ -5057,8 +5007,7 @@
    "gucler": {
     "Acil Müdahale (2 yük, UD 1d2)": {
      "ad": "Emergency Aid (2 charges, LR 1d2)",
-     "metin": "As a Bonus Action, you expend 1 charge to cast a level 1 Healing Word (60 feet, 2d4 + 2 Hit Points); or as an action, you expend 2 charges to heal up to 3 allies within 15 feet of you for 1d6 + 2 Hit Points.",
-     "oyuncuNotu": "In the game, your action heals the three allies closest to you."
+     "metin": "As a Bonus Action, you expend 1 charge to cast a level 1 Healing Word (60 feet, 2d4 + 2 Hit Points); or as an action, you expend 2 charges to heal up to 3 allies within 15 feet of you for 1d6 + 2 Hit Points."
     }
    }
   },
@@ -6160,8 +6109,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals normal weapon damage and creates a Heavily Obscured steam surface within 10 feet of the target that lasts 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals normal weapon damage and creates a Heavily Obscured steam surface within 10 feet of the target that lasts 2 rounds."
     }
    }
   },
@@ -6170,8 +6118,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Cold damage on top of normal weapon damage and creates an ice surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 13 Dexterity saving throw has the Prone condition; a water hex freezes).",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Cold damage on top of normal weapon damage and creates an ice surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 13 Dexterity saving throw has the Prone condition; a water hex freezes)."
     }
    }
   },
@@ -6180,8 +6127,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Thunder damage on top of normal weapon damage; the target and Large or smaller creatures within 5 feet of it are pushed 10 feet from the center of the blast if they fail a DC 13 Strength saving throw (collision damage and falls into cliffs or lava apply).",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss. The push is directly away from you."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Thunder damage on top of normal weapon damage; the target and Large or smaller creatures within 5 feet of it are pushed 10 feet from the center of the blast if they fail a DC 13 Strength saving throw (collision damage and falls into cliffs or lava apply)."
     }
    }
   },
@@ -6190,8 +6136,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Necrotic damage on top of normal weapon damage, and the target can't regain Hit Points from any source (spell, potion, or Regeneration) for 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Necrotic damage on top of normal weapon damage, and the target can't regain Hit Points from any source (spell, potion, or Regeneration) for 2 rounds."
     }
    }
   },
@@ -6200,8 +6145,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d8 Lightning damage on top of normal weapon damage; then up to 2 other enemies of your choice within 10 feet of the target make a DC 14 Dexterity saving throw (1d8 Lightning damage on a failure, half on a success). It triggers the lightning chain in water.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d8 Lightning damage on top of normal weapon damage; then up to 2 other enemies of your choice within 10 feet of the target make a DC 14 Dexterity saving throw (1d8 Lightning damage on a failure, half on a success). It triggers the lightning chain in water."
     }
    }
   },
@@ -6255,8 +6199,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 2d6 Necrotic damage on top of normal weapon damage; the target has the Blinded condition for 1 round if it fails a DC 15 Constitution saving throw. Magical Darkness (no Concentration needed) fills the hex it hits and the area within 5 feet of it for 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 2d6 Necrotic damage on top of normal weapon damage; the target has the Blinded condition for 1 round if it fails a DC 15 Constitution saving throw. Magical Darkness (no Concentration needed) fills the hex it hits and the area within 5 feet of it for 2 rounds."
     }
    }
   },
@@ -6346,8 +6289,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last all Bludgeoning, Piercing, and Slashing damage you take is reduced by 2.",
-     "oyuncuNotu": "In the game, the damage reduction lasts 5 rounds even if the Temporary Hit Points run out, and any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last all Bludgeoning, Piercing, and Slashing damage you take is reduced by 2."
     }
    }
   },
@@ -6356,8 +6298,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last you have Advantage on saving throws against spells.",
-     "oyuncuNotu": "In the game, the Advantage lasts 5 rounds even if the Temporary Hit Points run out, and any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last you have Advantage on saving throws against spells."
     }
    }
   },
@@ -6366,8 +6307,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it. For 2 rounds, all attack rolls against you have Disadvantage (as with Dodge, while your Speed isn't 0 and you aren't Blinded), and your movement doesn't provoke Opportunity Attacks.",
-     "oyuncuNotu": "In the game, it also works while your Speed is 0 or you are Blinded."
+     "metin": "As a Bonus Action, you drink it. For 2 rounds, all attack rolls against you have Disadvantage (as with Dodge, while your Speed isn't 0 and you aren't Blinded), and your movement doesn't provoke Opportunity Attacks."
     }
    }
   },
@@ -6385,8 +6325,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). The Frightened, Charmed, and Blinded conditions on you end at once, and you gain Immunity to these three conditions for 3 rounds and 10 Temporary Hit Points.",
-     "oyuncuNotu": "In the game, any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). The Frightened, Charmed, and Blinded conditions on you end at once, and you gain Immunity to these three conditions for 3 rounds and 10 Temporary Hit Points."
     }
    }
   },
@@ -6414,8 +6353,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it, and it lasts until a Long Rest (one Elixir at a time). For the duration, you have a +5 bonus to Initiative rolls, and being Surprised or ambushed doesn't give you Disadvantage.",
-     "oyuncuNotu": "If you drink it during a battle, the turn order of that battle doesn't change."
+     "metin": "As a Bonus Action, you drink it, and it lasts until a Long Rest (one Elixir at a time). For the duration, you have a +5 bonus to Initiative rolls, and being Surprised or ambushed doesn't give you Disadvantage."
     }
    }
   },

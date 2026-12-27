@@ -71,9 +71,10 @@ describe('208: harcanmış yuva yoksa kullanılmaz, hak harcanmaz', () => {
     expect(r.ok && gelen(r.events)).toEqual([3]);
   });
 
+  // 218'den beri yuva savaş başında fazladan gelir (`katalogGuc218.test.ts`); geri verme kuralı 217 ve altında.
   it('Dreadwall Shield: 3. seviye büyüden sonra yuva gelmez ve hak durur; 1. seviye yuva harcanınca gelir', () => {
     const yap = (level: number) => {
-      const s = arena(items.find((x) => x.id === 'dreadwall-shield')!.name, () => ({}), { classId: 'cleric', subclassId: undefined, spellNames: ['Bless'] } as Partial<CharacterSheet>);
+      const s = arena(items.find((x) => x.id === 'dreadwall-shield')!.name, () => ({}), { classId: 'cleric', subclassId: undefined, spellNames: ['Bless'] } as Partial<CharacterSheet>, 217);
       const r = execute(s, { type: 'cast_spell', actorId: 'A', spellName: 'Bless', targetIds: ['A'], targetId: 'A', slotLevel: level } as unknown as Command, P1, () => 0.5);
       if (!r.ok) throw new Error(r.error);
       return r;

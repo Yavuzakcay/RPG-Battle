@@ -1248,7 +1248,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + siper, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + siper, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor, true), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
       if (saldiriSuzuldu({ targetId: t.id, mode, cover: siper === 2 || siper === 5 ? siper : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));

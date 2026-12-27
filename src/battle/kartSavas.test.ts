@@ -44,7 +44,7 @@ describe('kart = savaş', () => {
     const fark: string[] = [];
     for (const i of silahlar) for (const taban of tabanAdaylari(i).length > 3 ? tabanAdaylari(i).filter((n) => ['Longsword', 'Dagger', 'Longbow', 'Glaive', 'Handaxe'].includes(n)).slice(0, 2) : tabanAdaylari(i)) {
       const k = savastaki(i, taban)!, c = savasta(kusan(sayfa(i), i.name, { taban }));
-      const os = c.weaponOptions.filter((o) => silahEsyasi(o.weaponId ?? '') === i.id).map((o) => ({ ...(o.k104Alt ?? o.te99Alt ?? o), returns: o.returns }));
+      const os = c.weaponOptions.filter((o) => (i.silahsizVurus ? o.weaponId === 'unarmed-strike' : silahEsyasi(o.weaponId ?? '') === i.id)).map((o) => ({ ...(o.k104Alt ?? o.te99Alt ?? o), returns: o.returns }));
       const yaz = (ne: string, kart: unknown, savas: unknown) => { if (JSON.stringify(kart) !== JSON.stringify(savas)) fark.push(`${i.id} (${taban}) ${ne}: kart ${JSON.stringify(kart)}, savaş ${JSON.stringify(savas)}`); };
       if (!os.length) { fark.push(`${i.id}: savaşta seçenek yok`); continue; }
       const yakin = os.filter((o) => !o.ranged), uzak = os.filter((o) => o.ranged);
@@ -64,11 +64,11 @@ describe('kart = savaş', () => {
     expect(fark).toEqual([]);
   });
 
-  it('kart savaştakini yazar; sözü oyundan ayrı tek silah KATALOG-TAM listesinde', () => {
+  it('kart savaştakini yazar; sözü oyundan ayrı silah yok', () => {
     const ayri = silahlar.filter((i) => tabanAdaylari(i).some((n) => JSON.stringify(silahKarti(i, n)) !== JSON.stringify(savastaki(i, n)))).map((i) => i.id);
     expect(ayri).toEqual(Object.keys(KART_SOZU));
-    expect(ayri).toEqual(['mountain-crushers-chained-monolith']);
-    expect(silahKarti(items.find((i) => i.id === ayri[0])!, 'Maul')).toMatchObject({ zar: '2d8', erisimFt: [10], menzil: [20, 60], doner: true });
+    expect(ayri).toEqual([]);
+    expect(silahKarti(items.find((i) => i.id === 'mountain-crushers-chained-monolith')!, 'Maul')).toMatchObject({ zar: '2d8', erisimFt: [10], menzil: [20, 60], doner: true });
   });
 
   it('her büyülü zırh ve kalkan: AC', () => {
