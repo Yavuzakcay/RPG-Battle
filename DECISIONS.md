@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BIYOM-BINEK: biyom binekleri, eyerli/eyersiz görsel ve lav canlıları (2026-12-27; kural sürümü 224, kayıt sürümü aynı)
+
+- **On üç yeni kayıt.** Füzyon (beş; 62 kayıt, 60 hayvan): Kutup Kangalı (L, CR 2), Sarp Keçi (L, CR 1), Pullu Öküz (L, CR 3), Bazalt Gergedan (H, CR 5), Kor Oriks (L, CR 2). SRD'de olmayan ebeveynin yerinde vekil kaydı; kartta gerçek hayvanın adı yazar. Füzyon olmayan (`data/canavarlar-yeni.json`): Kutup Atı (L, CR 1), Kutup Devesi (L, CR 2), Çöl Ayısı (L, CR 3, vahşi), Kor Aksolotl (L, CR 3), Lav Ejderi'nin üç evresi (CR 2 / 6 / 12, tek çizim), Köz Pirana Sürüsü (M, CR 2). CR tahmini hepsinde etiketle aynı. Kutup Devesi ve Çöl Ayısı'nın füzyon olmaması kullanıcı kararı.
+- **Eyer kuralı (yalnız görünüm):** kayıtta tek alan `eyerli`. Jeton ve Dungeondex eyersiz, üstünde binici varken eyerli (`src/ui/binekGorsel.ts`). Çift aynı tuvalde hizalıdır ve ortak kutuyla çizilir (`scripts/jeton-figur.py`); gövde iki hâlde aynı boyda ve yerde. Lav Ejderi, Deve Kuşu, Batak Ağzı ve Giant Toad'un eyerli çizimi yok.
+- **Eğitimli binekler (224+):** `data/binek.json` `egitimli224` on dört kimlik. Deve Kuşu 224+ 60 ft, 223 ve altında 30 (`data/srd-duzeltme.json`, `monsterAt`). Düdük kuralı aynı.
+- **Biyom alışkanlığı** (`data/biyom.json` `alisik`, `src/battle/biyom.ts`): zemin zorlu sayılmaz, batırmaz. Buz ve kar: Kutup Kangalı, Kutup Atı, Kutup Devesi. Kum: Camel, Deve Kuşu, Kutup Devesi, Çöl Ayısı. Çamur ve batak: Giant Toad, Batak Ağzı. Kartta "Alışkın zemin" satırı. Kum oyunda zaten zorlu arazi değil: bugün kartta görünür, savaşta fark yaratmaz. Buzda kayma (`ice` kuralının zarı) zorlu arazi olmadığı için alışık yaratığa da işler.
+- **Lav, üç işaret** (`data/biyom.json` `lav`): `yuzer` (Lav Ejderi, Köz Pirana), `yurur` (Kor Aksolotl), `dayanir` (Bazalt Gergedan, Kor Oriks). Başka herkese lav bugünkü gibi ölüm.
+- **Tek denetim** `lavSonucu` (`src/battle/lavCore.ts`): itme, düşme, atlama, ışınlanma, düdük, lav yükselmesi, uçuşun ve biçimin bitmesi aynı işlevden geçer; olaylar `src/battle/lav.ts`. Kıyıya çıkış en yakın boş altıgen, tehlikesiz olan önce.
+- **Binici:** yüzen ya da yürüyen bineğin sırtında lavdan ve kenar ısısından zarar görmez, ateş büyüsü yakar. Lavın üstünde inemez, yalnız bitişik karaya. Orada düşerse, bineği ölür ya da kaybolursa, ya da lav canlısı biçimi biterse 10d10 ateş alıp kıyıya çıkar.
+- **Hız:** lavda lav hızı, karada yürüme hızı; lavdan çıkınca artan hız karada kullanılmaz.
+- **Yorumlar (⚠):** (1) dayanan binek binicisiyle lava itilirse binek yanmaz, binici 10d10 alır ve birlikte kıyıya çıkarlar; (2) kıyıdaki lav bineğinden lava itilen binici herkes gibi ölür; (3) uçuşu lav üstünde biten sıradan yaratık 224+ ölür; (4) pirana lavı olan haritada yalnız lava konur ve çağrılır, bineğe binmez; lavsız haritada karaya konabilir ama 5 ft hızıyla neredeyse yerinde kalır.
+- **Yapay zekâ:** lav canlıları lavdan yol bulur, pirana lavda kalıp kıyıya yaklaşanı kovalar. Lavın öldürmediği hedefi lava itmeyi fırsat saymaz.
+- **Mamut Ayı:** görselin sol kenarındaki pembe kalıntı temizlendi.
+- Kilitler: `src/battle/lav224.test.ts` (gerçek Lav Salonu'nda tam savaş dahil), `src/ui/eyer.test.ts`, `src/sim/biyom224Regresyon.test.ts` (224 = 223); lav haritalarında 223 imzası ana dalla aynı ölçüldü (Volkan senaryoları, 5 ft ve 3 ft). Tarayıcı `scripts/binek-e2e.mjs --bolum biyom`.
+- Denge ölçülmedi (kullanıcı kararı).
+
 ## KARADUL-ADLARI: Karadul Çemberi'nin dört biçimine ad ve unvan (2026-12-27; yalnız görünen ad, kural sürümü ve kayıt sürümü aynı)
 
 | kimlik | ad (TR = EN) | unvan TR | unvan EN |
