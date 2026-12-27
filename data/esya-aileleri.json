@@ -6,14 +6,16 @@
    "evre": 1,
    "bonus": 0,
    "nadirlik": "siradan",
-   "yuva": 0,
+   "yuva": 1,
+   "yuvaEski": 0,
    "fiyatGp": 10
   },
   {
    "evre": 2,
    "bonus": 1,
    "nadirlik": "olagandisi",
-   "yuva": 0,
+   "yuva": 1,
+   "yuvaEski": 0,
    "fiyatGp": 400
   },
   {
@@ -21,6 +23,7 @@
    "bonus": 1,
    "nadirlik": "olagandisi",
    "yuva": 1,
+   "yuvaEski": 1,
    "fiyatGp": 450
   },
   {
@@ -28,6 +31,7 @@
    "bonus": 1,
    "nadirlik": "olagandisi",
    "yuva": 1,
+   "yuvaEski": 1,
    "fiyatGp": 500
   },
   {
@@ -35,6 +39,7 @@
    "bonus": 2,
    "nadirlik": "nadir",
    "yuva": 2,
+   "yuvaEski": 2,
    "fiyatGp": 4000
   },
   {
@@ -42,6 +47,7 @@
    "bonus": 2,
    "nadirlik": "nadir",
    "yuva": 2,
+   "yuvaEski": 2,
    "fiyatGp": 5000
   },
   {
@@ -49,6 +55,7 @@
    "bonus": 3,
    "nadirlik": "efsanevi",
    "yuva": 3,
+   "yuvaEski": 3,
    "fiyatGp": null
   }
  ],

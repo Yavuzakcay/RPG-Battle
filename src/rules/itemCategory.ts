@@ -14,6 +14,8 @@ export const ITEM_TIERS = cat.seviyeler as ItemTier[];
 const SRD = cat.srd as Record<string, string[]>;
 const has = (name: string, words: string[]) => words.some((w) => name.toLowerCase().includes(w.toLowerCase()));
 const srdOf = (it: Pick<Item, 'srd'>) => { if (!it.srd) return undefined; const [file, id] = it.srd.split(':'); return file === 'magic-items' ? SRD[id ?? ''] ?? ['Wondrous', 'Uncommon'] : undefined; };
+/** SRD büyülü eşya türü ("Wand", "Rod", "Weapon"…); SRD büyülü eşyası değilse tanımsız. */
+export const srdTuru = (it: Pick<Item, 'srd'>): string | undefined => srdOf(it)?.[0];
 /** Görev KATALOG-1: özgün katalog eşyasının etki seviyesi; Yadigâr (Artifact) görünümde Efsanevi kademesinde. */
 const KATALOG_TIER: Record<string, ItemTier> = { siradan: 'siradan', olagandisi: 'olagandisi', nadir: 'nadir', cokNadir: 'cokNadir', efsanevi: 'efsanevi', yadigar: 'efsanevi' };
 

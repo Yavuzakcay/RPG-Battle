@@ -6,7 +6,7 @@
  *
  * Yazdıkları:
  * - data/items-katalog.json: aile eşyaları (kimlik `<aile>-l<evre>`, `aile`, `evre`, `yer`, `uyumSinif`, `bonus.weapon`, `paket.s154`),
- *   30 element taşında (Çatlak, Uyanmış, boss) "Silah yuvasında", "Kalkan yuvasında" ve "Küçük asa yuvasında" satırları;
+ *   30 element taşında (Çatlak, Uyanmış, boss) "Silah yuvasında", "Kalkan yuvasında" ve "Değnek yuvasında" satırları;
  * - data/esya-silah-bagi.json: aile eşyası → taban silah;
  * - data/yuva-kurallari.json: `konak.aile` (aile → `true` silah / `"zirh"` / `"odak"`);
  * - data/yerlesim.json: dükkân satırları (L7 dükkânda yok, plan §9 karar 6);
@@ -38,7 +38,8 @@ const EL = A.elementler;
 const evreKimlik = (aile, n) => `${aile}-l${n}`;
 const zarIki = (z) => z.replace(/^(\d+)d/, (_m, n) => `${Number(n) * 2}d`);
 
-const EVRE_METNI = { 1: 'L3 ve üstü', 2: 'L5 ve üstü', 3: 'L7' };
+/** Taşın takılabileceği yuva (kademe nadirlikten: data/yuva-kademe.json). */
+const YUVA_METNI = { 1: 'Sv.1, Sv.2 ya da Sv.3', 2: 'Sv.2 ya da Sv.3', 3: 'Sv.3' };
 const IZIN = { 1: 'Sv.1 (Çatlak Element Taşı)', 2: 'Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı)', 3: 'Sv.1, Sv.2 ya da Sv.3 (boss taşı)' };
 const BUYU_SILAHI = 'Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç)';
 const SANAT = " Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.";
@@ -49,7 +50,7 @@ function silahYuvasiSatiri(kademe, tur) {
   const turda = A.tasTurdaBir.includes(kademe);
   return {
     ad: 'Silah yuvasında',
-    metin: `Sınıf silahı ailesinin ${EVRE_METNI[kademe]} evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın ${turda ? 'isabetine turda bir kez' : 'her isabetine'} +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}). ${BUYU_SILAHI} silahın kendi hasarı da ${turTr} türüne döner.${kademe === 3 ? SANAT : ''}`,
+    metin: `${YUVA_METNI[kademe]} element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın ${turda ? 'isabetine turda bir kez' : 'her isabetine'} +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}). ${BUYU_SILAHI} silahın kendi hasarı da ${turTr} türüne döner.${kademe === 3 ? SANAT : ''}`,
     durum: 'calisir',
     not: `SILAH-AILELERI (kural sürümü ${SURUM}): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets).`,
   };
@@ -57,16 +58,16 @@ function silahYuvasiSatiri(kademe, tur) {
 /** Boss taşının zırh yerindeki satırı (yuva 17. seviyede büyür: `data/alt-sinif-esya.json` `govdeEvresi`). */
 const zirhYuvasiSatiri = (tur) => ({
   ad: 'Zırh yuvasında',
-  metin: `17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: ${EL[tur].tr.toLocaleLowerCase('tr')} hasarına bağışık olursun.${SANAT}`,
+  metin: `Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): ${EL[tur].tr.toLocaleLowerCase('tr')} hasarına bağışık olursun.${SANAT}`,
   durum: 'calisir',
   not: 'TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts).',
 });
-/** Taşın "Küçük asa yuvasında" satırı. */
+/** Taşın "Değnek yuvasında" satırı (küçük asa, wand, rod). */
 function odakYuvasiSatiri(kademe, tur) {
   const z = A.tasHasari[String(kademe)], turTr = EL[tur].tr.toLocaleLowerCase('tr');
   return {
-    ad: 'Küçük asa yuvasında',
-    metin: `Küçük asanın ${EVRE_METNI[kademe]} evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}).${kademe === 3 ? SANAT : ''}`,
+    ad: 'Değnek yuvasında',
+    metin: `${YUVA_METNI[kademe]} element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +${z} ${turTr} hasarı ekler (kritikte ${zarIki(z)}).${kademe === 3 ? SANAT : ''}`,
     durum: 'calisir',
     not: 'TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts).',
   };
@@ -152,7 +153,7 @@ function aileEsyalari(f) {
 function kalkanYuvasiSatiri(kademe, tur) {
   const turTr = EL[tur].tr.toLocaleLowerCase('tr');
   const etki = kademe === 1 ? `aldığın her ${turTr} hasarı 3 azalır` : kademe === 2 ? `${turTr} hasarına direnç kazanırsın` : `${turTr} hasarına bağışık olursun`;
-  return { ad: 'Kalkan yuvasında', metin: `Kalkan ailesinin ve Katlanır Kalkan'ın ${EVRE_METNI[kademe]} evresindeki element yuvasına takılabilir: ${etki}.${kademe === 3 ? SANAT : ''}`, durum: 'calisir', not: 'ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts).' };
+  return { ad: 'Kalkan yuvasında', metin: `${YUVA_METNI[kademe]} element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: ${etki}.${kademe === 3 ? SANAT : ''}`, durum: 'calisir', not: 'ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts).' };
 }
 function kalkanEsyalari(f) {
   return A.evreler.map((e) => {
@@ -219,7 +220,7 @@ const TASLAR = new Map(Object.entries(JSON.parse(oku('data/yuva-kurallari.json')
     const [k, tur] = TASLAR.get(x.id) ?? [];
     if (!k || !x.katalog) return x;
     const satirlar = [...(k === 3 ? [zirhYuvasiSatiri(tur)] : []), silahYuvasiSatiri(k, tur), kalkanYuvasiSatiri(k, tur), odakYuvasiSatiri(k, tur)];
-    return { ...x, katalog: { ...x.katalog, ozellikler: [...x.katalog.ozellikler.filter((o) => !satirlar.some((y) => y.ad === o.ad)), ...satirlar] } };
+    return { ...x, katalog: { ...x.katalog, ozellikler: [...x.katalog.ozellikler.filter((o) => !satirlar.some((y) => y.ad === o.ad) && o.ad !== 'Küçük asa yuvasında'), ...satirlar] } };
   });
   j.esyalar = [...kalan.slice(0, once), ...aileEsya, ...kalan.slice(once)];
   yaz('data/items-katalog.json', JSON.stringify(j, null, 1));

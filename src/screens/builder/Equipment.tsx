@@ -26,6 +26,7 @@ import { framedStone, isFrame, isSlotItem, muhurSlot, MUHUR_YUVALARI, slotAllows
 import { getClass } from '../../data';
 import { ITEM_KINDS, ITEM_TIERS, itemKind, itemTier, type ItemKind, type ItemTier } from '../../rules/itemCategory';
 import { armorDetail, armorSummary, itemDetail, itemSummary, weaponDetail } from '../../ui/equipmentText';
+import { siradanYuva } from '../../ui/yuvaMetni';
 import { getLang, t } from '../../i18n';
 import { EsyaIkonu } from '../../ui/EsyaIkonu';
 import { cuppeGorunumu, satirGorunumu, zirhAdi } from '../../ui/esyaGorunumu';
@@ -60,7 +61,7 @@ type SetFn = (patch: Partial<CharacterSheet>) => void;
 /** Silahın tek satırlık özeti: hasar + tür + yakın/menzilli (özellik terimleri ⓘ'de). */
 function weaponLine(w: (typeof weapons)[number]): string {
   const e = t().equip;
-  return `${w.damage} ${e.damageType[w.damageType] ?? w.damageType} · ${w.ranged ? e.ranged : e.melee}${obtainable(w) ? '' : ` · ${e.noLongerObtainable}`}`;
+  return `${w.damage} ${e.damageType[w.damageType] ?? w.damageType} · ${w.ranged ? e.ranged : e.melee} · ${siradanYuva()}${obtainable(w) ? '' : ` · ${e.noLongerObtainable}`}`;
 }
 
 /** Silahın ⓘ metni: İngilizce adı, özellik terimleri ve ustalığı (düz açıklamalarıyla). */
@@ -214,7 +215,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
           {/* S13: açıkta yalnız seçili zırh (+ kalkan); tür düğmeleri ve kartlar "Zırhı değiştir" katında. */}
           <div className="eq-armor-now">
             {giy.zirh ? null : chosenArmor
-              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}>{zirhG.ikon && <EsyaIkonu id={zirhG.ikon} size={48} />}<b>{zirhAdi(chosenArmor.name)}</b><small>{armorSummary(chosenArmor)}</small>{lb(chosenArmor.weight)}</span>
+              ? <span className="pick-card on static" title={armorDetail(chosenArmor)}>{zirhG.ikon && <EsyaIkonu id={zirhG.ikon} size={48} />}<b>{zirhAdi(chosenArmor.name)}</b><small>{armorSummary(chosenArmor)} · {siradanYuva()}</small>{lb(chosenArmor.weight)}</span>
               : <span className="mute">{W.armorKinds.none}</span>}
             {shieldOk && !giy.kalkan && (
               <button aria-pressed={!!s.shield} className={`shield-btn${s.shield ? ' on' : ''}`} title={L.equip.shieldDetail} onClick={toggleShield}>{s.shield && kalkanG?.ikon && <EsyaIkonu id={kalkanG.ikon} size={28} />}{s.shield && sahip.kalkan ? kalkanG?.ad ?? W.shieldBtn : W.shieldBtn}</button>
@@ -229,7 +230,7 @@ export function EquipmentStep({ sheet: s, set, carryRule, eskiEsya = [] }: { she
               <div className="card-grid">
                 {armor.filter((a) => (a.type ?? 'none') === kind).map((a) => (
                   <button key={a.name} className={`pick-card${!giy.zirh && a.name === s.armorName ? ' on' : ''}`} aria-pressed={!giy.zirh && a.name === s.armorName} title={armorDetail(a)}
-                    onClick={() => wearArmor(a.name)}><b>{zirhAdi(a.name)}</b><small>{armorSummary(a)}</small>{lb(a.weight)}</button>
+                    onClick={() => wearArmor(a.name)}><b>{zirhAdi(a.name)}</b><small>{armorSummary(a)} · {siradanYuva()}</small>{lb(a.weight)}</button>
                 ))}
               </div>
             )}

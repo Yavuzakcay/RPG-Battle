@@ -290,8 +290,8 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   // iki kat: `rollDice` critical; Sv.3 turda bir). Büyü silahında (`buyuSilahi`) silahın kendi hasarı da taşın türüne döner (KANCA-122
   // `forceType`, savaş başında seçeneğe yazılır). Eşya etkin değilse (uyum sınırı, sınıf kilidi) ek yok. 153 ve altında ek yok.
   const active = defaultRuleVersion() >= SILAH_AILE_VERSION ? new Set(activeItemNames(sheet)) : null;
-  const wh = active ? weaponSocketHits(sheet).filter((h) => active.has(h.itemName)).map((h) => {
-    const bound = boundWeaponId(sheet, h.itemName);
+  const wh = active ? weaponSocketHits(sheet).filter((h) => h.duz || active.has(h.itemName)).map((h) => {
+    const bound = h.silah ?? boundWeaponId(sheet, h.itemName);
     const spellW = items.find((i) => i.name === h.itemName && i.aile && familySpellWeapon(i.aile));
     return { label: h.label, dice: h.dice, type: h.type, bound, ...(h.once ? { turdaBir: `tas:${h.family}` } : {}), ...(spellW ? { forceType: h.type } : {}) };
   }) : [];
@@ -345,7 +345,9 @@ function combatantFromSheet0Items(
     const bn = bindNameOf(sheet, n);
     return slotAllowsBind(sheet, n) ? esyaSilahi(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
-  const ib = ib0 && { ...ib0, bag: { ...ib0.bag, ozellikler: aileGucleri(sheet, ib0.bag.ozellikler) } };
+  // TAS-VE-DORT-YER: gücü olmayan değneğin taşı da işler (eşya paketi boşsa yalnız taş).
+  const gucler = aileGucleri(sheet, ib0?.bag.ozellikler ?? []);
+  const ib = ib0 ? { ...ib0, bag: { ...ib0.bag, ozellikler: gucler } } : gucler.length ? { bag: { altSinif: 'esya', ozellikler: gucler }, resources: {} } : undefined;
   // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
   // METIN-DUZELT PR D (205+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
   const zirhsiz = defaultRuleVersion() >= METIN_DUZELT4_VERSION && (!sheet.armorName || sheet.armorName === 'Zırhsız') ? { zirhsiz: true } : {};

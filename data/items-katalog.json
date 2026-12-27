@@ -27189,31 +27189,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 ateş hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ateş hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her ateş hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 ateş hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 ateş hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27235,31 +27235,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 soğuk hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her soğuk hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her soğuk hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 soğuk hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 soğuk hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27281,31 +27281,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 yıldırım hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her yıldırım hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her yıldırım hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 yıldırım hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 yıldırım hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27327,31 +27327,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 gürültü hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her gürültü hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her gürültü hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 gürültü hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 gürültü hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27373,31 +27373,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 asit hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her asit hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her asit hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 asit hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 asit hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27419,31 +27419,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 zehir hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her zehir hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her zehir hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 zehir hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 zehir hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27465,31 +27465,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 ışıltı hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her ışıltı hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her ışıltı hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 ışıltı hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 ışıltı hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27511,31 +27511,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 nekrotik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her nekrotik hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her nekrotik hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 nekrotik hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 nekrotik hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27557,31 +27557,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 psişik hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her psişik hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her psişik hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 psişik hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 psişik hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27603,31 +27603,31 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş; giydiğin zırhın yuvası baştan, cübbenin ve kıyafetin yuvası 5. seviyede açılır). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
+      "metin": "Savaş dışında zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (her yerde en fazla 1 taş). Takılı olduğu sürece taşın türüne ait (ateş, soğuk, yıldırım, gürültü, asit, zehir, ışıltı, nekrotik, psişik veya kuvvet) aldığın her hasar 3 puan azalır (minimum 0). Üç adet aynı tür Seviye 1 taş demircide 1 adet Seviye 2 taşa birleştirilebilir.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya takılınca türüne sabit −3 (data/yuva-kurallari.json, src/rules/sockets.ts); gevşek taş etkisiz"
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L3 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +1d8 kuvvet hasarı ekler (kritikte 2d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L3 ve üstü evresindeki element yuvasına takılabilir: aldığın her kuvvet hasarı 3 azalır.",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: aldığın her kuvvet hasarı 3 azalır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L3 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +1d8 kuvvet hasarı ekler (kritikte 2d8).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.1, Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +1d8 kuvvet hasarı ekler (kritikte 2d8).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
     ],
     "riskler": "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.",
-    "kimlerKullanamaz": "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz."
    }
   },
   {
@@ -27667,25 +27667,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 ateş hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: ateş hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: ateş hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 ateş hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 ateş hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -27731,25 +27731,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 soğuk hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: soğuk hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: soğuk hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 soğuk hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 soğuk hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -27795,25 +27795,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 yıldırım hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: yıldırım hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: yıldırım hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 yıldırım hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 yıldırım hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -27859,25 +27859,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 gürültü hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: gürültü hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: gürültü hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 gürültü hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 gürültü hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -27923,25 +27923,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 asit hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: asit hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: asit hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 asit hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 asit hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -27987,25 +27987,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 zehir hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: zehir hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: zehir hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 zehir hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 zehir hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28051,25 +28051,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 ışıltı hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: ışıltı hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: ışıltı hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 ışıltı hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 ışıltı hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28115,25 +28115,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 nekrotik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: nekrotik hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: nekrotik hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 nekrotik hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 nekrotik hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28179,25 +28179,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 psişik hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: psişik hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: psişik hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 psişik hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 psişik hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28243,25 +28243,25 @@
     "ozellikler": [
      {
       "ad": "Temel etki",
-      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (Nadir ve üstü zırhta baştan, ötekilerde 8. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
+      "metin": "Savaş dışında 2. kademe yuvası olan zırhına, cübbene ya da zırhsızken giydiğin kıyafete takılır (nadir ve üstü zırhta baştan, ötekilerde 11. seviyede). Takılı olduğu sürece taşın türüne ait (10 element/düzlem türünden biri) hasarlara Direnç (yarı hasar) kazanırsın.",
       "durum": "calisir",
       "not": "KATALOG-GUC-TAM D: yuvaya (kademe 2) takılınca direnç; 216 ve altı savaşta turda bir silah isabetine +1d4 de (paket ekHasar, `surumMax`). Gevşek taş etkisiz."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L5 ve üstü evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d6 kuvvet hasarı ekler (kritikte 4d6). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L5 ve üstü evresindeki element yuvasına takılabilir: kuvvet hasarına direnç kazanırsın.",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: kuvvet hasarına direnç kazanırsın.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L5 ve üstü evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d6 kuvvet hasarı ekler (kritikte 4d6).",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.2 ya da Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d6 kuvvet hasarı ekler (kritikte 4d6).",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28301,25 +28301,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: ateş hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): ateş hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 ateş hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ateş türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: ateş hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: ateş hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 ateş hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28419,25 +28419,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: soğuk hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): soğuk hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 soğuk hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da soğuk türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: soğuk hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: soğuk hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 soğuk hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28544,25 +28544,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: yıldırım hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): yıldırım hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 yıldırım hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da yıldırım türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: yıldırım hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: yıldırım hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 yıldırım hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28647,25 +28647,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: gürültü hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): gürültü hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 gürültü hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da gürültü türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: gürültü hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: gürültü hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 gürültü hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28776,25 +28776,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: asit hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): asit hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 asit hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da asit türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: asit hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: asit hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 asit hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -28901,25 +28901,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: zehir hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): zehir hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 zehir hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da zehir türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: zehir hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: zehir hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 zehir hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -29095,25 +29095,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: ışıltı hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): ışıltı hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 ışıltı hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da ışıltı türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: ışıltı hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: ışıltı hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 ışıltı hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -29291,25 +29291,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: nekrotik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): nekrotik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 nekrotik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da nekrotik türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: nekrotik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: nekrotik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 nekrotik hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -29405,25 +29405,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: psişik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): psişik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 psişik hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da psişik türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: psişik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: psişik hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 psişik hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -29527,25 +29527,25 @@
      },
      {
       "ad": "Zırh yuvasında",
-      "metin": "17. seviyeden başlayarak giydiğin zırhın, cübbenin ya da kıyafetin element yuvasına da takılabilir: kuvvet hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan zırhına, cübbene ya da kıyafetine de takılabilir (efsanevi zırhta baştan, ötekilerde 17. seviyeden başlayarak): kuvvet hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): zırh yeri (src/rules/sockets.ts)."
      },
      {
       "ad": "Silah yuvasında",
-      "metin": "Sınıf silahı ailesinin L7 evresindeki element yuvasına takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan her silaha takılabilir. Silah yuvasında zırhtaki koruma işlemez; bunun yerine yalnız o silahın her isabetine +2d8 kuvvet hasarı ekler (kritikte 4d8). Büyü silahında (Asa, Göz Madalyonu, Yelpaze, Pakt Kılıcı, Uçan Kılıç) silahın kendi hasarı da kuvvet türüne döner. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): aile yuvası src/rules/sockets.ts, ek hasar bağlı silahın isabet eki (create.ts withSockets)."
      },
      {
       "ad": "Kalkan yuvasında",
-      "metin": "Kalkan ailesinin ve Katlanır Kalkan'ın L7 evresindeki element yuvasına takılabilir: kuvvet hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "metin": "Sv.3 element yuvası olan kalkana ya da Katlanır Kalkan'a takılabilir: kuvvet hasarına bağışık olursun. Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: aile yuvası `knight-shield`, `folding-buckler` (data/yuva-kurallari.json, src/rules/sockets.ts)."
      },
      {
-      "ad": "Küçük asa yuvasında",
-      "metin": "Küçük asanın L7 evresindeki element yuvasına takılabilir: büyü saldırısı isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
+      "ad": "Değnek yuvasında",
+      "metin": "Sv.3 element yuvası olan küçük asaya ya da büyü değneğine takılabilir: büyü saldırısı isabetine turda bir kez +2d8 kuvvet hasarı ekler (kritikte 4d8). Taşın Savaş Sanatı yalnız Hex'in Paladin Zırhı'nda ve Koruyucu Ejderha Mührü'nde açılır; burada taş savaş dışında sökülebilir.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `odakTasi` (src/rules/sockets.ts), ek hasar `ekHasar` ilkeli (create.ts)."
      }
@@ -35809,6 +35809,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `greatsword` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `oath-greatsword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Paladin kullanabilir (çoklu sınıfta Paladin sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -35860,6 +35866,12 @@
       "metin": "Taban Greatsword: 2d6 kesici; Heavy, Two-Handed; ustalığı Graze. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `greatsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `oath-greatsword`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -36207,6 +36219,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `halberd` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-halberd`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Fighter kullanabilir (çoklu sınıfta Fighter sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -36259,6 +36277,12 @@
       "metin": "Taban Halberd: 1d10 kesici; Heavy, Reach, Two-Handed; ustalığı Cleave. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `halberd` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-halberd`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -36607,6 +36631,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `flail` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `rage-flail`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Barbarian kullanabilir (çoklu sınıfta Barbarian sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -36655,6 +36685,12 @@
       "metin": "Taban Flail: 1d8 ezici; ustalığı Sap. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `flail` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `rage-flail`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -36983,6 +37019,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `censer-mace`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Cleric kullanabilir (çoklu sınıfta Cleric sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -37031,6 +37073,12 @@
       "metin": "Taban Mace: 1d6 ezici; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `mace` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `censer-mace`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -37398,6 +37446,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek `sinif`: kilidi açan sınıfın büyü yeteneği, zar 1d8, force) + `silahFirlat` (60/120, döner)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `arcane-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Wizard, Bard (Hatip Koleji), Cleric (Mezar Manastırı), Druid (Toprak ve Çürüyüş Çemberi), Paladin (Hızır Yemini), Ranger (Çoban, Cuggul Korucusu) ya da Warlock (Muhterem, Paradoks) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -37509,6 +37563,12 @@
       "metin": "Saldırı ve hasar zarlarında sınıfının büyü yeteneği değiştiricisini kullanırsın (Wizard: INT; Cleric, Druid, Ranger: WIS; Bard, Paladin, Warlock: CHA); hasar 1d8 kuvvettir. Asa 60/120 ft fırlatılabilir ve saldırıdan sonra eline döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek `sinif`: kilidi açan sınıfın büyü yeteneği, zar 1d8, force) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `arcane-staff`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -38187,6 +38247,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (menzil 60/120, zar 1d8, radiant, yetenek cha)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `eye-medallion`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -38268,6 +38334,12 @@
       "metin": "Madalyonun menzilli saldırısı 60/120 ft, hasarı 1d8 ışıltıdır; saldırı ve hasar zarlarında Karizma (CHA) değiştiricisini kullanırsın.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (menzil 60/120, zar 1d8, radiant, yetenek cha)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `eye-medallion`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -38794,6 +38866,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (menzil 30/60, zar 1d6, thunder, yetenek cha)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-fan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Bard kullanabilir (çoklu sınıfta Bard sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -38875,6 +38953,12 @@
       "metin": "Yelpazenin menzilli saldırısı 30/60 ft, hasarı 1d6 gürültüdür; saldırı ve hasar zarlarında Karizma (CHA) değiştiricisini kullanırsın.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (menzil 30/60, zar 1d6, thunder, yetenek cha)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-fan`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -39402,6 +39486,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Ranger, Barbarian ya da Fighter kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -39483,6 +39573,12 @@
       "metin": "Hasar 1d8 ezici (Dart'ın 1d4 delicisi yerine). Tur N atılır, N + 1 turunda havadadır (kullanılamaz), N + 2 turunda yeniden hazırdır. Aynı turda ikinci kez atılamaz; yere düşmez, sahibi bayılsa da elinde kalır.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` + `bumerang` ilkeli (bekleme 1)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `boomerang`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -40003,6 +40099,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `chakram`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Monk, Fighter ya da Paladin kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -40057,6 +40159,12 @@
       "metin": "Taban Handaxe: 1d6 kesici; Light, Thrown; menzil 20/60 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `handaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `chakram`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -40418,6 +40526,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `whip` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `shadow-whip`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue kullanabilir (çoklu sınıfta Rogue sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -40469,6 +40583,12 @@
       "metin": "Taban Whip: 1d4 kesici; Finesse, Reach; ustalığı Slow. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `whip` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `shadow-whip`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -40822,6 +40942,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahFirlat` (20/60, döner)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `moon-sickle`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Druid kullanabilir (çoklu sınıfta Druid sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -40898,6 +41024,12 @@
       "metin": "Orak 20/60 ft fırlatılabilir ve saldırıdan sonra eline döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahFirlat` (20/60, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `moon-sickle`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -41395,6 +41527,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek cha) + `silahFirlat` (30/60, döner)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `pact-blade`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Warlock kullanabilir (çoklu sınıfta Warlock sınıfı yeter); ayrıca Pact of the Blade Invocation'ı gerekir (pakt silahı bu Rapier; yetkinlik ve Karizma pakttan). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -41476,6 +41614,12 @@
       "metin": "Saldırı ve hasar zarlarında Karizma (CHA) değiştiricisini kullanırsın. Kılıç 30/60 ft fırlatılabilir ve saldırıdan sonra eline döner.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek cha) + `silahFirlat` (30/60, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `pact-blade`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -41999,6 +42143,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `knight-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Fighter, Paladin, Bard ya da Cleric kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -42055,6 +42205,12 @@
       "metin": "Taban Longsword: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Sap. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard ve Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longsword` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `knight-sword`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -42434,6 +42590,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d6)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `throwing-star`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Fighter ya da Monk kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -42509,6 +42671,12 @@
       "metin": "Hasar 1d6 delicidir (Dart'ın 1d4'ü yerine). Kemerde bir avuç yıldız taşınır: her saldırıda yenisi fırlatılır, geri toplamak ya da bir tur beklemek gerekmez.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d6)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `throwing-star`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -42998,6 +43166,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wrist-blade`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue kullanabilir (çoklu sınıfta Rogue sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz. Bu silah yalnız Sessiz Ecel'indir; başka bir Rogue'un eski kaydındaki bilek bıçağı işlemeye devam eder ama yenisi seçilemez.",
       "durum": "calisir",
@@ -43056,6 +43230,12 @@
       "metin": "Taban Dagger: 1d4 delici; Finesse, Light, Thrown; menzil 20/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wrist-blade`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -43440,6 +43620,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `crystal-dagger`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue ya da Fighter kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -43494,6 +43680,12 @@
       "metin": "Taban Dagger: 1d4 delici; Finesse, Light, Thrown; menzil 20/60 ft; ustalığı Nick. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dagger` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `crystal-dagger`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -43865,6 +44057,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `duelist-rapier`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -43926,6 +44124,12 @@
       "metin": "Taban Rapier: 1d8 delici; Finesse; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Bard ve Wizard (Keskin Ezgi Öğretisi) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `rapier` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `duelist-rapier`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -44321,6 +44525,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Barbarian kullanabilir (çoklu sınıfta Barbarian sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -44371,6 +44581,12 @@
       "metin": "Taban Battleaxe: 1d8 kesici (iki elle 1d10); Versatile; ustalığı Topple. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `battleaxe` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-axe`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -44715,6 +44931,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Ranger ya da Fighter kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -44769,6 +44991,12 @@
       "metin": "Taban Longbow: 1d8 delici; Ammunition, Heavy, Two-Handed; menzil 150/600 ft; ustalığı Slow. Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `longbow` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-bow`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -45138,6 +45366,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Fighter, Paladin ya da Ranger kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -45213,6 +45447,12 @@
       "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `war-yataghan`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -45698,6 +45938,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Barbarian ya da Cleric kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -45752,6 +45998,12 @@
       "metin": "Taban Warhammer: 1d8 ezici (iki elle 1d10); Versatile; ustalığı Push. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Cleric sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `warhammer` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `siege-hammer`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -46118,6 +46370,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue kullanabilir (çoklu sınıfta Rogue sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -46190,6 +46448,12 @@
       "metin": "Hasar 1d8 kesicidir. Finesse silahtır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın, Sneak Attack bu baltayla işler.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (hasar türü kesici)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `headsman-axe`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -46664,6 +46928,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Ranger kullanabilir (çoklu sınıfta Ranger sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -46742,6 +47012,12 @@
       "metin": "Hasar 1d8 delici, menzil 30/90 ft. Zıpkın her atıştan sonra halatıyla geri çekilir: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (zar 1d8, menzil 30/90)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `harpoon-gun`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -47248,6 +47524,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Monk ya da Rogue (Taktisyen) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -47304,6 +47586,12 @@
       "metin": "Taban Quarterstaff: 1d6 ezici (iki elle 1d8); Versatile; ustalığı Topple. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Monk sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `quarterstaff` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `wayfarer-staff`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -47694,6 +47982,12 @@
       "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek `sinif`, zar 1d8) + `silahFirlat` (60/120, döner)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -47787,6 +48081,12 @@
       "metin": "Saldırı ve hasar zarlarında sınıfının büyü yeteneği değiştiricisini kullanırsın (Wizard: INT, Paladin: CHA); hasar 1d8 kesicidir. Kılıç elden bırakılınca kendi uçar: 5 ft'te de 60/120 ft'e kadar da vurur, saldırıdan sonra yanına döner. Ana silahınla birlikte kuşanılır.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA (kural sürümü 154): arcane-staff ile aynı ilkeller, `silahOzelligi` (yetenek `sinif`, zar 1d8) + `silahFirlat` (60/120, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez. Taş takılıyken silahın kendi hasarı da taşın türüne döner.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `flying-sword`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -48377,6 +48677,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Monk ya da Fighter kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -48456,6 +48762,12 @@
       "metin": "Uzun kılıç gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex, ustalık Vex; katalog katanaları gibi)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `katana`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -48972,6 +49284,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `tide-trident`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Ranger (Dalgıç) kullanabilir (çoklu sınıfta Ranger (Dalgıç) sınıfı yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -49052,6 +49370,12 @@
       "metin": "Trident gibi vurur ama Finesse özelliği de vardır: saldırı ve hasarda STR ya da DEX değiştiricilerinden yükseğini kullanırsın.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahOzelligi` (yetenek strDex)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `tide-trident`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -49568,6 +49892,12 @@
       "not": "SILAH-AILELERI (kural sürümü 154): `silahFirlat` (20/60, döner)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `throwing-dagger`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız Rogue, Bard ya da Fighter kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
@@ -49646,6 +49976,12 @@
       "metin": "Hançer 20/60 ft fırlatılabilir ve saldırıdan sonra eline döner: aynı turda her saldırıda yeniden atılır, yerde kalmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): `silahFirlat` (20/60, döner)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş yalnız bu silahın her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi silah yuvasında işlemez.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI (kural sürümü 154): aile konağı (yuva anahtarı `throwing-dagger`, kademe evreden), src/rules/sockets.ts."
      },
      {
       "ad": "Sınıf şartı",
@@ -50150,6 +50486,12 @@
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `saldiriEtkisi` (siperYok, büyü saldırısı)."
      },
      {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş büyü saldırısı isabetine turda bir kez kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar.",
+      "durum": "calisir",
+      "not": "TAS-VE-DORT-YER: aile konağı (yuva anahtarı `spell-wand`), src/rules/sockets.ts `odakTasi`."
+     },
+     {
       "ad": "Sınıf şartı",
       "metin": "Yalnız büyü yapan sınıflar kullanabilir: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock ya da Wizard. Uyum hakkı harcamaz.",
       "durum": "calisir",
@@ -50224,6 +50566,12 @@
       "metin": "Büyü saldırısı yaparken yarım siperi (+2 AC) yok sayarsın.",
       "durum": "calisir",
       "not": "TAS-VE-DORT-YER (kural sürümü 217): `saldiriEtkisi` (siperYok, büyü saldırısı)."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş büyü saldırısı isabetine turda bir kez kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar.",
+      "durum": "calisir",
+      "not": "TAS-VE-DORT-YER: aile konağı (yuva anahtarı `spell-wand`), src/rules/sockets.ts `odakTasi`."
      },
      {
       "ad": "Sınıf şartı",
@@ -50690,6 +51038,12 @@
       "metin": "Kalkanın kendi +2 AC değerini sağlar; ek bonusu yoktur.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
      }
     ],
     "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
@@ -50725,6 +51079,12 @@
       "metin": "Kalkanın kendi +2'sine ek olarak +1 AC sağlar (toplam +3).",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA: kendi başına kalkandır (KUSANMA), `effects.shieldAcBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `knight-shield`, kademe evreden), src/rules/sockets.ts."
      }
     ],
     "riskler": "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.",
@@ -51180,6 +51540,12 @@
       "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
      }
     ],
     "riskler": "Kalkanla birlikte takılmaz.",
@@ -51213,6 +51579,12 @@
       "metin": "Kola takılır, iki elin de boş kalır: iki elli silah, yan el silahı ve büyü hareketleri serbesttir. Kalkan sayılmaz: kalkan eğitimi istemez, zırhsızken ya da kalkansızken işleyen özelliklerin sürer. Kalkanla birlikte takılmaz. Bu evre AC vermez.",
       "durum": "calisir",
       "not": "ALT-SINIF-ESYA (kural sürümü 216): `Item.kolKalkani` (src/rules/kusanma.ts), `effects.acBonus`."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Sv.1 taşın türünden aldığın hasarı 3 azaltır.",
+      "durum": "calisir",
+      "not": "ALT-SINIF-ESYA: aile konağı (yuva anahtarı `folding-buckler`, kademe evreden), src/rules/sockets.ts."
      }
     ],
     "riskler": "Kalkanla birlikte takılmaz.",

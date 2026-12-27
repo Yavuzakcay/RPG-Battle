@@ -887,7 +887,7 @@
   "Kalkan taşıyan el boş sayılmaz; iki elli silahla birlikte kullanılamaz.": "The hand holding the Shield isn't free; it can't be used together with a Two-Handed weapon.",
   "Kalkanla birlikte takılmaz.": "It can't be worn together with a Shield.",
   "Direnç vermez; yüksek tekil patlamalarda yalnızca 3 puan keser.": "It gives no Resistance; it takes only 3 points off a single large burst.",
-  "Element yuvası olan zırhı, kalkanı, sınıf silahı ya da küçük asası olmayan karakter kullanamaz.": "A character without armor, a shield, a class weapon, or a small wand that has an element socket can't use it.",
+  "Yuvası olan zırhı, kıyafeti, kalkanı, silahı ya da değneği olmayan karakter kullanamaz.": "A character without armor, clothes, a shield, a weapon, or a wand that has a socket can't use it.",
   "Zaten aynı türe direnç veren bir eşyayla dirençler üst üste binmez.": "It doesn't stack with an item that already gives Resistance to the same type.",
   "2. kademe element yuvası olmayan karakter kullanamaz.": "A character without a tier 2 element socket can't use it.",
   "3. kademe element yuvası, Hex'in Paladin Zırhı ya da Koruyucu Ejderha Mührü olmayan karakter kullanamaz.": "A character without a tier 3 element socket, Hex's Paladin Armor, or the Guardian Dragon Sigil can't use it.",
@@ -5320,19 +5320,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Fire damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Fire damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Fire damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Fire damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Fire damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Fire damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5341,19 +5341,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Cold damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Cold damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Cold damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Cold damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Cold damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Cold damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5362,19 +5362,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Lightning damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Lightning damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Lightning damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Lightning damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Lightning damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Lightning damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5383,19 +5383,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Thunder damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Thunder damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Thunder damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Thunder damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Thunder damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Thunder damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5404,19 +5404,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Acid damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Acid damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Acid damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Acid damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Acid damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Acid damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5425,19 +5425,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Poison damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Poison damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Poison damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Poison damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Poison damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Poison damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5446,19 +5446,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Radiant damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Radiant damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Radiant damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Radiant damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Radiant damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Radiant damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5467,19 +5467,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Necrotic damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Necrotic damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Necrotic damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5488,19 +5488,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Psychic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Psychic damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Psychic damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Psychic damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Psychic damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Psychic damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5509,19 +5509,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place; the socket of armor you wear is open from the start, the socket of a robe or clothes opens at level 5). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored (no more than 1 stone in each place). While it is set, each time you take damage of the stone's type (Fire, Cold, Lightning, Thunder, Acid, Poison, Radiant, Necrotic, Psychic, or Force), that damage is reduced by 3 (minimum 0). At a smith, three level 1 stones of the same type can be combined into 1 level 2 stone."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L3 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Force damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
+     "metin": "It fits any weapon with a level 1, level 2, or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 1d8 Force damage (2d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L3 or higher: Force damage you take is reduced by 3."
+     "metin": "It fits a shield or a Folding Buckler with a level 1, level 2, or level 3 element socket: Force damage you take is reduced by 3."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L3 or higher: once per turn, a spell attack that hits deals an extra 1d8 Force damage (2d8 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 1, level 2, or level 3 element socket: once per turn, a spell attack that hits deals an extra 1d8 Force damage (2d8 on a Critical Hit)."
     }
    }
   },
@@ -5530,19 +5530,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Fire damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Fire damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Fire damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Fire damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Fire damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Fire damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5551,19 +5551,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Cold damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Cold damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Cold damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Cold damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Cold damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Cold damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5572,19 +5572,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Lightning damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Lightning damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Lightning damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Lightning damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Lightning damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Lightning damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5593,19 +5593,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Thunder damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Thunder damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Thunder damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Thunder damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Thunder damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Thunder damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5614,19 +5614,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Acid damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Acid damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Acid damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Acid damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Acid damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Acid damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5635,19 +5635,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Poison damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Poison damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Poison damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Poison damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Poison damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Poison damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5656,19 +5656,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Radiant damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Radiant damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Radiant damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Radiant damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Radiant damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Radiant damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5677,19 +5677,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Necrotic damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Necrotic damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Necrotic damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5698,19 +5698,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Psychic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Psychic damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Psychic damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Psychic damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Psychic damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Psychic damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5719,19 +5719,19 @@
    "gucler": {
     "Temel etki": {
      "ad": "Base effect",
-     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 8 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
+     "metin": "Outside battle, it is set into your armor, your robe, or the clothes you wear when unarmored, once that has a tier 2 socket (from the start on Rare or better armor, at level 11 on the rest). While it is set, you have Resistance (half damage) to damage of the stone's type (one of 10 element/planar types)."
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L5 or higher. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Force damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
+     "metin": "It fits any weapon with a level 2 or level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d6 Force damage (4d6 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L5 or higher: you have Resistance to Force damage."
+     "metin": "It fits a shield or a Folding Buckler with a level 2 or level 3 element socket: you have Resistance to Force damage."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L5 or higher: once per turn, a spell attack that hits deals an extra 2d6 Force damage (4d6 on a Critical Hit)."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 2 or level 3 element socket: once per turn, a spell attack that hits deals an extra 2d6 Force damage (4d6 on a Critical Hit)."
     }
    }
   },
@@ -5748,19 +5748,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Fire damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Fire damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Fire. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Fire damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Fire damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Fire damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Fire damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Fire damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Fire damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5777,19 +5777,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Cold damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Cold damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Cold. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Cold damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Cold damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Cold damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Cold damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Cold damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Cold damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5806,19 +5806,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Lightning. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Lightning damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Lightning damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Lightning damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Lightning damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Lightning damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5835,19 +5835,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Thunder. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Thunder damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Thunder damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Thunder damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Thunder damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Thunder damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5864,19 +5864,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Acid damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Acid damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Acid. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Acid damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Acid damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Acid damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Acid damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Acid damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Acid damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5893,19 +5893,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Poison damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Poison damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Poison. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Poison damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Poison damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Poison damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Poison damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Poison damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Poison damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5922,19 +5922,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Radiant. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Radiant damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Radiant damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Radiant damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Radiant damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Radiant damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5951,19 +5951,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Necrotic. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Necrotic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Necrotic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Necrotic damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Necrotic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Necrotic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -5980,19 +5980,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Psychic. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Psychic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Psychic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Psychic damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Psychic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Psychic damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -6009,19 +6009,19 @@
     },
     "Silah yuvasında": {
      "ad": "In a weapon socket",
-     "metin": "It fits the element socket of a class weapon family at stage L7. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits any weapon with a level 3 element socket. In a weapon socket the protection it gives in armor doesn't apply; instead, every hit with that weapon only deals an extra 2d8 Force damage (4d8 on a Critical Hit). In a spell weapon (Staff, Eye Medallion, War Fan, Pact Blade, Flying Sword), the weapon's own damage also becomes Force. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Kalkan yuvasında": {
      "ad": "In a shield socket",
-     "metin": "It fits the element socket of the shield family or the Folding Buckler at stage L7: you have Immunity to Force damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It fits a shield or a Folding Buckler with a level 3 element socket: you have Immunity to Force damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
-    "Küçük asa yuvasında": {
-     "ad": "In a small wand socket",
-     "metin": "It fits the element socket of the small wand at stage L7: once per turn, a spell attack that hits deals an extra 2d8 Force damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+    "Değnek yuvasında": {
+     "ad": "In a wand socket",
+     "metin": "It fits a small wand, a wand, or a rod with a level 3 element socket: once per turn, a spell attack that hits deals an extra 2d8 Force damage (4d8 on a Critical Hit). The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     },
     "Zırh yuvasında": {
      "ad": "In an armor socket",
-     "metin": "From level 17, it also fits the element socket of the armor, robe, or clothes you wear: you have Immunity to Force damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
+     "metin": "It also fits armor, a robe, or clothes with a level 3 element socket (from the start on Legendary armor, from level 17 on the rest): you have Immunity to Force damage. The stone's Battle Art opens only in Hex's Paladin Armor and the Guardian Dragon Sigil; here the stone can be removed outside battle."
     }
    }
   },
@@ -6909,6 +6909,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Paladin can use it (for a multiclass character, the Paladin class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -6922,6 +6926,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Paladin can use it (for a multiclass character, the Paladin class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7020,6 +7028,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter can use it (for a multiclass character, the Fighter class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7033,6 +7045,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter can use it (for a multiclass character, the Fighter class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7131,6 +7147,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian can use it (for a multiclass character, the Barbarian class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7144,6 +7164,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian can use it (for a multiclass character, the Barbarian class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7242,6 +7266,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Cleric can use it (for a multiclass character, the Cleric class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7255,6 +7283,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Cleric can use it (for a multiclass character, the Cleric class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7357,6 +7389,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Wizard, Bard (College of the Orator), Cleric (Monastery of the Grave), Druid (Circle of the Land and Circle of Decay), Paladin (Oath of the Hizir), Ranger (Shepherd, Cuggul Warden), or Warlock (The Venerable, Paradox) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7374,6 +7410,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Wizard, Bard (College of the Orator), Cleric (Monastery of the Grave), Druid (Circle of the Land and Circle of Decay), Paladin (Oath of the Hizir), Ranger (Shepherd, Cuggul Warden), or Warlock (The Venerable, Paradox) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7496,6 +7536,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7513,6 +7557,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7635,6 +7683,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Bard can use it (for a multiclass character, the Bard class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7652,6 +7704,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Bard can use it (for a multiclass character, the Bard class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -7774,6 +7830,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger, Barbarian, or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7791,6 +7851,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger, Barbarian, or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7909,6 +7973,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk, Fighter, or Paladin can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -7922,6 +7990,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk, Fighter, or Paladin can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8020,6 +8092,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8033,6 +8109,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8135,6 +8215,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Druid can use it (for a multiclass character, the Druid class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8152,6 +8236,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Druid can use it (for a multiclass character, the Druid class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8274,6 +8362,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Warlock can use it (for a multiclass character, the Warlock class is enough), and the Pact of the Blade Invocation is also required (this Rapier is the pact weapon; proficiency and Charisma come from the pact). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -8291,6 +8383,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Warlock can use it (for a multiclass character, the Warlock class is enough), and the Pact of the Blade Invocation is also required (this Rapier is the pact weapon; proficiency and Charisma come from the pact). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -8807,6 +8903,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter, Paladin, Bard, or Cleric can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8820,6 +8920,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter, Paladin, Bard, or Cleric can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8922,6 +9026,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter or Monk can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -8939,6 +9047,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter or Monk can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9057,6 +9169,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply. This weapon belongs to the Silent Death alone; a wrist blade in another Rogue's old save keeps working, but a new one can't be chosen."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9070,6 +9186,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply. This weapon belongs to the Silent Death alone; a wrist blade in another Rogue's old save keeps working, but a new one can't be chosen."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9168,6 +9288,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9181,6 +9305,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9279,6 +9407,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue, Ranger, Bard, or Wizard (Keen Melody Doctrine) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9292,6 +9424,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue, Ranger, Bard, or Wizard (Keen Melody Doctrine) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9386,6 +9522,10 @@
     "Kalkan": {
      "ad": "Shield",
      "metin": "It gives the Shield's own +2 AC; it has no extra bonus."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces damage of its type by 3."
     }
    }
   },
@@ -9395,6 +9535,10 @@
     "Kalkan": {
      "ad": "Shield",
      "metin": "It gives +1 AC on top of the Shield's own +2 (+3 in total)."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces damage of its type by 3."
     }
    }
   },
@@ -9497,6 +9641,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian can use it (for a multiclass character, the Barbarian class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9510,6 +9658,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian can use it (for a multiclass character, the Barbarian class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9608,6 +9760,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9621,6 +9777,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9723,6 +9883,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter, Paladin, or Ranger can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9740,6 +9904,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Fighter, Paladin, or Ranger can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9858,6 +10026,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian or Cleric can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9871,6 +10043,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Barbarian or Cleric can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9973,6 +10149,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -9990,6 +10170,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue can use it (for a multiclass character, the Rogue class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10112,6 +10296,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger can use it (for a multiclass character, the Ranger class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10129,6 +10317,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger can use it (for a multiclass character, the Ranger class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10247,6 +10439,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk or Rogue (Tactician) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10260,6 +10456,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk or Rogue (Tactician) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10354,6 +10554,10 @@
     "Kol kalkanı": {
      "ad": "Arm shield",
      "metin": "It is worn on the arm and leaves both of your hands free: two-handed weapons, an off-hand weapon, and spellcasting gestures aren't hindered. It doesn't count as a Shield: it needs no Shield training, and your features that work without armor or without a Shield keep working. It can't be worn together with a Shield. This stage gives no AC."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces damage of its type by 3."
     }
    }
   },
@@ -10363,6 +10567,10 @@
     "Kol kalkanı": {
      "ad": "Arm shield",
      "metin": "It is worn on the arm and leaves both of your hands free: two-handed weapons, an off-hand weapon, and spellcasting gestures aren't hindered. It doesn't count as a Shield: it needs no Shield training, and your features that work without armor or without a Shield keep working. It can't be worn together with a Shield. This stage gives no AC."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). A level 1 stone reduces damage of its type by 3."
     }
    }
   },
@@ -10445,6 +10653,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Wizard (Keen Melody Doctrine) or Paladin (Oath of the Hizir) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -10462,6 +10674,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10479,6 +10695,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Wizard (Keen Melody Doctrine) or Paladin (Oath of the Hizir) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket. While a stone is set, the weapon's own damage also becomes the stone's type."
     }
    }
   },
@@ -10496,6 +10716,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Monk or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10723,6 +10947,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger (Diver) can use it (for a multiclass character, the Ranger (Diver) class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10740,6 +10968,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Ranger (Diver) can use it (for a multiclass character, the Ranger (Diver) class is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10862,6 +11094,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue, Bard, or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -10879,6 +11115,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only a Rogue, Bard, or Fighter can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with this weapon only: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work in a weapon socket."
     }
    }
   },
@@ -11001,6 +11241,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only classes that cast spells can use it: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock, or Wizard. It doesn't take an attunement slot."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). Once per turn, the stone adds damage of its own type to a spell attack that hits: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit."
     }
    }
   },
@@ -11018,6 +11262,10 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only classes that cast spells can use it: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock, or Wizard. It doesn't take an attunement slot."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). Once per turn, the stone adds damage of its own type to a spell attack that hits: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit."
     }
    }
   },

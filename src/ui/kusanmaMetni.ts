@@ -5,6 +5,7 @@ import { silahKarti, type SilahKarti } from '../rules/silahKarti';
 import { turAdi } from '../rules/turAdi';
 import { t } from '../i18n';
 import { armorSummary, hasarAdi } from './equipmentText';
+import { siradanYuva, yuvaMetni } from './yuvaMetni';
 
 const hasar = (zar: string, bonus: number, tur: string, menzilli: boolean): string => {
   const e = t().equip;
@@ -22,8 +23,9 @@ export function silahKartMetni(k: SilahKarti): string {
   const zar = k.turler.length > 1 ? `${k.turler.map((x) => `${k.zar} ${hasarAdi(x)}`).join(' + ')}${b}` : `${k.zar}${k.ikiEl ? ` (${k.ikiEl})` : ''}${b} ${hasarAdi(k.turler[0] as string)}`;
   return [zar, menzilMetni(k), k.yetenek ? e.saldiriYetenegi[k.yetenek] ?? k.yetenek.toUpperCase() : ''].filter(Boolean).join(' · ');
 }
-/** Büyülü eşyanın tür adı (`rules/turAdi.ts`) ve değeri; `taban` seçilmemişse yalnız bonus. */
-export function kusanmaDegeri(it: Item, taban: string | null): string {
+/** Büyülü eşyanın tür adı (`rules/turAdi.ts`), değeri ve taş yuvası; `taban` seçilmemişse yalnız bonus. */
+export const kusanmaDegeri = (it: Item, taban: string | null): string => [deger(it, taban), yuvaMetni(it)].filter(Boolean).join(' · ');
+function deger(it: Item, taban: string | null): string {
   const tur = kusanmaTuru(it), ad = turAdi(it, taban);
   if (tur === 'kalkan') return `AC +${kalkanAc(it)}`;
   if (tur === 'kol') return t().equip.kol(it.effects.acBonus ?? 0);
@@ -35,7 +37,8 @@ export function kusanmaDegeri(it: Item, taban: string | null): string {
 export function satirDegeri(x: KusanmaSatiri): string {
   if (x.tur === 'tas') return t().builder.wiz.stoneInBag;
   if (x.it) return kusanmaDegeri(x.it, x.taban);
-  if (x.tur === 'kalkan') return t().equip.shield;
+  if (x.tur === 'kalkan') return `${t().equip.shield} · ${siradanYuva()}`;
   const a = armor.find((y) => y.name === x.ad), w = weapons.find((y) => y.name === x.ad);
-  return a ? armorSummary(a) : w ? hasar(w.damage, 0, w.damageType, w.ranged) : '';
+  const d = a ? armorSummary(a) : w ? hasar(w.damage, 0, w.damageType, w.ranged) : '';
+  return d && `${d} · ${siradanYuva()}`;
 }
