@@ -56,7 +56,7 @@ import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
-import { attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
+import { atisOncesi218, attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
 import { delmeGecerli, firsatsizGecis } from './esya201';
 import { pierced } from './zones';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -110,6 +110,7 @@ import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { cevre166, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
+import { inWater } from './underwaterCore';
 import { fizikselTur, ikiFormEk, ikiFormOrt, kilitNedeni, pasifForm, saldiriOncesi214, zincirSecimi } from './ikiForm214';
 
 const profileOf = (c: Combatant) => damageProfile(c);
@@ -267,6 +268,13 @@ export function weaponAttackEvents(
     const s2 = applyEvents(state, gecis);
     const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
     return r.ok ? { ok: true, events: [...gecis, ...r.events] } : r;
+  }
+  // Görev KATALOG-GUC (218 verisi): yay ve arbalet atışında özel ok seçimi (hak ve takma saldırıdan önce).
+  const atis = redirected ? [] : atisOncesi218(state, actor, target, base, rng);
+  if (atis.length) {
+    const s2 = applyEvents(state, atis);
+    const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
+    return r.ok ? { ok: true, events: [...atis, ...r.events] } : r;
   }
   // Hedef alınınca tepki (Redirect Attack): saldırı yer değiştiren dosta gider (Görev R1).
   if (!redirected) {
@@ -449,6 +457,8 @@ export function weaponAttackEvents(
   // Görev BOSS-ESYA-KANCA (113): turda bir eklerin bu turki kullanımı (`traitTurns`).
   const onceTurns: Record<string, string> = {};
   for (const oh0 of result.hit && !option.spell && k19i ? itemHitsFor(actor, option, target, result.d20.kept === 20) : []) {
+    // KATALOG-GUC (218 verisi): derin suda sönen alev.
+    if (oh0.derinSudaYok && inWater(state, actor)) continue;
     if (oh0.turdaBir && actor.traitTurns?.[oh0.turdaBir] === turnKey(state)) continue;
     // Hükümdar Vuruşu: türü kaynaşmış taşlardan seç (öneri hedefe en çok hasar veren: zaaf, sonra dirençsiz).
     const oh = oh0.secim?.length ? { ...oh0, type: pickHitType(oh0.secim, tprof, actor, target, oh0.label, rng) } : oh0;
@@ -890,7 +900,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   const count = d0.count + upcastDiceCount(m, conc.slotLevel - spell.level);
   const expr = `${count}d${d0.sides}${actor.spellMod >= 0 ? '+' : ''}${actor.spellMod}`;
   const res = resolveAttack(
-    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor), ...hedefEkZarlari(state, actor, target)] },
+    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor, true), ...hedefEkZarlari(state, actor, target)] },
     rollTag(rng, { by: actor.id }),
   );
   const raw = res.damage?.total ?? 0;

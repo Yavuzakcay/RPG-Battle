@@ -39,7 +39,8 @@ export const TETIKLER = ['pasif', 'eylem', 'bonus', 'serbest', 'isabet', 'turBas
    */
   'hasarVerince', 'kurtulunca', 'iyilestirince', 'durumVerince', 'dashYapinca', 'ziplayinca', 'yakinVuruldum', 'iskalandim', 'iyilesince', 'saldirmadanTurSonu', 'kurtulamadi', 'buyuVerince', 'uzaktanIskalandim', 'bicimeGirince', 'flurryYapinca',
   /** METIN-DUZELT PR F (208): bir dosta Bardic Inspiration verdin ya da onu büyüyle iyileştirdin; yakından ya da uzaktan vuruldun. */ 'destekVerince', 'vuruldum',
-  /** METIN-DUZELT PR G (212): Dash yaptığın turda 5 ft yakınından geçtin ya da Shove/Grapple'ın tuttu (düşman başına turda bir; `hasar`). */ 'temas'] as const;
+  /** METIN-DUZELT PR G (212): Dash yaptığın turda 5 ft yakınından geçtin ya da Shove/Grapple'ın tuttu (düşman başına turda bir; `hasar`). */ 'temas',
+  /** KATALOG-GUC (218): yay ya da arbalet atışında, zardan önce sahibi seçer (`bicim`; özel ok); menzilli silah saldırın ıskaladı. */ 'atista', 'iska'] as const;
 /** YAKINDA-SIFIR (136): komut sonu olay tetikleri (`turSonu` dahil). `uzaktanIskalandim`: 5 ft dışından (menzilli silah ya da büyü) saldırı seni ıskaladı; `bicimeGirince`: Wild Shape/Polymorph biçimine girdin. */
 export const OLAY_TETIKLERI = ['hasarVerince', 'kurtulunca', 'iyilestirince', 'durumVerince', 'dashYapinca', 'ziplayinca', 'yakinVuruldum', 'iskalandim', 'iyilesince', 'saldirmadanTurSonu', 'kurtulamadi', 'buyuVerince', 'uzaktanIskalandim', 'bicimeGirince', 'flurryYapinca', 'destekVerince', 'vuruldum', 'turSonu'] as const;
 export type Tetik = typeof TETIKLER[number];
@@ -67,7 +68,7 @@ export const KOSULLAR = ['ofke', 'yarimCanAlti', 'zirhsiz', 'avantajli', 'dostBi
    * `bagliSilah` (paket silah bağıyla bağlı bir silahın var, `silahBagi`); `kendiSekilli` (Wild Shape/Polymorph biçimindesin).
    */
   'hedefKonsantrasyon', 'gizli', 'kendiLos', 'hedefLos', 'kendiParlak', 'hedefParlak', 'hedefSuda', 'kendiSuda', 'yuksekten', 'hedefUcan', 'hedefYasayan',
-  'kendiTurunda', 'tekSilah', 'kalkanli', 'hedefMetal', 'hedefYaniyor', 'hedefBuzda', 'hedefSekilli', 'binekte', 'kosu20', 'dashTurunda', 'ziplamaTurunda', 'kendiYerde', 'kritikDegil', 'bagliSilah', 'kendiSekilli',
+  'kendiTurunda', 'tekSilah', 'kalkanli', 'hedefMetal', 'hedefYaniyor', 'hedefBuzda', 'hedefSekilli', 'binekte', 'kosu20', 'dashTurunda', 'ziplamaTurunda', 'kendiYerde', 'kritikDegil', 'bagliSilah', /** 218: bu eşyanın silahı sana bağlı. */ 'bagliBuSilah', /** 218: Kozmik Alev Çatlağı açık değil. */ 'catlakYok', 'kendiSekilli',
   /** YAKINDA-SIFIR Tur 4 (136): geçici canın var; canın en yüksek canının çeyreğinin altında (0'dan büyük); olaydaki yaratık sen değilsin; hedefe sen meydan okudun (`meydanOkuma`). Önekli `kendiZemin:<harfler>` (altıgeninin zemin harfi). */
   'gecicCanli', 'canCeyrekAlti', 'hedefBaskasi', 'hedefMeydan',
   /** YAKINDA-SIFIR Tur 5 (136): çılgın değilsin (`zarEtkisi.cilginlik` etkisi sende yok). Önekli `hedefDirenc:<tür>/<tür>` (hedefin bu türlerden birine direnci var). */
@@ -75,9 +76,11 @@ export const KOSULLAR = ['ofke', 'yarimCanAlti', 'zirhsiz', 'avantajli', 'dostBi
   /** KUCUK-MOTOR 2 (199; `paket/p199.ts`): hedefi (tepkide saldıranı) sen lanetledin: `isaret` `kargis`, Hex ya da Bestow Curse. */
   'lanetledim',
   /** HEX-TAKIM (214; `ikiForm214.ts`): hedef senin zincirinin sarmalında. */
-  'sarmalimda'] as const;
+  'sarmalimda',
+  /** KATALOG-GUC (218; `paket/p136.ts`): Silence alanında değilsin; Rage ya da savaş duruşu açık. Önekli `veya:a|b`: sözcüklerden biri doğru. */
+  'sessizlikteDegil', 'savasDurusu'] as const;
 /** GECE-KATALOG-KALAN (110): önekli hedef koşulları; KANCA-122 (122): `kendiDurum:<A>/<B>` (kendinde durumlardan biri). */
-export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|kendiDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|hedefTur:[a-z]+(\/[a-z]+)*|hedefBoyut:[TSMLHG]|hedefAcEnAz:\d+|turEnCok:\d+|yanEl:[a-z-]+|kendiYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|hedefYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|kendiMod:(str|dex|con|int|wis|cha):-?\d+|hedefBoyutEnCok:[TSMLHG]|kendiZemin:[a-zA-Z.~#]+|hedefDirenc:[a-z]+(\/[a-z]+)*)$/;
+export const KOSUL_ONEKLERI = /^(hedefDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|kendiDurum:[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*|hedefTur:[a-z]+(\/[a-z]+)*|hedefBoyut:[TSMLHG]|hedefAcEnAz:\d+|turEnCok:\d+|yanEl:[a-z-]+|kendiYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|hedefYuzey:[a-zA-Z-]+(\/[a-zA-Z-]+)*|kendiMod:(str|dex|con|int|wis|cha):-?\d+|hedefBoyutEnCok:[TSMLHG]|kendiZemin:[a-zA-Z.~#]+|hedefDirenc:[a-z]+(\/[a-z]+)*|veya:[a-zA-Z0-9:/-]+(\|[a-zA-Z0-9:/-]+)+)$/;
 /** P6: `harita:<bölge>` koşulunun bölgeleri (`harita/_ortak/harita-bolgeleri.json`). */
 export const HARITA_TEMALARI: readonly string[] = ((bolgeler as { bolgeler?: Array<{ id: string }> }).bolgeler ?? []).map((b) => b.id);
 export const HEDEFLER = ['kendi', 'dost', 'dostVeyaKendi', 'dostlar', 'dusman', 'dusmanlar', 'bitisikDusmanlar', 'alan', 'vurulan',
@@ -160,8 +163,12 @@ const suretHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['save', 'zar', 'ha
 /** `olumdenDon.patlama`: kendinden çıkan `alanKurtulma` alanları (tur ve tetik yok). */
 const patlamaHata = (v: unknown) => !isObj0(v) || ilkelErrors([{ ...v, tur: 'alanKurtulma', tetik: 'eylem' }], 'patlama', { kaynaklar: new Set(), sinifKaynaklari: new Set(), yaratiklar: new Set() }).length > 0;
 /** YAKINDA-SIFIR (136): `alanKurtulma` ekleri. */
+/** KATALOG-GUC (218): kurtulmayı geçemeyenin altındaki yüzey; düğmenin beceri kontrolü. */
+const basarisizYuzeyHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['yuzey', 'sure', 'suda']) || !(SURFACE_KINDS as readonly string[]).includes(v.yuzey as string)
+  || (v.sure !== undefined && !tamSayi(v.sure, 1, 20)) || (v.suda !== undefined && typeof v.suda !== 'boolean');
+const kontrolHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['beceri', 'dc']) || typeof v.beceri !== 'string' || !tamSayi(v.dc, 1, 30);
 const surekliHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['zar', 'hasarTuru', 'sure', 'iyilesinceBiter', 'yanma']) || !formulOk(v.zar) || !dmgOk(v.hasarTuru)
-  || (v.sure !== undefined && !(Number.isInteger(v.sure) && (v.sure as number) >= 1 && (v.sure as number) <= 20));
+  || (v.sure !== undefined && /** 218: sönene dek */ v.sure !== 'kalici' && !(Number.isInteger(v.sure) && (v.sure as number) >= 1 && (v.sure as number) <= 20));
 const basarisizEtkiHata = (v: unknown) => !isObj0(v) || !onlyKeys(v, ['tepkiYok', 'konsDez', 'acBonusu', 'hizFt', 'sure', 'iyilesmeYok', 'konsKir']) || Object.keys(v).length === 0
   || (v.acBonusu !== undefined && !formulOk(v.acBonusu)) || (v.hizFt !== undefined && !formulOk(v.hizFt)) || (v.sure !== undefined && !sureOk(v.sure));
 /** METIN-DUZELT PR G (212): `tepki.sonra`, `hucum.yuzey`, `sicrayisSaldirisi.isabette`. */
@@ -194,6 +201,7 @@ const silahHata = (v: unknown): boolean => {
   if (typeof o.zar !== 'string' || !/^\d+d\d+$/.test(o.zar)) return true;
   if (o.menzil !== undefined && !(Array.isArray(o.menzil) && o.menzil.length === 2 && o.menzil.every((x) => typeof x === 'number' && x > 0))) return true;
   if (o.bonus !== undefined && !(Number.isInteger(o.bonus) && (o.bonus as number) >= 0 && (o.bonus as number) <= 5)) return true;
+  if (o.yetenekHasarYok !== undefined && typeof o.yetenekHasarYok !== 'boolean') return true;
   return o.yetenek !== undefined && o.yetenek !== 'str' && o.yetenek !== 'dex' && o.yetenek !== 'strInt';
 };
 
@@ -221,6 +229,10 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   s202: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 202+ savaşta (`"kapali": true` ilkeli 202+ savaştan çıkarır); 201 ve altında atılır (`paket/paket155.ts`).' },
   /** METIN-DUZELT PR H */
   s211: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 211+ savaşta (`"kapali": true` ilkeli 211+ savaştan çıkarır); 210 ve altında atılır (`paket/paket155.ts`).' },
+  /** KATALOG-GUC */
+  s218: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 218+ savaşta (`"kapali": true` ilkeli 218+ savaştan çıkarır); 217 ve altında atılır (`paket/paket155.ts`).' },
+  s219: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 219+ savaşta; 218 ve altında atılır (`paket/paket155.ts`).' },
+  catlakKapatir: B('218: ateş ve ışıltı hasarını birlikte taşıyan bir vuruş ya da büyü bu gücü o turun sonuna dek kapatır (Kozmik Alev Çatlağı; tepki, ölümden dönüş, konsantrasyon eki, görünmezlik).'),
   dugme: { tip: 'kimlik', not: '198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme).' },
   buyuSaldirisi: B('198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır.'),
   surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
@@ -236,18 +248,25 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   olayBuyu: { tip: 'metin', not: '136 `buyuVerince`: yalnız bu büyünün etkisi (ad, ör. Bless); Tur 5 `hasarVerince`: yalnız bu büyünün hasarı (Magic Missile).' },
   saldiriTuru: { tip: 'enum', degerler: ['silah', 'yakin', 'menzilli', 'buyu', 'hepsi'], not: '136 isabet tetikli ilkel (ek hasar dışı): yalnız bu saldırı türünün isabetinde.' },
   olayKaynagi: { tip: 'enum', degerler: ['hepsi', 'buyu', 'silah', 'cantrip', 'silahsiz', /** Tur 4 */ 'alan', /** 202 */ 'aura', /** 205 */ 'shove', 'shoveItme'], not: '205 `durumVerince`: shove = tutan Shove hamlen (itme ya da devirme), shoveItme = yalnız itmesi (ikisi de yalnız bunu yazan ilkelde sayılır). 202: aura (paketinin aurasının verdiği hasar; yalnız bunu yazan ilkelde sayılır). 136 olay tetikleri: büyü (büyü komutu), cantrip, silah (silah saldırısı), silahsız (Unarmed Strike), alan (büyü olmayan alan: nefes, sınıf/tür yeteneği alanı) ya da hepsi.' },
+  /** KATALOG-GUC (218) */
+  konsantrasyon: B('218 `hiz` / `zarEtkisi`: etki konsantrasyon ister (önceki konsantrasyon biter; bozulunca etki de biter).'),
+  secimli: B('218 otomatik tetik: aynı özelliğin `secimli` ilkellerinden yalnız biri çalışır; hangisi olduğunu sahibi seçer (adı `ad`).'),
+  kontrol: OBJ('218 düğme: önce beceri kontrolü atılır `{ "beceri": "performance", "dc": 15 }`; tutmazsa kaynak harcanır, güç açılmaz.', kontrolHata),
+  buyuBasina: B('218 `turdaBir` ile: hak bir büyünün bütün hedeflerine birden işler (alan büyüsünde her hedefe).'),
+  hasarsiz: B('218 `saldirmadanTurSonu`: turunda hiçbir düşmana hasar vermediysen (ıskalayan saldırı sayılmaz).'),
   ad: { tip: 'metin', not: 'Düğme/günlük adı (yoksa özelliğin TR adı).' },
   /** Görev TEMIZLIK-DND D (137). */
   saldiriYerine: B('137 eylem düğmesi: Attack eyleminin bir saldırısının yerine (kalan saldırılar sürer; eylem harcanmadıysa Attack eylemini başlatır; fırlatılan bomba).'),
 };
 
 /** 156 ve sonrasının sürüm katmanları (`paket/paket155.ts` `KATMANLAR` ile aynı liste). */
-const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211']);
+const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211', 's218', 's219']);
 
 export const ILKELLER: Record<string, IlkelSpec> = {
   ekHasar: {
     not: 'Saldırı isabetinde ek hasar zarı.', tetikler: ['isabet'],
     alanlar: {
+      /** KATALOG-GUC (218) */ tekZar: B('218: kritikte zar iki kat atılmaz (yalnız kritikte gelen ek zar).'), enCok: N('218: sabit ek hasarın üst sınırı.'), silahsizHaric: B('218: Unarmed Strike\'a eklenmez (yalnız silah saldırısı).'),
       zar: F('Ek hasar (`"1d8"`, `"2d6+$wis"`, seviye tablosu `{ "3": "1d6", "11": "2d6" }`); kritikte zarlar iki kat.', { zorunlu: true }),
       hasarTuru: { tip: 'hasarTuru', varsayilan: 'silah', not: 'Hasar türü; "silah" saldırının türü.' },
       saldiri: E(['silah', 'yakin', 'menzilli', 'buyu', 'hepsi', /** 136 Tur 4 */ 'firlatma'], 'Hangi saldırılar: silah (yakın+menzilli silah), yakin, menzilli, buyu (büyü saldırısı), hepsi; 136 firlatma: fırlatılan silah (Thrown) ya da Sling gibi atış silahı.'),
@@ -260,6 +279,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   direnc: {
     not: 'Hasar direnci, bağışıklığı ya da zaafı (koşula bağlı olabilir).', tetikler: ['pasif'],
     alanlar: {
+      /** KATALOG-GUC (218) */ tepkime: B('218 bagisiklik: yalnız yüzey tepkimesinin (suda yayılan yıldırım) hasarına ve durumlarına karşı.'),
       turler: { tip: 'hasarTurleri', not: 'Hasar türleri (`hasarKaynagi: buyu` yoksa gerekli).' },
       tip: E(['direnc', 'bagisiklik', 'zaaf', /** BOSS-ESYA-KANCA */ 'azalt', /** YAKINDA-SIFIR */ 'del'], 'Direnç (yarı), bağışıklık (sıfır), zaaf (iki kat); 113: azalt = türlerden gelen hasar direnç sonrası `miktar` azalır (en az 0); 136: del = sahibinin verdiği bu türlerdeki hasar hedefin direncini yok sayar (bağışıklık sürer).'),
       miktar: F('113 azalt: sabit azaltma (hasar başına); 136: eksi değer alınan hasara eklenir (eşya bedeli).'),
@@ -298,6 +318,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   tepki: {
     not: 'Tepkiyle çalışan koruma ya da karşılık.', tetikler: ['tepki'],
     alanlar: {
+      /** KATALOG-GUC (218) */ varisSec: B('218 `sonraIsinlanFt`: varış altıgenini sahibi seçer (öneri düşmanlardan en uzak yer).'),
       olay: E(['banaIsabet', 'dostaIsabet', 'hasarAldim', 'zarTesti', /** P7 */ 'dostaVuruldu',
         /** P9 */ 'firsatSaldirisi', 'dusmanBuyuAtiyor', 'isaretliVurdu', 'komsuHedefVuruldu', 'kurtulmaAttirildi',
         /** P10 */ 'hedefAlindi', 'dusmanYaklasti', 'buyuBasardi', /** BOSS-ESYA-KANCA (113) */ 'hasarAlinca'],
@@ -353,7 +374,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   iyilestirme: {
     not: 'İyileştirme (ve isteğe bağlı durum kaldırma).', tetikler: ['eylem', 'bonus', 'serbest', 'turBasi', 'oldurunce', 'isabet', ...OLAY_TETIKLERI],
     hedefler: ['dostVeyaKendi', 'kendi', 'dost', 'dostlar', 'olaydaki'],
-    alanlar: { yuvaBasina: B('193 düğmede: bir büyü yuvası harcanır, `miktar` zarı yuva seviyesiyle çarpılır (`1d8` → 3. seviye yuvada `3d8`).'), miktar: F('İyileşen can.', { zorunlu: true }), durumKaldir: { tip: 'durumlar', not: 'Varsa bu durumlar da kalkar.' }, menzilFt: MENZIL, yaricapFt: YARICAP,
+    alanlar: {
+      /** KATALOG-GUC (218) */ tavanYuzde: N('218: can, en yüksek canın bu yüzdesini aşacak kadar yenilenmez.'), sec: B('218 dostlar: hedefleri (en çok `enCok`) sen seçersin; öneri canı en az olanlar.'), haricTur: { tip: 'enumListe', degerler: YARATIK_TURLERI, not: '218: bu yaratık türlerine işlemez.' }, yuvaBasina: B('193 düğmede: bir büyü yuvası harcanır, `miktar` zarı yuva seviyesiyle çarpılır (`1d8` → 3. seviye yuvada `3d8`).'), miktar: F('İyileşen can.', { zorunlu: true }), durumKaldir: { tip: 'durumlar', not: 'Varsa bu durumlar da kalkar.' }, menzilFt: MENZIL, yaricapFt: YARICAP,
       /** YAKINDA-SIFIR Tur 4 (136) */ haricKendi: B('136 dostlar: sen hariç.'), yalnizYarali: B('136 dostlar: yalnız yaralı ve en az 1 canı olan.'),
       enCok: N('205 dostlar: en çok bu kadar hedef, sana en yakından başlayarak (`haricKendi` ile de sen bir sayılırsın).') },
     sistem: '`healed` / `condition_ended` olayları (en çok HP aşılmaz; ölüyü kaldırmaz).',
@@ -362,7 +384,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   hasar: {
     not: 'Doğrudan hasar (kurtulmalı ya da kurtulmasız).', tetikler: ['eylem', 'bonus', 'serbest', 'turBasi', 'oldurunce', /** 136 */ 'isabet', ...OLAY_TETIKLERI, /** 212 */ 'temas'],
     hedefler: ['dusman', 'dusmanlar', 'bitisikDusmanlar', 'alan', /** 136 */ 'vurulan', 'olaydaki', 'vurulanCevresi', 'kendi'],
-    alanlar: { zar: F('Hasar.', { zorunlu: true }), hasarTuru: { tip: 'hasarTuru', zorunlu: true, not: 'Hasar türü.' }, save: SAVE, menzilFt: MENZIL, yaricapFt: YARICAP,
+    alanlar: {
+      /** KATALOG-GUC (218) */ hedefSec: B('218: hedefi sahibi seçer (`menzilFt` içinde gördüğü düşmanlar; öneri olaydaki).'), zar: F('Hasar.', { zorunlu: true }), hasarTuru: { tip: 'hasarTuru', zorunlu: true, not: 'Hasar türü.' }, save: SAVE, menzilFt: MENZIL, yaricapFt: YARICAP,
       enCok: N('En çok hedef (dusmanlar/alan).'),
       /** YAKINDA-SIFIR (136): kurtulmayı geçemeyene (kurtulmasızda her hedefe) ekler. */
       basarisizDurum: { tip: 'durum', not: '136: kurtulmayı geçemeyene durum.' }, basarisizSure: { ...SURE, varsayilan: 1, not: '136: başarısızlık eklerinin süresi.' },
@@ -489,14 +512,16 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'kiskac', tetik: 'eylem', hedef: 'dusman', menzilFt: 15, save: { yetenek: 'str', dc: 15 }, digerYetenek: 'dex', zar: '2d6', tasZar: '3d6', yuzey: { fire: 'fire' }, kaynak: { id: 'golge-adimi', maliyet: 1 } },
   },
   buyuKaldir: {
-    not: '211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic\'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim).', tetikler: ['isabet'], hedefler: ['vurulan'],
-    alanlar: { enCokSeviye: N('Kaldırılabilen en yüksek büyü seviyesi (1 ve üstü; cantrip değil).', { zorunlu: true }) },
+    not: '211: vurulanın üstündeki bir büyü etkisini kontrol zarı atmadan kaldırır (Dispel Magic\'in baktığı etkiler; birden çoksa ya da yalnız senin tarafının etkisi varsa seçim). 218: düğmeyle, `menzilFt` içindeki bir yaratığın ya da (`alan`) altıgenin büyü etkisi.', tetikler: ['isabet', /** 218 */ 'eylem', 'bonus'], hedefler: ['vurulan'],
+    alanlar: { /** KATALOG-GUC (218) */ alan: B('218 düğme: seçilen altıgendeki büyü alanı ya da nesnedeki büyü ışığı.'), menzilFt: N('218 düğme: menzil (ft).', { varsayilan: 30 }),
+       enCokSeviye: N('Kaldırılabilen en yüksek büyü seviyesi (1 ve üstü; cantrip değil).', { zorunlu: true }) },
     sistem: '`paket/p211.ts` `buyuKaldirEvents` (`effect_ended`, `buff_removed`, `summon_vanished`, nedeni `dispelled`). Sürüm 211+.',
     ornek: { tur: 'buyuKaldir', enCokSeviye: 3, saldiriTuru: 'menzilli' },
   },
   zorlaHareket: {
     not: 'İtme/çekme/yana kaydırma (isabette ya da eylemle).', tetikler: ['isabet', 'eylem', 'bonus', ...OLAY_TETIKLERI], hedefler: ['vurulan', 'dusman', /** 136 */ 'olaydaki', 'vurulanCevresi', 'dusmanlar'],
-    alanlar: { yon: E(['it', 'cek', 'yana'], 'Yön (sahibine göre).'), mesafeFt: N('Uzaklık (ft).', { zorunlu: true }), save: SAVE,
+    alanlar: {
+      /** KATALOG-GUC (218) */ herkes: B('218 `vurulanCevresi`: bütün yaratıklar (dostlar ve sen dahil).'), yaricapFt: { tip: 'sayi', not: '218 `vurulanCevresi`: yarıçap (yoksa 5 ft).' }, merkezden: B('218 `vurulanCevresi`: vurulanın yerinden uzağa iter (vurulanın kendisi senden uzağa).'), yon: E(['it', 'cek', 'yana'], 'Yön (sahibine göre).'), mesafeFt: N('Uzaklık (ft).', { zorunlu: true }), save: SAVE,
       sonrasi: E(['yok', 'yereSer'], 'P7: itmeden sonra (kurtulmayı geçemediyse) Prone.'),
       boyutSiniri: E(['L', 'M', 'H', 'G'], 'Bu boyut ve küçükleri.'), menzilFt: MENZIL },
     sistem: 'K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri).',
@@ -529,6 +554,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     not: 'Zar ve savunma eklentileri: AC, kurtulma, avantaj/dezavantaj, bonus zar, inisiyatif.', tetikler: ['pasif', 'bonus', 'eylem', 'isabet', 'savasBasi', /** 136 */ 'oldurunce', /** Tur 5 */ 'serbest', 'hasarAlinca', ...OLAY_TETIKLERI],
     hedefler: ['kendi', 'dost', 'dostVeyaKendi', 'dostlar', 'dusman', 'vurulan', /** 136 */ 'olaydaki', 'vurulanCevresi', 'dusmanlar'],
     alanlar: {
+      /** KATALOG-GUC (218) */ yalnizBuyuSaldirisi: B('218: bonus zar saldırıda yalnız büyü saldırısı zarına.'), buyuyeBagli: B('218 `olayBuyu` ile: etki o büyünün konsantrasyonu bitince biter.'),
+      buyuOkulu: { tip: 'metin', not: '218: hedef, bu okuldan ilk büyüne karşı kurtarmalarını dezavantajlı atar (Necromancy…); büyü yapılınca etki biter.' },
+      /** KATALOG-GUC (218) */ basarisizYuzey: OBJ('218 `save` ile: kurtulmayı geçemeyenin altıgeninde yüzey (`hiz` ile aynı).', basarisizYuzeyHata), olumDez: B('218: ölüm kurtarma zarları da dezavantajlı.'),
       /** METIN-DUZELT PR H (211) */ buyuDc: { tip: 'sayi', not: '211: yaptığı büyülerin kurtarma DC\'sine eklenen (eksi: ceza).' }, buyuSaldiri: { tip: 'sayi', not: '211: büyü saldırı zarına eklenen (eksi: ceza).' },
       atesPatlar: OBJ('211: taşıyan ateş hasarı alınca çevresindeki herkese (kendisi dahil) DEX kurtarmalı ateş hasarı (geçene yarısı), işaret biter: `{ "zar": "2d6", "dc": 14, "yaricapFt": 5 }`.', atesPatlarHata),
       zayifNokta: OBJ('211 pasif: bu kadar yakınındaki düşmana senin ve dostlarının bu türden silah isabetleri direnci yok sayar, hedef başına turda bir ek zar: `{ "yaricapFt": 5, "zar": "1d6", "tur": "piercing" }`.', zayifNoktaHata),
@@ -577,8 +605,10 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'vahsiSekil', crBolen: 3, gecicCanKat: 2 },
   },
   bicim: {
-    not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: ['bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
-    alanlar: { id: { tip: 'kimlik', zorunlu: true, not: 'Biçim kimliği (`bicim:<id>` koşulu).' }, sure: SURE, suSolur: B('202: biçim süresince su altında soluk alır (`waterBreathing`).'), gecicCan: F('Girişte geçici can.'), acBonusu: F('AC eklentisi.'),
+    not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: [/** 218 */ 'atista', 'bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
+    alanlar: {
+      /** KATALOG-GUC (218) */ gurultuFt: { tip: 'sayi', not: '218: bu biçimdeyken isabet eden saldırı vurulanın yerinde bu yarıçapta (ft) gürültü yapar.' },
+      /** KATALOG-GUC (218) */ grup: { tip: 'kimlik', not: '218: aynı gruptaki biçimlerden yalnız sonuncusu sürer.' }, id: { tip: 'kimlik', zorunlu: true, not: 'Biçim kimliği (`bicim:<id>` koşulu).' }, sure: SURE, suSolur: B('202: biçim süresince su altında soluk alır (`waterBreathing`).'), gecicCan: F('Girişte geçici can.'), acBonusu: F('AC eklentisi.'),
       boyCarpani: { tip: 'sayi', not: '190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez.' },
       enCarpani: { tip: 'sayi', not: '190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1).' },
       /** BOYUT-ALT-SINIF */ boyut: E(['T', 'S', 'M', 'L', 'H'], '193: biçimin gerçek boyutu: asıl boydan büyükse kademe olarak eklenir (yer darsa sığdığı kadar), küçükse sabittir (başka büyüme işlemez).'),
@@ -597,8 +627,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'bicim', id: 'gece', tetik: 'bonus', sure: 10, gecicCan: '$lvl', acBonusu: 1, direncler: ['necrotic'], ekHasar: '1d6', hasarTuru: 'necrotic', kaynak: { id: 'gece-bicimi', maliyet: 1 } },
   },
   yuzeyOlustur: {
-    not: 'Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.', tetikler: ['eylem', 'bonus', /** P7: merkez öldürülen/vurulan ya da kendi altıgeni */ 'oldurunce', 'isabet', 'buyuYuvasi', 'turBasi', ...OLAY_TETIKLERI],
-    alanlar: { yuzey: { tip: 'enum', zorunlu: true, degerler: [...SURFACE_KINDS, ...BARRIER_KINDS.map((k) => `engel:${k}`), 'alan'], not: 'Yüzey türü (`data/yuzeyler.json`), `engel:<tür>` (`data/engeller.json`) ya da `alan` (yalnız zemin etkisi).' },
+    not: 'Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.', tetikler: [/** 218 */ 'iska', 'eylem', 'bonus', /** P7: merkez öldürülen/vurulan ya da kendi altıgeni */ 'oldurunce', 'isabet', 'buyuYuvasi', 'turBasi', ...OLAY_TETIKLERI],
+    alanlar: {
+      /** KATALOG-GUC (218) */ yuzeyDc: N('218: yüzeyin kurtulma DC değeri.'), yuzeyDurum: { tip: 'durum', not: '218: yüzeyin verdiği tek durum (yüzey verisindekilerin yerine; zamanı ve süresi yüzeyinki).' }, ortusuz: B('218: yüzey görüşü kesmez.'), yuzey: { tip: 'enum', zorunlu: true, degerler: [...SURFACE_KINDS, ...BARRIER_KINDS.map((k) => `engel:${k}`), 'alan'], not: 'Yüzey türü (`data/yuzeyler.json`), `engel:<tür>` (`data/engeller.json`) ya da `alan` (yalnız zemin etkisi).' },
       yaricapFt: N('Yarıçap (ft; 0 tek altıgen).', { varsayilan: 5 }), menzilFt: { ...MENZIL, varsayilan: 30 }, sure: { ...SURE, varsayilan: undefined, not: 'Süre (yoksa verideki).' },
       zaman: { tip: 'enumListe', degerler: ['turBasi', 'turSonu', 'girince'], not: 'Zemin etkisi ne zaman işler (yuzey "alan" ya da yüzeye ek).' },
       hasar: F('Zemin hasarı.'), hasarTuru: { tip: 'hasarTuru', not: 'Zemin hasarının türü.' }, save: SAVE, durum: { tip: 'durum', not: 'Başarısız kurtulmada durum.' },
@@ -670,7 +701,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   hiz: {
     not: 'Hız artışı (pasif ya da süreli); P10: dosta ya da düşmana (eksi değerle yavaşlatma).', tetikler: ['pasif', 'bonus', 'eylem', 'savasBasi', /** 136 */ 'isabet', 'oldurunce', ...OLAY_TETIKLERI],
     hedefler: ['kendi', 'dost', 'dusman', /** 136 */ 'vurulan', 'olaydaki', 'vurulanCevresi', /** Tur 4 */ 'dostlar'],
-    alanlar: { artiFt: F('Hıza eklenen (ft; eksi olabilir).', { zorunlu: true }), sure: SURE, menzilFt: MENZIL, save: SAVE, yaricapFt: YARICAP,
+    alanlar: {
+      /** KATALOG-GUC (218) */ basarisizYuzey: OBJ('218 `save` ile: kurtulmayı geçemeyenin altıgeninde yüzey: `{ "yuzey": "ice", "sure": 2, "suda": true }` (`suda`: yalnız sudaysa).', basarisizYuzeyHata), artiFt: F('Hıza eklenen (ft; eksi olabilir).', { zorunlu: true }), sure: SURE, menzilFt: MENZIL, save: SAVE, yaricapFt: YARICAP,
       firsatYok: B('136 (kendi): süre boyunca hareketin fırsat saldırısı tetiklemez (`noProvoke`).'),
       bedavaDisengage: B('199 (kendi): eylemsiz Disengage de verir (bu tur).'),
       carpan: { tip: 'sayi', not: '136 (kendi): hız çarpanı (Haste gibi 2; 137 verisi 0,5: yarıya iner, 0: durur).' }, ziplamaFt: N('136 (kendi, pasif): uzun ve yüksek atlamaya eklenen ft.'), ekEylem: B('136 (kendi): Haste ek eylemi (tek saldırı, Dash, Disengage, Hide).') },
@@ -686,7 +718,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   zarDegistir: {
     not: 'İsabette hasar zarlarını değiştirir: en yükseğe çek, düşükleri yeniden at, ikiye katla ya da büyüt. P11: `kapsam: iyilestirme` (tetik pasif) büyü iyileştirmesinin zarlarına.', tetikler: ['isabet', 'pasif'],
-    alanlar: { mod: E(['maks', 'yenidenAt', 'carpan', 'zarBuyut', /** P10 */ 'ikiAtSec'], 'maks: zarlar en yüksek; yenidenAt: `esik` ve altı bir kez yeniden; carpan: zarlar bir kez daha eklenir; zarBuyut: her zar bir boy büyük (d6→d8); P10 ikiAtSec: bütün hasar zarları bir kez daha atılır, büyük toplam seçilir.', { zorunlu: true, varsayilan: undefined }),
+    alanlar: {
+      /** KATALOG-GUC (218) */ yalnizTaban: B('218 yenidenAt: yalnız silahın temel hasar zarı (kritiğin ek zarı değil); yeni sonuç düşük olsa da geçerli.'), mod: E(['maks', 'yenidenAt', 'carpan', 'zarBuyut', /** P10 */ 'ikiAtSec'], 'maks: zarlar en yüksek; yenidenAt: `esik` ve altı bir kez yeniden; carpan: zarlar bir kez daha eklenir; zarBuyut: her zar bir boy büyük (d6→d8); P10 ikiAtSec: bütün hasar zarları bir kez daha atılır, büyük toplam seçilir.', { zorunlu: true, varsayilan: undefined }),
       esik: N('yenidenAt: bu değer ve altındaki zarlar (varsayılan 2).', { varsayilan: 2 }),
       saldiri: E(['silah', 'yakin', 'menzilli', 'buyu', 'hepsi'], 'Hangi saldırılar.'), hasarTurleri: { tip: 'hasarTurleri', not: 'Yalnız bu hasar türlerinde.' },
       /** P11 */ kapsam: E(['saldiri', 'iyilestirme'], 'P11: saldiri (isabet hasarı) ya da iyilestirme (büyü iyileştirmesi; tetik pasif, `healed.rolls`). Sürüm 42+.') },
@@ -695,7 +728,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   koruma: {
     not: 'Pasif koruma: kritik vuruş bağışıklığı, konsantrasyon kurtulmasında avantaj, durumlara karşı kurtulma avantajı.', tetikler: ['pasif', 'bonus', 'eylem'],
-    alanlar: { kritikBagisikligi: B('Kritik vuruş normal vuruş sayılır.'), konsantrasyonAvantaji: B('Konsantrasyon kurtulması avantajlı.'),
+    alanlar: {
+      /** KATALOG-GUC (218) */ itmeEnCokFt: N('218: `itmeDirenci` ve `itmeAzaltFt` yalnız bu mesafeye kadar olan itme ve çekmelere karşı.'), kritikBagisikligi: B('Kritik vuruş normal vuruş sayılır.'), konsantrasyonAvantaji: B('Konsantrasyon kurtulması avantajlı.'),
       durumAvantaji: { tip: 'durumlar', not: 'Bu durumlara karşı kurtulmalar avantajlı.' }, buyulereAvantaj: B('Büyülere karşı kurtulmalar avantajlı.'), sure: SURE,
       /** YZ-DUZELT (114) */ konsantrasyonBonusu: N('114: konsantrasyon kurtulmasına sabit ek (en büyüğü; ör. Kör Nokta Cübbesi +3).'),
       /** P11 */ itmeDirenci: B('P11: bir yaratığın zorla hareketine (itme/çekme/kaydırma) avantajlı STR kurtulması; başarıda kımıldamaz (`motion.ts` `forcedMove`); sürüm 42+.'),
@@ -711,7 +745,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   algi: {
     not: 'Algı: karanlık görüş, gerçek görüş (Truesight), görünmezi görme.', tetikler: ['pasif', 'bonus', 'eylem'],
-    alanlar: { karanlikGorusFt: N('Karanlık görüş (ft; büyüğü geçerli).'), karanlikEkFt: N('209: kendi karanlık görüşüne eklenen (ft; hiç yoksa menzil bu).'), gercekGorusFt: N('Gerçek görüş (ft; görünmez ve büyülü karanlık).'), gorunmezGor: B('Görünmezi görür.'), sure: SURE,
+    alanlar: {
+      /** KATALOG-GUC (218) */ buharGozuFt: N('218: bu mesafedeki buhar yüzeyi görüşünü kesmez.'), karanlikGorusFt: N('Karanlık görüş (ft; büyüğü geçerli).'), karanlikEkFt: N('209: kendi karanlık görüşüne eklenen (ft; hiç yoksa menzil bu).'), gercekGorusFt: N('Gerçek görüş (ft; görünmez ve büyülü karanlık).'), gorunmezGor: B('Görünmezi görür.'), sure: SURE,
       isikFt: N('136: taşıyan parlak ışık yayar (ft).'), losFt: N('136: parlak ışığın ötesinde ek loş ışık (ft).'),
       /** Tur 5 */ titresimFt: N('136 pasif: Tremorsense (ft; savaşçının duyusu `senses.tremorsense`: kazan/gizli yaratığı yerden sezer).') },
     sistem: 'Süren etki `darkvision` (`darkvisionOf`), `pkTruesight` (`sight.ts` `senseSees`), `seeInvisible`.',
@@ -735,7 +770,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   yuvaGeriKazan: {
     not: 'Bir büyü yuvası geri kazanılır (en çok `enCokSeviye`; büyücünün en yüksek uygun seviyesinde).', tetikler: ['bonus', 'eylem', 'oldurunce', 'turBasi', 'buyuYuvasi'],
-    alanlar: { enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }),
+    alanlar: {
+      /** KATALOG-GUC (218) */ pactDahil: B('218: çoklu sınıfta ayrı Pact Magic yuvası da (daha yüksek harcanmış yuva yoksa).'), enCokSeviye: N('Yuva seviyesi sınırı.', { varsayilan: 3 }),
       /** PAKET-DUZELT-155 */ okul: { tip: 'metin', not: '155 (`buyuYuvasi`): yalnız bu okulun (Divination…) slotlu büyüsünde.' },
       dusukSeviye: B('155 (`buyuYuvasi`): geri gelen yuva harcanandan en az bir seviye düşük (1. seviye slotla hiç yok); `enCokSeviye` yine sınır.') },
     sistem: '`slot_created` olayı (Flexible Casting yolu). Eşyada 208+ yalnız harcanmış yuva (en yüksek uygun seviye; yoksa güç kullanılmaz, hak harcanmaz); alt sınıfta ve 207 ve altında harcanmış mı bakılmaz: uygun en yüksek seviye. 155+ `buyuYuvasi` tetiğinde `okul` ve `dusukSeviye` harcanan slotun büyüsüne ve seviyesine bakar.',
@@ -898,8 +934,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'silahFirlat', normalFt: 20, uzunFt: 60 },
   },
   silahBagi: {
-    not: 'Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmüşse düğmeyle eline çağrılır (aynı savaş alanında, uzaklık yok).', tetikler: ['bonus', 'eylem', 'serbest'],
-    alanlar: { silah: { tip: 'metin', not: 'Yalnız bu silah kimliği (yoksa eldeki bütün silahlar).' } },
+    not: 'Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmüşse düğmeyle eline çağrılır (aynı savaş alanında, uzaklık yok).', tetikler: ['bonus', 'eylem', 'serbest', /** 218 */ 'pasif'],
+    alanlar: {
+      /** KATALOG-GUC (218) */ yalnizPakt: B('218: yalnız silah Pact of the Blade silahınsa bağlıdır.'), silah: { tip: 'metin', not: 'Yalnız bu silah kimliği (yoksa eldeki bütün silahlar).' } },
     sistem: 'Savaşçıda `bonded` (savaş kuruluşu); zorlamayla bırakma (`dropEvents` `forced`, ör. Command "Drop") bağlı silahı düşürmez. Düğme: yerdeki bağlı silah `item_picked` (`bond`, nesne etkileşimi harcamaz). Sürüm 41+ (Kuyruk S2 el modeli).',
     ornek: { tur: 'silahBagi', tetik: 'bonus' },
   },
@@ -908,6 +945,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     not: '113: alan kurtulması (koni, çizgi, yayılım, küre): hasar bir kez atılır, her hedef ayrı kurtulur; başarısızlıkta hasar(lar), durumlar, itme/çekme, yere serme; hedef verilen durumdaysa ayrı dal (ör. uyku); alan geride kurtulma zarı cezalı zemin bırakabilir.',
     tetikler: ['eylem', 'bonus'],
     alanlar: {
+      /** KATALOG-GUC (218) */ nisanaKadar: B('218 çizgi: seçilen altıgende biter (en çok `boyFt`; altıgen daha uzaktaysa olmaz).'),
       sekil: E(['koni', 'cizgi', 'yayilim', 'kure'], 'Alan: koni/çizgi senden (yön seçilen altıgen), yayılım senin çevren, küre `menzilFt` içindeki noktada.', { zorunlu: true }),
       boyFt: F('Koni/çizgi uzunluğu, yayılım/küre yarıçapı (ft); 199: seviye tablosu da (`{ "3": 20, "11": 30 }`).', { zorunlu: true }),
       elementler: { tip: 'hasarTurleri', not: '199: hasar türü bunlardan seçilir (sahibine sorulur; `elementSec` ile bu tur seçilmişse o). Seçim o turun silahsız ve Monk silahı vuruşlarına da geçer.' },
@@ -994,7 +1032,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   buyuGucu: {
     not: '136: büyü kurtarma DC\'si ve büyü saldırısı eklentisi (koşulsuz pasif).', tetikler: ['pasif'],
-    alanlar: { dcBonusu: N('Büyü kurtarma DC\'sine.'), saldiriBonusu: N('Büyü saldırı zarına.'), alanHasar: N('209: alan büyülerinin hasarına hedef başına eklenen.'),
+    alanlar: {
+      /** KATALOG-GUC (218) */ yalnizMenzilli: B('218: `saldiriBonusu` yalnız menzilli büyü saldırısına.'), dcBonusu: N('Büyü kurtarma DC\'sine.'), saldiriBonusu: N('Büyü saldırı zarına.'), alanHasar: N('209: alan büyülerinin hasarına hedef başına eklenen.'),
       durumDc: OBJ('211: hedef bu durumlardan birindeyken büyülerinin DC\'sine eklenen: `{ "durumlar": ["Frightened"], "ek": 1 }`.', durumDcHata), turDc: OBJ('211: bu türde hasar veren büyülerinin DC\'sine eklenen: `{ "tur": "cold", "ek": 1 }`.', turDcHata),
       /** Tur 4 */ yakinDezYok: B('136: yanında düşman varken menzilli büyü saldırısı dezavantajsız.') },
     sistem: 'Savaşçı kurulurken `spellSaveDc`/`spellAttack` (136+ savaş).',
@@ -1014,7 +1053,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   silahOzelligi: {
     not: '136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).', tetikler: ['pasif'],
-    alanlar: { yetenek: E(['strDex', 'strInt', 'buyu', 'sinif', 'str', 'dex', 'int', 'wis', 'cha'], 'Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı), sinif (aile eşyasının kilidini açan sınıfın büyü yeteneği; yalnız eşyada) ya da sabit.'),
+    alanlar: {
+      /** KATALOG-GUC (218) */ ustalikSec: { tip: 'enumListe', degerler: ['topple', 'push'], not: '218: karakter bu silahta ustalık seçtiyse, her isabette bunlardan biri seçilir (seçim istemi).' }, yetenek: E(['strDex', 'strInt', 'buyu', 'sinif', 'str', 'dex', 'int', 'wis', 'cha'], 'Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı), sinif (aile eşyasının kilidini açan sınıfın büyü yeteneği; yalnız eşyada) ya da sabit.'),
       hasarTuru: { tip: 'hasarTuru', not: 'Silahın hasar türü.' }, agirYok: B('Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar).'), erisimFt: N('Yakın dövüş erişimi (ft).'),
       zar: OBJ('YAKINDA-SIFIR kilit turu: hasar zarı ("1d8"; değiştirici aynı kalır).', zarHata), zarIkiEl: OBJ('İki elle tutulan seçenekte hasar zarı (Versatile ya da `ikiEl`).', zarHata),
       ustalik: E(['cleave', 'graze', 'nick', 'push', 'sap', 'slow', 'topple', 'vex'], 'Silahın ustalığı (karakter bu silahta ustalık seçtiyse onun yerine).'),
@@ -1053,7 +1093,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   sonrakiIsabet: {
     not: '136: sonraki isabetli saldırına ek hasar (bir kez); istenirse o turdaki saldırılara avantaj ya da bonus.', tetikler: ['bonus', 'eylem', 'isabet', 'oldurunce', /** Tur 4 */ 'turBasi', ...OLAY_TETIKLERI],
-    alanlar: { zar: F('Ek hasar.'), hasarTuru: { tip: 'hasarTuru', varsayilan: 'silah', not: 'Tür ("silah": saldırının türü).' }, olayTuru: B('Tür olaydaki hasarın türü.'),
+    alanlar: {
+      /** KATALOG-GUC (218) */ enCok: N('218: sabit ek hasarın üst sınırı.'), zar: F('Ek hasar.'), hasarTuru: { tip: 'hasarTuru', varsayilan: 'silah', not: 'Tür ("silah": saldırının türü).' }, olayTuru: B('Tür olaydaki hasarın türü.'),
       saldiri: E(['silah', 'yakin', 'menzilli', 'buyu', 'hepsi'], 'Hangi saldırı.'), avantaj: B('Süre boyunca saldırıların avantajlı.'), bonus: F('Süre boyunca saldırı zarına.'),
       hedefe: B('Yalnız olaydaki yaratığa.'), herkes: B('209 (`hedefe` ile): bu yaratığa yapılan ilk saldırı, kim yaparsa yapsın, avantajlı; sonra biter.'), sure: { ...SURE, varsayilan: 'hedefTurSonu' } },
     sistem: 'Sahibinde süren etki `p136Next` (isabet kancası harcar), `attackAdv`/`attackBonus136`.',
@@ -1291,7 +1332,7 @@ export function ilkelErrors(list: unknown, path: string, ctx: { kaynaklar: Set<s
     if (raw.tur === 'koruma' && !raw.kritikBagisikligi && !raw.konsantrasyonAvantaji && !raw.durumAvantaji && !raw.buyulereAvantaj && !raw.itmeDirenci && raw.konsantrasyonBonusu === undefined && !raw.agYurur && !raw.bitkiYurur
       && !raw.durumBagisikligi && !raw.itmeBagisikligi && raw.itmeAzaltFt === undefined && !raw.kolayZemin && !raw.suUstu && raw.carpmaEk === undefined
       && !raw.zeminYok && !raw.yanmaz && !raw.canTavani && !raw.acInmez && !raw.sesItmez && !raw.isinlanmaz && !raw.uzunAtlamaz) out.push({ path: `${p}.kritikBagisikligi`, kod: 'ilkelEksik', alan: 'kritikBagisikligi' });
-    if (raw.tur === 'algi' && raw.karanlikGorusFt === undefined && raw.karanlikEkFt === undefined && raw.gercekGorusFt === undefined && !raw.gorunmezGor && raw.isikFt === undefined && raw.losFt === undefined && raw.titresimFt === undefined) out.push({ path: `${p}.karanlikGorusFt`, kod: 'ilkelEksik', alan: 'karanlikGorusFt' });
+    if (raw.tur === 'algi' && raw.karanlikGorusFt === undefined && raw.karanlikEkFt === undefined && raw.gercekGorusFt === undefined && !raw.gorunmezGor && raw.isikFt === undefined && raw.losFt === undefined && raw.titresimFt === undefined && raw.buharGozuFt === undefined) out.push({ path: `${p}.karanlikGorusFt`, kod: 'ilkelEksik', alan: 'karanlikGorusFt' });
     // 136: düğmeli ekSaldiri kendi saldırı seçeneğiyle (`silah`) aynı hedefe `saldiriSayisi` kez saldırabilir.
     if (raw.tur === 'ekSaldiri' && (raw.tetik === 'pasif') !== (raw.saldiriSayisi !== undefined || raw.avantajTakasi === true)
       && !(raw.tetik !== 'pasif' && raw.silah !== undefined && raw.avantajTakasi !== true)) bad(raw.tetik === 'pasif' ? 'saldiriSayisi' : 'tetik');

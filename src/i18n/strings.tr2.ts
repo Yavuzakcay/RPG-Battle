@@ -219,6 +219,7 @@ export const TR_EXTRA = {
       inspire: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. İlham zarını kullan?`,
       boon: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. Kullanılsın mı?`,
       giant: (label: string): string => `İsabet: ${label} kullanılsın mı?`,
+      ammo: (target: string, label: string): string => `${label} atışı, hedef ${target}: özel ok kullanılsın mı?`,
       power: (label: string, item: string, left: number, cost: number): string => `${item}: ${label} kullanılsın mı? (${cost} yük; kalan ${left})`,
       dive: (src: string): string => `${src} suya dalmak üzere: tepkini harcayıp Athletics kontrolüyle yakalamayı dene?`,
     } as Record<string, (...a: never[]) => string>,
@@ -234,6 +235,8 @@ export const TR_EXTRA = {
     readyLine: (src: string, trig: string): string => `${src}: ${trig}.`,
     suggested: 'önerilen',
     no: 'Kullanma',
+    /** Görev KATALOG-GUC: özel ok istemi; bu atış ve turun kalanı düz ok. */
+    ammoMute: 'Bu tur sorma',
     policy: {
       player: (v: string): string => `Oyuncu tepkileri: ${v}`, enemy: (v: string): string => `Düşman tepkileri: ${v}`,
       ask: 'Sor', always: 'Her zaman', never: 'Asla', ai: 'Yapay zekâ',
@@ -1629,6 +1632,7 @@ export const TR_EXTRA = {
     bonusDice: (list: string) => `ek zar: ${list}`,
     savage: (a: number, b: number, kept: number) => `Savage Attacker: hasar iki kez atıldı (${a} / ${b}), ${kept} kullanıldı`,
     tempAbsorbed: (n: number, left: number) => `geçici HP ${n} hasarı karşıladı (kalan ${left})`,
+    cosmicCrack: 'Kozmik Alev Çatlağı: işaretli eşya güçleri bu turun sonuna dek kapalı',
     gemShield: (n: number, left: number) => `kuvvet kalkanı ${n} hasarı emdi (kalan ${left})`,
     shellCut: (label: string, amount: number) => `${label}: eşiğin altında, hasar −${amount}`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, hasar −${amount}`,

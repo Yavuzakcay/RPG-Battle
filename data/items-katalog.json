@@ -466,9 +466,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 2d6 kesici hasarı ve 1d4 ateş hasarı; STR değiştiricisi kullanılır.",
-      "durum": "kismi",
-      "not": "ek 1d4 ateş derin suda da işler (sönme yok)",
-      "oyuncuNotu": "Oyunda 1d4 ateş derin suda da işler."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): derin suyun içindeyken 1d4 ateş işlemez (`onHit.derinSudaYok`)."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -477,8 +476,16 @@
       "not": "10 ft parlak + 10 ft loş ışık; ek ateş hasarı 136'dan beri yağ, gres ve ağı tutuşturur, suda buhar çıkarır."
      }
     ],
-    "riskler": "Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
+    "riskler": "Kullanıcı derin su altıgenindeyken alev söner ve ek 1d4 ateş hasarı devre dışı kalır. Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez; STR 13 altında saldırı dezavantajı oluşur."
+   },
+   "s218": {
+    "onHit": {
+     "dice": "1d4",
+     "type": "fire",
+     "label": "Korköz Büyük Kılıcı",
+     "derinSudaYok": true
+    }
    }
   },
   {
@@ -1174,9 +1181,8 @@
      {
       "ad": "Silahın ek etkisi",
       "metin": "Silahın temel hasar zarında 1 veya 2 gelirse zarı bir kez yeniden atabilirsin (yeni sonuç geçerlidir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): yeniden atma silahın bütün hasar zarlarında (temel zar ayrımı yok).",
-      "oyuncuNotu": "Oyunda silahın bütün hasar zarları yeniden atılabilir, yalnız temel zarı değil."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız temel hasar zarı bir kez yeniden atılır (`yalnizTaban`)."
      },
      {
       "ad": "Gölge Avcısı",
@@ -1202,7 +1208,10 @@
          "tur": "zarDegistir",
          "mod": "yenidenAt",
          "esik": 2,
-         "saldiri": "silah"
+         "saldiri": "silah",
+         "s218": {
+          "yalnizTaban": true
+         }
         }
        ]
       },
@@ -1527,8 +1536,7 @@
       "ad": "Acı Yeri",
       "metin": "Bu silahla yaptığın kritik vuruşlara ek 1d8 delici hasarı eklenir.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ⚠ ek zar kritik kuralıyla iki kat atılır (SRD: kritikte bütün hasar zarları).",
-      "oyuncuNotu": "Oyunda bu ek zar da kritikte iki kat atılır."
+      "not": "KATALOG-GUC (kural sürümü 218): ek zar kritikte iki kat atılmaz (`tekZar`)."
      },
      {
       "ad": "Donduran Mühür",
@@ -1549,7 +1557,10 @@
        "saldiri": "silah",
        "kosul": [
         "kritik"
-       ]
+       ],
+       "s218": {
+        "tekZar": true
+       }
       }
      ]
     }
@@ -3121,7 +3132,10 @@
          "yuzey": "water",
          "sure": 2,
          "yaricapFt": 0,
-         "surumMin": 201
+         "surumMin": 201,
+         "s219": {
+          "menzilFt": 600
+         }
         }
        ]
       }
@@ -3265,12 +3279,11 @@
      {
       "ad": "Element Uyumu (1 yük, kısa dinlenme)",
       "metin": "Bonus eylemle beş elementten birini seçersin (asit, ateş, soğuk, yıldırım veya gürültü); uzun dinlenmeye ya da yeni seçime kadar o elemente direnç, o elementteki hasar büyülerine turda bir +1d6 ek hasar ve bir kez ücretsiz 3. seviye element büyüsü (Fireball, Lightning Bolt veya Sleet Storm; kendi büyü DC'nle) kazanırsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). METIN-DUZELT PR D (kural sürümü 205): ek 1d6 seçilen elementte hasar veren her büyünle (kurtarmalı büyü dahil).",
-      "oyuncuNotu": "Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): bedava 3. seviye büyü yalnız element seçince, seçim başına bir (`Item.s218.buyuKaynagi`, depo kaynağı)."
      }
     ],
-    "riskler": "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.",
+    "riskler": "Element Uyumu seçildiğinde önceki elementin direnci ve harcanmamış ücretsiz büyü hakkı kaybolur.",
     "kimlerKullanamaz": "Büyü yapma özelliği (Spellcasting veya Pact Magic) taşımayan karakterler bu asayla uyum yapamaz."
    },
    "spells": [
@@ -3324,6 +3337,13 @@
          "yenilenme": "kisa"
         },
         {
+         "tur": "kaynak",
+         "id": "element-buyusu",
+         "sayi": 1,
+         "yenilenme": "depo",
+         "surumMin": 218
+        },
+        {
          "tur": "bicim",
          "tetik": "bonus",
          "id": "konf-acid",
@@ -3334,6 +3354,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3362,6 +3385,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3380,6 +3413,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3408,6 +3444,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3426,6 +3472,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3454,6 +3503,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3472,6 +3531,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3500,6 +3562,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3518,6 +3590,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3546,11 +3621,26 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       }
      ]
     }
+   },
+   "s218": {
+    "buyuKaynagi": "element-buyusu",
+    "charges": null,
+    "recharge": null
    }
   },
   {
@@ -3606,9 +3696,8 @@
      {
       "ad": "Çürütme (2 yük, uzun dinlenme 1d2)",
       "metin": "1 yük harcayarak o tur yapacağın bir Necromancy büyüsüne karşı tek hedefin kurtarma zarını dezavantajlı kılabilir ya da 2 yükle 4. seviye Blight (30 ft, DC 15 CON, 8d8 nekrotik hasarı) yapabilirsin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): çürütme hedefin kurtarmalarına dezavantaj (o turun büyüsüyle sınırlı değil); Blight eşyanın yüklü büyüsü.",
-      "oyuncuNotu": "Oyunda hedef o tur bütün kurtarma zarlarını dezavantajlı atar, yalnız senin büyüne karşı değil."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): dezavantaj yalnız senin o tur yaptığın ilk Necromancy büyüsüne karşı (`zarEtkisi.buyuOkulu`)."
      }
     ],
     "riskler": "Blight büyüsü Undead ve Construct yaratıklara işlemez; Solgun Emme turda en fazla bir kez tetiklenir.",
@@ -3660,7 +3749,21 @@
          "kaynak": {
           "id": "item:ashen-bone-staff",
           "maliyet": 1
-         }
+         },
+         "surumMax": 217
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "bonus",
+         "hedef": "dusman",
+         "menzilFt": 60,
+         "buyuOkulu": "Necromancy",
+         "sure": 1,
+         "kaynak": {
+          "id": "item:ashen-bone-staff",
+          "maliyet": 1
+         },
+         "surumMin": 218
         }
        ]
       }
@@ -3922,12 +4025,11 @@
      {
       "ad": "Su ve Arındırma (3 yük, uzun dinlenme 1d3)",
       "metin": "Eylemle 1 yük harcayarak 30 ft içinde 10 ft yarıçapında 3 tur süren su yüzeyi oluşturur ve alandaki alevleri söndürürsün (buhar tepkimesi oluşur); ya da 2 yük harcayarak 30 ft içindeki bir yaratık veya altıgen üzerindeki 1–2. seviye büyü etkisini otomatik kaldıran Dispel Magic yaparsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Dispel Magic eşyanın yüklü büyüsü (2 yük; 3. seviye, otomatik kaldırma eşiği kontrol zarıyla).",
-      "oyuncuNotu": "Oyunda Dispel Magic 3. seviyede yapılır; daha yüksek büyüler için kontrol zarı atarsın."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): 2 yük: yaratığın ya da altıgenin 1–2. seviye büyü etkisi zarsız kalkar, 3 ve üstüne işlemez (`buyuKaldir` düğmesi)."
      }
     ],
-    "riskler": "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
+    "riskler": "3. seviye ve üstü büyü etkilerini bozmaz; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan yakın dövüş saldırı zarına yetkinlik bonusunu ekleyemez; yük yeteneklerini herkes kullanabilir."
    },
    "spells": [
@@ -3959,9 +4061,47 @@
          }
         }
        ]
+      },
+      {
+       "id": "o1-2",
+       "ad": "Arındırma: yaratık (2 yük)",
+       "ilkeller": [
+        {
+         "tur": "buyuKaldir",
+         "tetik": "eylem",
+         "enCokSeviye": 2,
+         "menzilFt": 30,
+         "kaynak": {
+          "id": "item:purging-wand-staff",
+          "maliyet": 2
+         },
+         "surumMin": 218
+        }
+       ]
+      },
+      {
+       "id": "o1-3",
+       "ad": "Arındırma: altıgen (2 yük)",
+       "ilkeller": [
+        {
+         "tur": "buyuKaldir",
+         "tetik": "eylem",
+         "alan": true,
+         "enCokSeviye": 2,
+         "menzilFt": 30,
+         "kaynak": {
+          "id": "item:purging-wand-staff",
+          "maliyet": 2
+         },
+         "surumMin": 218
+        }
+       ]
       }
      ]
     }
+   },
+   "s218": {
+    "spells": []
    }
   },
   {
@@ -4017,12 +4157,11 @@
      {
       "ad": "Gök İvmesi (1 yük, uzun dinlenme)",
       "metin": "Bonus eylemle 3 tur Haste etkisi kazanırsın (bitişte uyuşukluk oluşmaz, konsantrasyon gerekir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Haste konsantrasyonsuz; bitişte uyuşukluk yok.",
-      "oyuncuNotu": "Oyunda konsantrasyon gerekmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): konsantrasyon ister (`konsantrasyon`)."
      }
     ],
-    "riskler": "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır.",
+    "riskler": "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır. Gök İvmesi konsantrasyon kırılırsa erken biter.",
     "kimlerKullanamaz": "Uyum yapmayan karakter ışık işareti ve Gök İvmesi güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -4090,6 +4229,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "konsantrasyon": true
          }
         },
         {
@@ -4103,7 +4245,10 @@
          "kurtulmalar": [
           "dex"
          ],
-         "sure": 3
+         "sure": 3,
+         "s218": {
+          "konsantrasyon": true
+         }
         }
        ]
       }
@@ -4334,8 +4479,7 @@
       "ad": "Ağır Çekiş",
       "metin": "STR skorun 14 veya üstündeyse isabetli atışların hasarına STR değiştiricini de eklersin (en fazla +5).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı.",
-      "oyuncuNotu": "Oyunda bonus +5'te durmaz."
+      "not": "KATALOG-GUC (kural sürümü 218): `enCok: 5`."
      },
      {
       "ad": "Sarsan Ok",
@@ -4359,7 +4503,10 @@
          "zar": "$str",
          "kosul": [
           "kendiMod:str:2"
-         ]
+         ],
+         "s218": {
+          "enCok": 5
+         }
         }
        ]
       },
@@ -4773,9 +4920,8 @@
      {
       "ad": "Buhar Gözü",
       "metin": "10 ft içindeki buhar yüzeylerinden kaynaklanan görüş cezasından etkilenmezsin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): buhar örtüsünü 10 ft içinde gerçek görüşle deler (her türlü görüş engeli).",
-      "oyuncuNotu": "Oyunda 10 ft Truesight verir: yalnız buhara değil, karanlığa ve görünmezliğe karşı da işler."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız buhar görüşü kesmez (`algi.buharGozuFt`)."
      },
      {
       "ad": "Kaynayan Kesim (2 yük, UD 1d2)",
@@ -4812,7 +4958,13 @@
        "ilkeller": [
         {
          "tur": "algi",
-         "gercekGorusFt": 10
+         "gercekGorusFt": 10,
+         "surumMax": 217
+        },
+        {
+         "tur": "algi",
+         "buharGozuFt": 10,
+         "surumMin": 218
         }
        ]
       },
@@ -4892,9 +5044,8 @@
      {
       "ad": "Batak Dumanı (2 yük, UD 1d2)",
       "metin": "İsabet anında turda bir kez 1 yük harcayarak hedefin 5 ft çevresinde 2 tur süren zehir bulutu yüzeyi oluşturursun (DC 14 CON kurtarma zarını geçemeyen Poisoned olur).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): zehir bulutunun kurtarma DC'si ve hasarı yüzey verisinden.",
-      "oyuncuNotu": "Oyunda bulut DC 13'tür ve turuna içinde başlayana işler: tutmazsa o tur Poisoned ve Incapacitated olur. Görüşü de keser."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DC 14, yalnız Poisoned, örtüsüz."
      }
     ],
     "riskler": "Zehir bağışıklığı olan Undead ve Construct hedeflerde ek hasar ve bulut etkisizdir; ev kuralı açıkken ateşle bulut patlayabilir.",
@@ -4937,7 +5088,12 @@
           "id": "y",
           "maliyet": 1
          },
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "yuzeyDc": 14,
+          "yuzeyDurum": "Poisoned",
+          "ortusuz": true
+         }
         }
        ]
       }
@@ -5228,9 +5384,8 @@
      {
       "ad": "Metal Çekimi",
       "metin": "Metal zırh giyen veya su altıgeninde duran hedeflere yapılan saldırı zarlarına +1 bonus alırsın. İsabet hâlinde su altıgeninde yıldırım tepkimesi tetiklenir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): metal zırhlı ve suda iken iki ek birikir (+2).",
-      "oyuncuNotu": "Oyunda hedef hem metal zırhlı hem suyun içindeyse bonus +2 olur."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): iki koşul tek +1 (`veya:`)."
      }
     ],
     "riskler": "Silah fırlatıldığında ele kendiliğinden dönmez; 20 ft ötesi atışlar dezavantajlıdır.",
@@ -5249,7 +5404,12 @@
          "miktar": 1,
          "kosul": [
           "hedefMetal"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "veya:hedefMetal|hedefSuda"
+          ]
+         }
         },
         {
          "tur": "saldiriEtkisi",
@@ -5257,7 +5417,10 @@
          "miktar": 1,
          "kosul": [
           "hedefSuda"
-         ]
+         ],
+         "s218": {
+          "kapali": true
+         }
         }
        ]
       }
@@ -7122,9 +7285,8 @@
      {
       "ad": "Pusu Alevi",
       "metin": "Gizli (Hidden) veya Invisible iken isabet eden atışlar hedefe DC 15 DEX kurtarma zarı attırır; geçemezse 1d6 ateş hasarı alır ve Burning durumuna girer.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Invisible (gizlenmeden) ayrımı yok; gizliyken.",
-      "oyuncuNotu": "Oyunda yanma 3 tur sürer."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yanma söndürülene dek sürer."
      },
      {
       "ad": "Alev Salvosu (2 yük, UD 1d2)",
@@ -7160,7 +7322,15 @@
          },
          "kosul": [
           "gizli"
-         ]
+         ],
+         "s218": {
+          "basarisizSurekli": {
+           "zar": "1d6",
+           "hasarTuru": "fire",
+           "sure": "kalici",
+           "yanma": true
+          }
+         }
         }
        ]
       }
@@ -7709,8 +7879,7 @@
       "ad": "Silahın ek etkisi",
       "metin": "Ateş hasarına direnç, menzilli büyü saldırı zarlarına +1 bonus ve sınırsız Fire Bolt cantrip'i kazanırsın.",
       "durum": "calisir",
-      "not": "ateş direnci çalışır; yalnız menzilli büyü saldırısına +1 ve sınırsız Fire Bolt yok METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda +1, yakın büyü saldırılarına da işler."
+      "not": "KATALOG-GUC (kural sürümü 218): +1 yalnız menzilli büyü saldırısında (`yalnizMenzilli`)."
      },
      {
       "ad": "Alev Küresi (1 yük, UD)",
@@ -7732,7 +7901,10 @@
         {
          "tur": "buyuGucu",
          "saldiriBonusu": 1,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "yalnizMenzilli": true
+         }
         },
         {
          "tur": "buyuVer",
@@ -8087,12 +8259,11 @@
      {
       "ad": "Uyumlu Tını (1 yük, KD)",
       "metin": "Bonus eylemle DC 15 Performance kontrolü atarsın; başarılı olursan 5 tur boyunca bu meçle yaptığın yakın dövüş saldırı hasarlarına CHA değiştiricini (en az +1) eklersin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Performance kontrolü atılmaz; tını kendiliğinden tutar (CHA en az 0). METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda Performance kontrolü atılmaz, güç hep tutar."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DC 15 Performance kontrolü (`kontrol`); Silence alanında açılmaz."
      }
     ],
-    "riskler": "Uyumlu Tını kısa dinlenmede bir kez açılır ve 5 tur sürer.",
+    "riskler": "Performance kontrolü başarısız olursa kısa dinlenme yükü harcanır ve bonus açılmaz; Silence alanı içinde Uyumlu Tını başlatılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Uyumlu Tını gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8127,6 +8298,15 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "kontrol": {
+           "beceri": "performance",
+           "dc": 15
+          },
+          "kosul": [
+           "sessizlikteDegil"
+          ]
          }
         },
         {
@@ -8197,9 +8377,8 @@
      {
       "ad": "Güçlü Kutsama",
       "metin": "Senin yaptığın Bless büyüsünün etkisindeki dostlar, normal +1d4 saldırı ve kurtarma bonusuna ek olarak büyü saldırı zarlarına +1d4 daha ekler.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d4 bütün saldırı zarlarına (yalnız büyü saldırısına değil).",
-      "oyuncuNotu": "Oyunda ek 1d4 bütün saldırı zarlarına işler, yalnız büyü saldırısına değil."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ek 1d4 yalnız büyü saldırısı zarına, Bless bitince biter (`yalnizBuyuSaldirisi`, `buyuyeBagli`)."
      },
      {
       "ad": "Kutsama Yükü (2 yük, UD 1d2)",
@@ -8226,7 +8405,11 @@
          "zarIcin": [
           "saldiri"
          ],
-         "sure": 10
+         "sure": 10,
+         "s218": {
+          "yalnizBuyuSaldirisi": true,
+          "buyuyeBagli": true
+         }
         }
        ]
       }
@@ -8708,12 +8891,11 @@
      {
       "ad": "Bağ Gücü",
       "metin": "Bu çekiç bir Pact silahı (Pact of the Blade) ya da sana bağlı bir silahsa saldırı ve hasar bonusu +2'ye çıkar, her isabette ek 1d6 yıldırım hasarı verir ve zorlamayla elden düşürülemez.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): bağ bonus eylemle paket silah bağı (Pact of the Blade ayrıca tanınmaz); bağlıyken zorla düşmez.",
-      "oyuncuNotu": "Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız çekiç pact silahınsa ya da başka bir özellikle sana bağlıysa (`silahBagi.yalnizPakt`, `bagliBuSilah`)."
      }
     ],
-    "riskler": "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
+    "riskler": "Silah bağı olmayan karakterlerde yalnızca +1 savaş çekici olarak çalışır; yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Bağ Gücü pasifini açamaz; Martial silah yetkinliği olmayan (Pact hariç) yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8726,7 +8908,8 @@
         {
          "tur": "silahBagi",
          "tetik": "bonus",
-         "silah": "warhammer"
+         "silah": "warhammer",
+         "surumMax": 217
         },
         {
          "tur": "saldiriEtkisi",
@@ -8734,14 +8917,24 @@
          "miktar": 1,
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
          "zar": 1,
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
@@ -8749,7 +8942,19 @@
          "hasarTuru": "lightning",
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
+        },
+        {
+         "tur": "silahBagi",
+         "tetik": "pasif",
+         "silah": "warhammer",
+         "yalnizPakt": true,
+         "surumMin": 218
         }
        ]
       }
@@ -11814,9 +12019,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 3 kesici hasarı ve 1d4 ışıltı hasarı; Finesse ve Two-Handed özelliklidir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile).",
-      "oyuncuNotu": "Oyunda öbür elinde kalkan varken de kullanılabilir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): kalkan takılıyken kullanılamaz (Two-Handed, `shieldBusy`)."
      },
      {
       "ad": "Parlaklık Yükü",
@@ -11831,7 +12035,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz.",
+    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz; kalkanla kullanılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Parlaklık Yükü ve ışın gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -12191,8 +12395,7 @@
       "ad": "Kadim Şimşek Atışı (2 yük, UD 1d2)",
       "metin": "Eylemle 100 ft içinde görebildiğin bir hedefe kızıl yıldırım mızrağı fırlatırsın (menzilli saldırı zarıyla, uzun menzil dezavantajı olmadan); isabet ederse 6d8 yıldırım hasarı verir, Large veya küçük hedefi 10 ft geri itip Prone yapar ve su altıgeninde yıldırım zincirini tetikler.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). METIN-DUZELT PR D (kural sürümü 205): itme ve Prone atışın kendi işaretiyle (biçim), silah bağından bağımsız; menzil 100 ft (eskiden 60).",
-      "oyuncuNotu": "Oyunda atışın hasarına DEX değiştiricin de eklenir."
+      "not": "KATALOG-GUC (kural sürümü 218): hasar kartındaki gibi yalnız 6d8 (`silah.yetenekHasarYok`)."
      }
     ],
     "riskler": "Kadim Şimşek Atışı saldırı zarı ıskalarsa yük harcanır; 5 ft içinde düşman varken yapılan menzilli atış dezavantajlı olur.",
@@ -12271,7 +12474,20 @@
           "maliyet": 1
          },
          "menzilFt": 100,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "silah": {
+           "ad": "Kadim Şimşek",
+           "zar": "6d8",
+           "hasarTuru": "lightning",
+           "menzil": [
+            100,
+            100
+           ],
+           "yetenek": "dex",
+           "yetenekHasarYok": true
+          }
+         }
         },
         {
          "tur": "zorlaHareket",
@@ -12586,7 +12802,6 @@
     "yuva": "Basit silah (dövüş sargısı)",
     "fiyatGp": 1650,
     "taban": "mace",
-    "tabanFarki": "Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)",
     "hasar": "1d6 + 1 ezici",
     "ustalik": "Push",
     "silahOzellikleri": [
@@ -12599,9 +12814,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 ezici hasarı (Keşiş Martial Arts zarı daha yüksekse o geçerlidir); Finesse ve Light özelliklidir; elleri boş sayılır (Grapple yapılabilir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden).",
-      "oyuncuNotu": "Oyunda elde tutulan bir silah sayılır; Unarmed Strike güçlerin onunla işlemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): sahibinin Unarmed Strike'ı (`silahsizVurus`); elde silah sayılmaz."
      },
      {
       "ad": "Avuç Patlaması (2 yük, KD)",
@@ -12661,6 +12875,9 @@
       }
      ]
     }
+   },
+   "silahsizVurus": {
+    "zar": "1d6"
    }
   },
   {
@@ -12682,7 +12899,6 @@
     "yuva": "Basit silah (ayak sargısı)",
     "fiyatGp": 7000,
     "taban": "flail",
-    "tabanFarki": "Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)",
     "hasar": "1d8 + 2 ezici",
     "ustalik": "Topple",
     "silahOzellikleri": [
@@ -12695,9 +12911,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 2 ezici hasarı; Finesse ve Light özelliklidir (eller tamamen serbest kalır).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden).",
-      "oyuncuNotu": "Oyunda elde tutulan bir Flail sayılır: Martial Arts zarı ve Monk'un silah yetkinliği ona işlemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): sahibinin Unarmed Strike'ı (`silahsizVurus`); elde silah sayılmaz."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -12783,6 +12998,9 @@
       }
      ]
     }
+   },
+   "silahsizVurus": {
+    "zar": "1d8"
    }
   },
   {
@@ -14158,7 +14376,8 @@
    "weight": 28,
    "effects": {
     "armorAcBonus": 2,
-    "saveBonus": 2
+    "saveBonus": 2,
+    "zirhTamDex": true
    },
    "passive": {
     "speedFt": 5
@@ -14171,16 +14390,14 @@
     "yuva": "orta",
     "fiyatGp": 24000,
     "taban": "Breastplate",
-    "tabanFarki": "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)",
     "bonus": "AC: 16 + Tam DEX",
     "ozet": "Egzotik hafif plakalı efsanevi orta zırh: +2 DEX sınırını kaldırarak tam DEX bonusunu AC'ye ekler, bütün kurtarma zarlarını +2 artırır ve hız kazandırır.",
     "ozellikler": [
      {
       "ad": "Zırh",
       "metin": "Temel AC 16'dır ve standart orta zırhların aksine DEX değiştiricinin tamamı AC'ye eklenir; Stealth dezavantajı vermez.",
-      "durum": "kismi",
-      "not": "taban Breastplate (14 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DEX değiştiricisinin tamamı AC'ye (`effects.zirhTamDex`)."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14188,8 +14405,8 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "AC'ye DEX'ten en çok +2 eklenir; daha yüksek DEX, AC'yi artırmaz.",
-    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan kurtarma ve hız bonuslarını alamaz."
+    "riskler": "Yüksek AC yalnızca DEX skoru yüksek karakterlerde zirveye ulaşır; STR odaklı düşük DEX'li karakterlerde standart plaka kadar verim vermez.",
+    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan tam DEX ve kurtarma bonuslarını alamaz."
    }
   },
   {
@@ -14239,12 +14456,11 @@
      {
       "ad": "Karanlık Kalkanı (1 yük, UD)",
       "metin": "Bonus eylemle 3 tur boyunca +2 AC kazanırsın (konsantrasyon gerekir).",
-      "durum": "kismi",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: +2 AC 3 tur çalışır; konsantrasyon bağı yok.",
-      "oyuncuNotu": "Oyunda konsantrasyon gerekmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): konsantrasyon ister (`konsantrasyon`)."
      }
     ],
-    "riskler": "Parlak ışıkta Gölge Zırhı işlemez: hasar azalmaz, Stealth avantajı da yoktur.",
+    "riskler": "Karanlık Kalkanı konsantrasyon gerektirir; mevcut konsantrasyon büyünü sonlandırır ve parlak ışıkta hasar azaltma pasifi kapanır.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan gölge özelliklerini açamaz."
    },
    "paket": {
@@ -14265,6 +14481,10 @@
        "kaynak": {
         "id": "shadowknight-half-plate",
         "maliyet": 1
+       },
+       "s218": {
+        "konsantrasyon": true,
+        "ad": "Karanlık Kalkanı"
        }
       }
      ]
@@ -14488,7 +14708,8 @@
    "text": "Esnek sürüngen pullarından örülmüş hafif orta zırh: Stealth cezası olmadan tam DEX değiştiricisini AC'ye katar ve inisiyatifi +1 artırır.",
    "weight": 30,
    "effects": {
-    "armorAcBonus": 1
+    "armorAcBonus": 1,
+    "zirhTamDex": true
    },
    "paket": {
     "ilkeller": [
@@ -14507,16 +14728,14 @@
     "yuva": "orta",
     "fiyatGp": 1950,
     "taban": "Breastplate",
-    "tabanFarki": "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)",
     "bonus": "AC: 15 + Tam DEX",
     "ozet": "Esnek sürüngen pullarından örülmüş hafif orta zırh: Stealth cezası olmadan tam DEX değiştiricisini AC'ye katar ve inisiyatifi +1 artırır.",
     "ozellikler": [
      {
       "ad": "Zırh",
       "metin": "Temel AC 15'tir; standart orta zırhlardaki +2 DEX sınırı yerine DEX değiştiricinin tamamı AC'ye eklenir ve Stealth dezavantajı vermez.",
-      "durum": "kismi",
-      "not": "taban Breastplate (14 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DEX değiştiricisinin tamamı AC'ye (`effects.zirhTamDex`)."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14524,7 +14743,7 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; AC'ye DEX'ten en çok +2 eklenir.",
+    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; tüm değeri yüksek DEX savunmasına dayanır.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz."
    }
   },
@@ -15135,8 +15354,7 @@
       "ad": "Kaya Duruşu",
       "metin": "İraden dışında 10 ft veya daha kısa mesafeli itme ve çekme etkilerine (Shove, Push, Thunderwave vb.) karşı STR kurtarma zarlarında avantaj alırsın ve başarısız olsan bile itilme mesafen 5 ft azalır.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): zorla itme/çekmeye avantajlı STR kurtarma zarı (geçersen kımıldamazsın), geçemezsen mesafe 5 ft kısalır (her mesafede). METIN-DUZELT PR E (kural sürümü 206): Shove, sürükleme ve Telekinesis de bakar.",
-      "oyuncuNotu": "Oyunda 10 ft'ten uzun itme ve çekmelere karşı da işler."
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız 10 ft ve altı itme ile çekmede (`itmeEnCokFt`)."
      }
     ],
     "riskler": "STR 15 altındaki kullanıcıların yürüme hızı 10 ft düşer; derin su ve batak kurallarında ağır zırh risklerini taşır.",
@@ -15161,7 +15379,10 @@
         {
          "tur": "koruma",
          "itmeDirenci": true,
-         "itmeAzaltFt": 5
+         "itmeAzaltFt": 5,
+         "s218": {
+          "itmeEnCokFt": 10
+         }
         }
        ]
       }
@@ -16774,7 +16995,8 @@
    "text": "Dehşet maskesi kabartmalı kalkan: taşıyıcıya fazladan 1. seviye büyü yuvası açar ve 15 ft içindeki düşmanların korkuya direncini kırar.",
    "weight": 6,
    "effects": {
-    "shieldAcBonus": 2
+    "shieldAcBonus": 2,
+    "ekYuva": 1
    },
    "katalog": {
     "ref": "ZK#41",
@@ -16796,9 +17018,8 @@
      {
       "ad": "Kalkan ek etkisi",
       "metin": "Uyum hâlindeyken fazladan 1 adet 1. seviye büyü yuvası kazanırsın (uzun dinlenmede yenilenir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek yuva yerine: ilk slotlu büyünden sonra bir 1. seviye yuva geri gelir (uzun dinlenmede bir kez).",
-      "oyuncuNotu": "Oyunda bu yuva, harcadığın 1. seviye bir yuvanın yerine gelir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): fazladan 1. seviye yuva (`effects.ekYuva`)."
      },
      {
       "ad": "Dehşet Yüzü",
@@ -16821,7 +17042,8 @@
          "tur": "kaynak",
          "id": "y",
          "sayi": 1,
-         "yenilenme": "uzun"
+         "yenilenme": "uzun",
+         "surumMax": 217
         },
         {
          "tur": "yuvaGeriKazan",
@@ -16830,7 +17052,8 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 217
         }
        ]
       },
@@ -17038,8 +17261,7 @@
       "ad": "Kalkan",
       "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve Perception kontrollerinde avantaj verir.",
       "durum": "calisir",
-      "not": "+2 AC çalışır; Perception avantajı yok (beceri düzeyinde avantaj kancası) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "KATALOG-GUC (kural sürümü 218): kalkan takılıyken (`kalkanli`)."
      },
      {
       "ad": "Karanlık Perdesi (1 yük, KD)",
@@ -17115,7 +17337,12 @@
          "tur": "beceriBonusu",
          "beceriler": "perception",
          "avantaj": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "kosul": [
+           "kalkanli"
+          ]
+         }
         }
        ]
       }
@@ -17878,8 +18105,7 @@
       "ad": "Atlayış Kesimi",
       "metin": "Kendi turunda jump yaptıktan hemen sonra indirdiğin ilk isabetli silah saldırısına veya hedeften en az 10 ft daha yüksek bir zemindeyken yaptığın ilk isabetli saldırıya (turda en fazla bir kez) ek 1d6 hasar (silahın türünde) eklenir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): atladığın turda ya da 10 ft yüksekten ilk silah isabeti (turda bir, her koşul ayrı) +1d6.",
-      "oyuncuNotu": "Oyunda atlama ve yükseklik ayrı sayılır; ikisi birden olursa +2d6 gelir."
+      "not": "KATALOG-GUC (kural sürümü 218): atlama ve yükseklik ortak turda bir (`veya:`)."
      }
     ],
     "riskler": "Düz zeminde jump yapılmayan turlarda ek hasar sağlamaz; temel AC 12 + DEX orta düzeydedir.",
@@ -17900,7 +18126,12 @@
          "kosul": [
           "ziplamaTurunda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "kosul": [
+           "veya:ziplamaTurunda|yuksekten"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
@@ -17910,7 +18141,10 @@
          "kosul": [
           "yuksekten"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "kapali": true
+         }
         }
        ]
       }
@@ -18199,12 +18433,11 @@
      {
       "ad": "Kraliyet Dirilişi",
       "metin": "Mevcut canın en yüksek canının %25'inin (çeyreğinin) altındayken ve en az 1 HP'n varken her turunun başında otomatik olarak 1d6 + 2 can iyileşirsin (iyileşme en fazla %25 eşiğine kadar çıkarır).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): canın en yüksek canının çeyreğinin altındayken tur başında 1d6 + 2 iyileşirsin (çeyrek eşiğinde kesilmez).",
-      "oyuncuNotu": "Oyunda iyileşme çeyrek sınırında kesilmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): iyileşme canın çeyreğinde durur (`tavanYuzde`)."
      }
     ],
-    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz; canı yalnız %25'in altındayken yeniler; STR 15 altında hız 10 ft düşer.",
+    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz ve %25 canın üstüne çıkarmaz; STR 15 altında hız 10 ft düşer.",
     "kimlerKullanamaz": "Ağır zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan yenilenmeyi açamaz."
    },
    "paket": {
@@ -18221,7 +18454,10 @@
          "miktar": "1d6+2",
          "kosul": [
           "canCeyrekAlti"
-         ]
+         ],
+         "s218": {
+          "tavanYuzde": 25
+         }
         }
        ]
       }
@@ -18742,7 +18978,7 @@
       "ad": "Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük)",
       "metin": "(1) Yüzyıllık Ninni (2 yük, Eylem): 30 ft konide DC 19 WIS — başarısız normal hedef 3d8 psişik hasarı + 1 dk Frightened; zaten Frightened hedef 4d8 psişik hasarı + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik hasarı uyandırmaz, yalnızca fiziksel darbe veya müttefik eylemi uyandırır); koni 2 tur Kâbus Sisi olur (WIS zarlarına −1d4). (2) Kör Nokta Perdesi (1 yük, Tepki): Sana gelen saldırı/tek hedefli büyüde saldıran DC 19 INT geçemezse hedefi haritada yok sayar, saldırı boşa düşer ve fırsat saldırısız 15 ft kayarsın. (3) Boş Filakterinin Yankısı (3 yük, 1/UD): 0 HP'ye düştüğünde 1 HP + 30 geçici canla ayakta kalırsın ve 20 ft çevredeki düşmanlar DC 19 WIS (başarısız: 4d8 psişik hasarı + 15 ft itme + Frightened) yer.",
       "durum": "calisir",
-      "not": "BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. ⚠ Kozmik Alev kilidi yok. METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı)."
+      "not": "BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. KATALOG-GUC (kural sürümü 218): Kozmik Alev Çatlağı Kör Nokta Perdesi'ni ve 0 HP kurtuluşunu o turun sonuna dek kapatır (`catlakKapatir`). METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı)."
      }
     ],
     "riskler": "Uykusuzluk Yankısı: Uyumlu karakter (elfler dahil) uzun dinlenmede harcanan Can Zarlarının yalnızca yarısını geri kazanır. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında Kör Nokta Perdesi ve 0 HP kurtuluşu kilitlenir.",
@@ -18793,6 +19029,9 @@
        "kaynak": {
         "id": "korku",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true
        }
       },
       {
@@ -18809,6 +19048,9 @@
        "kaynak": {
         "id": "korku",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true
        }
       },
       {
@@ -18846,6 +19088,12 @@
           "durum": "Frightened",
           "sure": 10
          }
+        ]
+       },
+       "s218": {
+        "catlakKapatir": true,
+        "kosul": [
+         "catlakYok"
         ]
        }
       }
@@ -19074,22 +19322,19 @@
       "ad": "Yüzyıllık Nöbet",
       "metin": "Tüm Konsantrasyon kurtarma zarlarına +3 sabit bonus.",
       "durum": "calisir",
-      "not": "YZ-DUZELT (kural sürümü 114, paket.s114): konsantrasyon kurtulmasına +3 (koruma.konsantrasyonBonusu). ⚠ Kozmik Alev kilidi yok.",
-      "oyuncuNotu": "Oyunda Kozmik Alev Çatlağı yok; bonus hep işler."
+      "not": "KATALOG-GUC (kural sürümü 218): +3 konsantrasyon; Kozmik Alev Çatlağı açıkken yok (`catlakKapatir`)."
      },
      {
       "ad": "Algıdan Silinme",
       "metin": "Senden 30 ft veya daha uzaktaki düşmanların tüm saldırı zarları Dezavantajlıdır (hedef Frightened ise bu mesafe 15 ft'e daralır).",
       "durum": "calisir",
-      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); uzaklık yatay gövde aralığı × 5 ft. ⚠ Kozmik Alev kilidi yok.",
-      "oyuncuNotu": "Oyunda Kozmik Alev Çatlağı yok; bu güç kapanmaz."
+      "not": "KATALOG-GUC (kural sürümü 218): 30 ft / 15 ft dezavantaj; Kozmik Alev Çatlağı açıkken yok (`catlakKapatir`)."
      },
      {
       "ad": "Gölge Kayması (2/UD, Tepki)",
       "metin": "Hasar aldığında hasarı yarılar, bulunduğun altıgende siyah dumanlı bir kâbus sureti bırakır ve görüş hattındaki 20 ft içindeki boş bir altıgene fırsat saldırısız ışınlanırsın; suret bir sonraki turunun başında patlar ve 5 ft bitişikteki düşmanlara DC 19 WIS ile 2d8 psişik hasarı ve 1 tur Frightened verir.",
       "durum": "calisir",
-      "not": "BOSS-ESYA-KANCA (113): her hasarda tepki (yarılar), görüş hattında 20 ft içinde düşmanlardan en uzak boş altıgene ışınlanma, sonraki tur başında patlayan suret (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened). ⚠ varış altıgeni otomatik seçilir. METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı).",
-      "oyuncuNotu": "Oyunda varış altıgeni kendiliğinden seçilir (düşmanlardan en uzak boş yer)."
+      "not": "KATALOG-GUC (kural sürümü 218): varış altıgenini sahibi seçer (`tepki.varisSec`)."
      },
      {
       "ad": "Zihin Perdesi (1/UD, Bonus Eylem)",
@@ -19104,7 +19349,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): set sinerjisi: dost yanındayken büyülere karşı kurtarma avantajı (Counterspell/Dispel zar dezavantajı ve Korku Yükü yok). METIN-DUZELT PR F (kural sürümü 209): kart metni oyundaki hâline yazıldı."
      }
     ],
-    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.",
+    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
     "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez. WIS puanı 16'nın altında olan cübbeyi giyemez (etkisi uygulanmaz)."
    },
    "paket": {
@@ -19141,6 +19386,9 @@
        "kaynak": {
         "id": "golge",
         "maliyet": 1
+       },
+       "s218": {
+        "varisSec": true
        }
       },
       {
@@ -19153,6 +19401,12 @@
        "kaynak": {
         "id": "perde",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true,
+        "kosul": [
+         "catlakYok"
+        ]
        }
       }
      ]
@@ -19162,7 +19416,10 @@
       {
        "tur": "koruma",
        "ad": "Yüzyıllık Nöbet",
-       "konsantrasyonBonusu": 3
+       "konsantrasyonBonusu": 3,
+       "s218": {
+        "catlakKapatir": true
+       }
       }
      ]
     },
@@ -19180,8 +19437,27 @@
          ]
         }
        ]
+      },
+      {
+       "id": "silik",
+       "ad": "Silik Varlık",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "stealth,intimidation",
+         "avantaj": true,
+         "surumMin": 218
+        }
+       ]
       }
      ]
+    }
+   },
+   "s218": {
+    "passive": {
+     "e218": {
+      "catlakKapatir": true
+     }
     }
    }
   },
@@ -19209,7 +19485,6 @@
     "yuva": "Savaş silahı (Dev Sütun / Balyoz)",
     "fiyatGp": null,
     "taban": "maul",
-    "tabanFarki": "hasar zarı 2d8 (Maul 2d6); Reach 10 ft ve Thrown 20/60 ft (zincirle geri döner) yok; ustalıkta Push seçimi yok (Maul: Topple)",
     "hasar": "2d8 + 3 ezici + 1d8 gürültü",
     "ustalik": "Topple / Push",
     "silahOzellikleri": [
@@ -19225,9 +19500,8 @@
      {
       "ad": "Silah",
       "metin": "+3 saldırı ve hasar bonusu verir; Heavy, Two-Handed, Reach (10 ft) ve Thrown (20/60 ft) özelliklidir (fırlatıldıktan sonra zincirden çekilerek ücretsiz ele döner). Her isabetli saldırı 2d8 + 3 + STR ezici hasarı ve 1d8 gürültü hasarı vurur; saldırı anında Topple veya Push (10 ft) ustalığı seçilir.",
-      "durum": "kismi",
-      "not": "+3 saldırı/hasar ve 1d8 gürültü bağlı Maul ile çalışır; 2d8 zarı, Reach 10 ft, geri dönen Thrown 20/60 ve Push seçimi yok",
-      "oyuncuNotu": "Oyunda Maul gibi vurur: zarı 2d6, erişimi 5 ft'tir; fırlatılamaz ve Push seçilemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): 2d8, Reach 10 ft, zincirle 20/60 ft fırlatma, isabette Topple ya da Push seçimi (`silahOzelligi.ustalikSec`, `silahFirlat`)."
      },
      {
       "ad": "Sütun Sarsıntısı",
@@ -19341,7 +19615,10 @@
          "zorluArazi": true,
          "kosul": [
           "kritik"
-         ]
+         ],
+         "s219": {
+          "menzilFt": 600
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -19355,7 +19632,32 @@
          ],
          "turdaBir": true,
          "herDurum": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s219": {
+          "menzilFt": 600
+         }
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "2d8",
+         "erisimFt": 10,
+         "ustalikSec": [
+          "topple",
+          "push"
+         ],
+         "surumMin": 218
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 20,
+         "uzunFt": 60,
+         "surumMin": 218
         }
        ]
       }
@@ -19400,8 +19702,7 @@
       "ad": "Dağın Derisi",
       "metin": "Barbar Öfkesi (veya benzeri savaş duruşu) açıkken psişik hasarı dışındaki tüm hasar türlerine Direnç kazanırsın.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ⚠ yalnız Barbar Öfkesi (benzeri savaş duruşu yok).",
-      "oyuncuNotu": "Oyunda yalnız Barbar Öfkesi sayılır."
+      "not": "KATALOG-GUC (kural sürümü 218): Rage ya da sınıfın kendi savaş duruşu açıkken (`savasDurusu`)."
      },
      {
       "ad": "Kaya Yankısı",
@@ -19454,7 +19755,12 @@
         "radiant",
         "slashing",
         "thunder"
-       ]
+       ],
+       "s218": {
+        "kosul": [
+         "savasDurusu"
+        ]
+       }
       },
       {
        "tur": "koruma",
@@ -20458,9 +20764,8 @@
      {
       "ad": "Sönmeyen Hırs",
       "metin": "Savaşta kendi turunu hiçbir düşmana hasar vermeden bitirirsen 1d4 nekrotik hasarı alırsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): turu hiçbir düşmana saldırmadan bitirince 1d4 nekrotik (ıskalanan saldırı da sayılır).",
-      "oyuncuNotu": "Oyunda ıskalayan saldırı da saldırmış sayılır."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): düşmana hasar vermeden biten tur (`hasarsiz`)."
      }
     ],
     "riskler": "Düşmanlardan uzak kalınan veya kontrol büyüsüne yakalanılan turlarda 1d4 kendine hasar konsantrasyon bozabilir ya da düşük canda tehlikeli olabilir.",
@@ -20491,7 +20796,10 @@
          "tetik": "saldirmadanTurSonu",
          "hedef": "kendi",
          "zar": "1d4",
-         "hasarTuru": "necrotic"
+         "hasarTuru": "necrotic",
+         "s218": {
+          "hasarsiz": true
+         }
         }
        ]
       },
@@ -20667,8 +20975,7 @@
       "ad": "Büyüsel Ahenk",
       "metin": "Kendi turunda bir düşmana bir durum (ör. Prone, Frightened, Blinded, Poisoned, Restrained veya Slow/Sap/Vex işareti) uyguladığında, bir sonraki turunun sonuna kadar yapacağın ilk isabetli silah saldırısına büyücülük yeteneği değiştiricini (en az +1, en fazla +5) ek hasar olarak eklersin (turda en fazla bir kez yenilenir).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek hasar silahın türünde değil güç türünde; en çok +5 sınırı yok. METIN-DUZELT PR D (kural sürümü 205): kendi komutunla verdiğin her durum (Shove, Topple, Sap, Slow, Vex, Hold Person dahil).",
-      "oyuncuNotu": "Oyunda bonus +5'te durmaz."
+      "not": "KATALOG-GUC (kural sürümü 218): `enCok: 5`."
      }
     ],
     "riskler": "Büyücülük yeteneği olmayan karakterlerde (ör. büyücüsüz Fighter) yalnız asgari +1 hasar ekler.",
@@ -20706,7 +21013,10 @@
          "herDurum": true,
          "vexDahil": true,
          "turdaBir": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "enCok": 5
+         }
         }
        ]
       }
@@ -21329,8 +21639,7 @@
       "ad": "Ayaz Tepkisi",
       "metin": "5 ft içinden yakın dövüş darbesi aldığında saldırgan 1d4 soğuk hasarı alır ve turda en fazla bir kez DC 13 CON kurtarma zarını geçemezse sonraki turunun sonuna kadar hızı 10 ft azalır (su altıgenindeyse altıgen buza döner).",
       "durum": "calisir",
-      "not": "1d4 soğuk karşılığı çalışır (retort); turda bir DC 13 CON hız −10 ft ve su altıgenini buza çevirme yok METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda saldırgan zarı geçse de altındaki su donar."
+      "not": "KATALOG-GUC (kural sürümü 218): altıgen yalnız kurtulmayı geçemeyince donar (`basarisizYuzey`)."
      }
     ],
     "riskler": "Suda oluşan buz yüzeyi senin yürüyüş yolunu da kayganlaştırabilir.",
@@ -21354,7 +21663,13 @@
          },
          "sure": "hedefSonrakiTurSonu",
          "turdaBir": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "basarisizYuzey": {
+           "yuzey": "ice",
+           "suda": true
+          }
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -21365,7 +21680,10 @@
           "hedefSuda"
          ],
          "turdaBir": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "kapali": true
+         }
         }
        ]
       }
@@ -21745,9 +22063,8 @@
      {
       "ad": "Ruh Akışı",
       "metin": "Kendi turunda ilk kez bir Unarmed Strike isabet ettirdiğinde ikisinden birini seçersin — Ruh Şifası: 1d8 can iyileşirsin; ya da Ruh Odağı: bu tur yapacağın bir sonraki saldırı zarın avantajlı olur.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): iki ayrı pasif: ilk Unarmed Strike isabetinde ikisi de işler (seçim sorulmaz).",
-      "oyuncuNotu": "Oyunda seçim sorulmaz; ilk isabette ikisi de işler."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ikisinden biri sahibinin seçimiyle (`secimli`)."
      }
     ],
     "riskler": "Silah saldırıları Ruh Akışı ve +1d8 kuvvet bonusunu tetiklemez; CON artışı 20 tavanını aşamaz.",
@@ -21769,7 +22086,8 @@
           "kendiTurunda"
          ],
          "turdaBir": true,
-         "saldiriTuru": "yakin"
+         "saldiriTuru": "yakin",
+         "surumMax": 217
         }
        ],
        "bag": "silahsiz"
@@ -21788,7 +22106,44 @@
           "kendiTurunda"
          ],
          "turdaBir": true,
-         "saldiriTuru": "yakin"
+         "saldiriTuru": "yakin",
+         "surumMax": 217
+        }
+       ],
+       "bag": "silahsiz"
+      },
+      {
+       "id": "o1",
+       "ad": "Ruh Akışı",
+       "ilkeller": [
+        {
+         "tur": "iyilestirme",
+         "tetik": "isabet",
+         "hedef": "kendi",
+         "miktar": "1d8",
+         "kosul": [
+          "kendiTurunda"
+         ],
+         "turdaBir": true,
+         "saldiriTuru": "yakin",
+         "ad": "Ruh Şifası",
+         "secimli": true,
+         "surumMin": 218
+        },
+        {
+         "tur": "sonrakiIsabet",
+         "tetik": "isabet",
+         "avantaj": true,
+         "saldiri": "hepsi",
+         "sure": "tur",
+         "kosul": [
+          "kendiTurunda"
+         ],
+         "turdaBir": true,
+         "saldiriTuru": "yakin",
+         "ad": "Ruh Odağı",
+         "secimli": true,
+         "surumMin": 218
         }
        ],
        "bag": "silahsiz"
@@ -21909,8 +22264,7 @@
       "ad": "Temel etki",
       "metin": "Takılıyken büyü saldırı zarlarına +1, büyü kurtarma zarı DC'sine +1 ve STR kurtarma zarlarına +1 bonus alırsın. Silah saldırıların ek 1d4 ateş hasarı, Unarmed Strike saldırıların ise ek 1d6 ateş hasarı verir.",
       "durum": "calisir",
-      "not": "büyü saldırısı/DC +1 ve STR kurtarma +1 çalışır; silaha 1d4, Unarmed Strike'a 1d6 ateş eki yok (eşyada tek isabet eki) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda silaha eklenen 1d4 kritik vuruşta iki katına çıkmaz."
+      "not": "KATALOG-GUC (kural sürümü 218): 1d4 ateş isabetin zarı: kritikte iki kat."
      },
      {
       "ad": "Kızgın Tırnak",
@@ -21957,7 +22311,16 @@
          "hedef": "olaydaki",
          "zar": "1d4",
          "hasarTuru": "fire",
-         "surumMin": 205
+         "surumMin": 205,
+         "surumMax": 217
+        },
+        {
+         "tur": "ekHasar",
+         "zar": "1d4",
+         "hasarTuru": "fire",
+         "saldiri": "silah",
+         "silahsizHaric": true,
+         "surumMin": 218
         }
        ]
       },
@@ -22390,9 +22753,8 @@
      {
       "ad": "Donan Ayaklar",
       "metin": "Kendi turunda ilk kez bir düşmana soğuk hasarı verdiğinde hedef DC 14 CON kurtarma zarı atar; geçemezse sonraki turunun sonuna kadar DEX kurtarma zarlarında dezavantaj alır ve bulunduğu altıgen 2 tur boyunca buz yüzeyine dönüşür.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): buz yüzeyi hedefin kurtarmasından bağımsız oluşur.",
-      "oyuncuNotu": "Oyunda hedef zarı geçse de altıgeni buza döner."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): altıgen yalnız kurtulmayı geçemeyince donar (`basarisizYuzey`)."
      }
     ],
     "riskler": "Oluşan buz yüzeyi hedefin yanına yaklaşan dostları da kaydırabilir; ateş hasarı değerse buz eriyerek suya döner.",
@@ -22426,7 +22788,13 @@
          "kosul": [
           "kendiTurunda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "basarisizYuzey": {
+           "yuzey": "ice",
+           "sure": 2
+          }
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -22440,7 +22808,10 @@
          "kosul": [
           "kendiTurunda"
          ],
-         "bagli": true
+         "bagli": true,
+         "s218": {
+          "kapali": true
+         }
         }
        ]
       }
@@ -22629,9 +23000,8 @@
      {
       "ad": "İletken Darbe",
       "metin": "Metal zırh giyen veya su altıgeninde duran hedeflere yapılan Unarmed Strike saldırıların avantajlı olur ve isabette ek 1d4 yıldırım hasarı verir (su altıgeninde yıldırım zinciri tetiklenir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): metal ve su koşulları ayrı işler (ikisi birden +2d4); su altıgeninde yıldırım zinciri yüzey çözücüsünden.",
-      "oyuncuNotu": "Oyunda hedef hem metal zırhlı hem suyun içindeyse ek hasar 2d4 olur."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): iki koşul tek 1d4 (`veya:`)."
      }
     ],
     "riskler": "Su altıgenindeki yıldırım zinciri aynı suda duran kullanıcıya veya dostlara sıçrayabilir; silah saldırılarına uygulanmaz.",
@@ -22650,7 +23020,12 @@
          "saldiri": "yakin",
          "kosul": [
           "hedefMetal"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "veya:hedefMetal|hedefSuda"
+          ]
+         }
         },
         {
          "tur": "saldiriEtkisi",
@@ -22658,7 +23033,10 @@
          "saldiri": "yakin",
          "kosul": [
           "hedefSuda"
-         ]
+         ],
+         "s218": {
+          "kapali": true
+         }
         },
         {
          "tur": "ekHasar",
@@ -22666,7 +23044,12 @@
          "hasarTuru": "lightning",
          "kosul": [
           "hedefMetal"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "veya:hedefMetal|hedefSuda"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
@@ -22674,7 +23057,10 @@
          "hasarTuru": "lightning",
          "kosul": [
           "hedefSuda"
-         ]
+         ],
+         "s218": {
+          "kapali": true
+         }
         }
        ],
        "bag": "silahsiz"
@@ -24077,7 +24463,10 @@
       "tetik": "pasif",
       "dezavantaj": [
        "kurtulma"
-      ]
+      ],
+      "s218": {
+       "olumDez": true
+      }
      }
     ]
    },
@@ -24099,9 +24488,8 @@
      {
       "ad": "Kumar Bedeli",
       "metin": "Aynı süre boyunca yaptığın bütün kurtarma zarlarında (ölüm kurtarması ve konsantrasyon dahil) dezavantaj alırsın.",
-      "durum": "kismi",
-      "not": "bütün yetenek kurtarmalarında dezavantaj (konsantrasyon dahil) çalışır; ölüm kurtarmasında dezavantaj yok",
-      "oyuncuNotu": "Oyunda ölüm kurtarma zarların etkilenmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ölüm kurtarması da dezavantajlı (`olumDez`)."
      }
     ],
     "riskler": "Kurtarma zarı dezavantajı kontrol büyüleri (Hold Person, Fear, Banishment) ve konsantrasyon için ciddi tehlike yaratır; savaş içinde yüzüğü çıkarmak bir eylem gerektirir.",
@@ -24320,9 +24708,8 @@
      {
       "ad": "Aydınlık Avı",
       "metin": "Parlak ışık altındaki bir altıgende duran (gündüz açık alan, meşale, Daylight veya parlayan etki altında) bir yaratığa silah veya büyüyle hasar verdiğinde +2 ışıltı hasarı eklenir (silahta her isabette, büyüde turda bir kez).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): kurtarmalı büyüde turda bir hedefe.",
-      "oyuncuNotu": "Oyunda alan büyüsünde yalnız bir hedefe eklenir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): bir büyünün parlak ışıktaki bütün hedeflerine (`buyuBasina`)."
      }
     ],
     "riskler": "Loş ve karanlık altıgenlerdeki hedeflerde ek hasar devre dışı kalır; karanlık mağaralarda ışık kaynağı gerektirir.",
@@ -24354,7 +24741,10 @@
          "kosul": [
           "hedefParlak"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "buyuBasina": true
+         }
         }
        ]
       }
@@ -24382,9 +24772,8 @@
      {
       "ad": "Cantrip Ahengi",
       "metin": "Kendi turunda hasar veren bir cantrip ile bir düşmana hasar verdiğinde, bir sonraki turunun sonuna kadar yapacağın ilk isabetli silah saldırısının hasarına büyücülük yeteneği değiştiricini (en az +1, en fazla +5) eklersin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): en çok +5 sınırı yok.",
-      "oyuncuNotu": "Oyunda bonus +5'te durmaz."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): `enCok: 5`."
      }
     ],
     "riskler": "Yalnızca cantrip hasarından sonra tetiklenir; seviyeli büyüler veya hasarsız cantrip'ler bu bonusu açmaz.",
@@ -24407,7 +24796,10 @@
          "kosul": [
           "kendiTurunda"
          ],
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "enCok": 5
+         }
         }
        ]
       }
@@ -24556,12 +24948,11 @@
      {
       "ad": "Yalıtımlı Taban",
       "metin": "Su altıgenindeyken yıldırım + su yüzey tepkimesinden doğan ikincil yıldırım hasarına ve bu tepkimeden gelen durumlara karşı tamamen bağışıksın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): su altıgenindeyken bütün yıldırım hasarına bağışıklık (yalnız zincir hasarı değil).",
-      "oyuncuNotu": "Oyunda suyun içindeyken bütün yıldırım hasarına bağışıksın."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız suda yayılan yıldırım tepkimesine bağışıklık (`tepkime`)."
      }
     ],
-    "riskler": "Suyun içinde değilken yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı bağışıklık değil, yalnızca direnç verir.",
+    "riskler": "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter yıldırım direnci ve Yalıtımlı Taban bağışıklığını alamaz."
    },
    "paket": {
@@ -24579,7 +24970,10 @@
          ],
          "kosul": [
           "kendiSuda"
-         ]
+         ],
+         "s218": {
+          "tepkime": true
+         }
         }
        ]
       }
@@ -25079,9 +25473,8 @@
      {
       "ad": "Yuva Pınarı (1 yük, UD)",
       "metin": "Bonus eylemle harcanmış en fazla 6. seviye 1 büyü yuvasını (veya Warlock için 1 Pact Magic yuvasını) geri kazanırsın.",
-      "durum": "kismi",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: büyü yuvası çalışır; Warlock Pact Magic yuvası ayrı seçilmez.",
-      "oyuncuNotu": "Oyunda birden çok sınıfı olan Warlock'un Pact Magic yuvası dolmaz."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): çoklu sınıfın Pact Magic yuvası da (`pactDahil`)."
      }
     ],
     "riskler": "7–9. seviye büyü yuvalarını yenilemez; 1–6. seviye arasında harcanmış yuvan yoksa bonus eylem boşa gider.",
@@ -25103,6 +25496,9 @@
        "kaynak": {
         "id": "spellwell-amulet",
         "maliyet": 1
+       },
+       "s218": {
+        "pactDahil": true
        }
       }
      ]
@@ -25272,8 +25668,7 @@
       "ad": "Ek Güdümlü Ok",
       "metin": "Herhangi bir seviyede Magic Missile yaptığında büyü fazladan 1 kuvvet oku (1d4 + 1 kuvvet hasarı) daha üretir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Magic Missile hasar verdiği turda ek ok (1d4 + 1 kuvvet) ilk vurulan hedefe.",
-      "oyuncuNotu": "Oyunda ek ok ilk vurduğun hedefe gider."
+      "not": "KATALOG-GUC (kural sürümü 218): ek okun hedefini büyücü seçer (`hedefSec`)."
      },
      {
       "ad": "Element Güçlendirmesi",
@@ -25299,7 +25694,11 @@
          "hedef": "vurulan",
          "zar": "1d4+1",
          "hasarTuru": "force",
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "hedefSec": true,
+          "menzilFt": 120
+         }
         }
        ]
       },
@@ -25984,8 +26383,7 @@
       "ad": "Acil Müdahale (2 yük, UD 1d2)",
       "metin": "Bonus eylemle 1 yük harcayarak 1. seviye Healing Word (60 ft, 2d4 + 2 can) yaparsın; ya da eylemle 2 yük harcayarak 15 ft çevrendeki en fazla 3 dostu 1d6 + 2 can iyileştirirsin.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: bonus eylem kolu çalışır, yük uzun dinlenmede 1d2 dolar; eylemle 3 dosta 1d6 + 2 kolu yok. METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda eylemle sana en yakın üç dost iyileşir."
+      "not": "KATALOG-GUC (kural sürümü 218): iyileşecek üç dostu sahibi seçer (`sec`)."
      }
     ],
     "riskler": "Undead ve Construct dostlara şifa işlemez; 2 yükü toplu şifaya harcamak acil tekil kaldırma hakkını tüketir.",
@@ -26010,6 +26408,12 @@
        "kaynak": {
         "id": "silverthread-locket",
         "maliyet": 1
+       },
+       "s218": {
+        "haricTur": [
+         "undead",
+         "construct"
+        ]
        }
       },
       {
@@ -26024,7 +26428,15 @@
         "id": "silverthread-locket",
         "maliyet": 2
        },
-       "surumMin": 205
+       "surumMin": 205,
+       "s218": {
+        "sec": true,
+        "enCok": 3,
+        "haricTur": [
+         "undead",
+         "construct"
+        ]
+       }
       }
      ]
     }
@@ -31484,7 +31896,10 @@
          "kosul": [
           "bicim:ok-su"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"
@@ -31514,8 +31929,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarını verir ve hedefin 10 ft çevresinde 2 tur süren yoğun örtü (heavily obscured) buhar yüzeyi oluşturur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok yay ya da arbalet atışında seçilir (`bicim` tetik `atista`), ıskada da harcanır; isabette 10 ft buhar, her menzilde."
      }
     ],
     "riskler": "Buhar bulutu dost okçuların da arkasını görmesini engeller; rüzgâr kuralı açık haritalarda bulut sürüklenir.",
@@ -31542,6 +31956,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -31553,7 +31970,10 @@
          "kosul": [
           "bicim:ok-buhar"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"
@@ -31583,8 +32003,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d6 soğuk hasarı verir ve hedefin 5 ft çevresinde 2 tur süren buz yüzeyi oluşturur (DC 13 DEX kurtarma zarını geçemeyen Prone olur; su altıgeni donar).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). buz yüzeyinin kurtarma DC'si yüzey verisinden.",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; isabette 5 ft buz, DC 13 DEX ya da Prone hemen; ıskada buz yalnız hedefin altıgeninde (`iska`)."
      }
     ],
     "riskler": "Ok ıskalarsa buz yüzeyi yine hedefin altıgeninde oluşur ancak soğuk hasarı vurmaz; dostlar da buzda kayabilir.",
@@ -31611,6 +32030,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -31631,7 +32053,25 @@
          "kosul": [
           "bicim:ok-kiragi"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600,
+          "yuzeyDc": 13,
+          "hemen": true
+         }
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "iska",
+         "yuzey": "ice",
+         "yaricapFt": 0,
+         "sure": 2,
+         "yuzeyDc": 13,
+         "menzilFt": 600,
+         "kosul": [
+          "bicim:ok-kiragi"
+         ],
+         "surumMin": 218
         }
        ],
        "bag": "yok"
@@ -31660,9 +32100,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d6 gürültü hasarı verir; hedef ve 5 ft çevresindeki Large veya küçük yaratıklar DC 13 STR kurtarma zarını geçemezse patlama merkezinden 10 ft geri itilir (çarpma hasarı ve uçurum/lav düşüşü geçerlidir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). itme senden uzağa (patlama merkezinden değil).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. İtme senden uzağa doğrudur."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; 5 ft çevredeki herkes patlama merkezinden uzağa, vurulan senden uzağa itilir; 100 ft gürültü (`gurultuFt`)."
      }
     ],
     "riskler": "Patlama merkezi çevresindeki dostlar da itilebilir; gürültü hasarı 100 ft yarıçapta uyuyan grupları uyandırır.",
@@ -31689,6 +32128,10 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista",
+          "gurultuFt": 100
          }
         },
         {
@@ -31714,7 +32157,11 @@
          "kosul": [
           "bicim:ok-gurleyen"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "herkes": true,
+          "merkezden": true
+         }
         }
        ],
        "bag": "yok"
@@ -31744,8 +32191,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarına ek 1d6 nekrotik hasarı verir ve hedef 2 tur boyunca hiçbir kaynaktan (büyü, iksir veya Regeneration) can iyileştirmesi alamaz.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir, ıskada da harcanır."
      }
     ],
     "riskler": "Ok ıskalarsa etki uygulanmaz ve cephane tükenir; geçici can (Temporary HP) kazanımını engellemez.",
@@ -31772,6 +32218,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -31821,8 +32270,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d8 yıldırım hasarı verir; ardından hedefin 10 ft içindeki seçilen en fazla 2 başka düşman DC 14 DEX kurtarma zarı atar (geçemezse 1d8, geçerse yarı yıldırım hasarı). Suda yıldırım zinciri tetiklenir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; sıçrayacağı en çok 2 düşmanı atan seçer (`hedefSec`)."
      }
     ],
     "riskler": "Tek başına duran hedeflere sıçrama hasarı vermez; suda dostlar da zincire girebilir.",
@@ -31849,6 +32297,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -31877,7 +32328,10 @@
          "kosul": [
           "bicim:ok-sicrayan"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "hedefSec": true
+         }
         }
        ],
        "bag": "yok"
@@ -32301,8 +32755,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarına ek 2d6 nekrotik hasarı verir; hedef DC 15 CON kurtarma zarını geçemezse 1 tur Blinded olur. İsabet edilen altıgende ve 5 ft çevresinde 2 tur süren büyülü karanlık (Darkness; konsantrasyon gerekmez) oluşur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir, ıskada da harcanır; karanlık her menzilde."
      }
     ],
     "riskler": "Oluşan Darkness alanı dostlarının da hedefi görmesini keser (Blindsight, Truesight veya Devil's Sight yoksa).",
@@ -32329,6 +32782,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -32365,7 +32821,10 @@
          "kosul": [
           "bicim:ok-golge"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"
@@ -33067,11 +33526,10 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki bir dosta içirilir). 5 tur boyunca 12 geçici can kazanırsın ve bu geçici can sürdüğü sürece aldığın tüm ezici, delici ve kesici hasarlar 2 puan azalır.",
       "durum": "calisir",
-      "not": "12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); geçici can sürdükçe B/P/S hasarına −2 her darbede sabit azaltma (O10) ve koşul kancası ister (KATALOG-2) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda hasar azalması geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): azaltma geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
-    "riskler": "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.",
+    "riskler": "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -33083,6 +33541,25 @@
         "piercing": 2,
         "slashing": 2
        }
+      }
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "k109": {
+       "flatReduce": {
+        "bludgeoning": 2,
+        "piercing": 2,
+        "slashing": 2
+       }
+      },
+      "e209": {
+       "tempSonda": true
+      },
+      "e218": {
+       "tempBitince": true
       }
      }
     }
@@ -33116,11 +33593,10 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki dosta içirilir). 5 tur boyunca 12 geçici can kazanırsın ve bu geçici can sürdüğü sürece büyülere karşı kurtarma zarlarında avantaj alırsın.",
       "durum": "calisir",
-      "not": "12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); \"geçici can sürdükçe büyü kurtarma avantajı\" koşul kancası ister (KATALOG-2), avantaj verilmedi METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda avantaj geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): avantaj geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
-    "riskler": "Mevcut geçici canla üst üste birikmez.",
+    "riskler": "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -33129,6 +33605,21 @@
       "saveAdvAgainst": [
        "spell"
       ]
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "saveAdvAgainst": [
+       "spell"
+      ],
+      "e209": {
+       "tempSonda": true
+      },
+      "e218": {
+       "tempBitince": true
+      }
      }
     }
    }
@@ -33163,13 +33654,23 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir. 2 tur boyunca sana yapılan bütün saldırı zarları dezavantajlı olur (Dodge etkisi; hızın 0 değilse ve Blinded değilsen) ve hareketin fırsat saldırısı tetiklemez.",
-      "durum": "kismi",
-      "not": "2 tur sana yapılan saldırılar dezavantajlı (attackedDis) ve hareketin fırsat saldırısı tetiklemez (noProvoke) çalışır; Dodge koşulları (hız 0 ya da Blinded iken kapanması) bu etkiye bağlı değil",
-      "oyuncuNotu": "Oyunda hızın 0'ken ya da Blinded'ken de işler."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): hız 0, Blinded ya da Incapacitated iken savuşturma yok (`savusma`)."
      }
     ],
-    "riskler": "Alan büyülerinin kurtarma zarlarını engellemez.",
+    "riskler": "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.",
     "kimlerKullanamaz": "Herkes içebilir."
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "attackedDis": true,
+      "noProvoke": true,
+      "e218": {
+       "savusma": true
+      }
+     }
+    }
    }
   },
   {
@@ -33274,8 +33775,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki bir dosta içirilir). Üzerindeki Frightened, Charmed ve Blinded durumları anında kalkar ve 3 tur boyunca bu üç duruma karşı bağışıklık ile 10 geçici can kazanırsın.",
       "durum": "calisir",
-      "not": "3 tur Frightened/Charmed/Blinded bağışıklığı ve 10 geçici can çalışır; üzerindeki bu durumların anında kalkması eşya yolunda yok (cureOnCast yalnız büyüde işler); geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda kalan geçici can süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): süre bitince kalan geçici can gider (`tempSonda`)."
      }
     ],
     "riskler": "Paralyzed, Stunned veya Incapacitated durumundaki karakter kendi başına içemez (dostunun 5 ft yakından içirmesi gerekir).",
@@ -33294,6 +33794,25 @@
        "Charmed",
        "Blinded"
       ]
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "immune": [
+       "Frightened",
+       "Charmed",
+       "Blinded"
+      ],
+      "cureOnCast": [
+       "Frightened",
+       "Charmed",
+       "Blinded"
+      ],
+      "e209": {
+       "tempSonda": true
+      }
      }
     }
    }
@@ -33486,8 +34005,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir ve uzun dinlenmeye kadar sürer (aynı anda tek Eliksir). Süre boyunca inisiyatif zarlarına +5 bonus kazanır ve sürpriz/pusu (Surprised) dezavantajından etkilenmezsin.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): uzun dinlenmeye dek; içildiği savaşın inisiyatif sırası değişmez, sonraki savaşlarda +5 inisiyatif ve baskın dezavantajı yok.",
-      "oyuncuNotu": "Savaş sırasında içersen o savaşın sırası değişmez."
+      "not": "KATALOG-GUC (kural sürümü 218): oyun kartındaki gibiydi; not kalktı."
      }
     ],
     "riskler": "Başka bir Eliksir içildiğinde yerini yenisine bırakır; savaş başladıktan sonra içilirse o savaşın inisiyatif sırasını geriye dönük değiştirmez.",

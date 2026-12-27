@@ -3,10 +3,10 @@
  * gövdenin tam ortasına (üç altıgenin birleştiği nokta) gerçek dokunuşla kendi menüsü, düşman hedefi ve dost; hedefin üç
  * altıgeni de boyalı; Fire Bolt boş yere iki dokunuş; geri tuşunun sırası ve ana ekrandan çıkış; kendiliğinden oynayan düşman; baygın
  * karakterin menüsü; sihirbazdan kaydetmeden çıkma sorusu; büyüye bağışık hedefte tepki sorusu; Power Word Stun, Prismatic Spray ve
- * Reverse Gravity'nin hedef ya da nişan sorması (HEDEF-SOR). Ekran görüntüsü `--ekran <klasör>`.
+ * Reverse Gravity'nin hedef ya da nişan sorması (HEDEF-SOR); özel ok istemi ve "Bu tur sorma" (KATALOG-GUC; 390 ve 320 px). Ekran görüntüsü `--ekran <klasör>`.
  *
- * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>] [--bolum savas|sihirbaz|tepki|soz]` (Vite geliştirme sunucusu kendiliğinden
- * açılır; bölümler birbirinden bağımsızdır, verilmezse dördü de sırayla).
+ * Çalıştırma: `node scripts/dokunma-e2e.mjs [--ekran <klasör>] [--bolum savas|sihirbaz|tepki|soz|ok]` (Vite geliştirme sunucusu kendiliğinden
+ * açılır; bölümler birbirinden bağımsızdır, verilmezse hepsi sırayla).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -37,12 +37,12 @@ const cek = async (n) => { if (ekran) { await p.waitForTimeout(350); await p.scr
 
 /** Hazır savaş: sırada Mira (Wizard), yanında Bor, iki kurt; kayda yazılır. `baygin`: Mira 0 HP'de başlar. `bagisik` N: Mira'da Hellish
  * Rebuke var, N. seviye ve altı büyüye bağışık kurt yanında, hep isabet eder ve sıra onda. */
-const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik, soz }) => {
+const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik, soz, oklar }) => {
   const [{ loadMonsters, loadClassData, getMonster }, kurulum, oturum, kayit, zar, ornek] = await Promise.all([import('/src/data/index.ts'), import('/src/app/setup.ts'),
     import('/src/ui/session.ts'), import('/src/app/battleSave.ts'), import('/src/rules/dice.ts'), import('/src/screens/fixtures.ts')]);
   await Promise.all([loadMonsters(), loadClassData()]);
   const party = ornek.demoCharacters();
-  const plan = { party: party.map((c) => ({ id: c.id, sheet: c.id === party[0].id ? { ...c.sheet, spellNames: bagisik ? ['Fire Bolt', 'Hellish Rebuke'] : [...new Set([...c.sheet.spellNames, 'Fire Bolt'])] } : c.sheet })), enemies: [{ monster: getMonster('wolf'), count: 2 }], mapId: 'orman-kemik-acikligi', variantId: 'gunduz' };
+  const plan = { party: party.map((c) => ({ id: c.id, sheet: c.id === party[0].id ? oklar ? { ...c.sheet, classId: 'fighter', level: 5, subclassId: undefined, spellNames: [], weapons: [{ name: 'Longbow' }], itemNames: oklar } : { ...c.sheet, spellNames: bagisik ? ['Fire Bolt', 'Hellish Rebuke'] : [...new Set([...c.sheet.spellNames, 'Fire Bolt'])] } : c.sheet })), enemies: [{ monster: getMonster('wolf'), count: 2 }], mapId: 'orman-kemik-acikligi', variantId: 'gunduz' };
   for (let tohum = 1; tohum < 200; tohum++) {
     const rng = zar.seededRng(tohum);
     let s = kurulum.createMapBattle(kurulum.planParticipants(plan), plan, rng);
@@ -67,6 +67,11 @@ const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik, soz }) => {
       Object.assign(foe1, { hp: 120, maxHp: 120 });
       localStorage.setItem('rpg-battle-save', JSON.stringify(k));
     }
+    if (oklar) {
+      const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
+      Object.assign(k.events.find((e) => e.type === 'battle_started').state.combatants.foe1, { hp: 300, maxHp: 300, ac: 5 });
+      localStorage.setItem('rpg-battle-save', JSON.stringify(k));
+    }
     if (bagisik) {
       const k = JSON.parse(localStorage.getItem('rpg-battle-save'));
       const { foe1 } = k.events.find((e) => e.type === 'battle_started').state.combatants;
@@ -76,7 +81,7 @@ const kur = (secim) => p.evaluate(async ({ baygin: yatan, bagisik, soz }) => {
     return null;
   }
   return 'beklenen yaratık ilk sırayı alamadı';
-}, { baygin: false, bagisik: 0, soz: null, ...secim });
+}, { baygin: false, bagisik: 0, soz: null, oklar: null, ...secim });
 const ac = async (secim = {}) => {
   await p.goto(url);
   const h = await kur(secim);
@@ -304,6 +309,50 @@ try {
     const d = await durum();
     bekle(d.yuva[seviye - 1] === '0' && (ad === 'power-word-stun' ? d.kurt.durum.includes('Stunned') : d.kurt.hp < 120 || d.kurt.durum.length > 0), `${ad}: etki yok ${JSON.stringify(d)}`);
     adim(`${ad}: menüde harcamadı, hedef sordu; sonuç ${JSON.stringify(d.kurt)}`);
+  }
+
+  // 11) KATALOG-GUC: altı özel ok taşıyan okçu (Extra Attack). İstem dar ekrana sığar; "Bu tur sorma" ikinci atışı ve yalnız bu turu susturur.
+  if (bolum('ok')) {
+    await p.goto(url);
+    await p.evaluate(() => localStorage.setItem('rpg-battle-oto-dusman', '1'));
+    await ac({ oklar: ['Steamveil Arrow', 'Hoarfrost Arrow', 'Roaring Knockback Arrow', 'Blightbone Arrow', 'Arcing Bolt Arrow', 'Shadowpierce Arrow'] });
+    await p.evaluate(() => { Math.random = () => 0.5; });
+    const istem = p.locator('.reaction-prompt');
+    const kalan = () => p.evaluate(async () => { const { loadBattle } = await import('/src/app/battleSave.ts'); const s = loadBattle().session; return { ok: Object.entries(s.state.combatants.pc1.resources).filter(([k]) => /arrow/.test(k)).map(([, n]) => n).join(''), atis: s.events.filter((e) => e.type === 'attack_resolved' && e.actorId === 'pc1').length }; });
+    const at = async () => {
+      if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+      if (await p.locator('[data-eylem="attack"]').count()) await p.locator('[data-eylem="attack"]').tap();
+      await dokun((await govde('foe1')).orta);
+      await p.locator('.pt-body .bubble').getByRole('button', { name: 'Vur' }).first().tap();
+      await p.waitForTimeout(500);
+    };
+    const kaydet = async () => { await p.locator('.hud-corner.tl > .hud-btn').tap(); await p.getByRole('button', { name: 'Kaydet', exact: true }).tap(); return kalan(); };
+    await at();
+    bekle(await istem.count() === 1, 'ok istemi gelmedi');
+    for (const [w, h] of [[320, 568], [360, 640], [390, 844]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400);
+      // Görünür: düğmenin ortasındaki öğe kendisi (çekmecenin kaydırma alanında kesilmiyor, üstü örtülmüyor).
+      const olcu = await istem.evaluate((e) => { const q = (x) => { const r = x.getBoundingClientRect(), u = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { ad: x.textContent, boy: Math.round(r.height), alt: Math.round(r.bottom), gorunur: !!u && x.contains(u), tasma: x.scrollWidth > x.clientWidth }; }; return { alt: [...e.querySelectorAll('.reaction-alt button')].map(q), ok: [...e.querySelectorAll('.reaction-actions button')].map(q) }; });
+      await cek(`ok-istemi-${w}`);
+      bekle(olcu.ok.length === 6 && olcu.alt.length === 2 && olcu.alt.every((r) => r.gorunur && !r.tasma && r.boy >= 44 && r.alt <= h) && olcu.ok.every((r) => !r.tasma) && (h < 600 || olcu.ok.filter((r) => r.gorunur).length >= (h < 700 ? 2 : 6)), `${w}×${h} sığmıyor: ${JSON.stringify(olcu)}`);
+      adim(`ok istemi ${w}×${h}: ${olcu.alt.map((r) => r.ad).join(' | ')} görünür, ${olcu.ok.filter((r) => r.gorunur).length}/6 ok kaydırmadan`);
+    }
+    await p.locator('.reaction-alt button').last().tap();
+    await p.waitForTimeout(500);
+    await at();
+    bekle(await istem.count() === 0, 'aynı turda yine soruldu');
+    const d = await kaydet();
+    bekle(d.ok === '111111' && d.atis === 2, `iki düz ok atılmadı: ${JSON.stringify(d)}`);
+    adim('"Bu tur sorma": iki atış da düz ok, ikincisinde sorulmadı');
+    for (let tur = 0; tur < 8; tur++) {
+      if (!(await acikMi())) await p.tap('[data-testid="sheet-handle"]');
+      await p.locator('[data-eylem="end"]').tap();
+      for (let k = 0; k < 60 && await p.locator('.turn-strip .strip-item').first().getAttribute('data-side') === 'enemies'; k++) await p.waitForTimeout(250);
+      if (/Mira/.test(await p.locator('.turn-strip .strip-item').first().getAttribute('aria-label') ?? await p.locator('.turn-strip .strip-item').first().textContent() ?? '')) break;
+    }
+    await at();
+    bekle(await istem.count() === 1, 'sonraki turunda sorulmadı');
+    adim('sonraki turunda yine soruldu');
   }
   if (hatalar.length) throw new Error(hatalar[0]);
   console.log('tamam: DOKUNMA');

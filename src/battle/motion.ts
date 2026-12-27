@@ -26,6 +26,7 @@ import { ruleVersion } from './ruleVersion';
 import { isAirborne } from './flight';
 import { cageStepBlocked, cageTeleport } from './forcecage';
 import { arrivalEnterEvents, occupantAt } from './movement';
+import { itmeKapsar } from './etki218';
 import { bodyAt, isMultiHex53 } from './body';
 import { rollTag, type Rng } from '../rules/dice';
 import { resolveSave } from '../rules/attack';
@@ -157,10 +158,10 @@ export function collisionDice(remaining: number): string | null {
 }
 
 /** P11: itmeye direnç kurtulması (DC: kaynağın büyü DC'si ya da 8 + yeterlilik + STR). Başarıda olaylar (not), değilse null. */
-function pushResist(state: BattleState, targetId: string, by: string, rng: Rng): BattleEvent[] | null {
+function pushResist(state: BattleState, targetId: string, by: string, rng: Rng, feet: number): BattleEvent[] | null {
   const t = state.combatants[targetId];
   const src = state.combatants[by];
-  if (ruleVersion(state) < 42 || !t?.effects?.some((e) => e.pkPushResist) || !src || src.id === t.id) return null;
+  if (ruleVersion(state) < 42 || !t?.effects?.some((e) => e.pkPushResist && itmeKapsar(e, feet)) || !src || src.id === t.id) return null;
   const dc = src.spellSaveDc ?? 8 + src.proficiency + Math.max(0, src.modifiers.str);
   const r = resolveSave({ extra: saveDice(t, 'str'), modifier: t.saves.str, dc, mode: 'advantage' }, rollTag(rng, { by: t.id }));
   return r.success ? [{ type: 'map_note', text: `${t.name}: zorla harekete direndi (STR ${r.total} / DC ${dc})` }] : null;
@@ -184,13 +185,13 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
   if (held && katalog109On(state) && held.effects?.some((e) => e.k109?.forcedImmune)) return [];
   if (o.ses && by !== targetId && var209(held, 'sesItmez')) return [];
   if (held && (held.altitudeFt ?? 0) < 0 && !isAirborne(held) && ruleVersion(state) >= 50) return [];
-  const res = pushResist(state, targetId, by, rng);
+  const res = pushResist(state, targetId, by, rng, feet);
   if (res) return res;
   const events: BattleEvent[] = [];
   let current = state;
   // Görev YAKINDA-SIFIR Tur 4 (136+, paket `koruma.itmeAzaltFt`): zorla hareket mesafesi kısalır; `koruma.carpmaEk`: iten yaratığın çarpma eki.
   const y136 = yakindaOn(state);
-  const shorten = y136 && held && by !== targetId ? Math.max(0, ...(held.effects ?? []).map((e) => e.pushShorten136 ?? 0)) : 0;
+  const shorten = y136 && held && by !== targetId ? Math.max(0, ...(held.effects ?? []).map((e) => (itmeKapsar(e, feet) ? e.pushShorten136 ?? 0 : 0))) : 0;
   const bump = y136 && by !== targetId ? state.combatants[by]?.effects?.find((e) => e.carpmaEk136)?.carpmaEk136 : undefined;
   if (shorten > 0) {
     feet = Math.max(0, feet - shorten);

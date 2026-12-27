@@ -13,8 +13,9 @@ import { resourceLeft, type BattleEvent, type Combatant } from './types';
 import type { Ability } from '../rules/abilities';
 import type { Skill } from '../rules/skills';
 
-function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill?: string, ability?: Ability): ExtraDie[] {
+function diceOn(c: Combatant | undefined, on: 'attack' | 'save' | 'check', skill?: string, ability?: Ability, buyu = false): ExtraDie[] {
   return (c?.effects ?? [])
+    .filter((e) => !e.dice?.buyu || buyu)
     .filter((e) => e.dice?.on.includes(on) && (on !== 'check' || !e.dice.skill || e.dice.skill === skill)
       // Görev BOSS-ESYA-KANCA (113): yeteneğe bağlı zar (Kâbus Sisi WIS) yalnız o yeteneğin kurtarmasında.
       && (!e.dice.ability || e.dice.ability === ability)
@@ -141,7 +142,8 @@ function exhaustionDice(c: Combatant | undefined): ExtraDie[] {
 }
 
 /** Saldırı zarına (Bless +1d4, Bane −1d4). */
-export const attackDice = (c: Combatant | undefined): ExtraDie[] => [...diceOn(c, 'attack'), ...exhaustionDice(c), ...secondChances(c, 'attack')];
+/** `buyu`: büyü saldırısı (yalnız büyü saldırısına işleyen zar, KATALOG-GUC `dice.buyu`). */
+export const attackDice = (c: Combatant | undefined, buyu = false): ExtraDie[] => [...diceOn(c, 'attack', undefined, undefined, buyu), ...exhaustionDice(c), ...secondChances(c, 'attack')];
 /** CILA: süren etkinin save'e sabit eklentisi (Slow: DEX −2; zar atılmaz). */
 function saveModDice(c: Combatant | undefined, ability: Ability | undefined): ExtraDie[] {
   if (!ability) return [];

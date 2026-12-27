@@ -214,6 +214,7 @@ import { useDiceFlow, type RemoteAsker } from './ui/diceFlow';
 import { DicePrompt } from './ui/DicePrompt';
 import { ReactionPrompt } from './ui/ReactionPrompt';
 import { reactionDecider, useReactionPolicies } from './ui/reactionSetting';
+import { okSorma } from './ui/okSorma';
 import { diceLead, diceSeenAtStart, diceTimings, diceTitle, keptIndex, liveDiceRolls, useDiceAnimSetting } from './ui/diceAnim';
 import type { TrayItem } from './ui/DiceTray';
 import { diceThemeOf } from './ui/diceTheme';
@@ -815,7 +816,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     reaction: (r) => kopru.current?.remote.reaction(r) ?? null,
     close: (id) => kopru.current?.remote.close(id),
   };
-  const localDecider = reactionDecider(policies, isPlayer);
+  // Görev KATALOG-GUC: "Bu tur sorma" yalnız bu cihazda; odada üyenin istemi kendi cihazında sorulur ve orada susar.
+  const [okSus] = useState(okSorma);
+  const localDecider = (req: ReactionRequest) => okSus.karar(stateRef.current, req, reactionDecider(policies, isPlayer));
   // Görev ILK-SAVAS: eğitimde tepki ve seçim (bayılt, fırsat saldırısı) sorulmaz; motorun önerisi uygulanır (ayara dokunulmaz).
   const decider = (req: ReactionRequest) => egitim ? req.suggested : (odaId && odaMod.current?.uzakSahipMi(odaId, stateRef.current, req.reactorId) ? 'ask' as const : localDecider(req));
   const uzakBitti = (hata: string | null) => { const k = aktifUzak.current; if (!k) return; aktifUzak.current = null; kopru.current?.sonuc(k, hata); };
@@ -844,7 +847,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     istemRef.current = null;
     if (p?.kind === 'dice') p.answer(Array.isArray(v) ? (v as number[]) : null);
     else if (p?.kind === 'reaction') p.answer(v as ReactionAnswer);
-  }, Math.random, (req) => reactionDecider(policies, () => true)(req));
+  }, Math.random, (req) => okSus.karar(stateRef.current, req, reactionDecider(policies, () => true)));
   const uzakFlowRef = useRef(uzakFlow);
   uzakFlowRef.current = uzakFlow;
   useEffect(() => props.watch?.prompts?.((p) => {
@@ -3425,6 +3428,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     seenDamage.current = r.session.events.length;
                     seenDice.current = r.session.events.length;
                     setDiceQueue([]);
+                    okSus.sifirla();
                     setSession(r.session); toast(B.loaded);
                   } else toast(r.error);
                   setOptionsOpen(false);
@@ -4641,7 +4645,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
 {inPt(<>
           {dice.reaction && (
             <ReactionPrompt key={`${dice.reaction.reactorId}:${dice.reaction.trigger}:${session.events.length}`} request={dice.reaction} state={state} onAnswer={dice.answer}
-              {...(dice.reactionRemote ? { note: t().odaCevrimici.remoteWait(state.combatants[dice.reaction.reactorId]?.name ?? '?') } : {})} />
+              {...(dice.reactionRemote ? { note: t().odaCevrimici.remoteWait(state.combatants[dice.reaction.reactorId]?.name ?? '?') }
+                : { onSorma: () => { okSus.sustur(state, dice.reaction!.reactorId); dice.answer(null); } })} />
           )}
           {dice.pending && (
             <DicePrompt key={dice.pending.step} request={dice.pending.request}
@@ -4650,7 +4655,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
               {...(dice.pending.remote ? { note: t().odaCevrimici.remoteWait(dice.pending.request.by ? state.combatants[dice.pending.request.by]?.name ?? '?' : '?') } : {})} />
           )}
           {uzakFlow.reaction && (
-            <ReactionPrompt key={`uzak:${istemRef.current?.id ?? ''}`} request={uzakFlow.reaction} state={state} onAnswer={uzakFlow.answer} note={t().odaCevrimici.remoteFrom} />
+            <ReactionPrompt key={`uzak:${istemRef.current?.id ?? ''}`} request={uzakFlow.reaction} state={state} onAnswer={uzakFlow.answer} note={t().odaCevrimici.remoteFrom}
+              onSorma={() => { okSus.sustur(state, uzakFlow.reaction!.reactorId); uzakFlow.answer(null); }} />
           )}
           {uzakFlow.pending && (
             <DicePrompt key={`uzak:${istemRef.current?.id ?? ''}`} request={uzakFlow.pending.request} note={t().odaCevrimici.remoteFrom}

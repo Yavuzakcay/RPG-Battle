@@ -467,6 +467,8 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       if (cmd.free && (spell.level === 0 || (!freeCastResource(actor, spell.name, cmd.slotLevel, true) && !(buyucu93On(state) && !actor.spellNames.includes(spell.name) && anyListResource(actor, spell))))) return fail('Bu büyü slotsuz yapılamaz (kullanım hakkı yok ya da büyü listede değil).');
       // Kuyruk P11: bilinmeyen büyü (paket çalınan/kopya) slotsuz yapılır.
       const usesSlot = spell.level > 0 && !cmd.free && !freeCast(actor, spell.name, cmd.slotLevel) && actor.spellNames.includes(spell.name);
+      // Görev KATALOG-GUC (218+): yalnız eşya gücünün hakkıyla yapılan büyü (Element Uyumu) yuvayla yapılamaz.
+      if (usesSlot && actor.itemOnlySpells?.includes(spell.name) && actor.freeSpells?.[spell.name]?.startsWith('pk-esya-')) return fail(`${spell.name}: yalnız eşyanın bedava hakkıyla yapılır; hakkın yok.`);
       const key = turnKey(state);
       // Görev SORCERER: Quickened Spell: eylemlik büyü bonus eylemle.
       // Kuyruk 19: canavarın bonus eylem büyüsü (Divine Aid, Misty Step; kaynak `mspell-b:`) slotsuz yapımda bonus eylemle.

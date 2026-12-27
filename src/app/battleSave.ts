@@ -62,6 +62,7 @@ export { saveBattle, serializeSession } from './savasKaydi';
  * 43: Görev LAV-GOLU-153 (kural sürümü 153): başlangıç durumunda `map.haritaSurum` (dondurulmuş eski hâli olan haritanın güncel hâli).
  * 46: Görev SRD-KALAN (kural sürümü aynı): `trap_set` olayı ve durumda `map.traps` (Game Master'ın koyduğu SRD örnek tuzakları).
  * 47: Görev YOLDAS-DUDUK (kural sürümü 215): `companion_called`, `companion_permission` olayları, `summon_vanished` nedeni `recalled`, savaşçıda `duduk`.
+ * 48: Görev KATALOG-GUC (kural sürümü 218): hasar etkisi `kozmik_catlak`, `slot_created.pact`, tepki tetiği `ammo` (özel ok seçimi).
  * Eski sürümler oynatılmaz: "yüklenemedi".
  */
 export { SAVE_VERSION } from './saveKey';
