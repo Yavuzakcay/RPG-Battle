@@ -265,11 +265,14 @@ describe('KARADUL-BICIM: efsanevi eylemler', () => {
     expect(efs(r).id).toBeUndefined();
     expect(r.c('A').legendaryLeft).toBe(0);
   });
-  it('kurtulan zarar görmez ve Restrained olmaz', () => {
+  it('Ağ Sağanağı\'ndan kurtulan yarım hasar alır, Restrained olmaz', () => {
     const r = gir(14, { b: { saves: { ...LOW, dex: 60 } } });
     const x = efs(r);
     const e = x.evs.find((y) => y.type === 'save_resolved') as Extract<BattleEvent, { type: 'save_resolved' }>;
-    expect([e.success, e.appliedDamage, r.c('B').conditions.includes('Restrained')]).toEqual([true, 0, false]);
+    const atilan = e.damageRolls.reduce((t, n) => t + n, 0);
+    expect(e.damageRolls).toHaveLength(3);
+    expect([e.success, e.appliedDamage, r.c('B').conditions.includes('Restrained')]).toEqual([true, Math.floor(atilan / 2), false]);
+    expect(e.appliedDamage).toBeGreaterThan(0);
   });
   it('Sıçrayış: erişimde düşman yokken hızının yarısı kadar yürüyüp bacakla vurur', () => {
     const r = gir(14, { aPos: { col: 3, row: 3 }, bPos: { col: 7, row: 3 } });
