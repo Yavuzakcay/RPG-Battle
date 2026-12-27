@@ -268,3 +268,43 @@ describe('yapay zekânın çağırması', () => {
     expect(u.type === 'call_companion' && (getMonster(u.canavar).fly ?? 0)).toBeGreaterThan(0);
   });
 });
+
+// Görev BINEK-DENIZ-HAVA (223): düdükle gelen eğitimli yaratığa binilince kontrollü; bağı çağrılan yaratıkta da çalışır.
+describe('düdükle çağırıp binme (223)', () => {
+  /** Çağırır, binici yanına konur, biner. */
+  const cagirBin = (duduk: string, id: string, v = 223) => {
+    let s: BattleState = { ...basla([sahip(20, [duduk])]), kuralSurumu: v };
+    s = koy(s, 'foe1', { hp: 900, maxHp: 900 });
+    s = tamam(s, cagri(s, duduk, id)).state;
+    const y = savastakiYoldas(s, 'pc1')!;
+    const yer = [...Array(13).keys()].flatMap((r) => [...Array(13).keys()].map((c) => ({ col: y.pos!.col - 6 + c, row: y.pos!.row - 6 + r })))
+      .find((h) => !yerlesmeSorunu(s, s.combatants.pc1!, h) && gap(s, { ...s.combatants.pc1!, pos: h }, y) === 1)!;
+    s = koy(s, 'pc1', { pos: yer });
+    return { s, y, r: yap(s, { type: 'mount', actorId: 'pc1', mountId: y.id }) };
+  };
+  it.each([['steel-whistle', 'hippogriff'], ['steel-whistle', 'griffon'], ['steel-whistle', 'pegasus'], ['steel-whistle', 'night-raven'], ['steel-whistle', 'white-eagle'], ['wooden-whistle', 'skyelk'],
+    ['steel-whistle', 'manta-otter'], ['golden-whistle', 'coral-tortoise'], ['steel-whistle', 'coral-seadragon-young'], ['golden-whistle', 'coral-seadragon'], ['diamond-whistle', 'coral-seadragon-elder']])('%s: %s çağrılır, binilir, kontrollü', (d, id) => {
+    const { s, y, r } = cagirBin(d, id);
+    expect(s.combatants[y.id]!.controlledBy).toBeUndefined();
+    if (!r.ok) throw new Error(r.error);
+    expect(r.state.combatants[y.id]!.controlledBy).toBe('pc1');
+    // İnince yine kendi turunda (bugünkü gibi).
+    const in_ = tamam(r.state, { type: 'dismount', actorId: 'pc1' }).state;
+    expect(in_.combatants[y.id]!.controlledBy).toBeUndefined();
+  });
+  it('Mercan Kabuğu ve taş ejderhanın bağı çağrılanda da çalışır; bağlı ejderha da kontrollü', () => {
+    const m = cagirBin('golden-whistle', 'coral-seadragon').r;
+    if (!m.ok) throw new Error(m.error);
+    expect(m.state.combatants.pc1!.effects?.some((e) => e.name === 'Mercan Kabuğu' && e.waterBreathing)).toBe(true);
+    const e = cagirBin('sapphire-whistle', 'alphawyrm');
+    if (!e.r.ok) throw new Error(e.r.error);
+    expect(e.r.state.combatants[e.y.id]!.controlledBy).toBe('pc1');
+    expect(e.r.state.combatants.pc1!.effects?.some((x) => x.sourceId === e.y.id)).toBe(true);
+  });
+  it('222: Hippogriff genel düdükle gelmez; çağrılan at kontrollü olmaz', () => {
+    const s = { ...basla([sahip(20, ['steel-whistle'])]), kuralSurumu: 222 };
+    expect(hata(s, cagri(s, 'steel-whistle', 'hippogriff'))).not.toBeNull();
+    const { r, y } = cagirBin('steel-whistle', 'warhorse', 222);
+    if (r.ok) expect(r.state.combatants[y.id]!.controlledBy).toBeUndefined();
+  });
+});

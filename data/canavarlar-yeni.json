@@ -2364,6 +2364,127 @@
    "imza": "var"
   },
   {
+   "id": "night-raven",
+   "name": "Night Raven",
+   "size": "L",
+   "ac": 14,
+   "hp": 45,
+   "speed": 10,
+   "fly": 80,
+   "avatar": "boss/night-raven.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 14,
+    "int": 3,
+    "wis": 14,
+    "cha": 7
+   },
+   "skills": {
+    "perception": 4,
+    "stealth": 5
+   },
+   "darkvision": 120,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Beak",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Piercing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Talons",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Flyby. Multiattack: The Night Raven makes one Beak attack and one Talons attack.",
+   "unsupported": [
+    "Trait: Flyby"
+   ],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "white-eagle",
+   "name": "White Eagle",
+   "size": "L",
+   "ac": 13,
+   "hp": 59,
+   "speed": 10,
+   "fly": 80,
+   "avatar": "boss/white-eagle.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 14,
+    "int": 3,
+    "wis": 14,
+    "cha": 7
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 0,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Beak",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Piercing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Talons",
+     "bonus": 6,
+     "damage": "8 (1d8 + 4) Slashing damage.",
+     "damageDice": "1d8+4",
+     "damageType": "slashing",
+     "rider": "If it moved at least 20 feet straight toward the target, +1d8 Slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The White Eagle makes one Beak attack and one Talons attack.",
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Talons": {
+     "charge": {
+      "feet": 20,
+      "extra": [
+       {
+        "dice": "1d8",
+        "type": "slashing"
+       }
+      ]
+     },
+     "text": "If it moved at least 20 feet straight toward the target, +1d8 Slashing",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
    "id": "gonca-i-bukrek",
    "name": "Gonca-i Bükrek",
    "size": "G",
@@ -2779,6 +2900,43 @@
     "derinlikler-mantar-magarasi"
    ]
   },
+  "night-raven": {
+   "tema": "Dağ",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "orman-heykel-golu",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "white-eagle": {
+   "tema": "Dağ",
+   "ortam": [
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "gemi",
+    "ada"
+   ]
+  },
   "gonca-i-bukrek": {
    "tema": "Çöl",
    "ortam": [
@@ -2975,6 +3133,14 @@
     "Frightened"
    ]
   },
+  "night-raven": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "white-eagle": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
   "gonca-i-bukrek": {
    "type": "monstrosity",
    "conditionImmunities": [
@@ -3119,6 +3285,14 @@
   "koro-yi-nisyan": {
    "tr": "Koro-yı Nisyan",
    "en": "Choir of Oblivion"
+  },
+  "night-raven": {
+   "tr": "Gece Kuzgunu",
+   "en": "Night Raven"
+  },
+  "white-eagle": {
+   "tr": "Ak Kartal",
+   "en": "White Eagle"
   },
   "gonca-i-bukrek": {
    "tr": "Gonca-i Bükrek",
@@ -4249,6 +4423,45 @@
     "tur": "legendary"
    }
   ],
+  "night-raven": [
+   {
+    "anahtar": "night-raven/trait:flyby",
+    "ad": "Flyby",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "night-raven/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "night-raven/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   },
+   {
+    "anahtar": "night-raven/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "white-eagle": [
+   {
+    "anahtar": "white-eagle/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "white-eagle/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   },
+   {
+    "anahtar": "white-eagle/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
@@ -4529,6 +4742,14 @@
   "koro-yi-nisyan": {
    "tr": "Bir kasabanın altında yaşar; dokuz halktan birer yüz taşır ve durmadan tek bir nota söyler. Şarkıyı duyan ona dokunamaz, aldıklarını da hatırlamaz; geriye fazladan bir tabak, sahibi bilinmeyen bir oda kalır. Kulağı duymayan etkilenmez.",
    "en": "It lives beneath a town, bearing one face from each of nine peoples and singing a single unending note. Those who hear the song cannot touch it, nor remember what it took; all that remains is an extra plate, a room whose owner no one knows. Those who cannot hear are not affected."
+  },
+  "night-raven": {
+   "tr": "Dağ geçitlerinde ve bataklık sislerinde gece uçan dev bir kuzgun; haberciler onu eyerleyip karanlıkta yol alır.",
+   "en": "A giant raven that flies by night through mountain passes and swamp mists; messengers saddle it to travel in the dark."
+  },
+  "white-eagle": {
+   "tr": "Karlı zirvelerde ve deniz kayalıklarında yuva yapan dev bir kartal; yavruyken alışan, binicisini ömür boyu taşır.",
+   "en": "A giant eagle that nests on snowy peaks and sea cliffs; one raised by hand carries its rider for life."
   },
   "gonca-i-bukrek": {
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
@@ -4959,6 +5180,28 @@
    "nefes": 62,
    "turGercek": 72,
    "lr": 3
+  },
+  "night-raven": {
+   "cr": 2,
+   "rol": "siradan",
+   "ac": 14,
+   "hp": 45,
+   "atk": 6,
+   "dc": 12,
+   "tur": 17,
+   "vurus": 2,
+   "turGercek": 16
+  },
+  "white-eagle": {
+   "cr": 2,
+   "rol": "siradan",
+   "ac": 13,
+   "hp": 59,
+   "atk": 6,
+   "dc": 12,
+   "tur": 17,
+   "vurus": 2,
+   "turGercek": 16
   },
   "gonca-i-bukrek": {
    "cr": 27,

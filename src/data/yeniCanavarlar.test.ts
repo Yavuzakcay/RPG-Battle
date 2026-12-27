@@ -41,6 +41,8 @@ const TABLO: Record<string, [string, string, string, number]> = {
   'cursed-executioner': ['boss', 'L', 'undead', 14], efsunbaga: ['boss', 'H', 'monstrosity', 14], 'horned-huntsman': ['boss', 'M', 'fey', 14], 'cursed-judge': ['boss', 'L', 'undead', 15],
   'maelstrom-maw': ['boss', 'H', 'monstrosity', 15], 'walking-grove': ['boss', 'H', 'plant', 15], 'cursed-jailer': ['boss', 'H', 'aberration', 16],
   'koro-yi-nisyan': ['boss', 'H', 'aberration', 17], 'gonca-i-bukrek': ['buyukBoss', 'G', 'monstrosity', 27],
+  // Görev BINEK-DENIZ-HAVA: füzyon olmayan iki binek kuş.
+  'night-raven': ['siradan', 'L', 'beast', 2], 'white-eagle': ['siradan', 'L', 'beast', 2],
 };
 const LANETLI = ['cursed-gladiator', 'cursed-king', 'cursed-oathbreaker', 'cursed-executioner', 'cursed-judge', 'cursed-jailer'];
 const lrBeklenen = (cr: number) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
@@ -53,7 +55,7 @@ beforeAll(async () => {
 });
 
 describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
-  it('35 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
+  it('37 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
     expect(Y.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(yeniMonsters().map((m) => m.id)).toEqual(Y.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);
@@ -179,7 +181,8 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
     for (const m of Y.canavarlar) {
       const a = A[m.id]!;
       expect(a?.tr && a.en, m.id).toBeTruthy();
-      expect(cumle(a.tr), m.id).toBeGreaterThanOrEqual(2);
+      // BINEK-DENIZ-HAVA: binek kuşların anlatısı tek cümle.
+      expect(cumle(a.tr), m.id).toBeGreaterThanOrEqual(m.creatureType === 'beast' ? 1 : 2);
       expect(cumle(a.tr), m.id).toBeLessThanOrEqual(4);
       expect(dex.find((x) => x.id === m.id)!.desc?.tr, m.id).toBe(a.tr);
     }

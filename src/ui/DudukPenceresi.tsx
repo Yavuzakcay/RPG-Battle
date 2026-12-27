@@ -7,8 +7,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { cagriHali, cagriKartlari, dudukRenkleri, type CagriKarti } from '../app/duduk';
 import { yoldasKarti } from '../app/yoldas';
 import { GERI, useGeri } from '../app/geriTusu';
-import type { Monster } from '../data';
-import { t } from '../i18n';
+import { canavarAileleri, type Monster } from '../data';
+import { getLang, t } from '../i18n';
 import { DUDUKLER, girisCani, type SikYoldas } from '../rules/duduk';
 import type { CagiranBilgisi } from '../rules/dudukKural';
 import { Cip, CrSecimi, crSuzgeci, YaratikOzeti, useCanavarlar } from './dudukOrtak';
@@ -53,10 +53,13 @@ function Icerik(props: DudukPenceresiProps) {
   // İlk açılışta çağrılabilecek yaratığı olan en güçlü düdük.
   const [duduk, setDuduk] = useState(() => [...cagiran.dudukler].reverse().find((d) => cagriHali({ ...cagiran, dudukler: [d] }) === 'hazir') ?? cagiran.dudukler[0] ?? '');
   const [ara, setAra] = useState(''), [cr, setCr] = useState(''), [sik, setSik] = useState(false), [renk, setRenk] = useState<string | null>(null);
-  const [tur, setTur] = useState<'hayvan' | 'fuzyon' | null>(null), [ucar, setUcar] = useState(false), [yuzer, setYuzer] = useState(false), [kac, setKac] = useState(SAYFA);
+  const [tur, setTur] = useState<'hayvan' | 'fuzyon' | null>(null), [ucar, setUcar] = useState(false), [yuzer, setYuzer] = useState(false), [binek, setBinek] = useState(false), [kac, setKac] = useState(SAYFA);
   const tumu = useMemo(() => cagriKartlari(cagiran, duduk, props.sik), [cagiran, duduk, props.sik]);
   const genel = DUDUKLER[duduk]?.tur === 'genel', renkler = dudukRenkleri(duduk), uzun = genel && tumu.length > KISA_LISTE;
-  const kartlar = uzun ? cagriKartlari(cagiran, duduk, props.sik, { ara, sik, tur, ucar, yuzer, ...crSuzgeci(cr) }) : renk ? tumu.filter((k) => k.renk === renk) : tumu;
+  const kartlar = uzun ? cagriKartlari(cagiran, duduk, props.sik, { ara, sik, tur, ucar, yuzer, binek, ...crSuzgeci(cr) }) : renk ? tumu.filter((k) => k.renk === renk) : tumu;
+  // Aile sayfa sınırında bölünmez.
+  let son = kac;
+  while (kartlar[son]?.aile && kartlar[son]!.aile === kartlar[son - 1]?.aile) son++;
   // Seçili düdük yana kayan sırada görünür kalsın.
   const secili = useRef<HTMLDivElement | null>(null);
   useEffect(() => { const x = secili.current?.querySelector<HTMLElement>('.chip.on'), k = secili.current; if (x && k) k.scrollLeft = x.offsetLeft - k.offsetLeft - (k.clientWidth - x.offsetWidth) / 2; }, [duduk]);
@@ -77,6 +80,7 @@ function Icerik(props: DudukPenceresiProps) {
             {(['hayvan', 'fuzyon'] as const).map((x) => <Cip key={x} acik={tur === x} testid={`duduk-suz-${x}`} onClick={() => degis(setTur)(tur === x ? null : x)}>{D.suz[x]}</Cip>)}
             <Cip acik={ucar} testid="duduk-suz-ucar" onClick={() => degis(setUcar)(!ucar)}>{D.suz.ucar}</Cip>
             <Cip acik={yuzer} testid="duduk-suz-yuzer" onClick={() => degis(setYuzer)(!yuzer)}>{D.suz.yuzer}</Cip>
+            <Cip acik={binek} testid="duduk-suz-binek" onClick={() => degis(setBinek)(!binek)}>{D.suz.binek}</Cip>
           </div>
         </>
       )}
@@ -87,11 +91,23 @@ function Icerik(props: DudukPenceresiProps) {
       )}
       {tumu.length > 0 && kartlar.length === 0 && <p className="mute">{D.sonucYok}</p>}
       <ul className="duduk-liste">
-        {kartlar.slice(0, kac).map((k, i) => <Kart key={`${k.m.id}:${k.ad ?? ''}:${i}`} k={k} duduk={duduk} {...props} />)}
+        {gruplar(kartlar, son).map((g, i) => g.length > 1 ? (
+          <li key={`aile:${g[0]!.aile}`} className="duduk-aile" data-testid="duduk-aile">
+            <strong>{canavarAileleri.get(g[0]!.m.id)?.[getLang()]}</strong>
+            <ul className="duduk-liste">{g.map((k) => <Kart key={k.m.id} k={k} duduk={duduk} {...props} />)}</ul>
+          </li>
+        ) : <Kart key={`${g[0]!.m.id}:${g[0]!.ad ?? ''}:${i}`} k={g[0]!} duduk={duduk} {...props} />)}
       </ul>
-      {kartlar.length > kac && <button type="button" className="ghost duduk-daha" data-testid="duduk-daha" onClick={() => setKac(kac + SAYFA)}>{D.dahaGoster(Math.min(SAYFA, kartlar.length - kac))}</button>}
+      {kartlar.length > son && <button type="button" className="ghost duduk-daha" data-testid="duduk-daha" onClick={() => setKac(kac + SAYFA)}>{D.dahaGoster(Math.min(SAYFA, kartlar.length - son))}</button>}
     </>
   );
+}
+
+/** Yan yana duran aile üyeleri tek grup, ötekiler tek başına. */
+function gruplar(kartlar: CagriKarti[], son: number): CagriKarti[][] {
+  const out: CagriKarti[][] = [];
+  for (const k of kartlar.slice(0, son)) { const g = out.at(-1); if (k.aile && g?.[0]?.aile === k.aile) g.push(k); else out.push([k]); }
+  return out;
 }
 
 function Kart(props: DudukPenceresiProps & { k: CagriKarti; duduk: string }) {
@@ -101,7 +117,7 @@ function Kart(props: DudukPenceresiProps & { k: CagriKarti; duduk: string }) {
     <li className={`duduk-kart${neden ? ' kapali' : ''}`}>
       <button type="button" className="duduk-sec" data-yoldas={k.m.id} data-testid="duduk-kart" aria-disabled={!!neden} onClick={() => { if (!neden) props.onSec(duduk, k.m.id, k.ad, ad); }}>
         <YaratikOzeti m={k.m} ad={k.ad} {...(durum && !durum.dustu ? { hp: girisCani(durum, k.m.id, m.hp) } : {})}
-          ek={[k.renk ? D.renk[k.renk] : '', k.evre !== undefined ? D.evre[k.evre] : '', k.ucar && D.suz.ucar, k.yuzer && D.suz.yuzer, durum?.bitkinlik && !durum.dustu ? D.bitkinlik(durum.bitkinlik) : '']}>
+          ek={[k.renk ? D.renk[k.renk] : '', k.evre !== undefined ? D.evre[k.evre] : canavarAileleri.get(k.m.id)?.evre[getLang()], k.binek && D.binek, k.ucar && D.suz.ucar, k.yuzer && D.suz.yuzer, durum?.bitkinlik && !durum.dustu ? D.bitkinlik(durum.bitkinlik) : '']}>
           {neden && <small className="duduk-neden">{neden}</small>}
           {yer?.boy && yer.boy !== (m.size ?? 'M') && <small className="duduk-boy" data-testid="duduk-boy">⤡ {D.boyda(t().atolyeUi.sizes[yer.boy] ?? yer.boy)}</small>}
         </YaratikOzeti>

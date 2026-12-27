@@ -1,4 +1,4 @@
-// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve füzyon hayvanları (assets-ham/fuzyon/; KESIM-VE-EKLEME 26 + FUZYON-50 20 + FUZYON-56 6) kesimi.
+// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve füzyon hayvanları (assets-ham/fuzyon/; KESIM-VE-EKLEME 26 + FUZYON-50 20 + FUZYON-56 6; BINEK-DENIZ-HAVA 3 çizim) kesimi.
 //   node scripts/yeni-canavar-gorsel.mjs [--grup yaratik|karaMalek|fuzyon|giris] [--kimlik a,b] [--kuru]
 // Çıktı: public/boss/<görsel kimliği>.webp (uzun kenar 512, sıkı kırpım; hem Dungeondex vitrini hem savaş jetonu, ölçek boyut
 // sınıfından: data/token-sizes.json), public/boss-giris/<kimlik>.webp (boss giriş kartı; kesilmez), data/yeni-canavar-gorsel.json,
@@ -32,6 +32,8 @@ const GRUP = opt('--grup');
 const ONLY = opt('--kimlik')?.split(',');
 const SRC_BOSS = opt('--kaynak') ?? 'assets-ham/boss';
 const SRC_FUZ = opt('--fuzyon-kaynak') ?? 'assets-ham/fuzyon';
+/** Görev BINEK-DENIZ-HAVA: `binek` alanlı kayıtların kaynağı (`<bu klasör>/<binek>/<dosya>`). */
+const SRC_BINEK = opt('--binek-kaynak') ?? 'assets-ham/binek';
 const OUT = 'public/boss';
 const OUT_GIRIS = 'public/boss-giris';
 const OUT_PX = 512;
@@ -92,6 +94,10 @@ const YARATIK = [
   { id: 'koro-yi-nisyan', dosya: 'koro-yi-nisyan', parca: 'hepsi' },
   { id: 'gonca-i-bukrek', dosya: 'sand-worm' },
   { id: 'gonca-i-bukrek-bas', kayit: 'gonca-i-bukrek', dosya: 'sand-worm-bas', rol: 'jeton', parca: 'hepsi' },
+  // Görev BINEK-DENIZ-HAVA: iki binek kuş (2048 kare, sağa bakar). Tüy aralarından görünen macenta renk anahtarıyla temizlenir;
+  // Ak Kartal'da soluk pembe tüy kenarı griye çekilir (`notr`).
+  { id: 'night-raven', binek: 'hava', dosya: 'binek-gece-kuzgunu', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'white-eagle', binek: 'hava', dosya: 'binek-ak-kartal', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], notr: true } },
   // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
   { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
   { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },
@@ -171,6 +177,13 @@ const FUZYON = [
   { id: 'butterlizard', dosya: 'fuzyon-kertenkelebek', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]] } },
   { id: 'parrot-gull', dosya: 'fuzyon-papagan-marti', kutu: [0, 0, 2048, 2048] },
   { id: 'unlucky-wasp', dosya: 'fuzyon-ugur-arisi', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]], notr: true } },
+  // Görev BINEK-DENIZ-HAVA: deniz binekleri (tek dosya, sağa bakar). Mercan Ejderi'nin üç evresi aynı çizimi kullanır (`ayni`: dosya
+  // o kaydın; jeton ölçeği boydan, Ulu evrede ayrıca `jetonOlcek`).
+  { id: 'manta-otter', binek: 'deniz', dosya: 'binek-samur-vatoz', kutu: [0, 0, 2304, 1728], parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'coral-tortoise', binek: 'deniz', dosya: 'binek-mercan-kaplumbaga', kutu: [0, 0, 2048, 2048], parca: 'enBuyuk' },
+  { id: 'coral-seadragon-young', ayni: 'coral-seadragon' },
+  { id: 'coral-seadragon', binek: 'deniz', dosya: 'binek-mercan-ejderi', kutu: [0, 0, 2048, 2048], parca: 'enBuyuk' },
+  { id: 'coral-seadragon-elder', ayni: 'coral-seadragon' },
 ];
 
 
@@ -305,8 +318,9 @@ const atlanan = [];
 const kontrol = { yaratik: [], karaMalek: [], fuzyon: [] };
 const secili = (id) => !ONLY || ONLY.includes(id);
 
-if (!GRUP || GRUP === 'yaratik') for (const y of YARATIK.filter((q) => secili(q.id))) {
-  const src = resolveSrc(SRC_BOSS, y.dosya);
+if (!GRUP || GRUP === 'yaratik') for (const y of YARATIK) {
+  if (!secili(y.id)) { const b = diskten(y.id); if (b) kontrol.yaratik.push([y.id, b]); continue; }
+  const src = resolveSrc(y.binek ? path.join(SRC_BINEK, y.binek) : SRC_BOSS, y.dosya);
   if (!src) { atlanan.push(`${y.id}: kaynak yok (${y.dosya})`); continue; }
   const r = await kes(src, y);
   yaz(OUT, y.id, r.webp);
@@ -404,8 +418,9 @@ if (!GRUP || GRUP === 'karaMalek') {
 if (!GRUP || GRUP === 'fuzyon') {
   const sayfaOnbellek = new Map();
   for (const f of FUZYON) {
-    if (!secili(f.id)) { const b = diskten(f.id); if (b) kontrol.fuzyon.push([f.id, b]); continue; }
-    const src = resolveSrc(SRC_FUZ, f.dosya);
+    if (!secili(f.id) && !f.ayni) { const b = diskten(f.id); if (b) kontrol.fuzyon.push([f.id, b]); continue; }
+    if (f.ayni) continue;
+    const src = resolveSrc(f.binek ? path.join(SRC_BINEK, f.binek) : SRC_FUZ, f.dosya);
     if (!src) { atlanan.push(`${f.id}: kaynak yok (${f.dosya})`); continue; }
     let r;
     if (f.kutu) {
@@ -435,6 +450,7 @@ if (!GRUP || GRUP === 'fuzyon') {
     yaz(OUT, f.id, r.webp);
     const { webp, ...olc } = r;
     veri.fuzyon[f.id] = { dosya: `boss/${f.id}.webp`, kaynak: path.basename(src), ...(f.kutu ? { kutu: f.kutu } : { hucre: f.hucre }), ...(f.ayna ? { ayna: true } : {}), ...olc };
+    for (const a of FUZYON.filter((q) => q.ayni === f.id)) veri.fuzyon[a.id] = { ...veri.fuzyon[f.id], ayni: f.id };
     kontrol.fuzyon.push([f.id, webp]);
     console.log(f.id.padEnd(18), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, r.efektSilinen ? `efekt ${r.efektSilinen}` : '');
   }
@@ -443,7 +459,7 @@ if (!GRUP || GRUP === 'fuzyon') {
 if (!DRY) {
   const sirali = (o, list) => Object.fromEntries([...list.filter((id) => o[id]), ...Object.keys(o).filter((id) => !list.includes(id))].map((id) => [id, o[id]]));
   fs.writeFileSync(JSON_YOL, `${JSON.stringify({
-    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
+    _not: 'Görev KESIM-VE-EKLEME: yeni yaratıkların, Kara Malek\'in ve füzyon hayvanlarının görselleri; node scripts/yeni-canavar-gorsel.mjs üretir (kaynak depo dışı assets-ham/boss/, assets-ham/fuzyon/), elle düzenlenmez. `dosya` public/ altındaki yol (Dungeondex vitrini ve savaş jetonu; jeton ölçeği boyut sınıfından). `yaratik`: kayıt kimliği → ilk görünüm (savaşta kullanılan); `jeton` farklı harita jetonu (Gonca-i Bükrek: yalnız kumdan fırlamış baş), `gorunum` iki görünümlü kayıtta görünüm adı. `ikinci`: ikinci görünümler (yalnız Dungeondex; `kayit` bağlı kayıt; görünüm değişimi 2. görevde). `npc`: Kaşgarlı Mamut (stat yok, bağlanmaz). `giris`: boss giriş kartı görseli (kesilmez). `karaMalek`: yedi renk, aynı siluet (`maske: ortak` = kara-malek.jpg\'nin maskesi, `uyum` maskenin dosyaya uyumu %); bağlanmaz (3. görev). `fuzyon`: füzyon hayvanları (KESIM-VE-EKLEME 26 + FUZYON-50 20; `hucre` 2×2 sayfadaki yer, `kutu` kolajdaki panel kutusu kaynak px; `boya` kesimden önce komşu figüre değen köşelerin zemin rengine boyanması; Ayı Köpek beyaz; `ayni`: çizimi o kayıtla ortak, BINEK-DENIZ-HAVA). `ayna`: kaynak sola bakıyordu, yatay aynalandı. Kontrol: harita/belgeler/yeni-canavar-kontrol/.',
     yaratik: sirali(veri.yaratik, YARATIK.filter((y) => !y.ikinci && !y.npc && y.rol !== 'jeton').map((y) => y.id)),
     ikinci: sirali(veri.ikinci, YARATIK.filter((y) => y.ikinci && !y.npc).map((y) => y.id)),
     npc: sirali(veri.npc, YARATIK.filter((y) => y.npc).map((y) => y.id)),

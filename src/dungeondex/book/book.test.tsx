@@ -26,7 +26,8 @@ describe('Dungeondex Kitap', () => {
     // CUGGUL-KAYIT: + 36 Cuggul (468 → 504).
     // MALEK-CAGIRMA: + Çekirdek Kulu (504 → 505).
     // FUZYON-56: + 6 füzyon (505 → 511).
-    expect(m).toContain('511 canavar');
+    // BINEK-DENIZ-HAVA: + 5 füzyon kaydı, + 2 kuş (511 → 518).
+    expect(m).toContain('518 canavar');
     expect(m).toContain('splash-kapali-kanat');
     expect(m).not.toContain('dex-cat-buyu');
   });

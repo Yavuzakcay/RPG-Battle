@@ -334,4 +334,6 @@ for (const k of ['cursed-executioner', 'cursed-judge']) {
   IMZA[k].durum = uniq([...LANETLI_DURUM, 'Exhaustion', 'Poisoned']);
   delete IMZA[k].durumEk;
 }
+// BINEK-DENIZ-HAVA: Ak Kartal'ın dalışı: 20 ft düz uçuştan sonra Talons'a ek zar (var olan hücum kalıbı).
+IMZA['white-eagle'] = { saldiri: { Talons: { rider: { charge: { feet: 20, zar: '1d8', tur: 'slashing' } } } } };
 void D;

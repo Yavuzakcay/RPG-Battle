@@ -41,9 +41,9 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     for (const id of ALTI) expect(getMonster(id)?.creatureType).toBe('beast');
   });
 
-  it('123+ havuzda bütün Beast füzyonlar (52), Beast olmayan dördü dışarıda; 122 ve altı boş; amaç yalnız altısında', () => {
+  it('123+ havuzda bütün Beast füzyonlar (57 kayıt, 55 hayvan: Mercan Ejderi\'nin üç evresi bir), Beast olmayan dördü dışarıda; 122 ve altı boş; amaç yalnız altısında', () => {
     const beast = fuzyonMonsters().filter((m) => m.creatureType === 'beast');
-    expect(beast).toHaveLength(52);
+    expect(beast).toHaveLength(57);
     expect(ids(fusionForms()).sort()).toEqual(ids(beast).sort());
     expect(fusionForms(122)).toEqual([]);
     expect([...fuzyonEk]).toHaveLength(4);
@@ -109,7 +109,7 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     expect(polymorphForm(caster, ally, 'hornback-ape', 122)?.id).not.toBe('hornback-ape');
   });
 
-  it('52 füzyonun her biri: uygun seviyede seçilir, biçime girilir, saldırıları (ek etkileriyle) çalışır, sorunsuz çıkılır', () => {
+  it('57 füzyonun her biri: uygun seviyede seçilir, biçime girilir, saldırıları (ek etkileriyle) çalışır, sorunsuz çıkılır', () => {
     /** Canavarın aynı isabette bıraktığı izler (sınıf eki Primal Strike hariç). */
     const iz = (evs: BattleEvent[]) => evs.flatMap((e) => (e.type === 'attack_resolved' ? [`isabet ${e.hit}`, ...(e.extra ?? []).filter((x) => x.label !== 'Primal Strike').map((x) => `${x.label} ${x.raw}`)]
       : e.type === 'condition_changed' ? [`durum ${e.condition}`] : e.type === 'grappled' ? ['yakaladı'] : e.type === 'effect_added' ? [`etki ${Object.keys(e.effect).filter((k) => !['id', 'name', 'sourceId', 'until'].includes(k)).join()}`] : []));
@@ -121,7 +121,7 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     for (const m of fuzyonMonsters()) {
       const cr = crNumber(m.cr);
       const lv = m.fly ? 8 : cr <= 1 / 4 ? 2 : cr <= 1 / 2 ? 4 : 8;
-      let s = yanyana(arena(CURRENT_RULES, druid(cr <= 1 ? lv : 9, { wildShapeForms: [m.id] })));
+      let s = yanyana(arena(CURRENT_RULES, druid(cr <= 1 ? lv : Math.max(9, cr), { wildShapeForms: [m.id] })));
       const once = s.combatants.A as Combatant;
       if (cr <= 1) {
         // Wild Shape: seçilebilir en düşük seviyede; bir alt basamakta seçilemez.
@@ -142,6 +142,14 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
       expect([b.shape?.form, b.ac, b.speed, b.fly, b.size], m.id).toEqual([m.id, m.ac, m.speed, m.fly ?? 0, m.size]);
       const dusman = { ...combatantFromMonster(m, { id: 'A' }), side: 'enemies' as const, pos: { col: 3, row: 3 } };
       for (const [i, a] of m.attacks.entries()) {
+        // Kurtulmalı alan saldırısı (Mercan Ejderi Water Jet) silah seçeneği değil, canavar saldırısı olarak gelir.
+        if (a.save) {
+          const j = b.attacks.findIndex((x) => x.name === a.name), t0 = s.combatants.T as Combatant;
+          const r = execute(s, { type: 'monster_attack', actorId: 'A', targetId: 'T', attackIndex: j, targetHex: t0.pos! } as Command, P1, () => 0.1);
+          if (!r.ok) throw new Error(`${m.id} ${a.name}: ${r.error}`);
+          expect(r.state.combatants.T!.hp, `${m.id}: ${a.name}`).toBeLessThan(t0.hp);
+          continue;
+        }
         const option = b.weaponOptions.find((x) => x.beast?.attack === a.name);
         expect(option, `${m.id}: ${a.name}`).toBeTruthy();
         const r = execute(s, { type: 'attack', actorId: 'A', targetId: 'T', option } as Command, P1, HIGH);
