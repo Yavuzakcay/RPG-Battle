@@ -18,6 +18,8 @@ export interface HitContext {
   dice?: string;
   /** KANCA-122 (A1b): saldırının silahı (`AttackOption.weaponId`; bağlı eşya süzgeci). */
   weaponId?: string;
+  /** Saldırının adı (222 verisi `saldiriAdi`). */
+  label?: string;
   /** YAKINDA-SIFIR Tur 4: fırlatılan silah (Thrown, dönen silah) ya da Sling saldırısı (paket `ekHasar.saldiri: firlatma`). */
   thrown?: boolean;
   /** YAKINDA-SIFIR Tur 5: saldırı zarı doğal 20 (paket `aniOlum.dogal20`: Vorpal Sword, Nine Lives Stealer). */

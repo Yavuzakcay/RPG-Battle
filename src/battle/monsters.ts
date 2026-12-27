@@ -1,4 +1,5 @@
 /** Canavar saldırıları: şablondan gelen saldırılar, nefes (save), Recharge ve Multiattack. */
+import { menzilliIz } from './yakinKarsilikSurum';
 import { imzaSilahOf, imzaSilahOfKey, type ImzaSilahi } from './imzaSilah';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { ozelOf } from './ozelCanavar';
@@ -307,7 +308,7 @@ export function monsterAttackEvents(
       ...(inReach.cover ? { cover: inReach.cover } : {}), ...(inReach.autoMiss ? { autoMiss: inReach.autoMiss } : {}),
       ...(hr?.deflected ? { deflected: hr.deflected } : {}),
       ...(hr?.reacted ? { reacted: hr.reacted } : {}),
-      ...(bonusDice?.length ? { bonusDice } : {}),
+      ...(bonusDice?.length ? { bonusDice } : {}), ...menzilliIz(target, atk.ranged),
     });
     if (dez && !hit) events.push(...dez.kacinca);
     // Kuyruk 19: kalıcı azalmalar (HP maksimumu, yetenek puanı).

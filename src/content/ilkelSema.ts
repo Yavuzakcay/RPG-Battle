@@ -233,6 +233,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   s218: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 218+ savaşta (`"kapali": true` ilkeli 218+ savaştan çıkarır); 217 ve altında atılır (`paket/paket155.ts`).' },
   s219: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 219+ savaşta; 218 ve altında atılır (`paket/paket155.ts`).' },
   s220: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 220+ savaşta; 219 ve altında atılır (`paket/paket155.ts`).' },
+  s222: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 222+ savaşta; 221 ve altında atılır (`paket/paket155.ts`).' },
   catlakKapatir: B('218: ateş ve ışıltı hasarını birlikte taşıyan bir vuruş ya da büyü bu gücü o turun sonuna dek kapatır (Kozmik Alev Çatlağı; tepki, ölümden dönüş, konsantrasyon eki, görünmezlik).'),
   dugme: { tip: 'kimlik', not: '198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme).' },
   buyuSaldirisi: B('198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır.'),
@@ -242,6 +243,8 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   /** YAKINDA-SIFIR (136). */
   buSilahla: B('220 `oldurunce` ve `tepki` `firsatSaldirisi`: yalnız eşyanın kendi silahının vuruşuyla (büyü, başka silah, süren hasar değil).'),
   besFt: B('220 `yakinVuruldum`/`iskalandim`: yalnız saldıran 5 ft içindeyse (erişimli silahla uzaktan vuran değil).'),
+  yakinDovus: B('222 `yakinVuruldum`/`iskalandim`: yalnız yakın dövüş saldırısında (bitişikten atılan ok, büyü ışını ve Magic Missile değil).'),
+  saldiriAdi: { tip: 'metin', not: '222 isabet tetikli ilkel (ek hasar dışı): yalnız adı bu olan saldırının isabetinde (aynı özelliğin `ekSaldiri.silah.ad` atışı).' },
   kaplama: B('220: silaha sürülen kaplamanın gücü (`kosul: bicim:<id>`): sürüldükten sonra ilk saldırılan silaha bağlanır, yalnız onunla işler; Unarmed Strike değil.'),
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
@@ -264,7 +267,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
 };
 
 /** 156 ve sonrasının sürüm katmanları (`paket/paket155.ts` `KATMANLAR` ile aynı liste). */
-const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211', 's218', 's219', 's220']);
+const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211', 's218', 's219', 's220', 's222']);
 
 export const ILKELLER: Record<string, IlkelSpec> = {
   ekHasar: {

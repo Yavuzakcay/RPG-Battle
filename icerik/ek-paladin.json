@@ -1052,7 +1052,10 @@
               "hedef": "olaydaki",
               "zar": "$cha",
               "hasarTuru": "psychic",
-              "surumMin": 196
+              "surumMin": 196,
+              "s222": {
+                "besFt": true
+              }
             }
           ]
         },

@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { menzilliIz } from './yakinKarsilikSurum';
 import { alanHasar209 } from './etki209';
 import { durumluDcEk, hedefDcEk } from './etki211';
 import { konsantreEngeli } from './yaratik201';
@@ -1329,7 +1330,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         ...(siper === 2 || siper === 5 ? { cover: siper } : {}),
         ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
-        ...(res.extra ? { bonusDice: res.extra } : {}),
+        ...(res.extra ? { bonusDice: res.extra } : {}), ...menzilliIz(t, rangedSpell),
       };
       zarSonrasi = [...(dez && !hit ? dez.kacinca : []), ...sonrakiAvantajBitti(current.combatants[actor.id])];
     } else {
@@ -1351,7 +1352,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         mode: 'normal', reasons: [], d20: [], natural: 0, total: 0, targetAc: t.ac, hit: true,
         critical: false, fumble: false, damageRolls: d.rolls, rawDamage: d.total, appliedDamage: adj.amount,
         damageType: m.damageType ?? '', damageNote: adj.note, targetHpAfter: fx.hpAfter, effects: fx.effects,
-        ...(guard?.blocked ? { reacted: { name: 'Shield', reduced: d.total } } : {}),
+        ...(guard?.blocked ? { reacted: { name: 'Shield', reduced: d.total } } : {}), ...menzilliIz(t, true),
       };
     }
     if (gh && ev.type === 'attack_resolved' && ev.hit) { events.push(...gh.before); current = applyEvents(current, gh.before); }
