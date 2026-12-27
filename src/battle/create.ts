@@ -22,6 +22,7 @@ import { KARAR104_VERSION } from './karar104Surum';
 import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
 import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
 import { DORT_YER_VERSION } from './dortYerSurum';
+import { KATALOG_GUC_VERSION } from './katalogGucSurum';
 import { SILAH_EGITIMI_VERSION } from './silahEgitimiSurum';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
@@ -264,7 +265,9 @@ function combatantFromSheetSide(
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
   // Görev TAS-VE-DORT-YER (217+): dört taş yeri ve uyumsuz aile eşyaları; 216 ve altında eski konaklar ve uyum.
-  const raw1 = v0 < DORT_YER_VERSION ? { ...raw, dortYerEski: true as const } : raw;
+  const raw0 = v0 < DORT_YER_VERSION ? { ...raw, dortYerEski: true as const } : raw;
+  // Görev KATALOG-GUC (218+): zırhta tam DEX, ek yuva ve sargıyla Unarmed Strike.
+  const raw1 = v0 < KATALOG_GUC_VERSION ? { ...raw0, katalogEski: true as const } : raw0;
   const kus = v0 < KUSANMA_VERSION ? { ...raw1, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw1, yuvaCift: true as const } : raw1);
   // Görev HEX-TAKIM (214+): kaynaşmış taş sayısına göre uyum bedeli; 213 ve altında her uyumlu eşya bir yuva.
   const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
@@ -273,14 +276,42 @@ function combatantFromSheetSide(
   const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus2, uyumEski: true as const } : kus2);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
-  const c = withSockets(sheet, ((): Combatant => {
+  const c = sargili(sheet, withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
     // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.
     if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0({ ...old, yuvaKapali: true }, opts); }
     return mcCombatant(combatantFromSheet0(sheet, opts), sheet);
-  })());
+  })()));
   return buyume ? { ...c, kaliciBoy: buyume } : c;
 }
+
+/**
+ * Görev KATALOG-GUC (218+): el ya da ayak sargısı (`Item.silahsizVurus`): silah satırı kalkar; Unarmed Strike ve bonus vuruşu eşyanın
+ * zarıyla (Martial Arts zarı yüksekse o), Finesse, Light, büyülü bonus ve seçiliyse ustalıkla. Eşyaya bağlı taş ve güçler de ona geçer.
+ */
+function sargili(sheet: CharacterSheet, c0: Combatant): Combatant {
+  if (sheet.katalogEski) return c0;
+  return sheet.itemNames.reduce((c, n) => {
+    const it = items.find((i) => i.name === n);
+    const silah = it?.silahsizVurus ? c.weaponOptions.find((o) => o.weaponId?.endsWith(`#${it.id}`)) : undefined;
+    if (!it?.silahsizVurus || !silah?.weaponId) return c;
+    const zar = it.silahsizVurus.zar, kimlik = silah.weaponId;
+    const etkin = effectItemNames(sheet).includes(n);
+    const vurus = (o: AttackOption): AttackOption => {
+      const kendi = /^\d+d\d+/.exec(o.damage)?.[0];
+      const mod = Math.max(c.modifiers.str, c.modifiers.dex);
+      const d = kendi && zarOrta(kendi) > zarOrta(zar) ? kendi : zar;
+      return withWeaponBonus({ ...o, label: it.name, attackBonus: mod + c.proficiency, damage: mod === 0 ? d : `${d}${mod > 0 ? '+' : ''}${mod}`, abilityMod: mod,
+        ability: c.modifiers.str >= c.modifiers.dex ? 'str' : 'dex', finesse: true, light: true,
+        ...(silah.mastery ? { mastery: silah.mastery, weaponDamage: `${d}${it.bonus?.weapon && etkin ? `+${it.bonus.weapon}` : ''}`, masteryDc: 8 + mod + c.proficiency } : {}) }, etkin ? it.bonus?.weapon ?? 0 : 0);
+    };
+    return { ...c, weaponOptions: c.weaponOptions.filter((o) => o.weaponId !== kimlik).map((o) => (o.weaponId === 'unarmed-strike' ? vurus(o) : o)),
+      ...(c.bonusStrike ? { bonusStrike: vurus(c.bonusStrike) } : {}),
+      ...(c.itemHits ? { itemHits: c.itemHits.map((h) => (h.bound === kimlik ? { ...h, bound: 'unarmed-strike' } : h)) } : {}),
+      ...(c.paket ? { paket: { ...c.paket, ozellikler: c.paket.ozellikler.map((f) => (f.silah === kimlik ? { ...f, silah: 'unarmed-strike' } : f)) } } : {}) };
+  }, c0);
+}
+const zarOrta = (d: string): number => { const m = /^(\d+)d(\d+)/.exec(d); return m ? (Number(m[1]) * (Number(m[2]) + 1)) / 2 : 0; };
 
 /** Görev KATALOG-GUC-TAM D: yuvadaki mühür taşlarının etkileri ve Hükümdar Vuruşu (yuva yoksa aynen). */
 function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
@@ -393,7 +424,7 @@ function combatantFromSheet0Items(
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);
   const spellDc = Math.max(p.spellBonus, odak ? p.spellDcBonus : 0);
-  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
+  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !Object.keys(p.addResources).length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
   // METIN-DUZELT PR B (201+): eşyanın yüklü tepki büyüsü (Counterspell) yalnız eşyanın yüküyle; büyüyü bilen zaten kendi tepkisinden kullanıyor.
   const esyaTepkileri = v201 ? newSpells.flatMap((n) => { const s = spells.find((x) => x.name === n); return s?.mechanics.reaction && p.addFree[n] ? [{ ...(s.mechanics.reaction as ReactionMechanic), id: s.srd, name: s.name, spell: s.name, resource: p.addFree[n],
@@ -431,7 +462,7 @@ function combatantFromSheet0Items(
       freeSpells: { ...p.addFree, ...(c.freeSpells ?? {}) },
       // Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yapım seviyesi ve yük bedeli (yalnız kaynağı eşya olan büyüde).
       ...itemCastParts(p, c),
-    } : {}),
+    } : Object.keys(p.addResources).length ? { resources: { ...c.resources, ...p.addResources } } : {}),
   };
 }
 
@@ -1386,6 +1417,7 @@ function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: 
         out = { ...out, damage: swap(out.damage) as string, ...(out.weaponDamage ? { weaponDamage: swap(out.weaponDamage) } : {}) };
       }
       if (props.ustalik && out.mastery && masteryWorks(props.ustalik as MasteryId)) out = { ...out, mastery: props.ustalik as MasteryId };
+      if (props.ustalikSec && out.mastery) out = { ...out, masterySec: props.ustalikSec as MasteryId[] };
       if (props.hafif) out = { ...out, light: true };
       if (props.ikiEl && !out.ranged) out = { ...out, twoHands: true };
       if (props.menzil && out.ranged) out = { ...out, range: props.menzil };

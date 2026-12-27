@@ -1599,6 +1599,7 @@ export const en: Strings = {
     bonusDice: (list: string) => `bonus dice: ${list}`,
     savage: (a: number, b: number, kept: number) => `Savage Attacker: damage rolled twice (${a} / ${b}), used ${kept}`,
     tempAbsorbed: (n: number, left: number) => `temporary HP absorbed ${n} (left ${left})`,
+    cosmicCrack: 'Cosmic Flame Crack: marked item powers are off until the end of this turn',
     gemShield: (n: number, left: number) => `force shield absorbed ${n} (left ${left})`,
     shellCut: (_label: string, amount: number) => `Diamond Shell: hit below the threshold, damage −${amount}`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, damage −${amount}`,
@@ -2475,6 +2476,7 @@ export const en: Strings = {
       inspire: (label: string, total: number, need: number) => `${label}: you rolled ${total}, you need ${need}. Use the Inspiration die?`,
       boon: (label: string, total: number, need: number) => `${label}: the roll is ${total}, ${need} needed. Use it?`,
       giant: (label: string) => `Hit: use ${label}?`,
+      ammo: (target: string, label: string) => `${label} shot at ${target}: use a special arrow?`,
       power: (label: string, item: string, left: number, cost: number) => `${item}: use ${label}? (${cost} charge${cost === 1 ? '' : 's'}; ${left} left)`,
       dive: (src: string) => `${src} is about to dive: spend your reaction and try to hold it with an Athletics check?`,
     } as Record<string, (...a: never[]) => string>,
@@ -2488,6 +2490,7 @@ export const en: Strings = {
     readyLine: (src: string, trig: string) => `${src}: ${trig}.`,
     suggested: 'suggested',
     no: 'Don\'t use',
+    ammoMute: 'Don\'t ask this turn',
     policy: {
       player: (v: string) => `Player reactions: ${v}`, enemy: (v: string) => `Enemy reactions: ${v}`,
       ask: 'Ask', always: 'Always', never: 'Never', ai: 'AI',

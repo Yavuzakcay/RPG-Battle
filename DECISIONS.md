@@ -14,6 +14,18 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **İleride (kapsam dışı):** Serüven'de deniz yolculuğu. Samur Vatoz, Mercan Kaplumbağası ve Mercan Ejderi iskele aramadan bütün partiyi taşıyacak, gemiden yavaş gidecek.
 - Denge ölçülmedi (kullanıcı kararı).
 
+## KATALOG-GUC: katalog eşyalarının güçleri kartında yazdığı gibi (2026-12-27; kural sürümü 218, kayıt sürümü 48)
+
+- **Kural (kullanıcı kararı):** kartın `metin` alanı doğrudur, oyun ona uydurulur. `harita/belgeler/KATALOG-TAM.md`'deki 111 güçten 58'i oyunda düzeldi; kalan 53'ü sapma değil ("… kuralları geçerlidir", Donanım'da yuva seçimi) ya da kapsam dışı (Hex'in İhanet Çatlağı ve Karanlık Final'i, Angelic Reprieve Potion). Kilit `src/data/katalogGucKilit.test.ts`: yeni sapma notu yazılamaz.
+- **Sürümleme:** ilkelde `s218` katmanı ya da `surumMin: 218` / `surumMax: 217`, eşyada `Item.s218`, karakter hesabında `katalogEski`. 217 ve altı savaş, kayıt ve replay aynen. Bu eşyalar yoksa 218 = 217. Koda eşya kimliği yazılmadı.
+- **Kozmik Alev Çatlağı:** tek vuruş ya da büyü ateş ve ışıltı hasarını birlikte taşırsa (Flame Strike, Anka alevi) işaretli güçler (`catlakKapatir`) o turun sonuna dek kapanır, çatlağı açan vuruşta da işlemez. "Tur" o an oynayan yaratığın turudur. Kör Nokta Cübbesi'nde +3 konsantrasyon, Algıdan Silinme ve Zihin Perdesi (tur bitince Invisible geri gelir); Filakteri Sarkacı'nda Kör Nokta Perdesi ve 0 HP kurtuluşu. Mora ikisini de taktığı için aynı kuralla kapanır; Malek'in yedi hâli eşya takmadığı için kapanacak gücü yok.
+- **Seçimler var olan istemle:** Gölge Kayması'nın varışı önce yön, sonra altıgen (uzun liste tek ekranda okunmuyor); iyileşecek dostlar, ek Magic Missile oku, sıçrama hedefleri. Kancasız Rng ve yapay zekâ öneriyi kullanır.
+- **Özel oklar (altısı):** düğmeden önceden takılmaz, yay ya da arbalet atışında zardan önce sorulur (tetik `ammo`; "Kullanma" düz ok); ıskada da harcanır. Yapay zekâ silahının ortalama hasarıyla düşmeyecek hedefe, en çok hasar ekleyen oku atar; alanı ya da itmesi dostuna değecekse atmaz. Kartında "düğmesiyle takılır" yazan altı ok (Watersplash, Splitflight, Knockdown…) yine düğmeyle takılır.
+- **"Bu tur sorma" (kullanıcı kararı):** ok isteminde "Kullanma"nın yanında; o atış düz ok olur, karakterin o turdaki öteki atışlarında sorulmaz, sıra değişince yine sorulur. Yalnız arayüz tercihi (`src/ui/okSorma.ts`): savaş durumuna, olaylara ve kayda yazılmaz (motor "Kullanma" yanıtı alır). Odada düğme yalnız istemin sahibinin cihazında; Game Master onun yerine yanıtlarken görmez. Oklar iki sütunlu, iki düğme telefon çekmecesinde altta sabit.
+- **Okların yüzeyi her menzilde:** eskiden 30 ft'ten uzağa atılan okun buharı, buzu ve karanlığı hiç oluşmuyordu; bu altısında ve düğmeyle takılan Watersplash Arrow'da düzeldi. Öteki düğmeli oklarda (Splitflight, Transposition, Spellsever, Knockdown) menzil hatası yok; testle doğrulandı.
+- **Riskler ve Kimler kullanamaz:** #327'de oyuna uydurulan on yedi paragraf eski anlamına döndü (TR ve EN); yarım cümleler geri gelmedi.
+- Yeni ilkel alanları `harita/belgeler/PAKET-ILKELLER.md`'de; testler `src/battle/katalogGuc218.test.ts`, regresyon `src/sim/katalogGuc218Regresyon.test.ts`. Denge ölçülmedi (kullanıcı kararı).
+
 ## FUZYON-56: altı yeni füzyon ve bütün Beast füzyonlar Wild Shape havuzunda (2026-12-27; kural sürümü 217 aynı, kayıt sürümü aynı)
 
 - **Altı füzyon:** Panda Ayı (L, CR 4), Vaşincap (L, CR 2), Tavuskuğu (M, CR 1), Kertenkelebek (M, CR 1/2), Martağan (M, CR 1/4), Uğursuz Arı (S, CR 1/8). Boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna` alanında (yeni alanlar `hiz`, `saldiri.*.zar`, `saldiri.*.ekZar`). CR tahmini altısında da etiketle aynı.

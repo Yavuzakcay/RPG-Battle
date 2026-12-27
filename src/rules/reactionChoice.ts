@@ -38,7 +38,9 @@ export type ReactionTrigger = 'hit' | 'targeted' | 'leave' | 'cast' | 'damaged' 
   /** Görev ALPHAZAR-DALIS (126+): işaretli canavar dalıyor; tepkiyle Athletics kontrolü yapıp yakalamayı dene. */
   | 'dive'
   /** Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü (isabet ya da olay tetiğinde) kullanılsın mı (tepki harcanmaz). */
-  | 'power';
+  | 'power'
+  /** Görev KATALOG-GUC (218+): yay ya da arbalet atışında özel ok seçimi (tepki harcanmaz; "Kullanma" = düz ok). */
+  | 'ammo';
 
 export interface ReactionRequest {
   /** Tepkiyi verecek yaratık. */
@@ -105,6 +107,8 @@ export function decideBy(policy: ReactionPolicy, req: ReactionRequest): Reaction
   if (policy === 'ask') return 'ask';
   // Kuyruk S1: seçim istemi tepki değildir: "Asla" / "Her zaman" ayarında öneri.
   if (req.trigger === 'choice') return req.suggested;
+  // KATALOG-GUC: özel ok da tepki değildir: ayar "Asla" / "Her zaman" olsa da oyuncu seçer (ok harcanır).
+  if (req.trigger === 'ammo') return policy === 'ai' ? req.suggested : 'ask';
   if (policy === 'never') return null;
   if (policy === 'always') return req.sor && !req.suggested ? 'ask' : alwaysAnswer(req);
   return req.suggested;

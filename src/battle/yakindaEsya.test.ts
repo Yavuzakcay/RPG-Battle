@@ -220,7 +220,8 @@ describe('YAKINDA-SIFIR Tur 5', () => {
   });
 
   it('Özel ok: serbest eylemle takılır, menzilli isabette etki, saldırıdan sonra biter', () => {
-    const s = arena(['Hoarfrost Arrow'], ['Longbow']);
+    // 218'den beri bu ok atışın içinde seçilir (`katalogGuc218.test.ts`); düğmeli hâli 217 ve altında.
+    const s = arena(['Hoarfrost Arrow'], ['Longbow'], {}, 217);
     const r1 = run(s, { type: 'use_feature', actorId: 'A', feature: featKey(s.combatants.A!, 'hoarfrost-arrow/o0') } as Command);
     expect(r1.state.combatants.A!.effects?.some((e) => e.endsOnAttack136 === 'menzilli')).toBe(true);
     const o = r1.state.combatants.A!.weaponOptions.find((x) => x.ranged) as AttackOption;

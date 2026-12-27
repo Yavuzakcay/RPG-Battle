@@ -9,6 +9,7 @@
  *   Protection from Evil and Good (belli türlerin saldırıları dezavantajlı).
  * - Süren güçlendirmeler (`buffs`): Divine Favor (+1d4 radiant), Magic Weapon (+1), Sacred Weapon.
  */
+import { catlakta } from './etki218';
 import { silahTabani } from '../rules/silahKimlik';
 import { vurusaEkle } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
@@ -38,6 +39,8 @@ import { zoneSpecOf, zonesAt } from './zones';
 import type { ModeSource } from '../rules/modes';
 import { fail, finish, isTargetable, type CommandResult } from './common';
 import { heightOf } from './cover';
+import { effectSpeedZero } from './flight';
+import { isIncapacitated, speedZero } from '../rules/conditions';
 import { damageEffects } from './damage-effects';
 import { timedCondition } from './durations';
 import { teleportEvent, teleportHexes, teleportProblem } from './teleport';
@@ -338,19 +341,21 @@ export function effectiveAc(state: BattleState, target: Combatant, attacker?: Co
   return base + shield + fx.reduce((n, e) => n + (e.ac ?? 0), 0) + wardsOn(state, target).reduce((n, w) => n + (w.ward?.ac ?? 0), 0) + (target.auraAc ?? 0);
 }
 
+/** KATALOG-GUC (218 verisi): Dodge'un şartı: hızı 0 olan, Blinded ya da Incapacitated yaratık savuşturamaz. */
+const savunamaz = (t: Combatant): boolean => t.conditions.includes('Blinded') || isIncapacitated(t.conditions) || speedZero(t.conditions) || effectSpeedZero(t);
 /** Hedefe yapılan saldırıya koruma etkilerinden gelen avantaj/dezavantaj. */
 export function wardSources(state: BattleState, attacker: Combatant, target: Combatant, opts: { melee?: boolean; str?: boolean; /** Görev TE99: saldırı STR/DEX'li değil (Pact of the Blade CHA, büyü saldırısı). */ notStrDex?: boolean } = {}): ModeSource[] {
   const out: ModeSource[] = [];
   // Görev B1: süren etkiler. Hedefe saldırı dezavantajlı (Blur); saldıranın saldırısı dezavantajlı (Heat Metal,
   // Ray of Enfeeblement: başarısız save'de yalnızca STR tabanlı = yakın dövüş, başarılı save'de bir sonraki saldırı).
   // Kuyruk A4: Blur'u Blindsight/Truesight menzilindeki saldıran yok sayar.
-  for (const e of target.effects ?? []) if (e.attackedDis && !(e.sensesPierce && senseSees(state, attacker, target))) out.push({ effect: 'disadvantage', reason: e.name });
+  for (const e of target.effects ?? []) if (e.attackedDis && !(e.e218?.savusma && savunamaz(target)) && !(e.sensesPierce && senseSees(state, attacker, target))) out.push({ effect: 'disadvantage', reason: e.name });
   // Mekanik matris B13 (sürüm 83+, `syncAuras`): Holy Aura yayılımındaki dosta "other creatures have Disadvantage on attack rolls against them".
   if (target.allyAura?.attackedDis) out.push({ effect: 'disadvantage', reason: target.allyAura.name });
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): uzaktan gelen saldırıya dezavantaj (Kör Nokta Cübbesi "Algıdan Silinme").
   if (moraDengeOn(state)) {
     for (const e of target.effects ?? []) {
-      if (!e.attackedDisFromFt) continue;
+      if (!e.attackedDisFromFt || (e.e218?.catlakKapatir && catlakta(target))) continue;
       const ft = attacker.conditions.includes('Frightened') && e.attackedDisFromFtFrightened ? e.attackedDisFromFtFrightened : e.attackedDisFromFt;
       if (attacker.pos && target.pos && hexToFt(bodyGap(state, attacker, target), state) >= ft) out.push({ effect: 'disadvantage', reason: e.name });
     }

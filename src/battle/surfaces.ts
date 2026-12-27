@@ -28,6 +28,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { hexKey, neighbors, type Offset } from '../rules/hex';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { damageProfile, isTargetable } from './common';
+import { tepkimeBagisik } from './etki218';
 import { damageEffects } from './damage-effects';
 import { tepkisiBitti } from './metinSonSurum';
 import { saveMode } from './durations';
@@ -159,7 +160,7 @@ export function burstEvents(s: BattleState, hexes: Offset[], skip: Set<string>, 
   const cols = s.map?.tiles[0]?.length ?? 0;
   const idx = (c: { pos?: Offset | null }) => (c.pos ? c.pos.row * cols + c.pos.col : 0);
   const victims0 = Object.values(s.combatants).filter((c) => c.pos && touches(s, c, inside) && !skip.has(c.id) && c.hp > 0
-    && isTargetable(c) && groundBound(c));
+    && isTargetable(c) && groundBound(c) && !tepkimeBagisik(c, damageType));
   const victims = ordered ? [...victims0].sort((a, b) => idx(a) - idx(b) || cmpCode(a.id, b.id)) : victims0;
   if (!victims.length) return [];
   const roll = raw !== null ? { rolls: [] as number[], total: raw } : rollDice(dice, rollTag(rng, { kind: 'damage', by: actorId }));
