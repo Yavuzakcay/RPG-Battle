@@ -137,7 +137,7 @@ const ortalama = (dice: string): number => {
 };
 const zarYaz = (zar: string, k: number) => `${zar}${k > 0 ? `+${k}` : k < 0 ? `-${-k}` : ''}`;
 const ekOrtalama = (ek: unknown): number => {
-  const e = ek as { extra?: Array<{ dice: string }> } | undefined;
+  const e = ek as { extra?: Array<{ dice: string; type: string }> } | undefined;
   return (e?.extra ?? []).reduce((t, x) => t + ortalama(x.dice), 0);
 };
 
@@ -217,12 +217,13 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     const type = yeni?.tur ?? a.damageType ?? 'bludgeoning';
     const avgTxt = p.zar ? `${Math.max(1, Math.floor(ortalama(dice)))} (${dice.replace(/([+-])/, ' $1 ')})` : dice;
     saldirilar.push({ ebeveyn: e.m.id, ad: a.name, yeniAd, yetenek });
-    const ek = e.ekler?.[a.name] as { extra?: Array<{ dice: string }> } | undefined;
+    const ek = e.ekler?.[a.name] as { extra?: Array<{ dice: string; type: string }> } | undefined;
     if (ek) riders[yeniAd] = yeni?.ekZar && ek.extra ? { ...ek, extra: ek.extra.map((x) => ({ ...x, dice: yeni.ekZar })) } : ek;
     return {
       // Ek etki metni üreticide ebeveynin İngilizce açıklamasından eklenir (kayıttaki `rider` alanı ebeveyninki).
       name: yeniAd, bonus: pb + mod + (ist.bonusEk ?? 0), damage: `${avgTxt} ${tip(type)} damage.`, damageDice: dice, damageType: type,
-      ...(a.rider ? { rider: a.rider } : {}),
+      // `ekZar` verildiyse kayıttaki metnin ek hasar zarı da ondan ("+ 2d4 poison" → "+ 1d6 poison").
+      ...(a.rider ? { rider: yeni?.ekZar ? (ek?.extra ?? []).reduce((r, x) => r.replace(`${x.dice} ${x.type}`, `${yeni.ekZar} ${x.type}`), a.rider) : a.rider } : {}),
       ranged: !!a.ranged, ...(a.reachFt !== undefined ? { reachFt: a.reachFt } : {}), ...(a.range ? { range: a.range } : {}),
       ...(multi ? { repeat: 1 } : {}),
     };

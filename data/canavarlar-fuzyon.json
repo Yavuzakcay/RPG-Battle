@@ -2804,7 +2804,7 @@
      "damage": "1 Piercing damage plus 3 (1d6) Poison damage.",
      "damageDice": "1",
      "damageType": "piercing",
-     "rider": "+ 2d4 poison",
+     "rider": "+ 1d6 poison",
      "ranged": false,
      "reachFt": 5
     }

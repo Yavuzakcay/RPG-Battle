@@ -318,6 +318,14 @@ describe('FUZYON-50: 20 yeni füzyon', () => {
 
 // ------------------------------------------------------------------ Görev FUZYON-56
 describe('FUZYON-56: 6 yeni füzyon', () => {
+  it('ek hasar zarı saldırının kısa metninde de motordaki zarla aynı (Uğursuz Arı Sting: 1d6)', () => {
+    const wasp = getMonster('unlucky-wasp').attacks[0]!;
+    expect([wasp.name, wasp.rider]).toEqual(['Sting', '+ 1d6 poison']);
+    for (const m of fuzyonMonsters()) for (const a of m.attacks) for (const x of (m.riders as Record<string, { extra?: Array<{ dice: string; type: string }> }> | undefined)?.[a.name]?.extra ?? []) {
+      if (/^\+ \d+d\d+ \w+/.test(a.rider ?? '')) expect(a.rider, `${m.id}: ${a.name}`).toContain(`${x.dice} ${x.type}`);
+    }
+  });
+
   /** Kullanıcı kararı: kimlik → EN ad, ebeveynler (gerçek hayvan, TR), boy, CR. */
   const ALTI: Record<string, [string, string, string, string]> = {
     'grizzly-panda': ['Grizzly Panda', 'Boz ayı + Panda', 'L', '4'], 'squirrel-lynx': ['Squirrel Lynx', 'Vaşak + Sincap', 'L', '2'],
