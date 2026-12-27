@@ -83,8 +83,8 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
     return it ? { ad: it.name, ikon: it.id, it } : { ...cuppeGorunumu(sahip), it: undefined };
   };
   const yer4 = TAS_YERLERI.map((yer) => { const h = hosts.find((x) => x.yer === yer && x.slots === 1); return { yer, h, e: eser(yer, hosts.find((x) => x.yer === yer)), dolu: hosts.some((x) => x.yer === yer && x.slots > 1) }; });
-  // ARAYUZ-SADE-9 (S13): taş takılıysa ya da 2+ seviyede açık; 1. seviyede taşsızken ve giyilen, taşınan yuvalı eşya yokken katlı.
-  const esyali = ustunde.some((r) => r.tur === 'zirh' || r.tur === 'kalkan' || r.tur === 'kol' || !!r.it?.yer) || hosts.some((h) => h.key !== '$armor');
+  // ARAYUZ-SADE-9 (S13): taş takılıysa ya da 2+ seviyede açık; 1. seviyede taşsızken ve giyilen, taşınan yuvalı eşya yokken (yalnız sıradan silah) katlı.
+  const esyali = ustunde.some((r) => r.tur === 'zirh' || r.tur === 'kalkan' || r.tur === 'kol' || !!r.it?.yer) || hosts.some((h) => h.key !== '$armor' && !h.duz);
   return (
     <Fold title={W.sockets} summary={hosts.length ? W.socketsSum(used, total) : W.socketNone} open={used > 0 || (s.level > 1 && esyali)} className="eq-sockets">
       <p className="mute">{W.socketInfo}<InfoPop text={W.socketInfo} /></p>

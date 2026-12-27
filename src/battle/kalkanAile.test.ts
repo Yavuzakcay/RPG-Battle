@@ -77,10 +77,9 @@ describe('kalkan ailesi', () => {
     expect(rechargeItems(kagit([K(6)]), durum, 'long', () => 0.99)[anahtar]).toBe(2);
     expect(itemResources({ itemNames: [ad(7)] })).toEqual({ 'pk-esya-knight-shield-ayna': 3 });
   });
-  it('taş yuvası: evre 1–2 yok, 3–4 Sv.1, 5–6 Sv.2, 7 Sv.3; evre yükselince taş yerinde, evre düşünce geçersiz', () => {
-    const yuva = (n: number) => socketHosts(kagit([K(n)])).filter((h) => h.key !== '$armor');
-    for (const n of [1, 2]) expect(yuva(n)).toEqual([]);
-    for (const [n, tier] of [[3, 1], [4, 1], [5, 2], [6, 2], [7, 3]]) expect(yuva(n!)).toEqual([{ key: 'knight-shield', name: esyaAdi(K(n!)), slots: 1, tier, family: 'knight-shield', yer: 'kalkan' }]);
+  it('taş yuvası: evre 1–4 Sv.1 (217+), 5–6 Sv.2, 7 Sv.3; evre yükselince taş yerinde, evre düşünce geçersiz', () => {
+    const yuva = (n: number) => socketHosts(kagit([K(n)])).filter((h) => h.yer === 'kalkan');
+    for (const [n, tier] of [[1, 1], [2, 1], [3, 1], [4, 1], [5, 2], [6, 2], [7, 3]]) expect(yuva(n!)).toEqual([{ key: 'knight-shield', name: esyaAdi(K(n!)), slots: 1, tier, family: 'knight-shield', yer: 'kalkan' }]);
     expect([socketProblem(yuva(4)[0]!, 'awakened-elemental-stone-fire'), socketProblem(yuva(6)[0]!, 'ember-core'), socketProblem(yuva(7)[0]!, 'ember-core'), socketProblem(yuva(7)[0]!, 'cracked-elemental-stone-fire')]).toEqual(['kademe', 'ozel', null, null]);
     const s = kagit([K(4)], { yuvalar: { 'knight-shield': ['cracked-elemental-stone-cold'] } });
     for (const n of [5, 6, 7]) expect(yuvaDuzelt({ ...s, itemNames: [esyaAdi(K(n))] })).toEqual({ sheet: { ...s, itemNames: [esyaAdi(K(n))] }, taslar: [] });

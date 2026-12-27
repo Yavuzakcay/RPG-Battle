@@ -14,17 +14,18 @@ const ATES = 'cracked-elemental-stone-fire', BUZ = 'cracked-elemental-stone-cold
 const ad = (id: string) => items.find((i) => i.id === id)!.name;
 const kisi = (p: Partial<CharacterSheet>): CharacterSheet => ({ ...newCharacter('y').sheet, name: 'Yuvalı', classId: 'fighter', raceId: 'human', lineageId: undefined, level: 9, armorName: 'Plate Armor', shield: false, weapons: [{ name: 'Longsword' }], itemNames: [], ...p });
 const withRuleVersion = <T>(v: number, f: () => T): T => { setDefaultRuleVersion(v); try { return f(); } finally { setDefaultRuleVersion(CURRENT_RULES); } };
-const anahtar = (s: CharacterSheet) => socketHosts(s).map((h) => h.key);
+/** Zırh ve kalkan konakları (silahınki `yuvaHer217.test.ts`). */
+const anahtar = (s: CharacterSheet) => socketHosts(s).filter((h) => !h.weapon).map((h) => h.key);
 
 describe('yuva yalnız giyilende', () => {
-  it('büyülü zırh ve kalkan giyiliyorsa tabanınki sayılmaz; SRD zırhında yuva eskisi gibi; zırhsızken yok', () => {
+  it('büyülü zırh ve kalkan giyiliyorsa tabanınki sayılmaz; SRD zırhında yuva eskisi gibi; zırhsızken kıyafette', () => {
     expect(anahtar(kisi({}))).toEqual(['$armor']);
     expect(anahtar(kisi({ shield: true }))).toEqual(['$armor', '$shield']);
     expect(anahtar(kusan(kisi({}), 'Shadowknight Half Plate'))).toEqual(['shadowknight-half-plate']);
     expect(anahtar(kusan(kisi({ shield: true }), 'Deflector Knight Shield'))).toEqual(['$armor', 'deflector-knight-shield']);
     expect(anahtar(kusan(kisi({}), 'Armor, +1'))).toEqual(['$armor']);
-    // TAS-VE-DORT-YER: zırhsızın kıyafetinin yuvası 5. seviyede (3. evre) açılır.
-    expect([4, 5, 9].map((level) => anahtar(kisi({ armorName: 'Zırhsız', level })))).toEqual([[], ['$armor'], ['$armor']]);
+    // TAS-VE-DORT-YER: zırhsızın kıyafetinin yuvası 1. seviyeden.
+    expect([1, 9].map((level) => anahtar(kisi({ armorName: 'Zırhsız', level })))).toEqual([['$armor'], ['$armor']]);
   });
   it('çantadaki büyülü zırhın yuvası yok', () => {
     const s = cikar(kusan(kisi({}), 'Shadowknight Half Plate', { duzSakla: true }), 'Shadowknight Half Plate');
@@ -58,8 +59,8 @@ describe('açıkta kalan taş çantaya döner', () => {
     expect(a.list[0]!.sheet.yuvalar).toEqual({ 'shadowknight-half-plate': [BUZ] });
     const b = kusanmaGecisi(a.list);
     expect(b.list).toBe(a.list); expect(b.notlar).toEqual([]);
-    // Büyülü eşyası olmayan zırhsız karakterde de.
-    expect(kusanmaGecisi([{ sheet: kisi({ armorName: 'Zırhsız', level: 4, yuvalar: { $armor: [ATES] } }) }]).notlar[0]!.not.taslar).toEqual([ad(ATES)]);
+    // Zırhsızın kıyafetindeki taş yerinde (217+).
+    expect(kusanmaGecisi([{ sheet: kisi({ armorName: 'Zırhsız', level: 4, yuvalar: { $armor: [ATES] } }) }]).notlar).toEqual([]);
   });
   it('kopya olmaz; kaynaşmış taş zırhıyla, aile taşı ailesiyle kalır', () => {
     expect(yuvaDuzelt(kisi({ armorName: 'Zırhsız', itemNames: [ad(ATES)], yuvalar: { $armor: [ATES] } })).sheet).toMatchObject({ itemNames: [ad(ATES)] });

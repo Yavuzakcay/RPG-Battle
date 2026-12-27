@@ -25,14 +25,14 @@ import type { AttackOption, BattleEvent, BattleState, Combatant } from './types'
 const nm = (id: string) => (items.find((i) => i.id === id) as { name: string }).name;
 const ranger = (p: Partial<CharacterSheet> = {}): CharacterSheet => ({ ...blankCharacter('r1').sheet, name: 'Avcı', classId: 'ranger', level: 7,
   weapons: [{ name: 'Dart' }, { name: 'Shortsword' }], weaponMasteries: ['dart'], armorName: 'Leather Armor', ...p }) as CharacterSheet;
-const fam = (s: CharacterSheet) => socketHosts(s).filter((h) => h.family);
+/** Aile konakları (217+: aynı yerin öteki adayları olmadan). */
+const fam = (s: CharacterSheet) => socketHosts(s).filter((h) => h.family).map(({ adaylar: _a, ...h }) => h);
 const ELEM = ['fire', 'cold', 'lightning', 'thunder', 'acid', 'poison', 'radiant', 'necrotic', 'psychic', 'force'];
 
 describe('SILAH-AILELERI 3a: aile konağı ve taş kuralları', () => {
-  it('evre → kademe: L1–L2 yuvasız, L3–L4 1, L5–L6 2, L7 3; anahtar aile kimliği, silah yuvası', () => {
-    expect([1, 2, 3, 4, 5, 6, 7].map(evreTier)).toEqual([0, 0, 1, 1, 2, 2, 3]);
-    for (const n of [1, 2]) expect(fam(ranger({ itemNames: [nm(`boomerang-l${n}`)] }))).toEqual([]);
-    for (const [n, tier] of [[3, 1], [4, 1], [5, 2], [6, 2], [7, 3]] as const) {
+  it('evre → kademe: L1–L4 1 (217+), L5–L6 2, L7 3; anahtar aile kimliği, silah yuvası', () => {
+    expect([1, 2, 3, 4, 5, 6, 7].map(evreTier)).toEqual([1, 1, 1, 1, 2, 2, 3]);
+    for (const [n, tier] of [[1, 1], [2, 1], [3, 1], [4, 1], [5, 2], [6, 2], [7, 3]] as const) {
       const h = fam(ranger({ itemNames: [nm(`boomerang-l${n}`)] }));
       expect(h).toEqual([{ key: 'boomerang', name: nm(`boomerang-l${n}`), slots: 1, tier, family: 'boomerang', weapon: true, yer: 'yan' }]);
     }

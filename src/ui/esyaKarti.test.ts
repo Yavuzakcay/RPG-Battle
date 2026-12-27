@@ -16,16 +16,16 @@ afterAll(() => dil('tr'));
 describe('kart metni', () => {
   it('tür adı, menzil, yetenek, koşullu hasar (TR)', async () => {
     await dil('tr');
-    expect(kart('boomerang')).toMatch(/^Boomerang · 1d8 ezici · 20\/60 ft, geri döner \| Geri Dönüş/);
-    expect(kart('boomerang-l7')).toMatch(/^Boomerang · 1d8 \+3 ezici · 20\/60 ft, geri döner \| Geri Dönüş · Element yuvası/);
-    expect(kart('war-fan-l7')).toMatch(/^War Fan · 1d6 \+3 gök gürültüsü · yakın dövüş ya da 30\/60 ft · CHA \|/);
-    expect(kart('arcane-staff-l7')).toMatch(/^Quarterstaff · 1d8 \+3 kuvvet · yakın dövüş ya da 60\/120 ft, geri döner · büyü yeteneğiyle \|/);
-    expect(kart('eye-medallion-l7')).toMatch(/^Medallion · 1d8 \+3 ışıltı · 60\/120 ft · CHA \|/);
+    expect(kart('boomerang')).toMatch(/^Boomerang · 1d8 ezici · 20\/60 ft, geri döner · Sv\.1 taş yuvası \| Geri Dönüş/);
+    expect(kart('boomerang-l7')).toMatch(/^Boomerang · 1d8 \+3 ezici · 20\/60 ft, geri döner · Sv\.3 taş yuvası \| Geri Dönüş · Element yuvası/);
+    expect(kart('war-fan-l7')).toMatch(/^War Fan · 1d6 \+3 gök gürültüsü · yakın dövüş ya da 30\/60 ft · CHA · Sv\.\d taş yuvası \|/);
+    expect(kart('arcane-staff-l7')).toMatch(/^Quarterstaff · 1d8 \+3 kuvvet · yakın dövüş ya da 60\/120 ft, geri döner · büyü yeteneğiyle · Sv\.\d taş yuvası \|/);
+    expect(kart('eye-medallion-l7')).toMatch(/^Medallion · 1d8 \+3 ışıltı · 60\/120 ft · CHA · Sv\.\d taş yuvası \|/);
     expect(kart('chakram-l7')).toMatch(/^Chakram · 1d6 \+3 kesici · yakın dövüş ya da 20\/60 ft/);
-    expect(kart('whirlwind-katana')).toMatch(/^Katana · 1d8 \(1d10\) \+3 kesici · erişim 10 ft · STR ya da DEX \|/);
-    expect(kart('under-flame')).toMatch(/^Longsword · 1d8 \(1d10\) \+3 nekrotik · yakın dövüş \| Kara Ateş · Söndüren Yara · Kapanmayan Yara · \+1 güç/);
+    expect(kart('whirlwind-katana')).toMatch(/^Katana · 1d8 \(1d10\) \+3 kesici · erişim 10 ft · STR ya da DEX · Sv\.\d taş yuvası \|/);
+    expect(kart('under-flame')).toMatch(/^Longsword · 1d8 \(1d10\) \+3 nekrotik · yakın dövüş · Sv\.\d taş yuvası \| Kara Ateş · Söndüren Yara · Kapanmayan Yara · \+1 güç/);
     expect(kart('under-flame')).not.toContain('isabette');
-    expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 ışıltı · yakın dövüş · STR ya da DEX \| \+2d10 ışıltı \(Fiend, Undead\)/);
+    expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 ışıltı · yakın dövüş · STR ya da DEX · Sv\.\d taş yuvası \| \+2d10 ışıltı \(Fiend, Undead\)/);
     expect(kart('battering-ram-staff')).toContain('1d6 (1d8) +2 ezici');
     // Savaşta 2d6 ve 5 ft (oyuncu notu yazılı): kart sözünü tutar, oyun KATALOG-TAM'da karta uydurulur.
     expect(kart('mountain-crushers-chained-monolith')).toMatch(/^Maul · 2d8 \+3 ezici · erişim 10 ft/);
@@ -34,8 +34,8 @@ describe('kart metni', () => {
   });
   it('EN', async () => {
     await dil('en');
-    expect(kart('boomerang-l7')).toMatch(/^Boomerang · 1d8 \+3 bludgeoning · 20\/60 ft, returns \| Return/);
-    expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 radiant · melee · STR or DEX \| \+2d10 radiant \(Fiend, Undead\)/);
+    expect(kart('boomerang-l7')).toMatch(/^Boomerang · 1d8 \+3 bludgeoning · 20\/60 ft, returns · level 3 stone socket \| Return/);
+    expect(kart('sacred-yataghan')).toMatch(/^Yataghan · 1d8 \(1d10\) \+3 radiant · melee · STR or DEX · level \d stone socket \| \+2d10 radiant \(Fiend, Undead\)/);
     expect(itemDetail(by('boomerang-l1'))).toContain('Used with Dart proficiency and mastery.');
   });
   it('tür adları istenen yirmi bir ad; ailelerin yedi evresinde', () => {
