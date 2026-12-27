@@ -4,14 +4,11 @@ HEX-TAKIM C'nin listesi (2026-12-26). Kural (kullanıcı kararı): **kart oyuna 
 
 ## Silahın kendi değerleri
 
-| Eşya | Kartta | Oyunda |
-|---|---|---|
-
-Zar, tür, bonus, erişim, menzil ve geri dönme bütün büyülü silahlarda gerçek savaş kurulumuyla karşılaştırıldı (`src/battle/kartSavas.test.ts`); ayrılan tek katalog silahı Monolith. Oyun düzelince satırı `data/esya-tur-adi.json` `soz`'dan silinir.
+Ayrılan silah yok. Zar, tür, bonus, erişim, menzil ve geri dönme bütün büyülü silahlarda gerçek savaş kurulumuyla karşılaştırılır (`src/battle/kartSavas.test.ts`).
 
 ## Güçler
 
-111 güç, 105 eşya. "Beklesin" ve Serüven kapsamındaki satırlar da burada; ayrım `METIN-DENETIM-2.md`'de.
+53 güç, 53 eşya kaldı (KATALOG-GUC, kural sürümü 218, gerisini oyunda düzeltti). Kalanlar sapma değil ya da kapsam dışı: "… kuralları geçerlidir", yuvanın Donanım'da seçilmesi, Hex'in İhanet Çatlağı ve Karanlık Final'i (Serüven), Angelic Reprieve Potion ("beklesin"). Kilit testi `src/data/katalogGucKilit.test.ts`.
 
 | Eşya | Güç | Kartın "Oyunda …" notu |
 |---|---|---|
@@ -66,11 +63,5 @@ Zar, tür, bonus, erişim, menzil ve geri dönme bütün büyülü silahlarda ge
 | Mounting of Power (`mounting-of-power`) | Temel etki | Oyunda hangi taşa geçirildiğini karakter oluşturucuda, Donanım'da seçersin. |
 | Mystical Mounting (`mystical-mounting`) | Temel etki | Oyunda hangi taşa geçirildiğini karakter oluşturucuda, Donanım'da seçersin. |
 | Ancient Imbuement Relic (`ancient-imbuement-relic`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |
-| Steamveil Arrow (`steamveil-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
-| Hoarfrost Arrow (`hoarfrost-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
-| Roaring Knockback Arrow (`roaring-knockback-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. İtme senden uzağa doğrudur. |
-| Blightbone Arrow (`blightbone-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
-| Arcing Bolt Arrow (`arcing-bolt-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
-| Shadowpierce Arrow (`shadowpierce-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
 | Angelic Reprieve Potion (`angelic-reprieve-potion`) | Nasıl kullanılır | Oyunda Kısa Dinlenme yerine, uykudaki tur başında harcanmış en fazla 2. seviye bir büyü yuvan ve seviyen kadar can gelir. |
 | Samurai Armor (`samurai-armor`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |

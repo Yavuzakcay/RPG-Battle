@@ -92,6 +92,12 @@ function noises(before: BattleState, after: BattleState, events: BattleEvent[], 
       if (o?.kind === 'powderKeg' && houseRule(after, 'barutPatlama')) out.push({ at: o.at, ft: ALARM.noise.explosionFt, label: 'patlama' });
     }
   }
+  // Görev KATALOG-GUC (218 verisi): gürültülü ok (`e218.gurultuFt`) isabet ettiği yerde.
+  for (const e of events) {
+    if (e.type !== 'effect_added' || !e.effect.e218?.gurultuFt) continue;
+    const r = e.effect.e218.gurultuFt;
+    for (const h of events) if (h.type === 'attack_resolved' && h.hit && h.actorId === e.targetId) { const t = before.combatants[h.targetId]; if (t?.pos) out.push({ at: t, ft: r, label: 'gök gürültüsü' }); }
+  }
   // Görev YAKINDA-SIFIR (136): Shrieker Fungus çığlığı (SRD tepkisi: bir yaratık 30 ft içine girer); alarm gürültüsü.
   if (yakindaOn(after)) {
     const S = ALARM.shriek;

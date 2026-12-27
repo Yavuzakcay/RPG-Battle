@@ -850,9 +850,7 @@
   "Şafak Patlaması 10 ft çevredeki düşmanlara uygulanır ancak tam siper arkasındakileri etkilemez; eylem harcar.": "Dawn Burst affects enemies within 10 feet of you but not those behind Total Cover; it takes an action.",
   "Parlak ışıktaki hedefe karşı Gölge Avcısı avantajı çalışmaz.": "Shadow Hunter gives no Advantage against targets in Bright Light.",
   "Canı tam olmayan hedefte İlk Çizik bonusu tetiklenmez; silahın düz +1 saldırı bonusu yoktur.": "First Scratch gives nothing against a target that isn't at full Hit Points; the weapon has no flat +1 bonus to attack rolls.",
-  "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır.": "Below Dexterity 13, you have Disadvantage on attack rolls because it is a Heavy Ranged weapon; shots beyond 150 feet or with an enemy within 5 feet have Disadvantage.",
   "Uyum yapmayan karakter Alev Halesi gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't use Halo of Flame; without Martial weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
-  "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.": "Choosing a new element ends the previous element's Resistance and extra damage.",
   "Büyü yapma özelliği (Spellcasting veya Pact Magic) taşımayan karakterler bu asayla uyum yapamaz.": "Characters without Spellcasting or Pact Magic can't attune to this staff.",
   "STR 13 altında saldırı dezavantajı vardır; binekte değilken iki el ister ve kalkanla kullanılamaz.": "Below Strength 13, you have Disadvantage on attack rolls; while you aren't mounted, it needs two hands and can't be used with a Shield.",
   "Bağlı (Restrained) bir hedef varken kamçıyla başka bir hedefe Zincir Çekişi yapılırsa önceki bağ çözülür; Huge ve Gargantuan yaratıklar çekilemez.": "If you use Chain Pull on another target while one is bound (Restrained), the first is freed; Huge and Gargantuan creatures can't be pulled.",
@@ -861,21 +859,6 @@
   "Zırh Çatlağı düşük AC'li hedeflere karşı kullanılamaz; etki birden çok vuruşta üst üste binmez.": "Armor Crack can't be used against targets with low AC; the effect doesn't stack over several hits.",
   "20 ft ötesi fırlatmalar dezavantajlıdır; Huge ve Gargantuan hedefler itilemez.": "Throws beyond 20 feet have Disadvantage; Huge and Gargantuan targets can't be pushed.",
   "Her isabet kullanıcıya ve yanındaki dostlara da 1d6 nekrotik hasarı vurur; konsantrasyon sürdüren bir karakterde kendi konsantrasyonunu bozma riski taşır.": "Every hit also deals 1d6 Necrotic damage to you and allies next to you; if you are concentrating, you risk breaking your own Concentration.",
-  "Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.": "The light it sheds makes hiding harder on night maps.",
-  "Parlak ışıkta Gölge Zırhı işlemez: hasar azalmaz, Stealth avantajı da yoktur.": "In Bright Light, Shadow Armor does nothing: it neither reduces damage nor gives Advantage on Stealth.",
-  "Uyumlu Tını kısa dinlenmede bir kez açılır ve 5 tur sürer.": "Harmonic Tone can be used once per Short Rest and lasts 5 rounds.",
-  "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz.": "Hits on Constructs and Undead don't add Radiance charges.",
-  "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.": "In water, its Lightning damage can jump to nearby allies.",
-  "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.": "Ending spell effects above level 3 takes an ability check that can fail; the water surface conducts Lightning attacks for both sides.",
-  "AC'ye DEX'ten en çok +2 eklenir; daha yüksek DEX, AC'yi artırmaz.": "Dexterity adds at most +2 to AC; a higher Dexterity doesn't raise it further.",
-  "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan kurtarma ve hız bonuslarını alamaz.": "Without Medium armor training, you have Disadvantage on Strength and Dexterity D20 Tests and can't cast spells; without attunement, you don't gain the saving throw or Speed bonuses.",
-  "Element direnci veya aktif savunma gücü bulunmaz; AC'ye DEX'ten en çok +2 eklenir.": "It has no elemental Resistance or active defense; Dexterity adds at most +2 to AC.",
-  "0 HP'ye düşmüş karakteri ayağa kaldırmaz; canı yalnız %25'in altındayken yeniler; STR 15 altında hız 10 ft düşer.": "It doesn't bring back a character at 0 Hit Points and heals only while you are below 25% of your maximum; below Strength 15, your Speed is reduced by 10 feet.",
-  "Suyun içinde değilken yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı bağışıklık değil, yalnızca direnç verir.": "While you aren't in water, it gives only Resistance, not Immunity, against Lightning spells (such as Lightning Bolt and Call Lightning).",
-  "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.": "It reduces only Bludgeoning, Piercing, and Slashing damage; it does nothing against elemental damage.",
-  "Mevcut geçici canla üst üste birikmez.": "It doesn't stack with Temporary Hit Points you already have.",
-  "Alan büyülerinin kurtarma zarlarını engellemez.": "It doesn't spare you the saving throws of area spells.",
-  "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.": "Faint Presence: it gives Disadvantage on Persuasion checks with NPCs who aren't friendly (and Advantage on Stealth and Intimidation).",
   "Uyum yapmayan karakter Kadim Şimşek Atışı gücünü açamaz; Simple silah yetkinliği olmayan yetkinlik bonusunu ekleyemez.": "Without attunement, you can't unlock Ancient Lightning Shot; without Simple weapon proficiency, you don't add your Proficiency Bonus to attack rolls.",
   "Yoldaş partiyi ayakta tutmaz: bütün karakterler düşerse savaş biter. Yer dar ve yoldaş sığmıyorsa çağrılamaz.": "A companion doesn't keep the party standing: if every character falls, the battle ends. If there isn't enough room for the companion, you can't call it.",
   "Her sınıf kullanabilir, uyum istemez. Game Master'ın yönettiği oyunda yalnız Game Master'ın sana verdiği yaratıkları çağırabilirsin.": "Any class can use it, and it needs no attunement. In a game run by a Game Master, you can call only the creatures the Game Master has granted you.",
@@ -927,7 +910,24 @@
   "Rogue, Bard ya da Fighter sınıfı olmayan karakter kullanamaz.": "A character who isn't a Rogue, Bard, or Fighter can't use it.",
   "Büyü yapan bir sınıfı olmayan karakter kullanamaz.": "A character without a class that casts spells can't use it.",
   "Kalkan eğitimi olmayan kalkanın AC'sini alamaz. Uyum istemez.": "Without Shield training, you don't gain the Shield's AC. It needs no attunement.",
-  "Herkes takabilir; eğitim, sınıf ya da uyum istemez.": "Anyone can wear it; it needs no training, class, or attunement."
+  "Herkes takabilir; eğitim, sınıf ya da uyum istemez.": "Anyone can wear it; it needs no training, class, or attunement.",
+  "Kullanıcı derin su altıgenindeyken alev söner ve ek 1d4 ateş hasarı devre dışı kalır. Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.": "While the wielder is in a deep water hex, the flame goes out and the extra 1d4 Fire damage is lost. The light it sheds makes hiding harder on night maps.",
+  "Element Uyumu seçildiğinde önceki elementin direnci ve harcanmamış ücretsiz büyü hakkı kaybolur.": "When you choose an element with Elemental Attunement, the previous element's Resistance and an unspent free spell are lost.",
+  "3. seviye ve üstü büyü etkilerini bozmaz; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.": "It doesn't end spell effects of level 3 or higher; the water surface conducts Lightning attacks for both sides.",
+  "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır. Gök İvmesi konsantrasyon kırılırsa erken biter.": "Below Dexterity 13, you have Disadvantage on attack rolls because it is a Heavy Ranged weapon; shots beyond 150 feet or with an enemy within 5 feet have Disadvantage. Sky Haste ends early if your Concentration is broken.",
+  "Performance kontrolü başarısız olursa kısa dinlenme yükü harcanır ve bonus açılmaz; Silence alanı içinde Uyumlu Tını başlatılamaz.": "If the Performance check fails, the Short Rest charge is spent and you gain no bonus; Harmonic Tone can't be started inside a Silence area.",
+  "Silah bağı olmayan karakterlerde yalnızca +1 savaş çekici olarak çalışır; yıldırım hasarı suda yakındaki dostlara sıçrayabilir.": "For a character without a pact weapon bond it works only as a +1 warhammer; in water, its Lightning damage can jump to nearby allies.",
+  "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz; kalkanla kullanılamaz.": "Hits on Constructs and Undead don't add Radiance charges; it can't be used with a Shield.",
+  "Yüksek AC yalnızca DEX skoru yüksek karakterlerde zirveye ulaşır; STR odaklı düşük DEX'li karakterlerde standart plaka kadar verim vermez.": "Its high AC peaks only on characters with a high Dexterity score; on Strength-focused characters with low Dexterity it falls short of ordinary plate.",
+  "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan tam DEX ve kurtarma bonuslarını alamaz.": "Without Medium armor training, you have Disadvantage on Strength and Dexterity D20 Tests and can't cast spells; without attunement, you don't gain the full Dexterity and saving throw bonuses.",
+  "Karanlık Kalkanı konsantrasyon gerektirir; mevcut konsantrasyon büyünü sonlandırır ve parlak ışıkta hasar azaltma pasifi kapanır.": "Shield of Darkness requires Concentration and ends the spell you are concentrating on; in Bright Light, the passive damage reduction shuts off.",
+  "Element direnci veya aktif savunma gücü bulunmaz; tüm değeri yüksek DEX savunmasına dayanır.": "It has no elemental Resistance or active defense; all of its value rests on the AC a high Dexterity gives.",
+  "0 HP'ye düşmüş karakteri ayağa kaldırmaz ve %25 canın üstüne çıkarmaz; STR 15 altında hız 10 ft düşer.": "It doesn't bring back a character at 0 Hit Points and doesn't heal you above 25% of your maximum; below Strength 15, your Speed is reduced by 10 feet.",
+  "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.": "Faint Presence: it gives Disadvantage on Persuasion checks with NPCs who aren't friendly (and Advantage on Stealth and Intimidation). Cosmic Flame Crack: under a cosmic effect that deals Fire and Radiant damage together (phoenix flame), Erased from Sight and Mind Veil shut off and the +3 Concentration bonus doesn't apply until the end of that turn.",
+  "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.": "Against Lightning spells aimed directly at you (such as Lightning Bolt and Call Lightning) it gives only Resistance, not full Immunity.",
+  "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.": "The moment the 12 Temporary Hit Points are gone, the −2 damage reduction ends too; it doesn't reduce spell or elemental damage.",
+  "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.": "When the Temporary Hit Points are gone, the Advantage on saving throws against spells ends too; it doesn't stack with Temporary Hit Points you already have.",
+  "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.": "The dodge benefit shuts off while you are Restrained, Grappled, or at Speed 0; it doesn't spare you the saving throws of area spells."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -6109,8 +6109,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals normal weapon damage and creates a Heavily Obscured steam surface within 10 feet of the target that lasts 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals normal weapon damage and creates a Heavily Obscured steam surface within 10 feet of the target that lasts 2 rounds."
     }
    }
   },
@@ -6119,8 +6118,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Cold damage on top of normal weapon damage and creates an ice surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 13 Dexterity saving throw has the Prone condition; a water hex freezes).",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Cold damage on top of normal weapon damage and creates an ice surface within 5 feet of the target that lasts 2 rounds (a creature that fails a DC 13 Dexterity saving throw has the Prone condition; a water hex freezes)."
     }
    }
   },
@@ -6129,8 +6127,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Thunder damage on top of normal weapon damage; the target and Large or smaller creatures within 5 feet of it are pushed 10 feet from the center of the blast if they fail a DC 13 Strength saving throw (collision damage and falls into cliffs or lava apply).",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss. The push is directly away from you."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Thunder damage on top of normal weapon damage; the target and Large or smaller creatures within 5 feet of it are pushed 10 feet from the center of the blast if they fail a DC 13 Strength saving throw (collision damage and falls into cliffs or lava apply)."
     }
    }
   },
@@ -6139,8 +6136,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Necrotic damage on top of normal weapon damage, and the target can't regain Hit Points from any source (spell, potion, or Regeneration) for 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d6 Necrotic damage on top of normal weapon damage, and the target can't regain Hit Points from any source (spell, potion, or Regeneration) for 2 rounds."
     }
    }
   },
@@ -6149,8 +6145,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d8 Lightning damage on top of normal weapon damage; then up to 2 other enemies of your choice within 10 feet of the target make a DC 14 Dexterity saving throw (1d8 Lightning damage on a failure, half on a success). It triggers the lightning chain in water.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 1d8 Lightning damage on top of normal weapon damage; then up to 2 other enemies of your choice within 10 feet of the target make a DC 14 Dexterity saving throw (1d8 Lightning damage on a failure, half on a success). It triggers the lightning chain in water."
     }
    }
   },
@@ -6204,8 +6199,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 2d6 Necrotic damage on top of normal weapon damage; the target has the Blinded condition for 1 round if it fails a DC 15 Constitution saving throw. Magical Darkness (no Concentration needed) fills the hex it hits and the area within 5 feet of it for 2 rounds.",
-     "oyuncuNotu": "In the game, you first nock the arrow with its button; it is used up on your next ranged attack, even if you miss."
+     "metin": "It is fired with a bow or crossbow attack. On a hit it deals an extra 2d6 Necrotic damage on top of normal weapon damage; the target has the Blinded condition for 1 round if it fails a DC 15 Constitution saving throw. Magical Darkness (no Concentration needed) fills the hex it hits and the area within 5 feet of it for 2 rounds."
     }
    }
   },

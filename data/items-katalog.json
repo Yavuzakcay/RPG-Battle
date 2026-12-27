@@ -476,7 +476,7 @@
       "not": "10 ft parlak + 10 ft loş ışık; ek ateş hasarı 136'dan beri yağ, gres ve ağı tutuşturur, suda buhar çıkarır."
      }
     ],
-    "riskler": "Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
+    "riskler": "Kullanıcı derin su altıgenindeyken alev söner ve ek 1d4 ateş hasarı devre dışı kalır. Yaydığı ışık gece haritalarında gizlenmeyi zorlaştırır.",
     "kimlerKullanamaz": "Martial silah yetkinliği olmayan saldırı zarına yetkinlik bonusunu ekleyemez; STR 13 altında saldırı dezavantajı oluşur."
    },
    "s218": {
@@ -3280,7 +3280,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): bedava 3. seviye büyü yalnız element seçince, seçim başına bir (`Item.s218.buyuKaynagi`, depo kaynağı)."
      }
     ],
-    "riskler": "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.",
+    "riskler": "Element Uyumu seçildiğinde önceki elementin direnci ve harcanmamış ücretsiz büyü hakkı kaybolur.",
     "kimlerKullanamaz": "Büyü yapma özelliği (Spellcasting veya Pact Magic) taşımayan karakterler bu asayla uyum yapamaz."
    },
    "spells": [
@@ -4026,7 +4026,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): 2 yük: yaratığın ya da altıgenin 1–2. seviye büyü etkisi zarsız kalkar, 3 ve üstüne işlemez (`buyuKaldir` düğmesi)."
      }
     ],
-    "riskler": "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
+    "riskler": "3. seviye ve üstü büyü etkilerini bozmaz; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
     "kimlerKullanamaz": "Simple silah yetkinliği olmayan yakın dövüş saldırı zarına yetkinlik bonusunu ekleyemez; yük yeteneklerini herkes kullanabilir."
    },
    "spells": [
@@ -4158,7 +4158,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): konsantrasyon ister (`konsantrasyon`)."
      }
     ],
-    "riskler": "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır.",
+    "riskler": "DEX 13 altında Heavy menzilli silah dezavantajı uygulanır; 150 ft ötesi ve 5 ft içinde düşman varken yapılan atışlar dezavantajlıdır. Gök İvmesi konsantrasyon kırılırsa erken biter.",
     "kimlerKullanamaz": "Uyum yapmayan karakter ışık işareti ve Gök İvmesi güçlerini kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8260,7 +8260,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): DC 15 Performance kontrolü (`kontrol`); Silence alanında açılmaz."
      }
     ],
-    "riskler": "Uyumlu Tını kısa dinlenmede bir kez açılır ve 5 tur sürer.",
+    "riskler": "Performance kontrolü başarısız olursa kısa dinlenme yükü harcanır ve bonus açılmaz; Silence alanı içinde Uyumlu Tını başlatılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Uyumlu Tını gücünü kullanamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -8892,7 +8892,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): yalnız çekiç pact silahınsa ya da başka bir özellikle sana bağlıysa (`silahBagi.yalnizPakt`, `bagliBuSilah`)."
      }
     ],
-    "riskler": "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
+    "riskler": "Silah bağı olmayan karakterlerde yalnızca +1 savaş çekici olarak çalışır; yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Bağ Gücü pasifini açamaz; Martial silah yetkinliği olmayan (Pact hariç) yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -12032,7 +12032,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136) ile bağlandı."
      }
     ],
-    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz.",
+    "riskler": "Construct ve Undead hedeflere vuruşlar Parlaklık yükü doldurmaz; kalkanla kullanılamaz.",
     "kimlerKullanamaz": "Uyum yapmayan karakter Parlaklık Yükü ve ışın gücünü açamaz; Martial silah yetkinliği olmayan yetkinlik bonusunu ekleyemez."
    },
    "paket": {
@@ -14402,8 +14402,8 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "AC'ye DEX'ten en çok +2 eklenir; daha yüksek DEX, AC'yi artırmaz.",
-    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan kurtarma ve hız bonuslarını alamaz."
+    "riskler": "Yüksek AC yalnızca DEX skoru yüksek karakterlerde zirveye ulaşır; STR odaklı düşük DEX'li karakterlerde standart plaka kadar verim vermez.",
+    "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan tam DEX ve kurtarma bonuslarını alamaz."
    }
   },
   {
@@ -14457,7 +14457,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): konsantrasyon ister (`konsantrasyon`)."
      }
     ],
-    "riskler": "Parlak ışıkta Gölge Zırhı işlemez: hasar azalmaz, Stealth avantajı da yoktur.",
+    "riskler": "Karanlık Kalkanı konsantrasyon gerektirir; mevcut konsantrasyon büyünü sonlandırır ve parlak ışıkta hasar azaltma pasifi kapanır.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan gölge özelliklerini açamaz."
    },
    "paket": {
@@ -14740,7 +14740,7 @@
       "durum": "calisir"
      }
     ],
-    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; AC'ye DEX'ten en çok +2 eklenir.",
+    "riskler": "Element direnci veya aktif savunma gücü bulunmaz; tüm değeri yüksek DEX savunmasına dayanır.",
     "kimlerKullanamaz": "Orta zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz."
    }
   },
@@ -18434,7 +18434,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): iyileşme canın çeyreğinde durur (`tavanYuzde`)."
      }
     ],
-    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz; canı yalnız %25'in altındayken yeniler; STR 15 altında hız 10 ft düşer.",
+    "riskler": "0 HP'ye düşmüş karakteri ayağa kaldırmaz ve %25 canın üstüne çıkarmaz; STR 15 altında hız 10 ft düşer.",
     "kimlerKullanamaz": "Ağır zırh eğitimi olmayan STR/DEX testlerinde dezavantaj alır ve büyü yapamaz; uyum yapmayan yenilenmeyi açamaz."
    },
    "paket": {
@@ -19346,7 +19346,7 @@
       "not": "YAKINDA-SIFIR (kural sürümü 136): set sinerjisi: dost yanındayken büyülere karşı kurtarma avantajı (Counterspell/Dispel zar dezavantajı ve Korku Yükü yok). METIN-DUZELT PR F (kural sürümü 209): kart metni oyundaki hâline yazıldı."
      }
     ],
-    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir.",
+    "riskler": "Silik Varlık: Dost olmayan NPC'lerle Persuasion kontrollerinde Dezavantaj (Stealth ve Intimidation için Avantaj) verir. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında o turun sonuna dek Algıdan Silinme ile Zihin Perdesi kapanır ve +3 Konsantrasyon bonusu işlemez.",
     "kimlerKullanamaz": "Büyücü, Sorcerer veya Warlock sınıfına sahip olmayan karakterler uyum yapamaz; zırhla birlikte giyilemez. WIS puanı 16'nın altında olan cübbeyi giyemez (etkisi uygulanmaz)."
    },
    "paket": {
@@ -24943,7 +24943,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): yalnız suda yayılan yıldırım tepkimesine bağışıklık (`tepkime`)."
      }
     ],
-    "riskler": "Suyun içinde değilken yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı bağışıklık değil, yalnızca direnç verir.",
+    "riskler": "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.",
     "kimlerKullanamaz": "Uyum yapmayan karakter yıldırım direnci ve Yalıtımlı Taban bağışıklığını alamaz."
    },
    "paket": {
@@ -31917,8 +31917,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarını verir ve hedefin 10 ft çevresinde 2 tur süren yoğun örtü (heavily obscured) buhar yüzeyi oluşturur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok yay ya da arbalet atışında seçilir (`bicim` tetik `atista`), ıskada da harcanır; isabette 10 ft buhar, her menzilde."
      }
     ],
     "riskler": "Buhar bulutu dost okçuların da arkasını görmesini engeller; rüzgâr kuralı açık haritalarda bulut sürüklenir.",
@@ -31945,6 +31944,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -31956,7 +31958,10 @@
          "kosul": [
           "bicim:ok-buhar"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"
@@ -31986,8 +31991,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d6 soğuk hasarı verir ve hedefin 5 ft çevresinde 2 tur süren buz yüzeyi oluşturur (DC 13 DEX kurtarma zarını geçemeyen Prone olur; su altıgeni donar).",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). buz yüzeyinin kurtarma DC'si yüzey verisinden.",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; isabette 5 ft buz, DC 13 DEX ya da Prone hemen; ıskada buz yalnız hedefin altıgeninde (`iska`)."
      }
     ],
     "riskler": "Ok ıskalarsa buz yüzeyi yine hedefin altıgeninde oluşur ancak soğuk hasarı vurmaz; dostlar da buzda kayabilir.",
@@ -32014,6 +32018,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -32034,7 +32041,25 @@
          "kosul": [
           "bicim:ok-kiragi"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600,
+          "yuzeyDc": 13,
+          "hemen": true
+         }
+        },
+        {
+         "tur": "yuzeyOlustur",
+         "tetik": "iska",
+         "yuzey": "ice",
+         "yaricapFt": 0,
+         "sure": 2,
+         "yuzeyDc": 13,
+         "menzilFt": 600,
+         "kosul": [
+          "bicim:ok-kiragi"
+         ],
+         "surumMin": 218
         }
        ],
        "bag": "yok"
@@ -32063,9 +32088,8 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d6 gürültü hasarı verir; hedef ve 5 ft çevresindeki Large veya küçük yaratıklar DC 13 STR kurtarma zarını geçemezse patlama merkezinden 10 ft geri itilir (çarpma hasarı ve uçurum/lav düşüşü geçerlidir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık). itme senden uzağa (patlama merkezinden değil).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. İtme senden uzağa doğrudur."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; 5 ft çevredeki herkes patlama merkezinden uzağa, vurulan senden uzağa itilir; 100 ft gürültü (`gurultuFt`)."
      }
     ],
     "riskler": "Patlama merkezi çevresindeki dostlar da itilebilir; gürültü hasarı 100 ft yarıçapta uyuyan grupları uyandırır.",
@@ -32092,6 +32116,10 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista",
+          "gurultuFt": 100
          }
         },
         {
@@ -32117,7 +32145,11 @@
          "kosul": [
           "bicim:ok-gurleyen"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "herkes": true,
+          "merkezden": true
+         }
         }
        ],
        "bag": "yok"
@@ -32147,8 +32179,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarına ek 1d6 nekrotik hasarı verir ve hedef 2 tur boyunca hiçbir kaynaktan (büyü, iksir veya Regeneration) can iyileştirmesi alamaz.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir, ıskada da harcanır."
      }
     ],
     "riskler": "Ok ıskalarsa etki uygulanmaz ve cephane tükenir; geçici can (Temporary HP) kazanımını engellemez.",
@@ -32175,6 +32206,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -32224,8 +32258,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet hâlinde normal silah hasarına ek 1d8 yıldırım hasarı verir; ardından hedefin 10 ft içindeki seçilen en fazla 2 başka düşman DC 14 DEX kurtarma zarı atar (geçemezse 1d8, geçerse yarı yıldırım hasarı). Suda yıldırım zinciri tetiklenir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir; sıçrayacağı en çok 2 düşmanı atan seçer (`hedefSec`)."
      }
     ],
     "riskler": "Tek başına duran hedeflere sıçrama hasarı vermez; suda dostlar da zincire girebilir.",
@@ -32252,6 +32285,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -32280,7 +32316,10 @@
          "kosul": [
           "bicim:ok-sicrayan"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "hedefSec": true
+         }
         }
        ],
        "bag": "yok"
@@ -32704,8 +32743,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Yay veya arbalet saldırısında ateşlenir. İsabet ettiğinde normal silah hasarına ek 2d6 nekrotik hasarı verir; hedef DC 15 CON kurtarma zarını geçemezse 1 tur Blinded olur. İsabet edilen altıgende ve 5 ft çevresinde 2 tur süren büyülü karanlık (Darkness; konsantrasyon gerekmez) oluşur.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ok serbest eylemle takılır (düğme), sonraki menzilli saldırıda kullanılır (isabet ya da ıska; tek kullanımlık).",
-      "oyuncuNotu": "Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır."
+      "not": "KATALOG-GUC (kural sürümü 218): ok atışta seçilir, ıskada da harcanır; karanlık her menzilde."
      }
     ],
     "riskler": "Oluşan Darkness alanı dostlarının da hedefi görmesini keser (Blindsight, Truesight veya Devil's Sight yoksa).",
@@ -32732,6 +32770,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s218": {
+          "tetik": "atista"
          }
         },
         {
@@ -32768,7 +32809,10 @@
          "kosul": [
           "bicim:ok-golge"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"
@@ -33473,7 +33517,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): azaltma geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
-    "riskler": "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.",
+    "riskler": "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -33540,7 +33584,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): avantaj geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
-    "riskler": "Mevcut geçici canla üst üste birikmez.",
+    "riskler": "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s205": {
@@ -33602,7 +33646,7 @@
       "not": "KATALOG-GUC (kural sürümü 218): hız 0, Blinded ya da Incapacitated iken savuşturma yok (`savusma`)."
      }
     ],
-    "riskler": "Alan büyülerinin kurtarma zarlarını engellemez.",
+    "riskler": "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.",
     "kimlerKullanamaz": "Herkes içebilir."
    },
    "s218": {

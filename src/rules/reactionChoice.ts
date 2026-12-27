@@ -38,7 +38,9 @@ export type ReactionTrigger = 'hit' | 'targeted' | 'leave' | 'cast' | 'damaged' 
   /** Görev ALPHAZAR-DALIS (126+): işaretli canavar dalıyor; tepkiyle Athletics kontrolü yapıp yakalamayı dene. */
   | 'dive'
   /** Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü (isabet ya da olay tetiğinde) kullanılsın mı (tepki harcanmaz). */
-  | 'power';
+  | 'power'
+  /** Görev KATALOG-GUC (218+): yay ya da arbalet atışında özel ok seçimi (tepki harcanmaz; "Kullanma" = düz ok). */
+  | 'ammo';
 
 export interface ReactionRequest {
   /** Tepkiyi verecek yaratık. */

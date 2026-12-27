@@ -39,7 +39,8 @@ export const TETIKLER = ['pasif', 'eylem', 'bonus', 'serbest', 'isabet', 'turBas
    */
   'hasarVerince', 'kurtulunca', 'iyilestirince', 'durumVerince', 'dashYapinca', 'ziplayinca', 'yakinVuruldum', 'iskalandim', 'iyilesince', 'saldirmadanTurSonu', 'kurtulamadi', 'buyuVerince', 'uzaktanIskalandim', 'bicimeGirince', 'flurryYapinca',
   /** METIN-DUZELT PR F (208): bir dosta Bardic Inspiration verdin ya da onu büyüyle iyileştirdin; yakından ya da uzaktan vuruldun. */ 'destekVerince', 'vuruldum',
-  /** METIN-DUZELT PR G (212): Dash yaptığın turda 5 ft yakınından geçtin ya da Shove/Grapple'ın tuttu (düşman başına turda bir; `hasar`). */ 'temas'] as const;
+  /** METIN-DUZELT PR G (212): Dash yaptığın turda 5 ft yakınından geçtin ya da Shove/Grapple'ın tuttu (düşman başına turda bir; `hasar`). */ 'temas',
+  /** KATALOG-GUC (218): yay ya da arbalet atışında, zardan önce sahibi seçer (`bicim`; özel ok); menzilli silah saldırın ıskaladı. */ 'atista', 'iska'] as const;
 /** YAKINDA-SIFIR (136): komut sonu olay tetikleri (`turSonu` dahil). `uzaktanIskalandim`: 5 ft dışından (menzilli silah ya da büyü) saldırı seni ıskaladı; `bicimeGirince`: Wild Shape/Polymorph biçimine girdin. */
 export const OLAY_TETIKLERI = ['hasarVerince', 'kurtulunca', 'iyilestirince', 'durumVerince', 'dashYapinca', 'ziplayinca', 'yakinVuruldum', 'iskalandim', 'iyilesince', 'saldirmadanTurSonu', 'kurtulamadi', 'buyuVerince', 'uzaktanIskalandim', 'bicimeGirince', 'flurryYapinca', 'destekVerince', 'vuruldum', 'turSonu'] as const;
 export type Tetik = typeof TETIKLER[number];
@@ -518,7 +519,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   zorlaHareket: {
     not: 'İtme/çekme/yana kaydırma (isabette ya da eylemle).', tetikler: ['isabet', 'eylem', 'bonus', ...OLAY_TETIKLERI], hedefler: ['vurulan', 'dusman', /** 136 */ 'olaydaki', 'vurulanCevresi', 'dusmanlar'],
-    alanlar: { yon: E(['it', 'cek', 'yana'], 'Yön (sahibine göre).'), mesafeFt: N('Uzaklık (ft).', { zorunlu: true }), save: SAVE,
+    alanlar: {
+      /** KATALOG-GUC (218) */ herkes: B('218 `vurulanCevresi`: bütün yaratıklar (dostlar ve sen dahil).'), yaricapFt: { tip: 'sayi', not: '218 `vurulanCevresi`: yarıçap (yoksa 5 ft).' }, merkezden: B('218 `vurulanCevresi`: vurulanın yerinden uzağa iter (vurulanın kendisi senden uzağa).'), yon: E(['it', 'cek', 'yana'], 'Yön (sahibine göre).'), mesafeFt: N('Uzaklık (ft).', { zorunlu: true }), save: SAVE,
       sonrasi: E(['yok', 'yereSer'], 'P7: itmeden sonra (kurtulmayı geçemediyse) Prone.'),
       boyutSiniri: E(['L', 'M', 'H', 'G'], 'Bu boyut ve küçükleri.'), menzilFt: MENZIL },
     sistem: 'K53 tek zorla hareket girişi (`motion.ts` `forcedMove`: çarpma, düşme, zemin tetikleri).',
@@ -602,8 +604,9 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'vahsiSekil', crBolen: 3, gecicCanKat: 2 },
   },
   bicim: {
-    not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: ['bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
+    not: 'Süreli biçim (dönüşüm): geçici can, AC, hız, direnç, ek hasar, uçuş, avantaj.', tetikler: [/** 218 */ 'atista', 'bonus', 'eylem', /** 136 */ 'isabet', 'oldurunce', /** Tur 5 */ 'serbest', ...OLAY_TETIKLERI],
     alanlar: {
+      /** KATALOG-GUC (218) */ gurultuFt: { tip: 'sayi', not: '218: bu biçimdeyken isabet eden saldırı vurulanın yerinde bu yarıçapta (ft) gürültü yapar.' },
       /** KATALOG-GUC (218) */ grup: { tip: 'kimlik', not: '218: aynı gruptaki biçimlerden yalnız sonuncusu sürer.' }, id: { tip: 'kimlik', zorunlu: true, not: 'Biçim kimliği (`bicim:<id>` koşulu).' }, sure: SURE, suSolur: B('202: biçim süresince su altında soluk alır (`waterBreathing`).'), gecicCan: F('Girişte geçici can.'), acBonusu: F('AC eklentisi.'),
       boyCarpani: { tip: 'sayi', not: '190: uzayan kılık: jetonun boyu ırk ölçeğinin bu katı; dikey boy 5 ft × ırk ölçeği × bu (en yakın 5 ft; göz yüksekliği, siper, görüş, uçanların geçişi; tavan alçaksa ona dek). Boyut sınıfı değişmez.' },
       enCarpani: { tip: 'sayi', not: '190: uzayan kılıkta jetonun eni (ırk ölçeğinin katı; yoksa 1).' },
@@ -623,7 +626,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
     ornek: { tur: 'bicim', id: 'gece', tetik: 'bonus', sure: 10, gecicCan: '$lvl', acBonusu: 1, direncler: ['necrotic'], ekHasar: '1d6', hasarTuru: 'necrotic', kaynak: { id: 'gece-bicimi', maliyet: 1 } },
   },
   yuzeyOlustur: {
-    not: 'Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.', tetikler: ['eylem', 'bonus', /** P7: merkez öldürülen/vurulan ya da kendi altıgeni */ 'oldurunce', 'isabet', 'buyuYuvasi', 'turBasi', ...OLAY_TETIKLERI],
+    not: 'Altıgenlere yüzey (yağ, buz, alev…) ya da geçici engel koyar.', tetikler: [/** 218 */ 'iska', 'eylem', 'bonus', /** P7: merkez öldürülen/vurulan ya da kendi altıgeni */ 'oldurunce', 'isabet', 'buyuYuvasi', 'turBasi', ...OLAY_TETIKLERI],
     alanlar: {
       /** KATALOG-GUC (218) */ yuzeyDc: N('218: yüzeyin kurtulma DC değeri.'), yuzeyDurum: { tip: 'durum', not: '218: yüzeyin verdiği tek durum (yüzey verisindekilerin yerine; zamanı ve süresi yüzeyinki).' }, ortusuz: B('218: yüzey görüşü kesmez.'), yuzey: { tip: 'enum', zorunlu: true, degerler: [...SURFACE_KINDS, ...BARRIER_KINDS.map((k) => `engel:${k}`), 'alan'], not: 'Yüzey türü (`data/yuzeyler.json`), `engel:<tür>` (`data/engeller.json`) ya da `alan` (yalnız zemin etkisi).' },
       yaricapFt: N('Yarıçap (ft; 0 tek altıgen).', { varsayilan: 5 }), menzilFt: { ...MENZIL, varsayilan: 30 }, sure: { ...SURE, varsayilan: undefined, not: 'Süre (yoksa verideki).' },

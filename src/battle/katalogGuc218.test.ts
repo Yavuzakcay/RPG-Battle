@@ -438,3 +438,82 @@ describe('Kozmik Alev Çatlağı, cübbe, sarkaç, koşum, kolye', () => {
 it('savaş duruşu: Rage değil, sınıfın kendi süreli biçimi', () => {
   const r = S([], V); expect(savasDurusu218(r.c('A'))).toBe(false);
 });
+
+describe('özel oklar: yay ya da arbalet atışında seçilir', () => {
+  const OKLAR = ['steamveil-arrow', 'hoarfrost-arrow', 'roaring-knockback-arrow', 'blightbone-arrow', 'arcing-bolt-arrow', 'shadowpierce-arrow'];
+  const YER = { A: o(1, 3), B: o(8, 3), C: o(1, 1), D: o(9, 3) };
+  const yayla = (id: string | string[], v: number, x: Partial<Kur> = {}, silah = 'Longbow') => S(id, v, { sheet: { weapons: [{ name: silah }] } } as Kahraman, { place: YER, ...x });
+  /** İlk seçeneği (ya da adı uyanı) kullanır; başka istemde öneri. */
+  const sec = (ad?: RegExp, sorulan: ReactionRequest[] = []): Zarlar => ({ sorulan, tepki: ((q: ReactionRequest) => (q.trigger === 'ammo' ? { option: (q.options.find((x) => !ad || ad.test(x.name)) ?? q.options[0]!).id } : q.suggested)) as never });
+  const hak = (r: Sahne, id: string) => Object.entries(r.c('A').resources).find(([k]) => k.includes(id))?.[1];
+  const alanlar = (r: Sahne) => (r.state.map!.zones ?? []).map((z) => [z.surface ?? z.spellId, z.hexes.length]);
+
+  it('düğme yok, atışta sorulur; ıskada da harcanır, düz okta kalır', () => {
+    for (const id of OKLAR) {
+      const dugme = (v: number) => (yayla(id, v).c('A').features ?? []).some((f) => f.key.includes(`${id}/o0`));
+      expect([id, dugme(ONCE), dugme(V)]).toEqual([id, true, false]);
+      const r = yayla(id, V), sorulan: ReactionRequest[] = []; vurdu(r, 'longbow', { ...sec(undefined, sorulan), saldiri: 1 });
+      expect([id, sorulan.filter((q) => q.trigger === 'ammo').length, hak(r, id)]).toEqual([id, 1, 0]);
+      expect(r.c('A').effects?.some((e) => e.endsOnAttack136)).toBe(false);
+      const d = yayla(id, V); vurdu(d, 'longbow', { tepki: () => null }); expect([id, hak(d, id)]).toEqual([id, 1]);
+      // İkinci atışta ok bitti: sorulmaz.
+      r.taze('A'); const s2: ReactionRequest[] = []; vurdu(r, 'longbow', sec(undefined, s2)); expect(s2.filter((q) => q.trigger === 'ammo')).toEqual([]);
+    }
+  });
+
+  it('yalnız yay ve arbalet: arbaletle sorulur, sapan ve fırlatılan silahla sorulmaz', () => {
+    const sorar = (silah: string, wid: string) => { const r = yayla('blightbone-arrow', V, { place: { ...YER, B: o(4, 3) } }, silah), q: ReactionRequest[] = []; vurdu(r, wid, sec(undefined, q), 'B', true); return q.some((x) => x.trigger === 'ammo'); };
+    expect([sorar('Light crossbow', 'light-crossbow'), sorar('Sling', 'sling'), sorar('Dart', 'dart')]).toEqual([true, false, false]);
+  });
+
+  it('birden çok ok: seçilen işler, bir atışta tek ok', () => {
+    const r = yayla(['blightbone-arrow', 'shadowpierce-arrow'], V); const s = vurdu(r, 'longbow', sec(/Shadowpierce/));
+    expect([ekler(s).map((x) => x.type), hak(r, 'blightbone'), hak(r, 'shadowpierce')]).toEqual([['necrotic'], 1, 0]);
+  });
+
+  it('Steamveil: 30 ft ötede de 10 ft yarıçaplı buhar, 2 tur', () => {
+    const at = (v: number) => { const r = yayla('steamveil-arrow', v); if (v === ONCE) bas(r, 'steamveil-arrow/o0', { hedef: null }); vurdu(r, 'longbow', sec()); return alanlar(r); };
+    expect(iki(at)).toEqual([[], [['steam', 19]]]);
+  });
+
+  it('Hoarfrost: isabette 1d6 soğuk, 5 ft buz ve hemen DC 13 DEX; ıskada yalnız hedefin altıgeninde buz', () => {
+    const at = (saldiri: number, kurtulma: number) => { const r = yayla('hoarfrost-arrow', V); const s = vurdu(r, 'longbow', { ...sec(), saldiri, kurtulma });
+      return [ekler(s).map((x) => x.type), alanlar(r), (r.state.map!.zones ?? []).map((z) => z.dc), r.c('B').conditions.includes('Prone'), r.c('D').conditions.includes('Prone')]; };
+    expect(at(14, 1)).toEqual([['cold'], [['ice', 7]], [13], true, true]);
+    expect(at(14, 18)).toEqual([['cold'], [['ice', 7]], [13], false, false]);
+    expect(at(1, 1)).toEqual([[], [['ice', 1]], [13], false, false]);
+  });
+
+  it('Roaring: çevredeki herkes (dost dahil) patlama merkezinden uzağa, Large üstü itilmez; 100 ft gürültü uyuyanları uyandırır', () => {
+    const it = (kurtulma: number, x: Partial<Kahraman> = {}) => { const r = S('roaring-knockback-arrow', V, { sheet: { weapons: [{ name: 'Longbow' }] }, ...x } as Kahraman, { place: { ...YER, C: o(7, 3) } }); const s = vurdu(r, 'longbow', { ...sec(), kurtulma });
+      return [ekler(s).map((q) => q.type), ...['B', 'C', 'D'].map((c) => r.c(c).pos!.col)]; };
+    expect(it(1)).toEqual([['thunder'], 10, 5, 11]);
+    expect(it(18)).toEqual([['thunder'], 8, 7, 9]);
+    expect(it(1, { D: { size: 'H' } })[3]).toBe(9);
+    const uyan = (saldiri: number) => { const r = yayla('roaring-knockback-arrow', V, { state: { groups: [{ id: 'g', name: 'g', state: 'asleep', members: ['D'], hexes: [], neighbors: [] }] as never } }); r.yama('D', { pos: o(14, 8) });
+      vurdu(r, 'longbow', { ...sec(), saldiri }); return r.state.groups![0]!.state; };
+    expect([uyan(14), uyan(1)]).toEqual(['alarmed', 'asleep']);
+  });
+
+  it('Blightbone: 1d6 nekrotik, 2 tur iyileşme yok', () => {
+    const r = yayla('blightbone-arrow', V); const s = vurdu(r, 'longbow', sec());
+    expect([ekler(s).map((x) => [x.type, x.rolls.length]), r.c('B').effects?.filter((e) => e.noHeal).length]).toEqual([[['necrotic', 1]], 1]);
+  });
+
+  it('Arcing Bolt: sıçrayacağı en çok 2 düşmanı atan seçer, DC 14 DEX yarı', () => {
+    const E = ['E1', 'E2'].map((id, i) => ({ ...yayla([], V).c('D'), id, name: id, pos: o(8, 1 + i) }));
+    const r = yayla('arcing-bolt-arrow', V, { extra: E, place: { ...YER, E1: o(8, 1), E2: o(8, 2) } });
+    const s = vurdu(r, 'longbow', { tepki: ((q: ReactionRequest) => { if (q.trigger === 'ammo') return { option: q.options[0]!.id }; const c = q.options[0]!.choices ?? []; const x = c.find((y) => y.id === 'E1') ?? c.find((y) => y.id === 'D'); return x ? { option: 'choice', choice: x.id } : null; }) as never });
+    expect(olay(s, 'save_resolved').map((e) => [e.targetId, e.dc, e.ability]).sort()).toEqual([['D', 14, 'dex'], ['E1', 14, 'dex']]);
+  });
+
+  it('Shadowpierce: 2d6 nekrotik, DC 15 CON ya da Blinded, 5 ft büyülü karanlık', () => {
+    const r = yayla('shadowpierce-arrow', V); const s = vurdu(r, 'longbow', sec());
+    expect([ekler(s).map((x) => [x.type, x.rolls.length]), olay(s, 'save_resolved').map((e) => e.dc), r.c('B').conditions.includes('Blinded'), alanlar(r)]).toEqual([[['necrotic', 2]], [15], true, [['darkness', 7]]]);
+  });
+
+  it('yapay zekânın önerisi: sağlam düşmana ek hasarlı ok; ölecek hedefe ve dostun yanına atmaz', () => {
+    const on = (id: string, hp: number, c = YER.C) => { const r = yayla(id, V, { place: { ...YER, C: c } }); r.yama('B', { hp }); const q: ReactionRequest[] = []; vurdu(r, 'longbow', { sorulan: q, tepki: () => null }); return !!q.find((x) => x.trigger === 'ammo')?.suggested; };
+    expect([on('blightbone-arrow', 300), on('blightbone-arrow', 2), on('hoarfrost-arrow', 300), on('hoarfrost-arrow', 300, o(7, 3)), on('steamveil-arrow', 300)]).toEqual([true, false, true, false, false]);
+  });
+});

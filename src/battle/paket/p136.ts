@@ -6,7 +6,7 @@
  * Saf; zar `rng` ile.
  */
 import { silahTabani } from '../../rules/silahKimlik';
-import { registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
+import { iska218, registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
 import { registerHitHook } from '../hitHooks';
 import { registerAfterAttack } from '../reactionHooks';
 import { yakindaOn } from '../yakindaSurum';
@@ -158,9 +158,10 @@ registerAttackMods136((state, actor, target, option, opportunity): AttackMods136
 });
 
 /** Tur 5 (136): `bicim.saldiridaBiter` etkisi sahibinin uygun ilk saldırısından sonra biter (isabet ya da ıska; özel ok). */
-registerAfterAttack((state, attackerId, _targetId, info) => {
+registerAfterAttack((state, attackerId, targetId, info, rng) => {
   if (!yakindaOn(state)) return [];
-  const out: BattleEvent[] = [];
+  // KATALOG-GUC (218 verisi): ıskalayan okun bıraktığı (ok harcanmadan önce).
+  const out: BattleEvent[] = info.hit || info.melee ? [] : iska218(state, attackerId, targetId, rng);
   for (const e of state.combatants[attackerId]?.effects ?? []) {
     const k = e.endsOnAttack136;
     if (!k || (k === 'menzilli' && info.melee)) continue;

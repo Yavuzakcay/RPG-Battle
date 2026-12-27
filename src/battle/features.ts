@@ -56,7 +56,7 @@ import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
-import { attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
+import { atisOncesi218, attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
 import { delmeGecerli, firsatsizGecis } from './esya201';
 import { pierced } from './zones';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -268,6 +268,13 @@ export function weaponAttackEvents(
     const s2 = applyEvents(state, gecis);
     const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
     return r.ok ? { ok: true, events: [...gecis, ...r.events] } : r;
+  }
+  // Görev KATALOG-GUC (218 verisi): yay ve arbalet atışında özel ok seçimi (hak ve takma saldırıdan önce).
+  const atis = redirected ? [] : atisOncesi218(state, actor, target, base, rng);
+  if (atis.length) {
+    const s2 = applyEvents(state, atis);
+    const r = weaponAttackEvents(s2, s2.combatants[actor.id] as Combatant, s2.combatants[target.id] as Combatant, base, rng, opportunity, redirected, opts);
+    return r.ok ? { ok: true, events: [...atis, ...r.events] } : r;
   }
   // Hedef alınınca tepki (Redirect Attack): saldırı yer değiştiren dosta gider (Görev R1).
   if (!redirected) {

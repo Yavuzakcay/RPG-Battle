@@ -219,6 +219,7 @@ export const TR_EXTRA = {
       inspire: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. İlham zarını kullan?`,
       boon: (label: string, total: number, need: number): string => `${label}: zar sonucu ${total}, gereken ${need}. Kullanılsın mı?`,
       giant: (label: string): string => `İsabet: ${label} kullanılsın mı?`,
+      ammo: (target: string, label: string): string => `${label} atışı, hedef ${target}: özel ok kullanılsın mı?`,
       power: (label: string, item: string, left: number, cost: number): string => `${item}: ${label} kullanılsın mı? (${cost} yük; kalan ${left})`,
       dive: (src: string): string => `${src} suya dalmak üzere: tepkini harcayıp Athletics kontrolüyle yakalamayı dene?`,
     } as Record<string, (...a: never[]) => string>,

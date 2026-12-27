@@ -41,6 +41,8 @@ import { registerCommandEnd, registerTurnStart } from '../turnHooks';
 import { registerAction } from '../ai/actions';
 import { bicakGereksiz, dugmeGereksiz } from '../ai/kucukMotor202';
 import { ozelOkDugmesi } from '../ai/ok211';
+import { atistaOkEvents } from './ok218';
+import { registerAtis218 } from './p136hook';
 import { konumAdaylari, konumDugmesi } from '../ai/esya212';
 import { bondRecallEvents } from '../heldItems';
 import { p11On } from './p11';
@@ -458,7 +460,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
           if (lim && sizeRank(t.size) > sizeRank(lim as Combatant['size'])) continue;
           if (p.save) { const sv = saveEvent(state, c, t, null, '', false); out.push(sv.ev); if (sv.success) continue; }
           const mode: ForcedMode = ({ it: 'push', cek: 'pull', yana: 'slide' } as Record<string, ForcedMode>)[val<string>(p, 'yon')] ?? 'push';
-          out.push(...forcedMove(applyEvents(state, out), t.id, mode, ft(p, 'mesafeFt', a), a.id, rng, { origin: a.pos }));
+          out.push(...forcedMove(applyEvents(state, out), t.id, mode, ft(p, 'mesafeFt', a), a.id, rng, { origin: p.merkezden === true && c.hit?.pos && c.hit.id !== t.id ? c.hit.pos : a.pos }));
           // P7: itmeden sonra yere serme.
           const moved = applyEvents(state, out).combatants[t.id];
           if (val<string>(p, 'sonrasi') === 'yereSer' && moved && moved.hp > 0 && !moved.conditions.includes('Prone')) out.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: name, sourceId: a.id });
@@ -533,6 +535,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       if (typeof p.boyCarpani === 'number' && boyut2On(state)) body.uzun = uzunKilik(a, p.boyCarpani, p.enCarpani as number | undefined);
       // Tur 5 (136 verisi): ilk uygun saldırıdan sonra biter (özel ok, tek vuruşluk kaplama; `p136.ts`).
       if (typeof p.saldiridaBiter === 'string' && yakindaOn(state)) body.endsOnAttack136 = p.saldiridaBiter;
+      if (typeof p.gurultuFt === 'number') body.e218 = { gurultuFt: p.gurultuFt };
       if (yakindaOn(state)) {
         // Tur 5 (136 verisi): eliksir güçleri (kritik eşiği, büyü DC/saldırısı, konsantrasyon/durum avantajı, sonraki savaşın inisiyatifi).
         if (typeof p.kritikEsik === 'number') {
@@ -620,6 +623,9 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         if (ev.type === 'zone_created' && (p.yuzeyDurum || p.ortusuz)) ev.zone = { ...ev.zone, spec: yuzeyKurali(ev.zone, p) };
         // P6: verilen süre yüzeyin veri süresinin yerine (kalıcı: süresiz).
         if (ev.type === 'zone_created' && s0 !== undefined) { const { until: _u, ...z } = ev.zone; evs.push({ ...ev, zone: s0 === 'kalici' ? z : { ...z, until: state.round + s0 - 1 } }); } else evs.push(ev);
+        // KATALOG-GUC (218 verisi) `hemen`: yüzeyin içinde kalanlar girmiş gibi zarını hemen atar.
+        const yz = evs[0];
+        if (p.hemen === true && yz?.type === 'zone_created') evs.push(...hemenTetik(state, yz.zone, rng));
       }
       // YAKINDA-SIFIR Tur 4 (136+): büyülü karanlık (Darkness büyüsünün alan kuralıyla: yoğun örtü, ışıkları kapatır; konsantrasyonsuz).
       if (p.karanlik === true && yakindaOn(state)) {
@@ -648,13 +654,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         const zone = gercek ? gercekZemin(gercek, zone0, spec, n) : zone0;
         evs.push({ type: 'zone_created', zone });
         if (p.hemen === true) {
-          let cur = applyEvents(state, evs);
-          for (const x of Object.values(cur.combatants)) {
-            if (!x.pos || x.hp <= 0 || !bodyInZone(cur, zone, x, x.pos)) continue;
-            const t = triggerEvents(cur, zone, x.id, rng);
-            evs.push(...t);
-            cur = applyEvents(cur, t);
-          }
+          evs.push(...hemenTetik(state, zone, rng));
         }
       }
       return evs;
@@ -1101,6 +1101,18 @@ function altYuzey(state: BattleState, a: Combatant, targetId: string, v: unknown
   const { until: _u, ...z } = ev.zone;
   return [{ ...ev, zone: { ...z, until: state.round + y.sure - 1 } }];
 }
+/** Yeni alanın içinde kalan her yaratığın ilk tetiği (alan açılınca). */
+function hemenTetik(state: BattleState, zone: SpellZone, rng: Rng): BattleEvent[] {
+  const out: BattleEvent[] = [];
+  let cur = applyEvents(state, [{ type: 'zone_created', zone }]);
+  for (const x of Object.values(cur.combatants)) {
+    if (!x.pos || x.hp <= 0 || !bodyInZone(cur, zone, x, x.pos)) continue;
+    const t = triggerEvents(cur, zone, x.id, rng);
+    out.push(...t);
+    cur = applyEvents(cur, t);
+  }
+  return out;
+}
 /** KATALOG-GUC (218 verisi): yüzeyin kuralı kartın durumuyla ve örtüsüz (yüzey türü, tepkimeleri ve çizimi aynı). */
 function yuzeyKurali(z: SpellZone, p: Ilkel): ZoneSpec {
   const { obscured: _o, conditions: _c, ...s } = zoneSpecOf(z) as ZoneSpec;
@@ -1118,6 +1130,13 @@ function secilenDostlar(state: BattleState, c: Ctx): Combatant[] | string {
 }
 /** KATALOG-GUC (218 verisi) `hedefSec`: gücün hedefi sahibinin seçtiği düşman (menzilde, görünen); öneri olaydaki yaratık, düştüyse en yakını. */
 function secilenDusman(state: BattleState, c: Ctx): Combatant[] | string {
+  // Vurulanın çevresinden en çok `enCok` düşman (öneri en yakınları).
+  if (val<string>(c.p, 'hedef') === 'vurulanCevresi') {
+    const l = targetsOf(state, { ...c, p: { ...c.p, enCok: undefined } }), max = flatNum(c.p.enCok ?? 1, c.actor);
+    if (typeof l === 'string' || l.length <= max) return l;
+    const ids = askPicks(c.rng, { actorId: c.actor.id, label: nameOf(c), options: l.map((x) => ({ id: x.id, label: x.name })), suggested: l.slice(0, max).map((x) => x.id), max });
+    return ids.map((id) => state.combatants[id] as Combatant);
+  }
   const a = c.actor, menzil = ft(c.p, 'menzilFt', a);
   const list = foesOf(state, a).filter((x) => within(state, a, x, menzil) && checkReach(state, a, x, { kind: 'effect', rangeFt: menzil }).ok && canSeeTarget(state, a, x)).sort((x, y) => near(state, a)(x) - near(state, a)(y) || cmpCode(x.id, y.id));
   if (!list.length) return [];
@@ -1341,6 +1360,15 @@ registerHitHook((state, actor, target, ctx, rng) => {
 /** Görev KUCUK-MOTOR 1 (198+): büyü saldırısı isabeti: `isabet` tetikli `buyuSaldirisi` ilkelleri (silah isabetiyle aynı ilkel, aynı turda bir). */
 registerBuyuIsabet((state, actorId, targetId, info, rng) => (kucukMotorOn(state) && state.combatants[actorId]?.paket
   ? autoEvents(state, actorId, 'isabet', rng, state.combatants[targetId], (p) => p.buyuSaldirisi === true, { kind: { spell: true, ...info } }) : []));
+
+/** Görev KATALOG-GUC (218 verisi): atışın içinde seçilen özel ok (`atista`) ve ıskalayan okun ilkelleri (`iska`). */
+registerAtis218({
+  once: (state, actor, target, option, rng) => atistaOkEvents(state, actor, target, option, rng, ({ feat, p, i }) => {
+    const r = runPrim(state, { actor, feat, p, i, rng, manual: true });
+    return typeof r === 'string' ? [] : r;
+  }),
+  iska: (state, actorId, targetId, rng) => (state.combatants[actorId]?.paket ? autoEvents(state, actorId, 'iska', rng, state.combatants[targetId]) : []),
+});
 
 /** METIN-DUZELT PR G: `p212.ts`in kurtulma yolu (ilkelin `save`'i). */
 const kurtulma212 = (c: Ctx) => (s: BattleState, t: Combatant, dice: string | null, type: string, yari: boolean) => saveEvent(s, c, t, dice, type, yari);

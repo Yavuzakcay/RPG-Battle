@@ -11,10 +11,12 @@ export interface Etki218 {
   buharGozuFt?: number;
   /** Etki, taşıyanın geçici canı bitince biter (zırh iksirleri). */
   tempBitince?: true;
-  /** Dodge gibi: hızı 0 olan, Blinded ya da Incapacitated yaratığa `attackedDis` işlemez (Çevik Takla İksiri). */
   /** Yalnız menzilli büyü saldırısı zarına eklenen (paket `buyuGucu.yalnizMenzilli`). */
   menzilliBuyu?: number;
+  /** Dodge gibi: hızı 0 olan, Blinded ya da Incapacitated yaratığa `attackedDis` işlemez (Çevik Takla İksiri). */
   savusma?: true;
+  /** Bu etki sürerken isabet eden saldırı, vurulanın yerinde bu yarıçapta (ft) gürültü yapar (alarm; Gürleyen İtme Oku). */
+  gurultuFt?: number;
   /** Ölüm kurtarma zarları dezavantajlı (Kumar Bedeli). */
   olumDez?: true;
   /** Yalnız bu hasar yüzey tepkimesinden geliyorsa bağışık: türün, taşıyan sudayken (Yalıtımlı Taban). */
