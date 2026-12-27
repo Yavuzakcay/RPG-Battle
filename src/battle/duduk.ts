@@ -26,7 +26,7 @@ import { bosHaklar } from './yoldasHak';
 import { yoldasCagriEvents } from './yoldas179';
 import { girisBoylari, yoldasGirisi } from './yoldasYeri';
 import { dudukOn } from './dudukSurum';
-import { binek220On } from './binek220Surum';
+import { binek221On } from './binek221Surum';
 import data from '../../data/duduk.json';
 import { getMonster, isFusionMonster, gizliIkizler, katalogMonsters, monsters, type Monster } from '../data';
 import { crNumber } from '../data/monsterEnv';
@@ -45,8 +45,8 @@ export function yoldasTuru(m: Monster, state?: Pick<BattleState, 'kuralSurumu'>)
   if (gemYoldasOf(m.id)) return 'tas';
   if (allyOnlyMonster(m.id)) return 'dost';
   if (isFusionMonster(m)) return 'fuzyon';
-  // Görev BINEK-DENIZ-HAVA (220+): Beast olmayan binek hayvanları (Hippogriff, Griffon, Pegasus) da genel düdüklerle.
-  if (EK_YARATIK.has(m.id) && (!state || binek220On(state))) return 'hayvan';
+  // Görev BINEK-DENIZ-HAVA (221+): Beast olmayan binek hayvanları (Hippogriff, Griffon, Pegasus) da genel düdüklerle.
+  if (EK_YARATIK.has(m.id) && (!state || binek221On(state))) return 'hayvan';
   return (creatureTypeAt(m.id) ?? m.creatureType) === 'beast' ? 'hayvan' : null;
 }
 export const yaratikBilgisi = (m: Monster, state?: Pick<BattleState, 'kuralSurumu'>): YaratikBilgisi => { const t = yoldasTuru(m, state); return { id: m.id, cr: crNumber(m.cr), genel: t === 'hayvan' || t === 'fuzyon' ? t : null }; };

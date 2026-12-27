@@ -89,8 +89,8 @@ describe('YOLDAS-DUDUK karakter paneli ve Game Master izni', () => {
   it('tek tek seçim: 156 hayvan, füzyon ve binek, 60 ejderha ve dört özel yaratık; çağıramayacağı nedeniyle; toplu izinli ayrı', () => {
     const c = izinYaz(ile(5, 'steel-whistle'), { canavarlar: ['wolf'], renkler: ['red'] });
     const l = izinSatirlari(c);
-    expect(l).toHaveLength(220);
-    expect(new Set(l.map((s) => s.m.id)).size).toBe(220);
+    expect(l).toHaveLength(221);
+    expect(new Set(l.map((s) => s.m.id)).size).toBe(221);
     expect(l.find((s) => s.m.id === 'wolf')).toMatchObject({ verildi: 'tek', engel: null });
     expect(l.find((s) => s.m.id === 'young-red-dragon')).toMatchObject({ verildi: 'toplu', gereken: 'chromatic-whistle', engel: { kod: 'duduk' } });
     expect(izinSatirlari(c, { yalnizYeten: true }).every((s) => !s.engel)).toBe(true);
