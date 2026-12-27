@@ -180,9 +180,9 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       const vek = F.vekil[m.id] ?? {};
       expect(F.ebeveyn[m.id], m.id).toEqual([a, b].map((id) => vek[id] ?? { tr: getMonster(id).name, en: getMonster(id).name }));
     }
-    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı + FUZYON-56'nın altısı + BINEK-DENIZ-HAVA'nın beşi (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
+    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı + FUZYON-56'nın altısı + BINEK-DENIZ-HAVA'nın beşi + BIYOM-BINEK'in dördü (Ahtapot Kedi'nin ve Bazalt Gergedan'ın iki ebeveyni de SRD'de).
     expect(Object.keys(F.vekil).sort()).toEqual(['bearhound', 'kiwi-camel', 'lanternfin', 'trunk-penguin',
-      ...Object.keys(TABLO).filter((id) => F.adlar[id] && F.canavarlar.findIndex((m) => m.id === id) >= 26 && id !== 'tentacle-cat')].sort());
+      ...Object.keys(TABLO).filter((id) => F.adlar[id] && F.canavarlar.findIndex((m) => m.id === id) >= 26 && !['tentacle-cat', 'basalt-rhino'].includes(id))].sort());
   });
 
   it('üretilen kayıtlar kurala uyar (gerçek ebeveynlerle yeniden üretim aynı sayıları verir)', () => {

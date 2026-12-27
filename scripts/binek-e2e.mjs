@@ -2,7 +2,9 @@
  * Görev BINEK-DENIZ-HAVA uçtan uca (npm test dışında; gerçek tarayıcı, Ada'nın 3 ft haritası): 1) on bir eğitimli binek binicisiyle, yüzenler
  * suda, uçanlar havada; binicinin kalçası bineğin görselinin içinde; 2) Mercan Ejderi'nin üç evresi yan yana; 3) binicinin turunda bineğin
  * suda yürüyüşü ve "Mount" bölümündeki Water Jet ile alan nişanı; 4) düdük penceresinde aile ve "Binek" süzgeci.
- * Çalıştırma: `node scripts/binek-e2e.mjs [--ekran <klasör>]` (tarayıcı `PW_CHROMIUM`, yoksa Playwright'ınki).
+ * 5) Görev BIYOM-BINEK: kara binekleri binicisiz eyersiz, binicili eyerli; 6) Lav Ejderi ve Kor Aksolotl binicisiyle lavda, binicinin turunda
+ * lavda ilerler, kimse yanmaz.
+ * Çalıştırma: `node scripts/binek-e2e.mjs [--ekran <klasör>] [--bolum biyom]` (tarayıcı `PW_CHROMIUM`, yoksa Playwright'ınki).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -31,7 +33,7 @@ async function sayfa(viewport = { width: 1500, height: 900 }) {
   return p;
 }
 /** `liste`: { id, yer: [col, row], ft?, binici } — binekler partide; `binici` false ise yalnız yaratık. Sıra ilk binicide. */
-const kur = (p, liste, dusman, dudukler = []) => p.evaluate(async ([liste, dusman, dudukler]) => {
+const kur = (p, liste, dusman, dudukler = [], harita = ['ada', 'gunes']) => p.evaluate(async ([liste, dusman, dudukler, harita]) => {
   const [veri, i18n, setup, oturum, denge, uretim, motor, zemin, kayit] = await Promise.all(['/src/data/index.ts', '/src/i18n/index.ts', '/src/app/setup.ts', '/src/ui/session.ts', '/src/sim/balance.ts',
     '/src/rules/builder.ts', '/src/battle/index.ts', '/src/battle/movement.ts', '/src/app/battleSave.ts'].map((m) => import(m)));
   const { dudukVer } = await import('/src/rules/duduk.ts');
@@ -40,7 +42,7 @@ const kur = (p, liste, dusman, dudukler = []) => p.evaluate(async ([liste, dusma
   const binenler = liste.filter((x) => x.binici !== false).map((x, n) => { const [raceId, classId, gender] = SINIF[n % SINIF.length], b = uretim.blankCharacter(`r${n}`);
     return { id: `r${n}`, sheet: (n ? [] : dudukler).reduce((sh, id) => dudukVer(sh, id), { ...b.sheet, name: `Binici ${n + 1}`, raceId, classId, gender, level: dudukler.length ? 15 : 5, baseScores: uretim.suggestedScores(classId) }) }; });
   localStorage.setItem('rpg-battle-characters', JSON.stringify(binenler.slice(0, 4).map((c) => ({ ...uretim.blankCharacter(c.id), ...c }))));
-  const plan = { party: binenler, enemies: [{ monster: veri.getMonster('ogre'), count: 1 }], mapId: 'ada', variantId: 'gunes' }, rng = denge.seeded(5);
+  const plan = { party: binenler, enemies: [{ monster: veri.getMonster('ogre'), count: 1 }], mapId: harita[0], variantId: harita[1] }, rng = denge.seeded(5);
   const parcalar = setup.planParticipants(plan), sahip = parcalar.find((c) => c.side === 'party').ownerId;
   const binekler = liste.map((x, n) => ({ ...motor.combatantFromMonster(veri.getMonster(x.id), { id: `b${n}` }), side: 'party', ownerId: sahip, yoldas: { no: '' } }));
   let s = setup.createMapBattle([...parcalar, ...binekler], plan, rng);
@@ -60,7 +62,7 @@ const kur = (p, liste, dusman, dudukler = []) => p.evaluate(async ([liste, dusma
   if (pc[0]) for (let n = 0; n < 40 && s.state.order[s.state.turnIndex] !== pc[0].id; n++) olay([{ type: 'turn_ended', actorId: s.state.order[s.state.turnIndex], nextActorId: s.state.order[(s.state.turnIndex + 1) % s.state.order.length], round: 1 }]);
   if (!kayit.saveBattle(s)) throw new Error('kayıt yazılamadı');
   return { cift, ogre: ogre.id };
-}, [liste, dusman, dudukler]);
+}, [liste, dusman, dudukler, harita]);
 const ac = async (p) => {
   await p.goto(url); await p.click('[data-testid="home-resume"]'); await p.waitForSelector('[data-testid="battle-stage"]');
   await p.locator('button', { hasText: /^Kapat$/ }).first().click({ timeout: 2500 }).catch(() => {});
@@ -78,8 +80,37 @@ const EVRE = ['coral-seadragon-young', 'coral-seadragon', 'coral-seadragon-elder
 const gizle = (p) => p.addStyleTag({ content: '.radial, .radial-btn, .hx.reach, .minimap { visibility: hidden !important }' });
 /** Bineğin sürerken konumu kayıttan (kayıt her adımda yazılır). */
 const durum = (p) => p.evaluate(async () => { const m = await import('/src/app/battleSave.ts'); const r = m.loadBattle(); const s = (r.session ?? r).state; return Object.fromEntries(Object.values(s.combatants).map((c) => [c.id, { pos: c.pos, riding: c.riding, hp: c.hp, eko: c.economy, ft: c.altitudeFt }])); });
+const LAV = ['derinlikler-lav-salonu', 'varsayilan'];
+/** Jetonların çizdiği görseller (`boss/<ad>.webp`). */
+const gorseller = (p) => p.evaluate(() => [...document.querySelectorAll('.token image, .token img')].map((e) => (e.getAttribute('href') ?? e.getAttribute('src') ?? '').replace(/^.*\/(boss\/)/, '$1')).filter((x) => x.startsWith('boss/')));
+async function biyom(p) {
+  const KARA = [['polar-kangal', 'polar-horse', 'polar-camel', 'crag-goat'], ['scaled-ox', 'ember-axolotl', 'basalt-rhino', 'ember-oryx']];
+  for (const [n, grup] of KARA.entries()) {
+    await kur(p, grup.flatMap((id, k) => [{ id, yer: [4 + (k % 2) * 17, 8 + Math.floor(k / 2) * 4], binici: false }, { id, yer: [9 + (k % 2) * 17, 8 + Math.floor(k / 2) * 4] }]), [30, 14], [], LAV);
+    await ac(p); await gizle(p); await resim(p, `biyom-${n + 1}`);
+    const g = await gorseller(p);
+    for (const id of grup) for (const f of [`boss/${id}.webp`, `boss/${id}-eyerli.webp`]) bekle(g.includes(f), `${f} çizilmedi: ${g}`);
+  }
+  adim('sekiz kara bineği: binicisiz eyersiz, binicili eyerli');
+  const s = await kur(p, [{ id: 'lava-seadragon', yer: [17, 5] }, { id: 'ember-axolotl', yer: [17, 11] }, { id: 'swarm-of-cinder-piranhas', yer: [18, 15], binici: false }, { id: 'basalt-rhino', yer: [23, 10] }], [30, 14], [], LAV);
+  await ac(p); await gizle(p); await ortala(p, 0, -4); await resim(p, 'lav');
+  const once = await durum(p), [b, m] = s.cift[0];
+  await p.evaluate(async (binici) => {
+    const [oturum, kayit] = await Promise.all([import('/src/ui/session.ts'), import('/src/app/battleSave.ts')]);
+    const r = kayit.loadBattle(); let x = r.session ?? r;
+    x = oturum.dispatch(x, { type: 'move', actorId: binici, to: { col: 17, row: 2 } }, () => 0.5, oturum.contextFor(x.state, binici));
+    if (x.error) throw new Error(x.error);
+    kayit.saveBattle(x);
+  }, b);
+  const sonra = await durum(p);
+  bekle(sonra[m].pos.row === 2 && sonra[b].pos.row === 2, `lavda ilerlemedi ${JSON.stringify([sonra[m], sonra[b]])}`);
+  bekle([b, m].every((x) => sonra[x].hp === once[x].hp), 'lavda hasar aldı');
+  adim('Lav Ejderi binicisiyle lavda ilerledi, hasar yok');
+}
+
 try {
   const p = await sayfa();
+  if (process.argv.includes('biyom')) { await biyom(p); if (hatalar.length) throw new Error(hatalar.join('\n')); await browser.close(); await server.close(); process.exit(0); }
   await kur(p, HEPSI.map(([id, ft, yer]) => ({ id, ft, yer })), [33, 18]);
   await ac(p); await gizle(p); await resim(p, 'hepsi');
   bekle(await p.locator('.token').count() >= 23, 'jetonlar eksik');
@@ -124,6 +155,7 @@ try {
   bekle(await aile.count() === 1 && await aile.locator('[data-testid="duduk-kart"]').count() === 3, `aile ${await aile.count()}, kart ${await aile.locator('[data-testid="duduk-kart"]').count()}`);
   await aile.scrollIntoViewIfNeeded(); await resim(p, 'duduk');
   adim('düdük penceresinde Mercan Ejderi ailesi ve Binek süzgeci');
+  await biyom(p);
   if (hatalar.length) throw new Error(hatalar.join('\n'));
 } catch (e) { console.error(String(e)); process.exitCode = 1; } finally { await browser.close(); await server.close(); }
 process.exit();

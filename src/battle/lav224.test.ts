@@ -2,7 +2,7 @@
  * Görev BIYOM-BINEK (kural sürümü 224): lav canlıları (yüzer, üstünde yürür, dayanır), binicileri, lava gelmenin tek denetimi, biyom
  * alışkanlığı ve eğitimli binek listesi. 223'te eski davranış.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import binek from '../../data/binek.json';
 import biyom from '../../data/biyom.json';
 import { getMonster } from '../data';
@@ -19,7 +19,11 @@ import { GM, P1, mk } from './fixtures';
 import { pushOutcome } from './forced';
 import { lavCleanup } from './lav';
 import { isBog } from './maprules';
-import { getMap } from '../map/maps';
+import { getMap, setVarsayilanIzgara } from '../map/maps';
+import { createMapBattle, planParticipants } from '../app/setup';
+import { demoCharacters } from '../screens/fixtures';
+import { seeded } from '../sim/balance';
+import { contextFor } from '../ui/session';
 import { lavda, lavIsisizi, lavSonucu, syncLav } from './lavCore';
 import { moveCostFn } from './movement';
 import { applyEvents, replay, speedHexes } from './reduce';
@@ -61,6 +65,7 @@ const kisi = (s: BattleState, id: string, p: Partial<Combatant>): BattleState =>
 const karada = (s: BattleState, id: string) => s.map!.tiles[C(s, id).pos!.row]![C(s, id).pos!.col] === '.';
 const lavMaliyeti = (s: BattleState, id: string) => moveCostFn(s, C(s, id))(o(5), o(4));
 
+const lavaLaCanli = (c: Combatant) => !!c.monsterId && c.monsterId in biyom.lav;
 const YUZEN = ['lava-seadragon-young', 'lava-seadragon', 'lava-seadragon-elder'];
 const GIREN = [...YUZEN, 'ember-axolotl'];
 const DAYANAN = ['basalt-rhino', 'ember-oryx'];
@@ -187,6 +192,10 @@ describe('lava gelmenin tek denetimi', () => {
     const yer = (id: string) => { const s = sahne('polar-horse'); return cagriSigar(s, C(s, 'A'), id)?.yerler.some((h) => s.map!.tiles[h.row]![h.col] === '~') ?? false; };
     expect(yer('ember-axolotl')).toBe(true);
     expect(yer('ember-oryx')).toBe(false);
+    // Pirana yalnız lava gelir.
+    const s = sahne('polar-horse');
+    const p1 = cagriSigar(s, C(s, 'A'), 'swarm-of-cinder-piranhas')!.yerler;
+    expect(p1.length > 0 && p1.every((h) => s.map!.tiles[h.row]![h.col] === '~')).toBe(true);
   });
   it('lav kenarı ısısı: lav canlısına ve sırtındaki biniciye işlemez, yaya herkese işler', () => {
     const s = sahne('ember-axolotl'), b = bin(s);
@@ -227,6 +236,33 @@ describe('yapay zekâ', () => {
       expect(karada(s, 'H'), id).toBe(true);
     }
   });
+});
+
+describe('gerçek lav haritasında bütün savaş (yapay zekâ iki tarafta)', () => {
+  afterEach(() => setVarsayilanIzgara(1));
+  it.each([1, 2] as const)('ızgara %s: pirana hep lavda başlar ve kalır, lav canlısı lavda ölmez, komut reddi yok', (g) => {
+    setVarsayilanIzgara(g);
+    const party = demoCharacters().slice(0, 4);
+    const enemies = ['swarm-of-cinder-piranhas', 'ember-axolotl', 'lava-seadragon-young', 'basalt-rhino'].map((id) => ({ monster: getMonster(id), count: 1 }));
+    const plan = { party, enemies, mapId: 'derinlikler-lav-salonu', variantId: getMap('derinlikler-lav-salonu').variants[0]!.id };
+    const rng = seeded(4);
+    let s = createMapBattle(planParticipants(plan), plan, rng).state;
+    const bas = execute(s, { type: 'start_battle' }, GM, rng);
+    if (!bas.ok) throw new Error(bas.error);
+    s = bas.state;
+    const pir = Object.values(s.combatants).find((c) => c.monsterId === 'swarm-of-cinder-piranhas')!.id;
+    let lavaGiren = 0;
+    for (let i = 0; i < 900 && s.status === 'active' && s.round <= 8; i++) {
+      const cmd = chooseCommand(s), r = execute(s, cmd, contextFor(s, currentActorId(s) as string), rng);
+      if (!r.ok) throw new Error(`${cmd.type}: ${r.error}`);
+      s = r.state;
+      for (const e of r.events) if (e.type === 'fell_into_lava') expect(lavaLaCanli(C(s, e.actorId)), C(s, e.actorId).name).toBe(false);
+      expect(lavda(s, C(s, pir)), `${cmd.type} ${s.round}`).toBe(true);
+      if (Object.values(s.combatants).some((c) => c.id !== pir && c.monsterId && c.hp > 0 && lavda(s, c))) lavaGiren++;
+    }
+    expect(s.round).toBeGreaterThan(1);
+    expect(lavaGiren).toBeGreaterThan(0);
+  }, 120_000);
 });
 
 describe('biyom alışkanlığı ve eğitimli liste', () => {

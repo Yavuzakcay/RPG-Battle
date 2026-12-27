@@ -42,7 +42,7 @@ import { climbs, flySpeed } from './flight';
 import { bodyFitProblem, occupantAt, placeProblem, stackFitProblem, terrainAt } from './movement';
 import { isStandable } from '../map/terrain';
 import { biyom224On } from './biyom224Surum';
-import { lavda, lavKaro } from './lavCore';
+import { lavaBagli, lavda, lavKaro } from './lavCore';
 import { slabsAt } from './stand';
 import { anyRiders, bodyOutsideSpots, fallOffSpot, riderOnMount } from './riderCore';
 import { bodyAt, covers, isMultiHex53 } from './body';
@@ -69,6 +69,8 @@ export { anyRiders, riderOnMount, riderStackFt } from './riderCore';
 export function mountProblem(state: BattleState, actor: Combatant, mountId: string): string | null {
   if (!globalRule(state, 'srdK19')) return 'Binek kuralları bu kural sürümünde ya da Game Master ayarında kapalı.';
   if (actor.riding) return 'Zaten bir bineğin üstündesin.';
+  // Görev BIYOM-BINEK (224+): lavdan çıkamayan yaratık bineğe binmez.
+  if (lavaBagli(state, actor)) return `${actor.name} lavdan çıkamaz.`;
   const m = state.combatants[mountId];
   if (!m || m.hp <= 0 || m.id === actor.id) return 'Binek bulunamadı.';
   if (m.side !== actor.side) return 'Yalnızca gönüllü (dost) bir yaratığa binilir.';

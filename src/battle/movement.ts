@@ -235,7 +235,8 @@ export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'na
 /** Görev A6: çok altıgenli yaratığın bütün gövdesi geçerli altıgenlerde olmalı. */
 const govdeYeriSorunu = (state: BattleState, c: Combatant, at: Offset): string | null => {
   for (const h of bodyAt(state, c, at)) { const why = placeProblem(state, h, c); if (why) return why; }
-  return null;
+  // Görev BIYOM-BINEK (224+): lavdan çıkamayan yaratık lavı olan haritada karaya konmaz (yerleştirme ve düdük).
+  return lavaBagli(state, c) && lavVar(state) && !lavKaro(state, at) ? `${c.name} yalnız lava konur.` : null;
 };
 const govdeDoluSorunu = (state: BattleState, c: Combatant, at: Offset): string | null => {
   for (const h of bodyAt(state, c, at)) { const other = arrivalOccupant(state, c, h); if (other) return `${hexLabel(h)} dolu (${other.name}).`; }
@@ -254,7 +255,7 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
   const actor = state.combatants[actorId];
   if (!actor) return fail('Savaşçı bulunamadı.');
   if (!ctx.isGm && !canControl(actor, ctx)) return fail('Bu savaşçıyı yönetme yetkin yok.');
-  const yer = govdeYeriSorunu(state, actor, at) ?? (lavaBagli(state, actor) && lavVar(state) && !lavKaro(state, at) ? `${actor.name} yalnız lava konur.` : null);
+  const yer = govdeYeriSorunu(state, actor, at);
   if (yer) return fail(yer);
   if (!ctx.isGm) {
     const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, ...haritaSecimi(state.map) });
