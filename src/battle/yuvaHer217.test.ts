@@ -138,16 +138,21 @@ describe('uyum, yuvasızlar, eski savaş', () => {
     expect(activeItemNames(dolu)).not.toContain(ad('frost-brand'));
     expect(var0(dolu)).toEqual([0, false]);
   });
-  it("yuva almayanlar: Kaltakkıran, boss ve canavar eşyaları, düdük, cephane, çalgı, aksesuar; üstündeki yuvasız zırhla zırh yeri de taş almaz", () => {
-    const boss = items.filter((i) => i.katalog?.ref.startsWith('BOSS#') && i.id !== 'guardian-dragon-sigil' && ['silah', 'zirh', 'kalkan'].includes(i.katalog.tur)).map((i) => i.id);
-    expect([...kademe.yuvasiz.boss].sort()).toEqual(boss.filter((id) => id !== 'kaltakkirans-paladin-armor').sort());
-    const canavar = items.filter((i) => /^OZGUN#8\d\d$/.test(i.katalog?.ref ?? '') && ['silah', 'zirh', 'kalkan'].includes(i.katalog!.tur)).map((i) => i.id);
-    expect([...kademe.yuvasiz.canavar].sort()).toEqual(canavar.sort());
-    for (const id of [...boss, ...canavar, 'silver-whistle', 'ammunition-1', 'ring-of-protection', 'cloak-of-protection', 'robe-of-the-archmagi']) if (byId(id) && id !== 'kaltakkirans-paladin-armor') expect(esyaYuvasi(byId(id)), id).toBeNull();
+  it('yuva almayanlar: Kaltakkıran, barding, düdük, cephane, çalgı, aksesuar', () => {
+    expect([...kademe.yuvasiz].sort()).toEqual(['barding', 'kaltakkirans-maw-chain-greatsword']);
+    for (const id of [...kademe.yuvasiz, 'silver-whistle', 'ammunition-1', 'ring-of-protection', 'cloak-of-protection', 'robe-of-the-archmagi']) if (byId(id)) expect(esyaYuvasi(byId(id)), id).toBeNull();
     for (const i of items.filter((x) => ['aksesuar', 'calgi', 'tuketilebilir'].includes(x.katalog?.tur ?? '') && x.id !== 'guardian-dragon-sigil')) expect(esyaYuvasi(i), i.id).toBeNull();
-    expect(yerler(kisi({ level: 17 }, 'champions-crag-harness'))).toEqual([]);
-    expect(yerler(kisi({ level: 17 }, 'samurai-armor'))).toEqual([]);
     expect(yerler(kisi({ level: 17 }, 'kaltakkirans-maw-chain-greatsword'))).toEqual(['govde:$armor:3']);
+    // Taşınan binek zırhı sahibinin zırh yuvasını kapatmaz.
+    expect(yerler(kisi({ armorName: 'Chain Mail', itemNames: [ad('barding')] }))).toEqual(['govde:$armor:1']);
+  });
+  it.each([['khopesh', 2, 'ana'], ['kanabo', 2, 'ana'], ['samurai-armor', 2, 'govde'], ['roped-harpoon', 1, 'ana'], ['war-scythe', 2, 'ana'], ['frost-giants-axe', 2, 'ana'], ['ice-devils-spear', 2, 'ana'], ['salamander-spear', 2, 'ana'],
+    ['mountain-crushers-chained-monolith', 3, 'ana'], ['champions-crag-harness', 3, 'govde'], ['robe-of-the-blindspot', 3, 'govde'], ['abandoned-phylactery-pendulum', 3, 'ana']] as const)('oyuncunun elinde %s: Sv.%i, %s', (id, k, yer) => {
+    const s = kisi({}, id);
+    expect([esyaYuvasi(byId(id)), yerler(s)]).toEqual([{ kademe: k, yer, sayi: 1 }, expect.arrayContaining([`${yer}:${id}:${k}`])]);
+    const t = { ...s, yuvalar: { [id]: [tas('fire', k)] } };
+    if (yer === 'ana') expect(weaponSocketHits(t).map((h) => [h.tier, h.type])).toEqual([[k, 'fire']]);
+    else expect(k === 3 ? damageProfile(savas(t)).immunities : damageProfile(savas(t)).resistances).toContain('fire');
   });
   it('216 ve altı: tek parça silahta, değnekte, SRD zırhında ve ilk iki evrede yuva yok; taş savaşa girmez', () => {
     const s = { ...kisi({ weapons: [{ name: 'Spear' }] }, 'frost-brand', 'wand-of-the-war-mage-2', 'knight-sword-l2', 'armor-3'), yuvalar: { 'frost-brand': [tas('fire', 1)], '$w:spear': [tas('cold', 1)], 'wand-of-the-war-mage-2': [tas('acid', 1)], 'knight-sword': [tas('radiant', 1)], $armor: [tas('necrotic', 3)] } };
@@ -156,11 +161,12 @@ describe('uyum, yuvasızlar, eski savaş', () => {
     const c = savas(s);
     expect([(c.itemHits ?? []).some((h) => /Stone/.test(h.label ?? '')), (c.effects ?? []).some((e) => e.id.startsWith('yuva:')), c.paket?.ozellikler.some((f) => f.key.endsWith('-tas')) ?? false]).toEqual([false, false, false]);
   });
-  it('eski kayıt: katalog kalkanı ve zırhındaki taş yerinde kalır; boss cübbesindeki çantaya döner, kaybolmaz', () => {
+  it('eski kayıt: katalog kalkanı ve zırhındaki taş yerinde kalır; boss cübbesindeki de; yuvası olmayandaki çantaya döner, kaybolmaz', () => {
     const eski = { ...kisi({ level: 11 }, 'twilight-leather', 'walking-bastion-shield'), yuvalar: { 'twilight-leather': [tas('fire', 2)], 'walking-bastion-shield': [tas('cold', 2)] } };
     expect(kusanmaGecisi([{ sheet: eski }]).list[0]!.sheet.yuvalar).toEqual(eski.yuvalar);
     const boss = { ...kisi({ level: 11 }, 'robe-of-the-blindspot'), yuvalar: { 'robe-of-the-blindspot': [tas('fire', 2)] } };
-    const g = kusanmaGecisi([{ sheet: boss }]);
+    expect(kusanmaGecisi([{ sheet: boss }]).list[0]!.sheet.yuvalar).toEqual(boss.yuvalar);
+    const g = kusanmaGecisi([{ sheet: { ...kisi({ level: 11 }, 'kaltakkirans-maw-chain-greatsword'), yuvalar: { 'kaltakkirans-maw-chain-greatsword': [tas('fire', 2)] } } }]);
     expect([g.list[0]!.sheet.yuvalar, g.list[0]!.sheet.canta, g.notlar[0]?.not.taslar]).toEqual([undefined, [ad(tas('fire', 2))], [ad(tas('fire', 2))]]);
   });
 });
@@ -182,6 +188,6 @@ describe('kart', () => {
     expect(armor.length).toBeGreaterThan(0);
     const say = (yer: string) => tekParca.filter((i) => kusanmaTuru(i) === 'silah' && tabanAdaylari(i).length === 1 && esyaYuvasi(i)?.yer === yer);
     const secmeli = tekParca.filter((i) => kusanmaTuru(i) === 'silah' && tabanAdaylari(i).length > 1);
-    expect({ ana: say('ana').length, yan: say('yan').length, secmeli: secmeli.length, degnek: tekParca.filter(degnekMi).length }).toEqual({ ana: 137, yan: 19, secmeli: 22, degnek: 21 });
+    expect({ ana: say('ana').length, yan: say('yan').length, secmeli: secmeli.length, degnek: tekParca.filter(degnekMi).length }).toEqual({ ana: 146, yan: 19, secmeli: 22, degnek: 21 });
   });
 });

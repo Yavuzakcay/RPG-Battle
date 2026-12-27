@@ -2,7 +2,7 @@
  "_not": "Görev TAS-VE-DORT-YER (217+): element taşı yuvasının kademesi ve yeri; elle düzenlenir, okuyan src/rules/yuvaKademe.ts. Her zırh, kalkan, silah ve değnek 1 yuva taşır.",
  "_nadirlik": "`nadirlik` bütün türlerde aynı tablo (yadigâr efsanevi sayılır). `nadirlikEk`: SRD'de nadirliği bonusuyla değişen eşyalar (SRD 5.2.1 \"Rarity Varies\").",
  "_yer": "`yanTaban`: tabanı bunlardan biri olan tek parça silah yan yerde, öteki silahlar ana yerde; `degnek`: SRD eşya türü, yan yerde (büyü saldırısı isabeti). Aile eşyasının yeri kendi kaydında (data/esya-aileleri.json `yer`).",
- "_yuvasiz": "Yuva almayan silah ve zırhlar: `boss` boss eşyaları (Kaltakkıran'ın taşları Hex'in Paladin Zırhı'nda), `canavar` canavarların taşıdığı eşyalar (CANAVAR-ESYA PR 1). Üstündeki zırh böyleyse zırh yeri de taş almaz.",
+ "_yuvasiz": "Yuva almayan silah ve zırhlar: Kaltakkıran (taşları Hex'in Paladin Zırhı'nda) ve barding (binek zırhı). Boss ve canavarların öteki eşyaları oyuncunun elinde nadirliğine göre yuva alır; kendi savaş kayıtlarında taş yok.",
  "nadirlik": { "siradan": 1, "olagandisi": 1, "nadir": 2, "cokNadir": 2, "efsanevi": 3 },
  "nadirlikEk": {
   "weapon-2": "nadir", "weapon-3": "cokNadir", "shield-2": "nadir", "shield-3": "cokNadir",
@@ -11,8 +11,5 @@
  },
  "yanTaban": ["dagger", "dart", "handaxe", "light-hammer", "sling", "blowgun"],
  "degnek": ["Wand", "Rod"],
- "yuvasiz": {
-  "boss": ["abandoned-phylactery-pendulum", "robe-of-the-blindspot", "mountain-crushers-chained-monolith", "champions-crag-harness", "kaltakkirans-maw-chain-greatsword"],
-  "canavar": ["khopesh", "kanabo", "samurai-armor", "roped-harpoon", "war-scythe", "frost-giants-axe", "ice-devils-spear", "barding", "salamander-spear"]
- }
+ "yuvasiz": ["kaltakkirans-maw-chain-greatsword", "barding"]
 }

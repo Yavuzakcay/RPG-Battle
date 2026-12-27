@@ -17,10 +17,10 @@ export interface EsyaYuvasi { kademe: YuvaKademesi; yer: TasYeri; sayi: number; 
 
 const NADIRLIK = data.nadirlik as Record<ItemTier, YuvaKademesi>;
 const EK = data.nadirlikEk as Record<string, ItemTier>;
-const YUVASIZ = new Set(Object.values(data.yuvasiz).flat());
+const YUVASIZ = new Set(data.yuvasiz);
 const OZEL = kural.konak.ozel as Record<string, { yuva: number; kademe: number }>;
 
-/** Yuva almayan eşya mı (boss ve canavar eşyaları). */
+/** Yuva almayan eşya mı (Kaltakkıran, binek zırhı). */
 export const yuvasizMi = (it: Pick<Item, 'id'>): boolean => YUVASIZ.has(it.id);
 /** Eşyanın nadirliğinden yuva kademesi. */
 export const nadirlikKademesi = (it: Item): YuvaKademesi => NADIRLIK[EK[it.id] ?? itemTier(it)];

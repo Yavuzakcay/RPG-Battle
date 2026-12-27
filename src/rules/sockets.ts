@@ -73,7 +73,7 @@ export function socketHosts(raw: SheetLike): SocketHost[] {
   const s = kusanili(raw), beden = govdeKademesi(s.level ?? 1);
   const buyut = (t: Tier): Tier => Math.max(t, beden) as Tier;
   const ozel: SocketHost[] = [], zirh: SocketHost[] = [], cubbe: SocketHost[] = [], diger: SocketHost[] = [];
-  let kalkanVar = false, zirhYuvasiz = false, zirhK: Tier = 1, kalkanK: Tier = 1;
+  let kalkanVar = false, zirhK: Tier = 1, kalkanK: Tier = 1;
   for (const n of s.itemNames) {
     const it = itemByName(n), k = it?.katalog;
     if (!it) continue;
@@ -94,8 +94,7 @@ export function socketHosts(raw: SheetLike): SocketHost[] {
     const sp = D.konak.ozel[it.id];
     if (sp) { ozel.push({ key: it.id, name: it.name, slots: sp.yuva, tier: sp.kademe, ...(k.tur === 'zirh' ? { yer: 'govde' as const } : {}), ...(sp.yalnizKademe ? { only: sp.yalnizKademe } : {}), ...(sp.kalici ? { permanent: true } : {}) }); continue; }
     if (!k.tur || !D.konak.turler[k.tur]) continue;
-    // Yuvasız (boss, canavar) zırh yerini tutar ama taş almaz.
-    if (yuvasizMi(it)) { if (k.tur === 'zirh') zirhYuvasiz = true; continue; }
+    if (yuvasizMi(it)) continue;
     const tier = nadirlikKademesi(it);
     if (k.tur === 'kalkan') diger.push({ key: it.id, name: it.name, slots: 1, tier, yer: 'kalkan' });
     else (k.yuva === D.konak.cubbeYuvasi ? cubbe : zirh).push({ key: it.id, name: it.name, slots: 1, tier: buyut(tier), yer: 'govde' });
@@ -103,8 +102,8 @@ export function socketHosts(raw: SheetLike): SocketHost[] {
   if (s.shield && !kalkanVar) diger.push({ key: '$shield', name: 'Shield', slots: 1, tier: kalkanK, yer: 'kalkan' });
   // Zırh yeri: Hex'in zırhı, giyilen katalog zırhı, giyilen SRD zırhı; zırhsızken cübbe, o da yoksa kıyafet.
   const zirhli = !!s.armorName && s.armorName !== 'Zırhsız';
-  const duz: SocketHost[] = zirhYuvasiz ? [] : zirhli ? [{ key: '$armor', name: s.armorName as string, slots: 1, tier: buyut(zirhK), yer: 'govde' }] : [...cubbe, { key: '$armor', name: 'Zırhsız', slots: 1, tier: beden, yer: 'govde' }];
-  const aday = [...ozel.filter((h) => h.yer), ...(zirhYuvasiz ? [] : zirh), ...duz, ...diger, ...tekParcalar(s, diger.some((h) => h.yer === 'ana'))];
+  const duz: SocketHost[] = zirhli ? [{ key: '$armor', name: s.armorName as string, slots: 1, tier: buyut(zirhK), yer: 'govde' }] : [...cubbe, { key: '$armor', name: 'Zırhsız', slots: 1, tier: beden, yer: 'govde' }];
+  const aday = [...ozel.filter((h) => h.yer), ...zirh, ...duz, ...diger, ...tekParcalar(s, diger.some((h) => h.yer === 'ana'))];
   const dolu = (h: SocketHost): boolean => !!s.yuvalar?.[h.key]?.length;
   const yerler = TAS_YERLERI.flatMap((yer) => {
     const l = aday.filter((h) => h.yer === yer);
