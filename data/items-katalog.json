@@ -1434,6 +1434,9 @@
          "surumMin": 201,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -1463,6 +1466,9 @@
          "surumMin": 201,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -1489,6 +1495,9 @@
          "surumMin": 201,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -9618,6 +9627,9 @@
          "s220": {
           "menzilFt": 600,
           "yaricapFt": 0
+         },
+         "s222": {
+          "saldiriAdi": "Ayaz Hilali"
          }
         },
         {
@@ -14645,6 +14657,9 @@
          },
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -14656,6 +14671,9 @@
          "bagli": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -14848,6 +14866,9 @@
          ],
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -14972,6 +14993,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -16005,6 +16029,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -16097,6 +16124,9 @@
          "turdaBir": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -16112,6 +16142,9 @@
          "turdaBir": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -16548,6 +16581,9 @@
          "tepkiyle": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ],
@@ -16929,6 +16965,9 @@
          },
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -16945,6 +16984,9 @@
          "bagli": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -17258,6 +17300,9 @@
          ],
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -17271,6 +17316,9 @@
          ],
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -17285,6 +17333,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -17299,6 +17350,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -18930,6 +18984,9 @@
          "turdaBir": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -18947,6 +19004,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -18959,6 +19019,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -18974,6 +19037,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -21755,6 +21821,9 @@
          },
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         },
         {
@@ -21836,6 +21905,9 @@
          "turdaBir": true,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]
@@ -21906,6 +21978,9 @@
          "surumMin": 205,
          "s220": {
           "besFt": true
+         },
+         "s222": {
+          "yakinDovus": true
          }
         }
        ]

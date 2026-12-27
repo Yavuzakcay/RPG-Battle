@@ -200,6 +200,8 @@ export interface Olay136 {
   saldirdi?: boolean; hasarsiz?: boolean;
   /** 220 `yakinVuruldum`/`iskalandim`: saldıran 5 ft'ten uzaktaydı (erişimli silah); yalnız `besFt` yazan ilkel bakar. */
   uzaktan?: boolean;
+  /** 222 `yakinVuruldum`/`iskalandim`: bitişikten menzilli saldırı; yalnız `yakinDovus` yazan ilkel bakar. */
+  menzilli?: boolean;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
   /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 205 `vex`: yalnız Vex işareti (`vexDahil`). */
@@ -303,7 +305,7 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
       const close = e.melee === true || (!!a && !!t && (!next.map || !a.pos || !t.pos || adjacentFt(gap64(next, a, t), next)));
       // METIN-DUZELT PR F (209 verisi): yakından ya da uzaktan vuruldun.
       if (e.hit) out.push({ ownerId: e.targetId, tetik: 'vuruldum', otherId: e.actorId, hasarTuru: e.damageType });
-      if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}), ...(besFtDisi(before, events, e) ? { uzaktan: true } : {}) });
+      if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}), ...(besFtDisi(before, events, e) ? { uzaktan: true } : {}), ...(e.menzilli ? { menzilli: true } : {}) });
       // 5 ft dışından (menzilli silah ya da büyü saldırısı) ıskalandın.
       else if (!e.hit) out.push({ ownerId: e.targetId, tetik: 'uzaktanIskalandim', otherId: e.actorId, ...(spellCmd ? { kaynak: 'buyu' as const } : {}) });
     }
@@ -343,7 +345,7 @@ export function hasarVerenler(next: BattleState, events: BattleEvent[]): string[
 
 /** Olayın kaynak/tür süzgeci (`olayKaynagi`, `olayTurleri`). */
 export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
-  if (p.besFt === true && o.uzaktan) return false;
+  if ((p.besFt === true && o.uzaktan) || (p.yakinDovus === true && o.menzilli)) return false;
   if (o.tetik === 'saldirmadanTurSonu') return p.hasarsiz === true ? !!o.hasarsiz : !o.saldirdi;
   const k = val<string>(p as never, 'olayKaynagi');
   if ((k === 'aura') !== (o.kaynak === 'aura')) return false;
