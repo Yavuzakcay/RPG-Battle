@@ -18,7 +18,7 @@ import { sightBlockedBetween } from './cover';
 import { canSee, isRiskyHex } from './maprules';
 import { lateSummonEvents } from './monsterSetup';
 import { yerlesmeSorunu, placeProblem } from './movement';
-import { legendaryOf } from './boss';
+import { bossEfsanevi } from './boss';
 import { applyEvents } from './reduce';
 import { mountRuleOf } from './riderCore';
 import { creatureTypeAt } from './srdD1';
@@ -216,7 +216,7 @@ export function yoldasCagirKarari(state: BattleState, actor: Combatant, dusmanla
   const parti = Object.values(state.combatants).filter((c) => c.side === actor.side && !c.civilian && !c.summon && c.hp > 0);
   const can = (l: readonly Combatant[]) => l.reduce((t, c) => t + c.maxHp, 0);
   const hepsi = Object.values(state.combatants).filter((c) => c.side !== actor.side && !c.civilian && !c.asleep && c.hp > 0);
-  if (can(hepsi) < can(parti) * YZ.ciddiCanOrani && !hepsi.some((c) => legendaryOf(state, c))) return null;
+  if (can(hepsi) < can(parti) * YZ.ciddiCanOrani && !hepsi.some((c) => bossEfsanevi(state, c))) return null;
   const havada = dusmanlar.some((f) => (f.altitudeFt ?? 0) > 0), suda = dusmanlar.some((f) => (f.altitudeFt ?? 0) < 0);
   const adaylar = actor.duduk.dudukler.flatMap((d) => dudukYaratiklari(d).flatMap((m) => {
     const y = yaratikBilgisi(m, state);

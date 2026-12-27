@@ -263,11 +263,11 @@ function featureDoc({ rows, paketYerel, paketDosya }) {
   const missing = [];
   for (const r of raceIds) for (const g of ['male', 'female']) for (const c of classes) if (!tokens.has(`${r}-${g}-${c}.webp`)) missing.push(`${r}-${g}-${c}`);
   const look = rows.filter((r) => !r.planli && r.gorunum);
-  const spiderForms = Object.values(read('data/karadul.json').orumcek?.bicimler ?? {});
+  const spiderForms = (read('data/karadul.json').bicimler ?? []).map((b) => b.jeton);
   out.push('## 4. Jeton görünümü', '',
     `Karakter jeton atlası \`public/characters/<ırk>-<cinsiyet>-<sınıf>.webp\`: ${raceIds.length} ırk × 2 cinsiyet × 12 sınıf = ${raceIds.length * 24} hücre, depoda eksik ${missing.length}${missing.length ? ` (${missing.join(', ')})` : ''}. Alt sınıf jeton yolunu etkilemez (\`src/battle/avatar.ts\` \`characterTokenFile\`; ayrıntı \`harita/belgeler/ENVANTER-JETON-VE-BUYU.md\` Bölüm 3e).`, '',
     '`claude/karakter-jeton-uretim-plani.md` ve `jeton-alt-sinif-kontrol-listesi.md` bu depoda yok (aranan her yolda bulunamadı); çapraz kontrol `ENVANTER-JETON-VE-BUYU.md` (Bölüm 3–4) ve atlasın kendisiyle yapıldı. İki plan belgesi yerelde varsa bu bölüm onlarla yeniden karşılaştırılmalı.', '',
-    `- Biçim değiştiren özellikler canavar jetonunu ödünç alır (\`shape_changed\` → \`monsterAvatar\`): Karadul Örümcek Biçimi ${spiderForms.map((m) => `\`${m}\` (${ls('public/monsters').includes(`${m}.webp`) ? 'var' : 'YOK'})`).join(', ')}. Ayrı alt sınıf jetonu gerekmez; eksik olan geçiş flaşı (\`donusum\`).`,
+    `- Biçim değiştiren özellikler canavar jetonunu ödünç alır (\`shape_changed\` → \`monsterAvatar\`): Karadul'un kendi çizimleri var: ${spiderForms.map((m) => `\`${m}\` (${ls('public/karadul').includes(m.slice(8)) ? 'var' : 'YOK'})`).join(', ')}. Ayrı alt sınıf jetonu gerekmez; eksik olan geçiş flaşı (\`donusum\`).`,
     '- Boyut büyümesi (Large Form vb.) jeton ölçeğini veriden değiştirir (`tokenScale`); ayrı jeton gerekmez, büyüme halkası eksik (`donusum`).',
     '- Kanat/uçuş: jetonda yalnız 🪽 rozeti; kanat katmanı E2 `donusum-kanat.jpg`’den (kod: jetonun arkasında katman). Ayrı jeton gerekmez.',
     '- Silah/kalkan değişimi (silah bağı, büyülü silah, ruhani silah): jetonda çizilmez; parıltı katmanı (`silah`), ayrı jeton gerekmez.', '');

@@ -46,6 +46,7 @@ import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { uzak166 } from './mesafe166';
 import { govde169On, uzak169 } from './govde169';
 import { sakinCuggul } from './cuggulCore';
+import { karadulAna, karadulEfsanevi } from './karadulBicim';
 import { suzulmeYasak } from './suzulme';
 import { govdeSigar169, yanindaYer169 } from './cagriYeri165';
 export { registerLegendaryCaster } from './castHook';
@@ -63,7 +64,7 @@ export interface LegendaryAction {
    * bu kadar can kazanır (`dostHp`); başarısızın üzerindeki büyüler dağılır (`dagit`); ardından en çok N ft uçar (`moveAfterFt`: yalnız
    * yakın dövüş erişiminde düşman yokken, en yakın düşmana).
    */
-  saveEk?: Array<{ dice: string; type: string }>; dostHp?: number; dagit?: boolean; moveAfterFt?: number;
+  /** Görev KARADUL-BICIM: alandan yalnız düşmanlar etkilenir. */ yalnizDusman?: boolean; saveEk?: Array<{ dice: string; type: string }>; dostHp?: number; dagit?: boolean; moveAfterFt?: number;
   /** METIN-DUZELT PR B (201+): durum hedefin kendi sonraki turunun sonunda biter (Scarecrow Terrifying Glare; eskiden bir tur uzundu). */
   hedefTurSonu?: boolean;
   /** Kuyruk 19 (SRD Legendary Actions; `scripts/k19-efsanevi.mjs`): ikinci saldırı seçeneği, ışınlanıp vuruş (Arcane Prowl), fırsat saldırısız yürüyüş. */
@@ -94,6 +95,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   if (!globalRule(state, 'legendaryActions')) return null;
   // Görev YAKINDA-SIFIR Tur 7: bağlı gövdenin (Bükrek kıvrımı, saklı baş) efsanevi eylemi yok.
   if (c.yeniBag) return null;
+  // Görev KARADUL-BICIM (221+): Karadul Ana'nın efsanevi eylemleri (boss sayılmaz: `bossEfsanevi`).
+  if (karadulAna(c)) return karadulEfsanevi(c);
   // Görev WS91: Polymorph biçimindeki canavarın efsanevi eylemleri yok (biçimin stat bloğu).
   const id = formMonsterId(c);
   // Görev MAHSER-YOL-A: canavar tabanlı kâğıtta profilin kendi efsanevi eylemleri tabanınkinin yerine geçer.
@@ -121,6 +124,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   }
   return null;
 }
+/** Boss mu: efsanevi eylemi olan ve Karadul Ana olmayan (boss çubuğu, in olayı, "boss yönetilemez", uçan boss kuralları). */
+export const bossEfsanevi = (state: BattleState, c: Combatant): LegendarySpec | null => (karadulAna(c) ? null : legendaryOf(state, c));
 /** Görev KATALOG-F0 (107+): tur başına hak = veri + Faz 2'nin ek hakkı (`legendaryExtra`). */
 export const legendaryUses = (c: Combatant, spec: LegendarySpec): number => spec.uses + (c.legendaryExtra ?? 0);
 export const legendaryLeft = (c: Combatant, spec: LegendarySpec): number => c.legendaryLeft ?? legendaryUses(c, spec);
@@ -317,7 +322,7 @@ export function lairEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const r = ruleOf(state, 'lairEruption');
   if (!r || state.status !== 'active') return [];
   // Görev YOLDAS-DUDUK: çağrılan yoldaş haritanın in olayını başlatmaz.
-  const boss = bosses(state).map((x) => x.c).find((c) => awake(c) && !cagriliYoldas(c));
+  const boss = bosses(state).map((x) => x.c).find((c) => awake(c) && !cagriliYoldas(c) && !karadulAna(c));
   if (!boss) return [];
   const victims = foesOf(state, boss).filter((f) => !isAirborne(f))
     .sort((a, b) => b.hp - a.hp || cmpCode(a.id, b.id)).slice(0, typeof r.count === 'number' ? r.count : 2);
@@ -494,10 +499,10 @@ export function legendarySave(s: BattleState, b: Combatant, a: LegendaryAction, 
   if (a.underwater && !isUnderwater(s, b)) return [];
   const foes = foes0.filter((f) => !(a.skipTypes ?? []).includes(f.creatureType ?? ''));
   const m201 = metinDuzelt2On(s);
-  const dostlu = m201 && !!a.dostHp;
+  const dostlu = (m201 && !!a.dostHp) || !!a.yalnizDusman;
   const atk = { name: a.tr, bonus: 0, damageDice: a.damage, damageType: a.damageType, save: { ability: a.save, dc: a.dc ?? 15, halfOnSave: !!a.half },
     repeat: 0, ranged: true, range: [a.rangeFt ?? 120, a.rangeFt ?? 120] as [number, number], text: a.en,
-    ...(m201 && a.saveEk ? { saveEk: a.saveEk } : {}), ...(dostlu ? { dostIyilestir: { hp: a.dostHp as number } } : {}),
+    ...(m201 && a.saveEk ? { saveEk: a.saveEk } : {}), ...(m201 && a.dostHp ? { dostIyilestir: { hp: a.dostHp } } : {}),
     ...(a.area ? { area: { ...a.area, targets: dostlu ? 'enemies' as const : 'all' as const } } : {}) } as unknown as Combatant['attacks'][number];
   const fake: Combatant = { ...b, attacks: [atk], rechargeUsed: [] };
   let r: { ok: true; events: BattleEvent[] } | { ok: false; error: string } = { ok: false, error: '' };

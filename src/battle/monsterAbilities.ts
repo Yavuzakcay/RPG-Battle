@@ -51,6 +51,7 @@ import { canavarKimligi, formMonsterId, tabanDcEk } from './shapeMonsterCore';
 import { swarm95On } from './swarm95Surum';
 import { s161On } from './s161Surum';
 import { ws92On } from './ws92Surum';
+import { karadulYetenegi } from './karadulBicim';
 import ws92Data from '../../data/ws92.json';
 import { insideEffect } from './swallow92';
 import { gucKimligi, gucOf, k109Abilities, k109SetupEffect, k109SetupZones, k109StartEffects } from './katalog109Data';
@@ -120,7 +121,7 @@ const foesOf = (s: BattleState, c: Combatant) =>
 /** Görev D1: kayıt savaşın kural sürümünde (85 ve altı: SRD düzeltmesi öncesi değerler, `data/srd-duzeltme.json`). */
 export const entryOf = (c: Combatant, s?: Pick<BattleState, 'kuralSurumu'>): Entry | undefined =>
   // Görev WS91: Wild Shape/Polymorph biçiminde biçimin kaydı (yetenekler ve pasifler).
-  ((id) => ozelEntry(c, id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(formMonsterId(c));
+  ((id) => ozelEntry(c, id ? srdKayit('data/canavar-yetenekleri.json', id, DATA[id], s ? s.kuralSurumu ?? 1 : undefined) : undefined))(karadulYetenegi(c) ?? formMonsterId(c));
 /** Görev BOSS-ATOLYESI (B, 124+): kayıtlı canavarda kapatılan şablon yetenekleri (`yetenek:<id>`) ve pasifler (`pasif`) yok. */
 function ozelEntry(c: Combatant, e: Entry | undefined): Entry | undefined {
   const kapali = kapaliListe(c);

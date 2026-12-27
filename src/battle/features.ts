@@ -102,6 +102,7 @@ import { ruleVersion } from './ruleVersion';
 import { afterAttackReactions, askOpportunity, canReact, hitReactions, OPPORTUNITY, reactionUsed, targetedReactions } from './reactions';
 import { cekApi, hedefEkZarlari, registerStrikes, zarDezavantaji } from './reactionHooks';
 import { applyEvents } from './reduce';
+import { karadulAna } from './karadulBicim';
 import { damagePenalty } from './effects';
 import { resourceLeft, type AttackOption, type BattleEvent, type BattleState, type Combatant, type CunningOption, type ExtraDamage } from './types';
 import { hiddenTo } from './k74Surum';
@@ -119,7 +120,7 @@ const profileOf = (c: Combatant) => damageProfile(c);
 /** F1: Savage Attacker bu saldırıda kullanılabilir mi (silah saldırısı, işaret var, bu tur kullanılmadı). */
 // Görev TE99 (99+, SRD 5.2.1 s. 87 "when you hit a target with a weapon"; Unarmed Strike silah değil, s. 183): Unarmed Strike'ta yok.
 const savageReady = (state: BattleState, actor: Combatant, option: AttackOption): boolean =>
-  !option.spell && !option.beast && !(te99On(state) && option.weaponId === 'unarmed-strike') && hasTrait(actor, 'savage-attacker') && !usedThisTurn(state, actor, 'savage-attacker');
+  !option.spell && (!option.beast || karadulAna(actor)) && !(te99On(state) && option.weaponId === 'unarmed-strike') && hasTrait(actor, 'savage-attacker') && !usedThisTurn(state, actor, 'savage-attacker');
 
 /** Zar ifadesinin ortalaması ("2d6+3" → 10). */
 function avg(dice: string | undefined): number {
