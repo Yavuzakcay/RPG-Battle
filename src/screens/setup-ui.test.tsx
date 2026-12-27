@@ -88,7 +88,7 @@ describe('GM kurulum ekranı: canavar listesi', () => {
     const fold = /<details class="tier-fold boss-fold">([\s\S]*?)<\/details>/.exec(html({ mapId: 'taverna' }))?.[1] ?? '';
     expect(rows(fold).sort()).toEqual(boss.map((x) => x.name).sort());
     expect(fold.match(/2\. görünüm/g)).toHaveLength(2);
-    // Satırdaki can ve AC savaştaki değerle aynı (taş ejderhalarında denge katmanı: Alphatiny kaydı 155, savaşta 183).
+    // Satırdaki can ve AC savaştaki değerle aynı (taş ejderhalarında denge katmanı: Alphadust kaydı 155, savaşta 183).
     for (const x of boss) {
       const c = combatantFromMonster(getMonster(x.id), { id: x.id });
       expect(fold, x.id).toContain(`<b>${x.name}</b> <small>CR ${x.cr} · HP ${c.maxHp} · AC ${c.ac}`);

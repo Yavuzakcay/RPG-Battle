@@ -1,6 +1,6 @@
 /**
  * Görev YAKLASMA-163 (kural sürümü 163, `yaklasma163Surum.ts`): yalnız yapay zekâ. Yaklaşma alanı (`ai/climbAi.ts` `foeField`)
- * çok altıgenli düşmanda gövdenin komşularından başlar (Gammanite); 162 ve altı çapanın komşularından (gövdenin içi: erişilemez).
+ * çok altıgenli düşmanda gövdenin komşularından başlar (Gammalith); 162 ve altı çapanın komşularından (gövdenin içi: erişilemez).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { mk } from './fixtures';

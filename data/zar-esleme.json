@@ -109,7 +109,7 @@
       ]
     },
     {
-      "tema": "dusman-flumph",
+      "tema": "dusman-denizanasi",
       "id": [
         "octopus",
         "giant-octopus"
@@ -125,9 +125,8 @@
       ]
     },
     {
-      "tema": "dusman-beholder",
+      "tema": "dusman-cok-gozlu",
       "id": [
-        "beholder",
         "spectator",
         "gauth",
         "darkmantle",
@@ -135,7 +134,7 @@
       ]
     },
     {
-      "tema": "dusman-illithid",
+      "tema": "dusman-zihin-agi",
       "id": [
         "mind-flayer",
         "aboleth",
@@ -266,11 +265,11 @@
       "tr": "Serüven ödül duraklarından ya da hazine odalarından kazan.",
       "en": "Earn it from Adventure reward stops or treasure rooms."
     },
-    "dusman-beholder": {
+    "dusman-cok-gozlu": {
       "tr": "Darkmantle ya da Roper'ı savaşta ilk kez yen.",
       "en": "Defeat a Darkmantle or a Roper in battle for the first time."
     },
-    "dusman-illithid": {
+    "dusman-zihin-agi": {
       "tr": "Aboleth, Cloaker, Grick ya da Grimlock'u savaşta ilk kez yen.",
       "en": "Defeat an Aboleth, Cloaker, Grick, or Grimlock in battle for the first time."
     },
@@ -278,7 +277,7 @@
       "tr": "Bir balçığı (Ooze) savaşta ilk kez yen.",
       "en": "Defeat an Ooze in battle for the first time."
     },
-    "dusman-flumph": {
+    "dusman-denizanasi": {
       "tr": "Bir ahtapotu (Octopus) savaşta ilk kez yen.",
       "en": "Defeat an Octopus in battle for the first time."
     }

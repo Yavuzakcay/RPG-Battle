@@ -57,8 +57,8 @@ describe('EFEKT-BAGLA-1: aura rengi etkisinden', () => {
     expect(zoneNature({ spec: { save: 'wis', conditions: ['Frightened'], targets: 'enemies' } as never })).toBe('zararli');
     expect(zoneNature({ spec: { targets: 'allies', save: 'wis' } as never })).toBe('yararli');
   });
-  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammatiny'])('%s: düşmana zarar veren aura dehşet halkası', (id) => {
-    const real = id === 'gammatiny' ? 'gammyr' : id;
+  it.each(['cursed-oathbreaker', 'pit-fiend', 'gammadust'])('%s: düşmana zarar veren aura dehşet halkası', (id) => {
+    const real = id === 'gammadust' ? 'gammyr' : id;
     const a = groundFx(monsterField(real)).auras.filter((x) => x.radius > 0 && !x.zemin);
     expect(a.length).toBeGreaterThan(0);
     for (const x of a) expect(x.sprite.id, `${id} ${x.key}`).toBe('aura-dehset');

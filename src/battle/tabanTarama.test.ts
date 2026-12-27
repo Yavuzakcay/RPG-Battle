@@ -46,6 +46,7 @@ const KARAR: Record<string, [number, string]> = {
   'app/yoldasSonuc.ts': [3, 'YOLDAS-DUDUK: çağrılan yoldaşın canavar kaydı düdüğe yazılır; kâğıt yoldaş olmaz'],
   'app/diceUnlock.ts': [1, 'zar teması: profil görseli'],
   'app/itemVariant.ts': [1, 'yenilen canavar varyantı'],
+  'app/ejderAdlari.ts': [1, 'EJDER-ADLARI: eski kayıttaki taş ejderhanın adı; canavar kaydının kendi adı, kâğıt bossun adı kâğıdında'],
   'app/seruvenBattle.ts': [2, 'XP: profildeki CR'],
   'ui/audio/sound.tsx': [1, 'müzik kuralı'],
   'ui/bossIntroPlan.ts': [4, 'boss giriş videosu'],

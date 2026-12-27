@@ -31,7 +31,7 @@
    "elf_kasabasi"
   ],
   "halfling": [
-   "hobbit_koyu"
+   "yesil_hoyuk"
   ],
   "gnome": [
    "gnom_kasabasi"
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "id": "hobbit_koyu", "ad": { "tr": "Yeşil Höyük", "en": "Greenmound" },
+   "id": "yesil_hoyuk", "ad": { "tr": "Yeşil Höyük", "en": "Greenmound" },
    "tur": "yerlesim",
    "px": [
     3820,

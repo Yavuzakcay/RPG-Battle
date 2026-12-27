@@ -1,5 +1,5 @@
 /**
- * Görev ALPHAZAR-HAREKET-SETI (kural sürümü 127): Alphazar'ın buz nefesi ve nefes önceliği, yakın dövüşten sonra zorunlu dalış,
+ * Görev ALPHAZAR-HAREKET-SETI (kural sürümü 127): Alphatain'in buz nefesi ve nefes önceliği, yakın dövüşten sonra zorunlu dalış,
  * su altı kuralları (batık hedefe yalnız batık saldırgan yakın dövüş yapar; batık yaratık her hasarın yarısını alır). 126'da eski
  * davranış.
  */
@@ -27,7 +27,7 @@ const WYRM = (p: Partial<Combatant> = {}) => mk('W', {
   side: 'enemies', monsterId: 'alphawyrm', swimFt: 60, attacks: BITE, hp: 300, maxHp: 300, size: 'G', ...p,
 } as Partial<Combatant>);
 // GEM-TAM Faz 1 (132): Ice Breath yalnız 131 ve altı kayıtta (data/gem-tam-eski.json); 127 savaşçısı o kayıtla kurulur.
-const REAL = () => ({ ...combatantFromMonster(getMonster('alphawyrm'), { id: 'W', name: 'Alphazar', kuralSurumu: V }), side: 'enemies' as const });
+const REAL = () => ({ ...combatantFromMonster(getMonster('alphawyrm'), { id: 'W', name: 'Alphatain', kuralSurumu: V }), side: 'enemies' as const });
 const PC = (id: string, p: Partial<Combatant> = {}) => mk(id, {
   ownerId: 'p1', weaponOptions: [sword], hp: 200, maxHp: 200, swimFt: 30, ...p,
 });
@@ -53,7 +53,7 @@ const bite: Command = { type: 'monster_attack', actorId: 'W', targetId: 'F', att
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
 
 describe('ALPHAZAR-HAREKET-SETI: veri', () => {
-  it('127–131: Alphazar nefesi Ice Breath (soğuk, DC 26 CON, 18d10, 90 ft koni, Recharge 5); 132+ (GEM-TAM) yeniden Thunder Breath', () => {
+  it('127–131: Alphatain nefesi Ice Breath (soğuk, DC 26 CON, 18d10, 90 ft koni, Recharge 5); 132+ (GEM-TAM) yeniden Thunder Breath', () => {
     const c = combatantFromMonster(getMonster('alphawyrm'), { id: 'W', kuralSurumu: 131 });
     const b = c.attacks.find((a) => a.save)!;
     expect([b.name, b.damageType, b.save?.ability, b.save?.dc, b.damageDice, b.area?.shape, b.area?.sizeFt, b.recharge]).toEqual(['Ice Breath', 'cold', 'con', 26, '18d10', 'cone', 90, 5]);
@@ -64,7 +64,7 @@ describe('ALPHAZAR-HAREKET-SETI: veri', () => {
     expect(combatantFromMonster(m, { id: 'W2', kuralSurumu: 132 }).attacks.find((a) => a.save)!.name).toBe('Thunder Breath');
     expect(m.attacks.some((a) => a.name === 'Ice Breath')).toBe(false);
     expect(m.immunities).toEqual(['thunder']);
-    // Yetişkin (Alphanite) değişmedi.
+    // Yetişkin (Alphalith) değişmedi.
     expect(getMonster('alphadrake').attacks.find((a) => a.save)!.damageType).toBe('thunder');
   });
 });
@@ -144,7 +144,7 @@ describe('ALPHAZAR-HAREKET-SETI: su altı kuralları (herkes)', () => {
     expect(full).toBeGreaterThan(1);
     expect(half).toBe(Math.floor(full / 2));
   });
-  it('batık yaratığa gelen hasar yarıya iner: nefes (yüzeydeki Alphazar\'ın buz nefesi batık parti üyesine)', () => {
+  it('batık yaratığa gelen hasar yarıya iner: nefes (yüzeydeki Alphatain\'ın buz nefesi batık parti üyesine)', () => {
     const run = (ver: number) => {
       const s = field([REAL(), PC('F'), PC('G')], { W: [H(12)], F: [H(10), -5], G: [H(10, 4)] }, ver);
       const i = of(s, 'W').attacks.findIndex((a) => a.save);

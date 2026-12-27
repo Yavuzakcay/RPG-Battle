@@ -1216,14 +1216,14 @@
       }
     },
     {
-      "id": "dusman-beholder",
+      "id": "dusman-cok-gozlu",
       "kategori": "dusman",
       "name": {
         "tr": "Çok Gözlü",
         "en": "Many-Eyed"
       },
       "base": "klasik",
-      "seti": "zarlar/dusman-beholder",
+      "seti": "zarlar/dusman-cok-gozlu",
       "text": {
         "color": "#f5eedc",
         "stroke": "#140e08",
@@ -1360,14 +1360,14 @@
       }
     },
     {
-      "id": "dusman-flumph",
+      "id": "dusman-denizanasi",
       "kategori": "dusman",
       "name": {
         "tr": "Denizanası",
         "en": "Jellyfish"
       },
       "base": "klasik",
-      "seti": "zarlar/dusman-flumph",
+      "seti": "zarlar/dusman-denizanasi",
       "text": {
         "color": "#281a0a",
         "stroke": "#fff3c4",
@@ -1432,14 +1432,14 @@
       }
     },
     {
-      "id": "dusman-illithid",
+      "id": "dusman-zihin-agi",
       "kategori": "dusman",
       "name": {
         "tr": "Zihin Ağı",
         "en": "Mindweb"
       },
       "base": "klasik",
-      "seti": "zarlar/dusman-illithid",
+      "seti": "zarlar/dusman-zihin-agi",
       "text": {
         "color": "#f5eedc",
         "stroke": "#140e08",

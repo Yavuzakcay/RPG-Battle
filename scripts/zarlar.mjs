@@ -33,7 +33,9 @@ const only = argv.includes('--yalniz') ? (argv[argv.indexOf('--yalniz') + 1] ?? 
 const themeIds = JSON.parse(fs.readFileSync(path.join(root, 'data/zar-gorselleri.json'), 'utf8')).themes.map((x) => x.id);
 const kesim = JSON.parse(fs.readFileSync(path.join(root, 'data/zar-kesim.json'), 'utf8'));
 const rawFiles = fs.existsSync(RAW) ? fs.readdirSync(RAW).filter((f) => /^zar-[a-z0-9-]+\.(jpg|png)$/.test(f)).sort() : [];
-const rawTheme = (f) => f.replace(/^zar-/, '').replace(/\.(jpg|png)$/, '');
+// Ham dosya eski kimliği taşıyorsa (data/eski-kimlik.json) yeni temaya yazılır.
+const ESKI = JSON.parse(fs.readFileSync(path.join(root, 'data/eski-kimlik.json'), 'utf8')).zar;
+const rawTheme = (f) => { const id = f.replace(/^zar-/, '').replace(/\.(jpg|png)$/, ''); return ESKI[id] ?? id; };
 const rawIds = rawFiles.map(rawTheme);
 const unknown = rawIds.filter((id) => !themeIds.includes(id));
 const noRaw = themeIds.filter((id) => !rawIds.includes(id));

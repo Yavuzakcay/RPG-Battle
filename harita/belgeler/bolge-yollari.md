@@ -16,6 +16,6 @@
 | bataklik – kral_kalesi_yarimadasi | kanal kapisi | 822 | 822 | 2052 | 75% | 75% | 1605 | 1605 | zaten iyi |
 | bati_kiyi – bati_liman | kiyi yolu (Beyaz Sehir - Liman) | 638 | 638 | 1905 | 94% | 94% | 1720 | 1720 | zaten iyi |
 | bati_liman – orman | liman-elf sehri yolu | 699 | 699 | 2148 | 97% | 97% | 1978 | 1978 | zaten iyi |
-| bati_liman – kral_kalesi_yarimadasi | kiyi yolu (Liman - Kral Kalesi, Hobbit koyu uzerinden) | 1165 | 1165 | 3455 | 93% | 93% | 2987 | 2987 | zaten iyi |
+| bati_liman – kral_kalesi_yarimadasi | kiyi yolu (Liman - Kral Kalesi, Yesil Hoyuk uzerinden) | 1165 | 1165 | 3455 | 93% | 93% | 2987 | 2987 | zaten iyi |
 
 Eklenen yol: 1 (k49-buzul-dag-1). Görüntüleyicide `patika` türü ince çizgiyle çizilir.

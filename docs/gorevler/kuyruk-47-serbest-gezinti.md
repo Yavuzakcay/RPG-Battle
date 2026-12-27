@@ -22,7 +22,7 @@ Hücre başına karşılaşma olasılığı (bölge, gece/gündüz, yol üstü m
 - **Gizli geçit Heykel Mağarası = `yeralti-nehri` haritası:** Mielikki şelale arkası (6170,2740) ↔ Vaha batı kıyısı (8850,4460), anında geçilir (`sureGun`=0), bayrakla bulunduysa "Gizli geçit" düğmesi. Hub olarak hızlı seyahat ağına bağla.
 
 ## 5. Hızlı seyahat
-- **Merkezler (hub):** ziyaret edilmiş yerleşimler ve iskeleler (Beyaz Şehir, Liman, Kral Kalesi, Hobbit Köyü, Elf, Gnom, Ork, Goliath, Cüce; iskeleler: Beyaz Şehir, Liman, Kral Kalesi, Hapishane, Korsan). Başta yalnız ırk yurdu açık, gerisi gidince açılır.
+- **Merkezler (hub):** ziyaret edilmiş yerleşimler ve iskeleler (Beyaz Şehir, Liman, Kral Kalesi, Yeşil Höyük, Elf, Gnom, Ork, Goliath, Cüce; iskeleler: Beyaz Şehir, Liman, Kral Kalesi, Hapishane, Korsan). Başta yalnız ırk yurdu açık, gerisi gidince açılır.
 - **Gemi:** iskeleden iskeleye (`deniz-yollari.json`). Hapishane yalnızca yüzeydeki günde, Saklı Cennet ve Kemik yalnızca Korsan seferiyle.
 - **Uçuş:** uçan binek/anahtarı olan karakter için (Göksel Ada ve keşfedilmiş merkezler). Kırık Kanat süzülmesi uçuş sayılmaz.
 - **Portal:** Volkan (mevcut).
