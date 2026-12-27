@@ -4,7 +4,7 @@
   "genislik": {"karadul-genc": 1, "karadul-dikenli": 1.3, "karadul-hayalet": 1.7, "karadul-ana": 2.3},
   "figur": {
     "karadul-genc": {"kutu": [0.0195, 0.0645, 0.9277, 0.8594], "en": 0.908, "boy": 0.7947},
-    "karadul-dikenli": {"kutu": [0.0195, 0.0605, 0.9805, 0.9375], "en": 0.7869, "boy": 0.7182},
+    "karadul-dikenli": {"kutu": [0.0195, 0.0625, 0.9805, 0.9375], "en": 0.7869, "boy": 0.7166},
     "karadul-hayalet": {"kutu": [0.0195, 0.1484, 0.9805, 0.8516], "en": 1.0291, "boy": 0.753},
     "karadul-ana": {"kutu": [0.0195, 0.125, 0.9805, 0.873], "en": 1.0442, "boy": 0.8129}
   }

@@ -4,7 +4,7 @@
   "cikti": "karadul",
   "sayfalar": [
     { "dosya": "karadul-1.jpg", "izgara": [1, 1], "kimlik": ["karadul-genc"] },
-    { "dosya": "karadul-2.jpg", "izgara": [1, 1], "kimlik": ["karadul-dikenli"] },
+    { "dosya": "karadul-2b.jpg", "izgara": [1, 1], "kimlik": ["karadul-dikenli"] },
     { "dosya": "karadul-3.jpg", "izgara": [1, 1], "kimlik": ["karadul-hayalet"], "cevir": true },
     { "dosya": "karadul-4b.jpg", "izgara": [1, 1], "kimlik": ["karadul-ana"], "cevir": true }
   ],
@@ -17,7 +17,7 @@
     "isima": {},
     "hale": {},
     "mor": { "karadul-hayalet": { "renk": "#8fdcea", "esik": 6, "acik": 95 } },
-    "notr": { "karadul-ana": { "esik": 0 } },
+    "notr": { "karadul-dikenli": { "esik": 0 }, "karadul-ana": { "esik": 0 } },
     "sil": {},
     "madalyon": {},
     "golge": {}
