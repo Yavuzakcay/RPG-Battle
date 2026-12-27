@@ -101,11 +101,16 @@ describe('itme: engel ve zorunlu hareket', () => {
     const off = { ...wall, houseRules: { carpmaHasari: false } } as BattleState;
     expect(err(off, shove())).toMatch(/İtilemez/);
   });
-  it('lava itilen ölür; uçan etkilenmez', () => {
+  // Lav kuralı (Görev BIYOM-BINEK, 224; kullanıcı kararı): kıyılı lav artık öldürmez, 10d10 ateşle kıyıya çıkarır; 223 ve altı eski kural.
+  it('lava itilen 223\'te ölür, 224\'te kıyılı lavdan yanarak çıkar; uçan etkilenmez', () => {
     const s = field('volkan', [A(), B()], { A: o(5, 3), B: o(6, 3) }, board('.', [[behind(), '~']]));
-    const r = run(s, shove());
+    const r = run({ ...s, kuralSurumu: 223 }, shove());
     expect(types(r.events)).toEqual(['shove_resolved', 'pushed', 'fell_into_lava', 'battle_finished']);
     expect(r.state.combatants.B?.life).toBe('dead');
+    const y = run(field('volkan', [A(), B({ hp: 200, maxHp: 200 })], { A: o(5, 3), B: o(6, 3) }, board('.', [[behind(), '~']])), shove());
+    expect(types(y.events)).toEqual(['shove_resolved', 'pushed', 'map_effect']);
+    expect(y.state.combatants.B?.hp).toBeLessThan(200);
+    expect(y.state.combatants.B?.pos).not.toEqual(behind());
     const fly = field('volkan', [A(), B({ fly: 30 })], { A: o(5, 3), B: o(6, 3) }, board('.', [[behind(), '~']]));
     const f = run(fly, shove());
     expect(f.state.combatants.B?.hp).toBe(30);
@@ -144,7 +149,7 @@ describe('itme: engel ve zorunlu hareket', () => {
 });
 
 describe('büyüyle itme ve yapay zekâ', () => {
-  it('Thunderwave başarısız save\'de 10 ft (2 altıgen) uzağa iter; lavda durur ve ölür', () => {
+  it('Thunderwave başarısız save\'de 10 ft (2 altıgen) uzağa iter; lavda durur (223: ölür, 224 kıyılı lav: yanar)', () => {
     const wiz = A({ spellNames: ['Thunderwave'], spellSlots: [2, 0, 0, 0, 0, 0, 0, 0, 0], spellSaveDc: 30 });
     const s = field('kale', [wiz, B()], { A: o(5, 3), B: o(6, 3) }, board('.'));
     const r = run(s, { type: 'cast_spell', actorId: 'A', spellName: 'Thunderwave', targetHex: o(6, 3) },
@@ -153,9 +158,14 @@ describe('büyüyle itme ve yapay zekâ', () => {
     expect(pushes).toHaveLength(2);
     expect(r.state.combatants.B?.pos?.col).toBe(8);
     const lava = field('volkan', [wiz, B()], { A: o(5, 3), B: o(6, 3) }, board('.', [[behind(), '~']]));
-    const l = run(lava, { type: 'cast_spell', actorId: 'A', spellName: 'Thunderwave', targetHex: o(6, 3) },
+    const at = (s0: BattleState) => run(s0, { type: 'cast_spell', actorId: 'A', spellName: 'Thunderwave', targetHex: o(6, 3) },
       scripted(...Array.from({ length: 4 }, () => [8, 4] as [number, number]), [20, 2]));
-    expect(l.state.combatants.B?.life).toBe('dead');
+    expect(at({ ...lava, kuralSurumu: 223 }).state.combatants.B?.life).toBe('dead');
+    const yeni = at(lava);
+    expect(yeni.events.filter((e) => e.type === 'pushed')).toHaveLength(1);
+    const yanma = yeni.events.find((e) => e.type === 'map_effect' && e.rule === 'lavdanCikis') as Extract<BattleEvent, { type: 'map_effect' }>;
+    expect(yanma).toMatchObject({ targetId: 'B', damage: { type: 'fire' } });
+    expect(yanma.damage?.rolls).toHaveLength(10);
   });
   it('düşman, arkası lav olan bitişik hedefi iter; arkası güvenliyse saldırır', () => {
     const ogre = combatantFromMonster(getMonster('ogre'), { id: 'O' });

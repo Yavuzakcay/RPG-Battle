@@ -83,7 +83,7 @@ import { cunningOptions, hasTrait } from './classTraits';
 import { jumpTargets, lavaOver } from './jumprisk';
 import { ejderhaYaninda, sleepingDragon, turnKey, wakeRule, wakesDragon } from './dragon';
 import { currentActorId, damageProfile, isTargetable } from './common';
-import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, stuckInBog } from './maprules';
+import { canSee, hasDarkness, isRiskyHex, perceivedLevel, ruleOf, saplandi } from './maprules';
 import { danceLinked, isCombined } from './danceLights';
 import { masteryMechanic } from '../rules/mastery';
 import { lineOfFire, hatBellegiAc, heightOf } from './cover';
@@ -154,7 +154,9 @@ const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type
 const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
-import { lavaGirer, lavAyrilinca, lavIsisizi } from './lavCore';
+import { lavaGirer, lavIsisizi } from './lavCore';
+import { lavaItilince, type LavSonucu } from './lav';
+import { biyom224On } from './biyom224Surum';
 import { suzulmeKotuYerde, suzulmeYasak } from './suzulme';
 import { bossSuzulur, KANAT_ID } from './suzulmeCore';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
@@ -1422,12 +1424,14 @@ function poorOdds(state: BattleState, actor: Combatant, cmd: Command): boolean {
  */
 function deadlyShove(state: BattleState, actor: Combatant, foes: Combatant[]): Command | null {
   if (!state.map || !actor.pos || actor.civilian) return null;
-  for (const f of foes) {
+  // Görev BIYOM-BINEK (224+): kıyısız lava itme öldürücüdür, önce o denenir; kıyıya yanmadan çıkan fırsat sayılmaz.
+  const lavda = (f: Combatant): LavSonucu | null => { const to = shoveHex(actor, f, state); const out = to && f.pos ? pushOutcome(state, f, f.pos, to) : null; return to && out?.ok && out.kind === 'lava' ? lavaItilince(state, f, to) : null; };
+  const sirali = biyom224On(state) ? [...foes].sort((a, b) => Number(lavda(b) === 'olur') - Number(lavda(a) === 'olur')) : foes;
+  for (const f of sirali) {
     const to = shoveHex(actor, f, state);
     if (!to || !f.pos) continue;
     const out = pushOutcome(state, f, f.pos, to);
-    // Görev BIYOM-BINEK (224+): lavın öldürmediği (dayanan, lav bineğinden düşen) itme fırsatı sayılmaz.
-    if (out.ok && out.kind === 'lava' && lavAyrilinca(state, f) !== 'olur') continue;
+    if (out.ok && out.kind === 'lava' && lavaItilince(state, f, to) === 'kiyi') continue;
     if (!out.ok || !(out.kind === 'lava' || out.kind === 'chasm' || out.kind === 'bog' || out.kind === 'stairwell'
       || (out.kind === 'fall' && out.fallFeet >= 20))) continue;
     // PR E (206+): itilme korumalı hedefte aynı eşik (avantajlı kurtarmayı %30 kaçırmak için fark 12); 5 ft'i kısalan hiç itilmez.
@@ -3057,7 +3061,7 @@ function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu =
     return evaluatedNow(state, actor) ?? end;
   }
 
-  if (stuckInBog(state, actor)) return canAct && tryCmd(state, actor, { type: 'escape', actorId }).ok ? { type: 'escape', actorId } : end;
+  if (saplandi(state, actor)) return canAct && tryCmd(state, actor, { type: 'escape', actorId }).ok ? { type: 'escape', actorId } : end;
   // Yakalanmış: önce eylemiyle kaçmayı dener. Yerdeyse (hareketi yetiyorsa) önce ayağa kalkar.
   const escape: Command = { type: 'escape_grapple', actorId };
   if (actor.grapple && !actor.economy.action && tryCmd(state, actor, escape).ok) return escape;

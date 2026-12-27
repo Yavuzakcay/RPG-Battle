@@ -42,7 +42,7 @@ import { climbs, flySpeed } from './flight';
 import { bodyFitProblem, occupantAt, placeProblem, stackFitProblem, terrainAt } from './movement';
 import { isStandable } from '../map/terrain';
 import { biyom224On } from './biyom224Surum';
-import { lavaBagli, lavda, lavKaro } from './lavCore';
+import { lavaBagli, lavda, lavKaro, stuckInLava } from './lavCore';
 import { slabsAt } from './stand';
 import { anyRiders, bodyOutsideSpots, fallOffSpot, riderOnMount } from './riderCore';
 import { bodyAt, covers, isMultiHex53 } from './body';
@@ -75,6 +75,7 @@ export function mountProblem(state: BattleState, actor: Combatant, mountId: stri
   if (!m || m.hp <= 0 || m.id === actor.id) return 'Binek bulunamadı.';
   if (m.side !== actor.side) return 'Yalnızca gönüllü (dost) bir yaratığa binilir.';
   if (m.rider) return 'Bineğin üstünde zaten biri var.';
+  if (stuckInLava(state, m)) return 'Lava saplanmış bineğe binilmez.';
   // Görev BOYUT-ALT-SINIF (193+): ikisinin kendi boyu (kalıcı büyüme sayılmaz).
   if (sizeRank(kendiBoy(m)) <= sizeRank(kendiBoy(actor))) return 'Binek senden en az bir boy büyük olmalı.';
   // Kuyruk MB7 (70+): çağrılan yaratığa yalnız binek kuralı varsa binilir (Find Steed, Phantom Steed, paket `binek`).

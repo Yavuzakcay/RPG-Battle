@@ -47,8 +47,8 @@ import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types'
 import { groundBound, hovers, isAirborne } from './flight';
 import { batmaz } from './biyom';
 import { biyom224On } from './biyom224Surum';
-import { lavaGeldi } from './lav';
-import { lavIsisizi } from './lavCore';
+import { lavaGeldi, lavTurBasi } from './lav';
+import { lavIsisizi, stuckInLava } from './lavCore';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
@@ -300,6 +300,9 @@ export function stuckInBog(state: BattleState, c: Combatant): boolean {
   return c.pos !== null && c.mapStatus.sink > 0 && ayak169(state, c).some((h) => isBog(state, h, c));
 }
 
+/** Batağa ya da lava saplanmış mı (`escape` ve `pull` ikisinde de; lav 224+). */
+export const saplandi = (state: BattleState, c: Combatant): boolean => stuckInBog(state, c) || stuckInLava(state, c);
+
 /** Batma kuralı olan su (derin su, hendek) ve parametreleri; altıgen öyle değilse undefined. */
 function sinkingWater(state: BattleState, at: Offset): Record<string, unknown> | undefined {
   const ch = state.map?.tiles[at.row]?.[at.col];
@@ -439,6 +442,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const lp = obj(bog, 'lingeringPoison');
     events.push(damageEffect(c, 'bog', 'batak zehri sürüyor', { dice: text(lp, 'damage'), type: text(lp, 'damageType') }, rng));
   }
+  events.push(...lavTurBasi(state, c));
   const water = lavaSafe(c) ? undefined : ayak169(state, c).filter((h) => !(waterWalks(state, c) && isLiquidTile(tileAt(state, h)))).map((h) => sinkingWater(state, h)).find((x) => x);
   if (water && c.heavyArmor) {
     const ev = checkEffect(c, 'deepWater', 'ağır zırhla suda', skill(water.skill), num(water, 'dc'), rng, state);
@@ -977,9 +981,8 @@ export function roundStartMapEvents(state: BattleState, rng?: Rng): BattleEvent[
     events.push(...warn.hexes.map((h): BattleEvent => ({ type: 'tile_changed', at: h, to: '~' })));
     let cur = applyEvents(state, events);
     for (const c of Object.values(state.combatants)) {
-      const h = warn.hexes.find((x) => ayak169(state, c).some((b) => sameHex(b, x)));
-      if (!h || !groundBound(c)) continue;
-      const evs = lavaGeldi(cur, c.id, h, rng, state);
+      if (!c.pos || !groundBound(c) || !warn.hexes.some((x) => ayak169(state, c).some((b) => sameHex(b, x)))) continue;
+      const evs = lavaGeldi(cur, c.id, c.pos, rng);
       events.push(...evs);
       cur = applyEvents(cur, evs);
     }

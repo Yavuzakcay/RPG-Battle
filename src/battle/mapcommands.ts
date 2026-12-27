@@ -13,8 +13,11 @@ import { helpBase, helpFor, helpUsed } from './helpCheck';
 import { resolveAttack } from '../rules/attack';
 import { sameHex, type Offset } from '../rules/hex';
 import { fail, type CommandResult } from './common';
-import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, ruleSkill, solidGround, stuckInBog } from './maprules';
+import { checkEffect, nearestSolid, ruleHex, ruleObject, ruleOf, ruleNumber, ruleSkill, saplandi, solidGround, stuckInBog } from './maprules';
+import { lavKiyisi } from './lav';
+import { LAV_SAPLANMA, lavVar, oturduguBinek, stuckInLava } from './lavCore';
 import { occupantAt } from './movement';
+import { biyom224On } from './biyom224Surum';
 import { applyEvents } from './reduce';
 import type { AttackOption, BattleEvent, BattleState, Combatant } from './types';
 import { ftToHex, hexToFt, adjacentHexes, costHexes } from '../rules/hexScale';
@@ -24,9 +27,16 @@ import { hexesWithin } from '../rules/hexScale';
 import { govde169On } from './govde169';
 import { govdeSigar169 } from './cagriYeri165';
 
-/** Bataktan çıkış başarılıysa: en yakın sağlam altıgen, sayaç sıfır, kalıcı zehir başlar. */
+/** Bataktan çıkış başarılıysa: en yakın sağlam altıgen, sayaç sıfır, kalıcı zehir başlar. Lavdan (224+): en yakın boş kıyı, zehir yok. */
 function freed(state: BattleState, ev: Extract<BattleEvent, { type: 'map_effect' }>, who: Combatant, near?: Offset): string | null {
   if (!ev.roll?.success || !who.pos) return null;
+  if (stuckInLava(state, who)) {
+    const kiyi = lavKiyisi(state, who, who.pos);
+    if (!kiyi) return 'Yakında çıkılacak sağlam ve boş altıgen yok.';
+    ev.moveTo = kiyi;
+    ev.mapStatus = { sink: 0 };
+    return null;
+  }
   // MESAFE-GOVDE-3 (169+ ince ızgara): bütün gövde sağlam zemine sığar.
   const at = who.pos, size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   const to = !govde169On(state) ? nearestSolid(state, at, who.id, near)
@@ -88,29 +98,37 @@ export function executeEscape(state: BattleState, actor: Combatant, rng: Rng): C
     if (success) events.push({ type: 'effect_ended', targetId: actor.id, effectId: held.id, name: held.name, reason: 'save' });
     return { ok: true, state: applyEvents(state, events), events };
   }
+  const lav = stuckInLava(state, actor);
   const bog = ruleOf(state, 'bog');
-  if (!bog || !stuckInBog(state, actor)) return fail('Batağa saplanmış değil.');
-  const esc = ruleObject(bog, 'escape');
+  if (!lav && (!bog || !stuckInBog(state, actor))) return fail('Batağa saplanmış değil.');
+  const esc = lav ? LAV_SAPLANMA.escape : ruleObject(bog as NonNullable<typeof bog>, 'escape');
   const bogSkill = ruleSkill(esc.skill);
   const help = helpFor(state, actor, bogSkill);
-  const ev = checkEffect(actor, 'bog', 'bataktan çıkmaya çalışıyor', bogSkill, ruleNumber(esc, 'dc'), rng, state, help);
+  const ev = checkEffect(actor, lav ? 'lavSaplanma' : 'bog', lav ? 'lavdan çıkmaya çalışıyor' : 'bataktan çıkmaya çalışıyor', bogSkill, ruleNumber(esc, 'dc'), rng, state, help);
   const problem = freed(state, ev, actor);
   if (problem) return fail(problem);
   const events: BattleEvent[] = [ev, ...helpUsed(actor, help)];
   return { ok: true, state: applyEvents(state, events), events };
 }
 
+/** Çekmek için bitişik mi. Lavda binicinin bineğinin gövdesi de sayılır (kıyısız lavda dostuna yanaşan çoğunlukla lav bineğinin sırtındadır). */
+export function cekmeyeBitisik(state: BattleState, actor: Combatant, target: Combatant): boolean {
+  const binek = stuckInLava(state, target) ? oturduguBinek(state, actor) : undefined;
+  return !!actor.pos && !!target.pos && [actor, ...(binek ? [binek] : [])].some((c) => uzak166(state, c, target) === adjacentHexes(state));
+}
+
 export function executePull(state: BattleState, actor: Combatant, targetId: string, rng: Rng): CommandResult {
   const bog = ruleOf(state, 'bog');
-  if (!bog) return fail('Bu haritada batak yok.');
+  if (!bog && !(biyom224On(state) && lavVar(state))) return fail('Bu haritada batak yok.');
   const target = state.combatants[targetId];
   if (!target || target.side !== actor.side || target.id === actor.id) return fail('Yalnızca bir müttefik çekilebilir.');
-  if (!stuckInBog(state, target)) return fail(`${target.name} batağa saplanmış değil.`);
-  if (!actor.pos || !target.pos || uzak166(state, actor, target) !== adjacentHexes(state)) return fail('Çekmek için bitişik olmalı.');
-  const pull = ruleObject(bog, 'allyPull');
+  if (!saplandi(state, target)) return fail(`${target.name} batağa saplanmış değil.`);
+  const lav = stuckInLava(state, target);
+  if (!actor.pos || !cekmeyeBitisik(state, actor, target)) return fail('Çekmek için bitişik olmalı.');
+  const pull = lav ? LAV_SAPLANMA.allyPull : ruleObject(bog as NonNullable<typeof bog>, 'allyPull');
   const pullSkill = ruleSkill(pull.skill);
   const help = helpFor(state, actor, pullSkill);
-  const ev = checkEffect(actor, 'bog', `${target.name} adlı müttefiği çekiyor`, pullSkill, ruleNumber(pull, 'dc'), rng, state, help);
+  const ev = checkEffect(actor, lav ? 'lavSaplanma' : 'bog', `${target.name} adlı müttefiği çekiyor`, pullSkill, ruleNumber(pull, 'dc'), rng, state, help);
   // Zar çekenin; sonuç (yer değiştirme, sayaç) çekilene uygulanır.
   const onTarget: Extract<BattleEvent, { type: 'map_effect' }> = { ...ev, targetId: target.id, text: `${actor.name} tarafından çekiliyor` };
   const problem = freed(state, onTarget, target, actor.pos);

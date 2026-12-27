@@ -12,6 +12,7 @@ import type { BattleEvent, BattleState, Command, CommandContext } from '../../ba
 import { visibleReactions, type DiscoveryStore, type PreviewSettings } from '../../app/discovery';
 
 import { flySpeed } from '../../battle/flight';
+import { lavVarisNotu } from '../../battle/forced';
 import { kenarOnizleme } from '../../battle/movement';
 import type { DefenseKey } from '../reasons';
 import type { HareketIfsasi } from '../../battle/stealth';
@@ -34,6 +35,8 @@ export interface TargetLine {
   killP: number;
   conditions: string[];
   movedTo?: Offset;
+  /** Görev BIYOM-BINEK (224+): zorla hareketi lavda bitiyorsa sonucu (kıyılı, kıyısız, ateşe bağışık). */
+  lav?: string;
   teleportedTo?: Offset;
   /** Avantaj/dezavantaj kaynakları ("yükseklik: avantaj"). */
   reasons: string[];
@@ -163,6 +166,7 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
     ...(kenar ? { kenar } : {}), ...(ifsa ? { ifsa } : {}),
     ok: p.ok, ...(p.error ? { error: p.error } : {}),
     lines: p.targets.map((t): TargetLine => {
+      const hedef = state.combatants[t.id], lav = t.movedTo && hedef ? lavVarisNotu(state, hedef, t.movedTo) : null;
       const sv = p.events.find((e): e is Extract<BattleEvent, { type: 'save_resolved' }> => e.type === 'save_resolved' && e.targetId === t.id);
       return {
         id: t.id, name: state.combatants[t.id]?.name ?? t.id, ally: t.ally, self: t.self,
@@ -170,7 +174,7 @@ export function movePreview(state: BattleState, cmd: Command, ctx: CommandContex
         ...(t.saveP !== undefined ? { saveP: t.saveP } : {}), ...(sv ? { dc: sv.dc, ability: sv.ability } : {}),
         damage: t.damage, healing: t.healing, killP: t.killP,
         conditions: Object.entries(t.conditions).filter(([, v]) => v > 0.01).map(([k]) => k),
-        ...(t.movedTo ? { movedTo: t.movedTo } : {}), ...(t.teleportedTo ? { teleportedTo: t.teleportedTo } : {}),
+        ...(t.movedTo ? { movedTo: t.movedTo } : {}), ...(lav ? { lav } : {}), ...(t.teleportedTo ? { teleportedTo: t.teleportedTo } : {}),
         reasons: reasonsOf(p.events, t.id),
         dtypes: t.damage.max > 0 ? damageTypesOf(p.events, t.id) : [],
         ...(defenseOf(p.events, t.id).length ? { defense: defenseOf(p.events, t.id) } : {}),

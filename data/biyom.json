@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev BIYOM-BINEK (kural sürümü 224; src/battle/biyom.ts, src/battle/lav.ts): elle yazılır. zemin: biyom alışkanlığı (o zemin zorlu arazi sayılmaz, batırmaz); etki süren etkinin alanları (iceWalker ve normalTiles mevcut alanlar; karYurur şiddetli karda açık kar, batmaz derin batak ve batıran çamur). alisik: canavar kimliği → zemin alışkanlıkları. lav: lav canlıları: yuzer (lava girer, içinde durur; yalniz: lavdan çıkamaz), yurur (lav üstünde yürür ve durur), dayanir (giremez; itilir ya da düşerse hasarsız en yakın boş kıyıya çıkar); hizFt lavdaki hız. lavdanCikis: lav bineğinden düşen binicinin ve lav canlısı biçimi lavda biten oyuncunun hasarı. metin: Dungeondex kartı (üreticiler okur).",
+ "_aciklama": "Görev BIYOM-BINEK (kural sürümü 224; src/battle/biyom.ts, src/battle/lav.ts): elle yazılır. zemin: biyom alışkanlığı (o zemin zorlu arazi sayılmaz, batırmaz); etki süren etkinin alanları (iceWalker ve normalTiles mevcut alanlar; karYurur şiddetli karda açık kar, batmaz derin batak ve batıran çamur). alisik: canavar kimliği → zemin alışkanlıkları. lav: lav canlıları: yuzer (lava girer, içinde durur; yalniz: lavdan çıkamaz), yurur (lav üstünde yürür ve durur), dayanir (giremez; lava gelirse ateşe bağışık herkes gibi); hizFt lavdaki hız. lavdanCikis: kıyılı lava gelenin hasarı (5 ft içinde kara; kıyısızda ölür). lavSaplanma: kıyısız lava gelen ateşe bağışığın batma sayacı, çıkma ve çekme DC’si (derin bataktakiyle aynı). metin: Dungeondex kartı (üreticiler okur).",
  "zemin": {
   "buz": { "ad": { "tr": "Buz ve kar", "en": "Ice and snow" }, "etki": { "iceWalker": true, "normalTiles": ["i", "q"], "karYurur": true } },
   "kum": { "ad": { "tr": "Kum", "en": "Sand" }, "etki": { "normalTiles": ["d"] } },
@@ -25,6 +25,7 @@
   "ember-oryx": { "tur": "dayanir" }
  },
  "lavdanCikis": { "zar": "10d10", "tur": "fire" },
+ "lavSaplanma": { "sinkCounter": 1, "sinkCounterPlus": 1, "drownAtCounter": 3, "escape": { "skill": "Athletics", "dc": 12 }, "allyPull": { "skill": "Athletics", "dc": 12 } },
  "metin": {
   "yuzer": { "ad": "Lava Swimmer",
    "tr": "Lavda {hiz} ft hızla yüzer, içinde durabilir ve lavdan zarar görmez. Binicisi sırtındayken lavdan ve lav kenarının sıcağından zarar görmez; ateş büyüsü onu yine yakar.",
@@ -36,7 +37,7 @@
    "tr": "Lavın üstünde {hiz} ft hızla yürür, üstünde durabilir ve lavdan zarar görmez. Binicisi sırtındayken lavdan ve lav kenarının sıcağından zarar görmez; ateş büyüsü onu yine yakar.",
    "en": "It walks across lava at a speed of {hiz} feet, can stop on it, and takes no harm from it. While on its back, its rider takes no harm from lava or the heat at its edge; fire magic still burns the rider." },
   "dayanir": { "ad": "Lavaproof",
-   "tr": "Lavda yüzemez ve lava kendi isteğiyle girmez. İtilir ya da düşerse hasar almadan en yakın boş kıyıya çıkar.",
-   "en": "It can’t swim in lava and won’t enter it willingly. If it is pushed or falls in, it climbs out onto the nearest unoccupied shore unharmed." }
+   "tr": "Lavda yüzemez ve lava kendi isteğiyle girmez. İtilir ya da düşerse ve 5 ft yakınında kara varsa hasar almadan en yakın boş kıyıya çıkar. Yakınında kara yoksa lava saplanır: eylemle Atletizm ya da bitişik bir dostun çekmesi onu kurtarır, kurtulamazsa batıp ölür.",
+   "en": "It can’t swim in lava and won’t enter it willingly. If it is pushed or falls in with land within 5 feet, it climbs out onto the nearest unoccupied shore unharmed. With no land that close it gets stuck: an Athletics check as an action or a pull from an adjacent ally frees it, or else it sinks and dies." }
  }
 }

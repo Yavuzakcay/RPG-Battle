@@ -44,7 +44,7 @@ const ACTION_NAMES: Partial<Record<Command['type'], string>> = {
   multiattack: 'Multiattack',
   search: 'Search',
   stabilize: 'stabilize',
-  escape: 'bataktan çıkma',
+  escape: 'saplandığı yerden çıkma',
   pull: 'çekme',
   hide: 'Hide',
   dash: 'Dash',

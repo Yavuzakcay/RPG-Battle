@@ -16,15 +16,16 @@ import { currentActorId } from './common';
 import { combatantFromMonster, startBattle } from './create';
 import { cagriSigar } from './duduk';
 import { GM, P1, mk } from './fixtures';
-import { pushOutcome } from './forced';
-import { lavCleanup } from './lav';
-import { isBog } from './maprules';
+import { forcedMoveEvents, pushOutcome } from './forced';
+import { forcedMove } from './motion';
+import { lavCleanup, lavSonucu } from './lav';
+import { isBog, roundStartMapEvents, saplandi } from './maprules';
 import { getMap, setVarsayilanIzgara } from '../map/maps';
 import { createMapBattle, planParticipants } from '../app/setup';
 import { demoCharacters } from '../screens/fixtures';
 import { seeded } from '../sim/balance';
 import { contextFor } from '../ui/session';
-import { lavda, lavIsisizi, lavSonucu, syncLav } from './lavCore';
+import { lavda, lavIsisizi, syncLav } from './lavCore';
 import { moveCostFn } from './movement';
 import { applyEvents, replay, speedHexes } from './reduce';
 import { teleportProblem } from './teleport';
@@ -116,66 +117,187 @@ describe('lava girme', () => {
 });
 
 describe('lava gelmenin tek denetimi', () => {
-  it('itme: sıradan ölür, dayanan hasarsız kıyıya, lav canlısı lavda kalır', () => {
-    const it = (s: BattleState, id: string) => { const p = pushOutcome(s, C(s, id), o(4), o(5)); if (!p.ok) throw new Error('itilemedi'); return p.kind; };
-    expect(it(sahne('polar-horse'), 'H')).toBe('lava');
-    expect(lavSonucu(kisi(sahne('polar-horse'), 'H', { pos: o(5) }), { ...C(sahne('polar-horse'), 'H'), pos: o(5) })).toBe('olur');
-    for (const id of DAYANAN) {
-      const s = sahne(id, { taraf: 'enemies', as: { size: 'L' } });
-      const r = yap(s, { type: 'shove', actorId: 'A', targetId: 'H', effect: 'push' }, () => 0.01);
-      expect(r.events.some((e) => e.type === 'fell_into_lava'), id).toBe(false);
-      if (r.events.some((e) => e.type === 'pushed')) { expect(karada(r.state, 'H'), id).toBe(true); expect(C(r.state, 'H').hp, id).toBe(C(s, 'H').hp); }
-    }
+  // Sütun 5 ve 10 kıyılı (5 ft içinde kara), 6–9 kıyısız.
+  /** Komut sonu denetimi: `once`de bir şey olur, `state`te kişi lavda. */
+  const son = (once: BattleState, state: BattleState, rng: Rng = lo) => { const ev = lavCleanup(state, once, rng); return { ev, s: applyEvents(state, ev) }; };
+  const tur = (ev: BattleEvent[]) => ev.map((e) => (e.type === 'map_effect' ? e.rule : e.type));
+  const gel = (id: string, sutun: number, op: Parameters<typeof sahne>[1] = {}) => { const a = sahne(id, op); return { ...son(a, kisi(a, 'H', { pos: o(sutun) })), a }; };
+  const saplanan = (op: Parameters<typeof sahne>[1] = {}) => gel('ember-oryx', 7, op).s;
+
+  it('sonuç: kıyılıda yanar, kıyısızda ölür; ateşe bağışık çıkar ya da saplanır; lav canlısı etkilenmez; 223: hep ölüm', () => {
+    const son4 = (id: string, v = 224) => [5, 7, 10].map((x) => { const s = kisi(sahne(id, { v }), 'H', { pos: o(x) }); return lavSonucu(s, C(s, 'H')); });
+    expect(son4('polar-horse')).toEqual(['yanar', 'olur', 'yanar']);
+    for (const id of DAYANAN) expect(son4(id), id).toEqual(['kiyi', 'saplanir', 'kiyi']);
+    for (const id of GIREN) expect(son4(id), id).toEqual(['guvende', 'guvende', 'guvende']);
+    for (const id of ['polar-horse', ...DAYANAN, ...GIREN]) expect(son4(id, 223), id).toEqual(['olur', 'olur', 'olur']);
+    // Lav canlısı işareti olmayan her ateşe bağışık (doğuştan ya da etkiyle) aynı kuralda.
+    expect(son4('fire-giant')).toEqual(['kiyi', 'saplanir', 'kiyi']);
+    const kure = kisi(sahne('polar-horse', { hs: { immunities: ['fire'] } }), 'H', { pos: o(7) });
+    expect(lavSonucu(kure, C(kure, 'H'))).toBe('saplanir');
   });
-  /** Komut sonu denetimi: `once`de bir şey olur, `son`da kişi lavda. */
-  const son = (once: BattleState, state: BattleState) => { const ev = lavCleanup(state, once, lo); return { ev, s: applyEvents(state, ev) }; };
-  it('ışınlanma, düdük ya da uçuş bitişiyle lava inen: sıradan ölür, dayanan çıkar, lav canlısı durur', () => {
-    const say = (id: string) => { const a = sahne(id); return son(a, kisi(a, 'H', { pos: o(7) })); };
-    expect(say('polar-horse').ev.map((e) => e.type)).toEqual(['fell_into_lava']);
-    for (const id of DAYANAN) {
-      const { ev, s } = say(id);
-      expect(ev).toHaveLength(1);
-      expect(ev[0]).toMatchObject({ type: 'map_effect', rule: 'lavdanCikis' });
-      expect(karada(s, 'H')).toBe(true);
-      expect(C(s, 'H').hp).toBe(C(s, 'H').maxHp);
-    }
-    for (const id of GIREN) expect(say(id).ev, id).toEqual([]);
+  it('kıyı 5 ft içinde: ince ızgarada iki altıgen, duvar arkası sayılmaz; büyük gövdenin tek altıgeni yeter', () => {
+    const at = (s: BattleState, x: number) => { const y = kisi(s, 'A', { pos: o(x) }); return lavSonucu(y, C(y, 'A')); };
+    const ince = { ...sahne('polar-horse'), hexFeet: 2.5 } as BattleState;
+    expect([5, 6, 7].map((x) => at(ince, x))).toEqual(['yanar', 'yanar', 'olur']);
+    const duvarli = { ...ince, map: { ...ince.map!, tiles: LAV.map(() => '....#~~~~~....#') } } as BattleState;
+    expect(at(duvarli, 5)).toBe('olur');
+    const buyuk = kisi({ ...sahne('mammoth'), multiHex: true } as BattleState, 'H', { pos: o(6) });
+    expect(C(buyuk, 'H').size).toBe('H');
+    expect(lavSonucu(buyuk, C(buyuk, 'H'))).toBe('yanar');
+    const orta = kisi(buyuk, 'H', { pos: o(7) });
+    expect(lavSonucu(orta, C(orta, 'H'))).toBe('olur');
   });
-  it('lav üstünde bineği ölen, kaybolan ya da bineğinden düşen binici ölmez: 10d10 ateş, en yakın boş kıyı', () => {
-    const b = yap(bin(sahne('ember-axolotl')), { type: 'move', actorId: 'A', to: o(7) }).state;
-    for (const op of [{ H: { hp: 0, life: 'dead' as const } }, { H: { summon: { gone: true } as never } }]) {
-      let once = kisi(b, 'H', {}); once = once;
-      const { ev, s } = son(once, kisi(b, 'H', op.H));
-      const yan = ev.find((e) => e.type === 'map_effect');
-      expect(yan).toMatchObject({ rule: 'lavdanCikis', targetId: 'A' });
-      expect(ev.some((e) => e.type === 'fell_into_lava')).toBe(false);
-      expect(C(s, 'A').hp).toBeGreaterThanOrEqual(100); expect(C(s, 'A').hp).toBeLessThanOrEqual(190);
-      expect(karada(s, 'A')).toBe(true);
-      expect(C(s, 'A').riding).toBeUndefined();
-    }
-    // Gerçek komut: bineğin ölümü (Game Master hasarı yerine düşmanın vuruşu).
-    const vur = kisi(kisi(b, 'H', { hp: 1 }), 'B', { pos: o(7, 2), economy: { ...C(b, 'B').economy } });
-    const sira = { ...vur, turnIndex: 2 };
-    const r = dene(sira, { type: 'attack', actorId: 'B', targetId: 'H', option: sword }, () => 0.95);
-    expect(r.ok).toBe(true);
-    if (r.ok) { expect(C(r.state, 'H').hp).toBe(0); expect(karada(r.state, 'A')).toBe(true); expect(C(r.state, 'A').hp).toBeLessThan(200); expect(C(r.state, 'A').hp).toBeGreaterThan(0); }
+  it('itme önizlemesi sonucu yazar; itilen kıyılıda yanıp çıkar, kıyısızda ölür', () => {
+    const not = (id: string, from: number, v = 224) => { const s = kisi(sahne(id, { v }), 'H', { pos: o(from) }); const p = pushOutcome(s, C(s, 'H'), o(from), o(from + 1)); return p.ok ? [p.kind, p.note] : null; };
+    expect(not('polar-horse', 4)).toEqual(['lava', 'Kıyılı lav! 10d10 ateş, kıyıya çıkar']);
+    expect(not('polar-horse', 5)).toEqual(['lava', 'Kıyısız lav! Düşerse ölür']);
+    expect(not('basalt-rhino', 4)).toEqual(['lava', 'Kıyılı lav: ateşe bağışık, hasarsız kıyıya çıkar']);
+    expect(not('basalt-rhino', 5)).toEqual(['lava', 'Kıyısız lav! Yanmaz ama saplanır, batarsa ölür']);
+    expect(not('ember-axolotl', 5)).toEqual(['move', 'Lav (etkilenmez)']);
+    expect(not('polar-horse', 4, 223)).toEqual(['lava', 'Lav! Düşerse ölür']);
+    const s = sahne('polar-horse', { hs: { hp: 200, maxHp: 200 } });
+    const it = (from: number) => { const a = kisi(s, 'H', { pos: o(from) }); const p = pushOutcome(a, C(a, 'H'), o(from), o(from + 1)); if (!p.ok) throw new Error(p.reason); const ev = forcedMoveEvents(a, 'H', p, 'A', lo); return { ev, s: applyEvents(a, ev) }; };
+    const kiyi = it(4), acik = it(5);
+    expect(tur(kiyi.ev)).toEqual(['pushed', 'lavdanCikis']);
+    expect(karada(kiyi.s, 'H')).toBe(true);
+    expect(C(kiyi.s, 'H').hp).toBeGreaterThanOrEqual(100); expect(C(kiyi.s, 'H').hp).toBeLessThanOrEqual(190);
+    expect(tur(acik.ev)).toEqual(['pushed', 'fell_into_lava']);
+    expect(C(acik.s, 'H').life).toBe('dead');
   });
-  it('lav canlısı biçimi lavda biten oyuncu ölmez: yanar, kıyıya çıkar', () => {
-    const a = kisi(sahne('polar-horse'), 'A', { pos: o(7), shape: { form: 'ember-axolotl', monster: 'ember-axolotl' } as never });
-    expect(lavda(a, C(a, 'A'))).toBe(true);
-    const bicimli = lavSonucu(a, C(a, 'A'));
-    expect(bicimli).toBe('guvende');
-    const { ev, s } = son(a, kisi(a, 'A', { shape: undefined }));
-    expect(ev.map((e) => e.type)).toEqual(['map_effect']);
+  it('uzun itme: lavın üstünden sürüklenir, sonucu durduğu altıgen belirler; öte yana varan da yanar', () => {
+    const it = (ft: number, v = 224) => { const a = sahne('polar-horse', { v, hs: { hp: 200, maxHp: 200 } }); const ev = forcedMove(a, 'H', 'push', ft, 'A', lo, { origin: o(3) }); return { ev, h: C(applyEvents(a, ev), 'H') }; };
+    expect([5, 10, 30, 35].map((ft) => tur(it(ft).ev).filter((t) => t !== 'pushed'))).toEqual([['lavdanCikis'], ['fell_into_lava'], ['lavdanCikis'], ['lavdanCikis']]);
+    expect([it(5).h.pos!.col, it(35).h.pos!.col]).toEqual([4, 11]);
+    expect(tur(it(10, 223).ev)).toEqual(['pushed', 'fell_into_lava']);
+  });
+  it('kıyılıda 0 cana inen kıyıda kalır: oyuncu ölüm kurtarmasına başlar', () => {
+    const a = sahne('polar-horse');
+    const { s } = son(a, kisi(a, 'A', { pos: o(5), hp: 20 }));
+    expect(C(s, 'A')).toMatchObject({ hp: 0 });
+    expect(C(s, 'A').life).not.toBe('dead');
     expect(karada(s, 'A')).toBe(true);
   });
-  it('dayanan binek binicisiyle itilirse: binek hasarsız, binici yanar, birlikte kıyıya çıkarlar', () => {
-    const a = bin(sahne('basalt-rhino'));
-    const { s } = son(a, kisi(kisi(a, 'H', { pos: o(6) }), 'A', { pos: o(6) }));
-    expect(C(s, 'H').hp).toBe(C(s, 'H').maxHp);
-    expect(C(s, 'A').hp).toBeLessThan(200);
-    expect(C(s, 'A').pos).toEqual(C(s, 'H').pos);
-    expect(karada(s, 'H')).toBe(true);
+  it('ışınlanma, düdük ya da uçuş bitişiyle lava inen aynı denetimden geçer', () => {
+    expect([gel('polar-horse', 5), gel('polar-horse', 7)].map((x) => tur(x.ev))).toEqual([['lavdanCikis'], ['fell_into_lava']]);
+    for (const id of DAYANAN) {
+      const k = gel(id, 5);
+      expect(tur(k.ev), id).toEqual(['lavdanCikis']);
+      expect(karada(k.s, 'H')).toBe(true);
+      expect(C(k.s, 'H').hp).toBe(C(k.a, 'H').hp);
+      const u = gel(id, 7);
+      expect(tur(u.ev), id).toEqual(['lavSaplanma']);
+      expect(C(u.s, 'H')).toMatchObject({ pos: o(7), hp: C(u.a, 'H').hp, mapStatus: { sink: 1 } });
+    }
+    for (const id of GIREN) expect(gel(id, 7).ev, id).toEqual([]);
+  });
+  it('lav bineği ölen, kaybolan ya da bineğinden düşen binici de aynı denetimde: kıyılıda 10d10, kıyısızda ölür', () => {
+    for (const [sutun, beklenen] of [[5, 'lavdanCikis'], [7, 'fell_into_lava']] as const) {
+      const b = yap(bin(sahne('ember-axolotl')), { type: 'move', actorId: 'A', to: o(sutun) }).state;
+      for (const H of [{ hp: 0, life: 'dead' as const }, { summon: { gone: true } as never }]) {
+        const { ev, s } = son(b, kisi(b, 'H', H));
+        expect(tur(ev)).toEqual(['dismounted', beklenen]);
+        expect(C(s, 'A').riding).toBeUndefined();
+        if (sutun === 5) { expect(karada(s, 'A')).toBe(true); expect(C(s, 'A').hp).toBeLessThan(200); expect(C(s, 'A').hp).toBeGreaterThan(0); }
+        else expect(C(s, 'A').life).toBe('dead');
+      }
+      // Gerçek komut: binek düşmanın vuruşuyla ölür.
+      const vur = kisi(kisi(b, 'H', { hp: 1 }), 'B', { pos: o(sutun, 2) });
+      const r = yap({ ...vur, turnIndex: 2 }, { type: 'attack', actorId: 'B', targetId: 'H', option: sword }, () => 0.95);
+      expect(C(r.state, 'H').hp).toBe(0);
+      expect(C(r.state, 'A').life === 'dead').toBe(sutun === 7);
+    }
+  });
+  it('lav canlısı biçimi ya da ateş bağışıklığı lavda biten: aynı denetim', () => {
+    for (const [sutun, beklenen] of [[5, 'lavdanCikis'], [7, 'fell_into_lava']] as const) {
+      const a = kisi(sahne('polar-horse'), 'A', { pos: o(sutun), shape: { form: 'ember-axolotl', monster: 'ember-axolotl' } as never });
+      expect(lavSonucu(a, C(a, 'A'))).toBe('guvende');
+      expect(tur(son(a, kisi(a, 'A', { shape: undefined })).ev)).toEqual([beklenen]);
+    }
+    const s = saplanan();
+    expect(son(s, s).ev).toEqual([]);
+    expect(tur(son(s, kisi(s, 'H', { immunities: [] })).ev)).toEqual(['fell_into_lava']);
+  });
+  it('sıradan binek ve dayanan binek binicisiyle: ikisi de kendi sonucunu alır', () => {
+    const it = (id: string, x: number, as: Partial<Combatant> = {}) => { const a = bin(sahne(id, { as, hs: { hp: 200, maxHp: 200 } })); return son(a, kisi(kisi(a, 'H', { pos: o(x) }), 'A', { pos: o(x) })); };
+    const g = it('basalt-rhino', 5);
+    expect([C(g.s, 'H').hp, C(g.s, 'A').hp < 200, C(g.s, 'A').hp > 0]).toEqual([200, true, true]);
+    expect(C(g.s, 'A').pos).toEqual(C(g.s, 'H').pos);
+    expect(karada(g.s, 'H')).toBe(true);
+    const u = it('basalt-rhino', 7);
+    expect([C(u.s, 'H').mapStatus.sink, C(u.s, 'A').life]).toEqual([1, 'dead']);
+    // Ateşe bağışık binici saplanan bineğin sırtında kalır.
+    const b = it('basalt-rhino', 7, { immunities: ['fire'] });
+    expect([C(b.s, 'H').mapStatus.sink, C(b.s, 'A').riding, C(b.s, 'A').hp]).toEqual([1, 'H', 200]);
+    const at = it('polar-horse', 5);
+    expect([C(at.s, 'H').hp, C(at.s, 'A').hp].every((x) => x < 200 && x > 0)).toBe(true);
+    const ol = it('polar-horse', 7);
+    expect([C(ol.s, 'H').life, C(ol.s, 'A').life]).toEqual(['dead', 'dead']);
+  });
+  it('lav yükselmesi: kıyısı kalmayan ölür, kıyısı olan yanar', () => {
+    const kur = (x: number) => { const s = kisi(sahne('polar-horse', { h: o(1, 0) }), 'A', { pos: o(x) }); return { ...s, round: 3, map: { ...s.map!, lavaWarning: { round: 2, hexes: [2, 3, 4].flatMap((c) => LAV.map((_, r) => o(c, r))) } } } as BattleState; };
+    expect([2, 4].map((x) => tur(roundStartMapEvents(kur(x), lo)).filter((t) => t !== 'tile_changed'))).toEqual([['lavdanCikis'], ['fell_into_lava']]);
+  });
+
+  describe('saplanma (bataklık kuralı)', () => {
+    const sirada = (s: BattleState, id: string): BattleState => ({ ...s, turnIndex: s.order.indexOf(id) });
+    it('sayılar derin bataktakiyle aynı; hasar ve zehir yok', () => {
+      const bog = getMap('bataklik').variants.flatMap((v) => v.rules).find((r) => r.id === 'bog') as unknown as Record<string, Record<string, unknown>>;
+      expect(biyom.lavSaplanma).toEqual({ sinkCounter: bog.onEnter!.sinkCounter, sinkCounterPlus: bog.startOfOwnTurn!.sinkCounterPlus, drownAtCounter: bog.drownAtCounter,
+        escape: { skill: bog.escape!.skill, dc: bog.escape!.dc }, allyPull: { skill: bog.allyPull!.skill, dc: bog.allyPull!.dc } });
+    });
+    it('yürüyemez; sayaç tur başında artar, 3 olunca batıp ölür', () => {
+      let s = saplanan();
+      expect(saplandi(s, C(s, 'H'))).toBe(true);
+      expect(hata(sirada(s, 'H'), { type: 'move', actorId: 'H', to: o(6) })).toMatch(/Lava saplandı/);
+      const sayac: number[] = [];
+      for (let i = 0; i < 9 && C(s, 'H').life !== 'dead'; i++) {
+        s = yap(s, { type: 'end_turn', actorId: currentActorId(s) as string }).state;
+        if (currentActorId(s) === 'H') sayac.push(C(s, 'H').mapStatus.sink);
+      }
+      expect(sayac[0]).toBe(2);
+      expect(C(s, 'H').life).toBe('dead');
+      expect(C(s, 'H').conditions).not.toContain('Poisoned');
+    });
+    it('eylemle Athletics çıkarır (kıyı ne kadar uzak olursa olsun); başarısızsa kalır', () => {
+      const s = sirada(saplanan(), 'H');
+      const iyi = yap(s, { type: 'escape', actorId: 'H' }, () => 0.95), kotu = yap(s, { type: 'escape', actorId: 'H' }, () => 0.01);
+      expect(karada(iyi.state, 'H')).toBe(true);
+      expect(C(iyi.state, 'H')).toMatchObject({ hp: C(s, 'H').hp, mapStatus: { sink: 0, lingeringPoison: false } });
+      expect(C(iyi.state, 'H').economy.action).toBe(true);
+      expect(C(kotu.state, 'H').pos).toEqual(o(7));
+      const genis = sirada(kisi({ ...s, map: { ...s.map!, tiles: LAV.map(() => '.~~~~~~~~~~~~~.') } } as BattleState, 'A', { pos: o(0) }), 'H');
+      expect(karada(yap(genis, { type: 'escape', actorId: 'H' }, () => 0.95).state, 'H')).toBe(true);
+    });
+    it('bitişik dost çeker; bitişik değilse çekemez; saplanmamış çekilmez', () => {
+      const s = kisi(saplanan(), 'A', { pos: o(6), fly: 30, altitudeFt: 5 });
+      expect(hata(kisi(s, 'A', { pos: o(4), altitudeFt: 0 }), { type: 'pull', actorId: 'A', targetId: 'H' })).toMatch(/bitişik/);
+      const r = yap(s, { type: 'pull', actorId: 'A', targetId: 'H' }, () => 0.95);
+      expect(karada(r.state, 'H')).toBe(true);
+      expect(C(r.state, 'H').mapStatus.sink).toBe(0);
+      expect(hata(sahne('ember-oryx'), { type: 'pull', actorId: 'A', targetId: 'H' })).toMatch(/saplanmış değil/);
+    });
+    it('3 ft haritada Large lav bineğinin binicisi, bineği bitişikse dostunu çeker', () => {
+      const genis = Array.from({ length: 9 }, () => '....~~~~~~~~~~....');
+      const kur = (h: Offset) => {
+        const a = kisi({ ...sahne('ember-axolotl', { tiles: genis, h, a: h }), hexFeet: 3, multiHex: true } as BattleState, 'A', { riding: 'H' });
+        return kisi(kisi(a, 'H', { rider: 'A' }), 'B', { side: 'party', size: 'L', pos: o(8, 1), immunities: ['fire'], mapStatus: { ...C(a, 'B').mapStatus, sink: 1 } });
+      };
+      expect(C(yap(kur(o(8, 4)), { type: 'pull', actorId: 'A', targetId: 'B' }, () => 0.95).state, 'B').mapStatus.sink).toBe(0);
+      expect(hata(kur(o(8, 6)), { type: 'pull', actorId: 'A', targetId: 'B' })).toMatch(/bitişik/);
+    });
+    it('kıyılı altıgene çekilen ya da itilen çıkar; ışınlanıp çıkanın sayacı sıfırlanır; saplanan bineğe binilmez', () => {
+      const s = saplanan();
+      const p = pushOutcome(kisi(s, 'H', { pos: o(6) }), { ...C(s, 'H'), pos: o(6) }, o(6), o(5));
+      if (!p.ok) throw new Error(p.reason);
+      const it = applyEvents(kisi(s, 'H', { pos: o(6) }), forcedMoveEvents(kisi(s, 'H', { pos: o(6) }), 'H', p, 'A', lo));
+      expect([karada(it, 'H'), C(it, 'H').mapStatus.sink]).toEqual([true, 0]);
+      const isin = son(s, kisi(s, 'H', { pos: o(3, 1) }));
+      expect(C(isin.s, 'H').mapStatus.sink).toBe(0);
+      expect(hata(kisi(s, 'A', { pos: o(6), fly: 30 }), { type: 'mount', actorId: 'A', mountId: 'H' })).toMatch(/saplanmış/);
+    });
+    it('yapay zekâ saplanınca çıkmayı dener', () => {
+      expect(chooseCommand(sirada(saplanan({ taraf: 'enemies' }), 'H'))).toEqual({ type: 'escape', actorId: 'H' });
+    });
   });
   it('lav üstünde inilmez: yalnız bitişik karaya', () => {
     const uzak = yap(bin(sahne('ember-axolotl')), { type: 'move', actorId: 'A', to: o(7) }).state;
@@ -229,6 +351,17 @@ describe('yapay zekâ', () => {
     for (let t = 0; t < 4 && C(s, 'A').hp === 200; t++) { s = oyna(s, 'H'); s = { ...s, turnIndex: 0, round: s.round + 1, combatants: { ...s.combatants, H: { ...C(s, 'H'), movementUsed: 0, economy: C(sahne(id), 'H').economy } } }; }
     expect(C(s, 'A').hp).toBeLessThan(200);
     expect(C(s, 'H').life).not.toBe('dead');
+  });
+  it('kıyısız lava itme öldürücüdür: lav bineğindeki düşmanı açık lava iter; kıyıya yanmadan çıkanı itmez', () => {
+    const kur = (bagisik: boolean) => {
+      const a = sahne('ember-axolotl', { taraf: 'enemies', h: o(6), a: o(14, 0), b: o(13, 0), sira: ['H', 'A', 'B'] });
+      const m = { ...C(sahne('ember-axolotl'), 'H'), id: 'M', side: 'party', pos: o(7), rider: 'A' } as Combatant;
+      return kisi({ ...a, combatants: { ...a.combatants, M: m } }, 'A', { pos: o(7), riding: 'M', immunities: bagisik ? ['fire'] : [], saves: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 } });
+    };
+    expect(chooseCommand(kur(false))).toMatchObject({ type: 'shove', actorId: 'H', targetId: 'A', effect: 'push' });
+    // Kıyılı lava itilince yanmadan çıkan (ateşe bağışık) itme fırsatı değil.
+    const k = sahne('stone-giant', { taraf: 'enemies', h: o(3), a: o(4), sira: ['H', 'A', 'B'], as: { immunities: ['fire'], saves: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 } } });
+    expect(chooseCommand(k).type).not.toBe('shove');
   });
   it('dayanan ve sıradan yaratık lava girmez', () => {
     for (const id of [...DAYANAN, 'polar-kangal']) {

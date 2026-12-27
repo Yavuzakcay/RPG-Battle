@@ -1,10 +1,9 @@
 /**
- * Görev BIYOM-BINEK (kural sürümü 224+): lav canlılarının yaprak sorguları (veri `data/biyom.json` `lav`). Lav bugün uçmayan herkese
- * ölümcüldür; üç işaret dışında aynen kalır:
+ * Görev BIYOM-BINEK (kural sürümü 224+): lav canlılarının yaprak sorguları (veri `data/biyom.json` `lav`). Üç işaret:
  * - `yuzer`: lava girer, lav hızıyla gider, içinde durur (`yalniz`: kendi isteğiyle lavdan çıkamaz).
  * - `yurur`: lavın üstünde yürür ve durur.
- * - `dayanir`: kendi isteğiyle giremez; itilir ya da düşerse hasarsız en yakın boş kıyıya çıkar.
- * Lava düşenin ne olacağını tek işlev söyler (`lavSonucu`); olayları `lav.ts` üretir. Reducer ve hareket modülleri buradan okur.
+ * - `dayanir`: kendi isteğiyle giremez; lava gelirse ateşe bağışık herkes gibidir.
+ * Lava gelenin ne olacağını tek işlev söyler (`lav.ts` `lavSonucu`). Reducer ve hareket modülleri işaretleri buradan okur.
  */
 import biyom from '../../data/biyom.json';
 import { sameHex, type Offset } from '../rules/hex';
@@ -17,6 +16,8 @@ import type { BattleState, Combatant } from './types';
 export interface LavKaydi { tur: 'yuzer' | 'yurur' | 'dayanir'; hizFt?: number; yalniz?: boolean }
 const LAV = biyom.lav as Record<string, LavKaydi>;
 export const LAVDAN_CIKIS = biyom.lavdanCikis;
+/** Kıyısız lavda ateşe bağışığın saplanması (sayılar derin bataktakiyle aynı; test denetler). */
+export const LAV_SAPLANMA = biyom.lavSaplanma;
 
 type Kimlikli = Partial<Pick<Combatant, 'monsterId' | 'tabanId' | 'shape'>>;
 type Surumlu = { kuralSurumu?: number };
@@ -49,45 +50,15 @@ export function lavda(state: BattleState, c: Combatant): boolean {
 }
 
 /** Üstünde oturduğu binek (ayrılmış binici değil). */
-const oturduguBinek = (state: BattleState, c: Combatant): Combatant | undefined =>
+export const oturduguBinek = (state: BattleState, c: Combatant): Combatant | undefined =>
   (c.riding && riderOnMount(state, c) ? state.combatants[c.riding] : undefined);
 
 /** Lav kenarı ısısı işlemez mi: lav canlısı ya da lavda yüzen/yürüyen bineğin binicisi. */
 export const lavIsisizi = (state: BattleState, c: Combatant): boolean => biyom224On(state) && (!!lavKaydi(state, c) || lavaGirer(state, oturduguBinek(state, c)));
 
-/** Lava gelenin sonucu: zarar görmez, hasarsız kıyıya çıkar, yanıp kıyıya çıkar ya da ölür. */
-export type LavSonucu = 'guvende' | 'kiyi' | 'yanar' | 'olur';
-
-/**
- * Tek denetim: itme, düşme, atlama, ışınlanma, düdükle gelme, lav yükselmesi ve biçim değişimi hepsi bunu sorar. `once`: komuttan
- * önceki durum (lav bineğinden düşen ve lav canlısı biçimi biten oradan bilinir).
- */
-export function lavSonucu(state: BattleState, c: Combatant, once?: BattleState): LavSonucu {
-  if (!groundBound(c)) return 'guvende';
-  if (!biyom224On(state)) return 'olur';
-  const kendi = lavKaydi(state, c);
-  if (kendi) return kendi.tur === 'dayanir' ? 'kiyi' : 'guvende';
-  const binek = oturduguBinek(state, c);
-  const b = lavKaydi(state, binek);
-  // Dayanan binek batınca binicisi lava değer (⚠ yorum); yüzen/yürüyen bineğin binicisi yalnız üstündeyken korunur.
-  if (b) return b.tur === 'dayanir' ? 'yanar' : 'guvende';
-  for (const s of [state, once]) {
-    const o = s?.combatants[c.id];
-    if (!s || !o) continue;
-    if (lavKaydi(s, o)) return 'yanar';
-    const m = o.riding ? s.combatants[o.riding] : undefined;
-    // Lavdaki lav bineğinden düşen/itilen: binek şimdi ya da komuttan önce lavdaydı (kıyıdaki binekten itilen herkes gibidir).
-    if (m && lavKaydi(s, m) && riderOnMount(s, o) && [state, s].some((x) => { const y = x.combatants[m.id]; return !!y && lavda(x, y); })) return 'yanar';
-  }
-  return 'olur';
-}
-
-/** İtilince/yer değiştirince lava gelse ne olur: oturan binici bineğinden ayrılmış sayılır. */
-export function lavAyrilinca(state: BattleState, c: Combatant): LavSonucu {
-  if (!oturduguBinek(state, c)) return lavSonucu(state, c);
-  const yaya = { ...c, riding: undefined } as Combatant;
-  return lavSonucu({ ...state, combatants: { ...state.combatants, [c.id]: yaya } }, yaya, state);
-}
+/** Lava saplanmış mı (224+; ateşe bağışık, kıyısız lav): yürüyemez, çık ya da çekilmeli; sayaç `mapStatus.sink` (bataktaki alan). */
+export const stuckInLava = (state: BattleState, c: Combatant): boolean =>
+  biyom224On(state) && c.mapStatus.sink > 0 && lavda(state, c) && !lavaGirer(state, c);
 
 /** Reducer: lavdaki lav canlısının hızı (ft; `Combatant.lavHizi`), değilse yok. */
 export function lavHiziOf(state: BattleState, c: Combatant): number | undefined {

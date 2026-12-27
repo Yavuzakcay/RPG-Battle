@@ -52,7 +52,8 @@ import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } fr
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
 import { batmaz, karYurur } from './biyom';
 import { lavaGeldi } from './lav';
-import { lavaBagli, lavaGirer, lavKaro, lavSonucu, lavVar } from './lavCore';
+import { biyom224On } from './biyom224Surum';
+import { lavaBagli, lavaGirer, lavKaro, lavVar, stuckInLava } from './lavCore';
 import { riderStackFt, seatedRider } from './riderCore';
 import { esnekKapat } from './boyutSurum';
 import { binekMb3On, binekMb4On } from './binekSurum';
@@ -293,6 +294,7 @@ export function checkMover(state: BattleState, actor: Combatant, to: Offset): Of
   }
   if (!isInside(to, sizeOf(state))) return fail('Harita dışına çıkılamaz.');
   if (stuckInBog(state, actor)) return fail('Batağa saplandı: çıkmak için Athletics (Çık) ya da bir müttefik çekmeli.');
+  if (stuckInLava(state, actor)) return fail('Lava saplandı: çıkmak için Athletics (Çık) ya da bir müttefik çekmeli.');
   // Kuyruk K66a (sürüm 50): yarıktaki (eksi irtifa) uçmayan yaratık önce tırmanır (`vertical_move`).
   if ((actor.altitudeFt ?? 0) < 0 && !isAirborne(actor) && ruleVersion(state) >= 50
     // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) ve derin sudaki batık yürür (kendi kurallarıyla).
@@ -1145,9 +1147,10 @@ function executeIslandJump(state: BattleState, actor: Combatant, from: Offset, t
   if (roll.outcome === 'fell') {
     // Uzun atlamada yolun ortasında düşer.
     const at = risk.over[Math.floor((risk.over.length - 1) / 2)] as Offset;
-    // Görev BIYOM-BINEK (224+): lava dayanan, düştüğü yere en yakın kıyıya çıkar (atlama hareketin yerine geçti).
-    if (risk.fall === 'deadly' && lavSonucu(state, actor) !== 'olur') {
-      return finish(state, [...events, { ...jumped, to: at } as BattleEvent, ...lavaGeldi(applyEvents(state, [...events, { ...jumped, to: at } as BattleEvent]), actor.id, at, rng, state)]);
+    // Görev BIYOM-BINEK (224+): düştüğü lav altıgeninde tek denetim (atlama hareketin yerine geçti).
+    if (risk.fall === 'deadly' && biyom224On(state)) {
+      const dustu = [...events, { ...jumped, to: at } as BattleEvent];
+      return finish(state, [...dustu, ...lavaGeldi(applyEvents(state, dustu), actor.id, at, rng)]);
     }
     events.push(risk.fall === 'deadly'
       ? { type: 'fell_into_lava', actorId: actor.id, at }

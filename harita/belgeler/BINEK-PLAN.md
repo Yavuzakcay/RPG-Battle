@@ -831,5 +831,5 @@ Binek hattı (MB1–MB8) kapandı; kalan yalnız MB6b arayüzü ve YZ önerisi.
 
 - Eğitimli liste 224+ on dört binekle genişledi (`egitimli224`).
 - Eyer: canavar kaydında `eyerli`; binici varken `src/ui/binekGorsel.ts` eyerli çizimi verir, çift ortak kutuyla çizilir.
-- Lav binekleri: `data/biyom.json` `lav`, tek denetim `src/battle/lavCore.ts` `lavSonucu`; binici sırtındayken korunur, düşünce 10d10 ateş alıp kıyıya çıkar.
+- Lav binekleri: `data/biyom.json` `lav`, tek denetim `src/battle/lav.ts` `lavSonucu`; binici sırtındayken korunur, düşünce lav kuralı herkes gibi işler (kıyılı lav 10d10 ve kıyı, kıyısız lav ölüm; DECISIONS.md BIYOM-BINEK).
 - Kalan: kurulumda eğitimli anahtarı, Serüven'de deniz yolculuğu.

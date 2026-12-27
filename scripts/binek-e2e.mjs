@@ -3,7 +3,7 @@
  * suda, uçanlar havada; binicinin kalçası bineğin görselinin içinde; 2) Mercan Ejderi'nin üç evresi yan yana; 3) binicinin turunda bineğin
  * suda yürüyüşü ve "Mount" bölümündeki Water Jet ile alan nişanı; 4) düdük penceresinde aile ve "Binek" süzgeci.
  * 5) Görev BIYOM-BINEK: kara binekleri binicisiz eyersiz, binicili eyerli; 6) Lav Ejderi ve Kor Aksolotl binicisiyle lavda, binicinin turunda
- * lavda ilerler, kimse yanmaz.
+ * lavda ilerler, kimse yanmaz; kıyısız lava saplanan dost için Çek, kendisi için Çık düğmesi görünür.
  * Çalıştırma: `node scripts/binek-e2e.mjs [--ekran <klasör>] [--bolum biyom]` (tarayıcı `PW_CHROMIUM`, yoksa Playwright'ınki).
  */
 import { chromium } from 'playwright';
@@ -53,12 +53,13 @@ const kur = (p, liste, dusman, dudukler = [], harita = ['ada', 'gunes']) => p.ev
   const binenYer = liste.filter((x) => x.binici !== false);
   olay([...liste.map((x, n) => ({ type: 'teleported', actorId: `b${n}`, to: { col: x.yer[0], row: x.yer[1] } })), ...pc.map((c, n) => ({ type: 'teleported', actorId: c.id, to: { col: binenYer[n].yer[0], row: binenYer[n].yer[1] } })),
     { type: 'teleported', actorId: ogre.id, to: { col: dusman[0], row: dusman[1] } }]);
-  s = oturum.dispatch(s, { type: 'start_battle' }, rng, oturum.GM_CONTEXT);
-  if (s.error) throw new Error(s.error);
-  liste.forEach((x, n) => { if (x.ft) olay([{ type: 'altitude_changed', targetId: `b${n}`, altitudeFt: x.ft, label: 'x' }]); });
+  // Binmiş başlar: bineksiz binici lavda savaş başında lav denetimine takılır.
   let k = 0;
   const cift = [];
   liste.forEach((x, n) => { if (x.binici === false) return; const b = pc[k++]; cift.push([b.id, `b${n}`]); olay([{ type: 'mounted', actorId: b.id, mountId: `b${n}`, cost: 0, control: 'kontrollu' }]); });
+  s = oturum.dispatch(s, { type: 'start_battle' }, rng, oturum.GM_CONTEXT);
+  if (s.error) throw new Error(s.error);
+  liste.forEach((x, n) => { if (x.ft) olay([{ type: 'altitude_changed', targetId: `b${n}`, altitudeFt: x.ft, label: 'x' }]); });
   if (pc[0]) for (let n = 0; n < 40 && s.state.order[s.state.turnIndex] !== pc[0].id; n++) olay([{ type: 'turn_ended', actorId: s.state.order[s.state.turnIndex], nextActorId: s.state.order[(s.state.turnIndex + 1) % s.state.order.length], round: 1 }]);
   if (!kayit.saveBattle(s)) throw new Error('kayıt yazılamadı');
   return { cift, ogre: ogre.id };
@@ -106,6 +107,31 @@ async function biyom(p) {
   bekle(sonra[m].pos.row === 2 && sonra[b].pos.row === 2, `lavda ilerlemedi ${JSON.stringify([sonra[m], sonra[b]])}`);
   bekle([b, m].every((x) => sonra[x].hp === once[x].hp), 'lavda hasar aldı');
   adim('Lav Ejderi binicisiyle lavda ilerledi, hasar yok');
+  // Lav kuralı: kıyısız lavda saplanan dost (ateşe bağışık) çekilir, kendi turunda çıkmayı dener; düğmeler lav haritasında da görünür.
+  for (const kim of ['cek', 'cik']) {
+    await kur(p, [{ id: 'ember-axolotl', yer: [17, 3] }, { id: 'ember-oryx', yer: [17, 0], binici: false }], [30, 14], [], LAV);
+    await p.evaluate(async ([kim]) => {
+      const [oturum, kayit, lav, motor] = await Promise.all(['/src/ui/session.ts', '/src/app/battleSave.ts', '/src/battle/lav.ts', '/src/battle/index.ts'].map((m) => import(m)));
+      const r = kayit.loadBattle(); let x = r.session ?? r;
+      const o = x.state.combatants.b1, sonuc = lav.lavSonucu(x.state, o);
+      if (sonuc !== 'saplanir') throw new Error(`oriks saplanmadı: ${sonuc}`);
+      const ek = lav.lavaGeldi(x.state, 'b1', o.pos, () => 0.5);
+      x = { ...x, events: [...x.events, ...ek], state: motor.applyEvents(x.state, ek) };
+      for (let n = 0; kim === 'cik' && x.state.order[x.state.turnIndex] !== 'b1' && n < 6; n++) x = oturum.dispatch(x, { type: 'end_turn', actorId: x.state.order[x.state.turnIndex] }, () => 0.5, oturum.contextFor(x.state, x.state.order[x.state.turnIndex]));
+      if (x.error) throw new Error(x.error);
+      kayit.saveBattle(x);
+    }, [kim]);
+    await ac(p);
+    const dugme = p.locator('button', { hasText: kim === 'cek' ? /^\W*Çek/ : /^\W*Çık/ });
+    // Çık: Hareket menüsü; Çek: Özel ▸ Diğer.
+    await p.locator(`[data-eylem="${kim === 'cek' ? 'special' : 'move'}"]`).first().click(); await p.waitForTimeout(300);
+    const alt = p.getByRole('tab', { name: 'Diğer' }), daha = p.locator('button', { hasText: 'Daha fazla' }).first();
+    if (kim === 'cek' && await alt.count()) await alt.click(); else if (!(await dugme.count()) && await daha.count()) await daha.click();
+    await p.waitForTimeout(300);
+    await resim(p, `lav-${kim}`);
+    bekle(await dugme.count(), `${kim} düğmesi yok`);
+    adim(`lav haritasında "${kim === 'cek' ? 'Çek' : 'Çık'}" düğmesi görünüyor`);
+  }
 }
 
 try {
