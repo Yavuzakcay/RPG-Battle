@@ -1762,7 +1762,7 @@ export type FeatureEffect =
   | { kind: 'celestialAwakening'; option: string }
   /** Kuyruk K48 (ev kuralı): Karadul Büyüleyici Bakış ve Örümcek Biçimi (`src/battle/karadul.ts`). */
   | { kind: 'karadulGaze' }
-  | { kind: 'karadulSpider' }
+  | { kind: 'karadulSpider'; /** Görev KARADUL-BICIM (218+): Karadul Ana düğmesi. */ ana?: true }
   /** Kuyruk K50 (ev kuralı): imza alt sınıf eylemleri (`src/battle/imza.ts`, `data/imza.json` `eylemler`). */
   | { kind: 'imza' }
   /** Görev P0: ek paket ilkel düğmesi (`src/battle/paket/`; veri savaşçının `paket` alanında). */

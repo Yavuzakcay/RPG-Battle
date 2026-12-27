@@ -123,7 +123,9 @@ import { exploreReady, exploreView } from './battle/commands';
 import { shoveDc, shoveHex, shovePush, shoveSave } from './battle/forced';
 import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
-import { bosses, legendaryLeft } from './battle/boss';
+import { bosses, legendaryLeft, legendaryOf, legendaryUses } from './battle/boss';
+import { karadulAna } from './battle/karadulBicim';
+import { karadulSigmaz } from './battle/karadul';
 import { cagriSayaclari } from './battle/cagirma';
 import { consumablesOf } from './battle/items';
 import {
@@ -440,6 +442,8 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.yoldas && <p>{t().duduk.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
+      {/* Görev KARADUL-BICIM: Karadul'un biçimi, kalan biçim canı; Karadul Ana'da kalan efsanevi eylem ve Legendary Resistance. */}
+      {c.shape?.spider && c.shape.monster && <p className="mount-line">{t().setupUi.spiderFormLine(motorText(c.shape.name), c.tempHp ?? 0, ((spec) => spec && { ef: legendaryLeft(c, spec), toplam: legendaryUses(c, spec), lr: c.resources.legendaryResistance ?? 0 })(karadulAna(c) ? legendaryOf(props.state, c) : null))}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
       {(() => { const mb = mountBadge(props.state, c); if (!mb) return null; const M = t().battle.mb6b;
         const other = c.riding ? props.state.combatants[c.riding] : c.rider ? props.state.combatants[c.rider] : undefined;
@@ -2428,7 +2432,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
-        ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f)) ? { goster: true } : {}),
+        ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f) || karadulSigmaz(state, actor, f)) ? { goster: true } : {}),
         // CANAVAR-ESYA PR 2: harcanmış yuva yokken yuva geri veren eşyanın düğmesi soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && !(f.resource && resourceLeft(actor, f.resource) <= 0) && yuvaIadeEngeli(state, actor, f) ? { goster: true } : {}),
         // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın düğmeleri soluk durur, nedeni yazar.
@@ -4173,7 +4177,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           </>, ptBody)}
 
           {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet; düdükle çağrılan yoldaş boss değildir. */}
-          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep && !c.yoldas?.duduk).map(({ c, spec }) => (
+          {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep && !c.yoldas?.duduk && !karadulAna(c)).map(({ c, spec }) => (
             <div key={`boss-${c.id}`} className="goals-strip boss-card" aria-label={B.boss.title}>
               <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec), spec.uses, spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
               {c.resources.legendaryResistance !== undefined && <span className="goal">🛡 {B.boss.resistance(c.resources.legendaryResistance)}</span>}

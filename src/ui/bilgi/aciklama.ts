@@ -81,7 +81,7 @@ const OZELLIK: Array<[RegExp, string]> = [
   [/^font-/, 'sorcerer:font-of-magic'], [/^shape-/, 'druid:wild-shape'], [/^resurge-/, 'druid:wild-resurgence'], [/^magician-/, 'druid:archdruid'], [/^divine-intervention$/, 'cleric:divine-intervention'],
 ];
 /** Karadul Çemberi ev kuralı düğmeleri: alt sınıf kartındaki özellik. */
-const KARADUL: Record<string, string> = { 'ev:karadul/gaze': 'karadul-cemberi/bewitching-gaze', 'ev:karadul/spider': 'karadul-cemberi/spider-shape' };
+const KARADUL: Record<string, string> = { 'ev:karadul/gaze': 'karadul-cemberi/bewitching-gaze', 'ev:karadul/spider': 'karadul-cemberi/spider-shape', 'ev:karadul/matriarch': 'karadul-cemberi/widow-matriarch' };
 const TUR: Record<string, string> = {
   'srd19:stonecunning': 'dwarf/stonecunning', 'srd19:adrenaline-rush': 'orc/adrenaline-rush', 'srd19:draconic-flight': 'dragonborn/draconic-flight', 'srd19:large-form': 'goliath/large-form',
 };

@@ -13,7 +13,8 @@ import { registerAfterAttack, registerHedefEkZar } from '../reactionHooks';
 import { registerDamageReduceHook } from '../damageReduceHook';
 import { registerCommandEnd } from '../turnHooks';
 import { canavarKimligi } from '../shapeMonsterCore';
-import { legendaryOf } from '../boss';
+import { bossEfsanevi } from '../boss';
+import { karadulAna } from '../karadulBicim';
 import { hitEffect } from '../maprules';
 import { damageProfile as profileOf } from '../common';
 import { katalogMonsters, monsters } from '../../data';
@@ -55,7 +56,7 @@ export function elementSecEvents(state: BattleState, a: Combatant, turler: strin
 /** `kontrolEt` 199 sınırları: CR (kâğıt düşmanda seviye), efsanevi yaratık/boss. Sorun metni ya da null. */
 export function kontrolSiniri(state: BattleState, a: Combatant, t: Combatant, p: Ilkel): string | null {
   if (!kucukMotor2On(state)) return null;
-  if (p.bossHaric === true && (t.bossProfil || (t.resources.legendaryResistance !== undefined) || legendaryOf(state, t))) return 'Efsanevi yaratık ve boss yönetilemez.';
+  if (p.bossHaric === true && (t.bossProfil || (t.resources.legendaryResistance !== undefined && !karadulAna(t)) || bossEfsanevi(state, t))) return 'Efsanevi yaratık ve boss yönetilemez.';
   if (p.crAltinda !== undefined) {
     const mid = canavarKimligi(t);
     const m = mid === undefined ? undefined : monsters.find((x) => x.id === mid) ?? katalogMonsters.find((x) => x.id === mid);

@@ -23,6 +23,7 @@ import { BOON_TURN_REFILL } from './boons';
 import { syncRiders } from './mounted';
 import { boyutEsitle, esnekEsitle } from './boyut';
 import { asilBoyut, esnekKapat, golgele } from './boyutSurum';
+import { karadulAna } from './karadulBicim';
 import { syncSwallowed } from './swallow92';
 import { binekOn } from './binekSurum';
 import { binekMb2On } from './binekMb2Surum';
@@ -1282,7 +1283,9 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const bare = c.shape?.monster && monPrev ? withoutMonsterPart(c, c.shape.monster, monPrev) : c;
       if (!event.stats) {
         // Kuyruk K48: Örümcek Biçimi bitince biçim canı (geçici HP) da gider. Görev WS91 (s.153): Polymorph bitince kalan geçici HP gider.
-        const { shape: _s, ...rest0 } = bare;
+        const { shape: _s, ...rest1 } = bare;
+        // Görev KARADUL-BICIM: Karadul Ana bitince kalan efsanevi hak düşer.
+        const rest0 = karadulAna(c) ? { ...rest1, legendaryLeft: undefined, legendaryUsed: undefined } : rest1;
         const rest = c.shape?.spider || (c.shape?.polymorph && c.shape.monster) ? { ...rest0, tempHp: 0 } : rest0;
         const { mon: _m, ...back } = base as typeof base & { mon?: unknown };
         return withCombatant({ ...state, combatants: { ...state.combatants, [c.id]: rest as Combatant } }, c.id, { ...back, ...(c.boyutAsil !== undefined ? { boyutAsil: back.size } : {}) });

@@ -7,6 +7,8 @@ Sayfa ızgarayla hücreye bölünür; hücredeki kopuk parçalar da figürle kal
 renk karışımından çözülür: piksel = a·figür + (1 − a)·zemin. Kesin figür pikselleri (macenta fazlası yok) aynen kalır; karışık
 pikselde figür rengi en yakın kesin pikselden ya da veride verilen parıltı/duman renginden alınır, saydamlık ona göre hesaplanır.
 Böylece kenarda pembe kalmaz, ince şimşek ve duman da silinmez. Sayfada `zemin: "#00FF00"` yeşil zemindir (resim ters çevrilip aynı çözümle işlenir).
+`--veri`: aynı biçimde başka liste (KARADUL-BICIM: data/karadul-sayfalar.json; `klasor` assets-ham altındaki kaynak, `cikti` public altındaki
+hedef). Sayfada `cevir: true` sola bakan çizimi sağa çevirir.
 `--kontrol`: diskteki jetonların koyu/açık zeminde kontrol görseli. `--kimlik`: yalnız bu jetonlar.
 """
 import argparse
@@ -168,6 +170,8 @@ def sayfa_kes(s, veri, kaynak, kuru, yalniz=None):
             hale(f, a, K['hale'][kimlik])
         if kimlik in K['mor']:
             mor_al(f, a, K['mor'][kimlik])
+        if kimlik in K.get('notr', {}):
+            notr_al(f, a, K['notr'][kimlik])
         for b in K['sil'].get(kimlik, []):
             parca_sil(a, maske(h, w, b), kimlik)
         if kimlik in K['madalyon']:
@@ -179,6 +183,8 @@ def sayfa_kes(s, veri, kaynak, kuru, yalniz=None):
         if kenar > .2:
             print(f'  UYARI {kimlik}: figür hücre kenarına değiyor')
         # sönen ışımanın ucu kırpılmasın
+        if s.get('cevir'):
+            f, a = f[:, ::-1], a[:, ::-1]
         out = kucult(f, a, K['boy'], K['pay'], .02 if 'renk' in K['hale'].get(kimlik, {}) else .1)
         yaz(out, kimlik, kuru)
         b = Image.fromarray((np.asarray(out)[..., 3] > 25).astype(np.uint8)).getbbox()
@@ -229,6 +235,14 @@ def mor_al(f, a, ayar):
     f[:] = f * (1 - w[..., None]) + yeni * w[..., None]
     if ayar.get('dolgu'):
         a[:] = np.where(w > .5, np.clip(a * 2.2, 0, 1), a)
+
+
+def notr_al(f, a, ayar):
+    """Soluk arka bacağın moru nötr griye: `esik` üstündeki macenta fazlası kırmızı ve maviden eşit düşer, parlaklık korunur (kırmızı bant kırmızı kalır)."""
+    L = f @ np.array([.299, .587, .114])
+    s = np.maximum(fazla(f) - ayar['esik'], 0) * (a > 0)
+    y = f - s[..., None] * np.array([1, 0, 1], np.float32)
+    f[:] = np.clip(y * (L / np.maximum(y @ np.array([.299, .587, .114]), 1))[..., None], 0, 255)
 
 
 def parca_sil(a, m, kimlik):
@@ -293,15 +307,20 @@ def kontrol(veri, yol, sec=None, hucre=256, n=6):
 
 
 def main():
+    global CIKTI
     ap = argparse.ArgumentParser()
-    ap.add_argument('--kaynak', default=os.path.join(KOK, 'assets-ham', 'canavar'))
+    ap.add_argument('--veri', default=os.path.join(KOK, 'data', 'canavar-sayfalar.json'))
+    ap.add_argument('--kaynak')
     ap.add_argument('--sayfa')
     ap.add_argument('--kimlik')
     ap.add_argument('--kuru', action='store_true')
     ap.add_argument('--kontrol')
     o = ap.parse_args()
-    with open(os.path.join(KOK, 'data', 'canavar-sayfalar.json'), encoding='utf-8') as h:
+    with open(o.veri, encoding='utf-8') as h:
         veri = json.load(h)
+    CIKTI = os.path.join(KOK, 'public', veri.get('cikti', 'monsters'))
+    os.makedirs(CIKTI, exist_ok=True)
+    o.kaynak = o.kaynak or os.path.join(KOK, 'assets-ham', veri.get('klasor', 'canavar'))
     sec = o.kimlik.split(',') if o.kimlik else None
     if o.kontrol:
         return kontrol(veri, o.kontrol, sec)

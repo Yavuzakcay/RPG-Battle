@@ -12,6 +12,7 @@ import { bonusHideBlocked } from './yeniImzaCore';
 import { buyucu93On } from './buyucu93Surum';
 import { anyListResource } from './anyList';
 import { ws92On } from './ws92Surum';
+import { karadulAna, KARADUL_ANA } from './karadulBicim';
 import ws92Data from '../../data/ws92.json';
 import { heldFollow, mechanicsAt } from './spellVersion';
 import { breathOf } from './breath';
@@ -492,7 +493,7 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
 /** Görev WS92 (92+): biçimin Multiattack bileşimi (`data/ws92.json` `bilesim`): saldırı adı ve sınır aşılırsa sorun metni. */
 function beastComposition(state: BattleState, actor: Combatant, attack: string | undefined): { name: string; problem: string | null } | null {
   if (!attack || !actor.shape || !ws92On(state)) return null;
-  const rec = (ws92Data.bilesim as Record<string, { en: Record<string, number>; yerine?: string[] }>)[actor.shape.form];
+  const rec = karadulAna(actor) ? { en: KARADUL_ANA.ana.adet } : (ws92Data.bilesim as Record<string, { en: Record<string, number>; yerine?: string[] }>)[actor.shape.form];
   if (!rec) return null;
   const max = rec.en[attack];
   const used = actor.economy.beastUsed?.[attack] ?? 0;

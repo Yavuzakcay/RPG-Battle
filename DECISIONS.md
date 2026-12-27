@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KARADUL-BICIM: Karadul Çemberi'nin dört örümcek biçimi kendi çizimleriyle, dördüncüsü efsanevi güçte (2026-12-27; kural sürümü 218, kayıt ve oda sürümü aynı)
+
+- **Dört biçim** (`data/karadul.json` `bicimler`): Genç Karadul (3; M, 11 can, AC 13, 40 ft), Dikenli Karadul (6; L, 26, AC 14, 30 ft), Hayalet Karadul (10; L, 45, AC 14, 30 ft), Karadul Ana (14; H, 110 / 17'de 150 / 20'de 200 can, AC 18, 40 ft). İlk üçünün ısırığı eskisi gibi. Biçimler yalnız Karadul'un: canavar listesinde, düdükte, Wild Shape ve Polymorph'ta yok; SRD örümceklerinin kaydı ve jetonu değişmedi.
+- **Çizim:** dördüncünün kaynağı `karadul-4b.jpg` (kullanıcı kararı; `karadul-4.jpg` kullanılmaz), arka bacakların moru griye çekildi. Ham çizimler depoda yok; kesim `scripts/canavar-kesim.py --veri data/karadul-sayfalar.json` → `public/karadul/`. Jeton biçimin boyunda çizilir. Gövde sığmıyorsa biçime girilmez, nedeni düğmede yazar.
+- **Hepsinde** Spider Climb (duvar ve tavan) ve 60 ft Darkvision; Hayalet Karadul'da Phase Spider'ın Ethereal Jaunt'ı.
+- **Karadul Ana:** ayrı düğme, bonus eylem, uzun dinlenmede bir (`karadulAna`). Hak bitince Örümcek Biçimi Hayalet Karadul'la sürer. Attack eylemi 1 ısırık (2d10) + 2 bacak darbesi (2d8 piercing, 10 ft). Karadul Zehri, Tatlı Tuzak ve Son Öpücük yalnız ısırıkta. Legendary Resistance 2, biçimden çıkınca kalanı düşer. Turda 3 efsanevi eylem kendiliğinden: Bacak Darbesi, Sıçrayış (hızın yarısı + darbe), Ağ Sağanağı (turda bir; 15 ft, yalnız düşmanlar, DEX, 3d8 poison ve Restrained).
+- **Ağ Sağanağı'nda kurtulan hiç hasar almaz:** kullanıcının metninde yarım hasar yazmıyor.
+- **Boss değildir:** boss çubuğu, boss müziği, yönetilememe gibi kurallar ona işlemez (`bossEfsanevi`, `efsaneviYaratik`).
+- **Yapay zekâ** Ana'yı düşmanların toplam canı partinin toplam en yüksek canının dörtte üçüne ulaşıyorsa ya da karşıda efsanevi eylemli bir yaratık varsa, bir düşman 60 ft içindeyken açar (`yz`), biçim canı bitene dek bırakmaz; erişimde düşman varken ısırık ve bacakla vurur. Öteki üç biçimi eskisi gibi slotu varken bırakıp büyüye döner.
+- **Çoklu sınıfta** Karadul'un kendi sınıf seviyesi geçer.
+- **217 ve altı** savaş, kayıt ve replay eski üç biçimle aynen (altın imzalar görev öncesi ağaçtan). Ölçüm DENGE.md'de; ayar yapılmadı.
+
 ## TAS-VE-DORT-YER: 30 taş, dört taş yeri, her alt sınıfa ana + yan + kalkan (2026-12-27; kural sürümü 217, kayıt ve oda sürümü aynı)
 
 - **Taşlar 30** (10 tür × 3 seviye). İlkel Element Taşları kalktı; 7. evre yuvası boss taşını alır. Silahta Sv.3 taş her isabette +2d8, kalkanda ve zırhta türüne bağışıklık. Savaş Sanatı yalnız Hex'in Paladin Zırhı ve Koruyucu Ejderha Mührü'nde. Silah ve kalkandaki taş savaş dışında sökülür, Hex'in zırhındaki kalıcıdır.

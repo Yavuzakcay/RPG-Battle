@@ -26,6 +26,7 @@ import { currentVariant, defeatedBosses, itemVariants } from '../app/itemVariant
 import { LazySigilIcon, SIGIL_HOST } from '../ui/sigilLazy';
 import { GovdeIkonlari } from '../ui/GovdeIkonlari';
 import { YadigarKarti } from '../ui/YadigarKarti';
+import { KaradulBicimleri } from '../ui/KaradulBicimleri';
 import { softStyle } from '../ui/yumusakJeton';
 import './dungeondex.css';
 
@@ -400,6 +401,8 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
       {e.cat === 'altsinif' && e.f.cls && <YadigarKarti classId={e.f.cls} subclassId={e.id} />}
       {/* Görev ALTSINIF-GOVDE-IKON: alt sınıfın L6/L7 gövde ikonları (kaydı yoksa çizilmez). */}
       {e.cat === 'altsinif' && e.f.cls && <GovdeIkonlari classId={e.f.cls} subclassId={e.id} />}
+      {/* Görev KARADUL-BICIM: Karadul Çemberi'nin dört biçimi (resim, seviye, değerler). */}
+      {e.cat === 'altsinif' && <KaradulBicimleri subclassId={e.id} />}
       {pro && <ProspektusSections sections={pro} />}
       {e.sections.map((s) => (
         <section key={s.title} className="dex-sec">

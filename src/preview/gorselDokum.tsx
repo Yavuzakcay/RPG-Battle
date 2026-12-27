@@ -463,12 +463,11 @@ function formsPage(): PageDef {
     const ok = Object.entries(ws).filter(([, [, cr, fly]]) => crValue(m.cr) <= crValue(cr) && (fly || !m.fly)).map(([l]) => Number(l));
     return ok.length ? Math.min(...ok) : null;
   };
-  const spider = Object.entries((karadulData as unknown as { orumcek?: { bicimler?: Record<string, string> } }).orumcek?.bicimler ?? {});
   return listPage({
     id: 'ek-bicim', baslik: 'Biçimler: Wild Shape / Polymorph (bütün Beast canavarları) + Karadul örümcek biçimi',
-    aciklama: 'Biçimde jeton canavarın jetonudur (monsterAvatar); oyuncu tarafında jeton ölçeği ırktan gelir (burada ırksız: 1). Etiket: CR, Wild Shape\'in açıldığı Druid seviyesi (yoksa yalnız Polymorph).',
+    aciklama: 'Biçimde jeton canavarın jetonudur (monsterAvatar; Karadul\'un kendi çizimleri `karadul/`); oyuncu tarafında jeton ölçeği ırktan gelir (burada ırksız: 1). Etiket: CR, Wild Shape\'in açıldığı Druid seviyesi (yoksa yalnız Polymorph).',
     list: () => [
-      ...spider.map(([lv, id]) => { const m = getMonster(id); return { item: itemOf(`ek/bicim/karadul/${id}`, 'ek', m ? monsterAvatar(m) : { src: `monsters/${id}.webp`, bg: '#6b2a2f', label: id.slice(0, 2) }, `Karadul L${lv}: ${id}`), extra: 'örümcek' }; }),
+      ...karadulData.bicimler.map((b) => ({ item: itemOf(`ek/bicim/karadul/${b.id}`, 'ek', { src: b.jeton, bg: '#6b2a2f', label: b.tr.slice(0, 2) }, `Karadul L${b.seviye}: ${b.tr}`), extra: 'örümcek' })),
       ...monsters.filter((m) => creatureTypeAt(m.id) === 'beast').sort((a, b) => crValue(a.cr) - crValue(b.cr) || a.id.localeCompare(b.id))
         .map((m) => { const lv = wsLevel(m); return { item: itemOf(`ek/bicim/${m.id}`, 'ek', monsterAvatar(m), `${m.id} CR ${m.cr}`), extra: lv ? `WS ≥ ${lv}` : 'yalnız Polymorph' }; }),
     ],
