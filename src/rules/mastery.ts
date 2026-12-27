@@ -4,11 +4,11 @@
  * ustalığın oyunda çalışıp çalışmadığı `data/class-features.json` "masteries"ten. Kodda sınıf adıyla koşul yok.
  * Saf fonksiyonlar; veri `loadClassData()` ile yüklenmiş olmalı.
  */
-import { classData, getClass, obtainable, weapons, type MasteryId, type MasteryMechanic, type SrdMastery, type Weapon } from '../data';
+import { classData, getClass, obtainable, weapons, type MasteryId, type MasteryMechanic, type Item, type SrdMastery, type Weapon } from '../data';
 import { classKit, optionTraining, packTraining, paketSilahi } from './classFeatures';
 import type { CharacterSheet } from './stats';
 import { I } from './issueText';
-import { isMultiSheet, mcImpl } from './mcHook';
+import { classesOf, isMultiSheet, mcImpl } from './mcHook';
 
 /** Sınıf bu silahta yetkin mi (Simple hep; Martial sınıfa ya da Finesse/Light özelliğine göre). */
 export function weaponProficient(classId: string, weapon: Weapon, choices?: Record<string, string>, who?: { subclassId?: string; level?: number; silahEgitimiEski?: true }): boolean {
@@ -25,6 +25,14 @@ export function weaponProficient(classId: string, weapon: Weapon, choices?: Reco
  */
 export function sheetWeaponProficient(sheet: Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices' | 'silahEgitimiEski'>, weapon: Weapon): boolean {
   return isMultiSheet(sheet) ? mcImpl().weaponProficient(sheet, weapon) : weaponProficient(sheet.classId, weapon, sheet.featureChoices, sheet);
+}
+
+/**
+ * TAS-VE-DORT-YER (217): eşyanın kendisiyle yetkin mi: silahta yetkin olan ya da eşyanın yetkin saydığı sınıf (`Item.yetkinSinif`, veriden).
+ * Sıradan aynı silahta değişmez; 216 ve altında kurulan savaşçıda yalnız silah yetkinliği.
+ */
+export function esyaYetkin(sheet: Parameters<typeof sheetWeaponProficient>[0] & Pick<CharacterSheet, 'dortYerEski'>, it: Pick<Item, 'yetkinSinif'> | null | undefined, weapon: Weapon): boolean {
+  return (!sheet.dortYerEski && !!it?.yetkinSinif && classesOf(sheet).some((e) => it.yetkinSinif!.includes(e.classId))) || sheetWeaponProficient(sheet, weapon);
 }
 
 /** Silahın SRD ustalığı (silah kimliği `data/weapons.json` = `data/srd/weapons.json`). */

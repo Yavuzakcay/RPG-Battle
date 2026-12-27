@@ -13,7 +13,7 @@ import data from '../../data/kusanma.json';
 import bagData from '../../data/esya-silah-bagi.json';
 import tasima from '../../data/tasima.json';
 import { armor, items, obtainable, weapons, type Item, type Weapon } from '../data';
-import { sheetWeaponProficient } from './mastery';
+import { esyaYetkin } from './mastery';
 import { socketImpl } from './socketHook';
 import { activeItemNames, attunementCount, bareScores, deriveStats, finalScores, maxAttuned, requirementMet, sheetArmorProficient, type CharacterSheet } from './stats';
 import { sinifKilidi, takmaEngeli } from './takmaKosulu';
@@ -363,7 +363,7 @@ export function onerilenTaban(raw: CharacterSheet, it: Item): string | null {
   const elde = (s.weapons ?? []).find((w) => ad.includes(w.name));
   if (elde) return elde.name;
   const list = ad.map((n) => weapons.find((w) => w.name === n) as Weapon);
-  const ok = list.filter((w) => sheetWeaponProficient(s, w) && !(s.shield && w.twoHanded));
+  const ok = list.filter((w) => esyaYetkin(s, it, w) && !(s.shield && w.twoHanded));
   return (ok.length ? ok : list).reduce((a, b) => (silahPuani(s, b) > silahPuani(s, a) ? b : a)).name;
 }
 
@@ -473,7 +473,7 @@ export function kusanmaUygun(raw: CharacterSheet, it: Item): boolean {
   const s = eskidenKusan(raw).sheet, t = kusanmaTuru(it);
   // Koşullu eşyanın (Pakt Kılıcı) koşulu tutuyorsa yetkinliği de verir (Pact of the Blade).
   const kosullu = !!it.uyumKosul && !takmaEngeli(s, it);
-  if (t === 'silah') return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n) as Weapon; return (kosullu || sheetWeaponProficient(s, w)) && !(kusanmaGorunumu(s).shield && w.twoHanded && !w.twoHandedUnlessMounted); });
+  if (t === 'silah') return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n) as Weapon; return (kosullu || esyaYetkin(s, it, w)) && !(kusanmaGorunumu(s).shield && w.twoHanded && !w.twoHandedUnlessMounted); });
   if (t === 'kalkan') return sheetArmorProficient(s, 'shield') && (!!s.shield || (!s.offHand && !ikiElliVar(kusanmaGorunumu(s))));
   if (t === 'kol') return !kusanmaGorunumu(s).shield;
   if (t === 'odak') return true;
@@ -534,7 +534,7 @@ export function kusanmaYetkin(s: CharacterSheet, it: Item): boolean {
   if (t === 'kol' || t === 'odak') return true;
   if (t === 'kalkan') return sheetArmorProficient(s, 'shield');
   if (t === 'zirh') return tabanAdaylari(it).some((n) => egitimli(s, it, n));
-  return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n); return !!w && sheetWeaponProficient(s, w); });
+  return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n); return !!w && esyaYetkin(s, it, w); });
 }
 /** Kuşanınca uyum sınırı aşılır mı (yerinden çıkanın uyumu boşalır). */
 export function uyumDolu(raw: CharacterSheet, ad: string): boolean {

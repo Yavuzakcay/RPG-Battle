@@ -259,7 +259,7 @@
   "Cleric": "Cleric",
   "1d8 kuvvet (büyü yeteneği)": "1d8 Force (spellcasting ability)",
   "Wizard, Bard (Hatip Koleji), Cleric (Mezar Manastırı), Druid (Toprak ve Çürüyüş Çemberi), Paladin (Hızır Yemini), Ranger (Çoban, Cuggul Korucusu), Warlock (Muhterem, Paradoks)": "Wizard, Bard (College of the Orator), Cleric (Monastery of the Grave), Druid (Circle of the Land and Circle of Decay), Paladin (Oath of the Hizir), Ranger (Shepherd, Cuggul Warden), Warlock (The Venerable, Paradox)",
-  "Sorcerer, Warlock (Astrolog)": "Sorcerer, Warlock (Astrologer)",
+  "Sorcerer, Warlock": "Sorcerer, Warlock",
   "Bard": "Bard",
   "Ranger, Barbarian, Fighter": "Ranger, Barbarian, Fighter",
   "Monk, Fighter, Paladin": "Monk, Fighter, Paladin",
@@ -907,7 +907,7 @@
   "Barbarian sınıfı olmayan karakter kullanamaz.": "A character who isn't a Barbarian can't use it.",
   "Cleric sınıfı olmayan karakter kullanamaz.": "A character who isn't a Cleric can't use it.",
   "Wizard, Bard (Hatip Koleji), Cleric (Mezar Manastırı), Druid (Toprak ve Çürüyüş Çemberi), Paladin (Hızır Yemini), Ranger (Çoban, Cuggul Korucusu) ya da Warlock (Muhterem, Paradoks) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Wizard, Bard (College of the Orator), Cleric (Monastery of the Grave), Druid (Circle of the Land and Circle of Decay), Paladin (Oath of the Hizir), Ranger (Shepherd, Cuggul Warden), or Warlock (The Venerable, Paradox) can't use it.",
-  "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Sorcerer or Warlock (Astrologer) can't use it.",
+  "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz.": "A character who isn't a Sorcerer or Warlock can't use it.",
   "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.": "It takes the side weapon place: only one side family weapon (or small wand) can be equipped at a time; it doesn't fill your hand and can be equipped with a Two-Handed weapon as well.",
   "Bard sınıfı olmayan karakter kullanamaz.": "A character who isn't a Bard can't use it.",
   "Atıldıktan sonraki tur kullanılamaz (Extra Attack, Hazırla, fırsat saldırısı dahil); o tur başka silaha geçmek gerekir. Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.": "You can't use it on the turn after you throw it (including for Extra Attack, Ready, and Opportunity Attacks); you need to switch to another weapon that turn. It takes the side weapon place: only one side family weapon (or small wand) can be equipped at a time; it doesn't fill your hand and can be equipped with a Two-Handed weapon as well.",
@@ -916,17 +916,17 @@
   "Rogue sınıfı olmayan karakter kullanamaz.": "A character who isn't a Rogue can't use it.",
   "Druid sınıfı olmayan karakter kullanamaz.": "A character who isn't a Druid can't use it.",
   "Warlock sınıfı olmayan karakter kullanamaz. Warlock Rapier'de yetkin değildir; yetkinlik Pact of the Blade ile bu kılıcı pakt silahı seçmekten gelir.": "A character who isn't a Warlock can't use it. A Warlock isn't proficient with a Rapier; the proficiency comes from choosing this sword as your pact weapon with Pact of the Blade.",
-  "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Fighter, Paladin, Bard, or Cleric can't use it. Bards and Clerics aren't proficient with a Longsword on their own; the proficiency comes from their subclass or a feature they choose.",
+  "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Fighter, Paladin, Bard, or Cleric can't use it. Bards count as proficient with this weapon. Clerics aren't proficient with a Longsword on their own; the proficiency comes from their subclass or a feature they choose.",
   "Fighter ya da Monk sınıfı olmayan karakter kullanamaz.": "A character who isn't a Fighter or Monk can't use it.",
   "Rogue ya da Fighter sınıfı olmayan karakter kullanamaz.": "A character who isn't a Rogue or Fighter can't use it.",
-  "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir.": "A character who isn't a Rogue, Ranger, Bard, or Wizard (Keen Melody Doctrine) can't use it. Bards aren't proficient with a Rapier on their own; the proficiency comes from their subclass or from multiclassing.",
+  "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır.": "A character who isn't a Rogue, Ranger, Bard, or Wizard (Keen Melody Doctrine) can't use it. Bards count as proficient with this weapon.",
   "Ranger ya da Fighter sınıfı olmayan karakter kullanamaz.": "A character who isn't a Ranger or Fighter can't use it.",
   "Fighter, Paladin ya da Ranger sınıfı olmayan karakter kullanamaz.": "A character who isn't a Fighter, Paladin, or Ranger can't use it.",
-  "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.": "A character who isn't a Barbarian or Cleric can't use it. Clerics aren't proficient with a Warhammer on their own; the proficiency comes from their subclass or a feature they choose.",
+  "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır.": "A character who isn't a Barbarian or Cleric can't use it. Clerics count as proficient with this weapon.",
   "Ranger sınıfı olmayan karakter kullanamaz.": "A character who isn't a Ranger can't use it.",
   "Monk ya da Rogue (Taktisyen) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Monk or Rogue (Tactician) can't use it.",
-  "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Wizard (Keen Melody Doctrine) or Paladin (Oath of the Hizir) can't use it.",
-  "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir.": "A character who isn't a Monk or Fighter can't use it. Monks aren't proficient with a Longsword on their own; the proficiency, and its counting as a Monk weapon, come from the Discipline of Sharpness.",
+  "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır.": "A character who isn't a Wizard (Keen Melody Doctrine) or Paladin (Oath of the Hizir) can't use it. Wizards count as proficient with this weapon.",
+  "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir.": "A character who isn't a Monk or Fighter can't use it. Monks count as proficient with this weapon. Its counting as a Monk weapon comes from the Discipline of Sharpness.",
   "Ranger (Dalgıç) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Ranger (Diver) can't use it.",
   "Rogue, Bard ya da Fighter sınıfı olmayan karakter kullanamaz.": "A character who isn't a Rogue, Bard, or Fighter can't use it.",
   "Büyü yapan bir sınıfı olmayan karakter kullanamaz.": "A character without a class that casts spells can't use it.",
@@ -7495,7 +7495,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7512,7 +7512,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7533,7 +7533,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7554,7 +7554,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7575,7 +7575,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7596,7 +7596,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },
@@ -7617,7 +7617,7 @@
     },
     "Sınıf şartı": {
      "ad": "Class requirement",
-     "metin": "Only a Sorcerer or Warlock (Astrologer) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+     "metin": "Only a Sorcerer or Warlock can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   },

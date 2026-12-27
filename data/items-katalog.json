@@ -38156,18 +38156,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l1",
     "tr": "Pırıltı Göz Madalyonu",
     "nadirlik": "siradan",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 10,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38181,7 +38176,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json)."
      },
@@ -38193,13 +38188,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38243,18 +38238,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l2",
     "tr": "Çelik Göz Madalyonu",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 400,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38269,7 +38259,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38281,13 +38271,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38331,18 +38321,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l3",
     "tr": "Gözcü Göz Madalyonu",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 450,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38357,7 +38342,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38375,13 +38360,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38425,18 +38410,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l4",
     "tr": "Kâhin Göz Madalyonu",
     "nadirlik": "olagandisi",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 500,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38451,7 +38431,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +1 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38469,13 +38449,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38519,18 +38499,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l5",
     "tr": "Soy Göz Madalyonu",
     "nadirlik": "nadir",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 4000,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38545,7 +38520,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38563,13 +38538,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38613,18 +38588,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l6",
     "tr": "Taşkın Göz Madalyonu",
     "nadirlik": "nadir",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": 5000,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38639,7 +38609,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +2 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38657,13 +38627,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -38707,18 +38677,13 @@
     "sorcerer",
     "warlock"
    ],
-   "uyumAltSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   },
    "katalog": {
     "ref": "AILE#eye-medallion-l7",
     "tr": "Zincirsiz Göz",
     "nadirlik": "efsanevi",
     "tur": "silah",
     "yuva": "Basit silah (tutulan odak, menzilli)",
-    "uyumKosulu": "Sorcerer, Warlock (Astrolog)",
+    "uyumKosulu": "Sorcerer, Warlock",
     "fiyatGp": null,
     "taban": "dart",
     "hasar": "1d8 ışıltı (CHA)",
@@ -38733,7 +38698,7 @@
     "ozellikler": [
      {
       "ad": "Silah",
-      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock (Astrolog) sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
+      "metin": "Taban Dart: 1d8 ışıltı (CHA); Finesse, Thrown; menzil 60/120 ft; ustalığı Vex. Bu ustalık yalnız Weapon Mastery özelliği olan karakterde işler; Sorcerer ve Warlock sınıfında o özellik yoktur (çoklu sınıfla gelir). Saldırı ve hasar zarlarına +3 (yalnız bu silahla).",
       "durum": "calisir",
       "not": "SILAH-AILELERI (kural sürümü 154): taban silah `dart` (data/esya-silah-bagi.json), büyülü bonus `bonus.weapon`."
      },
@@ -38751,13 +38716,13 @@
      },
      {
       "ad": "Sınıf şartı",
-      "metin": "Yalnız Sorcerer ya da Warlock (Astrolog) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "metin": "Yalnız Sorcerer ya da Warlock kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
       "durum": "calisir",
       "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Sorcerer ya da Warlock (Astrolog) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Sorcerer ya da Warlock sınıfı olmayan karakter kullanamaz."
    },
    "paket": {
     "s154": {
@@ -42008,6 +41973,9 @@
     "bard",
     "cleric"
    ],
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#knight-sword-l1",
     "tr": "Milis Kılıcı",
@@ -42038,7 +42006,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42061,6 +42029,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l2",
@@ -42093,7 +42064,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42116,6 +42087,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l3",
@@ -42154,7 +42128,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42177,6 +42151,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l4",
@@ -42215,7 +42192,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42238,6 +42215,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l5",
@@ -42276,7 +42256,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42299,6 +42279,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l6",
@@ -42337,7 +42320,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -42360,6 +42343,9 @@
     "paladin",
     "bard",
     "cleric"
+   ],
+   "yetkinSinif": [
+    "bard"
    ],
    "katalog": {
     "ref": "AILE#knight-sword-l7",
@@ -42398,7 +42384,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Fighter, Paladin, Bard ya da Cleric sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır. Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
    }
   },
   {
@@ -43853,6 +43839,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l1",
     "tr": "Eskrimci Meçi",
@@ -43883,7 +43872,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -43912,6 +43901,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l2",
     "tr": "Çelik Meç",
@@ -43943,7 +43935,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -43972,6 +43964,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l3",
     "tr": "Meydan Okuyan Meç",
@@ -44009,7 +44004,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -44038,6 +44033,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l4",
     "tr": "Çevik Adım Meçi",
@@ -44075,7 +44073,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -44104,6 +44102,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l5",
     "tr": "Mehtap Meçi",
@@ -44141,7 +44142,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -44170,6 +44171,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l6",
     "tr": "Düello Ustası Meçi",
@@ -44207,7 +44211,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -44236,6 +44240,9 @@
      "kilic-sarkisi-ogretisi"
     ]
    },
+   "yetkinSinif": [
+    "bard"
+   ],
    "katalog": {
     "ref": "AILE#duelist-rapier-l7",
     "tr": "Son Karşılık",
@@ -44273,7 +44280,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+    "kimlerKullanamaz": "Rogue, Ranger, Bard ya da Wizard (Keskin Ezgi Öğretisi) sınıfı olmayan karakter kullanamaz. Bard bu silahta yetkin sayılır."
    }
   },
   {
@@ -45665,6 +45672,9 @@
     "barbarian",
     "cleric"
    ],
+   "yetkinSinif": [
+    "cleric"
+   ],
    "katalog": {
     "ref": "AILE#siege-hammer-l1",
     "tr": "Taşçı Çekici",
@@ -45695,7 +45705,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -45715,6 +45725,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -45748,7 +45761,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -45768,6 +45781,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -45807,7 +45823,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -45827,6 +45843,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -45866,7 +45885,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -45886,6 +45905,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -45925,7 +45947,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -45945,6 +45967,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -45984,7 +46009,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -46004,6 +46029,9 @@
    "eskiUyum": true,
    "uyumSinif": [
     "barbarian",
+    "cleric"
+   ],
+   "yetkinSinif": [
     "cleric"
    ],
    "katalog": {
@@ -46043,7 +46071,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir."
+    "kimlerKullanamaz": "Barbarian ya da Cleric sınıfı olmayan karakter kullanamaz. Cleric bu silahta yetkin sayılır."
    }
   },
   {
@@ -47632,6 +47660,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l1",
     "tr": "Talebe Uçan Kılıcı",
@@ -47670,7 +47701,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -47723,6 +47754,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l2",
     "tr": "Çelik Uçan Kılıç",
@@ -47762,7 +47796,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -47815,6 +47849,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l3",
     "tr": "Çınlayan Uçan Kılıç",
@@ -47860,7 +47897,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -47913,6 +47950,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l4",
     "tr": "Rüzgâr Ezgisi Uçan Kılıcı",
@@ -47958,7 +47998,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -48011,6 +48051,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l5",
     "tr": "Ayaz Notası Uçan Kılıcı",
@@ -48056,7 +48099,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -48109,6 +48152,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l6",
     "tr": "Üstat Uçan Kılıcı",
@@ -48154,7 +48200,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -48207,6 +48253,9 @@
      "imza_hizir"
     ]
    },
+   "yetkinSinif": [
+    "wizard"
+   ],
    "katalog": {
     "ref": "AILE#flying-sword-l7",
     "tr": "Keskin Ezgi Kılıcı",
@@ -48252,7 +48301,7 @@
      }
     ],
     "riskler": "Yan silah yerini tutar: aynı anda tek yan aile silahı (ya da küçük asa) kuşanılır; elini doldurmaz, iki elli silahla da kuşanılır.",
-    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz."
+    "kimlerKullanamaz": "Wizard (Keskin Ezgi Öğretisi) ya da Paladin (Hızır Yemini) sınıfı olmayan karakter kullanamaz. Wizard bu silahta yetkin sayılır."
    },
    "paket": {
     "s154": {
@@ -48294,6 +48343,9 @@
     "monk",
     "fighter"
    ],
+   "yetkinSinif": [
+    "monk"
+   ],
    "katalog": {
     "ref": "AILE#katana-l1",
     "tr": "Çırak Katanası",
@@ -48332,7 +48384,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48370,6 +48422,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l2",
@@ -48410,7 +48465,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48448,6 +48503,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l3",
@@ -48494,7 +48552,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48532,6 +48590,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l4",
@@ -48578,7 +48639,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48616,6 +48677,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l5",
@@ -48662,7 +48726,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48700,6 +48764,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l6",
@@ -48746,7 +48813,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {
@@ -48784,6 +48851,9 @@
    "uyumSinif": [
     "monk",
     "fighter"
+   ],
+   "yetkinSinif": [
+    "monk"
    ],
    "katalog": {
     "ref": "AILE#katana-l7",
@@ -48830,7 +48900,7 @@
      }
     ],
     "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
-    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir."
+    "kimlerKullanamaz": "Monk ya da Fighter sınıfı olmayan karakter kullanamaz. Monk bu silahta yetkin sayılır. Monk silahı sayılması Keskinlik Disiplini'nden gelir."
    },
    "paket": {
     "s154": {

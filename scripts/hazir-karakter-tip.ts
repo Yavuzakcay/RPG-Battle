@@ -12,7 +12,7 @@ export interface Tip {
   id: string; baslik: [string, string]; tanitim: [string, string];
   tur: string; /** Düz Human'da yazılmaz: kültür boş kalır. */ soy?: string; sinif: string; altSinif: string; cinsiyet: 'erkek' | 'kadin'; gecmis: string;
   /** Standart dizi (15, 14, 13, 12, 10, 8) bu sırayla dağıtılır. */ sira: string; bonus: Puan;
-  zirh: Array<[string, number]>; kalkan?: true; silah: string[]; /** Alt sınıf gelince biri öbürünün yerine geçer (yetkinliği alt sınıf verir). */ altSilah?: [string, string]; yanEl?: string;
+  zirh: Array<[string, number]>; kalkan?: true; /** Kalkan ana silahtan önce büyür (data/alt-sinif-esya.json `kalkanOnce`). */ kalkanOnce?: true; silah: string[]; /** Alt sınıf gelince biri öbürünün yerine geçer (yetkinliği alt sınıf verir). */ altSilah?: [string, string]; yanEl?: string;
   /** Ana silah, kalkan ve yan silah alt sınıf eşlemesinden kendiliğinden gelir (data/alt-sinif-esya.json `takim`). */
   ilerleme?: Record<number, [string, Puan?]>; stil?: string[];
   beceri?: string[]; turBeceri?: string[]; featBeceri?: string[]; uzmanlik?: string[]; ustalik?: string[]; turFeat?: string;
@@ -127,7 +127,7 @@ export const TIPLER: Tip[] = [
   { id: 'kalkanli-yuzbasi', baslik: ['Kalkanlı Paladin', 'Shield Paladin'],
     tanitim: ["Ben sadece Tanrı'nın erdemli bir kulu olmaya çalışıyorum. İstediğin kadar vur, beni öldürene kadar ayağa kalkarım.", "I'm only trying to be a decent servant of God. Hit me all you want. I'll keep getting up until you kill me."],
     tur: 'human', sinif: 'paladin', altSinif: 'biat-yemini', cinsiyet: 'erkek', gecmis: 'soylu', sira: 'str,cha,con,wis,dex,int', bonus: { str: 2, cha: 1 },
-    zirh: AGIR, kalkan: true, silah: ['Longsword', 'Javelin'], beceri: ['athletics', 'insight'], featBeceri: ['perception', 'medicine', 'intimidation'], stil: ['defense'],
+    zirh: AGIR, kalkan: true, kalkanOnce: true, silah: ['Longsword', 'Javelin'], beceri: ['athletics', 'insight'], featBeceri: ['perception', 'medicine', 'intimidation'], stil: ['defense'],
     ilerleme: { 4: [ASI, { str: 1, cha: 1 }], 8: [ASI, { str: 2 }], 12: [ASI, { cha: 2 }], 16: [ASI, { cha: 2 }], 19: ['boon-of-fate', { cha: 1 }] },
     buyu: ['Shield of Faith', 'Bless', 'Cure Wounds', 'Heroism', 'Command', 'Aid', 'Warding Bond', 'Lesser Restoration', 'Shining Smite', 'Revivify', 'Dispel Magic', 'Aura of Life', 'Death Ward', 'Banishment', 'Greater Restoration', 'Dispel Evil and Good', 'Protection from Evil and Good'],
     turBeceri: ['survival'], turFeat: 'alert',

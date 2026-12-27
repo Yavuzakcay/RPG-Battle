@@ -512,14 +512,9 @@
     ],
     [
      "warlock",
-     "Warlock (Astrolog)"
+     "Warlock"
     ]
-   ],
-   "altSinif": {
-    "warlock": [
-     "imza_astrolog"
-    ]
-   }
+   ]
   },
   {
    "id": "war-fan",
@@ -956,7 +951,7 @@
    ],
    "agirlik": 3,
    "ozet": "Kalkanın yanında taşınan düz, tek elli harp kılıcı. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
-   "yetkinlikMetni": "Bard ve Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.",
+   "yetkinlikMetni": "Cleric Longsword'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.",
    "evreler": [
     {
      "en": "Militia Longsword",
@@ -1249,8 +1244,7 @@
     }
    ],
    "yer": "ana",
-   "eskiUyum": true,
-   "yetkinlikMetni": "Bard Rapier'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da çoklu sınıftan gelir."
+   "eskiUyum": true
   },
   {
    "id": "war-axe",
@@ -1459,7 +1453,6 @@
     "Versatile"
    ],
    "agirlik": 5,
-   "yetkinlikMetni": "Cleric Warhammer'da kendiliğinden yetkin değildir; yetkinlik alt sınıftan ya da seçtiği özellikten gelir.",
    "ozet": "Kalkan ve zırh ezen savaş çekici: ağır başlı, tek elle de iki elle de savrulur. Evre yükseldikçe başı, büyülü bonusu ve element taşı yuvası büyür.",
    "evreler": [
     {
@@ -1809,7 +1802,7 @@
     }
    ],
    "ozet": "Uzun, ince, tek ağızlı kılıç: tek elle de iki elle de savrulur, kolun gücü kadar bileğin hızını da kullanır. Evre yükseldikçe ağzı ve kabzası, büyülü bonusu ve element taşı yuvası büyür.",
-   "yetkinlikMetni": "Monk Longsword'da kendiliğinden yetkin değildir; yetkinlik ve Monk silahı sayılması Keskinlik Disiplini'nden gelir.",
+   "yetkinlikMetni": "Monk silahı sayılması Keskinlik Disiplini'nden gelir.",
    "evreler": [
     {
      "en": "Disciple's Katana",

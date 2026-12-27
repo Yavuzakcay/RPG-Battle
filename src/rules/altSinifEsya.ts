@@ -8,8 +8,8 @@ import data from '../../data/alt-sinif-esya.json';
 import { getClass, items, weapons, type Item, type Weapon } from '../data';
 import { subclassLevel } from './classFeatures';
 import { itemTier } from './itemCategory';
-import { giyilenler, kusanmaEsyasi, kusanmaGorunumu } from './kusanma';
-import { sheetWeaponProficient } from './mastery';
+import { esyaSil, giyilenler, kusan, kusanmaEsyasi, kusanmaGorunumu } from './kusanma';
+import { esyaYetkin, sheetWeaponProficient } from './mastery';
 import { classesOf } from './mcHook';
 import { silahKarti } from './silahKarti';
 import { attunementCount, bareScores, maxAttuned, sheetArmorProficient, type CharacterSheet } from './stats';
@@ -22,7 +22,7 @@ export type TakimYeri = 'ana' | 'kalkan' | 'yan';
 export const TAKIM_YERLERI: readonly TakimYeri[] = ['ana', 'kalkan', 'yan'];
 type Aileler = Record<TakimYeri, string>;
 const D = data as unknown as {
-  yadigar: YadigarSilahi[]; evre: Record<TakimYeri, Array<[number, number]>>; govdeEvresi: Array<[number, number]>; kalkanCizimi: boolean;
+  yadigar: YadigarSilahi[]; evre: Record<TakimYeri, Array<[number, number]>>; /** Kalkanı önce büyüyen hazır karakter: yerler sırasıyla. */ kalkanOnce: Record<TakimYeri, Array<[number, number]>>; govdeEvresi: Array<[number, number]>; kalkanCizimi: boolean;
   takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler>> }>;
   /** DEX'i yüksek karakterde ailenin yerine gelen: sınıf → aile → aile. */ cevikEs: Record<string, Record<string, string>>;
   esyaTablosu: Array<{ enAz: number } & Record<EsyaNadirligi, number>>;
@@ -142,8 +142,14 @@ function uygun(s: CharacterSheet, aile: string, dex: boolean): boolean {
   if (!it || takmaEngeli(s, it)) return false;
   // Pact of the Blade pact silahında yetkinlik verir (koşulu kapı denetler); kendi yeteneğiyle vuran silahta (asa) Finesse aranmaz.
   if (!w) return it.kolKalkani || it.odak ? true : sheetArmorProficient(s, 'shield');
-  return (!!it.uyumKosul || sheetWeaponProficient(s, w)) && !(dex && !cevikMi(it, w) && !w.ranged && !silahKarti(it, w.name)?.yetenek);
+  return (!!it.uyumKosul || esyaYetkin(s, it, w)) && !(dex && !cevikMi(it, w) && !w.ranged && !silahKarti(it, w.name)?.yetenek);
 }
+
+/** Karakterin kullanabildiği ana silah ailesi: eşlemedeki, olmazsa sınıfın `yedek` ailesi (Pact of the Blade'i olmayan Warlock'ta). */
+const anaAilesi = (s: CharacterSheet): string | undefined => {
+  const a = takimAileleri(s), dex = !!D.cevikEs[s.classId] && gucluYetenek(s) === 'dex';
+  return a ? [a.ana, D.takim[s.classId]!.yedek].find((x) => uygun(s, x, dex)) : undefined;
+};
 
 /** Eşya, taşınan öbür eşyalarla sayı ve uyum sınırını aşmadan eklenebilir mi; 1. evre sıradan hâlidir, hak harcamaz. */
 export function esyaSigar(s: CharacterSheet, it: Item, oburleri: readonly string[]): boolean {
@@ -155,28 +161,36 @@ export function esyaSigar(s: CharacterSheet, it: Item, oburleri: readonly string
 
 export type Takim = Partial<Record<TakimYeri, Item>>;
 /**
- * Karakterin bu seviyede önerilen ana silahı, kalkanı ve yan silahı. Yetkin olmadığı ana silahın yerine sınıf ailesi (`yedek`); o da
- * yan yerin silahıysa (Bard'ın yelpazesi) yan yere geçer ve ana silah gibi büyür. Eğitimi yoksa kalkanın yerine Katlanır Kalkan.
- * Eşya hakkı yetmezse sıradan hâli (1. evre).
+ * Karakterin bu seviyede önerilen ana silahı, kalkanı ve yan silahı. Kullanamadığı ana silahın yerine `yedek` aile; eğitimi yoksa
+ * kalkanın yerine Katlanır Kalkan.
+ * Eşya hakkı yetmezse sıradan hâli (1. evre). `kalkanOnce`: hak önce kalkana (hazır karakterin tipinden).
  */
-export function onerilenTakim(s: CharacterSheet): Takim {
-  const a = takimAileleri(s), t = D.takim[s.classId];
-  if (!a || !t) return {};
-  const dex = !!D.cevikEs[s.classId] && gucluYetenek(s) === 'dex';
-  const ana = [a.ana, t.yedek].find((x) => uygun(s, x, dex)), yanda = ana ? evreEsyasi(ana, 1)?.yer === 'yan' : false;
-  const anasiz = !ana || yanda;
-  const yan = yanda && a.yan === t.yan ? ana : uygun(s, a.yan, false) ? a.yan : undefined;
+export function onerilenTakim(s: CharacterSheet, kalkanOnce = false): Takim {
+  const a = takimAileleri(s);
+  if (!a) return {};
+  const ana = anaAilesi(s), evre = kalkanOnce ? D.kalkanOnce : D.evre;
   const kalkan = uygun(s, a.kalkan, false) ? a.kalkan : items.find((i) => i.kolKalkani)?.aile;
-  const aile: Partial<Aileler> = { ...(ana && !yanda ? { ana } : {}), ...(kalkan ? { kalkan } : {}), ...(yan ? { yan } : {}) };
+  const aile: Partial<Aileler> = { ...(ana ? { ana } : {}), ...(kalkan ? { kalkan } : {}), ...(uygun(s, a.yan, false) ? { yan: a.yan } : {}) };
   const alinan = s.itemNames.filter((n) => !aileEsyasiMi(n)), out: Takim = {};
-  // Ana silahı olmayanda yan silah onun sırasında ve evresinde büyür.
-  for (const yer of anasiz ? (['yan', 'kalkan'] as const) : TAKIM_YERLERI) {
-    const f = aile[yer], it = f && evreEsyasi(f, takimEvresi(anasiz && yer === 'yan' ? 'ana' : yer, s.level));
+  for (const yer of kalkanOnce ? (Object.keys(evre) as TakimYeri[]) : TAKIM_YERLERI) {
+    const f = aile[yer], it = f && evreEsyasi(f, evreOf(evre[yer], s.level));
     if (!f || !it) continue;
     const x = esyaSigar(s, it, alinan) ? it : evreEsyasi(f, 1);
     if (x) { out[yer] = x; alinan.push(x.name); }
   }
   return out;
+}
+/**
+ * Ana silahın koşulu değişti (Pact of the Blade seçildi ya da bırakıldı): önceki seçimlerin (`once`) ana ailesi kuşanılıysa yerini aynı
+ * evrede (`evre` verilirse onda) şimdikine bırakır, taşı çantaya döner. Oyuncunun kuşandığı başka ana silaha dokunulmaz.
+ */
+export function anaAilesiniOturt(once: Pick<CharacterSheet, 'invocations'>, s: CharacterSheet, evre?: number): CharacterSheet {
+  const eski = yerdeki(s, 'ana'), it = eski ? kusanmaEsyasi(eski) : null, ana = anaAilesi(s);
+  if (!eski || !it || !ana || it.aile !== anaAilesi({ ...s, invocations: once.invocations })) return s;
+  const yeni = evreEsyasi(ana, evre ?? it.evre ?? 1);
+  if (!yeni || yeni.name === eski) return s;
+  const out = kusan(esyaSil(s, eski), yeni.name);
+  return yeni.uyumKosul ? { ...out, pactWeapon: yeni.name } : out;
 }
 /** Takımın eşya adları, kuşanma sırasıyla: önce yan silah (ana silah elde kalsın), sonra ana silah ve kalkan. */
 export const takimAdlari = (t: Takim): string[] => [t.yan, t.ana, t.kalkan].flatMap((it) => (it ? [it.name] : []));

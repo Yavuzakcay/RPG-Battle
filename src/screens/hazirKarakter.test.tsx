@@ -170,8 +170,8 @@ describe('640 hâl', () => {
 describe('HAZIR-TANITIM: Kalkanlı Paladin', () => {
   it('kalkanı seviyeyle büyür: tek kalkan, takılı, doğru AC ile savaşa girer', () => {
     const p = plan('kalkanli-yuzbasi');
-    // TAS-VE-DORT-YER: kılıç önce büyür, kalkan 11. seviyede. AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+); 17'de üç nadir hakkı üç aile eşyasında.
-    for (const [L, kalkan, kilic, ac] of [[5, 'Militia Shield', 'Steel Longsword', 20], [11, 'Bannerlord Shield', 'Lionheart Longsword', 23], [17, "Warmaster's Shield", "Warmaster's Longsword", 24], [20, "Warmaster's Shield", "Warmaster's Longsword", 24]] as const) {
+    // TAS-VE-DORT-YER: bu karakterde kalkan kılıçtan önce büyür (`kalkanOnce`). AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
+    for (const [L, kalkan, kilic, ac] of [[5, 'Bannerlord Shield', 'Militia Longsword', 21], [11, 'Lionheart Shield', 'Bannerlord Longsword', 24], [17, "Warmaster's Shield", "Warmaster's Longsword", 25], [20, "Warmaster's Shield", "Warmaster's Longsword", 25]] as const) {
       const c = withSkills(hazirKarakter(p, { seviye: L }));
       expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual([kalkan]);
       expect(c.sheet.itemNames, `${L}: kılıç`).toContain(kilic);

@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev ALT-SINIF-ESYA ve TAS-VE-DORT-YER: alt sınıfın kendi silahı, kalkanı ve zırh görünümü; ana silah, yan silah ve kalkan önerisi. `yadigar`: silah ya da kalkan biçimli yadigâr (ad ve metin data/alt-sinif-yadigar.json'da, ikon yoluyla bulunur) hangi sıradan silahın (`taban`; birden çoksa taşınan ilki) adı ve ikonu olur; `oner: false` önerilen donanıma eklenmez. `aile` + `hep`: o ailenin her evresi bu sahipte yadigârın adı ve çizimiyle (evre yalnız gücünü ve kart çerçevesini büyütür); `aileAdi`: yadigâr ailenin 7. evresidir (17. seviyede her evre onun adıyla). `takim`: sınıfın ana + yan + kalkan ailesi, `altSinif` yalnız ayrılanı yazar, `yedek` yetkin olunmayan ana silahın yerine sınıf ailesi. `evre`: yerin seviyeye göre önerilen evresi (1. evre sıradan hâlidir: büyülü eşya hakkı harcamaz; 7. evre önerilmez). `cevikEs`: DEX'i yüksek karakterde ailenin Finesse eşi. `esyaTablosu`: SRD 5.2.1 s. 24, nadirlik başına eşya sayısı.",
+ "_aciklama": "Görev ALT-SINIF-ESYA ve TAS-VE-DORT-YER: alt sınıfın kendi silahı, kalkanı ve zırh görünümü; ana silah, yan silah ve kalkan önerisi. `yadigar`: silah ya da kalkan biçimli yadigâr (ad ve metin data/alt-sinif-yadigar.json'da, ikon yoluyla bulunur) hangi sıradan silahın (`taban`; birden çoksa taşınan ilki) adı ve ikonu olur; `oner: false` önerilen donanıma eklenmez. `aile` + `hep`: o ailenin her evresi bu sahipte yadigârın adı ve çizimiyle (evre yalnız gücünü ve kart çerçevesini büyütür); `aileAdi`: yadigâr ailenin 7. evresidir (17. seviyede her evre onun adıyla). `takim`: sınıfın ana + yan + kalkan ailesi, `altSinif` yalnız ayrılanı yazar, `yedek` kullanılamayan ana silahın yerine gelen aile (Pact of the Blade'i olmayan Warlock'ta Göz Madalyonu). Eşlemede ana ya da yan silah olarak verilen ailenin eşyasında sınıf yetkin sayılır (üretici: scripts/esya-aileleri.mjs, `yetkinSinif`). `evre`: yerin seviyeye göre önerilen evresi (1. evre sıradan hâlidir: büyülü eşya hakkı harcamaz; 7. evre önerilmez). `kalkanOnce`: kalkanı ana silahtan önce büyüyen hazır karakterin (Kalkanlı Paladin) sırası ve evreleri. `cevikEs`: DEX'i yüksek karakterde ailenin Finesse eşi. `esyaTablosu`: SRD 5.2.1 s. 24, nadirlik başına eşya sayısı.",
  "yadigar": [
   {"sinif": "warlock", "altSinif": "paradoks", "ikon": "esya/yadigar/yadigar-warlock-paradoks-2.webp", "taban": ["quarterstaff"], "aile": "arcane-staff", "hep": true},
   {"sinif": "warlock", "altSinif": "muhterem", "ikon": "esya/yadigar/yadigar-warlock-muhterem.webp", "taban": ["quarterstaff"], "aile": "arcane-staff", "hep": true},
@@ -41,6 +41,11 @@
   "kalkan": [[1, 1], [11, 4], [17, 6]],
   "yan": [[1, 1], [11, 4], [17, 6]]
  },
+ "kalkanOnce": {
+  "kalkan": [[1, 1], [5, 4], [11, 5], [17, 6]],
+  "ana": [[1, 1], [11, 4], [17, 6]],
+  "yan": [[1, 1], [11, 4]]
+ },
  "govdeEvresi": [[1, 1], [3, 2], [5, 3], [8, 4], [11, 5], [14, 6], [17, 7]],
  "kalkanCizimi": true,
  "takim": {
@@ -48,7 +53,7 @@
    "heybet-yolu": {"ana": "siege-hammer"},
    "varis-yolu": {"kalkan": "knight-shield"}
   } },
-  "bard": { "ana": "duelist-rapier", "yan": "war-fan", "kalkan": "folding-buckler", "yedek": "war-fan", "altSinif": {
+  "bard": { "ana": "duelist-rapier", "yan": "war-fan", "kalkan": "folding-buckler", "yedek": "duelist-rapier", "altSinif": {
    "hatip-koleji": {"ana": "arcane-staff"},
    "akrobat-koleji": {"yan": "throwing-dagger"},
    "harp-koleji": {"ana": "knight-sword", "kalkan": "knight-shield"}
@@ -98,7 +103,7 @@
    "illuzyonist": {"ana": "shadow-whip", "yan": "crystal-dagger"}
   } },
   "sorcerer": { "ana": "eye-medallion", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "eye-medallion" },
-  "warlock": { "ana": "pact-blade", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "pact-blade", "altSinif": {
+  "warlock": { "ana": "pact-blade", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "eye-medallion", "altSinif": {
    "muhterem": {"ana": "arcane-staff"},
    "paradoks": {"ana": "arcane-staff"},
    "imza_astrolog": {"ana": "eye-medallion"}

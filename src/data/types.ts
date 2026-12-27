@@ -1138,6 +1138,8 @@ export interface Item {
   eskiUyum?: true;
   /** TAS-VE-DORT-YER: yalnız yeni takılırken bakılan alt sınıf kilidi (`rules/takmaKosulu.ts`); eski kayıttaki eşya işler. */
   yeniAltSinif?: Record<string, string[]>;
+  /** TAS-VE-DORT-YER: takım eşlemesinde bu aile verilen, yalnız bu eşyada yetkin sayılan sınıflar (`rules/mastery.ts` `esyaYetkin`). */
+  yetkinSinif?: string[];
   /** TAS-VE-DORT-YER: küçük asa: silah değil, büyü odağı; yan yerde kuşanılır, el doldurmaz. */
   odak?: true;
   /** ALT-SINIF-ESYA: kola takılan Katlanır Kalkan: kalkanın yerine geçer, kalkan sayılmaz (`src/rules/kusanma.ts` `kol`). */

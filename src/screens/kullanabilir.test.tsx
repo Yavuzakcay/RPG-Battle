@@ -38,7 +38,7 @@ describe('tek kapı', () => {
       if ([...sonuc][0]) acik.push(`${k.id}/${a}`);
     }
     // TAS-VE-DORT-YER: küçük asa sekiz büyücü sınıfa, bumerang, çakram, kristal hançer, ninja yıldızı ve fırlatma hançeri birkaç sınıfa açık; bilek bıçağı yalnız Suikastçi'ye; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na.
-    expect(acik).toHaveLength(51);
+    expect(acik).toHaveLength(52);
     expect(takmaEngeli(kayit({ classId: 'warlock' }).sheet, esya('pact-blade-l1'))).toEqual({ neden: 'pakt' });
     expect(takmaEngeli(kayit({ classId: 'bard' }).sheet, esya('pact-blade-l1'))).toMatchObject({ neden: 'sinif', siniflar: ['Warlock'] });
   });

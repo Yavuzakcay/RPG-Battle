@@ -16,7 +16,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { bookPicks } from '../battle/create';
 import { esyaSil, girdiAdi, kusan, kusanmaEsyasi, silahGirdileri, yuvaDuzelt } from '../rules/kusanma';
 import { kusanili } from '../rules/kusanmaHook';
-import { acikAltSiniflar, aileKalkaniMi, aileTabani, gucluYetenek, onerilenTakim, oneriEsyalari, TAKIM_YERLERI, takimAdlari, yadigarDonanimi, yerdeki, yerineGectigi, type Takim } from '../rules/altSinifEsya';
+import { anaAilesiniOturt, acikAltSiniflar, aileKalkaniMi, aileTabani, gucluYetenek, onerilenTakim, oneriEsyalari, TAKIM_YERLERI, takimAdlari, yadigarDonanimi, yerdeki, yerineGectigi, type Takim } from '../rules/altSinifEsya';
 import { metamagicProblem } from '../battle/sorcerer';
 import type { BattleState, Combatant } from '../battle/types';
 import { levelCapOf, pickSpells, spellCondition, spellOffCombat } from './spellReco';
@@ -880,7 +880,9 @@ export function afterStep(before: SavedCharacter, son: SavedCharacter, suggest: 
   // Görev KUSANMA PR 2: zırh ya da kalkan değişince yuvası kalmayan Mühür Taşı çantaya döner.
   const yuva = yuvaDuzelt(son.sheet), after = yuva.sheet === son.sheet ? son : { ...son, sheet: yuva.sheet };
   const changed = slotShape(before.sheet) !== slotShape(after.sheet);
-  const c = settleAdvancements(suggest ? refitSpells(before, refitKit(before, after)) : after, changed);
+  // TAS-VE-DORT-YER: Invocation seçimi ana silahın koşulunu değiştirirse (Pact of the Blade) Pakt Kılıcı ↔ Göz Madalyonu.
+  const oturan = (x: SavedCharacter): SavedCharacter => { const sheet = before.sheet.invocations === x.sheet.invocations ? x.sheet : anaAilesiniOturt(before.sheet, x.sheet); return sheet === x.sheet ? x : { ...x, sheet }; };
+  const c = settleAdvancements(oturan(suggest ? refitSpells(before, refitKit(before, after)) : after), changed);
   if (!suggest) return c;
   if (!changed) return refitStil(before, c);
   const old = new Set(sheetAdvancementSlots(before.sheet).map((x) => advSlotKey(before.sheet, x)));

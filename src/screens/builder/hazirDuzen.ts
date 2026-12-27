@@ -13,7 +13,7 @@ import { backgroundSkills, bonusesOf, originFeatOf } from '../../rules/backgroun
 import { classSkillTotal, expertiseKit, newCharacter, spellCounts, spellLimits, spellOptions, suggestedScores, withSkills, type SavedCharacter } from '../../rules/builder';
 import { classKit } from '../../rules/classFeatures';
 import { invocationSlots, parseInvocation } from '../../rules/invocations';
-import { aileEsyasiMi, evreEsyasi, onerilenTakim, TAKIM_YERLERI, yadigarDonanimi } from '../../rules/altSinifEsya';
+import { aileEsyasiMi, anaAilesiniOturt, evreEsyasi, onerilenTakim, TAKIM_YERLERI, yadigarDonanimi, yerdeki } from '../../rules/altSinifEsya';
 import { esyaKazan, girdiAdi, kusan, kusanmaEsyasi, kusanmaTuruAd, silahGirdileri } from '../../rules/kusanma';
 import { masteryRight } from '../../rules/mastery';
 import { isMulticlass } from '../../rules/multiclass';
@@ -116,7 +116,9 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     const dolu = Object.fromEntries(Object.entries(k).filter(([, v]) => v.length));
     if (Object.keys(dolu).length) alan[f] = dolu;
   }
-  return { ...out, hazirIz: { id: p.id, esyali: c.hazirIz!.esyali, ...(Object.keys(alan).length ? { alan } : {}) } };
+  // Oyuncu Pact of the Blade'i planından ayrı seçtiyse ana silahı da ona uyar ve planın ana silahıyla birlikte evre atlar.
+  const evresi = (s: CharacterSheet) => kusanmaEsyasi(yerdeki(s, 'ana') ?? '')?.evre, planda = evresi(out.sheet) === evresi(once.sheet) ? evresi(yeni.sheet) : undefined;
+  return { ...out, sheet: anaAilesiniOturt(c.sheet, out.sheet, planda), hazirIz: { id: p.id, esyali: c.hazirIz!.esyali, ...(Object.keys(alan).length ? { alan } : {}) } };
 }
 
 type Birlestir = (f: string, uyar?: (x: string) => boolean, hak?: number) => string[];

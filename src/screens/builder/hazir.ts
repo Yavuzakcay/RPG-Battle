@@ -33,7 +33,7 @@ export interface HazirPlan {
   soyYetenek?: 'int' | 'wis' | 'cha'; turFeat?: string;
   puan: Record<Ability, number>; bonus: Partial<Record<Ability, number>>;
   sinifBeceri: Array<Zamanli<Skill>>; turBeceri: Skill[]; featBeceri: Array<Zamanli<Skill>>; uzmanlik: Array<Zamanli<Skill>>;
-  zirh: Zamanli[]; kalkan: boolean; silah: string[]; /** Alt sınıf gelince birincinin yerine ikinci (Kılıç Ustası: Longsword yetkinliği alt sınıftan). */ altSilah?: [string, string]; yanEl?: string; ustalik: Zamanli[];
+  zirh: Zamanli[]; kalkan: boolean; /** Kalkan ana silahtan önce büyür. */ kalkanOnce?: true; silah: string[]; /** Alt sınıf gelince birincinin yerine ikinci (Kılıç Ustası: Longsword yetkinliği alt sınıftan). */ altSilah?: [string, string]; yanEl?: string; ustalik: Zamanli[];
   ilerleme: Advancement[]; secim: Array<[string, string, number]>;
   metamagic: Zamanli[]; invocation: Zamanli[]; bicim: Zamanli[];
   buyu: Zamanli[]; kitap?: Zamanli[]; magicInitiate?: Record<string, MagicInitiatePick>;
@@ -55,7 +55,7 @@ export const silahlarAt = (p: HazirPlan, level: number): string[] => (p.altSilah
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
   // TAS-VE-DORT-YER: ana silah, kalkan ve yan silah eşlemeden; kendi nadirliklerinin ilk eşyalarıdır, sayı aynı kalır (1. evre sayılmaz).
-  const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz), kol = takim.kalkan?.kolKalkani ? takim.kalkan : undefined, silah = silahlarAt(p, level);
+  const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz, p.kalkanOnce), kol = takim.kalkan?.kolKalkani ? takim.kalkan : undefined, silah = silahlarAt(p, level);
   // Alt sınıf açılmadan da kalkanlı plan kalkanla başlar (Katlanır Kalkan yerine aynı evrenin kalkanı).
   if (kol && duz.shield) takim.kalkan = items.find((i) => i.yer === 'kalkan' && !i.kolKalkani && i.evre === kol.evre) ?? kol;
   const aile = takimAdlari(takim).map((ad) => { const it = kusanmaEsyasi(ad)!; return { it, e: { ad, ...(aileTabani(it) ? { yerine: yerineGectigi(it, silah) ?? '' } : {}) } as HazirEsya }; });

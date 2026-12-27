@@ -1285,6 +1285,7 @@
     ["Plate Armor", 11]
    ],
    "kalkan": true,
+   "kalkanOnce": true,
    "silah": ["Longsword", "Javelin"],
    "ustalik": [
     ["longsword", 1],
