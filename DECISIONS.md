@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HASAR-YUZEY: eşyanın buzu, "bu silahla" ve "5 ft içinden" kartındaki gibi (2026-12-27; kural sürümü 220, kayıt sürümü aynı)
+
+- **Snowburst Ring ve Hoarfrost Staff:** 30 ft'ten uzaktaki hedefe verilen soğuk hasarı da buz açar (`yuzeyOlustur`'un yazılmamış 30 ft sınırı).
+- **Hoarfrost Staff:** yalnız hedefin su altıgeni donar; yazılmamış yarıçap 5 ft sayıldığı için 7 altıgen donuyordu. **Frostcrescent Greatsword**'un hilali aynı hatayı taşıyordu ("su altıgenini dondurur"), o da tek altıgen.
+- Veri ilkelde `s220`; 219 ve altı aynen. Koda eşya kimliği yazılmadı.
+- **Tarama (test olarak kaldı, `src/battle/hasarYuzey220.test.ts`):** kendiliğinden çalışan bütün eşya güçleri (hasar verince, büyü yapınca, öldürünce, kritikte, vurulunca, tepkiyle; katalog, SRD, silah ve kalkan aileleri, taşlar). Veride menzil ve yarıçap açıkça yazar ve kartta geçer; motorda 35 ve 60 ft'teki sonuç 25 ft'tekiyle aynı. Yadigârların ayrı gücü yok (yalnız ad ve ikon). Başka gizli sınır çıkmadı.
+- **"Bu silahla" yazan güç yalnız o silahın vuruşuyla çalışır (`buSilahla`):** Marshal's Banner Longsword, Crimson Whisper, Flame-Siphon Greatsword (0 HP'ye düşürünce) ve Vigil Halberd (fırsat saldırısında durdurma). Vuruşa onunla gelen ekler ve Graze dahil; büyü, başka silah ve süren hasar değil. Fırsat saldırısıyla düşürünce de çalışır (eskiden yalnız kendi komutunla).
+- **Silaha sürülen dokuz kaplama** (sekiz yağ/zehir ve Venomkiss Pendant) her silahta işliyordu; artık sürüldükten sonra ilk saldırılan silaha bağlanır (`kaplama`; Buzul Kaplama Yağı'nın kuralına yakın). Unarmed Strike'a sürülmez. Süreceği silahı seçtirmek ayrı bir istem isterdi, eklenmedi.
+- **"5 ft içinden" yazan karşılık yalnız saldıran saldırı anında 5 ft içindeyse gelir (`besFt`):** 13 eşya (Frostbite Dagger, Venomcarapace Scale, Barkweave Breastplate, Sparkmesh Chain Shirt, Scorched Iron Plate, Forcewave Chain Mail, Soulmender Monk Vest, Walking Bastion Shield, Cinderback Shield, Solitude Knight Plate, Frostmist, Cindermoth ve Thunderskin Cloak). Zırhların sabit karşı hasarı (`retort`) zaten 5 ft'e bakıyordu.
+- Silahın vuruşu olaya yeni alan eklemeden iz bırakır (`trait_turn`, `pk-iz:<güç>`; yaprak `src/battle/silahIzi220.ts`). Test ve kart ↔ veri kilidi `src/battle/buSilahla220.test.ts`.
+- **Dokunulmadı:** iki alt sınıf gücü (Paladin Yenilmez Azap, Monk Işık Zırhı) de "5 ft içinden" yazıp 10 ft'ten vurana çalışıyor; bitişikten atılan ok "yakın dövüş darbesi" sayılıyor; Frostcrescent yüklüyken düz kılıç vuruşu da suyu donduruyor.
+
 ## ZAR-KESIM-7: yedi zar setinde kenar temizliği (2026-12-27; yalnız görünüm, kural ve kayıt sürümü aynı)
 
 - **Setler:** `sinif-cleric`, `sinif-druid`, `sinif-paladin`, `irk-celestial`, `dusman-iblis`, `dusman-lich`, `item-kum-saati`. Ham dosyalar değişmedi; ayar `data/zar-kesim.json` `cizgi`, kesim `outlineSegment` (`scripts/lib/zar-kesim.mjs`).

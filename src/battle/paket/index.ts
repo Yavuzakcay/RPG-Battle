@@ -107,6 +107,7 @@ import { registerNesneHasari } from '../hitHooks';
 import { atesPatlamalari, buyuKaldirDugmesi, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
 import { baskasiniIsinla, baskasiProblem, hucumEvents, p212Son, sicrayisEvents } from './p212';
 import { formDugmesi, ikiFormEngeli214, kiskacEvents } from './p214';
+import { izler, kaplamaUygun } from '../silahIzi220';
 
 export { paketHex, paketTargeted, withPaket } from './core';
 
@@ -1328,7 +1329,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
     const okKind = s === 'hepsi' || (s === 'buyu' ? ctx.spell : !ctx.spell && (s === 'silah' || (s === 'yakin' && ctx.melee) || (s === 'menzilli' && ctx.ranged) || (s === 'firlatma' && !!ctx.thrown)));
     const bagli = v136 && p.bagli === true;
     if (bagli && !fired.has(feat.key)) return;
-    if (p.silahsizHaric === true && ctx.weaponId === 'unarmed-strike') return;
+    if ((p.silahsizHaric === true && ctx.weaponId === 'unarmed-strike') || !kaplamaUygun(actor, p, ctx.weaponId)) return;
     if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
     // Görev TEMIZLIK-DND (137+): yük harcayan güç isabetten sonra, hasar zarından önce sorulur.
     if (!bagli && !powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return;
@@ -1352,7 +1353,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
   if (!extras.length && !any) return null;
   // KANCA-122 (A1a, 122+): isabet sonrası ilkeller kritik bilgisini görür (`kritik` koşulu).
   const crit = kanca122On(state) && ctx.critical;
-  const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir',
+  const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir' && kaplamaUygun(actor, p, ctx.weaponId),
     { crit, featOk, ...(dealt ? { dealt } : {}), ...(fired.size ? { fired } : {}), kind: { spell: ctx.spell, melee: ctx.melee, ranged: ctx.ranged }, ...(v136 && ctx.advantage ? { adv: true } : {}), ...(v136 && ctx.natural20 ? { nat20: true } : {}) })];
   return { extras, after };
 });
@@ -1528,8 +1529,10 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
   const killer = actorId ? next.combatants[actorId] : undefined;
   if (killer?.paket) {
     const dropped = Object.values(next.combatants).find((c) => c.side !== killer.side && c.hp <= 0 && (before.combatants[c.id]?.hp ?? 0) > 0);
-    if (dropped) push(autoEvents(cur, killer.id, 'oldurunce', rng, dropped));
+    if (dropped) push(autoEvents(cur, killer.id, 'oldurunce', rng, dropped, (p) => p.buSilahla !== true));
   }
+  // HASAR-YUZEY (220 verisi): "bu kılıçla düşürdüğünde": yalnız silahın kendi vuruşuyla düşen (fırsat saldırısında da).
+  for (const x of izler(events0, 'dustu')) push(autoEvents(cur, x.ownerId, 'oldurunce', rng, cur.combatants[x.targetId], (p) => p.buSilahla === true, { featOk: (f) => f.key === x.key }));
   // Hasar alınca.
   for (const c of owners) {
     const b = before.combatants[c.id];
