@@ -25,6 +25,7 @@ import { items, spells, buyuAdiyla } from '../data';
 import { classKit, classResources as resourcesOfClass, freeSpellResource, resourceDef } from '../rules/classFeatures';
 import type { Ability } from '../rules/abilities';
 import { fail, type Failure } from './common';
+import { binekEylemi } from './binekMb2';
 import { stunningProblem } from './stunning';
 import { resourceLeft, type BattleEvent, type BattleState, type BonusOption, type Combatant, type Command, type Resources } from './types';
 import { ruleVersion } from './ruleVersion';
@@ -273,6 +274,8 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
           : { type: 'effect_ended', targetId: actor.id, effectId: ex.id, name: ex.name, reason: 'used' } };
       }
     }
+      // Görev BINEK-DENIZ-HAVA (223+): binicisi üstündeki kontrollü bineğin bağ saldırısı bonus eylem.
+      if (actor.controlledBy && binekEylemi(state, actor, cmd.attackIndex)) return spend(actor, 'bonus', actor.attacks[cmd.attackIndex]!.name);
       if (actor.attacks[cmd.attackIndex]?.bonusAction) return spend(actor, 'bonus', actor.attacks[cmd.attackIndex]?.name ?? 'Bonus saldırı');
       // Görev WS92 (92+; Lion "can replace one attack with a use of Roar"): biçimde Attack eyleminin bir saldırısının yerine.
       {

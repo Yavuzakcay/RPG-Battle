@@ -269,7 +269,7 @@ export function summonHexes(state: BattleState, actorId: string, spell: Spell, c
  * Alan eylemi (Görev R4): alan büyüsü, canavarın alanlı saldırısı (nefes, koni, çizgi…) ya da Dragonborn nefesi.
  * Önizleme ve onaylanacak komut aynı veriden (motorun `pickArea`'sı: menzil, görüş, siper).
  */
-export type AreaAct = { kind: 'spell'; spell: Spell } | { kind: 'monster'; index: number } | { kind: 'breath'; shape: 'cone' | 'line' }
+export type AreaAct = { kind: 'spell'; spell: Spell } | { kind: 'monster'; index: number; /** Saldıran sıradaki yaratık değilse kimliği (kontrollü binek). */ by?: string } | { kind: 'breath'; shape: 'cone' | 'line' }
   /** Kuyruk K66a: Earthquake yarığı yerleştirme (`zoneId` Earthquake alanı; yön `choice` `fissure:<0–5>`). */
   | { kind: 'fissure'; zoneId: string }
   /** Kuyruk K67b: Dancing Lights ışıklarını ayrı ayrı taşıma (`count` ışık sayısı; bonus eylem). */
@@ -363,7 +363,7 @@ export function areaActCommand(actorId: string, act: AreaAct, aim: Offset | null
   // Kuyruk K73c (sürüm 64+): havada merkezli küre/silindir ya da Call Lightning şimşek noktasının yüksekliği.
   if (act.kind === 'spell') return { type: 'cast_spell', actorId, spellName: act.spell.name, ...(aim ? { targetHex: aim } : {}), ...(slotLevel ? { slotLevel } : {}), ...(choice ? { choice } : {}),
     ...(wallShape && act.spell.area?.shape === 'wall' ? { wallShape } : {}), ...(targetFt ? { targetFt } : {}) };
-  if (act.kind === 'monster') return { type: 'monster_attack', actorId, targetId: '', attackIndex: act.index, ...(aim ? { targetHex: aim } : {}) };
+  if (act.kind === 'monster') return { type: 'monster_attack', actorId: act.by ?? actorId, targetId: '', attackIndex: act.index, ...(aim ? { targetHex: aim } : {}) };
   return { type: 'breath_weapon', actorId, shape: act.shape, targetHex: aim ?? { col: 0, row: 0 } };
 }
 

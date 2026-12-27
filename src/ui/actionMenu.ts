@@ -45,7 +45,7 @@ export interface Place { area: MenuArea; group?: SpecialGroup }
 /** Hareket alt menüsüne giden öğeler (yürü, koş… ve ayağa kalkma / kurtulma / kat, binek, düşme). */
 const MOVE_KEYS = new Set(['walk', 'dash', 'disengage', 'jump', 'stand', 'escape_grapple', 'release_grapple', 'drop_prone', 'escape', 'escapeSpell', 'floor', 'mount', 'dismount', 'drop', 'fissureClimb', 'shift',
   // Görev MB6b: kontrollü bineğin eylemleri (binicinin Hareket alt menüsünde "Binek: …").
-  'mountDash', 'mountDisengage', 'mountDodge']);
+  'mountDash', 'mountDisengage', 'mountDodge', 'mountSaldiri']);
 /** Eşya alt menüsü: iksirler (`item-<kimlik>`), nesne ve fırlatma. */
 const ITEM_KEYS = new Set(['object', 'throwObject', 'shield_toggle']);
 /** "Diğer" grubu: her zaman yapılabilen temel eylemler. */

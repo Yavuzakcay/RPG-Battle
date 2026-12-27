@@ -26,6 +26,7 @@ import { bosHaklar } from './yoldasHak';
 import { yoldasCagriEvents } from './yoldas179';
 import { girisBoylari, yoldasGirisi } from './yoldasYeri';
 import { dudukOn } from './dudukSurum';
+import { binek223On } from './binek223Surum';
 import data from '../../data/duduk.json';
 import { getMonster, isFusionMonster, gizliIkizler, katalogMonsters, monsters, type Monster } from '../data';
 import { crNumber } from '../data/monsterEnv';
@@ -37,15 +38,18 @@ import { distance, hexKey, type Offset } from '../rules/hex';
 import { cmpCode } from '../rules/order';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, SummonInfo } from './types';
 
+const EK_YARATIK = new Set<string>(data.ekYaratik);
 export type YoldasTuru = 'hayvan' | 'fuzyon' | 'tas' | 'dost';
 /** Canavarın yoldaş türü: taş ejderha, yalnız dost yaratık, füzyon hayvanı ya da hayvan (Beast); öbürlerinde null. */
-export function yoldasTuru(m: Monster): YoldasTuru | null {
+export function yoldasTuru(m: Monster, state?: Pick<BattleState, 'kuralSurumu'>): YoldasTuru | null {
   if (gemYoldasOf(m.id)) return 'tas';
   if (allyOnlyMonster(m.id)) return 'dost';
   if (isFusionMonster(m)) return 'fuzyon';
+  // Görev BINEK-DENIZ-HAVA (223+): Beast olmayan binek hayvanları (Hippogriff, Griffon, Pegasus) da genel düdüklerle.
+  if (EK_YARATIK.has(m.id) && (!state || binek223On(state))) return 'hayvan';
   return (creatureTypeAt(m.id) ?? m.creatureType) === 'beast' ? 'hayvan' : null;
 }
-export const yaratikBilgisi = (m: Monster): YaratikBilgisi => { const t = yoldasTuru(m); return { id: m.id, cr: crNumber(m.cr), genel: t === 'hayvan' || t === 'fuzyon' ? t : null }; };
+export const yaratikBilgisi = (m: Monster, state?: Pick<BattleState, 'kuralSurumu'>): YaratikBilgisi => { const t = yoldasTuru(m, state); return { id: m.id, cr: crNumber(m.cr), genel: t === 'hayvan' || t === 'fuzyon' ? t : null }; };
 const canavar = (id: string): Monster | undefined => { try { return getMonster(id); } catch { return undefined; } };
 
 let genel: Monster[] = [];
@@ -163,7 +167,7 @@ export function executeCallCompanion(state: BattleState, actor: Combatant, cmd: 
   if (why) return fail(why);
   const m = canavar(cmd.canavar);
   if (!m) return fail('Bu düdük bu yaratığı çağıramaz.');
-  const engel = cagriEngeli(actor.duduk!, cmd.duduk, yaratikBilgisi(m));
+  const engel = cagriEngeli(actor.duduk!, cmd.duduk, yaratikBilgisi(m, state));
   if (engel) return fail(engelMetni(engel));
   const events: BattleEvent[] = [{ type: 'companion_called', actorId: actor.id, duduk: cmd.duduk, canavar: m.id }];
   const { combatant, events: giris } = yoldasKur(state, actor, m, cmd.duduk, cmd.ad);
@@ -215,7 +219,7 @@ export function yoldasCagirKarari(state: BattleState, actor: Combatant, dusmanla
   if (can(hepsi) < can(parti) * YZ.ciddiCanOrani && !hepsi.some((c) => bossEfsanevi(state, c))) return null;
   const havada = dusmanlar.some((f) => (f.altitudeFt ?? 0) > 0), suda = dusmanlar.some((f) => (f.altitudeFt ?? 0) < 0);
   const adaylar = actor.duduk.dudukler.flatMap((d) => dudukYaratiklari(d).flatMap((m) => {
-    const y = yaratikBilgisi(m);
+    const y = yaratikBilgisi(m, state);
     // Yalnız yüzen (karada sürünen) yaratık ancak sudaki düşmana.
     return cagriEngeli(actor.duduk!, d, y) || (!suda && m.speed <= 10 && !m.fly) ? [] : [{ d, m, puan: y.cr + ((havada && (m.fly ?? 0) > 0) || (suda && (m.swim ?? 0) > 0) ? YZ.uyumPuani : 0) }];
   })).sort((a, b) => b.puan - a.puan || cmpCode(a.m.id, b.m.id));

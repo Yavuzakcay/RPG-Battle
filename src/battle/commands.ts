@@ -21,6 +21,7 @@ import { auraOwnerTurnEvents, auraTriggerEvents } from './auraCore';
 import { executeDismount, executeMount, riderCleanup } from './mounted';
 import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds } from './binekMb2';
 import { binekMb2On } from './binekMb2Surum';
+import { binek223On } from './binek223Surum';
 import { binekMb3On, binekOn } from './binekSurum';
 import { climbs, fliesOrHovers } from './flight';
 import { olumDez218 } from './etki218';
@@ -769,6 +770,12 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const steed = controlledMountOf(state, state.combatants[cmd.actorId]);
     if (steed && state.order[state.turnIndex] === cmd.actorId) return executeCommand(state, { ...cmd, actorId: steed.id }, ctx, rng);
   }
+  // Görev BINEK-DENIZ-HAVA (223+): binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu da kontrollü bineğine gider.
+  if ((cmd.type === 'vertical_move' || cmd.type === 'climb' || cmd.type === 'jump_down') && !('targetId' in cmd && cmd.targetId) && !('objectId' in cmd && cmd.objectId)
+    && binek223On(state) && state.status === 'active' && state.order[state.turnIndex] === cmd.actorId) {
+    const steed = controlledMountOf(state, state.combatants[cmd.actorId]);
+    if (steed) return executeCommand(state, { ...cmd, actorId: steed.id }, ctx, rng);
+  }
   const outOfTurn0 = (cmd.type === 'cast_spell' && (isReactionSpell(cmd.spellName) || !!cmd.fromReady)) || cmd.type === 'initiative_swap' || readyInner;
   // Kuyruk MB2 (74+): kontrollü binek binicisinin turunda, binicinin kararıyla oynar (yalnız hareket, Dash, Disengage, Dodge).
   const ctrl = controlledGate(state, cmd, ctx, outOfTurn0);
@@ -1423,7 +1430,7 @@ function controlledGate(state: BattleState, cmd: Command, ctx: CommandContext, o
   if (!m || !controlledNow(state, m)) return null;
   const rider = state.combatants[m.controlledBy as string] as Combatant;
   if (state.order[state.turnIndex] !== rider.id) return { error: `${m.name} kontrollü binek: yalnız binicisinin (${rider.name}) turunda hareket eder.` };
-  const why = controlledCommandProblem(m, cmd);
+  const why = controlledCommandProblem(m, cmd, state);
   if (why) return { error: why };
   if (canControl(m, ctx)) return { ctx };
   if (!canControl(rider, ctx)) return { error: 'Bu savaşçıyı yönetme yetkin yok.' };

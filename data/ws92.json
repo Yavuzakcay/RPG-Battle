@@ -148,6 +148,36 @@
         "Claws": 1,
         "Bite": 1
       }
+    },
+    "manta-otter": {
+      "en": {
+        "Bite": 1,
+        "Tail": 1
+      }
+    },
+    "coral-tortoise": {
+      "en": {
+        "Bite": 1,
+        "Stomp": 1
+      }
+    },
+    "coral-seadragon-young": {
+      "en": {
+        "Bite": 1,
+        "Tail": 1
+      }
+    },
+    "coral-seadragon": {
+      "en": {
+        "Bite": 1,
+        "Tail": 1
+      }
+    },
+    "coral-seadragon-elder": {
+      "en": {
+        "Bite": 1,
+        "Tail": 1
+      }
     }
   }
 }

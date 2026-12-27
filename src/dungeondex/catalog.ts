@@ -4,6 +4,7 @@
  * adlar İngilizce (alt sınıf ve Geçmiş adı Türkçe), açıklamalar Türkçe; SRD'nin İngilizce ham metni (`text`, `raw`)
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
+import { egitimliBinek } from '../battle/binekMb2';
 import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, loadDescriptions, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import { lineageName } from '../rules/lineage';
 import type { BuyusuzSilah, FazBlock, Item, Lineage, Monster, Spell, SubclassDef, Weapon } from '../data';
@@ -694,7 +695,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       ],
       tags: isMuhur
         ? [L.monsterThemes['Mühür Ruhu'] ?? 'Mühür Ruhu', ...((m as Monster & { ortam?: string[] }).ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))]
-        : [...(fuzyonEk.has(m.id) ? [L.monsterThemes['Füzyon'] ?? 'Füzyon'] : []), ...(place?.tema ? [L.monsterThemes[place.tema] ?? place.tema] : []), ...(place?.ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))],
+        : [...(fuzyonEk.has(m.id) ? [L.monsterThemes['Füzyon'] ?? 'Füzyon'] : []), ...(place?.tema ? [L.monsterThemes[place.tema] ?? place.tema] : []), ...(egitimliBinek(m) ? [L.trainedMount] : []), ...(place?.ortam ?? []).flatMap((o) => (x.mapNames[o] ? [x.mapNames[o]!] : []))],
       // FUZYON-KUYRUK 2: füzyon sekmesi tek işaretten (`isFusionMonster`; ad kalıbına bakılmaz), `dexSearch` süzgeci gibi.
       f: { cr: crBand(m.cr), type, ...(isFusionMonster(m) ? { grup: DEX_FUSION } : {}) }, sort: `${String(crNum(m.cr)).padStart(6, '0')}${m.name}`,
     };

@@ -4141,6 +4141,54 @@
      }
     }
    }
+  },
+  "coral-seadragon-young": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
+  },
+  "coral-seadragon": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
+  },
+  "coral-seadragon-elder": {
+   "ozel": {
+    "binekBag": {
+     "name": "Mercan Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "cold"
+      ],
+      "waterBreathing": true,
+      "icon": "🪸"
+     },
+     "binekEylemi": "Water Jet"
+    }
+   }
   }
  }
 }

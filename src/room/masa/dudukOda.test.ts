@@ -7,13 +7,14 @@ import { yoldasGecisi } from '../../app/duduk';
 import { applyBattleResult } from '../../app/partyStatus';
 import { createMapBattle, planParticipants } from '../../app/setup';
 import { dudukSonucu } from '../../app/yoldasSonuc';
-import type { BattleState, Command } from '../../battle';
+import { applyEvents, combatantFromMonster, type BattleEvent, type BattleState, type Command } from '../../battle';
 import { cagriSigar, savastakiYoldas } from '../../battle/duduk';
 import { eskiYoldas } from '../../battle/fixtures/eskiYoldas';
 import { getMonster } from '../../data';
 import type { SavedCharacter } from '../../rules/builder';
 import { dudukVer, izinHepsi, izinYaz, sikEkle, tasidigiDudukler } from '../../rules/duduk';
 import { uyelikleriOf } from '../../rules/odaUyeligi';
+import { distance } from '../../rules/hex';
 import { demoCharacters } from '../../screens/fixtures';
 import { partyAt, seeded } from '../../sim/balance';
 import { dispatch, GM_CONTEXT, type Session } from '../../ui/session';
@@ -132,5 +133,37 @@ describe('YOLDAS-DUDUK oda', () => {
     h.yayinla([...s.events, { type: 'hp_adjusted', targetId: y.id, hpAfter: 0, life: 'dying' }, { type: 'battle_finished', winner: 'party' }]); hub.bosalt();
     for (const k of [kopya(h), cihaz.karakter]) expect([k.dudukDurum, k.yoldasIzni]).toEqual([{ 'ruby-whistle': { canavar: 'omeglet', dustu: true } }, { canavarlar: ['polar-bear'], hatlar: ['omega'] }]);
     expect(kopya(h, 'can')).not.toHaveProperty('dudukDurum');
+  });
+
+  // Görev BINEK-DENIZ-HAVA: oyuncu kendi cihazından biner, uçurur ve bineğin bonus eylemini kullanır; bütün cihazlar aynı durumu görür.
+  it('odada binme: komutlar oyuncunun cihazından, öteki oyuncu bineği yönetemez', async () => {
+    const { hub, host, oyuncu, cihaz } = kur();
+    const h = await host(), a = await oyuncu('p1'), b = await oyuncu('p2');
+    a.karakterGonder(cihaz.karakter); b.karakterGonder(C2); hub.bosalt();
+    const plan = { party: [kopya(h), kopya(h, 'can')], enemies: [{ monster: getMonster('ogre'), count: 1 }], mapId: 'orman', variantId: 'gunduz' };
+    let s: Session = dispatch(createMapBattle(planParticipants(plan), plan, seeded(2)), { type: 'start_battle' }, seeded(3));
+    for (let k = 0; k < 6 && s.state.order[s.state.turnIndex] !== 'pc1'; k++) s = dispatch(s, { type: 'end_turn', actorId: s.state.order[s.state.turnIndex]! }, seeded(4), GM_CONTEXT);
+    // Oyuncunun yanına bir Ak Kartal (partinin bineği).
+    const pc = s.state.combatants.pc1!, yer = cagriSigar(s.state, pc, 'white-eagle')!.yerler.find((q) => distance(q, pc.pos!) === 1)!;
+    const kartal = { ...combatantFromMonster(getMonster('white-eagle'), { id: 'kartal' }), side: 'party' as const, ownerId: pc.ownerId!, pos: yer };
+    const yeni = { type: 'summoned', combatant: kartal, index: s.state.turnIndex + 1, by: 'pc1', spell: 'x' } as unknown as BattleEvent;
+    s = { ...s, state: applyEvents(s.state, [yeni]), events: [...s.events, yeni] };
+    h.yayinla(s.events); hub.bosalt();
+    const redler: string[] = [];
+    h.yurutucu = (k) => { const n = dispatch(s, k.cmd, seeded(5), k.ctx); if (n.error) { redler.push(n.error); return; } s = n; h.yayinla(s.events); };
+    const gonder = (c: OdaIstemci, cmd: Command) => { c.komutGonder(cmd); hub.bosalt(); };
+    gonder(a, { type: 'mount', actorId: 'pc1', mountId: 'kartal' });
+    expect(redler).toEqual([]);
+    gonder(a, { type: 'vertical_move', actorId: 'pc1', toFt: 10 });
+    expect(redler).toEqual([]);
+    for (const st of [s.state, a.durum!, b.durum!]) {
+      expect(st.combatants.pc1).toMatchObject({ riding: 'kartal', altitudeFt: 10 });
+      expect(st.combatants.kartal).toMatchObject({ controlledBy: 'pc1', altitudeFt: 10 });
+    }
+    const n = s.events.length;
+    gonder(b, { type: 'dash', actorId: 'kartal' });
+    expect(s.events).toHaveLength(n);
+    gonder(a, { type: 'dash', actorId: 'kartal' });
+    expect(s.events.length).toBeGreaterThan(n);
   });
 });

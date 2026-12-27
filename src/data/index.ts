@@ -79,6 +79,8 @@ export const CEKIRDEK_KAYNAK = 'cekirdek';
 export const fuzyonEk = new Set<string>();
 /** Füzyon hayvanların TR/EN adı (`data/canavarlar-fuzyon.json` `adlar`); biçim seçicide arama ve Türkçe ad. `loadMonsters` doldurur. */
 export const fuzyonAdlari = new Map<string, { tr: string; en: string }>();
+/** Aynı yaratığın yaş evreleri (`data/canavarlar-fuzyon.json` `aile`): kimlik → ailenin adı, evre sırası ve evre adı; düdük penceresi yan yana gösterir. */
+export const canavarAileleri = new Map<string, { id: string; tr: string; en: string; sira: number; evre: { tr: string; en: string } }>();
 /** Game Master seçicisinin "Füzyon" katı ve Dungeondex'in Füzyon sekmesi için tek işaret: füzyon hayvanlar + `fuzyonEk`. */
 export const isFusionMonster = (m: Monster): boolean => m.kaynak === FUZYON_KAYNAK || fuzyonEk.has(m.id);
 export const yeniMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK);
@@ -128,6 +130,8 @@ export function loadMonsters(): Promise<Monster[]> {
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek, ck.default as unknown as Ek];
       for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
       for (const [id, ad] of Object.entries((fz.default as unknown as { adlar: Record<string, { tr: string; en: string }> }).adlar)) fuzyonAdlari.set(id, ad);
+      for (const a of (fz.default as unknown as { aile: Array<{ id: string; tr: string; en: string; uyeler: string[]; evre: Array<{ tr: string; en: string }> }> }).aile)
+        a.uyeler.forEach((u, i) => canavarAileleri.set(u, { id: a.id, tr: a.tr, en: a.en, sira: i, evre: a.evre[i]! }));
       for (const id of (kd.default as unknown as { dexGizli: string[] }).dexGizli) gizliIkizler.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];

@@ -27,7 +27,7 @@ type Fz = {
   yer: Record<string, { tema: string; ortam: string[] }>; ebeveyn: Record<string, Array<{ tr: string; en: string }>>;
   adlar: Record<string, { tr: string; en: string }>; cr: Record<string, { etiket: string; tahmin: string }>;
   secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[]; istisna?: FuzyonIstisna; ortamEk?: string[] }>;
-  anlati: Record<string, { tr: string; en: string }>;
+  anlati: Record<string, { tr: string; en: string }>; aile: Array<{ id: string; uyeler: string[] }>;
 };
 const F = fuzyonJson as unknown as Fz;
 const SRD = (srdJson as unknown as { monsters: Record<string, { speed?: Record<string, number>; senses?: Record<string, number> }> }).monsters;
@@ -73,6 +73,12 @@ const TABLO: Record<string, [string, string, string]> = {
   butterlizard: ['Kertenkelebek', 'giant-lizard', 'giant-wasp'],
   'parrot-gull': ['Martağan', 'pteranodon', 'eagle'],
   'unlucky-wasp': ['Uğursuz Arı', 'giant-wasp', 'giant-centipede'],
+  // Görev BINEK-DENIZ-HAVA: üç deniz bineği (Mercan Ejderi üç yaş evresi, bir hayvan).
+  'manta-otter': ['Samur Vatoz', 'giant-weasel', 'giant-crab'],
+  'coral-tortoise': ['Mercan Kaplumbağası', 'archelon', 'ankylosaurus'],
+  'coral-seadragon-young': ['Genç Mercan Ejderi', 'plesiosaurus', 'archelon'],
+  'coral-seadragon': ['Mercan Ejderi', 'plesiosaurus', 'archelon'],
+  'coral-seadragon-elder': ['Ulu Mercan Ejderi', 'plesiosaurus', 'archelon'],
 };
 
 // ------------------------------------------------------------------ kural (yapay ebeveynler)
@@ -152,9 +158,10 @@ const gercek = (id: string, vekil?: { tr: string; en: string }, ucmaYok = false,
 };
 
 describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
-  it('52 kayıt (26 + FUZYON-50 20 + FUZYON-56 6), görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
+  it('57 kayıt, 55 hayvan (26 + FUZYON-50 20 + FUZYON-56 6 + BINEK-DENIZ-HAVA 5, üç evre bir hayvan), görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
     expect(F.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(fuzyonMonsters().map((m) => m.id)).toEqual(F.canavarlar.map((m) => m.id));
+    expect([F.canavarlar.length, F.canavarlar.length - F.aile.reduce((n, a) => n + a.uyeler.length - 1, 0)]).toEqual([57, 55]);
     expect(monsters).toHaveLength(330);
     for (const m of F.canavarlar) {
       const [tr, a, b] = TABLO[m.id]!;
@@ -167,7 +174,7 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       const vek = F.vekil[m.id] ?? {};
       expect(F.ebeveyn[m.id], m.id).toEqual([a, b].map((id) => vek[id] ?? { tr: getMonster(id).name, en: getMonster(id).name }));
     }
-    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı + FUZYON-56'nın altısı (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
+    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı + FUZYON-56'nın altısı + BINEK-DENIZ-HAVA'nın beşi (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
     expect(Object.keys(F.vekil).sort()).toEqual(['bearhound', 'kiwi-camel', 'lanternfin', 'trunk-penguin',
       ...Object.keys(TABLO).filter((id) => F.adlar[id] && F.canavarlar.findIndex((m) => m.id === id) >= 26 && id !== 'tentacle-cat')].sort());
   });
@@ -335,7 +342,7 @@ describe('FUZYON-56: 6 yeni füzyon', () => {
   const ids = Object.keys(ALTI);
 
   it('boy ve CR kullanıcı kararı; CR tahmini etiketle aynı; ebeveyn gerçek hayvan; anlatı Kara Malek notuyla; görsel var', () => {
-    expect(Object.keys(TABLO).slice(46)).toEqual(ids);
+    expect(Object.keys(TABLO).slice(46, 52)).toEqual(ids);
     for (const id of ids) {
       const m = getMonster(id), [en, ebeveyn, boy, cr] = ALTI[id]!;
       expect([m.name, F.ebeveyn[id]!.map((x) => x.tr).join(' + '), m.size, m.cr, F.cr[id]!.etiket, F.cr[id]!.tahmin], id).toEqual([en, ebeveyn, boy, cr, cr, cr]);

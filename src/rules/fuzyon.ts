@@ -15,6 +15,7 @@
  * - Görev FUZYON-50 (yalnız yeni 20 kayıt; ilk 26 aynı): `boyut: 'ortalama'` boyut basamaklarının ortalaması (buçuk yukarı), ya da
  *   sabit boyut (Dev Sivrisinek: Huge). `yalnizStat` ebeveyn yalnız sayıları verir (yetenek, AC, can, hız, duyu, CR): özellik,
  *   saldırı ve Multiattack gelmez (Dev Sivrisinek'in fil boyu vekili; saldırısı yalnız Stirge'nin kan emmesi).
+ * - Görev BINEK-DENIZ-HAVA (beş kayıt, üç hayvan): sayılar kullanıcı kararı; `istisna`ya yetenek, erişim, Multiattack, nefes eklendi.
  * - Görev FUZYON-56 (altı kayıt): boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna`da.
  */
 import type { CreatureSize, Monster, MonsterAttack } from '../data/types';
@@ -62,7 +63,17 @@ export interface FuzyonIstisna {
    * Ebeveynin saldırı adı → füzyondaki ad ve hasar türü (zar ve bonus ortalamadan). FUZYON-56: `zar` hasar zarı ("2d8": yetenek değiştiricisi
    * eklenir; "1": sabit hasar), `ekZar` ebeveynin ek hasar zarının yerine (türü ebeveynden; Sting zehri).
    */
-  saldiri?: Record<string, { ad: string; tur?: string; zar?: string; ekZar?: string }>;
+  saldiri?: Record<string, { ad: string; tur?: string; zar?: string; ekZar?: string; erisim?: number; eksiz?: true }>;
+  /** (`saldiri` içinde) BINEK-DENIZ-HAVA: `erisim` erişim (ft), `eksiz` ebeveynin ek etkisi (yakalama, düşürme) alınmaz. Verilen yetenek puanları ortalamanın yerine. */
+  yetenek?: Partial<Record<Ability, number>>;
+  /** BINEK-DENIZ-HAVA: ebeveynde yokken de Multiattack (iki saldırıdan birer). */
+  multi?: true;
+  /** BINEK-DENIZ-HAVA: ebeveynden alınmayan özellikler. */
+  ozellikYok?: string[];
+  /** BINEK-DENIZ-HAVA: yeniden dolan kurtarmalı çizgi nefesi (Multiattack ve CR tahmini dışı; var olan alan saldırısı kalıbı). */
+  nefes?: { ad: string; yetenek: Ability; dc: number; zar: string; tur: string; uzunlukFt: number; enFt: number; recharge: number };
+  /** BINEK-DENIZ-HAVA: jetonun görsel ölçeği (boyut ölçeğinin yerine; yalnız çizim). */
+  jetonOlcek?: number;
   /** FUZYON-56: çizimdeki hayvanın hareketi: verilen hız ortalamanın yerine (0: o hız yok). */
   hiz?: Partial<Record<HizTuru, number>>;
 }
@@ -168,10 +179,19 @@ export const ortBoyut = (a: CreatureSize | undefined, b: CreatureSize | undefine
   (SIZES[ortYukari(SIZES.indexOf(a ?? 'M'), SIZES.indexOf(b ?? 'M'))] as CreatureSize);
 const tip = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 
+const YETENEK_EN: Record<Ability, string> = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+/** Çizgi nefesinin saldırı kaydı (yeni yaratıkların kurtarmalı alan saldırısıyla aynı biçim). */
+export const nefesSaldirisi = (n: NonNullable<FuzyonIstisna['nefes']>): MonsterAttack => ({
+  name: n.ad, bonus: 0,
+  damage: `${YETENEK_EN[n.yetenek]} Saving Throw: DC ${n.dc}, each creature in a ${n.uzunlukFt}-foot-long, ${n.enFt}-foot-wide Line. Failure: ${Math.floor(ortalama(n.zar))} (${n.zar}) ${tip(n.tur)} damage. Success: Half damage.`,
+  save: { ability: n.yetenek, dc: n.dc, halfOnSave: true }, ranged: true, range: [n.uzunlukFt, n.uzunlukFt], damageDice: n.zar, damageType: n.tur,
+  recharge: n.recharge, repeat: 0, area: { shape: 'line', sizeFt: n.uzunlukFt, widthFt: n.enFt, origin: 'self', targets: 'all' },
+} as MonsterAttack);
+
 /** İki ebeveynden füzyon kaydı. `id`/`name` füzyonun; `avatar` jeton görseli. */
 export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut?: FuzyonBoyut; istisna?: FuzyonIstisna }, A: FuzyonEbeveyn, B: FuzyonEbeveyn): FuzyonSonuc {
-  const abilities = Object.fromEntries(ABILITIES.map((k) => [k, ortYukari(A.m.abilities[k], B.m.abilities[k])])) as Record<Ability, number>;
   const ist = f.istisna ?? {};
+  const abilities = Object.fromEntries(ABILITIES.map((k) => [k, ist.yetenek?.[k] ?? ortYukari(A.m.abilities[k], B.m.abilities[k])])) as Record<Ability, number>;
   const crEtiket = ist.cr ?? crEtiketi(A.m.cr, B.m.cr);
   const pb = profOfCr(crEtiket);
 
@@ -197,12 +217,12 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
   for (const e of [A, B]) {
     if (e.yalnizStat) continue;
     const o = ilkOzellik(e.m);
-    if (!o || (e.ucmaYok && o === 'Flyby')) continue;
+    if (!o || (e.ucmaYok && o === 'Flyby') || ist.ozellikYok?.includes(o)) continue;
     if (!ozellikler.some((x) => x.ad === o)) ozellikler.push({ ebeveyn: e.m.id, ad: o });
   }
 
   // Saldırılar.
-  const multi = !!((!A.yalnizStat && A.m.multiattack) || (!B.yalnizStat && B.m.multiattack));
+  const multi = !!(ist.multi || (!A.yalnizStat && A.m.multiattack) || (!B.yalnizStat && B.m.multiattack));
   const secilen = [A, B].filter((e) => !e.yalnizStat).map((e) => ({ e, a: enIyiSaldiri(e) })).filter((x): x is { e: FuzyonEbeveyn; a: MonsterAttack } => !!x.a);
   const ayni = secilen.length === 2 && secilen[0]!.a.name === secilen[1]!.a.name;
   const saldirilar: FuzyonSecim['saldirilar'] = [];
@@ -210,25 +230,27 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
   const attacks: MonsterAttack[] = secilen.map(({ e, a }) => {
     const yetenek = saldiriYetenegi(e.m, a);
     const mod = abilityMod(abilities[yetenek]);
-    const yeni = ist.saldiri?.[a.name];
+    // Ebeveyn kimliğiyle verilen (`archelon:Bite`) ad iki ebeveynin aynı adlı saldırısını ayırır.
+    const yeni = ist.saldiri?.[`${e.m.id}:${a.name}`] ?? ist.saldiri?.[a.name];
     const p = zarParca(yeni?.zar ?? (a.damageDice as string));
     const dice = p.zar ? zarYaz(ist.zarKademe ? kademe(p.zar, ist.zarKademe) : p.zar, mod) : String(p.k);
     const yeniAd = yeni?.ad ?? (ayni ? `${a.name} (${e.ad})` : a.name);
     const type = yeni?.tur ?? a.damageType ?? 'bludgeoning';
     const avgTxt = p.zar ? `${Math.max(1, Math.floor(ortalama(dice)))} (${dice.replace(/([+-])/, ' $1 ')})` : dice;
     saldirilar.push({ ebeveyn: e.m.id, ad: a.name, yeniAd, yetenek });
-    const ek = e.ekler?.[a.name] as { extra?: Array<{ dice: string; type: string }> } | undefined;
+    const ek = (yeni?.eksiz ? undefined : e.ekler?.[a.name]) as { extra?: Array<{ dice: string; type: string }> } | undefined;
     if (ek) riders[yeniAd] = yeni?.ekZar && ek.extra ? { ...ek, extra: ek.extra.map((x) => ({ ...x, dice: yeni.ekZar })) } : ek;
     return {
       // Ek etki metni üreticide ebeveynin İngilizce açıklamasından eklenir (kayıttaki `rider` alanı ebeveyninki).
       name: yeniAd, bonus: pb + mod + (ist.bonusEk ?? 0), damage: `${avgTxt} ${tip(type)} damage.`, damageDice: dice, damageType: type,
       // `ekZar` verildiyse kayıttaki metnin ek hasar zarı da ondan ("+ 2d4 poison" → "+ 1d6 poison").
-      ...(a.rider ? { rider: yeni?.ekZar ? (ek?.extra ?? []).reduce((r, x) => r.replace(`${x.dice} ${x.type}`, `${yeni.ekZar} ${x.type}`), a.rider) : a.rider } : {}),
-      ranged: !!a.ranged, ...(a.reachFt !== undefined ? { reachFt: a.reachFt } : {}), ...(a.range ? { range: a.range } : {}),
+      ...(a.rider && !yeni?.eksiz ? { rider: yeni?.ekZar ? (ek?.extra ?? []).reduce((r, x) => r.replace(`${x.dice} ${x.type}`, `${yeni.ekZar} ${x.type}`), a.rider) : a.rider } : {}),
+      ranged: !!a.ranged, ...(a.reachFt !== undefined ? { reachFt: yeni?.erisim ?? a.reachFt } : {}), ...(a.range ? { range: a.range } : {}),
       ...(multi ? { repeat: 1 } : {}),
     };
   });
 
+  const nefes: MonsterAttack[] = ist.nefes ? [nefesSaldirisi(ist.nefes)] : [];
   const multiMetin = multi && attacks.length === 2 ? `Multiattack: The ${f.name} makes one ${attacks[0]!.name} attack and one ${attacks[1]!.name} attack.` : '';
   const unsupported = [
     ...(hiz.climb ? [`Hız: Climb ${hiz.climb} ft (yalnızca yürüme/uçma kullanılır)`] : []),
@@ -241,12 +263,12 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     size: ist.size ?? (!f.boyut ? BUYUK(A.m.size, B.m.size) : f.boyut === 'ortalama' ? ortBoyut(A.m.size, B.m.size) : f.boyut),
     ac: ist.ac ?? ortYukari(A.m.ac, B.m.ac), hp: ist.hp ?? ortYukari(A.m.hp, B.m.hp), speed: yurume,
     ...(hiz.fly ? { fly: hiz.fly } : {}), ...(hiz.swim ? { swim: hiz.swim } : {}),
-    ...(f.avatar ? { avatar: f.avatar } : {}),
+    ...(f.avatar ? { avatar: f.avatar } : {}), ...(ist.jetonOlcek ? { jetonOlcek: ist.jetonOlcek } : {}),
     abilities,
     ...(duyu.darkvision ? { darkvision: duyu.darkvision } : {}),
     cr: crEtiket,
     ...(multi ? { multiattack: true } : {}),
-    attacks,
+    attacks: [...attacks, ...nefes],
     traits: [ozellikler.map((o) => o.ad).join(', '), multiMetin].filter(Boolean).join('. '),
     ...(ozellikler.some((o) => o.ad === 'Pack Tactics') ? { packTactics: true } : {}),
     ...(unsupported.length ? { unsupported } : {}),

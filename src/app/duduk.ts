@@ -2,9 +2,10 @@
  * Görev YOLDAS-DUDUK: düdüklerin canavar verisiyle birleştiği yer (saf): çağrılabilen yaratıklar, çağırma penceresinin kartları ve eski
  * yoldaş kaydının geçişi. Kural `rules/dudukKural.ts`, kayıt `rules/duduk.ts`.
  */
-import { monstersLoaded, type Monster } from '../data';
+import { canavarAileleri, fuzyonAdlari, monstersLoaded, type Monster } from '../data';
 import { crNumber } from '../data/monsterEnv';
 import { swimSpeedAt } from '../battle/srdD1';
+import { egitimliBinek } from '../battle/binekMb2';
 import { dudukYaratiklari, genelYaratiklar, yaratikBilgisi } from '../battle/duduk';
 import type { DudukBilgisi } from '../battle/types';
 import type { SavedCharacter } from '../rules/builder';
@@ -27,8 +28,8 @@ export function savasciDudugu(c: Cagiran, izinGerek: boolean, seviyesiz = false)
   return b.dudukler.length ? { duduk: { ...b, dudukler: [...b.dudukler], ...(c.sikYoldas?.length ? { sik: c.sikYoldas } : {}) } } : {};
 }
 
-export interface CagriSuzgeci { ara?: string; /** Yalnız sık çağrılanlar. */ sik?: boolean; crEnAz?: number; crEnCok?: number; tur?: 'hayvan' | 'fuzyon' | null; ucar?: boolean; yuzer?: boolean; renk?: string | null }
-export interface CagriKarti { m: Monster; ad?: string; engel: CagriEngeli | null; ucar: boolean; yuzer: boolean; tur: 'hayvan' | 'fuzyon' | null; renk?: string; evre?: number }
+export interface CagriSuzgeci { ara?: string; /** Yalnız sık çağrılanlar. */ sik?: boolean; crEnAz?: number; crEnCok?: number; tur?: 'hayvan' | 'fuzyon' | null; ucar?: boolean; yuzer?: boolean; renk?: string | null; /** Yalnız eğitimli binekler. */ binek?: boolean }
+export interface CagriKarti { m: Monster; ad?: string; engel: CagriEngeli | null; ucar: boolean; yuzer: boolean; /** Eğitimli binek (binince kontrollü). */ binek: boolean; /** Yaş evreleri yan yana duran yaratık ailesi. */ aile?: string; tur: 'hayvan' | 'fuzyon' | null; renk?: string; evre?: number }
 
 export const ucarMi = (m: Monster): boolean => (m.fly ?? 0) > 0;
 export const yuzerMi = (m: Monster): boolean => (m.swim ?? swimSpeedAt(m.id) ?? 0) > 0;
@@ -40,17 +41,27 @@ export const yuzerMi = (m: Monster): boolean => (m.swim ?? swimSpeedAt(m.id) ?? 
 export function cagriKartlari(c: CagiranBilgisi, duduk: string, sik: readonly SikYoldas[], f: CagriSuzgeci = {}): CagriKarti[] {
   const kart = (m: Monster, ad?: string): CagriKarti => {
     const y = yaratikBilgisi(m), e = ejderOf(m.id);
-    return { m, ...(ad ? { ad } : {}), engel: cagriEngeli(c, duduk, y), ucar: ucarMi(m), yuzer: yuzerMi(m), tur: y.genel, ...(e ? { renk: e.renk } : {}), ...((n) => (n !== undefined ? { evre: n } : {}))(e?.evre ?? gemYoldasOf(m.id)?.evre) };
+    return { m, ...(ad ? { ad } : {}), engel: cagriEngeli(c, duduk, y), ucar: ucarMi(m), yuzer: yuzerMi(m), binek: egitimliBinek(m), ...((a) => (a ? { aile: a.id } : {}))(canavarAileleri.get(m.id)), tur: y.genel, ...(e ? { renk: e.renk } : {}), ...((n) => (n !== undefined ? { evre: n } : {}))(e?.evre ?? gemYoldasOf(m.id)?.evre) };
   };
   const hepsi = dudukYaratiklari(duduk);
   // Listede bir kez görünen ikizin eski kaydı da çağrılır.
   const sikCanavari = (id: string) => hepsi.find((k) => k.id === id) ?? ((m) => (m && DUDUKLER[duduk]?.tur === 'genel' && yaratikBilgisi(m).genel ? m : undefined))(yoldasCanavari({ canavar: id }));
   const liste = f.sik ? sik.flatMap((x) => { const m = sikCanavari(x.canavar); return m ? [kart(m, x.ad)] : []; }) : hepsi.map((m) => kart(m, sik.find((x) => x.canavar === m.id)?.ad));
   const q = (f.ara ?? '').trim().toLocaleLowerCase('tr');
-  const uyan = liste.filter((k) => k.engel?.kod !== 'izin' && (!q || k.m.name.toLocaleLowerCase('tr').includes(q) || !!k.ad?.toLocaleLowerCase('tr').includes(q))
+  const uyan = liste.filter((k) => k.engel?.kod !== 'izin' && (!q || k.m.name.toLocaleLowerCase('tr').includes(q) || !!fuzyonAdlari.get(k.m.id)?.tr.toLocaleLowerCase('tr').includes(q) || !!k.ad?.toLocaleLowerCase('tr').includes(q))
     && (f.crEnAz === undefined || crNumber(k.m.cr) >= f.crEnAz) && (f.crEnCok === undefined || crNumber(k.m.cr) <= f.crEnCok)
-    && (!f.tur || k.tur === f.tur) && (!f.ucar || k.ucar) && (!f.yuzer || k.yuzer) && (!f.renk || k.renk === f.renk));
-  return [...uyan.filter((k) => !k.engel), ...uyan.filter((k) => k.engel)];
+    && (!f.tur || k.tur === f.tur) && (!f.ucar || k.ucar) && (!f.yuzer || k.yuzer) && (!f.binek || k.binek) && (!f.renk || k.renk === f.renk));
+  return aileler([...uyan.filter((k) => !k.engel), ...uyan.filter((k) => k.engel)]);
+}
+/** Ailenin evreleri ilk görünenin yerinde, evre sırasıyla yan yana (çağrılamayan evre de orada, nedeniyle). */
+function aileler(liste: CagriKarti[]): CagriKarti[] {
+  const gorulen = new Set<string>(), sira = (k: CagriKarti) => canavarAileleri.get(k.m.id)!.sira;
+  return liste.flatMap((k) => {
+    if (!k.aile) return [k];
+    if (gorulen.has(k.aile)) return [];
+    gorulen.add(k.aile);
+    return liste.filter((x) => x.aile === k.aile).sort((a, b) => sira(a) - sira(b));
+  });
 }
 /** Düdüğün renkleri (yalnız ejder düdüğü). */
 export const dudukRenkleri = (duduk: string): string[] => { const r = DUDUKLER[duduk]?.renkler ?? []; return EJDER_RENKLERI.filter((x) => r.includes(x)); };

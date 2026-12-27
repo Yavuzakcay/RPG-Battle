@@ -1,0 +1,14 @@
+{
+  "not": "Görev BINEK-DENIZ-HAVA (yalnız görünüm, elle): binicinin kalçasının oturduğu yer, binek görselinin eni ve boyunun oranı [x, y] (soldan, üstten; görsel sağa bakarken). Listede olmayan binekte eski yığın kayması. Okuyan: `src/ui/binekFigur.ts` `oturmaYeri`.",
+  "yer": {
+    "monsters/griffon.webp": [0.45, 0.51],
+    "monsters/hippogriff.webp": [0.44, 0.54],
+    "monsters/pegasus.webp": [0.43, 0.54],
+    "boss/skyelk.webp": [0.47, 0.57],
+    "boss/manta-otter.webp": [0.57, 0.38],
+    "boss/coral-tortoise.webp": [0.47, 0.13],
+    "boss/coral-seadragon.webp": [0.4, 0.42],
+    "boss/night-raven.webp": [0.62, 0.45],
+    "boss/white-eagle.webp": [0.62, 0.44]
+  }
+}
