@@ -1,11 +1,12 @@
 {
-  "not": "KARADUL-BICIM (yalnız görünüm): Karadul biçimlerinin savaş jetonundaki ölçüsü ← `python -X utf8 scripts/karadul-figur.py`; elle yalnız `gencEn` ve `genislik` (görünen gövde + bacak genişliği, Genç = 1). Figür altıgenin ortasında; can çubuğu ayağın altında, durum rozetleri başın üstünde (`BossFigure.ayakta`). Boyut sınıfı, kaplanan altıgen ve tıklama alanı değişmez.",
+  "not": "KARADUL-BICIM (yalnız görünüm): Karadul biçimlerinin savaş jetonundaki ölçüsü ← `python -X utf8 scripts/karadul-figur.py`; elle yalnız `gencEn`, `genislik` (görünen gövde + bacak genişliği, Genç = 1) ve `govde` (gövdenin ortası, görsel oranı: altıgenin ortasına bu nokta gelir, bacaklar taşabilir; yoksa figürün ortası); can çubuğu ayağın altında, durum rozetleri başın üstünde (`BossFigure.ayakta`). Boyut sınıfı, kaplanan altıgen ve tıklama alanı değişmez.",
   "gencEn": 0.908,
-  "genislik": {"karadul-genc": 1, "karadul-dikenli": 1.3, "karadul-hayalet": 1.7, "karadul-ana": 2.3},
+  "genislik": {"karadul-genc": 1, "karadul-dikenli": 1.4, "karadul-hayalet": 2.0, "karadul-ana": 3.3},
+  "govde": {"karadul-ana": [0.445, 0.46]},
   "figur": {
-    "karadul-genc": {"kutu": [0.0195, 0.0645, 0.9277, 0.8594], "en": 0.908, "boy": 0.7947},
-    "karadul-dikenli": {"kutu": [0.0195, 0.0625, 0.9805, 0.9375], "en": 0.7869, "boy": 0.7166},
-    "karadul-hayalet": {"kutu": [0.0195, 0.1484, 0.9805, 0.8516], "en": 1.0291, "boy": 0.753},
-    "karadul-ana": {"kutu": [0.0195, 0.125, 0.9805, 0.873], "en": 1.0442, "boy": 0.8129}
+    "karadul-genc": {"kutu": [0.0195, 0.0645, 0.9277, 0.8594], "en": 0.908, "boy": 0.7947, "orta": [0.5, 0.5]},
+    "karadul-dikenli": {"kutu": [0.0195, 0.0625, 0.9805, 0.9375], "en": 0.8475, "boy": 0.7717, "orta": [0.5, 0.5]},
+    "karadul-hayalet": {"kutu": [0.0195, 0.0684, 0.9805, 0.9316], "en": 1.2107, "boy": 1.0876, "orta": [0.5, 0.5]},
+    "karadul-ana": {"kutu": [0.0195, 0.1719, 0.9805, 0.8262], "en": 1.4982, "boy": 1.0201, "orta": [0.4428, 0.4404]}
   }
 }

@@ -243,6 +243,11 @@ def notr_al(f, a, ayar):
     s = np.maximum(fazla(f) - ayar['esik'], 0) * (a > 0)
     y = f - s[..., None] * np.array([1, 0, 1], np.float32)
     f[:] = np.clip(y * (L / np.maximum(y @ np.array([.299, .587, .114]), 1))[..., None], 0, 255)
+    if ayar.get('lila'):
+        # Kalan mavimsi lila (yeşili kırmızısına yakın) da gri; camgöbeği göz ve enerji çizgisi (yeşili mavisine yakın) aynen kalır.
+        mr = f[..., 2] - f[..., 0]
+        w = np.clip((mr - 3) / 8, 0, 1) * np.clip((.62 - (f[..., 1] - f[..., 0]) / np.maximum(mr, 1)) / .2, 0, 1)
+        f[:] = f * (1 - w[..., None]) + L[..., None] * w[..., None]
 
 
 def parca_sil(a, m, kimlik):
