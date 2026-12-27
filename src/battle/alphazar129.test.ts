@@ -1,5 +1,5 @@
 /**
- * Görev ALPHAZAR-RESTRAINED (kural sürümü 129): dalış öncesi başarılı yakalama dalışı iptal eder ve Alphazar'ı kendi sonraki
+ * Görev ALPHAZAR-RESTRAINED (kural sürümü 129): dalış öncesi başarılı yakalama dalışı iptal eder ve Alphatain'i kendi sonraki
  * turunun başına dek Restrained yapar. 128 ve altında yalnız iptal (eski davranış).
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -47,7 +47,7 @@ describe('ALPHAZAR-RESTRAINED (129)', () => {
     expect(dalisSpec({ kuralSurumu: V - 1 }, { monsterId: 'alphawyrm' })?.zorunluDalis).toBe(true);
   });
 
-  it('başarılı yakalama: dalış iptal, Alphazar Restrained (süreli, kendi sonraki turunun başına dek)', () => {
+  it('başarılı yakalama: dalış iptal, Alphatain Restrained (süreli, kendi sonraki turunun başına dek)', () => {
     const a = ok(execute(field(V, 30), bite, GM, () => 0.5));
     const d = ok(execute(a.state, dive, GM, () => 0.99));
     expect(d.events.some((e) => e.type === 'dive_grab' && e.success)).toBe(true);
@@ -55,7 +55,7 @@ describe('ALPHAZAR-RESTRAINED (129)', () => {
     expect(w.altitudeFt ?? 0).toBe(0);
     expect(w.conditions).toContain('Restrained');
     expect(w.conditionTimers?.find((t) => t.condition === 'Restrained')).toMatchObject({ ownerId: 'W', end: 'turnStart', count: 1, sourceId: 'F' });
-    // Partinin turunda sürer, Alphazar'ın sonraki turunun başında biter.
+    // Partinin turunda sürer, Alphatain'in sonraki turunun başında biter.
     const e1 = ok(execute(d.state, { type: 'end_turn', actorId: 'W' }, GM, () => 0.5));
     expect(of(e1.state, 'W').conditions).toContain('Restrained');
     const e2 = ok(execute(e1.state, { type: 'end_turn', actorId: 'F' }, P1, () => 0.5));

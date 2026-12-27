@@ -6,6 +6,7 @@
  * (`kayittanCanavar` → savaşçı), burada silinen canavar süren savaşı bozmaz.
  */
 import { kayitSorunlari, type KayitliCanavar } from './bossAtolye';
+import { yeniEjderAdi } from './ejderAdlari';
 import { listeOku, listeYaz, nesneMi, type ListeTuru } from './depo';
 
 export const CANAVARLARIM_KEY = 'rpg-battle-canavarlarim';
@@ -23,10 +24,13 @@ export interface GorselDeposu {
 
 export type DepoHata = 'dolu' | 'gecersiz' | 'sinir' | 'yok';
 
+/** Görev EJDER-ADLARI: taş ejderha şablonunun değiştirilmemiş eski adı yeni adıyla okunur. */
+const ejderAdi = (k: KayitliCanavar): KayitliCanavar => (k.sablon && typeof k.ad === 'string' ? { ...k, ad: yeniEjderAdi(k.ad, k.sablon) } : k);
+
 /** Görev SAGLAMLIK: okunamayan canavar silinmez, ayrılır (`depo.ts`). */
 const TUR: ListeTuru<KayitliCanavar> = {
   anahtar: CANAVARLARIM_KEY, alan: 'kayitlar', depodan: true, ad: (k) => k.ad ?? k.id,
-  oku: (k) => (nesneMi(k) && typeof k.id === 'string' && Array.isArray(k.fazlar) ? k as unknown as KayitliCanavar : null),
+  oku: (k) => (nesneMi(k) && typeof k.id === 'string' && Array.isArray(k.fazlar) ? ejderAdi(k as unknown as KayitliCanavar) : null),
 };
 const okuHam = (): KayitliCanavar[] => listeOku(TUR);
 

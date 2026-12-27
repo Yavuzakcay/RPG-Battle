@@ -7,6 +7,7 @@ import { CHARACTER_SAVE_VERSION } from '../../app/storage';
 import { savableCharacter, type SavedCharacter } from '../../rules/builder';
 import { migrateCharacterAlignment } from '../../rules/alignmentMigrate';
 import { aktifMi, aktifYerVar, kadroYaz, kayitYeriVar } from '../../rules/kadro';
+import { kimlikleriYenile } from '../../app/eskiKimlik';
 import { uyelikGoc, uyelikYaz } from '../../rules/odaUyeligi';
 import { cleanStory } from '../../rules/story';
 import { dudukNormal } from '../../rules/duduk';
@@ -40,7 +41,7 @@ const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 
 
 export function parseCharacterFile(text: string): ParsedImport {
   let raw: unknown;
-  try { raw = JSON.parse(text); } catch { return { ok: false, error: 'json' }; }
+  try { raw = JSON.parse(kimlikleriYenile(text)); } catch { return { ok: false, error: 'json' }; }
   if (!isObj(raw) || raw.format !== FILE_FORMAT || !isObj(raw.karakter)) return { ok: false, error: 'format' };
   if (typeof raw.surum !== 'number' || raw.surum > FILE_VERSION || raw.surum < 1) return { ok: false, error: 'version' };
   const c = raw.karakter;

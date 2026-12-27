@@ -46,7 +46,7 @@ function field(parts: Combatant[], pos: Record<string, [Offset, number?]>, ver =
 const of = (s: BattleState, id: string) => s.combatants[id] as Combatant;
 const dive: Command = { type: 'dive', actorId: 'W' };
 const grabs = (ev: BattleEvent[]) => ev.filter((e): e is Extract<BattleEvent, { type: 'dive_grab' }> => e.type === 'dive_grab');
-/** Erişimde bir savaşçı (8, bitişik su kenarı kıyısında 6), Alphazar 7'de değil: 8 sütunundaki derin suda. */
+/** Erişimde bir savaşçı (8, bitişik su kenarı kıyısında 6), Alphatain 7'de değil: 8 sütunundaki derin suda. */
 const scene = (ver = DALIS_VERSION, f: Partial<Combatant> = {}, w: Partial<Combatant> = {}) =>
   field([WYRM(w), FIGHTER('F', f)], { W: [H(9)], F: [H(8)] }, ver);
 
@@ -114,7 +114,7 @@ describe('ALPHAZAR-DALIS', () => {
     const cmd = chooseCommand(old);
     expect(cmd?.type).not.toBe('dive');
   });
-  it('YZ (126): eylemini kullanmış yüzeydeki Alphazar dalar; batıkken turunun başında yüzeye çıkar', () => {
+  it('YZ (126): eylemini kullanmış yüzeydeki Alphatain dalar; batıkken turunun başında yüzeye çıkar', () => {
     expect(chooseCommand(scene())).toEqual(dive);
     const sunk = scene(DALIS_VERSION, {}, { economy: mk('x').economy });
     const s = { ...sunk, combatants: { ...sunk.combatants, W: { ...of(sunk, 'W'), altitudeFt: -5 } } };

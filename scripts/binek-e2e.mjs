@@ -25,7 +25,7 @@ async function sayfa(viewport = { width: 1500, height: 900 }) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: ekran ? 1.5 : 1 });
   await ctx.addInitScript(() => { for (const [k, v] of [['effects', 'off'], ['dice-anim', 'off'], ['acilis', 'off'], ['son-video', 'off'], ['oda-sunucu', 'kapali']]) localStorage.setItem(`rpg-battle-${k}`, v); });
   const p = await ctx.newPage();
-  p.setDefaultTimeout(40_000);
+  p.setDefaultTimeout(40_000); p.setDefaultNavigationTimeout(150_000); // ilk açılışta Vite bağımlılıkları derler
   p.on('pageerror', (e) => hatalar.push(String(e)));
   await p.goto(url);
   return p;

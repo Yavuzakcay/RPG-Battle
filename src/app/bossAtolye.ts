@@ -13,6 +13,7 @@ import type { Ability } from '../rules/abilities';
 import { getMonster, katalogMonsters, monsters, monsterSpells, type BuyusuzSilah, type CreatureSize, type FazBlock, type Monster, type MonsterAttack } from '../data';
 import { fazlarErrors } from '../rules/faz2Schema';
 import { CUSTOM_HP_MAX, CUSTOM_IMAGE_MAX } from './limits';
+import { yeniEjderAdi } from './ejderAdlari';
 import { creatureTypeAt } from '../battle/srdD1';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { k109Abilities, k109Legendary } from '../battle/katalog109Data';
@@ -310,7 +311,7 @@ function temizle(x: Record<string, unknown>): KayitliCanavar {
   const num = (v: unknown, d = 0) => (typeof v === 'number' ? v : d);
   const sablon = typeof x.sablon === 'string' && safeMonster(x.sablon) ? x.sablon : null;
   return {
-    id: String(x.id ?? ''), sablon, ad: String(x.ad ?? ''), boyut: (x.boyut as CreatureSize) ?? 'M', ac: num(x.ac), hp: num(x.hp),
+    id: String(x.id ?? ''), sablon, ad: sablon ? yeniEjderAdi(String(x.ad ?? ''), sablon) : String(x.ad ?? ''), boyut: (x.boyut as CreatureSize) ?? 'M', ac: num(x.ac), hp: num(x.hp),
     hiz: { yurume: num(h.yurume), ucus: num(h.ucus), yuzme: num(h.yuzme), tirmanma: num(h.tirmanma), kazma: num(h.kazma) },
     yetenekler: Object.fromEntries(ABILITIES.map((a) => [a, num((x.yetenekler as Record<string, unknown> | undefined)?.[a], 10)])) as Record<Ability, number>,
     kurtarmalar: arr(x.kurtarmalar).filter((a): a is Ability => (ABILITIES as readonly string[]).includes(a)),

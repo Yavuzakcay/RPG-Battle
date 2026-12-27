@@ -87,7 +87,7 @@ for base, (atkn, tiers) in GEM.items():
     for suf, spec in zip(['let', 'yr', 'adrake', 'awyrm'], [*tiers, tiers[2]]):
         mid = {'gammlet': 'gamlet'}.get(base + suf, base + suf)
         put(mid, ekler={atkn: {**spec, "tur": "nefes"}})
-# ALPHAZAR-HAREKET-SETI (127–131): Alphazar'ın nefesi Ice Breath idi; GEM-TAM Faz 1 (132) yeniden Thunder Breath (yukarıdaki döngü).
+# ALPHAZAR-HAREKET-SETI (127–131): Alphatain'in nefesi Ice Breath idi; GEM-TAM Faz 1 (132) yeniden Thunder Breath (yukarıdaki döngü).
 # Ice Breath eki yalnız 131 ve altı kayıt (data/gem-tam-eski.json, saldırı adı Ice Breath) için kalır.
 put('alphawyrm', ekler={"Ice Breath": {"effect": fx("Buz Nefesi", "sourceTurnStart", speedMult=0.5), "tur": "nefes"}})
 
@@ -283,14 +283,14 @@ def cur201(mid, key):
     return copy.deepcopy(e.get('s132', {}).get(key, e.get('s110', {}).get(key, e.get(key))))
 def put201(mid, key, value):
     C.setdefault(mid, {}).setdefault('s201', {})[key] = value
-# Deltanite, Deltazar Attribute 20 Lock: 1d8 psişik saldırılarına eklenir (açığa çıkarırken bir kez değil); yanılsamaları da dağıtır.
+# Deltalith, Deltatain Attribute 20 Lock: 1d8 psişik saldırılarına eklenir (açığa çıkarırken bir kez değil); yanılsamaları da dağıtır.
 for mid in ['deltadrake', 'deltawyrm']:
     a201 = cur201(mid, 'auralar')
     for a in a201:
         if a['id'] == 'attr20-int': a['effect'] = {"kind": "cleanse", "conditions": ["Invisible"], "yanilsama": True}
     put201(mid, 'auralar', a201)
     put201(mid, 'baslangic', [*(cur201(mid, 'baslangic') or []), {"tur": 100000, "etki": {"name": "Attribute 20 Lock", "icon": "🧠", "hitDie": "1d8", "hitType": "psychic"}}])
-# Gammanite, Gammazar Attribute 20 Lock: taşıdığı binici kuvvet hasarına bağışık.
+# Gammalith, Gammatain Attribute 20 Lock: taşıdığı binici kuvvet hasarına bağışık.
 for mid in ['gammadrake', 'gammawyrm']:
     o = cur201(mid, 'ozel') or {}
     b = o.get('binekBag', {})

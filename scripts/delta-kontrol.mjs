@@ -11,7 +11,7 @@ import sharp from 'sharp';
 
 const OUT = 'harita/belgeler/ejderha-kontrol';
 mkdirSync(OUT, { recursive: true });
-const ADLAR = ['Deltatiny', 'Deltanair', 'Deltanite', 'Deltazar'];
+const ADLAR = ['Deltadust', 'Deltashard', 'Deltalith', 'Deltatain'];
 const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
 await server.listen();
 const url = server.resolvedUrls.local[0];
