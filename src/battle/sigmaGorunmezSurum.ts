@@ -1,6 +1,6 @@
 /**
  * Görev SIGMA-GORUNMEZ (kural sürümü 159; DECISIONS.md SIGMA-GORUNMEZ; kullanıcı kararı 2026-12-20, "SRD'de olup eksik kalanı
- * tamamla" istisnası): Sigma hattının (Sigmatiny/nair/nite/zar) Kristal Görünmezlik'i SRD 5.2.1'in Invisible ve Hide kurallarına göre.
+ * tamamla" istisnası): Sigma hattının (Sigmadust/shard/lith/tain) Kristal Görünmezlik'i SRD 5.2.1'in Invisible ve Hide kurallarına göre.
  * - Invisible (s. 181): ona saldırı dezavantajlı, onun saldırısı avantajlı (onu gören hariç); görmeyi isteyen etkiler işlemez.
  *   Invisible yeri gizlemez ("targeting a creature you can hear but not see", s. 14): 131–158'in özgün "yeri bilinmiyor, hedef
  *   seçilemez" kuralı (`gemImzaCore.ts` `gemSigmaGizli`, saldırınca sonraki kendi turuna dek "Yeri açık" işareti) 159+'da yok.

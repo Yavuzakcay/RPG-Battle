@@ -659,7 +659,7 @@
     },
     {
       "id": "sigmlet",
-      "ad": "Sigmatiny (Yavru)",
+      "ad": "Sigmadust (Yavru)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 5,
       "normal": {
@@ -678,7 +678,7 @@
     },
     {
       "id": "sigmyr",
-      "ad": "Sigmanair (Genç)",
+      "ad": "Sigmashard (Genç)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 10,
       "normal": {
@@ -697,7 +697,7 @@
     },
     {
       "id": "sigmadrake",
-      "ad": "Sigmanite (Yetişkin)",
+      "ad": "Sigmalith (Yetişkin)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 15,
       "normal": {
@@ -716,7 +716,7 @@
     },
     {
       "id": "sigmawyrm",
-      "ad": "Sigmazar (Kadim)",
+      "ad": "Sigmatain (Kadim)",
       "senaryo": "k35-kasaba-demirci-tapinak",
       "seviye": 20,
       "normal": {
@@ -735,7 +735,7 @@
     },
     {
       "id": "omeglet",
-      "ad": "Omegatiny (Yavru)",
+      "ad": "Omegadust (Yavru)",
       "senaryo": "orman-kemik",
       "seviye": 5,
       "normal": {
@@ -754,7 +754,7 @@
     },
     {
       "id": "omegyr",
-      "ad": "Omeganair (Genç)",
+      "ad": "Omegashard (Genç)",
       "senaryo": "orman-kemik",
       "seviye": 10,
       "normal": {
@@ -773,7 +773,7 @@
     },
     {
       "id": "omegadrake",
-      "ad": "Omeganite (Yetişkin)",
+      "ad": "Omegalith (Yetişkin)",
       "senaryo": "orman-kemik",
       "seviye": 15,
       "normal": {
@@ -793,7 +793,7 @@
     },
     {
       "id": "omegawyrm",
-      "ad": "Omegazar (Kadim)",
+      "ad": "Omegatain (Kadim)",
       "senaryo": "orman-kemik",
       "seviye": 20,
       "normal": {
@@ -812,7 +812,7 @@
     },
     {
       "id": "deltlet",
-      "ad": "Deltatiny (Yavru)",
+      "ad": "Deltadust (Yavru)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 5,
       "normal": {
@@ -831,7 +831,7 @@
     },
     {
       "id": "deltyr",
-      "ad": "Deltanair (Genç)",
+      "ad": "Deltashard (Genç)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 10,
       "normal": {
@@ -850,7 +850,7 @@
     },
     {
       "id": "deltadrake",
-      "ad": "Deltanite (Yetişkin)",
+      "ad": "Deltalith (Yetişkin)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 15,
       "normal": {
@@ -869,7 +869,7 @@
     },
     {
       "id": "deltawyrm",
-      "ad": "Deltazar (Kadim)",
+      "ad": "Deltatain (Kadim)",
       "senaryo": "k29-col-sutun-harabesi",
       "seviye": 20,
       "normal": {
@@ -889,7 +889,7 @@
     },
     {
       "id": "alphlet",
-      "ad": "Alphatiny (Yavru)",
+      "ad": "Alphadust (Yavru)",
       "senaryo": "k29-batak-adalar",
       "seviye": 5,
       "normal": {
@@ -909,7 +909,7 @@
     },
     {
       "id": "alphyr",
-      "ad": "Alphanair (Genç)",
+      "ad": "Alphashard (Genç)",
       "senaryo": "k29-batak-adalar",
       "seviye": 10,
       "normal": {
@@ -931,7 +931,7 @@
     },
     {
       "id": "alphadrake",
-      "ad": "Alphanite (Yetişkin)",
+      "ad": "Alphalith (Yetişkin)",
       "senaryo": "k29-batak-adalar",
       "seviye": 15,
       "normal": {
@@ -950,7 +950,7 @@
     },
     {
       "id": "alphawyrm",
-      "ad": "Alphazar (Kadim)",
+      "ad": "Alphatain (Kadim)",
       "senaryo": "k29-col-kanyon-nehri",
       "seviye": 20,
       "normal": {
@@ -967,7 +967,7 @@
     },
     {
       "id": "gamlet",
-      "ad": "Gammatiny (Yavru)",
+      "ad": "Gammadust (Yavru)",
       "senaryo": "k29-dag-karakol",
       "seviye": 5,
       "normal": {
@@ -986,7 +986,7 @@
     },
     {
       "id": "gammyr",
-      "ad": "Gammanair (Genç)",
+      "ad": "Gammashard (Genç)",
       "senaryo": "k29-dag-karakol",
       "seviye": 10,
       "normal": {
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "gammadrake",
-      "ad": "Gammanite (Yetişkin)",
+      "ad": "Gammalith (Yetişkin)",
       "senaryo": "k29-dag-karakol",
       "seviye": 15,
       "normal": {
@@ -1024,7 +1024,7 @@
     },
     {
       "id": "gammawyrm",
-      "ad": "Gammazar (Kadim)",
+      "ad": "Gammatain (Kadim)",
       "senaryo": "k29-dag-kayalik",
       "seviye": 20,
       "normal": {

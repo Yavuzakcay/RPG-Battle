@@ -98,7 +98,7 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   if (k73cOn(state) && inWater(state, c)) out.add('fire');
   // Görev ALPHAZAR-HAREKET-SETI (127+): batık yaratık her hasar türüne dirençli (yarı, aşağı); dirençler birikmez (ateş dahil).
   if (suAlti127On(state) && SU_ALTI.hasarYari && submerged(state, c)) for (const t of ALL_DAMAGE_127) out.add(t);
-  // Görev GEM-KADIM-DENGE (131+): yerden `yariFt` (20 ft) ve üstündeki Delta her hasar türüne dirençli (yarı; batık Alphazar gibi).
+  // Görev GEM-KADIM-DENGE (131+): yerden `yariFt` (20 ft) ve üstündeki Delta her hasar türüne dirençli (yarı; batık Alphatain gibi).
   if (gemDeltaYari(state, c)) for (const t of ALL_DAMAGE_127) out.add(t);
   // Kuyruk 19 (Epic Boon): Night Spirit / Shadowy Form: loş ışıkta ya da karanlıkta Psychic ve Radiant dışı direnç.
   for (const r of shadowyFormResist(state, c)) out.add(r);

@@ -19,10 +19,12 @@ const MAX_W = 1920;
 
 const SOZ = [
   [/kral/, 'kral-kalesi'], [/cuce|dwarf/, 'cuce-kalesi'], [/goliath/, 'goliath-kalesi'], [/ejder|dragon/, 'ejder-kalesi'],
-  [/elf/, 'elf-kasabasi'], [/hobbit|yarimcik|halfling/, 'yarimcik-kasabasi'], [/tiefling/, 'tiefling-kasabasi'],
+  [/elf/, 'elf-kasabasi'], [/yarimcik|halfling/, 'yarimcik-kasabasi'], [/tiefling/, 'tiefling-kasabasi'],
   [/gnom|gnome/, 'gnom-kasabasi'], [/(^|[^a-z])ork|orc/, 'ork-kasabasi'], [/beyaz/, 'beyaz-sehir'], [/liman|harbou?r/, 'liman'],
 ];
-const yerlesimOf = (s) => SOZ.find(([re]) => re.test(sade(s)))?.[1] ?? null;
+/** Ham dosyadaki eski ad (data/eski-kimlik.json `hamAd`) önce yeni ada çevrilir. */
+const HAM_AD = Object.entries(JSON.parse(readFileSync(join(ROOT, 'data/eski-kimlik.json'), 'utf8')).hamAd);
+const yerlesimOf = (s) => { const ad = HAM_AD.reduce((t, [eski, yeni]) => t.replaceAll(eski, yeni), sade(s)); return SOZ.find(([re]) => re.test(ad))?.[1] ?? null; };
 
 /** "x;y" | [x, y] | {x, y} → [x, y] */
 function koord(v) {

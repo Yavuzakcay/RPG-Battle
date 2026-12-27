@@ -1,0 +1,15 @@
+{
+  "_aciklama": "Görev EJDER-ADLARI eki: değişen iç kimlikler (eski → yeni). Tek eşleme: cihazdaki kayıtlar, karakter dosyası ve odadan gelen karakter src/app/eskiKimlik.ts ile, ham görsel dosyalarının adları scripts/zarlar.mjs ve scripts/sehir-gorunum.mjs ile buradan çevrilir. Yalnız burada eski kimlik yazılır (depo taraması: src/data/korunanAdlar.test.ts).",
+  "zar": {
+    "dusman-beholder": "dusman-cok-gozlu",
+    "dusman-illithid": "dusman-zihin-agi",
+    "dusman-flumph": "dusman-denizanasi"
+  },
+  "yer": {
+    "hobbit_koyu": "yesil_hoyuk",
+    "yer_hobbit": "yer_yesil_hoyuk"
+  },
+  "hamAd": {
+    "hobbit": "yarimcik"
+  }
+}

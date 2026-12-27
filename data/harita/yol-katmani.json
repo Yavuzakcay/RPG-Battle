@@ -8,7 +8,7 @@
    3500,
    3150
   ],
-  "hobbit_koyu": [
+  "yesil_hoyuk": [
    3820,
    4150
   ],
@@ -205,7 +205,7 @@
    "yaya_gun": 3.8
   },
   {
-   "id": "liman-hobbit_koyu",
+   "id": "liman-yesil_hoyuk",
    "tur": "ana yol",
    "noktalar": [
     [
@@ -314,7 +314,7 @@
    "yaya_gun": 4.3
   },
   {
-   "id": "hobbit_koyu-kral_kalesi",
+   "id": "yesil_hoyuk-kral_kalesi",
    "tur": "ana yol",
    "noktalar": [
     [

@@ -27,7 +27,7 @@ const RAW63 = [
   ...['barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'warlock', 'wizard'].map((x) => `sinif-${x}`),
   ...['celestial', 'dragonborn', 'dwarf', 'elf', 'gnome', 'goliath', 'halfling', 'human', 'orc', 'tiefling'].map((x) => `irk-${x}`),
   ...['ada', 'bataklik', 'col', 'coral', 'cyberpunk', 'dag', 'dungeon', 'gemi', 'kale', 'magara', 'orman', 'sehir', 'space', 'taverna', 'volkan'].map((x) => `harita-${x}`),
-  ...['beholder', 'bosluk', 'couatl', 'dev', 'devoruer', 'ejderha', 'flumph', 'gibbering', 'iblis', 'illithid', 'lich', 'tarrasque'].map((x) => `dusman-${x}`),
+  ...['cok-gozlu', 'bosluk', 'couatl', 'dev', 'devoruer', 'ejderha', 'denizanasi', 'gibbering', 'iblis', 'zihin-agi', 'lich', 'tarrasque'].map((x) => `dusman-${x}`),
   'item-kum-saati', 'item-potion',
 ];
 /** ZAR-100-KES: boss/özel zarlar (ham dosya zar-boss-<ad>.jpg; kategori `boss`). */
@@ -82,7 +82,7 @@ describe('SD9: temalar', () => {
     expect(monsterTheme('shadow')).toBe('dusman-bosluk'); expect(monsterTheme('couatl')).toBe('dusman-couatl'); expect(monsterTheme('gibbering-mouther')).toBe('dusman-gibbering');
     // UNUTULANLAR-1 PR 2: Yutan balçıkla, Denizanası ahtapotla kazanılır (eskiden hiç kazanılamıyordu).
     for (const m of ['gray-ooze', 'gelatinous-cube', 'ochre-jelly', 'black-pudding']) expect(monsterTheme(m), m).toBe('dusman-devoruer');
-    for (const m of ['octopus', 'giant-octopus']) expect(monsterTheme(m), m).toBe('dusman-flumph');
+    for (const m of ['octopus', 'giant-octopus']) expect(monsterTheme(m), m).toBe('dusman-denizanasi');
     expect(monsterTheme('goblin-warrior')).toBeNull(); expect(monsterTheme('vampire')).toBeNull();
     // ZAR-100-KES: boss kuralları tür kuralından önce (Hexonia ejderi Ejderha değil kendi zarı).
     expect(monsterTheme('dragon-of-hexonia-a')).toBe('boss-hexonia'); expect(monsterTheme('tutsak-dragon')).toBe('boss-tutsak-ejderha');
@@ -105,7 +105,7 @@ describe('SD9: temalar', () => {
   it('kilitli temanın ipucu var (TR/EN); açıklar için boş', () => {
     expect(unlockHint('dusman-ejderha', 'tr')).toContain('Ejderha'); expect(unlockHint('dusman-ejderha', 'en')).toContain('Dragon');
     expect(unlockHint('item-kum-saati', 'tr')).toContain('Time Stop'); expect(unlockHint('sinif-wizard', 'tr')).toBe(''); expect(unlockHint('klasik', 'en')).toBe('');
-    for (const id of ['harita-space', 'harita-coral', 'harita-cyberpunk', 'dusman-devoruer', 'dusman-flumph', 'dusman-beholder', 'dusman-illithid']) { expect(unlockHint(id, 'tr'), id).not.toBe(''); expect(unlockHint(id, 'en'), id).not.toBe(''); }
+    for (const id of ['harita-space', 'harita-coral', 'harita-cyberpunk', 'dusman-devoruer', 'dusman-denizanasi', 'dusman-cok-gozlu', 'dusman-zihin-agi']) { expect(unlockHint(id, 'tr'), id).not.toBe(''); expect(unlockHint(id, 'en'), id).not.toBe(''); }
   });
 });
 

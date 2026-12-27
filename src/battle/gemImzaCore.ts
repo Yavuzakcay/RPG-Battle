@@ -158,7 +158,7 @@ export function gemLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Comba
 }
 
 /**
- * Görev GEM-IMZA-DOGRULA: Alfa'nın bonus eylemli imzası yok; imzası Tidal Surge (134+) ve Alphazar'da Derin Dalış. Kart
+ * Görev GEM-IMZA-DOGRULA: Alfa'nın bonus eylemli imzası yok; imzası Tidal Surge (134+) ve Alphatain'de Derin Dalış. Kart
  * satırı yalnız metin: değerler savaşçının saldırısından (denge katmanı dahil), dalış `data/dalis.json`'dan.
  */
 function alfaLineOf(state: Pick<BattleState, 'kuralSurumu'>, c: Pick<Combatant, 'monsterId'> & Partial<Pick<Combatant, 'attacks' | 'shape'>>): GemLine | null {

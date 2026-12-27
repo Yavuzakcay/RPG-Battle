@@ -22,7 +22,7 @@ export const GEM3 = data as unknown as { ayar: Record<string, GemAyar>; gerekce?
 /**
  * Görev DENGE-SIFIR (138+): `s138` satırı aynı kimliğin 135 ayarının üstüne yazılır (yalnız verilen kollar). Görev
  * GEM-IMZA-DOGRULA (140+): `s140` onun da üstüne (Alfa: yüzücü yapay zekâsı düzelince yeniden ayar). Görev OMEGA-DREN (142+):
- * `s142` onun üstünde (Omegazar: nefesin can düşüşü bağlanınca). Görev GOVDE-158 (158+): `s158` en üstte (çok altıgenli gövde
+ * `s142` onun üstünde (Omegatain: nefesin can düşüşü bağlanınca). Görev GOVDE-158 (158+): `s158` en üstte (çok altıgenli gövde
  * düzeltmelerinden sonra yeniden ayar, DECISIONS.md GOVDE-158). Görev SIGMA-GORUNMEZ (159+): `s159` en üstte (Sigma SRD görünmezliği).
  */
 export function gemAyarAt(id: string, v: number): GemAyar | undefined {

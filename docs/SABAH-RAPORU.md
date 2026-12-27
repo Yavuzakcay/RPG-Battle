@@ -232,7 +232,7 @@ Dal `wip/k44b`; commit/push yapılmadı. Goliath dosyalarına dokunulmadı. Doğ
 | Liman yerleşimi | **bitti** | `data/yerlesim.json` 12. kayıt (kasaba şablonu, insan; dükkân + han, tek harita Liman Meydanı). Batı Kıyısı'ndaki Liman düğümü artık girilebilir. Taverna NPC, Demirci Yakında |
 | Liman şehir görünümü | **yer tutucu** | `data/sehir-gorunum.json` 10 bina, tahmini koordinat (`yerTutucu`), görsel yok → eski hub |
 | Kıta ızgarası | **bitti** | `data/kita-izgara.json` tek tablo (11 hücre + örnek kasaba), `src/journey/kitaIzgara.ts` |
-| İkon boşlukları | **bitti** | Düğüm eksiği yoktu (11/11, Elf/Ejder/Tiefling dahil); ayırt edici simge yoktu → kale ♜, kasaba ⌂, şehir ♛, Liman ⚓. Hobbit ve Gnom doğru yerleşime bağlı |
+| İkon boşlukları | **bitti** | Düğüm eksiği yoktu (11/11, Elf/Ejder/Tiefling dahil); ayırt edici simge yoktu → kale ♜, kasaba ⌂, şehir ♛, Liman ⚓. Yarımcık ve Gnom doğru yerleşime bağlı |
 | Testler | **bitti** | `src/yerlesim/k44b.test.ts`; sayım 12; iki eski test güncellendi (Liman artık "Yakında" değil; her yerleşimin ırkı veride) |
 
 `npm run sehir-gorunum -- --kuru` uyarıları (çıkış 0): ham klasör yok (`assets-ham/yerlesim`); 12 yerleşimin hepsinde "görsel yok (eski hub)"; Liman dışındaki 10 yerleşimde "düğüm yok" (Beyaz Şehir'in 21 düğümü var); Liman "düğüm koordinatları yer tutucu".
@@ -259,7 +259,7 @@ Commit/push yapılmadı. Ekran görüntüsü: `docs/sabah/k44-beyaz-sehir.png` (
 ### Karar bekleyenler
 
 1. **`npm run sehir-gorunum` çalıştır**; çıktıdaki eşlenmeyen grup/dosya uyarılarına bak (Liman yerleşim değil, atlanır). Düğüm adları ASCII ise TR/EN adlar betikte aynı kalır; istersen `data/sehir-gorunum.json`'da düzelt (kimlik değişmez).
-2. **"12 yerleşim"**: veride 11 yerleşim var (Beyaz Şehir, Kral, Cüce, Goliath, Ejder, Elf, Hobbit, Tiefling, Ork, Gnom + örnek kasaba); Liman görseli bir yerleşime bağlı değil. Liman yerleşimi eklensin mi?
+2. **"12 yerleşim"**: veride 11 yerleşim var (Beyaz Şehir, Kral, Cüce, Goliath, Ejder, Elf, Yarımcık, Tiefling, Ork, Gnom + örnek kasaba); Liman görseli bir yerleşime bağlı değil. Liman yerleşimi eklensin mi?
 3. **Beyaz Şehir Taverna ve Demirci**: şehrin harita zincirinde taverna ve demirci haritası yok → Taverna NPC, Demirci Yakında. Zincire eklenirse bağlanır.
 4. **Canlandırma hizmeti** (Şifa evi) motorda yok.
 

@@ -37,7 +37,7 @@ const SAHNE: Array<[id: string, baslik: string, not: string, run: Run, f: FieldO
   ['scarecrow', 'Scarecrow · Terrifying Glare', 'bakış', abilityRun('Terrifying Glare'), uzak],
   ['tutsak-dragon', 'Captive Dragon · Crushing Presence', 'korku alanı', attackRun('Crushing Presence'), yakin, 17],
   ['titan-of-nightmare', 'Titan of Nightmare · Abyssal Swallow', 'yutma', attackRun('Abyssal Swallow'), yakin, 8.5],
-  ['omegyr', 'Omegatiny · Burrow In', 'kazma', abilityRun('Burrow In'), yakin],
+  ['omegyr', 'Omegadust · Burrow In', 'kazma', abilityRun('Burrow In'), yakin],
   ['cimbombom', 'Galathar · Taş Uyanışı', 'faz geçişi', phaseRun, yakin, 10],
   ['kongark', 'Kongark · Gravity Pull', 'çekme', abilityRun('Gravity Pull'), { ...uzak, prep: (s) => ({ ...s, combatants: { ...s.combatants, A: { ...s.combatants.A!, conditions: ['Restrained'] } } }) as BattleState }],
   ['cursed-oathbreaker', 'Cursed Oathbreaker · Aura of Dread', 'aura rengi etkisinden: kırmızı', yok, { ...yakin, pos: { ...yakin.pos, A: o(19, 10), B: o(19, 12) } }, 9],

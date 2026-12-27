@@ -5,6 +5,7 @@
  * Seçili zar hiçbir koşulda yazılarak değiştirilmez: kullanılamıyorsa yalnız çizimde sınıf zarına düşülür.
  */
 import { ALL_CHARACTERS, categoryOf, choiceOf, classTheme, isUnlocked, raceTheme, type DiceStore } from './diceUnlock';
+import { yeniKimlik } from './eskiKimlik';
 import { ownedAlignDice, isAlignDice } from '../rules/alignDice';
 import gorseller from '../../data/zar-gorselleri.json';
 import type { SavedCharacter } from '../rules/builder';
@@ -29,7 +30,7 @@ export function ownedDice(c: Pick<SavedCharacter, 'id' | 'sheet' | 'hizalanma' |
 }
 
 /** Karakterin seçimi (kayıtlı değer; yoksa profil yedeği, o da yoksa 'sinif'). Kayıt değişmez. */
-export const savedChoice = (c: Pick<SavedCharacter, 'id' | 'zar'>, store: DiceStore): string => c.zar ?? choiceOf(store, c.id) ?? 'sinif';
+export const savedChoice = (c: Pick<SavedCharacter, 'id' | 'zar'>, store: DiceStore): string => (c.zar === undefined ? undefined : yeniKimlik(c.zar)) ?? choiceOf(store, c.id) ?? 'sinif';
 
 /** Çizim için çözülmüş seçim: 'sinif' | 'irk' | tema kimliği. Sahip olunmayan değer çizimde sınıfa düşer (kayıt yazılmaz). */
 export function resolveDice(c: Pick<SavedCharacter, 'id' | 'sheet' | 'zar' | 'hizalanma' | 'hizalanmaZarlar'>, store: DiceStore): string {
