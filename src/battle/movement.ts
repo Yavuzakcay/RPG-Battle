@@ -50,6 +50,9 @@ import { waterHexAt, swimTile } from './yuzme';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } from './types';
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
+import { batmaz, karYurur } from './biyom';
+import { lavaGeldi } from './lav';
+import { lavaBagli, lavaGirer, lavKaro, lavSonucu, lavVar } from './lavCore';
 import { riderStackFt, seatedRider } from './riderCore';
 import { esnekKapat } from './boyutSurum';
 import { binekMb3On, binekMb4On } from './binekSurum';
@@ -177,11 +180,12 @@ export function blockingOccupant(state: BattleState, actor: Combatant, at: Offse
  * GM'in yerleştirebileceği altıgen mi: harita içinde, engel, lav, derin su ve oyun alanı dışı değil.
  * (Doluluk ayrıca denetlenir.) Alev ve tuzak gibi tehlikeler GM'in kararıdır.
  */
-export function placeProblem(state: BattleState, at: Offset, actor?: Pick<Combatant, 'swimFt'>): string | null {
+export function placeProblem(state: BattleState, at: Offset, actor?: Pick<Combatant, 'swimFt'> & Partial<Pick<Combatant, 'monsterId' | 'tabanId' | 'shape'>>): string | null {
   if (!isInside(at, sizeOf(state))) return 'Harita dışı.';
   const t = terrainAt(state, at);
   if (t.outOfBounds || t.movement === 'blocked') return `${hexLabel(at)} engel (${t.name}).`;
-  if (t.movement === 'deadly') return `${hexLabel(at)} uygun değil (${t.name}).`;
+  // Görev BIYOM-BINEK (224+): lavda yüzen/yürüyen canlı lava konabilir.
+  if (t.movement === 'deadly' && !lavaGirer(state, actor)) return `${hexLabel(at)} uygun değil (${t.name}).`;
   // KQ6-8 (sürüm 82): yüzücü canavar su altıgenine konabilir.
   if (t.rule === 'deepWater' && !(actor?.swimFt && yuzmeOn(state))) return `${hexLabel(at)} su (${t.name}).`;
   return null;
@@ -201,7 +205,7 @@ export function cageCrossed(state: BattleState, a: Offset, b: Offset): boolean {
   return false;
 }
 
-export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number; esnek?: Combatant['size'] }, at: Offset, ignore: readonly string[] = []): string | null {
+export function bodyFitProblem(state: BattleState, c: Pick<Combatant, 'id' | 'name' | 'size'> & { altitudeFt?: number; swimFt?: number; esnek?: Combatant['size'] } & Partial<Pick<Combatant, 'monsterId' | 'tabanId' | 'shape'>>, at: Offset, ignore: readonly string[] = []): string | null {
   // Görev BOYUT-ALT-SINIF (193+): kalıcı büyümüş yaratığın yolu ve varışı kendi boyuyla.
   if (c.esnek !== undefined) c = { ...c, size: c.esnek, esnek: undefined };
   if (!isMultiHex53(state, c)) return null;
@@ -250,7 +254,7 @@ export function executePlace(state: BattleState, actorId: string, at: Offset, ct
   const actor = state.combatants[actorId];
   if (!actor) return fail('Savaşçı bulunamadı.');
   if (!ctx.isGm && !canControl(actor, ctx)) return fail('Bu savaşçıyı yönetme yetkin yok.');
-  const yer = govdeYeriSorunu(state, actor, at);
+  const yer = govdeYeriSorunu(state, actor, at) ?? (lavaBagli(state, actor) && lavVar(state) && !lavKaro(state, at) ? `${actor.name} yalnız lava konur.` : null);
   if (yer) return fail(yer);
   if (!ctx.isGm) {
     const map = getMap(state.map.id, { mirrored: state.map.mirrored, variantId: state.map.variantId, ...haritaSecimi(state.map) });
@@ -303,7 +307,7 @@ export function checkMover(state: BattleState, actor: Combatant, to: Offset): Of
  * fark kuralları boyut modellenmediği için yok. Düşman Spirit Guardians yayılımında hız yarıya
  * iner: oradaki altıgenler iki kat maliyetli. Yakaladığını sürükleyenin her adımı da iki kat.
  */
-export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offset, prev: Offset) => number | null {
+export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): EnterCost {
   // Görev V2-HARITA-MEKANIK: aynı durumun adım maliyetleri bir kez hesaplanır (menzil ve yol denemeleri aynı adımları yüzlerce
   // kez sorar; geniş haritada saniyeler). Durum ve savaşçı değişmez, sonuç aynı.
   if (dyn) return moveCostRaw(state, actor, dyn);
@@ -313,17 +317,23 @@ export function moveCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): 
   if (eski) return eski;
   let ham: ((h: Offset, prev: Offset) => number | null) | null = null;
   const sutun = sizeOf(state).cols + 2, bellek = new Map<number, number | null>();
-  const fn = (h: Offset, prev: Offset): number | null => {
+  const fn: EnterCost = (h: Offset, prev: Offset): number | null => {
     const k = ((h.row + 1) * sutun + h.col + 1) * 9 + (h.col - prev.col + 1) * 3 + (h.row - prev.row + 1);
     if (Math.abs(h.col - prev.col) > 1 || Math.abs(h.row - prev.row) > 1) return (ham ??= moveCostRaw(state, actor))(h, prev);
     let v = bellek.get(k);
     if (v === undefined) { v = (ham ??= moveCostRaw(state, actor))(h, prev); bellek.set(k, v); }
     return v;
   };
+  // Görev BIYOM-BINEK (224+; SRD "Speed": hız değişince harcanan yeni hızdan düşülür): lav hızıyla yola çıkan karaya yürüme hızı kadar girer.
+  // Yalnız bu turun bütçesiyle aramada (`maxCost`); çok turluk mesafe tahminlerinde sınır yok.
+  if (actor.lavHizi !== undefined) {
+    const lav = speedHexes(actor, state) - actor.movementUsed, kara = speedHexes({ ...actor, lavHizi: undefined }, state) - actor.movementUsed;
+    if (kara < lav) fn.sinir = (h, enCok) => (enCok > lav || lavKaro(state, h) ? Infinity : kara);
+  }
   m.set(actor, fn);
   return fn;
 }
-const ADIM = new WeakMap<BattleState, WeakMap<Combatant, (h: Offset, prev: Offset) => number | null>>();
+const ADIM = new WeakMap<BattleState, WeakMap<Combatant, EnterCost>>();
 const RISK = new WeakMap<BattleState, Map<string, boolean>>();
 /** `isRiskyHex` durum başına bir kez (yol aramalarının ortak sorusu). */
 function riskliHex(state: BattleState, h: Offset): boolean {
@@ -489,6 +499,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const yol = toprakYolu(state, actor);
   // Kuyruk 19 (SRD Ice Walk): buz ve kar zemini zorlu arazi değil.
   const iceWalk = !!actor.effects?.some((e) => e.iceWalker);
+  // Görev BIYOM-BINEK (224+): kara alışık yaratığa şiddetli karda açık kar da zorlu değil.
+  const karda = karYurur(actor);
   // Kuyruk AS1b (alt soy etkisi `plantWalker`, Orc Orman): bitkisel zeminin (çalılık, sazlık) zorlu arazisi yok sayılır.
   const plantWalk = soyPlantWalker(actor);
   // KANCA-122 B3 (Dalgıç): etkideki zemin harflerinde zorlu arazi ve batak yürüme maliyeti yok.
@@ -545,7 +557,10 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const standOn = !flying && standingOn(state, actor);
   // Duvarda tutunan tırmanıcı, irtifası sur tepesine eşitken tepeye adım atar ve orada yürür (K5).
   const topStep = aloft && !standOn && hasStandData(state);
+  // Görev BIYOM-BINEK (224+): lav canlısı lava girer (adım başına 1); lava bağlı olan (Köz Pirana) lavdan karaya çıkmaz.
+  const lavGir = lavaGirer(state, actor), lavBag = lavGir && lavaBagli(state, actor);
   return (h: Offset, prev: Offset): number | null => {
+    if (lavBag && lavKaro(state, prev) && !lavKaro(state, h)) return null;
     if (standOn) {
       if (!standHeights(state, h).includes(altFt) || leashBlocks(leash, h, prev)) return null;
       if (enemyFor(hexKey(h))) return null;
@@ -585,8 +600,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     const free = freeMove || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
     const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
-    const terrain = wall ? through : overTop || climbOver ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
-    const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, !!easyTiles && easyTiles.has(t0.char));
+    const terrain = wall ? through : overTop || climbOver ? 1 : lavGir && t.movement === 'deadly' ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
+    const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, !!easyTiles && easyTiles.has(t0.char), karda);
     const base = base0 === null ? null : base0 + lift;
     const enemy = enemyFor(hexKey(h));
     const zc0 = handsOut ? (((z) => (z === null ? null : Math.max(z, interposeCost(state, actor, h))))(zoneCost(h))) : zoneCost(h);
@@ -647,9 +662,11 @@ export function walkPath(state: BattleState, actor: Combatant, to: Offset, cost:
   // MESAFE-GOVDE-3 (169+ ince ızgara): tehlikeden kaçınma gövdenin bütün altıgenlerinden (kalkış ve varış gövdesi hariç).
   const g169 = govde169On(state);
   const muaf = new Set(g169 ? [...ayak169(state, actor), ...ayak169(state, { ...actor, pos: to })].map(hexKey) : []);
-  const risky = (h: Offset) => (g169 ? !sameHex(h, to) && ayak169(state, { ...actor, pos: h }).some((b) => !muaf.has(hexKey(b)) && riskliHex(state, b))
-    : !sameHex(h, to) && riskliHex(state, h));
-  const safe = (h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev));
+  // Görev BIYOM-BINEK (224+): batağa alışık yaratık bataktan kaçınmaz.
+  const alisik = batmaz(actor), riskliMi = (h: Offset) => (alisik ? isRiskyHex(state, h, actor) : riskliHex(state, h));
+  const risky = (h: Offset) => (g169 ? !sameHex(h, to) && ayak169(state, { ...actor, pos: h }).some((b) => !muaf.has(hexKey(b)) && riskliMi(b))
+    : !sameHex(h, to) && riskliMi(h));
+  const safe: EnterCost = Object.assign((h: Offset, prev: Offset) => (risky(h) ? null : cost(h, prev)), cost.sinir ? { sinir: cost.sinir } : {});
   if (kenarVerisi(state) && kenardaYurur(actor)) {
     const dc = new Map<string, number>();
     const dcAt = (h: Offset): number => { const k = hexKey(h); let v = dc.get(k); if (v === undefined) { v = kenarYeri(state, actor, h)?.dc ?? 0; dc.set(k, v); } return v; };
@@ -682,7 +699,8 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
   if (sameHex(from, to)) return fail('Zaten bu altıgende.');
   const flying = isAirborne(actor);
   // Kuyruk U1a (sürüm 61+): süzülen lava gönüllü giremez (yürüyen gibi).
-  const lavaSafe = flying && !hovers(actor);
+  // Görev BIYOM-BINEK (224+): lavda yüzen/yürüyen canlı lava kendi isteğiyle girer.
+  const lavaSafe = (flying && !hovers(actor)) || lavaGirer(state, actor);
   // Görev A6: çok altıgenli yaratıkta gövdenin bütün altıgenleri (tek altıgenlide yalnızca hedef).
   for (const h of bodyAt(state, actor, to)) {
     if (!isInside(h, size)) return fail('Harita dışına çıkılamaz.');
@@ -721,7 +739,8 @@ export function executeMove(state: BattleState, actor: Combatant, to: Offset, rn
     if (!any && actor.rider && binekMb4On(state) && isMultiHex53(state, actor) && findPath(from, to, size, moveCostFn(state, { ...actor, size: 'M' }))) {
       return fail(`Dar geçit: ${actor.name} gövdesiyle ${hexLabel(to)} yoluna sığmıyor.`);
     }
-    if (!any) return fail(`${hexLabel(to)} için yol yok.`);
+    if (!any) return fail(lavaBagli(state, actor) && !lavKaro(state, to) ? `${actor.name} lavdan çıkamaz.` : `${hexLabel(to)} için yol yok.`);
+    if (any.cost <= remaining && cost.sinir) return fail('Hareket yetmiyor: karada yürüme hızı geçerli.');
     return fail(`Hareket yetmiyor: ${any.cost} altıgen gerekli, ${Math.max(0, remaining)} kaldı.`);
   }
   // Adım adım yürü. Her adımdan önce erişiminden çıkılan düşmanlar fırsat saldırısı yapar
@@ -968,7 +987,10 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   // Kuyruk K62-ACIK (sürüm 67+): koruma alanına atlayarak da isteyerek girilmez (ters Magic Circle'dan çıkılmaz).
   const ward = k62acikOn(state) ? wardStepBlocked(state, actor, from, to) : undefined;
   if (ward) return fail(`${ward.name}: ${actor.name} bu alana isteyerek giremez${ward.ward?.reverse ? ' (ya da çıkamaz)' : ''}.`);
-  if (lavaOver(state, from, to).length > 0) return executeIslandJump(state, actor, from, to, rng);
+  // Görev BIYOM-BINEK (224+): lav canlısı ada atlaması yapmaz (lavda yürür/yüzer); düz atlayışla lava da iner.
+  const lavG = lavaGirer(state, actor);
+  if (lavG && lavaBagli(state, actor) && lavKaro(state, from) && !lavKaro(state, to)) return fail(`${actor.name} lavdan çıkamaz.`);
+  if (!lavG && lavaOver(state, from, to).length > 0) return executeIslandJump(state, actor, from, to, rng);
   const dir = directionTo(from, to);
   if (dir === null) return fail('Atlama düz bir doğrultuda olmalı.');
   const step = AXIAL_DIRECTIONS[dir] as { q: number; r: number };
@@ -981,7 +1003,7 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   const up = gap === 0 && ruleVersion(state) >= 37 && spellFt > 0 && heightMoveRule(state) ? Math.max(0, heightDelta(state, from, to)) * levelFeet(state) : 0;
   if (up > 0 && up <= spellFt && !isAirborne(actor)) {
     const landing0 = terrainAt(state, to);
-    if (landing0.movement === 'blocked' || landing0.movement === 'deadly') return fail(`${hexLabel(to)} üzerine inilemez (${landing0.name}).`);
+    if (landing0.movement === 'blocked' || (landing0.movement === 'deadly' && !lavG)) return fail(`${hexLabel(to)} üzerine inilemez (${landing0.name}).`);
     const other0 = blockingOccupant(state, actor, to);
     if (other0) return fail(`${hexLabel(to)} dolu (${other0.name}).`);
     if (SPELL_JUMP_COST > speedHexes(actor, state) - actor.movementUsed) return fail('Hareket yetmiyor.');
@@ -1011,7 +1033,7 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
     }
   }
   const landing = terrainAt(state, to);
-  if (landing.movement === 'deadly') return fail(`İniş altıgeni ${hexLabel(to)} lav: atlama reddedildi.`);
+  if (landing.movement === 'deadly' && !lavG) return fail(`İniş altıgeni ${hexLabel(to)} lav: atlama reddedildi.`);
   if (landing.movement === 'blocked') return fail(`${hexLabel(to)} üzerine inilemez (${landing.name}).`);
   // Kuyruk K73f (66+): batık/yer altındaki atlayanın varışı yalnız kendi katmanında (yukarıda); yüzeydeki yaratık engel değil.
   const other = layered ? undefined : blockingOccupant(state, actor, to);
@@ -1122,6 +1144,10 @@ function executeIslandJump(state: BattleState, actor: Combatant, from: Offset, t
   if (roll.outcome === 'fell') {
     // Uzun atlamada yolun ortasında düşer.
     const at = risk.over[Math.floor((risk.over.length - 1) / 2)] as Offset;
+    // Görev BIYOM-BINEK (224+): lava dayanan, düştüğü yere en yakın kıyıya çıkar (atlama hareketin yerine geçti).
+    if (risk.fall === 'deadly' && lavSonucu(state, actor) !== 'olur') {
+      return finish(state, [...events, { ...jumped, to: at } as BattleEvent, ...lavaGeldi(applyEvents(state, [...events, { ...jumped, to: at } as BattleEvent]), actor.id, at, rng, state)]);
+    }
     events.push(risk.fall === 'deadly'
       ? { type: 'fell_into_lava', actorId: actor.id, at }
       : { type: 'map_effect', rule: 'lavJump', targetId: actor.id, text: 'atlarken düştü', moveTo: at, stopMovement: true });

@@ -150,7 +150,8 @@ export function directionTo(a: Offset, b: Offset): number | null {
  * Bir altıgene girmenin maliyeti (adım sayısı); null ise girilemez. `from` girilen altıgenin
  * komşusu (yükseklik farkı gibi kurallar için).
  */
-export type EnterCost = (o: Offset, from: Offset) => number | null;
+/** `sinir` (Görev BIYOM-BINEK): bu altıgene en çok bu toplam maliyetle girilir (lav hızıyla yola çıkanın karadaki hızı); yoksa yalnız `maxCost`. */
+export interface EnterCost { (o: Offset, from: Offset): number | null; sinir?: (o: Offset, maxCost: number) => number }
 
 export interface PathResult {
   /** Başlangıç hariç, sırayla girilen altıgenler. */
@@ -204,7 +205,7 @@ export function findPath(
       const step = enterCost(n, cur.hex);
       if (step === null) continue;
       const cost = cur.cost + step;
-      if (cost > maxCost) continue;
+      if (cost > maxCost || (enterCost.sinir && cost > enterCost.sinir(n, maxCost))) continue;
       if (cost < (best.get(nk) ?? Infinity)) {
         best.set(nk, cost);
         prev.set(nk, cur.hex);
@@ -228,7 +229,7 @@ export function costsFrom(from: Offset, size: GridSize, enterCost: EnterCost, ma
       const step = enterCost(n, cur.hex);
       if (step === null) continue;
       const c = cur.cost + step;
-      if (c > maxCost || c >= (best.get(hexKey(n)) ?? Infinity)) continue;
+      if (c > maxCost || (enterCost.sinir && c > enterCost.sinir(n, maxCost)) || c >= (best.get(hexKey(n)) ?? Infinity)) continue;
       best.set(hexKey(n), c);
       open.push({ hex: n, cost: c });
     }

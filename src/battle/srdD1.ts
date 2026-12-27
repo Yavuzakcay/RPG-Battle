@@ -97,7 +97,9 @@ export function swimSpeedAt(id: string | undefined, v?: number): number | undefi
 }
 
 /** Canavar kaydı (`monsters.json`) sürümde: yetenek puanları, kurtarmalar, durum bağışıklığı notu, saldırı tekrarı. */
-export const monsterAt = <M extends { id: string }>(m: M, v?: number): M => srdKayit('data/monsters.json', m.id, m, v);
+export const monsterAt = <M extends { id: string }>(m: M, v?: number): M => srdKayit((m as { kaynak?: string }).kaynak === 'fuzyon' ? FUZYON_DOSYA : 'data/monsters.json', m.id, m, v);
+/** Görev BIYOM-BINEK: füzyon kaydının sürüme bağlı alanı da aynı katmandan (Deve Kuşu'nun hızı 224+ 60, öncesi 30). */
+const FUZYON_DOSYA = 'data/canavarlar-fuzyon.json';
 
 const IDS = new Set(SRD_DUZELTMELER.map((d) => d.kayit));
 /** Bu canavarın D1 düzeltmesi var mı (savaşçı geri alması yalnız bunlara bakar). */

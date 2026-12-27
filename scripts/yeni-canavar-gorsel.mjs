@@ -96,8 +96,21 @@ const YARATIK = [
   { id: 'gonca-i-bukrek-bas', kayit: 'gonca-i-bukrek', dosya: 'sand-worm-bas', rol: 'jeton', parca: 'hepsi' },
   // Görev BINEK-DENIZ-HAVA: iki binek kuş (2048 kare, sağa bakar). Tüy aralarından görünen macenta renk anahtarıyla temizlenir;
   // Ak Kartal'da soluk pembe tüy kenarı griye çekilir (`notr`).
-  { id: 'night-raven', binek: 'hava', dosya: 'binek-gece-kuzgunu', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
-  { id: 'white-eagle', binek: 'hava', dosya: 'binek-ak-kartal', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], notr: true } },
+  // BIYOM-BINEK `eyer`: varsayılan görsel eyersiz, `<id>-eyerli.webp` üstünde binici varken (`kesCift`; hiza kaynak px).
+  { id: 'night-raven', binek: 'hava', dosya: 'binek-gece-kuzgunu-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-gece-kuzgunu', hiza: [1.1643, -337, -9] } },
+  { id: 'white-eagle', binek: 'hava', dosya: 'binek-ak-kartal-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], notr: true }, eyer: { dosya: 'binek-ak-kartal', hiza: [0.8828, -9, 0] } },
+  // Görev BIYOM-BINEK: füzyon olmayan biyom binekleri ve lav canlıları (yeşil ya da macenta zemin; tüy arası ve kenar renk anahtarıyla).
+  { id: 'polar-horse', binek: 'biyom', dosya: 'binek-kutup-ati-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-kutup-ati' } },
+  { id: 'polar-camel', binek: 'biyom', dosya: 'binek-kutup-devesi-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], notr: true }, eyer: { dosya: 'binek-kutup-devesi' } },
+  { id: 'desert-bear', binek: 'biyom', dosya: 'binek-col-ayisi', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'ember-axolotl', binek: 'biyom', dosya: 'binek-kor-aksolotl-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], sicak: { alan: [0.6, 0.2, 1, 0.5], oran: 0.6 } }, eyer: { dosya: 'binek-kor-aksolotl' } },
+  { id: 'lava-seadragon-young', ayni: 'lava-seadragon' },
+  { id: 'lava-seadragon', binek: 'biyom', dosya: 'binek-lav-ejderi', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'lava-seadragon-elder', ayni: 'lava-seadragon' },
+  { id: 'swarm-of-cinder-piranhas', binek: 'biyom', dosya: 'binek-koz-pirana', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'swarm-of-cinder-piranhas-jeton', kayit: 'swarm-of-cinder-piranhas', rol: 'jeton', binek: 'biyom', dosya: 'binek-koz-pirana', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] },
+    suru: [[0.3, 0.17, 0.25, -8], [0.62, 0.13, 0.24, 6], [0.83, 0.3, 0.27, 10], [0.14, 0.36, 0.25, -12], [0.47, 0.32, 0.29, 0], [0.7, 0.45, 0.28, -6],
+      [0.3, 0.5, 0.28, 8], [0.87, 0.58, 0.25, -10], [0.13, 0.63, 0.25, 5], [0.53, 0.6, 0.31, 4], [0.33, 0.74, 0.28, -7], [0.74, 0.77, 0.28, 9], [0.52, 0.88, 0.25, -4]] },
   // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
   { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
   { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },
@@ -123,7 +136,7 @@ const FUZYON = [
   { id: 'rat-hyena', dosya: 'fuzyon-kolaj-su', kutu: [1137, 10, 2245, 1045] },
   { id: 'bogmaw', dosya: 'fuzyon-kolaj-su', kutu: [10, 1135, 1110, 2180] },
   { id: 'reachhorse', dosya: 'fuzyon-kolaj-su', kutu: [1120, 1135, 2040, 2180] },
-  { id: 'tuskbear', dosya: 'fuzyon-6', hucre: 0 },
+  { id: 'tuskbear', dosya: 'fuzyon-6', hucre: 0, pembeKenar: { en: 0.16, oran: 0.72 } },
   { id: 'owlwolf', dosya: 'fuzyon-6', hucre: 1 },
   { id: 'skyelk', dosya: 'fuzyon-6', hucre: 2 },
   { id: 'hornfang', dosya: 'fuzyon-6', hucre: 3 },
@@ -179,11 +192,17 @@ const FUZYON = [
   { id: 'unlucky-wasp', dosya: 'fuzyon-ugur-arisi', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]], notr: true } },
   // Görev BINEK-DENIZ-HAVA: deniz binekleri (tek dosya, sağa bakar). Mercan Ejderi'nin üç evresi aynı çizimi kullanır (`ayni`: dosya
   // o kaydın; jeton ölçeği boydan, Ulu evrede ayrıca `jetonOlcek`).
-  { id: 'manta-otter', binek: 'deniz', dosya: 'binek-samur-vatoz', kutu: [0, 0, 2304, 1728], parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'manta-otter', binek: 'deniz', dosya: 'binek-samur-vatoz-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-samur-vatoz', hiza: [0.9863, 0, 0] } },
   { id: 'coral-tortoise', binek: 'deniz', dosya: 'binek-mercan-kaplumbaga', kutu: [0, 0, 2048, 2048], parca: 'enBuyuk' },
   { id: 'coral-seadragon-young', ayni: 'coral-seadragon' },
   { id: 'coral-seadragon', binek: 'deniz', dosya: 'binek-mercan-ejderi', kutu: [0, 0, 2048, 2048], parca: 'enBuyuk' },
   { id: 'coral-seadragon-elder', ayni: 'coral-seadragon' },
+  // Görev BIYOM-BINEK: biyom füzyonları (eyersiz + eyerli).
+  { id: 'polar-kangal', binek: 'biyom', dosya: 'binek-kutup-kangali-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], notr: true }, eyer: { dosya: 'binek-kutup-kangali' } },
+  { id: 'crag-goat', binek: 'biyom', dosya: 'binek-sarp-keci-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-sarp-keci' } },
+  { id: 'scaled-ox', binek: 'biyom', dosya: 'binek-pullu-okuz-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-pullu-okuz' } },
+  { id: 'basalt-rhino', binek: 'biyom', dosya: 'binek-bazalt-gergedan-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-bazalt-gergedan' } },
+  { id: 'ember-oryx', binek: 'biyom', dosya: 'binek-kor-oriks-eyersiz', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] }, eyer: { dosya: 'binek-kor-oriks' } },
 ];
 
 
@@ -250,16 +269,25 @@ function isikDekontamine(px, raw, w, h, B, { renk: F, alan, tol = 36, sil = 0.1 
  * renk = zemin payı çıkarılmış hâli. Böylece ince çizgi kopmaz, mor/pembe kalmaz; macenta fazlası olmayan (gövde) piksel tam opak ve aynen
  * kalır. `taban`: bu alfanın altı saydam (JPEG gürültüsü). `alanlar`: kesir kutuları [x0, y0, x1, y1] (kaynak görselin oranı).
  * `mavi`: kalan mor (B en yüksek, R ≥ G) maviye çekilir (R düşer, G biraz artar; yumuşak geçişle). `notr`: açık ve soluk pembe (saydam kanat; en koyu kanal > 110, fark < 75)
- * griye çekilir; doygun kırmızı ve kahverengi damar aynen.
+ * griye çekilir; doygun kırmızı ve kahverengi damar aynen. `gorunen`: yalnız kesimden sonra görünür kalan pikseller (2×2 sayfada komşu
+ * figür geri gelmesin; BIYOM-BINEK). `sicak` { alan, oran }: yeşil zeminle karışıp sarıya dönen ince turuncu yer (Kor Aksolotl'ın solungacı):
+ * zemin payı, G/R oranı `oran`a inene kadar.
  */
-function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, notr = false }) {
-  const top = Math.min(B[0], B[2]) - B[1];
+function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, notr = false, gorunen = false, sicak }) {
+  // Zeminin baskın kanalları (macenta R+B, yeşil G); fazla = min(baskın) − max(öbür).
+  const K = [0, 1, 2].filter((c) => B[c] > 128), O = [0, 1, 2].filter((c) => B[c] <= 128);
+  const fazla = (q, i) => Math.min(...K.map((c) => q[i + c])) - Math.max(...O.map((c) => q[i + c]));
+  const top = fazla(B, 0);
   let n = 0;
   for (const alan of alanlar) {
     const [x0, y0, x1, y1] = [alan[0] * w, alan[1] * h, alan[2] * w, alan[3] * h].map(Math.round);
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       const j = y * w + x, o = j * 4, i = j * 3;
-      const pay = Math.max(0, Math.min(raw[i], raw[i + 2]) - raw[i + 1]) / top, a = 1 - pay;
+      if (gorunen && !px[o + 3]) continue;
+      let pay = Math.max(0, fazla(raw, i)) / top;
+      if (sicak && x >= sicak.alan[0] * w && y >= sicak.alan[1] * h && x < sicak.alan[2] * w && y < sicak.alan[3] * h && raw[i] > raw[i + 2] + 45)
+        pay = Math.max(pay, (raw[i + 1] - sicak.oran * raw[i]) / (B[1] - sicak.oran * B[0]));
+      const a = 1 - pay;
       if (a < taban) { px[o + 3] = 0; continue; }
       for (let k = 0; k < 3; k++) px[o + k] = Math.max(0, Math.min(255, Math.round((raw[i + k] - pay * B[k]) / a)));
       px[o + 3] = Math.round(255 * Math.min(1, (a - taban) / (0.95 - taban)));
@@ -275,8 +303,26 @@ function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, n
   return n;
 }
 
-/** Bir kayıt: zemin ayır → çokgen silme / ışık dekontaminasyonu / üst kesme → bileşen kuralı → kırp → 512 → (ayna) WebP. `girdi`: dosya yolu ya da { buf } (kolaj kutusu). */
-async function kes(girdi, kayit, { onceki } = {}) {
+/**
+ * BIYOM-BINEK `pembeKenar` { en, oran }: figürün sol kenarında zeminden yansımış pembe ton (Mamut Ayı'nın sırt kürkü): satırın ilk opak
+ * pikselinden `en` (figür eninin oranı) kadar içeride B, G × `oran`a iner ve kenara doğru güçlenir; parlaklık ve çizgi aynı kalır.
+ */
+function kenarTonu(px, w, h, { en, oran }) {
+  const k = kutu(px, w, h, 0), pay = (k.x1 - k.x0) * en;
+  for (let y = k.y0; y <= k.y1; y++) {
+    let x0 = k.x0; while (x0 <= k.x1 && px[(y * w + x0) * 4 + 3] < 24) x0++;
+    for (let x = x0; x <= Math.min(k.x1, x0 + pay); x++) {
+      const o = (y * w + x) * 4, [r, g, b] = [px[o], px[o + 1], px[o + 2]], hedef = g * oran;
+      if (r <= g || b <= hedef) continue;
+      const t = Math.min(1, 2 * (1 - (x - x0) / pay));
+      px[o + 2] = Math.round(b + (hedef - b) * t);
+      px[o + 1] = Math.min(255, Math.round(g + (b - hedef) * 0.12 * t));
+    }
+  }
+}
+
+/** Bir kayıt: zemin ayır → çokgen silme / ışık dekontaminasyonu / üst kesme → bileşen kuralı → yalnız figürün tamponu. `girdi`: dosya yolu ya da { buf } (kolaj kutusu). */
+async function ayir(girdi, kayit, { onceki } = {}) {
   const z = onceki ?? await zeminAyir(girdi, { work: 4096, icKip: kayit.icKip ?? 'varsayilan', ...(kayit.holeMin ? { holeMin: kayit.holeMin } : {}) });
   const { px, w, h, dist, T1 } = z;
   let efektSilinen = 0;
@@ -292,24 +338,86 @@ async function kes(girdi, kayit, { onceki } = {}) {
     const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
     renkAnahtari(px, data, w, h, z.zemin, kayit.anahtar);
   }
+  if (kayit.pembeKenar) kenarTonu(px, w, h, kayit.pembeKenar);
   if (kayit.ustKes) for (let y = 0; y < Math.round(h * kayit.ustKes); y++) for (let x = 0; x < w; x++) px[(y * w + x) * 4 + 3] = 0;
   const { comps } = bilesenler(px, w, h);
   const keep = tutulan(comps, w, h, dist, T1, kayit);
   const buf = figurTampon(px, w, h, { parcalar: keep });
+  return {
+    buf, w, h,
+    olc: {
+      hamBoyut: [z.meta.width, z.meta.height], zemin: hex(z.zemin), esik: [Math.round(z.T0), Math.round(z.T1)], icBosluk: z.holes,
+      atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}),
+    },
+  };
+}
+
+/** Tek kayıt: `ayir` → kırp → 512 → (ayna) WebP. */
+async function kes(girdi, kayit, secenek) {
+  const { buf, w, h, olc } = await ayir(girdi, kayit, secenek);
   const k = kutu(buf, w, h, 4);
   const cw = k.x1 - k.x0 + 1, ch = k.y1 - k.y0 + 1, s = Math.min(1, OUT_PX / Math.max(cw, ch));
   const ow = Math.round(cw * s), oh = Math.round(ch * s);
   let img = kirp(buf, w, h, k).resize(ow, oh, { kernel: 'lanczos3' });
   if (kayit.ayna) img = img.flop();
   const webp = await img.webp({ quality: 90, alphaQuality: 100 }).toBuffer();
-  return {
-    webp, boyut: [ow, oh], hamBoyut: [z.meta.width, z.meta.height], zemin: hex(z.zemin), esik: [Math.round(z.T0), Math.round(z.T1)], icBosluk: z.holes,
-    atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}),
+  return { webp, boyut: [ow, oh], ...olc };
+}
+
+/**
+ * BIYOM-BINEK: eyersiz (varsayılan) ve eyerli hâl tek ölçekte, aynı tuvalde: gövde iki görselde aynı boyda ve aynı yerdedir. `eyer.hiza`
+ * [ölçek, dx, dy]: eyerli çizim noktası = ölçek × eyersiz çizim noktası + (dx, dy) (kaynak px; ölçüm: gövdenin normalize korelasyonu).
+ * Tuval iki figürün ortak kutusu, uzun kenar 512.
+ */
+async function kesCift(src, srcEyer, kayit) {
+  const [A, E] = await Promise.all([ayir(src, kayit), ayir(srcEyer, { ...kayit, ...kayit.eyer })]);
+  const [S, dx, dy] = kayit.eyer.hiza ?? [1, 0, 0];
+  const ka = kutu(A.buf, A.w, A.h, 4), ke = kutu(E.buf, E.w, E.h, 4);
+  const a = { x0: ka.x0 * S + dx, y0: ka.y0 * S + dy, x1: (ka.x1 + 1) * S + dx, y1: (ka.y1 + 1) * S + dy };
+  const X0 = Math.min(a.x0, ke.x0), Y0 = Math.min(a.y0, ke.y0), X1 = Math.max(a.x1, ke.x1 + 1), Y1 = Math.max(a.y1, ke.y1 + 1);
+  const s = Math.min(1, OUT_PX / Math.max(X1 - X0, Y1 - Y0)), ow = Math.round((X1 - X0) * s), oh = Math.round((Y1 - Y0) * s);
+  const koy = async (p, k, q) => {
+    const left = Math.round((q.x0 - X0) * s), top = Math.round((q.y0 - Y0) * s);
+    const g = Math.min(ow - left, Math.round((q.x1 - q.x0) * s)), y = Math.min(oh - top, Math.round((q.y1 - q.y0) * s));
+    const input = await kirp(p.buf, p.w, p.h, k).resize(g, y, { kernel: 'lanczos3', fit: 'fill' }).png().toBuffer();
+    return sharp({ create: { width: ow, height: oh, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input, left, top }])
+      .webp({ quality: 90, alphaQuality: 100 }).toBuffer();
   };
+  return {
+    webp: await koy(A, ka, a), webpEyer: await koy(E, ke, { x0: ke.x0, y0: ke.y0, x1: ke.x1 + 1, y1: ke.y1 + 1 }), boyut: [ow, oh], ...A.olc,
+  };
+}
+
+/** Eyerli hâli olan kayıt: iki dosya, kayıtta `eyerli` yolu. Yoksa tek kesim. */
+async function kesYaz(y, src, dir) {
+  if (!y.eyer) { const r = await kes(src, y); yaz(OUT, y.id, r.webp); return r; }
+  const e = resolveSrc(dir, y.eyer.dosya);
+  if (!e) throw new Error(`${y.id}: eyerli kaynak yok (${y.eyer.dosya})`);
+  const { webpEyer, ...r } = await kesCift(src, e, y);
+  yaz(OUT, y.id, r.webp); yaz(OUT, `${y.id}-eyerli`, webpEyer);
+  return { ...r, webpEyer, eyerli: `boss/${y.id}-eyerli.webp`, eyerliKaynak: path.basename(e) };
+}
+
+/**
+ * Sürü jetonu (BIYOM-BINEK, Köz Pirana): aynı kesimin küçük kopyaları sabit düzende (`suru`: [x, y, en, açı] tuval oranı; merkez), arkadan
+ * öne. Çizim değişmez, yalnız küçültülüp dizilir.
+ */
+async function suruKes(girdi, y) {
+  const { buf, w, h, olc } = await ayir(girdi, y), k = kutu(buf, w, h, 4);
+  const tek = await kirp(buf, w, h, k).png().toBuffer();
+  const comps = [];
+  for (const [cx, cy, en, aci] of y.suru) {
+    const { data, info } = await sharp(await sharp(tek).resize({ width: Math.round(en * OUT_PX) }).png().toBuffer()).rotate(aci, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer({ resolveWithObject: true });
+    comps.push({ input: data, left: Math.round(cx * OUT_PX - info.width / 2), top: Math.round(cy * OUT_PX - info.height / 2) });
+  }
+  const webp = await sharp({ create: { width: OUT_PX, height: OUT_PX, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(comps)
+    .webp({ quality: 90, alphaQuality: 100 }).toBuffer();
+  return { webp, boyut: [OUT_PX, OUT_PX], ...olc };
 }
 
 /** Kısmi çalıştırmada (`--kimlik`) kontrol sayfası bütün grubu göstersin: kesilmeyen kaydın görseli diskten. */
 const diskten = (id) => { const p = path.join(OUT, `${id}.webp`); return fs.existsSync(p) ? fs.readFileSync(p) : null; };
+const diskKontrol = (y, liste) => { for (const id of [y.id, ...(y.eyer ? [`${y.id}-eyerli`] : [])]) { const b = y.ayni ? null : diskten(id); if (b) liste.push([id, b]); } };
 const yaz = (dir, id, b) => { if (!DRY) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, `${id}.webp`), b); } };
 const prev = fs.existsSync(JSON_YOL) ? JSON.parse(fs.readFileSync(JSON_YOL, 'utf8')) : {};
 const veri = { yaratik: { ...(prev.yaratik ?? {}) }, ikinci: { ...(prev.ikinci ?? {}) }, npc: { ...(prev.npc ?? {}) }, giris: { ...(prev.giris ?? {}) },
@@ -319,18 +427,21 @@ const kontrol = { yaratik: [], karaMalek: [], fuzyon: [] };
 const secili = (id) => !ONLY || ONLY.includes(id);
 
 if (!GRUP || GRUP === 'yaratik') for (const y of YARATIK) {
-  if (!secili(y.id)) { const b = diskten(y.id); if (b) kontrol.yaratik.push([y.id, b]); continue; }
-  const src = resolveSrc(y.binek ? path.join(SRC_BINEK, y.binek) : SRC_BOSS, y.dosya);
+  if (!secili(y.id)) { diskKontrol(y, kontrol.yaratik); continue; }
+  if (y.ayni) continue;
+  const dir = y.binek ? path.join(SRC_BINEK, y.binek) : SRC_BOSS, src = resolveSrc(dir, y.dosya);
   if (!src) { atlanan.push(`${y.id}: kaynak yok (${y.dosya})`); continue; }
-  const r = await kes(src, y);
-  yaz(OUT, y.id, r.webp);
-  const { webp, ...olc } = r;
+  const r = y.suru ? await suruKes(src, y) : await kesYaz(y, src, dir);
+  if (y.suru) yaz(OUT, y.id, r.webp);
+  const { webp, webpEyer, ...olc } = r;
   const satir = { dosya: `boss/${y.id}.webp`, kaynak: path.basename(src), ...(y.gorunum ? { gorunum: y.gorunum } : {}), ...(y.ayna ? { ayna: true } : {}), ...olc };
   if (y.npc) veri.npc[y.id] = { kayit: y.kayit ?? y.id, bagli: false, ...satir };
   else if (y.ikinci) veri.ikinci[y.id] = { kayit: y.kayit, bagli: false, ...satir };
   else if (y.rol === 'jeton') veri.yaratik[y.kayit] = { ...(veri.yaratik[y.kayit] ?? {}), jeton: satir.dosya, jetonKaynak: satir.kaynak };
   else veri.yaratik[y.id] = { ...(veri.yaratik[y.id]?.jeton ? { jeton: veri.yaratik[y.id].jeton, jetonKaynak: veri.yaratik[y.id].jetonKaynak } : {}), ...satir };
+  for (const a of YARATIK.filter((q) => q.ayni === y.id)) veri.yaratik[a.id] = { ...veri.yaratik[y.id], ayni: y.id };
   kontrol.yaratik.push([y.id, webp]);
+  if (webpEyer) kontrol.yaratik.push([`${y.id}-eyerli`, webpEyer]);
   console.log(y.id.padEnd(24), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, 'sızıntı', r.kenarSizinti, r.efektSilinen ? `efekt ${r.efektSilinen}` : '');
 }
 if (!GRUP || GRUP === 'giris') for (const g of GIRIS.filter((q) => secili(q.id))) {
@@ -418,12 +529,13 @@ if (!GRUP || GRUP === 'karaMalek') {
 if (!GRUP || GRUP === 'fuzyon') {
   const sayfaOnbellek = new Map();
   for (const f of FUZYON) {
-    if (!secili(f.id) && !f.ayni) { const b = diskten(f.id); if (b) kontrol.fuzyon.push([f.id, b]); continue; }
     if (f.ayni) continue;
-    const src = resolveSrc(f.binek ? path.join(SRC_BINEK, f.binek) : SRC_FUZ, f.dosya);
+    if (!secili(f.id)) { diskKontrol(f, kontrol.fuzyon); continue; }
+    const dir = f.binek ? path.join(SRC_BINEK, f.binek) : SRC_FUZ, src = resolveSrc(dir, f.dosya);
     if (!src) { atlanan.push(`${f.id}: kaynak yok (${f.dosya})`); continue; }
     let r;
-    if (f.kutu) {
+    if (f.eyer) r = await kesYaz(f, src, dir);
+    else if (f.kutu) {
       const [x0, y0, x1, y1] = f.kutu;
       let buf = await sharp(src).extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 }).png().toBuffer();
       // FUZYON-50 `boya`: kutuya giren komşu figür parçası (kaynak px dikdörtgenleri) zemin rengine boyanır; köşe zemini doğru ölçülsün.
@@ -447,11 +559,12 @@ if (!GRUP || GRUP === 'fuzyon') {
       const px = figurTampon(z.px, z.w, z.h, fig);
       r = await kes(src, f, { onceki: { ...z, px } });
     }
-    yaz(OUT, f.id, r.webp);
-    const { webp, ...olc } = r;
-    veri.fuzyon[f.id] = { dosya: `boss/${f.id}.webp`, kaynak: path.basename(src), ...(f.kutu ? { kutu: f.kutu } : { hucre: f.hucre }), ...(f.ayna ? { ayna: true } : {}), ...olc };
+    if (!f.eyer) yaz(OUT, f.id, r.webp);
+    const { webp, webpEyer, ...olc } = r;
+    veri.fuzyon[f.id] = { dosya: `boss/${f.id}.webp`, kaynak: path.basename(src), ...(f.kutu ? { kutu: f.kutu } : f.hucre !== undefined ? { hucre: f.hucre } : {}), ...(f.ayna ? { ayna: true } : {}), ...olc };
     for (const a of FUZYON.filter((q) => q.ayni === f.id)) veri.fuzyon[a.id] = { ...veri.fuzyon[f.id], ayni: f.id };
     kontrol.fuzyon.push([f.id, webp]);
+    if (webpEyer) kontrol.fuzyon.push([`${f.id}-eyerli`, webpEyer]);
     console.log(f.id.padEnd(18), r.boyut.join('x').padEnd(9), 'zemin', r.zemin, 'atılan', r.atilanParca, r.efektSilinen ? `efekt ${r.efektSilinen}` : '');
   }
 }

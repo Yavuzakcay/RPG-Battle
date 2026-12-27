@@ -21,6 +21,7 @@ import { bodyOf } from '../body';
 import { yaklasma163On } from '../yaklasma163Surum';
 import { govde169On, yakinCapalar169 } from '../govde169';
 import { govdeSigar169 } from '../cagriYeri165';
+import { lavaGirer } from '../lavCore';
 
 type Try = (state: BattleState, actor: Combatant, cmd: Command) => { ok: boolean };
 type Cost = (h: Offset, prev: Offset) => number | null;
@@ -30,7 +31,7 @@ export const climbAiStats = { calls: 0, fields: 0 };
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const standable = (s: BattleState, h: Offset, me: string): boolean => {
   const t = terrainAt(s, h);
-  return t.movement !== 'blocked' && t.movement !== 'deadly' && !occupantAt(s, h, me);
+  return t.movement !== 'blocked' && (t.movement !== 'deadly' || lavaGirer(s, s.combatants[me])) && !occupantAt(s, h, me);
 };
 
 /** Çok kaynaklı Dijkstra: her altıgenden düşman yanına yürüyüş maliyeti (ters yön: `cost(cur, n)`). */

@@ -1,14 +1,26 @@
 {
-  "not": "Görev BINEK-DENIZ-HAVA (yalnız görünüm, elle): binicinin kalçasının oturduğu yer, binek görselinin eni ve boyunun oranı [x, y] (soldan, üstten; görsel sağa bakarken). Listede olmayan binekte eski yığın kayması. Okuyan: `src/ui/binekFigur.ts` `oturmaYeri`.",
+  "not": "Görev BINEK-DENIZ-HAVA (yalnız görünüm, elle): binicinin kalçasının oturduğu yer, binek görselinin eni ve boyunun oranı [x, y] (soldan, üstten; görsel sağa bakarken). Eyerli görseli olan binekte eyerli görselin adıyla. Listede olmayan binekte eski yığın kayması. Okuyan: `src/ui/binekFigur.ts` `oturmaYeri`.",
   "yer": {
     "monsters/griffon.webp": [0.45, 0.51],
     "monsters/hippogriff.webp": [0.44, 0.54],
     "monsters/pegasus.webp": [0.43, 0.54],
     "boss/skyelk.webp": [0.47, 0.57],
-    "boss/manta-otter.webp": [0.57, 0.38],
     "boss/coral-tortoise.webp": [0.47, 0.13],
     "boss/coral-seadragon.webp": [0.4, 0.42],
-    "boss/night-raven.webp": [0.62, 0.45],
-    "boss/white-eagle.webp": [0.62, 0.44]
+    "boss/lava-seadragon.webp": [0.38, 0.4],
+    "boss/manta-otter-eyerli.webp": [0.58, 0.4],
+    "boss/night-raven-eyerli.webp": [0.63, 0.47],
+    "boss/white-eagle-eyerli.webp": [0.63, 0.45],
+    "boss/polar-kangal-eyerli.webp": [0.44, 0.19],
+    "boss/polar-horse-eyerli.webp": [0.45, 0.23],
+    "boss/polar-camel-eyerli.webp": [0.39, 0.22],
+    "boss/crag-goat-eyerli.webp": [0.55, 0.385],
+    "boss/scaled-ox-eyerli.webp": [0.44, 0.14],
+    "boss/ember-axolotl-eyerli.webp": [0.54, 0.21],
+    "boss/basalt-rhino-eyerli.webp": [0.475, 0.12],
+    "boss/ember-oryx-eyerli.webp": [0.575, 0.4],
+    "boss/kiwi-camel.webp": [0.42, 0.2],
+    "boss/bogmaw.webp": [0.42, 0.24],
+    "monsters/giant-toad.webp": [0.36, 0.3]
   }
 }

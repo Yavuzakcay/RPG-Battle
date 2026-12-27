@@ -79,6 +79,14 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | koro-yi-nisyan | Choir of Oblivion / Koro-yı Nisyan | boss | H | aberration | 17 | 19 | 250 | +14 | 21 | 76 / 72 | 40 ft | Bite 2d10+8 ×2; Slam 2d8+8 ×2; Frost Breath 17d8 (tek) | 3 | Yerleşimler |
 | night-raven | Night Raven / Gece Kuzgunu | sıradan | L | beast | 2 | 14 | 45 | +6 | 12 | 17 / 16 | 10 ft, uçma 80 | Beak 1d8+4; Talons 1d8+4 | — | Dağ |
 | white-eagle | White Eagle / Ak Kartal | sıradan | L | beast | 2 | 13 | 59 | +6 | 12 | 17 / 16 | 10 ft, uçma 80 | Beak 1d8+4; Talons 1d8+4 | — | Dağ |
+| polar-horse | Polar Horse / Kutup Atı | sıradan | L | beast | 1 | 11 | 34 | +7 | 12 | 9 / 9 | 40 ft | Hooves 1d8+5 | — | Buzul |
+| polar-camel | Polar Camel / Kutup Devesi | sıradan | L | beast | 2 | 12 | 68 | +7 | 13 | 9 / 9 | 40 ft | Claw 1d8+5 | — | Buzul |
+| desert-bear | Desert Bear / Çöl Ayısı | sıradan | L | beast | 3 | 12 | 93 | +7 | 13 | 20 / 20 | 40 ft | Bite 1d10+5; Claw 1d10+5 | — | Çöl |
+| ember-axolotl | Ember Axolotl / Kor Aksolotl | sıradan | L | beast | 3 | 14 | 102 | +5 | 13 | 18 / 18 | 30 ft | Bite 1d10+3; Tail 1d8+3 | — | Volkan |
+| lava-seadragon-young | Young Lava Seadragon / Genç Lav Ejderi | sıradan | L | beast | 2 | 14 | 60 | +5 | 12 | 14 / 15 | 30 ft | Bite 1d10+3; Tail 1d8+3; Magma Jet 3d8 (tek) | — | Volkan |
+| lava-seadragon | Lava Seadragon / Lav Ejderi | sıradan | H | beast | 6 | 16 | 125 | +8 | 15 | 41 / 41 | 30 ft | Bite 4d8+5; Tail 3d8+5; Magma Jet 6d8 (tek) | — | Volkan |
+| lava-seadragon-elder | Elder Lava Seadragon / Ulu Lav Ejderi | sıradan | H | beast | 12 | 18 | 200 | +12 | 18 | 76 / 76 | 30 ft | Bite 6d10+8; Tail 6d8+8; Magma Jet 10d8 (tek) | — | Volkan |
+| swarm-of-cinder-piranhas | Swarm of Cinder Piranhas / Köz Pirana Sürüsü | sürü | M | beast | 2 | 13 | 45 | +5 | 11 | 15 / 15 | 5 ft | Bites 2d4+3 | — | Volkan |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 
@@ -127,7 +135,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | silkbat | İp Yarasası | Bat + Spider | T | 12 | 1 | 15, uçma 30, tırmanma 20 | Bite (Bat) +4 1; Bite (Spider) +4 1 | Spider Climb | 0 | 1/8 |
 | horned-tyrant | Boynuzlu Tiran | Tyrannosaurus Rex + Triceratops | H | 14 | 125 | 50 | Bite +10 4d12+7; Gore +10 2d12+7 (Multiattack) | — | 7 | 6 |
 | lanternfin | Fener Yunusu | Yunus (vekil Reef Shark) + Fener balığı (vekil Piranha) | M | 13 | 12 | 5, yüzme 35 | Bite (Dolphin) +1 2d4-1; Bite (Anglerfish) +5 1 | Pack Tactics, Water Breathing | 1/4 | 1/8 |
-| kiwi-camel | Deve Kuşu | Camel + Kivi (vekil Owl) | L | 11 | 9 | 30 | Bite +1 1d4-1; Talons +2 1 | — | 1/8 | 0 |
+| kiwi-camel | Deve Kuşu | Camel + Kivi (vekil Owl) | L | 11 | 9 | 60 | Bite +1 1d4-1; Talons +2 1 | — | 1/8 | 0 |
 | bearhound | Ayı Köpek | Polar Bear + Altın köpek (vekil Mastiff) | L | 12 | 24 | 40, yüzme 40 | Rend +5 1d8+3; Bite +5 1d6+3 (Multiattack) | — | 1 | 1 |
 | trunk-penguin | Hortumlu Penguen | Elephant + Penguen (vekil Crab) | H | 12 | 40 | 30, yüzme 20 | Gore +4 2d8+2; Claw +2 1 (Multiattack) | Amphibious | 2 | 1/2 |
 | hornback-ape | Gergedan Maymun | Giant Ape + Rhinoceros | H | 13 | 107 | 40, tırmanma 40 | Fist +9 3d10+6; Gore +9 2d8+6 (Multiattack) | — | 5 | 4 |
@@ -163,6 +171,11 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | coral-seadragon-young | Genç Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | L | 14 | 60 | 30, yüzme 40 | Bite +5 1d10+3; Tail +5 1d8+3; Water Jet +0 3d8 (Multiattack) | Amphibious | 2 | 2 |
 | coral-seadragon | Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | H | 16 | 125 | 30, yüzme 60 | Bite +8 4d8+5; Tail +8 3d8+5; Water Jet +0 6d8 (Multiattack) | Amphibious | 6 | 6 |
 | coral-seadragon-elder | Ulu Mercan Ejderi | Plesiozor (vekil Plesiosaurus) + Deniz kaplumbağası (vekil Archelon) | H | 18 | 200 | 30, yüzme 80 | Bite +12 6d10+8; Tail +12 6d8+8; Water Jet +0 10d8 (Multiattack) | Amphibious | 12 | 12 |
+| polar-kangal | Kutup Kangalı | Polar Bear + Sivas kangalı (vekil Mastiff) | L | 13 | 60 | 60 | Claw +6 1d6+4; Bite +6 1d6+4 (Multiattack) | — | 2 | 2 |
+| crag-goat | Sarp Keçi | Dağ keçisi (vekil Giant Goat) + Geko (vekil Giant Lizard) | L | 14 | 45 | 50, tırmanma 40 | Ram +5 2d6+3; Bite +5 1d8+3 | Spider Climb | 1 | 1 |
+| scaled-ox | Pullu Öküz | Misk öküzü (vekil Mule) + Pangolin (vekil Giant Badger) | L | 17 | 75 | 30 | Gore +7 2d8+5; Tail +7 1d8+5 | Beast of Burden | 3 | 3 |
+| basalt-rhino | Bazalt Gergedan | Rhinoceros + Ankylosaurus | H | 17 | 115 | 30 | Gore +9 2d8+6; Tail +9 1d10+6 (Multiattack) | Beast of Burden | 5 | 5 |
+| ember-oryx | Kor Oriks | Oriks (vekil Elk) + Kertenkele (vekil Giant Lizard) | L | 14 | 60 | 60 | Gore +6 2d10+4; Bite +6 1d8+4 | — | 2 | 2 |
 
-Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): reachhorse: Compression; ravenbaboon: Mimicry; walrus-yak: Beast of Burden.
+Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): reachhorse: Compression; ravenbaboon: Mimicry; walrus-yak: Beast of Burden; scaled-ox: Beast of Burden; basalt-rhino: Beast of Burden.
 <!-- /uret:fuzyon-stat -->

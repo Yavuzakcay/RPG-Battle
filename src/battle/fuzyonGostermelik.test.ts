@@ -21,6 +21,7 @@ import { gucOf } from './katalog109Data';
 import { CURRENT_RULES } from './ruleVersion';
 import fuzyonJson from '../../data/canavarlar-fuzyon.json';
 import tr from '../../data/aciklamalar-tr-canavar.json';
+import { lavKaydi } from './lavCore';
 import en from '../../data/aciklamalar-en-canavar.json';
 
 const F = fuzyonJson as unknown as { kaynak: Record<string, [string, string]>; canavarlar: Array<{ id: string; name: string }> };
@@ -49,9 +50,9 @@ const vur = (s: BattleState, actorId: string, name: string, targetId = 'A') =>
   run(s, { type: 'monster_attack', actorId, targetId, attackIndex: s.combatants[actorId]!.attacks.findIndex((a) => a.name === name) });
 const saldiri = (r: ReturnType<typeof run>) => r.events.find((e) => e.type === 'attack_resolved') as Extract<(typeof r.events)[number], { type: 'attack_resolved' }>;
 
-describe('31 füzyonun taraması', () => {
+describe('36 füzyonun taraması', () => {
   it('seçilen saldırının ebeveyndeki motor etkisi (A2 eki, süreli durum) füzyonda da var', () => {
-    expect(YENI).toHaveLength(31);
+    expect(YENI).toHaveLength(36);
     let bagli = 0;
     for (const id of YENI) for (const a of getMonster(id).attacks) {
       const ad = a.name.replace(/ \(.*\)$/, '');
@@ -80,6 +81,8 @@ describe('31 füzyonun taraması', () => {
       'Running Leap': (c) => !!c.effects?.some((e) => e.leap),
       // Bağın kendisi `src/battle/binekDenizHava.test.ts`'te; burada kuralının veride olduğu.
       'Coral Shell': (_c, id) => !!gucOf({ kuralSurumu: CURRENT_RULES }, id)?.ozel?.binekBag,
+      // Lav kuralı `lav224.test.ts`'te; burada işaretinin veride olduğu.
+      Lavaproof: (_c, id) => lavKaydi({ kuralSurumu: CURRENT_RULES }, { monsterId: id })?.tur === 'dayanir',
       'Beast of Burden': (_c, id) => /Savaş dışı/.test(TR[`${id}/trait:beast-of-burden`]!) && /Out of combat/.test(EN[`${id}/trait:beast-of-burden`]!),
     };
     const oz = (fuzyonJson as unknown as { ozellikler: Record<string, Array<{ ad: string; tur: string }>> }).ozellikler;

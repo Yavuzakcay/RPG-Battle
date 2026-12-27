@@ -19,6 +19,7 @@ import { exhaustionGain } from './deathWard';
 import { commandEndHookEvents, turnEndHookEvents, turnStartHookEvents } from './turnHooks';
 import { auraOwnerTurnEvents, auraTriggerEvents } from './auraCore';
 import { executeDismount, executeMount, riderCleanup } from './mounted';
+import { lavCleanup } from './lav';
 import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds } from './binekMb2';
 import { binekMb2On } from './binekMb2Surum';
 import { binek223On } from './binek223Surum';
@@ -486,6 +487,13 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   // Kuyruk K54b: kayıtlı komut sonu kancaları (imza: Ortak Şifa, Peşini Bırakmayan).
   const hookedEnd = commandEndHookEvents(state, next, events, cmd, rng, applyEvents);
   if (hookedEnd.length) { next = applyEvents(next, hookedEnd); events = [...events, ...hookedEnd]; }
+  // Görev BIYOM-BINEK (224+): lava gelen ya da lavda korumasını yitiren (binek, biçim, uçuş) tek denetimden geçer; ölüm savaşı bitirebilir.
+  const lavEvs = lavCleanup(next, state, rng);
+  if (lavEvs.length) {
+    next = applyEvents(next, lavEvs); events = [...events, ...lavEvs];
+    const kazanan = next.goals || next.status !== 'active' ? null : winnerOf(next);
+    if (kazanan) { const bitti: BattleEvent = { type: 'battle_finished', winner: kazanan, ...(retreatedLoser(next, kazanan) ? { retreat: true } : {}) }; next = applyEvents(next, [bitti]); events = [...events, bitti]; }
+  }
   // Görev A1: ortak can havuzu üyeleri komutun sonunda havuzun HP'sine eşitlenir.
   const pooled = poolSyncEvents(next);
   if (pooled.length) { next = applyEvents(next, pooled); events = [...events, ...pooled]; }
@@ -866,7 +874,7 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const watch = dragonRoundEvents(current, rng);
         events.push(...watch);
         current = applyEvents(current, watch);
-        const rising = roundStartMapEvents(current);
+        const rising = roundStartMapEvents(current, rng);
         events.push(...rising);
         current = applyEvents(current, rising);
         // Görev SRD-KALAN: salınmış taş (Rolling Stone).

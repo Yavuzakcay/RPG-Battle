@@ -9,6 +9,8 @@ import { distance, neighbors, type Offset } from '../rules/hex';
 import { sightBlockedBetween } from './cover';
 import { canSee, lightLevelAt } from './maprules';
 import { arrivalOccupant, bodyFitProblem, hexLabel, placeProblem, stackFitProblem } from './movement';
+import { biyom224On } from './biyom224Surum';
+import { lavaGirer } from './lavCore';
 import { reachToHex } from './body';
 import { govde165 } from './mesafe165';
 import type { BattleEvent, BattleState, Combatant } from './types';
@@ -22,7 +24,7 @@ export interface TeleportSpec { rangeFt: number; sight: boolean; trees?: boolean
 /** Hedef altıgen sorunu (yoksa null). */
 export function teleportProblem(state: BattleState, actor: Combatant, to: Offset, spec: TeleportSpec): string | null {
   if (!state.map || !actor.pos) return 'Işınlanma yalnızca haritalı savaşta.';
-  const why = placeProblem(state, to);
+  const why = biyom224On(state) && lavaGirer(state, actor) ? placeProblem(state, to, { ...actor, swimFt: undefined }) : placeProblem(state, to);
   if (why) return why;
   if (to.col === actor.pos.col && to.row === actor.pos.row) return 'Zaten oradasın.';
   // Görev GEM-TAM Faz 1 (132+, `syncAuras`): Gamma Attribute 20 aurasındaki düşman ışınlanamaz.

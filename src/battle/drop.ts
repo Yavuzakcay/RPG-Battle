@@ -17,6 +17,7 @@ import { applyEvents, speedHexes } from './reduce';
 import { altitudeOf } from './altitude';
 import { bandOf } from './cells';
 import { isAirborne } from './flight';
+import { lavaGirer } from './lavCore';
 import { k73bOn } from './adjacency';
 import { landingFt, standHeights, standingOn } from './stand';
 import { k9Ft } from './vertical';
@@ -51,7 +52,7 @@ export function dropPlan(state: BattleState, actor: Combatant, to: Offset): Drop
   const land = landingFt(state, to, rel);
   const t = terrainAt(state, to);
   if (land === 0 && (t.movement === 'blocked' || t.outOfBounds)) return `${t.name}: oraya inilemez.`;
-  if (land === 0 && t.movement === 'deadly') return `${t.name}: gönüllü olarak girilemez.`;
+  if (land === 0 && t.movement === 'deadly' && !lavaGirer(state, actor)) return `${t.name}: gönüllü olarak girilemez.`;
   const ft = rel - land;
   if (ft < 5) return 'Düşülecek yükseklik yok.';
   if (!same && occupantAt(state, to, actor.id, bandOf(actor, rel))) return 'Dolu.';

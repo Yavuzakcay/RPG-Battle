@@ -178,6 +178,18 @@
         "Bite": 1,
         "Tail": 1
       }
+    },
+    "polar-kangal": {
+      "en": {
+        "Claw": 1,
+        "Bite": 1
+      }
+    },
+    "basalt-rhino": {
+      "en": {
+        "Gore": 1,
+        "Tail": 1
+      }
     }
   }
 }

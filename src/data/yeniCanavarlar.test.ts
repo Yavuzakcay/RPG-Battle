@@ -43,6 +43,15 @@ const TABLO: Record<string, [string, string, string, number]> = {
   'koro-yi-nisyan': ['boss', 'H', 'aberration', 17], 'gonca-i-bukrek': ['buyukBoss', 'G', 'monstrosity', 27],
   // Görev BINEK-DENIZ-HAVA: füzyon olmayan iki binek kuş.
   'night-raven': ['siradan', 'L', 'beast', 2], 'white-eagle': ['siradan', 'L', 'beast', 2],
+  // Görev BIYOM-BINEK: füzyon olmayan biyom ve lav yaratıkları.
+  'polar-horse': ['siradan', 'L', 'beast', 1],
+  'polar-camel': ['siradan', 'L', 'beast', 2],
+  'desert-bear': ['siradan', 'L', 'beast', 3],
+  'ember-axolotl': ['siradan', 'L', 'beast', 3],
+  'lava-seadragon-young': ['siradan', 'L', 'beast', 2],
+  'lava-seadragon': ['siradan', 'H', 'beast', 6],
+  'lava-seadragon-elder': ['siradan', 'H', 'beast', 12],
+  'swarm-of-cinder-piranhas': ['suru', 'M', 'beast', 2],
 };
 const LANETLI = ['cursed-gladiator', 'cursed-king', 'cursed-oathbreaker', 'cursed-executioner', 'cursed-judge', 'cursed-jailer'];
 const lrBeklenen = (cr: number) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
@@ -55,7 +64,7 @@ beforeAll(async () => {
 });
 
 describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
-  it('37 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
+  it('45 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
     expect(Y.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(yeniMonsters().map((m) => m.id)).toEqual(Y.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);

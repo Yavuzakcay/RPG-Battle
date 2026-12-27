@@ -11,6 +11,7 @@
 import binekData from '../../data/binek.json';
 import { isIncapacitated, MOVE_ONLY_COMMANDS } from '../rules/conditions';
 import { binekMb2On } from './binekMb2Surum';
+import { biyom224On } from './biyom224Surum';
 import { BINEK223_VERSION, binek223On } from './binek223Surum';
 import { gucKimligi, gucOf } from './katalog109Data';
 import type { BattleState, Combatant, Command } from './types';
@@ -18,8 +19,10 @@ import type { BattleState, Combatant, Command } from './types';
 const TRAINED = new Set<string>((binekData as { egitimli?: string[] }).egitimli ?? []);
 /** Görev BINEK-DENIZ-HAVA (223+): deniz ve hava binekleri. */
 const TRAINED_223 = new Set<string>([...TRAINED, ...((binekData as { egitimli223?: string[] }).egitimli223 ?? [])]);
+/** Görev BIYOM-BINEK (224+): biyom ve lav binekleri. */
+const TRAINED_224 = new Set<string>([...TRAINED_223, ...((binekData as { egitimli224?: string[] }).egitimli224 ?? [])]);
 /** Kayıt eğitimli binek mi (güncel kurallar; kart ve düdük penceresi): liste, kaydın bayrağı ya da binek bağı. */
-export const egitimliBinek = (m: { id: string; egitimli?: boolean }): boolean => !!m.egitimli || TRAINED_223.has(m.id) || !!gucOf({ kuralSurumu: BINEK223_VERSION }, m.id)?.ozel?.binekBag;
+export const egitimliBinek = (m: { id: string; egitimli?: boolean }): boolean => !!m.egitimli || TRAINED_224.has(m.id) || !!gucOf({ kuralSurumu: BINEK223_VERSION }, m.id)?.ozel?.binekBag;
 
 /**
  * Binek kontrollü olabilir mi (veriden). 223+: çağrılan yaratığa binilebiliyorsa (`summon.mount`) eğitimli olanı (liste, bayrak, binek
@@ -28,7 +31,7 @@ export const egitimliBinek = (m: { id: string; egitimli?: boolean }): boolean =>
 export function mountControlled(m: Pick<Combatant, 'summon' | 'monsterId' | 'egitimli'>, state: Pick<BattleState, 'kuralSurumu'> = {}): boolean {
   if (m.summon && (m.summon.mount?.controlled || !m.summon.mount || !binek223On(state))) return !!m.summon.mount?.controlled;
   // Kuyruk K75: canavar verisindeki `egitimli` bayrağı (özel canavar) listeye ek; bayrak yalnız yeni savaşta kurulur.
-  return !!m.egitimli || (!!m.monsterId && (binek223On(state) ? TRAINED_223 : TRAINED).has(m.monsterId));
+  return !!m.egitimli || (!!m.monsterId && (biyom224On(state) ? TRAINED_224 : binek223On(state) ? TRAINED_223 : TRAINED).has(m.monsterId));
 }
 
 /** 74+: binek şu an kontrollü mü (binicisi üstünde, ayakta ve Incapacitated değil). */

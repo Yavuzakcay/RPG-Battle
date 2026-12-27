@@ -154,6 +154,7 @@ const cutsRegen = (type: string | undefined): boolean => type === 'fire' || type
 const regenCuttable = (t: Combatant): boolean => t.regeneration > 0 && t.regenAtesAsit !== false;
 import { resourceLeft, type AttackOption, type BattleState, type Combatant, type Command, type CommandContext, type CunningOption } from './types';
 import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flight';
+import { lavaGirer, lavAyrilinca, lavIsisizi } from './lavCore';
 import { suzulmeKotuYerde, suzulmeYasak } from './suzulme';
 import { bossSuzulur, KANAT_ID } from './suzulmeCore';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
@@ -1425,6 +1426,8 @@ function deadlyShove(state: BattleState, actor: Combatant, foes: Combatant[]): C
     const to = shoveHex(actor, f, state);
     if (!to || !f.pos) continue;
     const out = pushOutcome(state, f, f.pos, to);
+    // Görev BIYOM-BINEK (224+): lavın öldürmediği (dayanan, lav bineğinden düşen) itme fırsatı sayılmaz.
+    if (out.ok && out.kind === 'lava' && lavAyrilinca(state, f) !== 'olur') continue;
     if (!out.ok || !(out.kind === 'lava' || out.kind === 'chasm' || out.kind === 'bog' || out.kind === 'stairwell'
       || (out.kind === 'fall' && out.fallFeet >= 20))) continue;
     // PR E (206+): itilme korumalı hedefte aynı eşik (avantajlı kurtarmayı %30 kaçırmak için fark 12); 5 ft'i kısalan hiç itilmez.
@@ -1814,12 +1817,12 @@ function risk(state: BattleState, actor: Combatant, h: Offset): number {
     if (sp?.damage && (sp.on ?? []).some((t) => t === 'move' || t === 'enter') && !(sp.ground && !groundBound(actor))) r += 20;
   }
   if (!groundBound(actor)) return r;
-  if (ayak.some((x) => isRiskyHex(state, x))) r += 50;
+  if (ayak.some((x) => isRiskyHex(state, x, actor))) r += 50;
   // Dar kenar (145+): düşme olasılığı kadar risk.
   r += kenarRiski(state, actor, h);
   if (state.map?.lavaWarning?.hexes.some((w) => ayak.some((x) => w.col === x.col && w.row === x.row))) r += 100;
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
-  if (ruleOf(state, 'lavaEdge') && ayak.some((x) => neighbors(x, size).some((n) => terrainAt(state, n).movement === 'deadly'))) r += 8;
+  if (ruleOf(state, 'lavaEdge') && !lavIsisizi(state, actor) && ayak.some((x) => neighbors(x, size).some((n) => terrainAt(state, n).movement === 'deadly'))) r += 8;
   // Kuyruk 41b: kayalık çukura girmek (hasar + tur kaybı) büyük risk.
   if (ruleOf(state, 'pitFall') && ayak.some((x) => terrainAt(state, x).rule === 'pitFall')) r += 40;
   // Kuyruk K73c (sürüm 64+): yüzme hızı olmayan derin suya yalnız zorunluysa girer (su altı savaşı cezası).
@@ -1927,12 +1930,14 @@ function reachableUncached(state: BattleState, actor: Combatant): Spot[] {
   const budget = speedHexes(actor, state) - actor.movementUsed;
   if (budget <= 0) return [];
   const costs = costsFrom(actor.pos, size, moveCostFn(state, actor), budget);
+  // Görev BIYOM-BINEK (224+): lav canlısı lavda durur.
+  const lavG = lavaGirer(state, actor);
   const out: Spot[] = [];
   for (const [key, cost] of costs) {
     if (cost === 0) continue;
     const [col, row] = key.split(',').map(Number) as [number, number];
     const to = { col, row };
-    if (occupantAt(state, to, actor.id) || terrainAt(state, to).movement === 'deadly' || terrainAt(state, to).movement === 'blocked') continue;
+    if (occupantAt(state, to, actor.id) || (terrainAt(state, to).movement === 'deadly' && !lavG) || terrainAt(state, to).movement === 'blocked') continue;
     // Kuyruk MB5 (73+): gövdesi sığmayan çapa (dar geçit, gövde altıgeninde dost) aday sayılmaz; motor zaten reddederdi.
     if (bodyUnfit(state, actor, to)) continue;
     if (izde(actor, to)) continue;
@@ -3734,7 +3739,7 @@ function basitAdim(state: BattleState, actor: Combatant, end: Command): Command 
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const cost = moveCostFn(state, actor), yol = costsFrom(actor.pos, size, cost);
   const parse = (k: string): Offset => { const [c, r] = k.split(',').map(Number); return { col: c ?? 0, row: r ?? 0 }; };
-  const durulur = (h: Offset): boolean => !['deadly', 'blocked'].includes(terrainAt(state, h).movement) && !occupantAt(state, h, actor.id) && !bodyUnfit(state, actor, h);
+  const durulur = (h: Offset): boolean => (terrainAt(state, h).movement !== 'deadly' || lavaGirer(state, actor)) && terrainAt(state, h).movement !== 'blocked' && !occupantAt(state, h, actor.id) && !bodyUnfit(state, actor, h);
   let son: Offset | null = null, enAz = Infinity;
   for (const [k, c] of yol) if (c > 0 && c < enAz && vurur(parse(k)) && durulur(parse(k))) { son = parse(k); enAz = c; }
   const ileri: Spot[] = [];

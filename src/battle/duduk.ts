@@ -37,6 +37,8 @@ import { hexToFt } from '../rules/hexScale';
 import { distance, hexKey, type Offset } from '../rules/hex';
 import { cmpCode } from '../rules/order';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext, SummonInfo } from './types';
+import { biyom224On } from './biyom224Surum';
+import { lavaGirer, lavKaro } from './lavCore';
 
 const EK_YARATIK = new Set<string>(data.ekYaratik);
 export type YoldasTuru = 'hayvan' | 'fuzyon' | 'tas' | 'dost';
@@ -83,7 +85,8 @@ export function cagriYerleri(state: BattleState, actor: Combatant): Offset[] {
   for (const [row, satir] of (state.map?.tiles ?? []).entries()) for (let col = 0; col < satir.length; col++) {
     const at = { col, row };
     // Ucuz denetim önce: engel altıgeninde ne durulur ne gövdenin çapası olur.
-    if (placeProblem(state, at, { swimFt: 1 }) === null && cagriYeriSorunu(state, actor, at) === null) out.push(at);
+    // Görev BIYOM-BINEK (224+): lav canlısı lava da çağrılır; öbürleri `yerlesmeSorunu`nda elenir.
+    if ((placeProblem(state, at, { swimFt: 1 }) === null || (biyom224On(state) && lavKaro(state, at))) && cagriYeriSorunu(state, actor, at) === null) out.push(at);
   }
   const from = actor.pos;
   if (from) out.sort((a, b) => distance(a, from) - distance(b, from) || a.row - b.row || a.col - b.col);
@@ -91,7 +94,7 @@ export function cagriYerleri(state: BattleState, actor: Combatant): Offset[] {
   return out;
 }
 /** Yerleşmeyi etkileyen her şey (boylar, yüzme, irtifa): aynıysa aynı yerlere sığar. */
-const govdeAnahtari = (state: BattleState, c: Combatant): string => `${girisBoylari(state, c).join('')}|${c.swimFt ?? 0}|${c.altitudeFt ?? 0}`;
+const govdeAnahtari = (state: BattleState, c: Combatant): string => `${girisBoylari(state, c).join('')}|${c.swimFt ?? 0}|${c.altitudeFt ?? 0}|${lavaGirer(state, c) ? 'lav' : ''}`;
 const sigmaBellek = new WeakMap<BattleState, Map<string, { boy: Combatant['size']; yerler: Offset[] } | null>>();
 /** Yoldaşın girebildiği en büyük boy ve o boyda sığdığı yerler; hiçbir yere sığmıyorsa null. */
 export function cagriSigar(state: BattleState, actor: Combatant, canavarId: string): { boy: Combatant['size']; yerler: Offset[] } | null {

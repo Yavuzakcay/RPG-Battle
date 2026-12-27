@@ -25,6 +25,7 @@ import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 import { dataHexes, ftToHex, hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { cevre166, uzak166 } from './mesafe166';
+import { lavaGirer } from './lavCore';
 
 export const HARITA_VERSION = 27;
 type Param = Record<string, unknown>;
@@ -119,7 +120,8 @@ function planProblem(state: BattleState, actor: Combatant, p: Param, ally: Comba
   if (to.col === ally.pos.col && to.row === ally.pos.row) return 'Dost zaten orada.';
   const other = occupantAt(state, to, ally.id);
   if (other) return other.side === actor.side && other.hp > 0 ? null : 'Varış altıgeni dolu.';
-  return placeProblem(state, to);
+  // Görev BIYOM-BINEK (224+): lav canlısı lava da taşınır.
+  return lavaGirer(state, ally) ? placeProblem(state, to, { ...ally, swimFt: undefined }) : placeProblem(state, to);
 }
 function planEvents(state: BattleState, actor: Combatant, ally: Combatant, to: Offset, rng: Rng): BattleEvent[] | string {
   const mark: BattleEvent = { type: 'trait_turn', actorId: actor.id, trait: planSlot(state, actor, 4) as string, key: String(state.round) };

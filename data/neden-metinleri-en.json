@@ -487,6 +487,15 @@
   }
  ],
  "sablon": {
+  "Lav (dayanır, kıyıya çıkar)": "Lava (lavaproof, climbs ashore)",
+  "Lav! 10d10 ateş, kıyıya çıkar": "Lava! 10d10 fire, climbs ashore",
+  "lava düştü, yanarak kıyıya çıktı": "fell into the lava and climbed ashore, burned",
+  "bineğiyle lava düştü, yandı": "fell into the lava with the mount and burned",
+  "lava dayanır, yanmadan kıyıya çıktı": "is lavaproof and climbed ashore unburned",
+  "Lavın üstünde inilmez: yalnız bitişik karaya.": "You can't dismount onto lava: only onto adjacent land.",
+  "{1} yalnız lava konur.": "{1} can be placed only in lava.",
+  "{1} lavdan çıkamaz.": "{1} can't leave the lava.",
+  "Hareket yetmiyor: karada yürüme hızı geçerli.": "Not enough movement: walking speed applies on land.",
   "Bu zırhla uzun atlama yapılamaz.": "You can't make a Long Jump in this armor.",
   "{1} kalktı": "{1} ended",
   "{1}: yalnız {2} giyiliyken kullanılır.": "{1}: can be used only while {2} is worn.",

@@ -1,0 +1,42 @@
+{
+ "_aciklama": "Görev BIYOM-BINEK (kural sürümü 224; src/battle/biyom.ts, src/battle/lav.ts): elle yazılır. zemin: biyom alışkanlığı (o zemin zorlu arazi sayılmaz, batırmaz); etki süren etkinin alanları (iceWalker ve normalTiles mevcut alanlar; karYurur şiddetli karda açık kar, batmaz derin batak ve batıran çamur). alisik: canavar kimliği → zemin alışkanlıkları. lav: lav canlıları: yuzer (lava girer, içinde durur; yalniz: lavdan çıkamaz), yurur (lav üstünde yürür ve durur), dayanir (giremez; itilir ya da düşerse hasarsız en yakın boş kıyıya çıkar); hizFt lavdaki hız. lavdanCikis: lav bineğinden düşen binicinin ve lav canlısı biçimi lavda biten oyuncunun hasarı. metin: Dungeondex kartı (üreticiler okur).",
+ "zemin": {
+  "buz": { "ad": { "tr": "Buz ve kar", "en": "Ice and snow" }, "etki": { "iceWalker": true, "normalTiles": ["i", "q"], "karYurur": true } },
+  "kum": { "ad": { "tr": "Kum", "en": "Sand" }, "etki": { "normalTiles": ["d"] } },
+  "camur": { "ad": { "tr": "Çamur ve batak", "en": "Mud and bog" }, "etki": { "normalTiles": ["n", "b"], "batmaz": true } }
+ },
+ "alisik": {
+  "polar-kangal": ["buz"],
+  "polar-horse": ["buz"],
+  "polar-camel": ["kum", "buz"],
+  "desert-bear": ["kum"],
+  "camel": ["kum"],
+  "kiwi-camel": ["kum"],
+  "giant-toad": ["camur"],
+  "bogmaw": ["camur"]
+ },
+ "lav": {
+  "swarm-of-cinder-piranhas": { "tur": "yuzer", "hizFt": 40, "yalniz": true },
+  "lava-seadragon-young": { "tur": "yuzer", "hizFt": 40 },
+  "lava-seadragon": { "tur": "yuzer", "hizFt": 60 },
+  "lava-seadragon-elder": { "tur": "yuzer", "hizFt": 80 },
+  "ember-axolotl": { "tur": "yurur", "hizFt": 80 },
+  "basalt-rhino": { "tur": "dayanir" },
+  "ember-oryx": { "tur": "dayanir" }
+ },
+ "lavdanCikis": { "zar": "10d10", "tur": "fire" },
+ "metin": {
+  "yuzer": { "ad": "Lava Swimmer",
+   "tr": "Lavda {hiz} ft hızla yüzer, içinde durabilir ve lavdan zarar görmez. Binicisi sırtındayken lavdan ve lav kenarının sıcağından zarar görmez; ateş büyüsü onu yine yakar.",
+   "en": "It swims through lava at a speed of {hiz} feet, can stop in it, and takes no harm from it. While on its back, its rider takes no harm from lava or the heat at its edge; fire magic still burns the rider." },
+  "yalniz": { "ad": "Lava Bound",
+   "tr": "Lavda {hiz} ft hızla yüzer ve lavdan zarar görmez. Lavdan çıkamaz; kıyıdakini lavın içinden ısırır.",
+   "en": "It swims through lava at a speed of {hiz} feet and takes no harm from it. It can’t leave the lava; it bites those on the shore from within it." },
+  "yurur": { "ad": "Lava Walker",
+   "tr": "Lavın üstünde {hiz} ft hızla yürür, üstünde durabilir ve lavdan zarar görmez. Binicisi sırtındayken lavdan ve lav kenarının sıcağından zarar görmez; ateş büyüsü onu yine yakar.",
+   "en": "It walks across lava at a speed of {hiz} feet, can stop on it, and takes no harm from it. While on its back, its rider takes no harm from lava or the heat at its edge; fire magic still burns the rider." },
+  "dayanir": { "ad": "Lavaproof",
+   "tr": "Lavda yüzemez ve lava kendi isteğiyle girmez. İtilir ya da düşerse hasar almadan en yakın boş kıyıya çıkar.",
+   "en": "It can’t swim in lava and won’t enter it willingly. If it is pushed or falls in, it climbs out onto the nearest unoccupied shore unharmed." }
+ }
+}

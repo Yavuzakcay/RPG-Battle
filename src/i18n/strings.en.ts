@@ -576,7 +576,7 @@ export const en: Strings = {
       // Görev BOSS-ADLARI-DEX: sheet boss legendary actions (teleport, self temporary HP, pull).
       teleport: (ft: number) => `Teleports up to ${ft} ft.`, buff: (d: string) => `Gains ${d} temporary Hit Points.`, pulled: (ft: number) => ` Pulled ${ft} ft.`,
       // METIN-DUZELT PR B: powers the game has but the card didn't mention (values from the data).
-      phaseOnly: 'Phase 2', senses: 'Senses', lr: (n: number) => `If it fails a saving throw, it can choose to succeed instead (${n}/Day).`, regen: (n: number) => `It regains ${n} Hit Points at the start of its turn.`,
+      phaseOnly: 'Phase 2', senses: 'Senses', biome: 'At home on', lr: (n: number) => `If it fails a saving throw, it can choose to succeed instead (${n}/Day).`, regen: (n: number) => `It regains ${n} Hit Points at the start of its turn.`,
       bonusActs: 'It can take these as a Bonus Action.', proneSave: (ab: string, dc: number) => ` On a failure the target also makes a DC ${dc} ${ab} saving throw or has the Prone condition.`,
       charge: (ft: number, ab: string, dc: number) => ` If it moved at least ${ft} ft straight toward the target, the target makes a DC ${dc} ${ab} saving throw or has the Prone condition.`,
       grapple: (dc: number) => ` The target has the Grappled condition (escape DC ${dc}).`, drain: (tur: string) => ` The target's Hit Point maximum decreases by the ${tur} damage taken.`, needs: (c: string) => ` Only a target with the ${c} condition.`,

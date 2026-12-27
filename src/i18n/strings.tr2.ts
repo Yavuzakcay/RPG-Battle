@@ -2384,7 +2384,7 @@ export const TR_EXTRA = {
       // Görev BOSS-ADLARI-DEX: kâğıt boss efsanevi eylemleri (ışınlanma, kendine geçici can, çekme).
       teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
       // METIN-DUZELT PR B: oyunda olup kartta yazmayan güçler (değerler veriden).
-      phaseOnly: 'Faz 2', senses: 'Duyular', lr: (n: number) => `Başarısız kurtarma zarını başarılı sayar (günde ${n} kez).`, regen: (n: number) => `Kendi turunun başında ${n} can yeniler.`,
+      phaseOnly: 'Faz 2', senses: 'Duyular', biome: 'Alışkın zemin', lr: (n: number) => `Başarısız kurtarma zarını başarılı sayar (günde ${n} kez).`, regen: (n: number) => `Kendi turunun başında ${n} can yeniler.`,
       bonusActs: 'Bonus eylemle kullanır.', proneSave: (ab: string, dc: number) => ` Kaybeden ayrıca ${ab} kurtarma zarı (DC ${dc}) atar; bunu da kaybederse Prone olur.`,
       charge: (ft: number, ab: string, dc: number) => ` En az ${ft} ft düz koşup vurursa hedef ${ab} kurtarma zarı (DC ${dc}) atar; kaybeden Prone olur.`,
       grapple: (dc: number) => ` Hedef yakalanır (Grappled, kaçış DC ${dc}).`, drain: (tur: string) => ` Hedefin azami canı aldığı ${hasarSoz(tur)} kadar düşer.`, needs: (c: string) => ` Yalnız ${c} hedefi çeker.`,

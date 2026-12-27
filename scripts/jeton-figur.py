@@ -40,6 +40,15 @@ def basvurular():
     return sorted(s)
 
 
+def eyer_ciftleri():
+    """Canavar kayıtlarındaki eyersiz (`avatar`) ve eyerli (`eyerli`) görsel çiftleri."""
+    s = set()
+    for ad in ('canavarlar-yeni', 'canavarlar-fuzyon'):
+        with open(os.path.join(KOK, 'data', ad + '.json'), encoding='utf-8') as h:
+            s.update((m['avatar'], m['eyerli']) for m in json.load(h)['canavarlar'] if 'eyerli' in m)
+    return sorted(s)
+
+
 def kayit(a):
     """Jetonun boyutu, figürünün en / boy oranı ve alfa kutusu."""
     im = Image.open(os.path.join(KOK, 'public', a)).convert('RGBA')
@@ -83,6 +92,16 @@ def main():
         if abs(w / h - 1) <= KARE:
             continue
         jeton[a] = kayit(a)
+    # BIYOM-BINEK: eyerli/eyersiz çift aynı tuvalde hizalı; ikisi de ortak kutuyla çizilir (gövde aynı boyda, aynı yerde durur).
+    for a, b in eyer_ciftleri():
+        if a not in jeton or b not in jeton:
+            continue
+        w, h = jeton[a]['boyut']
+        assert jeton[b]['boyut'] == [w, h], (a, b)
+        ka, kb = (jeton[x].get('kutu', [0, 0, 1, 1]) for x in (a, b))
+        k = [min(ka[0], kb[0]), min(ka[1], kb[1]), max(ka[2], kb[2]), max(ka[3], kb[3])]
+        for x in (a, b):
+            jeton[x].update(kutu=k, oran=round((k[2] - k[0]) * w / ((k[3] - k[1]) * h), 4))
     # HEX-TAKIM: uyku eşlemesindeki `monsters/` jetonu kare tuvalde yatan figürdür; kare sayılmaz, saydam kenarı `kutu`yla atılır.
     for a in olcu.get('esitUzunluk', {}):
         if a not in jeton:

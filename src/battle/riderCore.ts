@@ -6,6 +6,7 @@ import { distance, isInside, neighbors, sameHex, type Offset } from '../rules/he
 import { footprint, isMultiSize } from '../rules/footprint';
 import { hexFeetOf } from '../rules/hexScale';
 import rules from '../../data/s2-kurallar.json';
+import { biyom224On } from './biyom224Surum';
 import { binekMb3On, binekMb4On, binekOn } from './binekSurum';
 import type { BattleState, Combatant, MountRule } from './types';
 
@@ -64,10 +65,13 @@ export function bandSizeOf(state: Pick<BattleState, 'kuralSurumu'> & Partial<Pic
  * altıgen (`bodyOutsideSpots`).
  */
 export function fallOffSpot(state: Pick<BattleState, 'combatants' | 'map'> & Partial<Pick<BattleState, 'kuralSurumu' | 'multiHex' | 'multiHexMax'>>, at: Offset, mount?: Combatant): Offset | null {
-  if (mount && binekMb4On(state)) return bodyOutsideSpots(state, mount).find((h) => !bodyCovered(state, h)) ?? null;
+  // Görev BIYOM-BINEK (224+): bineğin altı lav değilse binici komşu lava değil karaya düşer.
+  const lav = (h: Offset) => biyom224On(state) && state.map?.tiles[h.row]?.[h.col] === '~';
+  const uygun = (h: Offset) => lav(at) || !lav(h);
+  if (mount && binekMb4On(state)) return bodyOutsideSpots(state, mount).find((h) => !bodyCovered(state, h) && uygun(h)) ?? null;
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
   const occupied = (h: Offset) => Object.values(state.combatants).some((o) => o.hp > 0 && !!o.pos && sameHex(o.pos, h) && !o.summon?.gone);
-  return neighbors(at, size).find((h) => !occupied(h)) ?? null;
+  return neighbors(at, size).find((h) => !occupied(h) && uygun(h)) ?? null;
 }
 
 // --- Kuyruk MB4 (kural sürümü 72; çok altıgen açıkken) ---------------------------------------------------------------
