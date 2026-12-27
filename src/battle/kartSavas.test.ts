@@ -64,11 +64,11 @@ describe('kart = savaş', () => {
     expect(fark).toEqual([]);
   });
 
-  it('kart savaştakini yazar; sözü oyundan ayrı tek silah KATALOG-TAM listesinde', () => {
+  it('kart savaştakini yazar; sözü oyundan ayrı silah yok', () => {
     const ayri = silahlar.filter((i) => tabanAdaylari(i).some((n) => JSON.stringify(silahKarti(i, n)) !== JSON.stringify(savastaki(i, n)))).map((i) => i.id);
     expect(ayri).toEqual(Object.keys(KART_SOZU));
-    expect(ayri).toEqual(['mountain-crushers-chained-monolith']);
-    expect(silahKarti(items.find((i) => i.id === ayri[0])!, 'Maul')).toMatchObject({ zar: '2d8', erisimFt: [10], menzil: [20, 60], doner: true });
+    expect(ayri).toEqual([]);
+    expect(silahKarti(items.find((i) => i.id === 'mountain-crushers-chained-monolith')!, 'Maul')).toMatchObject({ zar: '2d8', erisimFt: [10], menzil: [20, 60], doner: true });
   });
 
   it('her büyülü zırh ve kalkan: AC', () => {

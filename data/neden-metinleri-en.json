@@ -2401,7 +2401,11 @@
   "Action Surge'ün ek eylemiyle Magic eylemi yapılamaz.": "The extra action from Action Surge cannot be used for the Magic action.",
   "Çevrilecek yoldaş yok.": "There is no companion to convert.",
   "Menzilde iyileşecek yaralı dost yok.": "There is no wounded ally in range to heal.",
-  "{1}: {2} iyileşmez (Undead ve Construct'a işlemez).": "{1}: {2} can't be healed (no effect on Undead or Constructs)."
+  "{1}: {2} iyileşmez (Undead ve Construct'a işlemez).": "{1}: {2} can't be healed (no effect on Undead or Constructs).",
+  "{1}: yalnız eşyanın bedava hakkıyla yapılır; hakkın yok.": "{1}: can only be cast with the item's free use; you have none left.",
+  "{1} ft içinde bir altıgen seç.": "Pick a hex within {1} ft.",
+  "{1}: üzerinde kaldırılacak 1–{2}. seviye büyü yok.": "{1}: no level 1–{2} spell on it to remove.",
+  "Bu altıgende kaldırılacak 1–{1}. seviye büyü yok.": "No level 1–{1} spell in this hex to remove."
  },
  "veri": {
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",

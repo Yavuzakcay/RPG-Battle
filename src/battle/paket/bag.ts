@@ -17,6 +17,7 @@ import { YAKINDA_VERSION } from '../yakindaSurum';
 import { BUMERANG_VERSION } from '../bumerangSurum';
 import { SILAH_AILE_VERSION } from '../silahAileSurum';
 import { ESYA180_VERSION } from '../esya180Surum';
+import { KATALOG_GUC_VERSION } from '../katalogGucSurum';
 import type { CharacterSheet } from '../../rules/stats';
 
 export type Ilkel = Record<string, unknown> & { tur: string };
@@ -170,7 +171,11 @@ export function itemBag(names: string[], /** GECE-KATALOG-KALAN: savaşın kural
       const g = (id: string) => (own136.has(id) ? `${it.id}.${id}` : id);
       const list = o.ilkeller.filter((p) => !!ILKELLER[p.tur]).map((p) => {
         const q: Ilkel = { ...p };
-        if (q.tur === 'kaynak' && typeof q.id === 'string') {
+        // KATALOG-GUC (218 verisi): silahın kendisi bağlı mı (`bagliBuSilah` → `bagliSilah:<silah>`).
+        const katman = q.s218 as { kosul?: string[] } | undefined;
+        if (katman?.kosul?.includes('bagliBuSilah')) q.s218 = { ...katman, kosul: katman.kosul.map((x) => (x === 'bagliBuSilah' ? `bagliSilah:${bound.silah ?? ''}` : x)) };
+        // 218'in yeni kaynağı daha eski savaşçıya yazılmaz.
+        if (q.tur === 'kaynak' && typeof q.id === 'string' && !(typeof q.surumMin === 'number' && q.surumMin >= KATALOG_GUC_VERSION && ruleVersion < q.surumMin)) {
           const key = `pk-esya-${yukSahibi(it)}-${q.id}`;
           kaynaklar[g(q.id)] = key;
           // Depo kaynağı (`yenilenme: depo`) savaş başında boş; olaylarla dolar (`kaynakYenile`), karaktere yazılmaz.
@@ -233,7 +238,7 @@ export function itemSpells136(bag: PaketBag | undefined, known: readonly string[
  * kilit turu: hasar zarı (tek el / iki el), ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).
  */
 export interface WeaponProps136 { yetenek?: string; hasarTuru?: string; agirYok?: boolean; erisimFt?: number; zar?: string; zarIkiEl?: string;
-  ustalik?: string; hafif?: boolean; ikiEl?: boolean; menzil?: [number, number] }
+  ustalik?: string; /** KATALOG-GUC (218 verisi): vuruşta bu ustalıklardan biri seçilir. */ ustalikSec?: string[]; hafif?: boolean; ikiEl?: boolean; menzil?: [number, number] }
 export function weaponProps136(bag: PaketBag | undefined): Array<{ silah: string | null | undefined; props: WeaponProps136 }> {
   const out: Array<{ silah: string | null | undefined; props: WeaponProps136 }> = [];
   for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
@@ -241,7 +246,7 @@ export function weaponProps136(bag: PaketBag | undefined): Array<{ silah: string
     out.push({ silah: f.silah, props: { ...(typeof p.yetenek === 'string' ? { yetenek: p.yetenek } : {}), ...(typeof p.hasarTuru === 'string' ? { hasarTuru: p.hasarTuru } : {}),
       ...(p.agirYok === true ? { agirYok: true } : {}), ...(typeof p.erisimFt === 'number' ? { erisimFt: p.erisimFt } : {}),
       ...(typeof p.zar === 'string' ? { zar: p.zar } : {}), ...(typeof p.zarIkiEl === 'string' ? { zarIkiEl: p.zarIkiEl } : {}),
-      ...(typeof p.ustalik === 'string' ? { ustalik: p.ustalik } : {}), ...(p.hafif === true ? { hafif: true } : {}), ...(p.ikiEl === true ? { ikiEl: true } : {}),
+      ...(typeof p.ustalik === 'string' ? { ustalik: p.ustalik } : {}), ...(Array.isArray(p.ustalikSec) ? { ustalikSec: p.ustalikSec as string[] } : {}), ...(p.hafif === true ? { hafif: true } : {}), ...(p.ikiEl === true ? { ikiEl: true } : {}),
       ...(Array.isArray(p.menzil) && p.menzil.length === 2 ? { menzil: [Number(p.menzil[0]), Number(p.menzil[1])] as [number, number] } : {}) } });
   }
   return out;

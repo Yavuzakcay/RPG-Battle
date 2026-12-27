@@ -893,7 +893,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
   const count = d0.count + upcastDiceCount(m, conc.slotLevel - spell.level);
   const expr = `${count}d${d0.sides}${actor.spellMod >= 0 ? '+' : ''}${actor.spellMod}`;
   const res = resolveAttack(
-    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor), ...hedefEkZarlari(state, actor, target)] },
+    { attackBonus: actor.spellAttack ?? 0, targetAc: target.ac, mode, damage: expr, autoCritical: isAutoCritical(target.conditions, true), extra: [...attackDice(actor, true), ...hedefEkZarlari(state, actor, target)] },
     rollTag(rng, { by: actor.id }),
   );
   const raw = res.damage?.total ?? 0;

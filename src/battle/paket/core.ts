@@ -3,6 +3,7 @@
  * düğme gruplama ve savaş başı kurulumu (`withPaket`). Ağır bağımlılık yok (oluşturucu `create.ts` buradan içe aktarır).
  * Saf; zar `rng` ile.
  */
+import { spells } from '../../data';
 import type { Etki209 } from '../etki209';
 import type { Etki211 } from '../etki211';
 import { silahEsyasi, silahTabani } from '../../rules/silahKimlik';
@@ -226,9 +227,11 @@ export const dugmeOf = (c: Combatant, key: string): Dugme | undefined => dugmele
 
 /** Düğmenin hedef ihtiyacı: yaratık (tek hedef) ve/veya altıgen. */
 export function dugmeNeeds(d: Dugme): { target: 'ally' | 'enemy' | 'any' | null; hex: boolean } {
-  let target: 'ally' | 'enemy' | 'any' | null = null;
+  let target = null as 'ally' | 'enemy' | 'any' | null;
   let hex = false;
   for (const { p } of d.prims) {
+    // KATALOG-GUC (218): büyü etkisi kaldıran düğme: herhangi bir yaratık ya da altıgen.
+    if (p.tur === 'buyuKaldir') { if (p.alan === true) hex = true; else target = 'any'; continue; }
     const h = val<string>(p, 'hedef');
     const want = h === 'dusman' || h === 'vurulan' ? 'enemy' : h === 'dost' || h === 'dostVeyaKendi' ? 'ally' : null;
     if (want) target = target && target !== want ? 'any' : want;
@@ -388,9 +391,11 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   if (Object.keys(e211).length) out.e211 = e211;
   // KATALOG-GUC (218 verisi): ölüm kurtarması da dezavantajlı.
   if (p.olumDez === true) out.e218 = { olumDez: true };
+  if (typeof p.buyuOkulu === 'string') out.e218 = { okulDez: p.buyuOkulu };
+  if (p.buyuyeBagli === true && typeof p.olayBuyu === 'string') out.concentration = p.olayBuyu;
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
-    out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };
+    out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on, ...(p.yalnizBuyuSaldirisi === true ? { buyu: true } : {}) };
   }
   return out as Partial<ActiveEffect>;
 }
@@ -512,6 +517,7 @@ export function withPaket(state: BattleState): BattleState {
         const k = costOf(c, p);
         if (k) poolMin[k.id] = Math.max(poolMin[k.id] ?? c.resources[k.id] ?? 0, flatNum(p.savasBasiEnAz, c));
       }
+      if (p.tur === 'silahBagi' && p.yalnizPakt === true && !c.weaponOptions.some((o) => o.pact && o.weaponId === f.silah)) return;
       if (p.tur === 'silahBagi' && ruleVersion(state) >= 41) bonded.push(...weaponIdsFor(c, p.silah as string | undefined, false, f.silah));
       if (p.tur === 'silahFirlat' && ruleVersion(state) >= 41) thrownAdd.push(...thrownOptions(c, p, thrownAdd, f.silah));
       if (p.tur === 'tepki') { const r = reactionOf(p, c, f.key, i, (p.ad as string | undefined) ?? f.ad); if (r) reactions.push(r); }
@@ -557,6 +563,14 @@ export function withPaket(state: BattleState): BattleState {
 }
 
 /** KUCUK-MOTOR 2 (199 verisi `buyuDegisimi.turIlkBuyu`): bu turun ilk büyüsü mü (hedefler kurtulmayı dezavantajlı atar). */
+/** KATALOG-GUC (218+): bu büyüye karşı kurtarmalarını dezavantajlı atacak yaratıklar ve bitecek etkileri (Çürütme: etkiyi koyanın o okuldan ilk büyüsü). */
+export function okulDezleri(state: BattleState, id: string, spellName: string): Array<{ id: string; effectId: string; name: string }> {
+  const hepsi = Object.values(state.combatants).flatMap((t) => (t.effects ?? []).filter((e) => e.e218?.okulDez && e.sourceId === id).map((e) => ({ id: t.id, effectId: e.id, name: e.name, okul: e.e218!.okulDez })));
+  if (!hepsi.length) return [];
+  const okul = spells.find((s) => s.name === spellName)?.school;
+  return hepsi.filter((x) => x.okul === okul).map(({ okul: _o, ...x }) => x);
+}
+
 export function ilkBuyuDezavantaji(state: BattleState, id: string): boolean {
   const c = state.combatants[id];
   return !!c?.paket && c.traitTurns?.['pk-buyu'] !== turnKey(state)

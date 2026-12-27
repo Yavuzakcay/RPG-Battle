@@ -214,7 +214,6 @@
   "hafif": "Light",
   "hasar türü kuvvet": "Force damage type",
   "hasar türü nekrotik": "Necrotic damage type",
-  "hasar zarı 2d8 (Maul 2d6); Reach 10 ft ve Thrown 20/60 ft (zincirle geri döner) yok; ustalıkta Push seçimi yok (Maul: Topple)": "damage die 2d8 (Maul 2d6); no Reach 10 ft or Thrown 20/60 ft (returns on its chain); no Push choice for its mastery (Maul: Topple)",
   "iksir": "Potion",
   "isabette 10 ft geri itme taban silahta yok; Büyücü, Sorcerer ve Warlock ortak büyü odağı": "the base weapon has no 10 ft push on a hit; shared spellcasting focus for Wizards, Sorcerers, and Warlocks",
   "kalkan": "Shield",
@@ -1467,8 +1466,7 @@
     },
     "Element Uyumu (1 yük, kısa dinlenme)": {
      "ad": "Elemental Attunement (1 charge, Short Rest)",
-     "metin": "As a Bonus Action, you choose one of five elements (Acid, Fire, Cold, Lightning, or Thunder). Until a Long Rest or a new choice, you have Resistance to that element, your damaging spells of that element deal an extra 1d6 damage once per turn, and you can cast one level 3 spell of that element for free (Fireball, Lightning Bolt, or Sleet Storm, with your own spell save DC).",
-     "oyuncuNotu": "In the game, you cast the elemental spell with the staff's charge, whatever element you chose."
+     "metin": "As a Bonus Action, you choose one of five elements (Acid, Fire, Cold, Lightning, or Thunder). Until a Long Rest or a new choice, you have Resistance to that element, your damaging spells of that element deal an extra 1d6 damage once per turn, and you can cast one level 3 spell of that element for free (Fireball, Lightning Bolt, or Sleet Storm, with your own spell save DC)."
     }
    }
   },
@@ -1489,8 +1487,7 @@
     },
     "Çürütme (2 yük, uzun dinlenme 1d2)": {
      "ad": "Decay (2 charges, Long Rest 1d2)",
-     "metin": "You can expend 1 charge to give a single target Disadvantage on its saving throw against a Necromancy spell you cast this turn, or expend 2 charges to cast a level 4 Blight (30 feet, DC 15 Constitution, 8d8 Necrotic damage).",
-     "oyuncuNotu": "In the game, the target has Disadvantage on all saving throws that turn, not only against your spell."
+     "metin": "You can expend 1 charge to give a single target Disadvantage on its saving throw against a Necromancy spell you cast this turn, or expend 2 charges to cast a level 4 Blight (30 feet, DC 15 Constitution, 8d8 Necrotic damage)."
     }
    }
   },
@@ -1541,8 +1538,7 @@
     },
     "Su ve Arındırma (3 yük, uzun dinlenme 1d3)": {
      "ad": "Water and Cleansing (3 charges, Long Rest 1d3)",
-     "metin": "As an action, you expend 1 charge to create a water surface with a 10-foot radius within 30 feet that lasts 3 rounds and puts out flames in the area (this makes steam); or you expend 2 charges to cast a Dispel Magic that automatically ends a level 1–2 spell effect on a creature or hex within 30 feet.",
-     "oyuncuNotu": "In the game, Dispel Magic is cast at level 3; for higher-level spells you make an ability check."
+     "metin": "As an action, you expend 1 charge to create a water surface with a 10-foot radius within 30 feet that lasts 3 rounds and puts out flames in the area (this makes steam); or you expend 2 charges to cast a Dispel Magic that automatically ends a level 1–2 spell effect on a creature or hex within 30 feet."
     }
    }
   },
@@ -2258,8 +2254,7 @@
     },
     "Güçlü Kutsama": {
      "ad": "Strong Blessing",
-     "metin": "Allies under a Bless spell you cast add another 1d4 to their spell attack rolls, on top of the usual 1d4 bonus to attack rolls and saving throws.",
-     "oyuncuNotu": "In the game, the extra 1d4 applies to all attack rolls, not only to spell attacks."
+     "metin": "Allies under a Bless spell you cast add another 1d4 to their spell attack rolls, on top of the usual 1d4 bonus to attack rolls and saving throws."
     },
     "Kutsama Yükü (2 yük, UD 1d2)": {
      "ad": "Stored Blessing (2 charges, LR 1d2)",
@@ -2357,8 +2352,7 @@
     },
     "Bağ Gücü": {
      "ad": "Power of the Bond",
-     "metin": "If this hammer is a Pact weapon (Pact of the Blade) or a weapon bonded to you, its bonus to attack and damage becomes +2, every hit deals an extra 1d6 Lightning damage, and it can't be forced out of your hand.",
-     "oyuncuNotu": "In the game, the hammer starts the battle bonded to you; Pact of the Blade isn't needed."
+     "metin": "If this hammer is a Pact weapon (Pact of the Blade) or a weapon bonded to you, its bonus to attack and damage becomes +2, every hit deals an extra 1d6 Lightning damage, and it can't be forced out of your hand."
     }
    }
   },
@@ -2767,8 +2761,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d8 + 3 Slashing damage plus 1d4 Radiant damage. It has the Finesse and Two-Handed properties.",
-     "oyuncuNotu": "In the game, you can also use it while your other hand holds a Shield."
+     "metin": "Damage: 1d8 + 3 Slashing damage plus 1d4 Radiant damage. It has the Finesse and Two-Handed properties."
     },
     "Parlaklık Yükü": {
      "ad": "Radiance Charge",
@@ -2802,8 +2795,7 @@
     },
     "Kadim Şimşek Atışı (2 yük, UD 1d2)": {
      "ad": "Ancient Lightning Shot (2 charges, LR 1d2)",
-     "metin": "As an action, you hurl a spear of crimson lightning at a target you can see within 100 feet (a ranged attack roll with no Disadvantage for long range). On a hit it deals 6d8 Lightning damage, pushes a Large or smaller target 10 feet and knocks it Prone, and triggers the lightning chain in a water hex.",
-     "oyuncuNotu": "In the game, your Dexterity modifier is also added to the shot's damage."
+     "metin": "As an action, you hurl a spear of crimson lightning at a target you can see within 100 feet (a ranged attack roll with no Disadvantage for long range). On a hit it deals 6d8 Lightning damage, pushes a Large or smaller target 10 feet and knocks it Prone, and triggers the lightning chain in a water hex."
     }
    }
   },
@@ -3970,8 +3962,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "It gives a +3 bonus to attack and damage and has the Heavy, Two-Handed, Reach (10 feet), and Thrown (20/60 feet) properties (after a throw you pull it back by its chain for free). Each hit deals 2d8 + 3 + Strength Bludgeoning damage and 1d8 Thunder damage; when you attack, you choose the Topple or Push (10 feet) mastery.",
-     "oyuncuNotu": "In the game, it strikes like a Maul: its die is 2d6 and its reach is 5 feet; it can't be thrown, and you can't choose Push."
+     "metin": "It gives a +3 bonus to attack and damage and has the Heavy, Two-Handed, Reach (10 feet), and Thrown (20/60 feet) properties (after a throw you pull it back by its chain for free). Each hit deals 2d8 + 3 + Strength Bludgeoning damage and 1d8 Thunder damage; when you attack, you choose the Topple or Push (10 feet) mastery."
     },
     "Sütun Sarsıntısı": {
      "ad": "Pillar Quake",

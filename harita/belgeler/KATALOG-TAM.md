@@ -6,12 +6,8 @@ HEX-TAKIM C'nin listesi (2026-12-26). Kural (kullanıcı kararı): **kart oyuna 
 
 | Eşya | Kartta | Oyunda |
 |---|---|---|
-| Mountain-Crusher's Chained Monolith (`mountain-crushers-chained-monolith`) | 2d8, erişim 10 ft, 20/60 ft fırlatılıp geri döner, Topple ya da Push seçilir | 2d6, 5 ft, fırlatılamaz, yalnız Topple |
-| Javelin of Lightning (`javelin-of-lightning`, SRD) | Şafakta bir kez 120 ft'lik 4d6 yıldırım çizgisi (DC 13 DEX) | Yalnız hasar türü yıldırım olur; çizgi yok |
 
 Zar, tür, bonus, erişim, menzil ve geri dönme bütün büyülü silahlarda gerçek savaş kurulumuyla karşılaştırıldı (`src/battle/kartSavas.test.ts`); ayrılan tek katalog silahı Monolith. Oyun düzelince satırı `data/esya-tur-adi.json` `soz`'dan silinir.
-
-Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sayar.
 
 ## Güçler
 
@@ -19,13 +15,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 
 | Eşya | Güç | Kartın "Oyunda …" notu |
 |---|---|---|
-| Staff of the Confluence (`staff-of-the-confluence`) | Element Uyumu (1 yük, kısa dinlenme) | Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın. |
-| Ashen Bone Staff (`ashen-bone-staff`) | Çürütme (2 yük, uzun dinlenme 1d2) | Oyunda hedef o tur bütün kurtarma zarlarını dezavantajlı atar, yalnız senin büyüne karşı değil. |
-| Purging Wand-Staff (`purging-wand-staff`) | Su ve Arındırma (3 yük, uzun dinlenme 1d3) | Oyunda Dispel Magic 3. seviyede yapılır; daha yüksek büyüler için kontrol zarı atarsın. |
-| Staff of Arcane Benediction (`staff-of-arcane-benediction`) | Güçlü Kutsama | Oyunda ek 1d4 bütün saldırı zarlarına işler, yalnız büyü saldırısına değil. |
-| Pactbound Warhammer (`pactbound-warhammer`) | Bağ Gücü | Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez. |
-| Luster Twinblade (`luster-twinblade`) | Silah | Oyunda öbür elinde kalkan varken de kullanılabilir. |
-| Skybolt Spear (`skybolt-spear`) | Kadim Şimşek Atışı (2 yük, UD 1d2) | Oyunda atışın hasarına DEX değiştiricin de eklenir. |
 | Ravenwing Leather (`ravenwing-leather`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Mossmantle Armor (`mossmantle-armor`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Moonshift Hide (`moonshift-hide`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
@@ -66,7 +55,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Robe of the Blindspot (`robe-of-the-blindspot`) | Yüzyıllık Nöbet | Oyunda Kozmik Alev Çatlağı yok; bonus hep işler. |
 | Robe of the Blindspot (`robe-of-the-blindspot`) | Algıdan Silinme | Oyunda Kozmik Alev Çatlağı yok; bu güç kapanmaz. |
 | Robe of the Blindspot (`robe-of-the-blindspot`) | Gölge Kayması (2/UD, Tepki) | Oyunda varış altıgeni kendiliğinden seçilir (düşmanlardan en uzak boş yer). |
-| Mountain-Crusher's Chained Monolith (`mountain-crushers-chained-monolith`) | Silah | Oyunda Maul gibi vurur: zarı 2d6, erişimi 5 ft'tir; fırlatılamaz ve Push seçilemez. |
 | Champion's Crag Harness (`champions-crag-harness`) | Dağın Derisi | Oyunda yalnız Barbar Öfkesi sayılır. |
 | Hex's Paladin Armor (`kaltakkirans-paladin-armor`) | Gövde Onarımı ve Uyum Bedeli | Oyunda İhanet Çatlağı yok. |
 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`) | Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük) | Oyunda alttaki altıgen yalnız ateş, soğuk, asit ve zehirde değişir; öbür türlerin yüzeyi yok. Karanlık Final'in üçüncü yükü yok. |

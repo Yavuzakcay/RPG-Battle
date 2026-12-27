@@ -102,7 +102,7 @@ import { rollSkillCheck } from '../checks';
 import type { ZoneSpec } from '../../data';
 import { gercekZemin } from '../etki211';
 import { registerNesneHasari } from '../hitHooks';
-import { atesPatlamalari, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
+import { atesPatlamalari, buyuKaldirDugmesi, buyuKaldirEvents, hedefYaninaIsinla } from './p211';
 import { baskasiniIsinla, baskasiProblem, hucumEvents, p212Son, sicrayisEvents } from './p212';
 import { formDugmesi, ikiFormEngeli214, kiskacEvents } from './p214';
 
@@ -513,6 +513,11 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
       return body ? [effect(a, body as Partial<ActiveEffect>)] : [];
     }
     case 'bicim': {
+      // KATALOG-GUC (218 verisi): `grup`: aynı gruptaki önceki biçim biter (Element Uyumu'nun yeni seçimi).
+      if (typeof p.grup === 'string') for (const q of (a.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller)) {
+        const once = q.tur === 'bicim' && q.grup === p.grup && q.id !== p.id ? a.effects?.find((e) => e.id === formId(a.id, q.id as string)) : undefined;
+        if (once) out.push({ type: 'effect_ended', targetId: a.id, effectId: once.id, name: once.name, reason: 'used' });
+      }
       const body: Record<string, unknown> = {};
       if (p.acBonusu !== undefined) body.ac = flatNum(p.acBonusu, a);
       if (p.hizFt !== undefined) body.speedFt = flatNum(p.hizFt, a);
@@ -584,7 +589,7 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
         return saveEvent(s, { ...c, actor: s.combatants[a.id] as Combatant, p: { ...p, save: { ...save, yetenek } } }, h, dice, type, yari);
       }, rng);
     }
-    case 'buyuKaldir': return c.hit ? buyuKaldirEvents(state, a, c.hit, flatNum(p.enCokSeviye, a), name, rng) : [];
+    case 'buyuKaldir': return c.manual ? buyuKaldirDugmesi(state, a, p, c.targetId ? state.combatants[c.targetId] : undefined, c.to, flatNum(p.enCokSeviye, a), name, rng) : c.hit ? buyuKaldirEvents(state, a, c.hit, flatNum(p.enCokSeviye, a), name, rng) : [];
     case 'isinlan': {
       if (!state.map || !a.pos) return 'Işınlanma yalnızca haritalı savaşta.';
       if (p.hedefYani === true) return hedefYaninaIsinla(state, a, c.hit, ft(p, 'mesafeFt', a), name, rng);
@@ -1160,6 +1165,12 @@ export function paketProblem(state: BattleState, actor: Combatant, f: UsableFeat
       // METIN-DUZELT PR G (212): başkasını ışınlamada menzil seçilen yaratıktan ölçülür.
       const why = p.baskasi === true ? baskasiProblem(state, actor, targetId ? state.combatants[targetId] : undefined, p, to) : teleportProblem(state, actor, to, { rangeFt: ft(p, 'mesafeFt', actor), sight: val<boolean>(p, 'gorus'), dim: p.varisLos === true });
       if (why) return why;
+    }
+    // KATALOG-GUC (218): büyü kaldıran düğme kaldırılacak büyü yoksa kullanılmaz (yük yanmaz).
+    if (p.tur === 'buyuKaldir') {
+      const r = buyuKaldirDugmesi(state, actor, p, targetId ? state.combatants[targetId] : undefined, to, flatNum(p.enCokSeviye, actor), f.name, () => 0.5);
+      if (typeof r === 'string') return r;
+      continue;
     }
     if (['dost', 'dostVeyaKendi', 'dusman', 'vurulan', 'alan'].includes(val<string>(p, 'hedef'))) {
       const ts = targetsOf(state, { actor, feat: d.feat, p, i, rng: () => 0.5, targetId, to, manual: true });

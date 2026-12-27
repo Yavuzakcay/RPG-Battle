@@ -244,6 +244,114 @@ describe('zırh, kalkan ve sargılar', () => {
   });
 });
 
+describe('silahlar ve asalar', () => {
+  const MONO = 'mountain-crushers-chained-monolith';
+  const usta = (w: string, x: Kahraman = {}): Kahraman => ({ ...x, sheet: { weaponMasteries: [w], ...x.sheet } });
+  it('Monolith: 2d8, erişim 10 ft, 20/60 ft fırlatılıp döner; isabette Topple ya da Push', () => {
+    const op = (v: number) => { const a = S(MONO, v, usta('maul')).c('A'); return a.weaponOptions.filter((x) => x.weaponId?.startsWith('maul')).map((x) => [x.damage, x.reachFt ?? 5, x.range ?? null, !!x.returns]); };
+    expect(op(ONCE)).toEqual([['2d6+7', 5, null, false]]);
+    expect(op(V)).toEqual([['2d8+7', 10, null, false], ['2d8+7', 5, [20, 60], true]]);
+    const sec = (id: string, menzilli = false) => { const r = S(MONO, V, usta('maul')); const sorulan: ReactionRequest[] = [];
+      const s = vurdu(r, 'maul', { sorulan, kurtulma: 1, tepki: (q) => (q.options[0]?.choices?.some((x) => x.id === 'push') ? { option: 'choice', choice: id } : null) as never }, 'B', menzilli);
+      return [sorulan.flatMap((q) => (q.trigger === 'choice' ? [q.options[0]?.choices?.map((x) => x.label)] : [])), olay(s, 'pushed').length > 0, r.c('B').conditions.includes('Prone'), ekler(s, /Dikilita/).map((e) => e.type)]; };
+    expect(sec('push')).toEqual([[['Topple', 'Push (10 ft)']], true, false, ['thunder']]);
+    expect(sec('topple')).toEqual([[['Topple', 'Push (10 ft)']], false, true, ['thunder']]);
+    expect(sec('push', true)[1]).toBe(true);
+    // Yapay zekâ ve kancasız zar öneriyi kullanır: ayaktakini devir, yerdekini it.
+    const oneri = (B: Kahraman['B']) => { const r = S(MONO, V, usta('maul', { B })); const s = vurdu(r, 'maul'); return [olay(s, 'pushed').length > 0, r.c('B').conditions.includes('Prone')]; };
+    expect([oneri({}), oneri({ conditions: ['Prone'] })]).toEqual([[false, true], [true, true]]);
+  });
+
+  const KON = 'staff-of-the-confluence';
+  it('Confluence: bedava 3. seviye büyü yalnız element seçince, bir kez, kendi DC\'nle', () => {
+    const K: Kahraman = { cls: 'sorcerer', scores: { cha: 18 } };
+    const hak = (r: Sahne) => r.c('A').resources[r.c('A').freeSpells!.Fireball as string];
+    const at = (r: Sahne) => r.yap({ type: 'cast_spell', actorId: 'A', spellName: 'Fireball', targetHex: o(5, 4) } as unknown as Command, zar());
+    const r = S(KON, V, K); expect(hak(r)).toBe(0); expect(at(r).hata).toBeTruthy();
+    bas(r, `${KON}/o3-2`); expect(hak(r)).toBe(1);
+    const s = at(r); expect(s.hata).toBeUndefined();
+    expect(olay(s, 'save_resolved')[0]?.dc).toBe(r.c('A').spellSaveDc); expect(hak(r)).toBe(0);
+    r.taze('A'); expect(at(r).hata).toBeTruthy();
+    expect(hak(S(KON, ONCE, K))).toBe(1);
+    // Yeni seçim: önceki direnç kalkar, hak birikmez.
+    const q = S(KON, V, K); bas(q, `${KON}/o3-2`); q.taze('A'); q.yama('A', { resources: { ...q.c('A').resources, [`pk-esya-${KON}-uyum`]: 1 } }); bas(q, `${KON}/o3-3`);
+    expect([hak(q), (q.c('A').effects ?? []).filter((e) => /konf-/.test(e.id)).map((e) => e.resist)]).toEqual([1, [['cold']]]);
+  });
+
+  it('Ashen Bone Staff: yalnız senin o tur ilk Necromancy büyüne karşı dezavantaj', () => {
+    const K: Kahraman = { cls: 'wizard', level: 9, sheet: { spellNames: ['Blight', 'Shatter'] } };
+    const kip = (v: number, ...adlar: string[]) => { const r = S('ashen-bone-staff', v, K, {}); bas(r, 'ashen-bone-staff/o3', { hedef: 'B' });
+      return adlar.map((n) => { r.taze('A'); const s = buyu(r, n, n === 'Shatter' ? { targetHex: o(5, 4), slotLevel: 3 } : { targetId: 'B', slotLevel: n === 'Blight' ? 4 : null }); return (olay(s, 'save_resolved').find((e) => e.targetId === 'B')?.d20 ?? []).length; }); };
+    expect(kip(ONCE, 'Shatter')).toEqual([2]);
+    expect(kip(V, 'Shatter', 'Blight', 'Blight')).toEqual([1, 2, 1]);
+  });
+
+  it('Purging Wand-Staff: 1–2. seviye büyü zarsız kalkar, 3 ve üstüne işlemez', () => {
+    const id = 'purging-wand-staff', kaynak = `item:${id}`;
+    const etki = (eid: string, name: string) => ({ id: eid, name, sourceId: 'B' });
+    const r = S(id, V, { B: { effects: [etki('spells:haste', 'Haste')] as never } });
+    expect([r.c('A').freeSpells?.['Dispel Magic'], r.c('A').resources[kaynak]]).toEqual([undefined, 3]);
+    expect(guc(r, `${id}/o1-2`).hata).toMatch(/1–2/); expect(r.c('A').resources[kaynak]).toBe(3);
+    r.yama('B', { effects: [etki('spells:haste', 'Haste'), etki('spells:enlarge-reduce', 'Enlarge/Reduce')] as never });
+    bas(r, `${id}/o1-2`); expect([r.c('B').effects?.map((e) => e.id), r.c('A').resources[kaynak]]).toEqual([['spells:haste'], 1]);
+    // Yaratık dost da olabilir.
+    const f = S(id, V, { C: { effects: [etki('spells:bane', 'Bane')] as never } }); bas(f, `${id}/o1-2`, { hedef: 'C' }); expect(f.c('C').effects ?? []).toEqual([]);
+    const alan = (slotLevel: number) => { const q = S(id, V); q.state = applyEvents(q.state, [{ type: 'zone_created', zone: { id: 'z', spellId: 'spells:web', name: 'Web', casterId: 'B', slotLevel, dc: 13, hexes: [o(6, 4)], hits: {} } } as unknown as BattleEvent]);
+      const h = guc(q, `${id}/o1-3`, { to: o(6, 4) }).hata; return [!!h, q.state.map?.zones?.length ?? 0]; };
+    expect([alan(2), alan(3)]).toEqual([[false, 0], [true, 1]]);
+    expect(guc(S(id, V), `${id}/o1-3`, { to: o(14, 4) }).hata).toMatch(/30 ft/);
+    expect(S(id, ONCE).c('A').freeSpells?.['Dispel Magic']).toBe(kaynak);
+  });
+
+  it('Arcane Benediction: ek 1d4 yalnız büyü saldırısına, Bless bitince biter', () => {
+    const at = (v: number) => { const r = S('staff-of-arcane-benediction', v, { cls: 'wizard', sheet: { spellNames: ['Fire Bolt'] } });
+      buyu(r, 'Bless', { targetIds: ['A', 'C'], targetId: 'A' }); r.taze('A');
+      const n = (s: { events: BattleEvent[] }) => (olay(s, 'attack_resolved')[0]?.bonusDice ?? []).length;
+      const silah = n(vurdu(r, 'quarterstaff')); r.taze('A'); const b = n(buyu(r, 'Fire Bolt', { targetId: 'B', slotLevel: null }));
+      r.state = applyEvents(r.state, [{ type: 'concentration_ended', actorId: 'A', label: 'Bless' }]);
+      return [silah, b, (r.c('A').effects ?? []).filter((e) => e.dice).length]; };
+    expect(iki(at)).toEqual([[2, 2, 1], [1, 2, 0]]);
+  });
+
+  it('Pactbound Warhammer: bağ yoksa yalnız +1; Pact silahıysa +2, 1d6 yıldırım, düşmez', () => {
+    const ad = 'Pactbound Warhammer';
+    const at = (v: number, k: Kahraman) => { const r = S('pactbound-warhammer', v, k); const s = vurdu(r, 'warhammer'); const a = r.c('A'), op = a.weaponOptions.find((x) => x.weaponId?.startsWith('warhammer'))!;
+      return [olay(s, 'attack_resolved')[0]!.total - 14 - a.proficiency - (op.abilityMod ?? 0) - 1, ekler(s).filter((e) => e.type === 'lightning').length, a.bonded?.length ?? 0]; };
+    expect([at(ONCE, {}), at(V, {})]).toEqual([[1, 1, 1], [0, 0, 0]]);
+    expect(at(V, { cls: 'warlock', sheet: { invocations: ['pact-of-the-blade'], pactWeapon: ad } })).toEqual([1, 1, 1]);
+  });
+
+  it('Luster Twinblade: kalkanla kullanılamaz', () => {
+    const at = (shield: boolean) => S('luster-twinblade', V, { sheet: { shield } }).c('A').weaponOptions.some((x) => x.weaponId?.startsWith('longsword'));
+    expect([at(false), at(true)]).toEqual([true, false]);
+  });
+
+  it('Skybolt Spear: Kadim Şimşek 6d8, DEX eklenmez', () => {
+    const at = (v: number) => { const r = S('skybolt-spear', v, {}, { place: { B: o(8, 3) } }); const s = bas(r, 'skybolt-spear/o1', { hedef: 'B', z: { hasar: 'min' } }); return olay(s, 'attack_resolved')[0]?.rawDamage; };
+    const [once, simdi] = iki(at); expect([simdi, (once ?? 0) > 6]).toEqual([6, true]);
+  });
+
+  it('Unbound Balance Staff: +1 yalnız Unarmed Strike\'a', () => {
+    const a = S('unbound-balance-staff', V, { cls: 'monk' }).c('A');
+    const ek = (w: string) => { const r = S('unbound-balance-staff', V, { cls: 'monk' }); const s = vurdu(r, w); return olay(s, 'attack_resolved')[0]!.total - 14 - a.proficiency - Math.max(a.modifiers.str, a.modifiers.dex); };
+    expect([ek('unarmed-strike'), ek('quarterstaff')]).toEqual([1, 0]);
+  });
+
+  it('Javelin of Lightning: 120 ft\'e dek çizgi, 4d6, DC 13 DEX, şafakta bir; hedefte biter', () => {
+    const id = 'javelin-of-lightning', key = `${id}/cizgi`;
+    expect(S(id, ONCE).c('A').features?.some((f) => f.key.includes(key)) ?? false).toBe(false);
+    const r = S(id, V, {}, { place: { B: o(5, 3), D: o(9, 3), C: o(1, 7) } });
+    const s = bas(r, key, { to: o(5, 3), z: { kurtulma: { B: 1 } } });
+    expect(olay(s, 'save_resolved').map((e) => [e.targetId, e.dc, e.ability, e.damageRolls?.length, e.damageType])).toEqual([['B', 13, 'dex', 4, 'lightning']]);
+    r.taze('A'); expect(guc(r, key, { to: o(5, 3) }).hata).toBeTruthy();
+    const q = S(id, V, {}, { place: { B: o(5, 3), D: o(9, 3), C: o(7, 3) } });
+    const t = bas(q, key, { to: o(9, 3), z: { kurtulma: { B: 30, D: 1, C: 1 } } });
+    expect(olay(t, 'save_resolved').map((e) => [e.targetId, e.success, e.appliedDamage]).sort((x, y) => String(x[0]).localeCompare(String(y[0])))).toEqual([['B', true, 6], ['C', false, 12], ['D', false, 12]]);
+    // Attack eyleminin bir saldırısı yerine: Fighter öbür saldırısını yapabilir.
+    expect(vur(q, 'javelin', {}, 'B', true).hata).toBeUndefined();
+  });
+});
+
 it('savaş duruşu: Rage değil, sınıfın kendi süreli biçimi', () => {
   const r = S([], V); expect(savasDurusu218(r.c('A'))).toBe(false);
 });

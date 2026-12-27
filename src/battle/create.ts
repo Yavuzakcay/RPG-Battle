@@ -424,7 +424,7 @@ function combatantFromSheet0Items(
   const odak = defaultRuleVersion() >= MORA_DENGE_VERSION;
   const spellAtk = Math.max(p.spellBonus, odak ? p.spellAttackBonus : 0);
   const spellDc = Math.max(p.spellBonus, odak ? p.spellDcBonus : 0);
-  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
+  if (!p.effects.length && !p.hits.length && !p.weaponBonus && !spellAtk && !spellDc && !p.addSpells.length && !Object.keys(p.addResources).length && !p.traits.length && !p.fallReduction && !p.noStealthDis && !p.rangedReduce) return c;
   const newSpells = p.addSpells.filter((n) => !c.spellNames.includes(n));
   // METIN-DUZELT PR B (201+): eşyanın yüklü tepki büyüsü (Counterspell) yalnız eşyanın yüküyle; büyüyü bilen zaten kendi tepkisinden kullanıyor.
   const esyaTepkileri = v201 ? newSpells.flatMap((n) => { const s = spells.find((x) => x.name === n); return s?.mechanics.reaction && p.addFree[n] ? [{ ...(s.mechanics.reaction as ReactionMechanic), id: s.srd, name: s.name, spell: s.name, resource: p.addFree[n],
@@ -462,7 +462,7 @@ function combatantFromSheet0Items(
       freeSpells: { ...p.addFree, ...(c.freeSpells ?? {}) },
       // Görev YAKINDA-SIFIR Tur 6 (136+): eşya büyüsünün yapım seviyesi ve yük bedeli (yalnız kaynağı eşya olan büyüde).
       ...itemCastParts(p, c),
-    } : {}),
+    } : Object.keys(p.addResources).length ? { resources: { ...c.resources, ...p.addResources } } : {}),
   };
 }
 
@@ -1417,6 +1417,7 @@ function withWeaponProps136(o: AttackOption, c: Combatant, list: Array<{ silah: 
         out = { ...out, damage: swap(out.damage) as string, ...(out.weaponDamage ? { weaponDamage: swap(out.weaponDamage) } : {}) };
       }
       if (props.ustalik && out.mastery && masteryWorks(props.ustalik as MasteryId)) out = { ...out, mastery: props.ustalik as MasteryId };
+      if (props.ustalikSec && out.mastery) out = { ...out, masterySec: props.ustalikSec as MasteryId[] };
       if (props.hafif) out = { ...out, light: true };
       if (props.ikiEl && !out.ranged) out = { ...out, twoHands: true };
       if (props.menzil && out.ranged) out = { ...out, range: props.menzil };

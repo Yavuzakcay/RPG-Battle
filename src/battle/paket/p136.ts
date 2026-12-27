@@ -100,6 +100,7 @@ registerKosul136((state, actor, k, target) => {
     case 'cilginDegil': return on && !actor.effects?.some((e) => e.berserk136);
     default: break;
   }
+  if (k.startsWith('bagliSilah:')) return on && !!actor.bonded?.includes(k.slice(11));
   if (k.startsWith('hedefAcEnAz:')) return on && !!target && target.ac >= Number(k.slice(12));
   if (k.startsWith('turEnCok:')) return on && state.round <= Number(k.slice(9));
   if (k.startsWith('yanEl:')) return on && silahTabani(actor.offHandOption?.weaponId ?? '') === k.slice(6);

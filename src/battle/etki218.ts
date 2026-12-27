@@ -21,6 +21,8 @@ export interface Etki218 {
   tepkimeBagisik?: string;
   /** Bu etki ateş ve ışıltıyı birlikte içeren bir etkiyle o turun sonuna dek kapanır (Kozmik Alev Çatlağı). */
   catlak?: true;
+  /** Hedef, etkiyi koyanın bu okuldan ilk büyüsüne karşı kurtarmalarını dezavantajlı atar (Çürütme). */
+  okulDez?: string;
 }
 
 type Etkili = Pick<Combatant, 'effects'>;

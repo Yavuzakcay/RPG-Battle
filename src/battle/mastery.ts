@@ -13,6 +13,8 @@ import { tekParca } from './elmasKabuk';
 import { adjacent3D, k73bOn } from './adjacency';
 import { saveDice } from './effectDice';
 import { resolveSave } from '../rules/attack';
+import { askChoice } from '../rules/choice';
+import type { MasteryId } from '../data';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { adjustDamage } from '../rules/damage';
 import { rollTag, type Rng } from '../rules/dice';
@@ -106,6 +108,16 @@ export function masteryEvents(
   state: BattleState, before: Combatant, targetId: string, option: AttackOption,
   hit: { hit: boolean; appliedDamage: number; opportunity: boolean }, rng: Rng, attack: Attack,
 ): BattleEvent[] {
+  // Görev KATALOG-GUC (218+, `silahOzelligi.ustalikSec`): isabette ustalıklardan biri seçilir; seçilen Push sorulmadan iter.
+  if (option.masterySec) {
+    const { masterySec, ...kalan } = option;
+    const t = state.combatants[targetId];
+    if (!hit.hit || !alive(t)) return [];
+    const iter = sizeRank(t.size) <= sizeRank(masteryMechanic('push')?.maxSize ?? 'L');
+    const sec = askChoice(rng, { actorId: before.id, label: option.label, sourceId: targetId, options: masterySec.map((m) => ({ id: m, label: m === 'push' ? 'Push (10 ft)' : 'Topple' })),
+      suggested: iter && t.conditions.includes('Prone') ? 'push' : 'topple' });
+    return sec ? masteryEvents(state, before, targetId, { ...kalan, mastery: sec as MasteryId, secildi: true }, hit, rng, attack) : [];
+  }
   const id = option.mastery;
   const mech = id ? masteryMechanic(id) : undefined;
   const actor = state.combatants[before.id];
@@ -142,7 +154,7 @@ export function masteryEvents(
       // Kuyruk 19: oyuncu seçimi (`pushChoice`; sürüm 16 anahtarı). Seçim yoksa eski kural: yakın dövüşte son saldırıda.
       const choice = globalRule(state, 'pushChoice') ? option.pushChoice : undefined;
       if (choice === 'skip') return [];
-      if (choice !== 'push' && !option.ranged && !hit.opportunity && !lastAttackOfAction(before, option)) return [];
+      if (choice !== 'push' && !option.secildi && !option.ranged && !hit.opportunity && !lastAttackOfAction(before, option)) return [];
       // Görev TE99 (99+, SRD "up to 10 feet"): oyuncunun seçtiği mesafe (5 ya da 10 ft).
       const feet = te99On(state) && option.pushFeet ? Math.min(option.pushFeet, mech.feet ?? 10) : mech.feet ?? 10;
       const pushed = pushAwayEvents(state, actor.pos, target.id, feet, actor.id, rng);

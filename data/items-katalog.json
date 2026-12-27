@@ -3276,9 +3276,8 @@
      {
       "ad": "Element Uyumu (1 yük, kısa dinlenme)",
       "metin": "Bonus eylemle beş elementten birini seçersin (asit, ateş, soğuk, yıldırım veya gürültü); uzun dinlenmeye ya da yeni seçime kadar o elemente direnç, o elementteki hasar büyülerine turda bir +1d6 ek hasar ve bir kez ücretsiz 3. seviye element büyüsü (Fireball, Lightning Bolt veya Sleet Storm; kendi büyü DC'nle) kazanırsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d6 büyü saldırısı isabetinde; ücretsiz 3. seviye element büyüsü eşyanın yüklü büyüsü (Fireball, Lightning Bolt, Sleet Storm; 1 yük). METIN-DUZELT PR D (kural sürümü 205): ek 1d6 seçilen elementte hasar veren her büyünle (kurtarmalı büyü dahil).",
-      "oyuncuNotu": "Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): bedava 3. seviye büyü yalnız element seçince, seçim başına bir (`Item.s218.buyuKaynagi`, depo kaynağı)."
      }
     ],
     "riskler": "Yeni bir element seçildiğinde önceki elementin direnci ve ek hasarı biter.",
@@ -3335,6 +3334,13 @@
          "yenilenme": "kisa"
         },
         {
+         "tur": "kaynak",
+         "id": "element-buyusu",
+         "sayi": 1,
+         "yenilenme": "depo",
+         "surumMin": 218
+        },
+        {
          "tur": "bicim",
          "tetik": "bonus",
          "id": "konf-acid",
@@ -3345,6 +3351,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3373,6 +3382,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3391,6 +3410,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3419,6 +3441,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3437,6 +3469,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3465,6 +3500,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3483,6 +3528,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3511,6 +3559,16 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       },
@@ -3529,6 +3587,9 @@
          "kaynak": {
           "id": "uyum",
           "maliyet": 1
+         },
+         "s218": {
+          "grup": "konf"
          }
         },
         {
@@ -3557,11 +3618,26 @@
          ],
          "turdaBir": true,
          "surumMin": 205
+        },
+        {
+         "tur": "kaynakYenile",
+         "tetik": "bonus",
+         "yenile": {
+          "id": "element-buyusu",
+          "maliyet": 1
+         },
+         "enCok": 1,
+         "surumMin": 218
         }
        ]
       }
      ]
     }
+   },
+   "s218": {
+    "buyuKaynagi": "element-buyusu",
+    "charges": null,
+    "recharge": null
    }
   },
   {
@@ -3617,9 +3693,8 @@
      {
       "ad": "Çürütme (2 yük, uzun dinlenme 1d2)",
       "metin": "1 yük harcayarak o tur yapacağın bir Necromancy büyüsüne karşı tek hedefin kurtarma zarını dezavantajlı kılabilir ya da 2 yükle 4. seviye Blight (30 ft, DC 15 CON, 8d8 nekrotik hasarı) yapabilirsin.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): çürütme hedefin kurtarmalarına dezavantaj (o turun büyüsüyle sınırlı değil); Blight eşyanın yüklü büyüsü.",
-      "oyuncuNotu": "Oyunda hedef o tur bütün kurtarma zarlarını dezavantajlı atar, yalnız senin büyüne karşı değil."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): dezavantaj yalnız senin o tur yaptığın ilk Necromancy büyüsüne karşı (`zarEtkisi.buyuOkulu`)."
      }
     ],
     "riskler": "Blight büyüsü Undead ve Construct yaratıklara işlemez; Solgun Emme turda en fazla bir kez tetiklenir.",
@@ -3671,7 +3746,21 @@
          "kaynak": {
           "id": "item:ashen-bone-staff",
           "maliyet": 1
-         }
+         },
+         "surumMax": 217
+        },
+        {
+         "tur": "zarEtkisi",
+         "tetik": "bonus",
+         "hedef": "dusman",
+         "menzilFt": 60,
+         "buyuOkulu": "Necromancy",
+         "sure": 1,
+         "kaynak": {
+          "id": "item:ashen-bone-staff",
+          "maliyet": 1
+         },
+         "surumMin": 218
         }
        ]
       }
@@ -3933,9 +4022,8 @@
      {
       "ad": "Su ve Arındırma (3 yük, uzun dinlenme 1d3)",
       "metin": "Eylemle 1 yük harcayarak 30 ft içinde 10 ft yarıçapında 3 tur süren su yüzeyi oluşturur ve alandaki alevleri söndürürsün (buhar tepkimesi oluşur); ya da 2 yük harcayarak 30 ft içindeki bir yaratık veya altıgen üzerindeki 1–2. seviye büyü etkisini otomatik kaldıran Dispel Magic yaparsın.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Dispel Magic eşyanın yüklü büyüsü (2 yük; 3. seviye, otomatik kaldırma eşiği kontrol zarıyla).",
-      "oyuncuNotu": "Oyunda Dispel Magic 3. seviyede yapılır; daha yüksek büyüler için kontrol zarı atarsın."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): 2 yük: yaratığın ya da altıgenin 1–2. seviye büyü etkisi zarsız kalkar, 3 ve üstüne işlemez (`buyuKaldir` düğmesi)."
      }
     ],
     "riskler": "3. seviyenin üstündeki büyü etkilerini bozmak kontrol zarı ister, zar tutmayabilir; su yüzeyi yıldırım saldırıları için iki tarafa da iletken ortam yaratır.",
@@ -3970,9 +4058,47 @@
          }
         }
        ]
+      },
+      {
+       "id": "o1-2",
+       "ad": "Arındırma: yaratık (2 yük)",
+       "ilkeller": [
+        {
+         "tur": "buyuKaldir",
+         "tetik": "eylem",
+         "enCokSeviye": 2,
+         "menzilFt": 30,
+         "kaynak": {
+          "id": "item:purging-wand-staff",
+          "maliyet": 2
+         },
+         "surumMin": 218
+        }
+       ]
+      },
+      {
+       "id": "o1-3",
+       "ad": "Arındırma: altıgen (2 yük)",
+       "ilkeller": [
+        {
+         "tur": "buyuKaldir",
+         "tetik": "eylem",
+         "alan": true,
+         "enCokSeviye": 2,
+         "menzilFt": 30,
+         "kaynak": {
+          "id": "item:purging-wand-staff",
+          "maliyet": 2
+         },
+         "surumMin": 218
+        }
+       ]
       }
      ]
     }
+   },
+   "s218": {
+    "spells": []
    }
   },
   {
@@ -8248,9 +8374,8 @@
      {
       "ad": "Güçlü Kutsama",
       "metin": "Senin yaptığın Bless büyüsünün etkisindeki dostlar, normal +1d4 saldırı ve kurtarma bonusuna ek olarak büyü saldırı zarlarına +1d4 daha ekler.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek 1d4 bütün saldırı zarlarına (yalnız büyü saldırısına değil).",
-      "oyuncuNotu": "Oyunda ek 1d4 bütün saldırı zarlarına işler, yalnız büyü saldırısına değil."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): ek 1d4 yalnız büyü saldırısı zarına, Bless bitince biter (`yalnizBuyuSaldirisi`, `buyuyeBagli`)."
      },
      {
       "ad": "Kutsama Yükü (2 yük, UD 1d2)",
@@ -8277,7 +8402,11 @@
          "zarIcin": [
           "saldiri"
          ],
-         "sure": 10
+         "sure": 10,
+         "s218": {
+          "yalnizBuyuSaldirisi": true,
+          "buyuyeBagli": true
+         }
         }
        ]
       }
@@ -8759,9 +8888,8 @@
      {
       "ad": "Bağ Gücü",
       "metin": "Bu çekiç bir Pact silahı (Pact of the Blade) ya da sana bağlı bir silahsa saldırı ve hasar bonusu +2'ye çıkar, her isabette ek 1d6 yıldırım hasarı verir ve zorlamayla elden düşürülemez.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): bağ bonus eylemle paket silah bağı (Pact of the Blade ayrıca tanınmaz); bağlıyken zorla düşmez.",
-      "oyuncuNotu": "Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): yalnız çekiç pact silahınsa ya da başka bir özellikle sana bağlıysa (`silahBagi.yalnizPakt`, `bagliBuSilah`)."
      }
     ],
     "riskler": "Yıldırım hasarı suda yakındaki dostlara sıçrayabilir.",
@@ -8777,7 +8905,8 @@
         {
          "tur": "silahBagi",
          "tetik": "bonus",
-         "silah": "warhammer"
+         "silah": "warhammer",
+         "surumMax": 217
         },
         {
          "tur": "saldiriEtkisi",
@@ -8785,14 +8914,24 @@
          "miktar": 1,
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
          "zar": 1,
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
         },
         {
          "tur": "ekHasar",
@@ -8800,7 +8939,19 @@
          "hasarTuru": "lightning",
          "kosul": [
           "bagliSilah"
-         ]
+         ],
+         "s218": {
+          "kosul": [
+           "bagliBuSilah"
+          ]
+         }
+        },
+        {
+         "tur": "silahBagi",
+         "tetik": "pasif",
+         "silah": "warhammer",
+         "yalnizPakt": true,
+         "surumMin": 218
         }
        ]
       }
@@ -11865,9 +12016,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 3 kesici hasarı ve 1d4 ışıltı hasarı; Finesse ve Two-Handed özelliklidir.",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah longsword; fark (1d8, Finesse, Two-Handed, Vex) uygulanır; kalkan/yan el engeli taban Longsword verisinden (Versatile).",
-      "oyuncuNotu": "Oyunda öbür elinde kalkan varken de kullanılabilir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): kalkan takılıyken kullanılamaz (Two-Handed, `shieldBusy`)."
      },
      {
       "ad": "Parlaklık Yükü",
@@ -12242,8 +12392,7 @@
       "ad": "Kadim Şimşek Atışı (2 yük, UD 1d2)",
       "metin": "Eylemle 100 ft içinde görebildiğin bir hedefe kızıl yıldırım mızrağı fırlatırsın (menzilli saldırı zarıyla, uzun menzil dezavantajı olmadan); isabet ederse 6d8 yıldırım hasarı verir, Large veya küçük hedefi 10 ft geri itip Prone yapar ve su altıgeninde yıldırım zincirini tetikler.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): atış saldırısına yetenek değiştiricisi eklenir; itme düğmeyle aynı yükte (bağlı). METIN-DUZELT PR D (kural sürümü 205): itme ve Prone atışın kendi işaretiyle (biçim), silah bağından bağımsız; menzil 100 ft (eskiden 60).",
-      "oyuncuNotu": "Oyunda atışın hasarına DEX değiştiricin de eklenir."
+      "not": "KATALOG-GUC (kural sürümü 218): hasar kartındaki gibi yalnız 6d8 (`silah.yetenekHasarYok`)."
      }
     ],
     "riskler": "Kadim Şimşek Atışı saldırı zarı ıskalarsa yük harcanır; 5 ft içinde düşman varken yapılan menzilli atış dezavantajlı olur.",
@@ -12322,7 +12471,20 @@
           "maliyet": 1
          },
          "menzilFt": 100,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "silah": {
+           "ad": "Kadim Şimşek",
+           "zar": "6d8",
+           "hasarTuru": "lightning",
+           "menzil": [
+            100,
+            100
+           ],
+           "yetenek": "dex",
+           "yetenekHasarYok": true
+          }
+         }
         },
         {
          "tur": "zorlaHareket",
@@ -19280,7 +19442,6 @@
     "yuva": "Savaş silahı (Dev Sütun / Balyoz)",
     "fiyatGp": null,
     "taban": "maul",
-    "tabanFarki": "hasar zarı 2d8 (Maul 2d6); Reach 10 ft ve Thrown 20/60 ft (zincirle geri döner) yok; ustalıkta Push seçimi yok (Maul: Topple)",
     "hasar": "2d8 + 3 ezici + 1d8 gürültü",
     "ustalik": "Topple / Push",
     "silahOzellikleri": [
@@ -19296,9 +19457,8 @@
      {
       "ad": "Silah",
       "metin": "+3 saldırı ve hasar bonusu verir; Heavy, Two-Handed, Reach (10 ft) ve Thrown (20/60 ft) özelliklidir (fırlatıldıktan sonra zincirden çekilerek ücretsiz ele döner). Her isabetli saldırı 2d8 + 3 + STR ezici hasarı ve 1d8 gürültü hasarı vurur; saldırı anında Topple veya Push (10 ft) ustalığı seçilir.",
-      "durum": "kismi",
-      "not": "+3 saldırı/hasar ve 1d8 gürültü bağlı Maul ile çalışır; 2d8 zarı, Reach 10 ft, geri dönen Thrown 20/60 ve Push seçimi yok",
-      "oyuncuNotu": "Oyunda Maul gibi vurur: zarı 2d6, erişimi 5 ft'tir; fırlatılamaz ve Push seçilemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): 2d8, Reach 10 ft, zincirle 20/60 ft fırlatma, isabette Topple ya da Push seçimi (`silahOzelligi.ustalikSec`, `silahFirlat`)."
      },
      {
       "ad": "Sütun Sarsıntısı",
@@ -19427,6 +19587,28 @@
          "turdaBir": true,
          "herDurum": true,
          "surumMin": 205
+        }
+       ]
+      },
+      {
+       "id": "o0",
+       "ad": "Silah",
+       "ilkeller": [
+        {
+         "tur": "silahOzelligi",
+         "zar": "2d8",
+         "erisimFt": 10,
+         "ustalikSec": [
+          "topple",
+          "push"
+         ],
+         "surumMin": 218
+        },
+        {
+         "tur": "silahFirlat",
+         "normalFt": 20,
+         "uzunFt": 60,
+         "surumMin": 218
         }
        ]
       }

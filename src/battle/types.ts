@@ -113,7 +113,7 @@ export interface ActiveEffect {
   /** A1: bu büyüye (SRD kimliği) karşı save'i başardı; büyü onu yeniden hedefleyemez (Eyebite `repeat.noRetarget`). */
   resisted?: string;
   concentration?: string;
-  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; skill?: string; single?: boolean; /** Görev METIN-DUZELT PR B: bu adlı büyünün zarıyla birikmez (o varken atılmaz). */ birikmez?: string;
+  dice?: { die: string; sign: 1 | -1; on: Array<'attack' | 'save' | 'check'>; /** Görev KATALOG-GUC: saldırıda yalnız büyü saldırısı zarına. */ buyu?: true; skill?: string; single?: boolean; /** Görev METIN-DUZELT PR B: bu adlı büyünün zarıyla birikmez (o varken atılmaz). */ birikmez?: string;
     /** Görev BOSS-ESYA-KANCA (113): yalnız bu yeteneğin kurtarma zarına (Kâbus Sisi: WIS). */ ability?: Ability };
   reduce?: { die: string; types: string[]; spent?: boolean };
   tempHp?: number;
@@ -2091,6 +2091,8 @@ export interface AttackOption {
   ikiForm?: IkiFormSecenek;
   /** Görev TE99 (99+, SRD 5.2.1 Two-Handed): Two-Handed silah, karakter kalkan taşıyor: saldırı yok (savaş başında seçenekten çıkar). */
   shieldBusy?: boolean;
+  /** Görev KATALOG-GUC (218+): isabette bu ustalıklardan biri seçilir (`mastery.ts`); `secildi`: seçilmiş ustalık uygulanıyor. */
+  masterySec?: MasteryId[]; secildi?: true;
   /** Görev TE99: kural sürümü 99+ savaşta bu seçeneğin yerine geçen seçenek (eşya bonusu bağı; savaş başında çözülür). */
   te99Alt?: AttackOption;
   /** Görev KARAR104 (A10): 104+ savaşta seçilen seçenek (silah eşyası bonusu yalnız bağlı silaha). */

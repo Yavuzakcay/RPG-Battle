@@ -113,6 +113,12 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     aim = to ?? (targetId ? state.combatants[targetId]?.pos ?? null : null) ?? bestAim(state, a, spec, range)?.aim ?? null;
     if (!aim) return 'Alanın yönünü seç.';
   }
+  // KATALOG-GUC (218 verisi): çizgi seçilen altıgende biter (Javelin of Lightning).
+  if (p.nisanaKadar === true && aim && a.pos) {
+    const uzak = hexToFt(uzak166(state, a, aim), state);
+    if (uzak > spec.sizeFt) return `${spec.sizeFt} ft içinde bir altıgen seç.`;
+    spec.sizeFt = Math.max(5, uzak);
+  }
   const pick = pickArea(state, a, spec, range, aim, name);
   if ('ok' in pick && pick.ok === false) return (pick as { error: string }).error;
   const area = pick as Exclude<typeof pick, { ok: false }>;

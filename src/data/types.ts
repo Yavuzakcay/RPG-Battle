@@ -1170,7 +1170,9 @@ export interface Item {
   /** Görev METIN-DUZELT PR H (211+ savaş): sabit etkiye eklenen alanlar (`battle/esya205.ts` `pasifAt`). */
   s211?: { passive?: Record<string, unknown> };
   /** Görev KATALOG-GUC (218+; `esya205.ts`): `passive` ve `use` alanlarına eklenenler (null: alan kalkar); öbürleri eşyanın alanının yerine geçer (null: yok). */
-  s218?: { passive?: Record<string, unknown>; use?: Record<string, unknown>; onHit?: Record<string, unknown> | null; bonus?: Record<string, unknown> | null; spells?: null; charges?: null };
+  s218?: { passive?: Record<string, unknown>; use?: Record<string, unknown>; onHit?: Record<string, unknown> | null; bonus?: Record<string, unknown> | null; spells?: null | []; charges?: null; recharge?: null;
+    /** Eşyanın büyüleri bu depo kaynağıyla (gücünün düğmesi doldurur; `pk-esya-<eşya>-<kimlik>`). */ buyuKaynagi?: string };
+  buyuKaynagi?: string;
   /** Görev KATALOG-GUC (218+): el ya da ayak sargısı: elde tutulan silah değil, sahibinin Unarmed Strike'ı bu zarla (Martial Arts zarı yüksekse o), Finesse ve Light. */
   silahsizVurus?: { zar: string };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */

@@ -101,9 +101,11 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
     spellBonus = Math.max(spellBonus, it.bonus?.spell ?? 0);
     spellAttackBonus = Math.max(spellAttackBonus, it.bonus?.spellAttack ?? 0);
     spellDcBonus = Math.max(spellDcBonus, it.bonus?.spellDc ?? 0);
+    // KATALOG-GUC (218 verisi): yükü gücünün düğmesinde harcanan eşya (`spells: []`); büyüsünün kaynağını gücü dolduran eşya (`buyuKaynagi`).
+    if (it.spells && !it.spells.length) addResources[`item:${it.id}`] = it.charges ?? 1;
     if (it.spells?.length) {
-      const res = `item:${it.id}`;
-      addResources[res] = it.charges ?? 1;
+      const res = it.buyuKaynagi ? `pk-esya-${it.id}-${it.buyuKaynagi}` : `item:${it.id}`;
+      if (!it.buyuKaynagi) addResources[res] = it.charges ?? 1;
       casts[res] = { ...(it.dc ? { dc: it.dc } : {}), ...(it.attack ? { attack: it.attack } : {}), ...(it.mod !== undefined ? { mod: it.mod } : {}) };
       for (const sp of it.spells) {
         // Tur 6: seviye ve bedel büyüyü ilk veren eşyanınki (kaynak gibi).
