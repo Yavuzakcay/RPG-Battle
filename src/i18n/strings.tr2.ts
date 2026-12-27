@@ -618,7 +618,7 @@ export const TR_EXTRA = {
     sumEquip: 'Donanımın etkisi',
     subclass: 'Alt sınıf', subclassAt: (lvl: number) => `${lvl}. seviyede seçilir.`, subclassNone: 'Şimdi seçme',
     subclassGateOnly: "Serüven'de alt sınıf yalnız kapıyla açılır (eşya ya da mentor).",
-    subclassNotWorking: (n: number) => `${n} özellik çalışmıyor`, karadulWarn: 'Karadul Çemberi Wild Shape\'i kaldırır; yerine Örümcek Biçimi, 14. seviyede ayrıca Karadul Ana gelir. Alt sınıf DC\'si CHA ile.',
+    subclassNotWorking: (n: number) => `${n} özellik çalışmıyor`, karadulWarn: 'Karadul Çemberi Wild Shape\'i kaldırır; yerine Örümcek Biçimi, 14. seviyede ayrıca Veshrathul Vidua gelir. Alt sınıf DC\'si CHA ile.',
     karadulSwap: (rows: string) => `Örümcek biçiminde skorlar: ${rows}`,
     subclassExternal: 'dış içerik', subclassMissing: (id: string) => `${id} (içerik eksik)`,
     featureOption: { Blinded: 'Kör (Blinded)', Deafened: 'Sağır (Deafened)', 'gr-auto': 'Otomatik (ilk uygun)', 'gr-exhaustion': '1 Exhaustion', 'gr-curse': 'Lanet', 'gr-maxhp': 'HP maksimumu azalması', 'gr-ability': 'Yetenek puanı azalması', Charmed: 'Charmed', Petrified: 'Petrified', protector: 'Protector (Heavy zırh ve Martial silah eğitimi)', thaumaturge: 'Thaumaturge (ek Cleric cantrip\'i)', 'divine-strike': 'Divine Strike (turda bir silah isabetine +1d8)', 'potent-spellcasting': 'Potent Spellcasting (cantrip hasarına WIS)', 'colossus-slayer': 'Colossus Slayer (yaralı hedefe +1d8)', 'horde-breaker': 'Horde Breaker (yandaki ikinci hedefe ek saldırı)',
@@ -1849,7 +1849,7 @@ export const TR_EXTRA = {
       // SD2: menüde çıkan her özellik için kısa düz Türkçe ad (ayrıntı üstüne gelince / ipucunda).
       anyListSpell: 'Divine Intervention (hazırlanmamış büyü)',
       sparkChoice: (c: string) => (c === 'heal' ? 'iyileştir' : c === 'necrotic' ? 'Necrotic hasar' : c === 'radiant' ? 'Radiant hasar' : c),
-      featureName: { 'ev:karadul/gaze': 'Büyüleyici Bakış', 'ev:karadul/spider': 'Örümcek Biçimi', 'ev:karadul/matriarch': 'Karadul Ana', 'ev:celestial/healing-touch': 'Şifa Eli', 'ev:celestial/awakening': 'Göksel Uyanış', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
+      featureName: { 'ev:karadul/gaze': 'Büyüleyici Bakış', 'ev:karadul/spider': 'Örümcek Biçimi', 'ev:karadul/matriarch': 'Veshrathul Vidua', 'ev:celestial/healing-touch': 'Şifa Eli', 'ev:celestial/awakening': 'Göksel Uyanış', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
         'ranger:tireless': 'Tireless', 'ranger:natures-veil': 'Nature\'s Veil',
         'barbarian/path-of-the-berserker:intimidating-presence': 'Intimidating Presence', 'bard:bardic-inspiration': 'Bardic Inspiration',
         'cleric:channel-divinity/divine-spark': 'Divine Spark', 'cleric:channel-divinity/turn-undead': 'Turn Undead', 'cleric/life-domain:preserve-life': 'Preserve Life',

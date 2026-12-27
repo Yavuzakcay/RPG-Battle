@@ -1,6 +1,6 @@
 /**
  * Görev KARADUL-BICIM (kural sürümü 221): Karadul Çemberi'nin dört biçimi: seviyeye göre değerler, tırmanma (her biçim ayrı: duvar ve
- * tavan), Darkvision, Hayalet'in Ethereal Jaunt'ı, gövde sığma; Karadul Ana'nın üç saldırısı, efsanevi eylemleri, Legendary Resistance'ı,
+ * tavan), Darkvision, Veshrath'ın Ethereal Jaunt'ı, gövde sığma; Veshrathul Vidua'nın üç saldırısı, efsanevi eylemleri, Legendary Resistance'ı,
  * tek kullanımı, çıkışı, boss sayılmaması; çoklu sınıf; yapay zekâ; 220 ve altı eski biçimlerle.
  */
 import { describe, expect, it } from 'vitest';
@@ -91,7 +91,7 @@ describe('KARADUL-BICIM: biçimler ve değerleri', () => {
     const h = r.c('A');
     expect([h.shape, h.tempHp ?? 0, h.darkvision, h.size, h.effects?.some((e) => e.climb) ?? false]).toEqual([undefined, 0, r.bas.combatants.A!.shape!.prev.mon!.darkvision, 'M', false]);
   });
-  it('Karadul Ana: 14 / 17 / 20. seviyede biçim canı 110 / 150 / 200; Huge, AC 18, hız 40', () => {
+  it('Veshrathul Vidua: 14 / 17 / 20. seviyede biçim canı 110 / 150 / 200; Huge, AC 18, hız 40', () => {
     for (const [level, can] of [[14, 110], [16, 110], [17, 150], [19, 150], [20, 200]] as const) {
       const r = sahne(level);
       r.do(bicim(true));
@@ -109,11 +109,11 @@ describe('KARADUL-BICIM: biçimler ve değerleri', () => {
     const r = sahne(6); r.koy('A', { darkvision: 120 }); r.do(bicim());
     expect(r.c('A').darkvision).toBe(120);
   });
-  it('büyük biçim sığmıyorsa girilmez (Wild Shape\'teki gibi), nedeni yazar; Genç Karadul sığar', () => {
+  it('büyük biçim sığmıyorsa girilmez (Wild Shape\'teki gibi), nedeni yazar; Vesh sığar', () => {
     const tiles = ['sssssssssssssss', 'sssssssssssssss', 'sssssssssssssss', 'ssssss..sssssss', 'sssssssssssssss', 'sssssssssssssss', 'sssssssssssssss'];
     const ek = { multiHex: true };
-    expect(sahne(6, { tiles, ek }).fail(bicim())).toMatch(/Dikenli Karadul: gövdesi buraya sığmıyor/);
-    expect(sahne(14, { tiles, ek }).fail(bicim(true))).toMatch(/Karadul Ana: gövdesi buraya sığmıyor/);
+    expect(sahne(6, { tiles, ek }).fail(bicim())).toMatch(/Veshra: gövdesi buraya sığmıyor/);
+    expect(sahne(14, { tiles, ek }).fail(bicim(true))).toMatch(/Veshrathul Vidua: gövdesi buraya sığmıyor/);
     expect(sahne(3, { tiles, ek }).fail(bicim())).toBeNull();
     // Yer varken sığar (gerekirse çapası kayar).
     expect(sahne(6, { ek, bPos: { col: 12, row: 3 } }).fail(bicim())).toBeNull();
@@ -122,7 +122,7 @@ describe('KARADUL-BICIM: biçimler ve değerleri', () => {
 
 /** Biçim başına ayrı test: açık alanda duvar (20 ft), mağarada (tavan 20 ft) duvar ve tavan. */
 describe('KARADUL-BICIM: Spider Climb', () => {
-  for (const [ad, level] of [['Genç Karadul', 3], ['Dikenli Karadul', 6], ['Hayalet Karadul', 10], ['Karadul Ana', 14]] as const) {
+  for (const [ad, level] of [['Vesh', 3], ['Veshra', 6], ['Veshrath', 10], ['Veshrathul Vidua', 14]] as const) {
     it(`${ad}: duvarda tırmanır, tutunur ve iner`, () => {
       const r = gir(level, { aPos: { col: 0, row: 3 }, bPos: { col: 13, row: 3 } });
       expect(r.c('A').shape?.name).toBe(ad);
@@ -160,7 +160,7 @@ describe('KARADUL-BICIM: Spider Climb', () => {
   });
 });
 
-describe('KARADUL-BICIM: Hayalet Karadul', () => {
+describe('KARADUL-BICIM: Veshrath', () => {
   it('Ethereal Jaunt bonus eylemle: hedef alınamaz, geri döner; biçim bitince kapanır; öteki biçimlerde yok', () => {
     const r = gir(10);
     expect(abilitiesOf(r.state, r.c('A')).map((x) => x.id)).toEqual(['ethereal-jaunt']);
@@ -176,7 +176,7 @@ describe('KARADUL-BICIM: Hayalet Karadul', () => {
   });
 });
 
-describe('KARADUL-BICIM: Karadul Ana', () => {
+describe('KARADUL-BICIM: Veshrathul Vidua', () => {
   it('Attack eylemi 1 ısırık + 2 bacak darbesi; fazlası olmaz; bacak 10 ft\'ten vurur, ısırık vurmaz', () => {
     const r = gir(14, { bPos: { col: 8, row: 3 } });
     const [isirik, bacak] = r.c('A').weaponOptions;
@@ -207,7 +207,7 @@ describe('KARADUL-BICIM: Karadul Ana', () => {
     expect((isirik.extra ?? []).map((x) => x.label)).toEqual(expect.arrayContaining(['Karadul Zehri', 'Tatlı Tuzak']));
     expect(i.c('A').resources.karadulKiss).toBe(0);
   });
-  it('uzun dinlenmede bir: hak bitince Örümcek Biçimi Hayalet Karadul verir; düğmeler yalnız kendi biçimini bırakır', () => {
+  it('uzun dinlenmede bir: hak bitince Örümcek Biçimi Veshrath verir; düğmeler yalnız kendi biçimini bırakır', () => {
     const r = gir(14);
     expect(r.c('A').resources.karadulAna).toBe(0);
     expect(r.fail(bicim())).toBe('Başka bir biçimdesin.');
@@ -304,7 +304,7 @@ describe('KARADUL-BICIM: efsanevi eylemler', () => {
 });
 
 describe('KARADUL-BICIM: çoklu sınıf, yapay zekâ, eski sürüm', () => {
-  it('çoklu sınıfta Karadul seviyesi geçerli (Druid 6 / Wizard 9: Dikenli Karadul, Karadul Ana yok; Druid 14 / Wizard 4: 110 can)', () => {
+  it('çoklu sınıfta Karadul seviyesi geçerli (Druid 6 / Wizard 9: Veshra, Veshrathul Vidua yok; Druid 14 / Wizard 4: 110 can)', () => {
     const cok = (d: number, w: number): Partial<CharacterSheet> => ({ level: d + w, classes: [{ classId: 'druid', level: d, subclassId: KARADUL_ID }, { classId: 'wizard', level: w }] });
     const r = sahne(15, { patch: cok(6, 9) });
     expect(r.c('A').features?.some((f) => f.key === ANA_KEY)).toBe(false);
@@ -314,7 +314,7 @@ describe('KARADUL-BICIM: çoklu sınıf, yapay zekâ, eski sürüm', () => {
     y.do(bicim(true));
     expect([y.c('A').shape?.form, y.c('A').tempHp]).toEqual(['karadul-ana', 110]);
   });
-  it('yapay zekâ zorlu savaşta Karadul Ana olur ve slotu varken de bırakmaz; kolay savaşta açmaz', () => {
+  it('yapay zekâ zorlu savaşta Veshrathul Vidua olur ve slotu varken de bırakmaz; kolay savaşta açmaz', () => {
     const r = sahne(14, { bPos: { col: 10, row: 3 } });
     expect(chooseCommand(r.state)).toMatchObject({ type: 'use_feature', feature: ANA_KEY });
     r.do(chooseCommand(r.state));
@@ -333,7 +333,7 @@ describe('KARADUL-BICIM: çoklu sınıf, yapay zekâ, eski sürüm', () => {
     const kolay = sahne(14, { b: { hp: 10, maxHp: 10 } });
     expect(chooseCommand(kolay.state)).not.toMatchObject({ feature: ANA_KEY });
   });
-  it('220 ve altı: SRD örümcekleriyle eski üç biçim, Karadul Ana ve hakkı yok', () => {
+  it('220 ve altı: SRD örümcekleriyle eski üç biçim, Veshrathul Vidua ve hakkı yok', () => {
     for (const [level, form, can] of [[3, 'giant-wolf-spider', 11], [6, 'giant-spider', 26], [14, 'phase-spider', 45]] as const) {
       const r = sahne(level, { ver: KARADUL_BICIM_VERSION - 1 });
       expect([r.c('A').features?.some((f) => f.key === ANA_KEY), 'karadulAna' in r.c('A').resources]).toEqual([false, false]);

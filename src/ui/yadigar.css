@@ -3,6 +3,7 @@
 .yadigar-satir { display: flex; gap: 12px; align-items: center; }
 .yadigar-satir img { flex: none; object-fit: contain; }
 .yadigar-satir p { margin: 2px 0 0; }
+.karadul-unvan { font-style: italic; opacity: 0.85; }
 .yadigar-not { margin: 8px 0 0; font-size: 0.85rem; }
 .yadigar-kompakt .yadigar-baslik { display: block; margin-bottom: 6px; }
 /* Görev ALT-SINIF-ESYA: Donanım adımı ve karakter kartındaki blok, "Büyülü eşyalarla" kutusu. */

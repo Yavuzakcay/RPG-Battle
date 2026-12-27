@@ -22,7 +22,7 @@ export function KaradulBicimleri(props: { subclassId: string | undefined; kompak
           <li key={b.id} className="yadigar-satir" data-bicim={b.id}>
             <img src={`${BASE}${b.jeton}`} alt="" width={px} height={px} loading="lazy" decoding="async" draggable={false} style={softStyle(b.jeton)} />
             <div>
-              <b>{en ? b.en : b.tr}</b>
+              <b>{en ? b.en : b.tr}</b> <span className="karadul-unvan">{en ? b.unvan.en : b.unvan.tr}</span>
               <p>{L.seviye(b.seviye, t().atolyeUi.sizes[b.boyut] ?? b.boyut)} · {L.deger(can(b.can), b.ac, b.hiz, b.isirik)}</p>
               {b.yetenek && <p className="mute yadigar-bicim">{L.ruhani}</p>}
               {b.ana && <p className="mute yadigar-bicim">{L.ana(b.ana.adet['Leg Strike'] ?? 0, b.ana.bacak.zar, b.ana.bacak.erisimFt, b.ana.direnc, b.ana.efsanevi.uses)}</p>}
