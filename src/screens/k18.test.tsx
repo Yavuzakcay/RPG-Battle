@@ -81,7 +81,9 @@ describe('Wild Shape biçim seçicisi', () => {
     expect(m).toContain('Hayvan biçimleri: 0/4 seçildi');
     expect(m).toContain('Boş bırakırsan savaşta en güçlü uygun biçimler otomatik seçilir.');
     expect(m).toContain('form-card');
-    expect(m).toContain('Wolf');
+    // FUZYON-56: liste 24'erli sayfa; Wolf aramayla ya da "daha" düğmesiyle (bicimSecici.test.tsx).
+    expect(m).toContain('Boar');
+    expect(m).toContain('form-daha');
     expect(m).toMatch(/CR 1\/4 · 40 ft/);
     expect(m).not.toContain('Wild Shape biçimleri');
   });

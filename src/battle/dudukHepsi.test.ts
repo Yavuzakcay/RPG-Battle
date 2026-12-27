@@ -63,9 +63,9 @@ describe('bütün yaratıklar çağrılır ve yapay zekâyla bir tur oynar', () 
       expect(t.events.some((e) => ['moved', 'jumped', 'attack_resolved', 'area_used', 'altitude_changed', 'action_used'].includes(e.type)), id).toBe(true);
     }
   };
-  it('140 hayvan ve füzyon', () => {
+  it('146 hayvan ve füzyon', () => {
     const l = hepsi((d) => d === 'diamond-whistle');
-    expect(l).toHaveLength(140);
+    expect(l).toHaveLength(146);
     dene(l, 5);
   }, 120_000);
   it('60 ejderha', () => {

@@ -56,6 +56,10 @@
     },
     "tentacle-cat": {
       "dex": true
+    },
+    "squirrel-lynx": {
+      "long": 25,
+      "running": true
     }
   },
   "bilesim": {
@@ -72,6 +76,78 @@
       "yerine": [
         "Roar"
       ]
+    },
+    "hornbear": {
+      "en": {
+        "Rend": 1,
+        "Ram": 1
+      }
+    },
+    "snapjaw": {
+      "en": {
+        "Bite (Archelon)": 1,
+        "Bite (Giant Crocodile)": 1
+      }
+    },
+    "bogmaw": {
+      "en": {
+        "Bite (Hippopotamus)": 1,
+        "Bite (Giant Frog)": 1
+      }
+    },
+    "emberscorp": {
+      "en": {
+        "Sting": 1,
+        "Bite": 1
+      }
+    },
+    "horned-tyrant": {
+      "en": {
+        "Bite": 1,
+        "Gore": 1
+      }
+    },
+    "bearhound": {
+      "en": {
+        "Rend": 1,
+        "Bite": 1
+      }
+    },
+    "web-tiger": {
+      "en": {
+        "Bite": 1,
+        "Rend": 1
+      }
+    },
+    "mole-cuttle": {
+      "en": {
+        "Bite (Mole)": 1,
+        "Bite (Cuttlefish)": 1
+      }
+    },
+    "eagle-horse": {
+      "en": {
+        "Rend": 1,
+        "Hooves": 1
+      }
+    },
+    "kanga-chimp": {
+      "en": {
+        "Kick": 1,
+        "Fist": 1
+      }
+    },
+    "grizzly-panda": {
+      "en": {
+        "Bite": 1,
+        "Claws": 1
+      }
+    },
+    "squirrel-lynx": {
+      "en": {
+        "Claws": 1,
+        "Bite": 1
+      }
     }
   }
 }

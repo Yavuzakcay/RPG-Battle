@@ -1,4 +1,4 @@
-// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve füzyon hayvanları (assets-ham/fuzyon/; KESIM-VE-EKLEME 26 + FUZYON-50 20) kesimi.
+// Görev KESIM-VE-EKLEME: yeni yaratıklar (assets-ham/boss/), Kara Malek'in yedi rengi ve füzyon hayvanları (assets-ham/fuzyon/; KESIM-VE-EKLEME 26 + FUZYON-50 20 + FUZYON-56 6) kesimi.
 //   node scripts/yeni-canavar-gorsel.mjs [--grup yaratik|karaMalek|fuzyon|giris] [--kimlik a,b] [--kuru]
 // Çıktı: public/boss/<görsel kimliği>.webp (uzun kenar 512, sıkı kırpım; hem Dungeondex vitrini hem savaş jetonu, ölçek boyut
 // sınıfından: data/token-sizes.json), public/boss-giris/<kimlik>.webp (boss giriş kartı; kesilmez), data/yeni-canavar-gorsel.json,
@@ -163,6 +163,14 @@ const FUZYON = [
   // v2 (ateşsiz) kullanılır; ateşli .png kullanılmaz.
   { id: 'komodo-salamander', dosya: 'fuzyon-komodo-semender-v2', kutu: [0, 0, 2304, 1728], ayna: true },
   { id: 'giant-mosquito', dosya: 'dev-sivrisinek', kutu: [0, 0, 2304, 1728], ayna: true },
+  // Görev FUZYON-56: altı tek dosya, hepsi sağa bakar. `anahtar`: zeminin
+  // içinden göründüğü ince ya da yarı saydam yer (bıyık, tüy arası, ibik, anten, saydam kanat).
+  { id: 'grizzly-panda', dosya: 'fuzyon-panda-ayi', kutu: [0, 0, 2048, 2048], parca: 'enBuyuk' },
+  { id: 'squirrel-lynx', dosya: 'fuzyon-sincaplan', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'peaswan', dosya: 'fuzyon-tavus-kugu', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]], mavi: true } },
+  { id: 'butterlizard', dosya: 'fuzyon-kertenkelebek', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'parrot-gull', dosya: 'fuzyon-papagan-marti', kutu: [0, 0, 2048, 2048] },
+  { id: 'unlucky-wasp', dosya: 'fuzyon-ugur-arisi', kutu: [0, 0, 2048, 2048], anahtar: { alanlar: [[0, 0, 1, 1]], notr: true } },
 ];
 
 
@@ -223,6 +231,37 @@ function isikDekontamine(px, raw, w, h, B, { renk: F, alan, tol = 36, sil = 0.1 
   return n;
 }
 
+/**
+ * FUZYON-56 `anahtar`: macentayla karışmış ince ya da yarı saydam yer (bıyık, tüy arası, saydam böcek kanadı) için renk anahtarı. Alandaki
+ * her piksel ham renkten yeniden hesaplanır: zemin payı = pikselin macenta fazlası (min(R,B) − G) / zeminin macenta fazlası; alfa = 1 − pay,
+ * renk = zemin payı çıkarılmış hâli. Böylece ince çizgi kopmaz, mor/pembe kalmaz; macenta fazlası olmayan (gövde) piksel tam opak ve aynen
+ * kalır. `taban`: bu alfanın altı saydam (JPEG gürültüsü). `alanlar`: kesir kutuları [x0, y0, x1, y1] (kaynak görselin oranı).
+ * `mavi`: kalan mor (B en yüksek, R ≥ G) maviye çekilir (R düşer, G biraz artar; yumuşak geçişle). `notr`: açık ve soluk pembe (saydam kanat; en koyu kanal > 110, fark < 75)
+ * griye çekilir; doygun kırmızı ve kahverengi damar aynen.
+ */
+function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, notr = false }) {
+  const top = Math.min(B[0], B[2]) - B[1];
+  let n = 0;
+  for (const alan of alanlar) {
+    const [x0, y0, x1, y1] = [alan[0] * w, alan[1] * h, alan[2] * w, alan[3] * h].map(Math.round);
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const j = y * w + x, o = j * 4, i = j * 3;
+      const pay = Math.max(0, Math.min(raw[i], raw[i + 2]) - raw[i + 1]) / top, a = 1 - pay;
+      if (a < taban) { px[o + 3] = 0; continue; }
+      for (let k = 0; k < 3; k++) px[o + k] = Math.max(0, Math.min(255, Math.round((raw[i + k] - pay * B[k]) / a)));
+      px[o + 3] = Math.round(255 * Math.min(1, (a - taban) / (0.95 - taban)));
+      const [r, g, b] = [px[o], px[o + 1], px[o + 2]], ust = Math.max(r, b), alt = Math.min(r, g, b);
+      if (mavi && b >= r && r > g - 15) { // yumuşak geçiş: r − g −15 → 0, 20 → tam
+        const t = Math.min(1, (r - g + 15) / 35), g2 = g + 0.34 * (b - g);
+        px[o] = Math.round(r + t * (Math.min(r, 0.55 * g) - r)); px[o + 1] = Math.round(g + t * (g2 - g));
+      }
+      if (notr && r > g && b >= g - 12 && alt > 110 && ust - alt < 75) { px[o] = g + Math.round((r - g) * 0.15); px[o + 2] = g; }
+      n++;
+    }
+  }
+  return n;
+}
+
 /** Bir kayıt: zemin ayır → çokgen silme / ışık dekontaminasyonu / üst kesme → bileşen kuralı → kırp → 512 → (ayna) WebP. `girdi`: dosya yolu ya da { buf } (kolaj kutusu). */
 async function kes(girdi, kayit, { onceki } = {}) {
   const z = onceki ?? await zeminAyir(girdi, { work: 4096, icKip: kayit.icKip ?? 'varsayilan', ...(kayit.holeMin ? { holeMin: kayit.holeMin } : {}) });
@@ -235,6 +274,10 @@ async function kes(girdi, kayit, { onceki } = {}) {
   if (kayit.isik) {
     const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
     for (const e of kayit.isik) efektSilinen += isikDekontamine(px, data, w, h, z.zemin, e);
+  }
+  if (kayit.anahtar) {
+    const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
+    renkAnahtari(px, data, w, h, z.zemin, kayit.anahtar);
   }
   if (kayit.ustKes) for (let y = 0; y < Math.round(h * kayit.ustKes); y++) for (let x = 0; x < w; x++) px[(y * w + x) * 4 + 3] = 0;
   const { comps } = bilesenler(px, w, h);
@@ -252,6 +295,8 @@ async function kes(girdi, kayit, { onceki } = {}) {
   };
 }
 
+/** Kısmi çalıştırmada (`--kimlik`) kontrol sayfası bütün grubu göstersin: kesilmeyen kaydın görseli diskten. */
+const diskten = (id) => { const p = path.join(OUT, `${id}.webp`); return fs.existsSync(p) ? fs.readFileSync(p) : null; };
 const yaz = (dir, id, b) => { if (!DRY) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, `${id}.webp`), b); } };
 const prev = fs.existsSync(JSON_YOL) ? JSON.parse(fs.readFileSync(JSON_YOL, 'utf8')) : {};
 const veri = { yaratik: { ...(prev.yaratik ?? {}) }, ikinci: { ...(prev.ikinci ?? {}) }, npc: { ...(prev.npc ?? {}) }, giris: { ...(prev.giris ?? {}) },
@@ -358,7 +403,8 @@ if (!GRUP || GRUP === 'karaMalek') {
 
 if (!GRUP || GRUP === 'fuzyon') {
   const sayfaOnbellek = new Map();
-  for (const f of FUZYON.filter((q) => secili(q.id))) {
+  for (const f of FUZYON) {
+    if (!secili(f.id)) { const b = diskten(f.id); if (b) kontrol.fuzyon.push([f.id, b]); continue; }
     const src = resolveSrc(SRC_FUZ, f.dosya);
     if (!src) { atlanan.push(`${f.id}: kaynak yok (${f.dosya})`); continue; }
     let r;
