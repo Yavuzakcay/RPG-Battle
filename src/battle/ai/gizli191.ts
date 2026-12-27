@@ -14,7 +14,7 @@ import data from '../../../data/yapay-zeka.json';
 import { hexKey, neighbors, type Offset } from '../../rules/hex';
 import { adjacentFt, hexesWithin, hexToFt } from '../../rules/hexScale';
 import { cmpCode } from '../../rules/order';
-import { legendaryOf } from '../boss';
+import { bossEfsanevi } from '../boss';
 import { controlledMountOf } from '../binekMb2';
 import { isTargetable } from '../common';
 import { araziSiperi, lineOfFire, type LineOfFire } from '../cover';
@@ -53,7 +53,7 @@ export interface GizliAraclari {
 }
 const GUVENLI = 50;
 
-const bossMu = (s: BattleState, a: Combatant): boolean => sheetFoe(a) || !!a.bossProfil || !!legendaryOf(s, a);
+const bossMu = (s: BattleState, a: Combatant): boolean => sheetFoe(a) || !!a.bossProfil || !!bossEfsanevi(s, a);
 const yurur = (s: BattleState, a: Combatant): boolean => a.movementUsed < speedHexes(a, s);
 /** Menzilli ya da büyücü mü: en iyi atışı en iyi yakın vuruşundan kötü değil. */
 export function uzakci(a: Combatant, x: Pick<GizliAraclari, 'ort'>): boolean {

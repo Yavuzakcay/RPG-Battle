@@ -29,6 +29,7 @@ import { carryLoad, type CarryLoad, type CarryRule } from '../rules/carry';
 import { storedCarryRule } from '../ui/carrySetting';
 import { armorProficient, deriveStats, finalScores, proficientSkills, type CharacterSheet, type DerivedStats } from '../rules/stats';
 import karadulData from '../../data/karadul.json';
+import { KaradulBicimleri } from '../ui/KaradulBicimleri';
 import { LEVEL_CAP } from '../app/limits';
 import { roomOverlay } from '../oda/active';
 import { alignmentAutoOnly, alignmentEnabled, alignmentRace } from '../app/features';
@@ -909,7 +910,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
     return (
       <>
         <MulticlassPanel sheet={s} setSheet={(f) => setC((x) => ({ ...x, sheet: f(x.sheet) }))} />
-        {classesOf(s).map((e) => <section key={e.classId} className="mc-features"><h4>{T.mc.featuresFor(getClass(e.classId).name, e.level)}</h4><YadigarKarti classId={e.classId} subclassId={e.subclassId} kompakt />{featuresOf(e)}</section>)}
+        {classesOf(s).map((e) => <section key={e.classId} className="mc-features"><h4>{T.mc.featuresFor(getClass(e.classId).name, e.level)}</h4><YadigarKarti classId={e.classId} subclassId={e.subclassId} kompakt /><KaradulBicimleri subclassId={e.subclassId} kompakt />{featuresOf(e)}</section>)}
       </>
     );
   }
@@ -939,6 +940,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
       </>)}
       {lockClass && subLevel !== null && subs.length > 0 && s.level >= subLevel && <p className="mute">{T.subclassGateOnly}</p>}
       {swap && <p className="warn">{T.karadulWarn} {T.karadulSwap(swap)}</p>}
+      {swap && <KaradulBicimleri subclassId={s.subclassId} kompakt />}
       {subLevel !== null && subs.length > 0 && s.level < subLevel && <p className="mute">{T.subclass}: {T.subclassAt(subLevel)}</p>}
       <FeaturesPanel classId={s.classId} level={s.level} subclassId={s.subclassId} experimentalFrom={experimentalFrom(s.classId, s.subclassId)}
         choices={s.featureChoices ?? {}} onChoose={(key, value) => set({ featureChoices: { ...(s.featureChoices ?? {}), [key]: value } })}

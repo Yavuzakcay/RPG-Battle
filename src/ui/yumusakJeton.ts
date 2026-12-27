@@ -8,10 +8,10 @@ import { eski } from '../../data/canavar-sayfalar.json';
 
 const PIXEL = new Set<string>(eski as string[]);
 
-/** `monsters/<kimlik>.webp` yumuşak çizim mi. */
+/** `monsters/<kimlik>.webp` (ve Karadul'un `karadul/` biçimleri) yumuşak çizim mi. */
 export function isSoftToken(src: string | null | undefined): boolean {
   const m = src ? /(?:^|\/)monsters\/([^/]+)\.webp$/.exec(src) : null;
-  return !!m && !PIXEL.has(m[1]!);
+  return /(?:^|\/)karadul\/[^/]+\.webp$/.test(src ?? '') || !!m && !PIXEL.has(m[1]!);
 }
 
 /** Yumuşak çizimde satır içi `image-rendering: auto` (vitrinin piksel kuralını ezer); eski jetonda undefined. */

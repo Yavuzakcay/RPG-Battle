@@ -22,6 +22,7 @@ import { canReact, reactionUsed, strikeApi } from './reactions';
 import { withArrival } from './motion';
 import { teleportEvent, teleportProblem } from './teleport';
 import { speedHexes } from './reduce';
+import { efsaneviYaratik } from './karadulBicim';
 import { distance } from '../rules/hex';
 import { pushAwayEvents } from './forced';
 import { moraleOn } from './morale';
@@ -167,7 +168,7 @@ export function withImza(state: BattleState): BattleState {
 }
 
 const effectId = (key: string, actor: Combatant) => `${key}:${actor.id}`;
-const isLegendary = (t: Combatant) => t.legendaryLeft !== undefined || resourceLeft(t, 'legendaryResistance') > 0;
+const isLegendary = efsaneviYaratik;
 // Kuyruk K53 S5: Cesaret ortak sayacı (auraCore); kimlik biçimi aynı (`imza:cesaret:<özellik>:<sahip>`).
 const cesaretId = (key: string, actor: Combatant) => resistImmunityId('imza', key, actor.id);
 /** Açık gökyüzü: kapalı bölge/harita/varyant listesinde değil (data/imza.json `kapaliOrtam`). */

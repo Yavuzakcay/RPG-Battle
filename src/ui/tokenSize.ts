@@ -8,6 +8,7 @@ import { distance, type Offset } from '../rules/hex';
 import type { Combatant } from '../battle/types';
 import type { BossFigure } from './figureRect';
 import { BINEK_KLASOR, binekFigur } from './binekFigur';
+import { karadulFigur } from './karadulFigur';
 import { FOOT_FRAC } from './lineageLook';
 
 type Size = Combatant['size'];
@@ -28,7 +29,8 @@ const FIG_OLCEK = (sizes as unknown as { figurOlcek?: Record<string, number> }).
  */
 export function tokenScale(c: { side: Combatant['side']; size: Size; boyutAsil?: Size; civilian?: boolean; raceId?: string; avatar?: { scale?: number; src?: string | null } } & Partial<Pick<Combatant, 'boyFt' | 'effects' | 'shape' | 'yoldas'>>): number {
   // Görev BOYUT-ALT-SINIF: Wild Shape ve Polymorph biçiminin jetonu kendi boyunda (Large elemental, küçük fare), ırk ölçeğinde değil.
-  if (c.shape?.monster && !c.shape.possession && !c.shape.spider) return SCALE[c.size] ?? 1;
+  // Görev KARADUL-BICIM: Karadul'un kendi biçimleri de (217 ve altındaki eski örümcek biçiminde `monster` parçası yok, ırk ölçeğinde kalır).
+  if (c.shape?.monster && !c.shape.possession) return SCALE[c.size] ?? 1;
   // Görev BINEK-GORSEL: çağrılan binek hep o anki boyunda (parti tarafında da; ırkı olmadığından ırk ölçeği Medium sayardı).
   if (c.avatar?.src?.startsWith(BINEK_KLASOR)) return SCALE[c.size] ?? 1;
   const asil = c.boyutAsil ?? c.size, oran = asil === c.size || uzunOf(c) ? 1 : (SCALE[c.size] ?? 1) / (SCALE[asil] ?? 1);
@@ -78,7 +80,7 @@ const JETON = figurler as unknown as { olcu: { enCokEn: number; enCokBoy: number
  * (`tokenReadability`) jeton kutusunda kalır. Jeton ölçeği, ayak izi ve tıklama alanı değişmez.
  */
 function sigdirilmis(src: string): BossFigure | null {
-  const binek = binekFigur(src, JETON.olcu.ayak);
+  const binek = binekFigur(src, JETON.olcu.ayak) ?? karadulFigur(src);
   if (binek) return binek;
   const j = JETON.jeton[src];
   if (!j) return null;

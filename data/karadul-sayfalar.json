@@ -1,0 +1,25 @@
+{
+  "not": "`kesim.notr`: soluk arka bacağın moru nötr griye. KARADUL-BICIM: Karadul Çemberi'nin dört örümcek biçiminin çizimleri (ham: assets-ham/karadul/, depo dışı) → public/karadul/<kimlik>.webp. Biçim `data/canavar-sayfalar.json` ile aynı. Çalıştırma: npm run canavar-kesim -- --veri data/karadul-sayfalar.json --kaynak <assets-ham/karadul>.",
+  "klasor": "karadul",
+  "cikti": "karadul",
+  "sayfalar": [
+    { "dosya": "karadul-1.jpg", "izgara": [1, 1], "kimlik": ["karadul-genc"] },
+    { "dosya": "karadul-2b.jpg", "izgara": [1, 1], "kimlik": ["karadul-dikenli"] },
+    { "dosya": "karadul-3b.jpg", "izgara": [1, 1], "kimlik": ["karadul-hayalet"] },
+    { "dosya": "karadul-4c.jpg", "izgara": [1, 1], "kimlik": ["karadul-ana"] }
+  ],
+  "kesim": {
+    "boy": 512,
+    "pay": 10,
+    "renk": { "karadul-hayalet": ["#8fdcea"], "karadul-ana": ["#8fdcea"] },
+    "renkTol": {},
+    "renkKutu": {},
+    "isima": {},
+    "hale": {},
+    "mor": {},
+    "notr": { "karadul-genc": { "esik": 0, "lila": true }, "karadul-dikenli": { "esik": 0, "lila": true }, "karadul-hayalet": { "esik": 0, "lila": true }, "karadul-ana": { "esik": 0, "lila": true } },
+    "sil": {},
+    "madalyon": {},
+    "golge": {}
+  }
+}

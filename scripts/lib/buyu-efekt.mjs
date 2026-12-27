@@ -555,6 +555,6 @@ export function srdIlkeller(f) {
 
 /** Karadul Çemberi (ev kuralı) özellikleri: src/battle/karadul.ts yolları. */
 export const KARADUL_ILKEL = {
-  'bewitching-gaze': ['durumUygula'], 'spider-shape': ['bicim'], 'widow-venom': ['ekHasar'],
+  'bewitching-gaze': ['durumUygula'], 'spider-shape': ['bicim'], 'widow-matriarch': ['bicim'], 'widow-venom': ['ekHasar'],
   'sweet-snare': ['durumUygula'], 'web-sense': ['algi'], 'final-kiss': ['hasar'],
 };

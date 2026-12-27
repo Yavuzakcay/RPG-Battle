@@ -618,7 +618,7 @@ export const TR_EXTRA = {
     sumEquip: 'Donanımın etkisi',
     subclass: 'Alt sınıf', subclassAt: (lvl: number) => `${lvl}. seviyede seçilir.`, subclassNone: 'Şimdi seçme',
     subclassGateOnly: "Serüven'de alt sınıf yalnız kapıyla açılır (eşya ya da mentor).",
-    subclassNotWorking: (n: number) => `${n} özellik çalışmıyor`, karadulWarn: 'Karadul Çemberi Wild Shape\'i kaldırır; yerine Örümcek Biçimi gelir. Alt sınıf DC\'si CHA ile.',
+    subclassNotWorking: (n: number) => `${n} özellik çalışmıyor`, karadulWarn: 'Karadul Çemberi Wild Shape\'i kaldırır; yerine Örümcek Biçimi, 14. seviyede ayrıca Karadul Ana gelir. Alt sınıf DC\'si CHA ile.',
     karadulSwap: (rows: string) => `Örümcek biçiminde skorlar: ${rows}`,
     subclassExternal: 'dış içerik', subclassMissing: (id: string) => `${id} (içerik eksik)`,
     featureOption: { Blinded: 'Kör (Blinded)', Deafened: 'Sağır (Deafened)', 'gr-auto': 'Otomatik (ilk uygun)', 'gr-exhaustion': '1 Exhaustion', 'gr-curse': 'Lanet', 'gr-maxhp': 'HP maksimumu azalması', 'gr-ability': 'Yetenek puanı azalması', Charmed: 'Charmed', Petrified: 'Petrified', protector: 'Protector (Heavy zırh ve Martial silah eğitimi)', thaumaturge: 'Thaumaturge (ek Cleric cantrip\'i)', 'divine-strike': 'Divine Strike (turda bir silah isabetine +1d8)', 'potent-spellcasting': 'Potent Spellcasting (cantrip hasarına WIS)', 'colossus-slayer': 'Colossus Slayer (yaralı hedefe +1d8)', 'horde-breaker': 'Horde Breaker (yandaki ikinci hedefe ek saldırı)',
@@ -1190,6 +1190,7 @@ export const TR_EXTRA = {
     wildStart: (n: string) => `${n}: biçimde başla`, wildStartForm: 'Biçim', wildStartGo: (f: string) => `Biçime gir: ${f}`,
     wildStartNote: (left: number) => `Wild Shape kullanımı harcanır (kalan ${left}); biçim savaş sonunda biter.`,
     wildStartIn: (f: string) => `Biçimde: ${f} (savaşta bonus eylemle normal hâle döner).`,
+    spiderFormLine: (f: string, can: number, ana: { ef: number; toplam: number; lr: number } | null) => `Örümcek biçimi: ${f} · biçim canı ${can} · Spider Climb${ana ? ` · efsanevi eylem ${ana.ef}/${ana.toplam} · Legendary Resistance ${ana.lr}` : ''}`,
     wildFormLine: (f: string, temp: number) => `Wild Shape biçimi: ${f}${temp > 0 ? ` · geçici HP ${temp}` : ''} · savaş sonunda biter`,
     familiarKind: {
       celestial: 'Celestial (Göksel): Göksel bir ruh. Işık ve iyilik varlıklarına bağlı.',
@@ -1847,7 +1848,7 @@ export const TR_EXTRA = {
       // SD2: menüde çıkan her özellik için kısa düz Türkçe ad (ayrıntı üstüne gelince / ipucunda).
       anyListSpell: 'Divine Intervention (hazırlanmamış büyü)',
       sparkChoice: (c: string) => (c === 'heal' ? 'iyileştir' : c === 'necrotic' ? 'Necrotic hasar' : c === 'radiant' ? 'Radiant hasar' : c),
-      featureName: { 'ev:karadul/gaze': 'Büyüleyici Bakış', 'ev:karadul/spider': 'Örümcek Biçimi', 'ev:celestial/healing-touch': 'Şifa Eli', 'ev:celestial/awakening': 'Göksel Uyanış', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
+      featureName: { 'ev:karadul/gaze': 'Büyüleyici Bakış', 'ev:karadul/spider': 'Örümcek Biçimi', 'ev:karadul/matriarch': 'Karadul Ana', 'ev:celestial/healing-touch': 'Şifa Eli', 'ev:celestial/awakening': 'Göksel Uyanış', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
         'ranger:tireless': 'Tireless', 'ranger:natures-veil': 'Nature\'s Veil',
         'barbarian/path-of-the-berserker:intimidating-presence': 'Intimidating Presence', 'bard:bardic-inspiration': 'Bardic Inspiration',
         'cleric:channel-divinity/divine-spark': 'Divine Spark', 'cleric:channel-divinity/turn-undead': 'Turn Undead', 'cleric/life-domain:preserve-life': 'Preserve Life',
@@ -2355,6 +2356,11 @@ export const TR_EXTRA = {
     status: { calisir: 'çalışır', kismi: 'kısmi', planli: 'planlı', hikaye: 'hikâye', calismiyor: 'çalışmıyor' } as Record<string, string>,
     govde: { title: 'Gövde görünümü', level: (n: number) => `L${n}`, alt: (n: number) => `L${n} gövde ikonu` },
     /** Görev YADIGAR-IKON: alt sınıf yadigârı (yalnız görünüm; etkisi Serüven aşamasında). */
+    karadul: { title: 'Örümcek biçimleri', seviye: (n: number, boy: string) => `${n}. seviye, ${boy}`,
+      deger: (can: string, ac: number, hiz: number, zar: string) => `biçim canı ${can} · AC ${ac} · hız ${hiz} ft · ısırık ${zar}`,
+      ruhani: 'Bonus eylemle Ethereal Jaunt.',
+      ana: (n: number, zar: string, ft: number, lr: number, ef: number) => `Uzun dinlenmede bir. Saldırı: 1 ısırık ve ${n} bacak darbesi (${zar}, ${ft} ft erişim). Legendary Resistance ${lr}, turda ${ef} efsanevi eylem.`,
+      note: (ft: number) => `Dört biçimde de Spider Climb (duvar ve tavan) ve ${ft} ft Darkvision var.` },
     yadigar: { title: 'Yadigâr', own: 'Alt sınıf eşyan', note: 'Güç vermez; ağırlığı yok, uyum ve eşya hakkı harcamaz.', staff: 'Öğretinin asası.',
       /** ALT-SINIF-ESYA: silah ya da kalkan biçimli yadigâr. */ shape: (w: string) => `Taşıdığın ${w} bu adla ve bu ikonla görünür.`, /** TAS-VE-DORT-YER: ailesinin her evresi bu ad ve çizimle. */ hep: (w: string) => `Taşıdığın ${w} her evresinde bu adla ve bu ikonla görünür.`, aile: (w: string) => `Taşıdığın ${w} 17. seviyede bu adı alır; ailenin 7. evresi de budur.` },
     noDesc: 'Türkçe açıklama henüz yok.',

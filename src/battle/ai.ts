@@ -157,7 +157,7 @@ import { climbs, fliesOrHovers, flySpeed, groundBound, isAirborne } from './flig
 import { suzulmeKotuYerde, suzulmeYasak } from './suzulme';
 import { bossSuzulur, KANAT_ID } from './suzulmeCore';
 import { altitudeCapFt, altitudeOf, climbCapFt, climbingAloft, wallHex } from './altitude';
-import { legendaryOf } from './boss';
+import { bossEfsanevi } from './boss';
 import { bodyAt, bodyOf, gap, gapAt, gapFromAt, isMultiHex, touchesHexes } from './body';
 import { whirlpoolCast, whirlpoolSize } from './girdap';
 import { gap165 } from './mesafe165';
@@ -169,7 +169,8 @@ import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { hasImza } from './imzaCore';
-import { GAZE_KEY, SPIDER_KEY } from './karadul';
+import { ANA_KEY, anaZamani, GAZE_KEY, SPIDER_KEY } from './karadul';
+import { karadulAna } from './karadulBicim';
 import { actionDescriptors, candidatesFor, registerAction, type AiHelpers, type Candidate } from './ai/actions';
 import { bossItemRank, bossSpellRank, difficultyOf, evaluateCandidates, meleeMinded, pickByDifficulty, roleOf, type EnIyi } from './ai/evaluate';
 import { bossEsya113On } from './bossEsya113Surum';
@@ -274,6 +275,8 @@ const DESTEK = new Set<Command['type']>(['cast_spell', 'use_feature', 'use_item'
 /**
  * Kuyruk K48 (ev kuralı, basit kural): Karadul. Biçimde değilken menzildeki en güçlü uygun düşmana Büyüleyici Bakış;
  * büyülü düşman varsa (ya da slot kalmadıysa) Örümcek Biçimi; dönüşülen turda büyülü hedef erişimdeyse sürpriz vuruş.
+ * Görev KARADUL-BICIM (221+): zorlu savaşta önce Karadul Ana; biçim canı bitene dek bırakılmaz, erişimdeki en zayıf düşmana önce ısırık,
+ * sonra bacak darbeleri (elinde yanan alevi atmaz, itmez).
  */
 function karadulAi(state: BattleState, actor: Combatant): Command | null {
   const gaze = actor.features?.find((f) => f.key === GAZE_KEY);
@@ -289,6 +292,18 @@ function karadulAi(state: BattleState, actor: Combatant): Command | null {
       if (cmd && tryCmd(state, actor, cmd).ok) return cmd;
     }
   }
+  if (karadulAna(actor) && (!actor.economy.action || actor.economy.attacksLeft > 0)) {
+    const zayif = [...foes].reverse();
+    for (const option of actor.weaponOptions) for (const t of zayif) {
+      const cmd: Command = { type: 'attack', actorId: actor.id, targetId: t.id, option };
+      if (tryCmd(state, actor, cmd).ok) return cmd;
+    }
+  }
+  const ana = actor.features?.find((f) => f.key === ANA_KEY);
+  if (ana && !actor.shape && bonusFree && anaZamani(state, actor)) {
+    const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: ana.key };
+    if (tryCmd(state, actor, cmd).ok) return cmd;
+  }
   if (!actor.shape && gaze && (gaze.type === 'bonus' ? bonusFree : !actor.economy.action) && !charmed.length) {
     for (const t of foes) {
       const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: gaze.key, targetId: t.id };
@@ -297,7 +312,7 @@ function karadulAi(state: BattleState, actor: Combatant): Command | null {
   }
   // Biçimde kalmanın tek nedeni tuzak ısırığı ya da slotsuzluk: tuzak turu değilse ve slot duruyorsa biçimi bırak (büyüye dön).
   const slotsLeft = actor.spellSlots.some((n) => n > 0);
-  if (spider && actor.shape?.spider && actor.traitTurns?.['karadul-transform'] !== turnKey(state) && slotsLeft && !actor.economy.action) {
+  if (spider && actor.shape?.spider && !karadulAna(actor) && actor.traitTurns?.['karadul-transform'] !== turnKey(state) && slotsLeft && !actor.economy.action) {
     const cmd: Command = { type: 'use_feature', actorId: actor.id, feature: spider.key };
     if (tryCmd(state, actor, cmd).ok) return cmd;
   }
@@ -2723,7 +2738,7 @@ function suzulmeCikis(state: BattleState, actor: Combatant): Command | null {
  * içinde (nefes/ışın menzili). Zaten erişim dışındaysa ya da yer yoksa null; eylemden önce normal karar (yaklaşma = iniş).
  */
 function bossFlightMove(state: BattleState, actor: Combatant): Command | null {
-  if (!globalRule(state, 'bossFlight') || !actor.pos || !state.map || !isAirborne(actor) || !legendaryOf(state, actor)) return null;
+  if (!globalRule(state, 'bossFlight') || !actor.pos || !state.map || !isAirborne(actor) || !bossEfsanevi(state, actor)) return null;
   // Görev DUSMAN-KAGIT-2 (A): profilin YZ bayrağı (`yz.ucus: false` kapatır; canavar bosslarda profil yok).
   // Görev MALEK-CAGIRMA (185+): süzülen boss turunu lav ya da uçurum üstünde bitirmez, vurup kaçmaz.
   if (actor.bossProfil?.yz?.ucus === false || bossSuzulur(actor)) return null;

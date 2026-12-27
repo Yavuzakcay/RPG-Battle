@@ -1,0 +1,15 @@
+{
+ "not": "Görev KARADUL-BICIM öncesi ağaç (origin/birlesik 0adce171), kural sürümü 217: `karadulImza`. `imza220`: birleştirme öncesi origin/birlesik a509c5a9, kural sürümü 220 (özet sürüm alanını içerir).",
+ "imza": {
+  "col/7": "83bd1dabe02a",
+  "orman/7": "ce075fcd0a7e",
+  "col/15": "7f92469ce041",
+  "orman/15": "758cfd3e0d7d"
+ },
+ "imza220": {
+  "col/7": "1462847d102e",
+  "orman/7": "eb03a61f16bc",
+  "col/15": "e7fc4c9a6bbf",
+  "orman/15": "c74f429c5862"
+ }
+}

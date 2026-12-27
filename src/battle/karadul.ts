@@ -7,10 +7,14 @@
  * - Örümcek Biçimi (`ev:karadul/spider`, bonus eylem; gir/bırak): SRD canavar verisinden biçim (`shape_changed`,
  *   `spider`), biçim canı = canavarın HP'si (geçici HP; bitince geri döner), AC canavarın. Skor takası STR↔CHA,
  *   CON↔WIS (insan biçimindeki skorlardan; save'ler yetkinlikle aynı); ısırık = yeterlilik + max(STR, DEX).
- * - Karadul Zehri, Tatlı Tuzak, Ağ Duyusu, Son Öpücük: saldırı kancaları (`features.ts`).
+ *   Görev KARADUL-BICIM (221+): biçimler Karadul'un kendi kayıtları (`karadulBicim.ts`), Spider Climb ve 60 ft Darkvision ile.
+ * - Karadul Ana (`ev:karadul/matriarch`, 221+, 14. seviye; bonus eylem, uzun dinlenmede bir): üç saldırı, Legendary Resistance,
+ *   efsanevi eylemler (`boss.ts`).
+ * - Karadul Zehri, Tatlı Tuzak, Ağ Duyusu, Son Öpücük: saldırı kancaları (`features.ts`), yalnız ısırıkta.
  * Alt sınıf DC'si 8 + yeterlilik + insan biçimindeki CHA. Kural kapalıyken özellikler savaşta yok. Saf.
  */
-import { asilBoyut } from './boyutSurum';
+import { asilBoyut, boyut3On } from './boyutSurum';
+import { bicimYeri } from './boyut';
 import { levelIn } from './classLevel';
 import { as2On } from './as2Surum';
 import data from '../../data/karadul.json';
@@ -34,31 +38,28 @@ import { hexToFt } from '../rules/hexScale';
 import { registerKnowsWhere } from './moduleHooks';
 import { metinDuzeltOn } from './metinDuzeltSurum';
 import { titresimBilir } from './titresim';
+import { BACAK, bicimCani, byLevel, efsaneviYaratik, humanMods, ISIRIK, KARADUL_ANA, karadulBicimOn, karadulDc, orumcekBicimi, type KaradulBicimi } from './karadulBicim';
+export { byLevel, karadulDc } from './karadulBicim';
 
 export const KARADUL = data;
 export const KARADUL_ID = data.subclass.id;
 export const GAZE_KEY = 'ev:karadul/gaze';
 export const SPIDER_KEY = 'ev:karadul/spider';
+export const ANA_KEY = 'ev:karadul/matriarch';
 export const SPIDER_WEAPON = 'karadul:spider';
+/** Karadul Ana'nın bacak darbesi (zehir, tuzak ve öpücük işlemez). */
+export const BACAK_WEAPON = 'karadul:leg';
 const R = data.kaynaklar;
 
 /** Görev AS2: 78+ savaşta hep açık (alt sınıf hep seçilebilir); 21–77 ev kuralı `karadulCemberi` ile (eski kayıt/replay). */
 export const karadulOn = (state: Pick<BattleState, 'houseRules' | 'map' | 'kuralSurumu'>): boolean =>
   as2On(state) || ((state.kuralSurumu ?? 1) >= data.surum && houseRule(state, 'karadulCemberi'));
 
-/** Seviyeye göre veri satırı (`{"3": x, "10": y}` → seviyenin en büyük eşiği). */
-export function byLevel<T>(table: Record<string, T>, level: number): T | undefined {
-  return Object.entries(table).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
-}
 const isKaradul = (c: Combatant) => !!c.features?.some((f) => f.key.startsWith('ev:karadul/'));
 /** Ağ Duyusu'nun süren etkisi (savaş başında kurulur). */
 const AG_DUYUSU = 'ev:karadul/web-sense';
 // Görev METIN-DUZELT (200+): Tremorsense menzilindeki gizlenmiş yaratığın yeri bilinir (ikisi de yere değerken; Ağın Sezgisi gibi).
 registerKnowsWhere((state, observer, target) => metinDuzeltOn(state) && !!observer.effects?.some((e) => e.id === AG_DUYUSU) && titresimBilir(state, observer, target));
-/** İnsan biçimindeki değiştiriciler (biçimdeyken `shape.prev`). */
-const humanMods = (c: Combatant) => c.shape?.prev.modifiers ?? c.modifiers;
-/** Alt sınıf DC'si: 8 + yeterlilik + insan biçimindeki CHA (biçim değişince düşmez). */
-export const karadulDc = (c: Combatant): number => 8 + c.proficiency + humanMods(c).cha;
 
 /** Karakterin Karadul özellikleri (oluşturulurken; kural kapalıysa savaş başında `withKaradul` kaldırır). */
 export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
@@ -67,7 +68,15 @@ export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
   return [
     { key: GAZE_KEY, name: name('bewitching-gaze'), type: sheet.level >= data.bakis.bonusSeviye ? 'bonus' : 'action', resource: R.bakis, effect: { kind: 'karadulGaze' } },
     { key: SPIDER_KEY, name: name('spider-shape'), type: 'bonus', resource: R.orumcek, effect: { kind: 'karadulSpider' } },
+    ...(sheet.level >= KARADUL_ANA.seviye ? [{ key: ANA_KEY, name: name('widow-matriarch'), type: 'bonus' as const, resource: R.ana, effect: { kind: 'karadulSpider' as const, ana: true as const } }] : []),
   ];
+}
+
+/** Görev KARADUL-BICIM: 220 ve altındaki savaşta Karadul Ana ve hakkı yok. */
+function anasiz(c: Combatant): Combatant {
+  const { [R.ana]: _k, ...resources } = c.resources;
+  const { [R.ana]: _t, ...caps } = c.resourceCaps ?? {};
+  return { ...c, resources, ...(c.resourceCaps ? { resourceCaps: caps } : {}), features: (c.features ?? []).filter((f) => f.key !== ANA_KEY) };
 }
 
 /**
@@ -78,10 +87,12 @@ export function withKaradul(state: BattleState): BattleState {
   const on = karadulOn(state);
   let changed = false;
   const combatants: Record<string, Combatant> = {};
-  for (const [id, c] of Object.entries(state.combatants)) {
+  for (const [id, c0] of Object.entries(state.combatants)) {
+    let c = c0;
     if (!isKaradul(c)) { combatants[id] = c; continue; }
     changed = true;
-    if (!on) { combatants[id] = { ...c, features: (c.features ?? []).filter((f) => !f.key.startsWith('ev:karadul/')) }; continue; }
+    if (!on) { combatants[id] = anasiz({ ...c, features: (c.features ?? []).filter((f) => !f.key.startsWith('ev:karadul/')) }); continue; }
+    if (!karadulBicimOn(state)) c = anasiz(c);
     combatants[id] = levelIn(c, KARADUL_ID) >= data.ag.seviye
       ? { ...c, effects: [...(c.effects ?? []), { id: AG_DUYUSU, name: 'Ağ Duyusu', sourceId: c.id, immune: ['Poisoned'], immuneDamage: ['poison'] }],
         ...(metinDuzeltOn(state) ? { senses: { ...(c.senses ?? {}), tremorsense: Math.max(c.senses?.tremorsense ?? 0, data.ag.titresimFt) } } : {}) }
@@ -96,9 +107,29 @@ const charmCount = (state: BattleState, actor: Combatant) => Object.values(state
 // Görev D1: tür savaşın kural sürümündeki veriden (85 ve altı: SRD düzeltmesi öncesi).
 const typeOf = (state: BattleState, c: Combatant) => (c.monsterId ? creatureTypeAt(c.monsterId, state.kuralSurumu ?? 1) : 'humanoid');
 
+/** Düğmenin verdiği biçim (221+): Karadul Ana ya da Karadul seviyesinin örümcek biçimi. */
+const dugmeBicimi = (actor: Combatant, ana: boolean): KaradulBicimi | undefined => (ana ? KARADUL_ANA : orumcekBicimi(levelIn(actor, KARADUL_ID)));
+/** Görev KARADUL-BICIM (221+): düğme yalnız kendi biçimini bırakır; girerken gövdeye yer gerekir (Wild Shape'teki gibi). */
+function bicimSorunu(state: BattleState, actor: Combatant, f: UsableFeature, ana: boolean): string | null {
+  if (actor.shape?.spider && (actor.shape.form === KARADUL_ANA.id) === ana) return null;
+  if (actor.shape) return 'Başka bir biçimdesin.';
+  if (isIncapacitated(actor.conditions)) return 'Incapacitated iken biçim değiştirilemez.';
+  if (resourceLeft(actor, ana ? R.ana : R.orumcek) <= 0) return ana ? `${f.name}: kullanım kalmadı (uzun dinlenmede yenilenir).` : `${f.name}: kullanım kalmadı (kısa dinlenmede yenilenir).`;
+  const b = dugmeBicimi(actor, ana);
+  if (!b || levelIn(actor, KARADUL_ID) < b.seviye) return 'Örümcek biçimi bulunamadı.';
+  return boyut3On(state) && !bicimYeri(state, actor, b.boyut) ? `${b.tr}: gövdesi buraya sığmıyor.` : null;
+}
+/** Örümcek Biçimi ya da Karadul Ana'nın gövdesi buraya sığmıyor mu (menüde öğe gizlenmez, nedeni yazar). */
+export const karadulSigmaz = (state: BattleState, actor: Combatant, f: UsableFeature): boolean => {
+  if (f.effect.kind !== 'karadulSpider' || !karadulBicimOn(state) || !boyut3On(state) || actor.shape) return false;
+  const b = dugmeBicimi(actor, !!f.effect.ana);
+  return !!b && !bicimYeri(state, actor, b.boyut);
+};
+
 export function karadulProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId?: string): string | null {
   if (!karadulOn(state)) return `${f.name}: Karadul Çemberi ev kuralı kapalı.`;
   if (f.effect.kind === 'karadulSpider') {
+    if (karadulBicimOn(state)) return bicimSorunu(state, actor, f, !!f.effect.ana);
     if (actor.shape?.spider) return null;
     if (actor.shape) return 'Başka bir biçimdesin.';
     if (isIncapacitated(actor.conditions)) return 'Incapacitated iken biçim değiştirilemez.';
@@ -115,19 +146,56 @@ export function karadulProblem(state: BattleState, actor: Combatant, f: UsableFe
   return null;
 }
 
-/** Biçimin savaş değerleri: AC/hız/boyut canavardan, skorlar insan biçiminden takasla, ısırık yeterlilik + max(STR, DEX). */
-export function spiderStats(m: Monster, c: Combatant): ShapeStats & { spider: true } {
+/** Skor takası (insan biçimindeki skorlardan) ve ona göre kurtarmalar; saldırı eki max(STR, DEX). */
+function takas(c: Combatant): { mods: Combatant['modifiers']; saves: Combatant['saves']; ek: number } {
   const base = humanMods(c);
   const mods = { ...base };
   for (const [a, b] of data.skorTakasi as Array<[Ability, Ability]>) { mods[a] = base[b]; mods[b] = base[a]; }
   const prevSaves = c.shape?.prev.saves ?? c.saves;
   const saves = { ...prevSaves };
   for (const a of Object.keys(mods) as Ability[]) saves[a] = prevSaves[a] - base[a] + mods[a];
+  return { mods, saves, ek: Math.max(mods.str, mods.dex) };
+}
+const zarli = (zar: string, ek: number): string => `${zar}${ek >= 0 ? '+' : ''}${ek}`;
+
+/**
+ * Görev KARADUL-BICIM (221+): Karadul'un kendi biçiminin savaş değerleri. İsabet ve hasar eki eski biçimlerle aynı kuralda. Biçimin
+ * canavar parçası (`shape.monster`): kendi direnç, işaret ve duyuların kalır; Spider Climb (duvar ve tavan), en az 60 ft Darkvision,
+ * Karadul Ana'da Legendary Resistance. Biçim bitince hepsi geri döner; Hayalet Karadul'un Ethereal hâli de kapanır (`dropEffects`).
+ */
+export function bicimStats(b: KaradulBicimi, c: Combatant): ShapeStats & { spider: true } {
+  const { mods, saves, ek } = takas(c);
+  const own = { ...c, ...(c.shape?.prev.mon ?? {}) };
+  const secenek = (label: string, zar: string, weaponId: string, reachFt: number): AttackOption => ({
+    label, attackBonus: c.proficiency + ek, damage: zarli(zar, ek), damageType: 'piercing', ranged: false, spell: false, reachFt,
+    tag: `spider ${label} piercing`.toLowerCase(), weaponId, ...(b.ana ? { beast: { monster: b.id, attack: label } } : {}),
+  });
+  const izler = `srd19:${c.id}:traits`;
+  return {
+    form: b.id, name: b.tr, ac: b.ac, speed: b.hiz, fly: 0, size: b.boyut, modifiers: mods, saves, spider: true,
+    weaponOptions: [secenek(ISIRIK, b.isirik, SPIDER_WEAPON, 5), ...(b.ana ? [secenek(BACAK, b.ana.bacak.zar, BACAK_WEAPON, b.ana.bacak.erisimFt)] : [])],
+    attacksPerAction: b.ana ? Object.values(b.ana.adet).reduce((t, n) => t + n, 0) : 1,
+    avatar: { src: b.jeton, bg: '#6b2a2f', label: b.en.split(' ').map((w) => w[0]).join('') },
+    monster: {
+      resistances: own.resistances, immunities: own.immunities, vulnerabilities: own.vulnerabilities,
+      darkvision: Math.max(own.darkvision, data.karanlikGorusFt), ...(own.senses ? { senses: own.senses } : {}),
+      packTactics: own.packTactics, traits: own.traits ?? [], bonusActions: own.bonusActions,
+      effects: [{ id: izler, name: 'Spider Climb', sourceId: c.id, climb: data.tirmanma }],
+      dropEffects: [izler, `mab:${c.id}:ethereal`],
+      resources: b.ana ? { legendaryResistance: b.ana.direnc } : {},
+      ...(own.burrowFt ? { burrowFt: own.burrowFt } : {}), ...(own.phase ? { phase: own.phase } : {}),
+      ...(own.reactions ? { reactions: own.reactions } : {}), ...(own.reactionUses ? { reactionUses: own.reactionUses } : {}),
+    },
+  };
+}
+
+/** 220 ve altı: SRD örümceğinden biçim: AC/hız/boyut canavardan, skorlar takasla, ısırık yeterlilik + max(STR, DEX). */
+export function spiderStats(m: Monster, c: Combatant): ShapeStats & { spider: true } {
+  const { mods, saves, ek: hitMod } = takas(c);
   const bite = m.attacks.find((a) => a.damageDice && !a.save);
   const die = (bite?.damageDice ?? '1d6').replace(/\s*[+-]\s*\d+$/, '');
-  const hitMod = Math.max(mods.str, mods.dex);
   const option: AttackOption = {
-    label: `${bite?.name ?? 'Bite'} (${m.name})`, attackBonus: c.proficiency + hitMod, damage: `${die}${hitMod >= 0 ? '+' : ''}${hitMod}`,
+    label: `${bite?.name ?? 'Bite'} (${m.name})`, attackBonus: c.proficiency + hitMod, damage: zarli(die, hitMod),
     damageType: bite?.damageType ?? 'piercing', ranged: false, spell: false, reachFt: bite?.reachFt ?? 5,
     tag: `${m.name} bite ${bite?.damageType ?? ''}`.toLowerCase(), weaponId: SPIDER_WEAPON,
   };
@@ -140,6 +208,16 @@ export function executeKaradul(state: BattleState, actor: Combatant, f: UsableFe
   if (why) return fail(why);
   if (f.effect.kind === 'karadulSpider') {
     if (actor.shape?.spider) return finish(state, [{ type: 'shape_changed', actorId: actor.id, stats: null, reason: 'bıraktı' }]);
+    if (karadulBicimOn(state)) {
+      const ana = !!f.effect.ana, b = dugmeBicimi(actor, ana) as KaradulBicimi, kaynak = ana ? R.ana : R.orumcek;
+      const at = boyut3On(state) ? bicimYeri(state, actor, b.boyut)?.at : undefined;
+      return finish(state, [
+        { type: 'feature_used', actorId: actor.id, feature: kaynak, remaining: resourceLeft(actor, kaynak) - 1 },
+        { type: 'shape_changed', actorId: actor.id, stats: bicimStats(b, actor), ...(at ? { at } : {}) },
+        { type: 'temp_hp', targetId: actor.id, amount: bicimCani(b, levelIn(actor, KARADUL_ID)), label: f.name },
+        { type: 'trait_turn', actorId: actor.id, trait: 'karadul-transform', key: turnKey(state) },
+      ]);
+    }
     const m = getMonster(byLevel(data.orumcek.bicimler, levelIn(actor, KARADUL_ID)) as string) as Monster;
     return finish(state, [
       { type: 'feature_used', actorId: actor.id, feature: R.orumcek, remaining: resourceLeft(actor, R.orumcek) - 1 },
@@ -220,7 +298,7 @@ export function karadulHit(state: BattleState, actor: Combatant, target: Combata
     if (gainW > 0) { const adj = adjustDamage(gainW, option.damageType ?? '', target); extras.push({ label: 'Son Öpücük', rolls: [], raw: gainW, applied: adj.amount, type: option.damageType ?? '', note: adj.note }); }
     after.push({ type: 'effect_added', targetId: target.id, effect: { id: `karadul:kiss:${actor.id}`, name: 'Son Öpücük', sourceId: actor.id, grants: ['Stunned'], untilSourceTurn: true, icon: '💋' } });
     // Ölüm eşiği: efsanevi değil, CR ≤ seviye × oran; vuruştan sonra canı yarının altında.
-    const legendary = target.legendaryLeft !== undefined || resourceLeft(target, 'legendaryResistance') > 0;
+    const legendary = efsaneviYaratik(target);
     const cr = target.monsterId ? crValue(getMonster(target.monsterId)?.cr ?? '99') : target.level;
     const dealt = adjustDamage(hit.weaponRaw, option.damageType ?? '', target).amount + extras.reduce((n, x) => n + x.applied, 0);
     const left = target.hp - dealt;
@@ -234,6 +312,18 @@ export function karadulHit(state: BattleState, actor: Combatant, target: Combata
     if (!s.success) after.push({ type: 'effect_added', targetId: target.id, effect: { id: `karadul:venom:${actor.id}`, name: 'Karadul Zehri', sourceId: actor.id, grants: ['Poisoned'], untilSourceTurn: true, icon: '🕷' } });
   }
   return { extras, traitTurns, after };
+}
+
+/**
+ * Görev KARADUL-BICIM: savaş Karadul Ana'yı açacak kadar zor mu (yapay zekâ): yakında düşman var ve düşmanların toplam canı partininkinin
+ * `yz.ciddiCanOrani` katına ulaşıyor ya da efsanevi bir düşman var.
+ */
+export function anaZamani(state: BattleState, actor: Combatant): boolean {
+  const ayakta = Object.values(state.combatants).filter((c) => c.hp > 0 && !c.civilian && !c.summon && !c.asleep && !!c.pos);
+  const dusman = ayakta.filter((c) => c.side !== actor.side), parti = ayakta.filter((c) => c.side === actor.side);
+  const can = (l: Combatant[]) => l.reduce((t, c) => t + c.maxHp, 0);
+  return dusman.some((c) => hexToFt(gap64(state, actor, c), state) <= data.yz.menzilFt)
+    && (can(dusman) >= can(parti) * data.yz.ciddiCanOrani || dusman.some((c) => efsaneviYaratik(c)));
 }
 
 /** Büyüleyenin tarafından saldırılan (ıskalansa da) büyülü hedefin büyüsü biter (hasar zaten `breakOnDamage`). */
