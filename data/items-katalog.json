@@ -3874,7 +3874,11 @@
          "kosul": [
           "hedefSuda"
          ],
-         "bagli": true
+         "bagli": true,
+         "s220": {
+          "menzilFt": 600,
+          "yaricapFt": 0
+         }
         }
        ]
       },
@@ -9589,7 +9593,11 @@
          "kosul": [
           "bicim:hilal",
           "hedefSuda"
-         ]
+         ],
+         "s220": {
+          "menzilFt": 600,
+          "yaricapFt": 0
+         }
         },
         {
          "tur": "ekSaldiri",
@@ -24641,6 +24649,9 @@
          "surumMin": 205,
          "s211": {
           "zemin": "ice"
+         },
+         "s220": {
+          "menzilFt": 600
          }
         }
        ]

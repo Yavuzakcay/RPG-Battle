@@ -232,6 +232,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   /** KATALOG-GUC */
   s218: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 218+ savaşta (`"kapali": true` ilkeli 218+ savaştan çıkarır); 217 ve altında atılır (`paket/paket155.ts`).' },
   s219: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 219+ savaşta; 218 ve altında atılır (`paket/paket155.ts`).' },
+  s220: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 220+ savaşta; 219 ve altında atılır (`paket/paket155.ts`).' },
   catlakKapatir: B('218: ateş ve ışıltı hasarını birlikte taşıyan bir vuruş ya da büyü bu gücü o turun sonuna dek kapatır (Kozmik Alev Çatlağı; tepki, ölümden dönüş, konsantrasyon eki, görünmezlik).'),
   dugme: { tip: 'kimlik', not: '198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme).' },
   buyuSaldirisi: B('198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır.'),
@@ -260,7 +261,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
 };
 
 /** 156 ve sonrasının sürüm katmanları (`paket/paket155.ts` `KATMANLAR` ile aynı liste). */
-const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211', 's218', 's219']);
+const KATMAN_ADLARI = new Set(['s156', 's195', 's196', 's197', 's198', 's199', 's202', 's211', 's218', 's219', 's220']);
 
 export const ILKELLER: Record<string, IlkelSpec> = {
   ekHasar: {
