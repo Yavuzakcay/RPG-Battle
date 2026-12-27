@@ -2531,6 +2531,8 @@ export type BattleEvent =
       ready?: boolean;
       /** Yakın dövüş silah saldırısı (smite büyülerinin tetiği; Görev P-Paladin). */
       melee?: boolean;
+      /** Görev YAKIN-KARSILIK (222 verisi): menzilli saldırı ya da otomatik isabetli büyü; yalnız hedefin `yakinDovus` yazan gücü varsa yazılır. */
+      menzilli?: true;
       /** Görev B98 (sürüm 98+): Thrown özelliğiyle fırlatılan Melee silah isabeti (Divine Smite ve smite büyüleri: "Melee weapon"). */
       meleeWeapon?: boolean;
       /** Monk silahı ya da Unarmed Strike (Stunning Strike tetiği; Görev P-Monk). */

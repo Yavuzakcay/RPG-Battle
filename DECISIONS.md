@@ -14,6 +14,15 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **İleride (kapsam dışı):** Serüven'de deniz yolculuğu. Samur Vatoz, Mercan Kaplumbağası ve Mercan Ejderi iskele aramadan bütün partiyi taşıyacak, gemiden yavaş gidecek.
 - Denge ölçülmedi (kullanıcı kararı).
 
+## YAKIN-KARSILIK: vurulunca verilen karşılıklar ve Ayaz Hilali kartındaki gibi (2026-12-27; kural sürümü 222, kayıt sürümü aynı)
+
+- **Yenilmez Azap (Paladin) ve Işık Zırhı (Monk):** kartı "5 ft içinden sana vuran" diyor; 10 ft erişimle uzaktan vurana artık gelmez (`besFt`). Alt sınıf kartlarında böyle yazan başka karşılık yok. İkisinin kartı yakın dövüş demediği için bitişikten atılan ok yine karşılık görür.
+- **Kartı "yakın dövüş" diyen 13 eşya** bitişikten atılan oka, fırlatılan silaha, büyü ışınına ve Magic Missile'a karşılık vermez (`yakinDovus`). Dokunuş büyüsü (Shocking Grasp) yakın dövüş saldırısıdır, karşılık görür. Kartı yakın dövüş demeyenler aynen (Duelist's Signet, Kasırga Bozgunu, Kasırga Öfkesi).
+- **Frostcrescent Greatsword:** suyu yalnız Ayaz Hilali atışı dondurur (`saldiriAdi`); yüklüyken düz kılıç vuruşu ve başka silah dondurmaz.
+- Veri ilkelde `s222`; saldırı olayında `menzilli` yalnız hedefin böyle bir gücü varsa yazılır, durumu değiştirmez. 221 ve altı aynen. Kilit `src/battle/yakinKarsilik222.test.ts`.
+- **Görülen, dokunulmayan:** hilalin 10 ft yavaşlatması, kılıç yüklüyken atılan başka bir oka da biniyor.
+- Denge ölçülmedi.
+
 ## KARADUL-BICIM: Karadul Çemberi'nin dört örümcek biçimi kendi çizimleriyle, dördüncüsü efsanevi güçte (2026-12-27; kural sürümü 221, kayıt ve oda sürümü aynı)
 
 - **Dört biçim** (`data/karadul.json` `bicimler`): Genç Karadul (3; M, 11 can, AC 13, 40 ft), Dikenli Karadul (6; L, 26, AC 14, 30 ft), Hayalet Karadul (10; L, 45, AC 14, 30 ft), Karadul Ana (14; H, 110 / 17'de 150 / 20'de 200 can, AC 18, 40 ft). İlk üçünün ısırığı eskisi gibi. Biçimler yalnız Karadul'un: canavar listesinde, düdükte, Wild Shape ve Polymorph'ta yok; SRD örümceklerinin kaydı ve jetonu değişmedi.

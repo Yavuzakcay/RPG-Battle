@@ -1353,7 +1353,7 @@ registerHitHook((state, actor, target, ctx, rng) => {
   if (!extras.length && !any) return null;
   // KANCA-122 (A1a, 122+): isabet sonrası ilkeller kritik bilgisini görür (`kritik` koşulu).
   const crit = kanca122On(state) && ctx.critical;
-  const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir' && kaplamaUygun(actor, p, ctx.weaponId),
+  const after: HitAfter[] = [() => marks, (s, dealt) => autoEvents(s, actor.id, 'isabet', rng, s.combatants[target.id], (p) => p.tur !== 'ekHasar' && p.tur !== 'zarDegistir' && kaplamaUygun(actor, p, ctx.weaponId) && (p.saldiriAdi === undefined || p.saldiriAdi === ctx.label),
     { crit, featOk, ...(dealt ? { dealt } : {}), ...(fired.size ? { fired } : {}), kind: { spell: ctx.spell, melee: ctx.melee, ranged: ctx.ranged }, ...(v136 && ctx.advantage ? { adv: true } : {}), ...(v136 && ctx.natural20 ? { nat20: true } : {}) })];
   return { extras, after };
 });

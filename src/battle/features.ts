@@ -9,6 +9,7 @@
  * Haritasız savaşta konum yok: "yanında" ve "yayılımın içinde" aynı yükseklik bandı sayılır
  * (bkz. DECISIONS.md).
  */
+import { menzilliIz } from './yakinKarsilikSurum';
 import { direncsiz209, konsDc209 } from './etki209';
 import { ZAYIF, hedefDcEk, zayifNoktaOf } from './etki211';
 import { kaplamaOf, kaplamaSonrasi } from './kaplama209';
@@ -417,7 +418,7 @@ export function weaponAttackEvents(
   if (sig) bonus = { ...bonus, extras: [...bonus.extras, ...sig.extras] };
   // Görev P0: kayıtlı isabet kancaları (ek paket ilkelleri: ek hasar; zorla hareket, durum, işaret saldırıdan sonra).
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
-    critical: result.critical, advantage: mode === 'advantage', weaponType: dmgType ?? '', rolls: result.damage?.rolls ?? [], dice: swap?.dice ?? option.damage,
+    critical: result.critical, advantage: mode === 'advantage', weaponType: dmgType ?? '', rolls: result.damage?.rolls ?? [], dice: swap?.dice ?? option.damage, label: option.label,
     ...(option.weaponId ? { weaponId: option.weaponId } : {}), ...(result.d20.kept === 20 ? { natural20: true } : {}),
     ...(!option.spell && option.ranged && (option.meleeWeapon || option.returns || silahTabani(option.weaponId ?? '') === 'sling' || !!WEAPON_LIST.find((w) => w.id === silahTabani(option.weaponId ?? ''))?.thrown) ? { thrown: true } : {}) }, rng) : null;
   if (hooked) bonus = { ...bonus, extras: [...bonus.extras, ...hooked.extras] };
@@ -510,7 +511,7 @@ export function weaponAttackEvents(
     ...(steadyUsed ? { steadyAim: true } : {}),
     ...(bonus.cunning ? { cunning: { options: bonus.cunning, dice: cunningCost(bonus.cunning) } } : {}),
     ...(opportunity ? { opportunity: true } : {}),
-    ...(!option.ranged && !option.spell ? { melee: true } : {}),
+    ...(!option.ranged && !option.spell ? { melee: true } : {}), ...menzilliIz(target, option.ranged),
     // Görev B98 (sürüm 98+): fırlatılan Melee silah isabeti de smite'ı açar (reducer `meleeHit`).
     ...(b98On(state) && option.ranged && option.meleeWeapon && !option.spell ? { meleeWeapon: true } : {}),
     ...(option.martialArts ? { martialArts: true } : {}),
