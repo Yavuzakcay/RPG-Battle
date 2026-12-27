@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## EJDER-ADLARI: taş ejderha evre adları ve korunan iç kimlikler (2026-12-27; kural, kayıt ve oda sürümü aynı)
+
+- **Adlar (kullanıcı kararı):** beş hatta Yavru -tiny → **-dust**, Genç -nair → **-shard**, Yetişkin -nite → **-lith**, Kadim -zar → **-tain** (Alphadust … Gammatain). Kimlikler (alphlet, alphyr, alphadrake, alphawyrm …) ve dosya adları aynı. 119 ve 131 altındaki eski kural katmanları da yeni adı taşır. Bu dosyadaki eski kararlar ve denge raporları (`boss-denge-olcum.json` dahil) eski adla kaldı.
+- **Eski kayıtlı savaş** yeni adla açılır (`src/app/ejderAdlari.ts`): savaşçı, günlük ve etkiler birlikte çevrilir, durum aynı kalır. Aynı adı bir oyuncu karakteri ya da başka yaratık taşıyorsa o ad o kayıtta değişmez. Boss atölyesinde adı değiştirilmemiş şablon kopyası ve ölüm kaydındaki öldüren de yeni adla görünür.
+- **Kanıt:** 20 ejderha × 5 kural sürümü (119, 131, 134, 159, 217) = 100 savaş, 10.228 olay, eski ve yeni ağaçta: ad çevrilince olaylar birebir aynı. Eski ağacın yazdığı 100 kaydın hepsi yeni kodda aynı durumla açıldı. Ad ayrıca `casterTag`'e küçük harfle girer; hiçbir ortam anahtar sözcüğüyle eşleşmez. Regresyon altınlarının hiçbiri değişmedi, güncelleme gerekmedi.
+- **İç kimlikler (ek):** üç düşman zarı teması `dusman-cok-gozlu`, `dusman-zihin-agi`, `dusman-denizanasi`; dünya haritasında Yeşil Höyük `yesil_hoyuk` / `yer_yesil_hoyuk`. Görünen adlar ve çizimler aynı. Eski kimlikler tek yerde: `data/eski-kimlik.json`; cihaz kayıtları, karakter dosyası ve oda kopyası okunurken çevrilir (`src/app/eskiKimlik.ts`), zar ve kesim betikleri de eski adlı ham dosyayı tanır.
+- **Depo taraması** (`src/data/korunanAdlar.test.ts`): beş korunan ad metinde ve dosya adında yasak; muaf yalnız eşleme ve testin kendi listesi. Bunun için bu dosyanın eski girdilerindeki 8 satırda ve altı eski belgede yalnız o sözcükler görünen adlarıyla değişti; kararlar aynı.
+
 ## FIRLATMA-YUZEY: fırlatılan silahın yüzeyi her menzilde (2026-12-27; kural sürümü 219, kayıt sürümü aynı)
 
 - **Hata:** isabetle yüzey açan güç (`yuzeyOlustur`) menzil yazılmamışsa 30 ft ile sınırlıydı; daha uzağa fırlatılan silah isabet ediyor, yüzey sessizce oluşmuyordu.
