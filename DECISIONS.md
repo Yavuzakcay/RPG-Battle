@@ -2,6 +2,23 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## TAS-VE-DORT-YER: 30 taş, dört taş yeri, her alt sınıfa ana + yan + kalkan (2026-12-27; kural sürümü 217, kayıt ve oda sürümü aynı)
+
+- **Taşlar 30** (10 tür × 3 seviye). İlkel Element Taşları kalktı; 7. evre yuvası boss taşını alır. Silahta Sv.3 taş her isabette +2d8, kalkanda ve zırhta türüne bağışıklık. Savaş Sanatı yalnız Hex'in Paladin Zırhı ve Koruyucu Ejderha Mührü'nde. Silah ve kalkandaki taş savaş dışında sökülür, Hex'in zırhındaki kalıcıdır.
+- **Eski kayıt:** İlkel taş aynı türün boss taşına döner; o taş zaten varsa Uyanmış taş gelir. Yuvadaysa yerinde kalır, çantadaysa çantada. Aynı yerde fazla kalan taş çantaya döner.
+- **Dört yer:** zırh (cübbe, kıyafet), kalkan (Katlanır Kalkan), ana silah, yan silah. Her yerde bir aile eşyası kuşanılır; aynı yere ikincisi gelince önceki çantaya iner. Yan silah el doldurmaz. Taş yalnız takılı olduğu silahın isabetine işler.
+- **Uyum:** gelişen aile eşyaları uyum hakkı harcamaz, sınıf şartı kalır. Tek parça büyülü eşyalar eskisi gibi.
+- **Zırhın yuvası seviyeyle büyür:** 5'te Sv.1, 11'de Sv.2, 17'de Sv.3 (`govdeEvresi`). SRD zırhının 1. seviyeden gelen Sv.1 yuvası ve nadir katalog zırhının Sv.2 yuvası geri gitmez.
+- **Üç yeni aile:** küçük asa (büyü yapan sekiz sınıf), üç dişli mızrak (Dalgıç), fırlatma hançeri (Rogue, Bard, Fighter). Küçük asanın eki SRD Wand of the War Mage ile toplanmaz, yüksek olan geçerlidir; taşı turda bir kez.
+- **Asalar:** yadigâr asa ve kalkanın adı ve çizimi her evrede aynı. Paradoks'un ana silahı Paradoks Asası, küçük asası Paradoks Değneği.
+- **Takım önerisi:** önce ana, sonra kalkan, sonra yan. 5–10'da ana büyür, 11–16'da 5/4/4, 17–20'de hepsi 6. Hak yetmezse sıradan hâli gelir; sıradan hâl haktan düşmez.
+- **Uygulanamayan eşlemeler (yetkinlik):** Bard Rapier'de yetkin değil; Hatip ve Harp dışında ana yer boş, yan silah ana evresiyle büyür. Demirci Alanı, Warhammer'da yetkin değilse tütsü gürzü alır. Pakt Kılıcı yalnız Pact of the Blade seçiliyken gelir. Alt sınıf 3. seviyede seçildiği için 1–2'de sınıfın kendi takımı görünür.
+- **DEX'i yüksek kılıçlı Fighter ve Paladin** yatağan alır (önceki kural sürüyor).
+- **Bilek bıçağı** yalnız Suikastçi'ye açık; eski karakterde kalır, yenisi seçilemez.
+- **Evre 7 Akın'da:** 17. seviye ve üstünde uzun koşu sonundaki üç tekliften biri, partide kullanabilecek biri varsa. Dükkânda satılmaz.
+- **Hazır karakterler** aynı eşlemede. Derinlerin Sesi artık Pact of the Blade ile başlar (yoksa ana silahı boş kalıyordu). Kalkanlı Paladin'in AC'si 5'te 20 (21'di), 11'de 23 (24'tü), 17'de 24 (25'ti): kılıç önce büyüyor. Çatı Akrobatı'ndan Dagger of Venom çıktı (nadir hakkı aile eşyalarında).
+- **Eski savaş ve replay (216 ve altı)** eski yuvalar, eski uyum ve turda bir ek hasarla aynen. Denge ölçülmedi (kullanıcı kararı).
+
 ## ALT-SINIF-ESYA: alt sınıfın yadigârı, silahı, kalkanı ve zırh görünümü hazır gelir (2026-12-26; kural sürümü 216, kayıt ve oda sürümü aynı)
 
 - **Yadigâr kayda yazılmaz**, alt sınıftan türer: eski karakterde de vardır, alt sınıfla değişir. Alt sınıf 3. seviyede açıldığı için 1–2. seviyede bölüm çizilmez; çoklu sınıfta her alt sınıfınki görünür.

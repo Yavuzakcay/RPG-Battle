@@ -1,5 +1,5 @@
 /** Görev ALT-SINIF-ESYA: alt sınıfın kendi silahı ve yadigârı, sınıf silahı önerisi, ortak ad ve ikon, eski kayıt, hazır karakterler. */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { classData, classes, items, weapons } from '../data';
@@ -12,6 +12,7 @@ import { effectiveAc } from '../battle/divine';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import type { BattleEvent, BattleState } from '../battle/types';
 import { acikAltSiniflar, aileEsyasiMi, esyaSahibi, esyaSayisi, govdeEvresi, onerilenTakim, oneriEsyalari, takimAdlari, takimEvresi, yadigarBicimi, type TakimYeri } from '../rules/altSinifEsya';
+import { SocketPanel } from './builder/Sockets';
 import { TAS_YERLERI, socketHosts, weaponSocketHits } from '../rules/sockets';
 import { characterIssues, newCharacter, savableCharacter, suggestedScores, switchClass, withSkills, type SavedCharacter } from '../rules/builder';
 import { subclassesOf } from '../rules/classFeatures';
@@ -193,6 +194,24 @@ describe('önerilen donanım', () => {
     const siz = afterStep(c, { ...c, sheet: { ...c.sheet, invocations: [] } }, true);
     expect(aileler(siz.sheet)).toEqual(['', 'spell-wand', 'folding-buckler']);
     expect(siz.sheet.weapons!.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Donanım: dört taş yeri', () => {
+  const ciz = (s: CharacterSheet) => renderToStaticMarkup(<SocketPanel sheet={s} set={() => undefined} />);
+  const hucre = (h: string, yer: string) => new RegExp(`<li data-yer="${yer}".*?</li>`, 's').exec(h)![0];
+  it('tek satırda dört hücre; boş yer "taş takılabilir", takılı taşın adı seçim kutusunun dışında da yazar; eşyasız yer seçimsiz', () => {
+    const s = yeni('fighter', 'champion', 17).sheet, h = ciz({ ...s, yuvalar: { 'knight-sword': ['awakened-elemental-stone-fire'] } });
+    expect([...h.matchAll(/data-yer="(\w+)"/g)].map((m) => m[1])).toEqual([...TAS_YERLERI]);
+    for (const y of ['govde', 'kalkan', 'yan']) expect(hucre(h, y), y).toMatch(/<small class="tas-yeri-tas"[^>]*>taş takılabilir</);
+    expect(hucre(h, 'ana')).toMatch(/<small class="tas-yeri-tas"[^>]*>Awakened Elemental Stone \(Fire\)</);
+    const bard = ciz(yeni('bard', 'college-of-lore', 11).sheet);
+    expect([hucre(bard, 'ana').includes('<select'), hucre(bard, 'yan').includes('<select')]).toEqual([false, true]);
+  });
+  it('dar ekranda da dört sütun', () => {
+    const css = readFileSync('src/styles.css', 'utf8');
+    expect(css).toMatch(/\.tas-yerleri \{ display: grid; grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+    expect(/\.tas-yerleri \{[^}]*grid-template-columns: (?!repeat\(4)/.test(css)).toBe(false);
   });
 });
 

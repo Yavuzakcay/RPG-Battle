@@ -73,7 +73,7 @@ export function SocketPanel({ sheet: s, set }: { sheet: CharacterSheet; set: Set
                 {tas && <EsyaIkonu id={tas} size={20} />}
               </span>
               <b title={e?.ad}>{e?.ad ?? W.socketNoItem}</b>
-              {h ? <>{secim(h, 0, `${ad}: ${e?.ad ?? h.name}`)}<small className="mute">{W.socketTier(h.tier)}</small></>
+              {h ? <>{secim(h, 0, `${ad}: ${e?.ad ?? h.name}`)}<small className="tas-yeri-tas" aria-hidden="true">{tas ? nameOf(tas) : W.socketEmpty}</small><small className="mute">{W.socketTier(h.tier)}</small></>
                 : <small className="mute">{dolu ? W.socketOwn : e ? W.socketLater : ''}</small>}
             </li>
           );
