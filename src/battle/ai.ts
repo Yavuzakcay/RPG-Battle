@@ -4293,7 +4293,7 @@ function waterCommand65(state: BattleState, actor: Combatant, now: Command | nul
     const foes = foesOf(state, actor);
     if (foes.some((f) => inWater(state, f))) return null;
     // Menzilli tehditten dalan yüzücü tehdit sürerken batık kalır (çıkıp yeniden dalma salınımı yok).
-    // GEM-IMZA-DOGRULA (140+): yalnız kaçarken; saldıramayan yüzücü yüzeye çıkar (Alphatiny savaşı batıkta boş geçiriyordu).
+    // GEM-IMZA-DOGRULA (140+): yalnız kaçarken; saldıramayan yüzücü yüzeye çıkar (Alphadust savaşı batıkta boş geçiriyordu).
     if (hasSwimSpeed(actor, state) && rangedThreat(state, actor) && swimFlees(state, actor)) return null;
     return up();
   }

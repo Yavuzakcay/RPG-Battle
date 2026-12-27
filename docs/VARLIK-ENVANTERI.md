@@ -185,16 +185,16 @@ Başvuru türleri: **kod** (`src/`), **test**, **veri** (`data/`), **betik** (`s
 |---|---:|---|---|
 | `assets-ham/zarlar/zar-altin.jpg` | 1.1 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-bronz.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
-| `assets-ham/zarlar/zar-dusman-beholder.jpg` | 1.1 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
+| `assets-ham/zarlar/zar-dusman-cok-gozlu.jpg` | 1.1 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-bosluk.jpg` | 1.5 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-couatl.jpg` | 1.2 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-dev.jpg` | 1.5 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-devoruer.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-ejderha.jpg` | 1.7 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
-| `assets-ham/zarlar/zar-dusman-flumph.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
+| `assets-ham/zarlar/zar-dusman-denizanasi.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-gibbering.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-iblis.jpg` | 1.6 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
-| `assets-ham/zarlar/zar-dusman-illithid.jpg` | 1.2 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
+| `assets-ham/zarlar/zar-dusman-zihin-agi.jpg` | 1.2 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-lich.jpg` | 1.7 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-dusman-tarrasque.jpg` | 1.2 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |
 | `assets-ham/zarlar/zar-elmas.jpg` | 1.1 MB | betik: işlenmemiş zar teması (npm run zarlar; data/zar-gorselleri.json'da yok) | **kullanılmıyor** |

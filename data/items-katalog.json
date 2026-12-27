@@ -3132,7 +3132,10 @@
          "yuzey": "water",
          "sure": 2,
          "yaricapFt": 0,
-         "surumMin": 201
+         "surumMin": 201,
+         "s219": {
+          "menzilFt": 600
+         }
         }
        ]
       }
@@ -19612,7 +19615,10 @@
          "zorluArazi": true,
          "kosul": [
           "kritik"
-         ]
+         ],
+         "s219": {
+          "menzilFt": 600
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -19626,7 +19632,10 @@
          ],
          "turdaBir": true,
          "herDurum": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s219": {
+          "menzilFt": 600
+         }
         }
        ]
       },
