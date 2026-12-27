@@ -30,7 +30,7 @@ describe('Karadul biçimlerinin görünümü', () => {
     for (const b of KARADUL_BICIMLERI) expect(isSoftToken(b.jeton)).toBe(true);
     expect(isSoftToken('characters/karadul.webp')).toBe(false);
   });
-  it('jeton biçimin boyunda çizilir (ırk ölçeği değil); 217 ve altındaki eski biçim ırk ölçeğinde kalır', () => {
+  it('jeton biçimin boyunda çizilir (ırk ölçeği değil); 219 ve altındaki eski biçim ırk ölçeğinde kalır', () => {
     const boy = (size: 'M' | 'L' | 'H') => tokenScale({ side: 'enemies', size });
     expect(KARADUL_BICIMLERI.map((b) => tokenScale(bicimde(bicimStats(b, druid()))))).toEqual([boy('M'), boy('L'), boy('L'), boy('H')]);
     expect(boy('H')).toBeGreaterThan(boy('L'));

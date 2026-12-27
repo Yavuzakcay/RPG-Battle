@@ -2,7 +2,7 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
-## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 218, 100 tohum, v2 haritalar; ayar yapılmadı)
+## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 220; ölçüm KATALOG-GUC birleşmeden önceki kodla, 100 tohum, v2 haritalar; ayar yapılmadı)
 
 `npm run sim:karadul -- 100 --seviye N --senaryo <senaryo> --alt <alt sınıf>`, `k18-druid` partisi. Sayılar parti galibiyeti. 15 ve 20'nin düşman listesi olan v2 senaryoları alındı; Kale ve Mağara'nın v2'si yok, Büyük Mağara'nın 20. seviye listesi yok.
 

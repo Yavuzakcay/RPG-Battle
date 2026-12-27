@@ -1046,6 +1046,10 @@ export interface ItemEffects {
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
   armorAcBonus?: number;
   shieldAcBonus?: number;
+  /** Görev KATALOG-GUC (218+): orta zırhta DEX'in tamamı AC'ye eklenir (+2 sınırı yok). */
+  zirhTamDex?: true;
+  /** Görev KATALOG-GUC (218+): fazladan 1. seviye büyü yuvası (yalnız büyü yuvası olan karakterde; uzun dinlenmede yenilenir). */
+  ekYuva?: number;
 }
 
 /**
@@ -1165,6 +1169,12 @@ export interface Item {
   s209?: { use?: Record<string, unknown> };
   /** Görev METIN-DUZELT PR H (211+ savaş): sabit etkiye eklenen alanlar (`battle/esya205.ts` `pasifAt`). */
   s211?: { passive?: Record<string, unknown> };
+  /** Görev KATALOG-GUC (218+; `esya205.ts`): `passive` ve `use` alanlarına eklenenler (null: alan kalkar); öbürleri eşyanın alanının yerine geçer (null: yok). */
+  s218?: { passive?: Record<string, unknown>; use?: Record<string, unknown>; onHit?: Record<string, unknown> | null; bonus?: Record<string, unknown> | null; spells?: null | []; charges?: null; recharge?: null;
+    /** Eşyanın büyüleri bu depo kaynağıyla (gücünün düğmesi doldurur; `pk-esya-<eşya>-<kimlik>`). */ buyuKaynagi?: string };
+  buyuKaynagi?: string;
+  /** Görev KATALOG-GUC (218+): el ya da ayak sargısı: elde tutulan silah değil, sahibinin Unarmed Strike'ı bu zarla (Martial Arts zarı yüksekse o), Finesse ve Light. */
+  silahsizVurus?: { zar: string };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1188,7 +1198,8 @@ export interface Item {
      * KANCA-122 (122+): zorunlu tür: eşyanın silahının (bağlı silah, yoksa `weaponId`) bütün hasarı bu türde (en iyi tür karşılaştırması
      * yok; `replaceType`'ın seçeneği kalkar). Ek hasar zarı (`dice`) ayrıca işler, `replaceType` varsa işlemez.
      */
-    forceType?: string };
+    forceType?: string;
+    /** Görev KATALOG-GUC (218+): saldıran derin suyun içindeyken ek zar yok (sönen alev). */ derinSudaYok?: true };
   /** Kuyruk 19: yüklü büyüler (değnek, asa, yüzük): her yapım `cost` yük harcar; DC/saldırı eşyanınki (yoksa büyücününki). */
   spells?: Array<{ name: string; cost?: number; level?: number }>;
   charges?: number;
@@ -1762,7 +1773,7 @@ export type FeatureEffect =
   | { kind: 'celestialAwakening'; option: string }
   /** Kuyruk K48 (ev kuralı): Karadul Büyüleyici Bakış ve Örümcek Biçimi (`src/battle/karadul.ts`). */
   | { kind: 'karadulGaze' }
-  | { kind: 'karadulSpider'; /** Görev KARADUL-BICIM (218+): Karadul Ana düğmesi. */ ana?: true }
+  | { kind: 'karadulSpider'; /** Görev KARADUL-BICIM (220+): Karadul Ana düğmesi. */ ana?: true }
   /** Kuyruk K50 (ev kuralı): imza alt sınıf eylemleri (`src/battle/imza.ts`, `data/imza.json` `eylemler`). */
   | { kind: 'imza' }
   /** Görev P0: ek paket ilkel düğmesi (`src/battle/paket/`; veri savaşçının `paket` alanında). */

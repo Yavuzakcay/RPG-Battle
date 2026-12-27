@@ -2,7 +2,7 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## KARADUL-BICIM: Karadul Çemberi'nin dört örümcek biçimi kendi çizimleriyle, dördüncüsü efsanevi güçte (2026-12-27; kural sürümü 218, kayıt ve oda sürümü aynı)
+## KARADUL-BICIM: Karadul Çemberi'nin dört örümcek biçimi kendi çizimleriyle, dördüncüsü efsanevi güçte (2026-12-27; kural sürümü 220, kayıt ve oda sürümü aynı)
 
 - **Dört biçim** (`data/karadul.json` `bicimler`): Genç Karadul (3; M, 11 can, AC 13, 40 ft), Dikenli Karadul (6; L, 26, AC 14, 30 ft), Hayalet Karadul (10; L, 45, AC 14, 30 ft), Karadul Ana (14; H, 110 / 17'de 150 / 20'de 200 can, AC 18, 40 ft). İlk üçünün ısırığı eskisi gibi. Biçimler yalnız Karadul'un: canavar listesinde, düdükte, Wild Shape ve Polymorph'ta yok; SRD örümceklerinin kaydı ve jetonu değişmedi.
 - **Çizim** (kullanıcı kararı): kaynaklar `karadul-1`, `-2b`, `-3b`, `-4c`; dördü de sağa bakar, çevrilmez. Bacakların moru griye çekildi, mavi göz ve enerji çizgileri kaldı. Ham çizimler depoda yok; kesim `scripts/canavar-kesim.py --veri data/karadul-sayfalar.json` → `public/karadul/`. Haritada görünen genişlik Genç = 1 iken 1,4 / 2,0 / 3,3; Karadul Ana'nın gövdesi alanının ortasında, bacakları taşabilir (kullanıcı kararı; `data/karadul-figur.json` ← `scripts/karadul-figur.py`; oyun boyu ve kaplanan altıgen aynı); can çubuğu ayağın altında, durum rozetleri başın üstünde. Gövde sığmıyorsa biçime girilmez, nedeni düğmede yazar.
@@ -13,7 +13,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Boss değildir:** boss çubuğu, boss müziği, yönetilememe gibi kurallar ona işlemez (`bossEfsanevi`, `efsaneviYaratik`).
 - **Yapay zekâ** Ana'yı düşmanların toplam canı partinin toplam en yüksek canının dörtte üçüne ulaşıyorsa ya da karşıda efsanevi eylemli bir yaratık varsa, bir düşman 60 ft içindeyken açar (`yz`), biçim canı bitene dek bırakmaz; erişimde düşman varken ısırık ve bacakla vurur. Öteki üç biçimi eskisi gibi slotu varken bırakıp büyüye döner.
 - **Çoklu sınıfta** Karadul'un kendi sınıf seviyesi geçer.
-- **217 ve altı** savaş, kayıt ve replay eski üç biçimle aynen (altın imzalar görev öncesi ağaçtan). Ölçüm DENGE.md'de; ayar yapılmadı.
+- **219 ve altı** savaş, kayıt ve replay eski üç biçimle aynen (altın imzalar görev öncesi ağaçtan). Ölçüm DENGE.md'de; ayar yapılmadı.
+
+## FIRLATMA-YUZEY: fırlatılan silahın yüzeyi her menzilde (2026-12-27; kural sürümü 219, kayıt sürümü aynı)
+
+- **Hata:** isabetle yüzey açan güç (`yuzeyOlustur`) menzil yazılmamışsa 30 ft ile sınırlıydı; daha uzağa fırlatılan silah isabet ediyor, yüzey sessizce oluşmuyordu.
+- **Düzelen:** Tidecaller Trident'in suyu; Mountain-Crusher's Chained Monolith'in çatlağı (kritikte ve Prone düşürünce, 20/60 ft fırlatınca). Kartlarında 30 ft sınırı yok. Veri ilkelde `s219`; 218 ve altı aynen.
+- **Bakılan:** fırlatılan ya da menzilli 133 büyülü silahın hepsi (bumeranglar, silah aileleri, yaylar, arbaletler, sapan, üfleme borusu, SRD silahları) 25, 35 ve 60 ft'te karşılaştırıldı: ek hasar, alan hasarı, itme, çekme, durum ve süren etki uzakta da aynı. Kilit `src/battle/firlatmaYuzey219.test.ts`.
+- **Dokunulmadı (silah atışı değil):** Snowburst Ring ve Hoarfrost Staff aynı 30 ft sınırına takılıyor: daha uzaktaki hedefe verilen soğuk hasarı buz yüzeyi açmıyor.
+
+## KATALOG-GUC: katalog eşyalarının güçleri kartında yazdığı gibi (2026-12-27; kural sürümü 218, kayıt sürümü 48)
+
+- **Kural (kullanıcı kararı):** kartın `metin` alanı doğrudur, oyun ona uydurulur. `harita/belgeler/KATALOG-TAM.md`'deki 111 güçten 58'i oyunda düzeldi; kalan 53'ü sapma değil ("… kuralları geçerlidir", Donanım'da yuva seçimi) ya da kapsam dışı (Hex'in İhanet Çatlağı ve Karanlık Final'i, Angelic Reprieve Potion). Kilit `src/data/katalogGucKilit.test.ts`: yeni sapma notu yazılamaz.
+- **Sürümleme:** ilkelde `s218` katmanı ya da `surumMin: 218` / `surumMax: 217`, eşyada `Item.s218`, karakter hesabında `katalogEski`. 217 ve altı savaş, kayıt ve replay aynen. Bu eşyalar yoksa 218 = 217. Koda eşya kimliği yazılmadı.
+- **Kozmik Alev Çatlağı:** tek vuruş ya da büyü ateş ve ışıltı hasarını birlikte taşırsa (Flame Strike, Anka alevi) işaretli güçler (`catlakKapatir`) o turun sonuna dek kapanır, çatlağı açan vuruşta da işlemez. "Tur" o an oynayan yaratığın turudur. Kör Nokta Cübbesi'nde +3 konsantrasyon, Algıdan Silinme ve Zihin Perdesi (tur bitince Invisible geri gelir); Filakteri Sarkacı'nda Kör Nokta Perdesi ve 0 HP kurtuluşu. Mora ikisini de taktığı için aynı kuralla kapanır; Malek'in yedi hâli eşya takmadığı için kapanacak gücü yok.
+- **Seçimler var olan istemle:** Gölge Kayması'nın varışı önce yön, sonra altıgen (uzun liste tek ekranda okunmuyor); iyileşecek dostlar, ek Magic Missile oku, sıçrama hedefleri. Kancasız Rng ve yapay zekâ öneriyi kullanır.
+- **Özel oklar (altısı):** düğmeden önceden takılmaz, yay ya da arbalet atışında zardan önce sorulur (tetik `ammo`; "Kullanma" düz ok); ıskada da harcanır. Yapay zekâ silahının ortalama hasarıyla düşmeyecek hedefe, en çok hasar ekleyen oku atar; alanı ya da itmesi dostuna değecekse atmaz. Kartında "düğmesiyle takılır" yazan altı ok (Watersplash, Splitflight, Knockdown…) yine düğmeyle takılır.
+- **"Bu tur sorma" (kullanıcı kararı):** ok isteminde "Kullanma"nın yanında; o atış düz ok olur, karakterin o turdaki öteki atışlarında sorulmaz, sıra değişince yine sorulur. Yalnız arayüz tercihi (`src/ui/okSorma.ts`): savaş durumuna, olaylara ve kayda yazılmaz (motor "Kullanma" yanıtı alır). Odada düğme yalnız istemin sahibinin cihazında; Game Master onun yerine yanıtlarken görmez. Oklar iki sütunlu, iki düğme telefon çekmecesinde altta sabit.
+- **Okların yüzeyi her menzilde:** eskiden 30 ft'ten uzağa atılan okun buharı, buzu ve karanlığı hiç oluşmuyordu; bu altısında ve düğmeyle takılan Watersplash Arrow'da düzeldi. Öteki düğmeli oklarda (Splitflight, Transposition, Spellsever, Knockdown) menzil hatası yok; testle doğrulandı.
+- **Riskler ve Kimler kullanamaz:** #327'de oyuna uydurulan on yedi paragraf eski anlamına döndü (TR ve EN); yarım cümleler geri gelmedi.
+- Yeni ilkel alanları `harita/belgeler/PAKET-ILKELLER.md`'de; testler `src/battle/katalogGuc218.test.ts`, regresyon `src/sim/katalogGuc218Regresyon.test.ts`. Denge ölçülmedi (kullanıcı kararı).
+
 ## FUZYON-56: altı yeni füzyon ve bütün Beast füzyonlar Wild Shape havuzunda (2026-12-27; kural sürümü 217 aynı, kayıt sürümü aynı)
 
 - **Altı füzyon:** Panda Ayı (L, CR 4), Vaşincap (L, CR 2), Tavuskuğu (M, CR 1), Kertenkelebek (M, CR 1/2), Martağan (M, CR 1/4), Uğursuz Arı (S, CR 1/8). Boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna` alanında (yeni alanlar `hiz`, `saldiri.*.zar`, `saldiri.*.ekZar`). CR tahmini altısında da etiketle aynı.

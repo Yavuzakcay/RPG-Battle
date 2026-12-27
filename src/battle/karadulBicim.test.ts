@@ -1,7 +1,7 @@
 /**
- * Görev KARADUL-BICIM (kural sürümü 218): Karadul Çemberi'nin dört biçimi: seviyeye göre değerler, tırmanma (her biçim ayrı: duvar ve
+ * Görev KARADUL-BICIM (kural sürümü 220): Karadul Çemberi'nin dört biçimi: seviyeye göre değerler, tırmanma (her biçim ayrı: duvar ve
  * tavan), Darkvision, Hayalet'in Ethereal Jaunt'ı, gövde sığma; Karadul Ana'nın üç saldırısı, efsanevi eylemleri, Legendary Resistance'ı,
- * tek kullanımı, çıkışı, boss sayılmaması; çoklu sınıf; yapay zekâ; 217 ve altı eski biçimlerle.
+ * tek kullanımı, çıkışı, boss sayılmaması; çoklu sınıf; yapay zekâ; 219 ve altı eski biçimlerle.
  */
 import { describe, expect, it } from 'vitest';
 import veri from '../../data/karadul.json';
@@ -330,7 +330,7 @@ describe('KARADUL-BICIM: çoklu sınıf, yapay zekâ, eski sürüm', () => {
     const kolay = sahne(14, { b: { hp: 10, maxHp: 10 } });
     expect(chooseCommand(kolay.state)).not.toMatchObject({ feature: ANA_KEY });
   });
-  it('217 ve altı: SRD örümcekleriyle eski üç biçim, Karadul Ana ve hakkı yok', () => {
+  it('219 ve altı: SRD örümcekleriyle eski üç biçim, Karadul Ana ve hakkı yok', () => {
     for (const [level, form, can] of [[3, 'giant-wolf-spider', 11], [6, 'giant-spider', 26], [14, 'phase-spider', 45]] as const) {
       const r = sahne(level, { ver: KARADUL_BICIM_VERSION - 1 });
       expect([r.c('A').features?.some((f) => f.key === ANA_KEY), 'karadulAna' in r.c('A').resources]).toEqual([false, false]);

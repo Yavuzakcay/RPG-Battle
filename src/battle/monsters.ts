@@ -5,7 +5,7 @@ import { ozelOf } from './ozelCanavar';
 import { reactedTarget } from './bossEsya113';
 import { dominantType } from './sakatlik';
 import { gucOf } from './katalog109Data';
-import { saveExtraEvents, saveExtraRolls } from './katalog109Hit';
+import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
 import { katalog109On } from './katalog109Surum';
 import { attachBlock, attachEvents, attachSources } from './attach';
 import { submerged } from './underwaterCore';
@@ -152,7 +152,7 @@ export function monsterAttackEvents(
     const raw = sDice ? rollDice(sDice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
     const amount = saveDamage(target, atk.save.ability, save.success, raw.total, !!atk.save.halfOnSave);
     const adj = amount > 0 ? adjustDamage(amount, sType, profileIn(state, target, false, katalog109On(state) ? actor : undefined)) : { amount: 0, note: null };
-    const fx = damageEffects(tepkisiBitti(state, target, save.extra), adj.amount, sType ?? '', false, rng, undefined, tekParca(amount, adj.amount, sType ?? ''));
+    const fx = damageEffects(tepkisiBitti(state, target, save.extra), adj.amount, sType ?? '', false, rng, undefined, [...tekParca(amount, adj.amount, sType ?? ''), ...(katalog109On(state) ? saveExtraTypes(state, actor, atk.name).map((type) => ({ raw: 0, applied: 0, type })) : [])]);
     events.push({
       type: 'save_resolved', actorId: actor.id, targetId: target.id, label: atk.name,
       ability: atk.save.ability, dc: atk.save.dc, mode, reasons: reasons.map((r) => r.reason),

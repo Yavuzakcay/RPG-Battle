@@ -29,9 +29,7 @@
     "roped-harpoon": "Harpoon"
   },
   "_sozAciklama": "Gücü oyunla çelişen silah: kart kendi sözünü yazar, savaş KATALOG-TAM görevinde karta uydurulur (harita/belgeler/KATALOG-TAM.md); uyunca satır silinir.",
-  "soz": {
-    "mountain-crushers-chained-monolith": { "zar": "2d8", "erisimFt": [10], "menzil": [20, 60], "doner": true }
-  },
+  "soz": {},
   "guc": {
     "gizli": ["Silah", "Zırh", "Kalkan", "Cübbe", "Sınıf uyumu"],
     "metin": ["Temel etki", "Silahın ek etkisi", "Zırh ek etkisi", "Cübbe ek etkisi", "Kalkan ek etkisi"],

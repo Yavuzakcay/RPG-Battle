@@ -11,6 +11,7 @@
  *   (Acid/Cold/Fire/Lightning/Poison/Thunder arasında tür). Innate Sorcery yalnızca sınıf büyülerine (`classSpells`).
  * Saf.
  */
+import { menzilliBuyu218 } from './etki218';
 import { buyuEk, turDcEk } from './etki211';
 import { yakindaOn } from './yakindaSurum';
 import { resourceLevel } from './classLevel';
@@ -143,7 +144,7 @@ export function castWithMetamagic(state: BattleState, actor: Combatant, spell: S
   const innate = innateFor(state, actor, spell.name);
   // Görev YAKINDA-SIFIR Tur 5 (136+): süren etkinin büyü DC / büyü saldırısı eklentisi (eliksir).
   const dc136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellDc136 ?? 0), 0) : 0;
-  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) + buyuEk(actor, 'buyuSaldiri') : 0;
+  const atk136 = yakindaOn(state) ? (actor.effects ?? []).reduce((n, e) => n + (e.spellAtk136 ?? 0), 0) + buyuEk(actor, 'buyuSaldiri') + (spell.mechanics.kind === 'attack' && spell.rangeFt > 5 && spell.mechanics.lingering !== 'weapon' ? menzilliBuyu218(actor) : 0) : 0;
   // METIN-DUZELT PR H (211 eşya verisi): Büyü Bozan Zehir'in cezası, Kar Cadısı Şapkası'nın soğuk büyüleri.
   const dcAll = (innate ? 1 : 0) + dc136 + buyuEk(actor, 'buyuDc') + turDcEk(actor, [s.mechanics.damageType, ...(s.mechanics.split ?? []).map((x) => x.type), ...(s.mechanics.damageChoices?.includes(secilen ?? '') ? [secilen] : [])]);
   const a: Combatant = {
