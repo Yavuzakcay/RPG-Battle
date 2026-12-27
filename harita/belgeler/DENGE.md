@@ -2,6 +2,19 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 218, 100 tohum, v2 haritalar; ayar yapılmadı)
+
+`npm run sim:karadul -- 100 --seviye N --senaryo <senaryo> --alt <alt sınıf>`, `k18-druid` partisi. Sayılar parti galibiyeti. 15 ve 20'nin düşman listesi olan v2 senaryoları alındı; Kale ve Mağara'nın v2'si yok, Büyük Mağara'nın 20. seviye listesi yok.
+
+| Seviye | Alt sınıf | Çöl | Orman | Büyük Mağara | Ort. |
+|---|---|---:|---:|---:|---:|
+| 15 | Toprak | %59 | %78 | %7 | %48 |
+| 15 | Karadul | %60 | %84 | %2 | %49 |
+| 20 | Toprak | %96 | %55 | — | %76 |
+| 20 | Karadul | %92 | %48 | — | %70 |
+
+100 tohumda satır başına ±10 puan kadarı gürültü. FUZYON-56 birleştirilmeden önceki kodla ölçüldü; o iş Wild Shape havuzunu büyüttüğü için Toprak satırları biraz değişebilir. Büyük Mağara'nın 15. seviye listesi iki parti için de çok zor (hedefin dışında; bu görevin konusu değil).
+
 ## Not: METIN-DUZELT PR G (2026-12-26, kural sürümü 212) — Tarvok biraz güçlü, 11 eşya değişti; ölçülmedi
 
 **Ne değişti:** 11 eşyanın 12 gücü kartındaki gibi. Kâğıt bosslardan yalnız Tarvok bunlardan birini takıyor: Şampiyonun Kaya Koşumu'nun yankısı artık isabet tepkileriyle azalttığı hasarda da işler; Tarvok'un öyle bir tepkisi yoksa fark görülmez.

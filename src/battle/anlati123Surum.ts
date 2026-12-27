@@ -3,7 +3,7 @@
  * KANCA-122 ve BOSS-ATOLYESI ile 122'yi paylaşıyordu; bu iş güncel sürümün bir fazlasını alır:
  * - Kum pususu (ANLATI-VE-MEKANIK 4): `wormAmbush` (`desert.ts`) yaratığı harita kuralının `canavar` parametresinden (varsayılan
  *   Ankheg); Çöl paketi Vaha Bükrek Yavrusu kullanır. 122 ve altı her zaman Ankheg.
- * - Wild Shape / Polymorph füzyon havuzu (`fuzyonBicim.ts`, `data/fuzyon-bicim.json`): altı füzyon biçim havuzunda. 122 ve altı
+ * - Wild Shape / Polymorph füzyon havuzu (`fuzyonBicim.ts`, `data/fuzyon-bicim.json`): füzyonlar biçim havuzunda (FUZYON-56'dan beri bütün Beast füzyonlar). 122 ve altı
  *   yalnız SRD Beast'leri.
  * Tek sabit; yaprak modül (`ruleVersion.ts`'i içe aktarmaz).
  */

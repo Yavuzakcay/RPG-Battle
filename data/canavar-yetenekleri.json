@@ -1056,8 +1056,13 @@
     "dc": 21,
     "twice": true,
     "alternatif": [
-     { "spell": "Hold Monster", "level": 7 },
-     { "spell": "Wall of Fire" }
+     {
+      "spell": "Hold Monster",
+      "level": 7
+     },
+     {
+      "spell": "Wall of Fire"
+     }
     ]
    }
   ],
@@ -2049,5 +2054,32 @@
     "Bite (Anglerfish)"
    ]
   }
+ },
+ "squirrel-lynx": {
+  "passive": {
+   "jump": {
+    "long": 25
+   }
+  }
+ },
+ "peaswan": {
+  "abilities": [
+   {
+    "id": "dazzling-display",
+    "en": "Dazzling Display",
+    "tr": "Gösterişli Kuyruk",
+    "cost": "action",
+    "kind": "save",
+    "save": "wis",
+    "dc": 12,
+    "rangeFt": 30,
+    "conditions": [
+     "Charmed"
+    ],
+    "noHalf": true,
+    "breakOnDamage": true,
+    "recharge": 5
+   }
+  ]
  }
 }

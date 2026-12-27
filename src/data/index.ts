@@ -77,6 +77,8 @@ export const CEKIRDEK_KAYNAK = 'cekirdek';
  * kaydın `kaynak`ı, türü ve statları aynı; motor ve biçim havuzu (`battle/fuzyonBicim.ts`) `FUZYON_KAYNAK`'a bakar, bunu okumaz.
  */
 export const fuzyonEk = new Set<string>();
+/** Füzyon hayvanların TR/EN adı (`data/canavarlar-fuzyon.json` `adlar`); biçim seçicide arama ve Türkçe ad. `loadMonsters` doldurur. */
+export const fuzyonAdlari = new Map<string, { tr: string; en: string }>();
 /** Game Master seçicisinin "Füzyon" katı ve Dungeondex'in Füzyon sekmesi için tek işaret: füzyon hayvanlar + `fuzyonEk`. */
 export const isFusionMonster = (m: Monster): boolean => m.kaynak === FUZYON_KAYNAK || fuzyonEk.has(m.id);
 export const yeniMonsters = (): Monster[] => katalogMonsters.filter((m) => m.kaynak === YENI_KAYNAK);
@@ -125,6 +127,7 @@ export function loadMonsters(): Promise<Monster[]> {
       type Ek = { canavarlar: Monster[]; yer: Record<string, { tema: string; ortam: string[] }>; giris?: Record<string, string>; ebeveyn?: Record<string, unknown> };
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek, ck.default as unknown as Ek];
       for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
+      for (const [id, ad] of Object.entries((fz.default as unknown as { adlar: Record<string, { tr: string; en: string }> }).adlar)) fuzyonAdlari.set(id, ad);
       for (const id of (kd.default as unknown as { dexGizli: string[] }).dexGizli) gizliIkizler.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,
         ...ekler.flatMap((e) => e.canavarlar)];

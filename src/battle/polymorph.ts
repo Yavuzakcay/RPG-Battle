@@ -19,7 +19,7 @@ const crValue = (cr: string | number): number => (typeof cr === 'number' ? cr : 
 /** Hedefin alabileceği Beast biçimleri (CR sınırı). Görev D1: `v` kural sürümü (yoksa güncel tür). */
 export function polymorphForms(target: Combatant, v?: number): Monster[] {
   const limit = target.monsterId ? crValue(monsters.find((m) => m.id === target.monsterId)?.cr ?? 0) : target.level;
-  // Görev ANLATI-BIRLESTIR (123+): altı füzyon da biçim havuzunda (`fuzyonBicim.ts`); 122 ve altı yalnız SRD Beast'leri.
+  // Görev ANLATI-BIRLESTIR (123+): füzyonlar da biçim havuzunda (`fuzyonBicim.ts`; FUZYON-56'dan beri bütün Beast füzyonlar); 122 ve altı yalnız SRD Beast'leri.
   return [...monsters.filter((m) => creatureTypeAt(m.id, v) === 'beast' && crValue(m.cr) <= limit).map((m) => monsterAt(m, v)),
     ...fusionForms(v).filter((m) => crValue(m.cr) <= limit)];
 }
