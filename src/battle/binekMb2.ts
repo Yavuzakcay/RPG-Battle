@@ -1,7 +1,7 @@
 /**
  * Kuyruk MB2 (kural sürümü 74; `harita/belgeler/BINEK-PLAN.md` §3.3, §17; kararlar B2, B4-A, B5, B7): kontrollü binek turu.
  * - Kontrollü binek (`controlledBy`): kendi turu yok (`common.ts` `nextActorPlain` atlar); binicinin turunda, binicinin
- *   kararıyla (binicinin oyuncusu ya da yapay zekâsı) hareket eder. Eylemi yalnız Dash, Disengage ya da Dodge (B5; 218+ bağ kaydındaki `binekEylemi` saldırısı bonus eylemle); bonus
+ *   kararıyla (binicinin oyuncusu ya da yapay zekâsı) hareket eder. Eylemi yalnız Dash, Disengage ya da Dodge (B5; 219+ bağ kaydındaki `binekEylemi` saldırısı bonus eylemle); bonus
  *   eylemleri (Fey Step) ve tepkileri serbest. Fırsat saldırısını yalnız binek tetikler (B7, MB1'den).
  * - Hangi binek kontrollü: veriden (`mountControlled`): çağrıda `mount.controlled` (`data/summons.json` `mount.kontrol`, paket
  *   `binek.kontrol`), çağrı değilse `data/binek.json` `egitimli` (eğitimli SRD binek hayvanları, B2). Kodda yaratık adı yok.
@@ -11,24 +11,24 @@
 import binekData from '../../data/binek.json';
 import { isIncapacitated, MOVE_ONLY_COMMANDS } from '../rules/conditions';
 import { binekMb2On } from './binekMb2Surum';
-import { BINEK218_VERSION, binek218On } from './binek218Surum';
+import { BINEK219_VERSION, binek219On } from './binek219Surum';
 import { gucKimligi, gucOf } from './katalog109Data';
 import type { BattleState, Combatant, Command } from './types';
 
 const TRAINED = new Set<string>((binekData as { egitimli?: string[] }).egitimli ?? []);
-/** Görev BINEK-DENIZ-HAVA (218+): deniz ve hava binekleri. */
-const TRAINED_218 = new Set<string>([...TRAINED, ...((binekData as { egitimli218?: string[] }).egitimli218 ?? [])]);
+/** Görev BINEK-DENIZ-HAVA (219+): deniz ve hava binekleri. */
+const TRAINED_219 = new Set<string>([...TRAINED, ...((binekData as { egitimli219?: string[] }).egitimli219 ?? [])]);
 /** Kayıt eğitimli binek mi (güncel kurallar; kart ve düdük penceresi): liste, kaydın bayrağı ya da binek bağı. */
-export const egitimliBinek = (m: { id: string; egitimli?: boolean }): boolean => !!m.egitimli || TRAINED_218.has(m.id) || !!gucOf({ kuralSurumu: BINEK218_VERSION }, m.id)?.ozel?.binekBag;
+export const egitimliBinek = (m: { id: string; egitimli?: boolean }): boolean => !!m.egitimli || TRAINED_219.has(m.id) || !!gucOf({ kuralSurumu: BINEK219_VERSION }, m.id)?.ozel?.binekBag;
 
 /**
- * Binek kontrollü olabilir mi (veriden). 218+: çağrılan yaratığa binilebiliyorsa (`summon.mount`) eğitimli olanı (liste, bayrak, binek
- * bağının kurduğu `egitimli`) da kontrollü; 217 ve altında çağrıda yalnız `mount.controlled`.
+ * Binek kontrollü olabilir mi (veriden). 219+: çağrılan yaratığa binilebiliyorsa (`summon.mount`) eğitimli olanı (liste, bayrak, binek
+ * bağının kurduğu `egitimli`) da kontrollü; 218 ve altında çağrıda yalnız `mount.controlled`.
  */
 export function mountControlled(m: Pick<Combatant, 'summon' | 'monsterId' | 'egitimli'>, state: Pick<BattleState, 'kuralSurumu'> = {}): boolean {
-  if (m.summon && (m.summon.mount?.controlled || !m.summon.mount || !binek218On(state))) return !!m.summon.mount?.controlled;
+  if (m.summon && (m.summon.mount?.controlled || !m.summon.mount || !binek219On(state))) return !!m.summon.mount?.controlled;
   // Kuyruk K75: canavar verisindeki `egitimli` bayrağı (özel canavar) listeye ek; bayrak yalnız yeni savaşta kurulur.
-  return !!m.egitimli || (!!m.monsterId && (binek218On(state) ? TRAINED_218 : TRAINED).has(m.monsterId));
+  return !!m.egitimli || (!!m.monsterId && (binek219On(state) ? TRAINED_219 : TRAINED).has(m.monsterId));
 }
 
 /** 74+: binek şu an kontrollü mü (binicisi üstünde, ayakta ve Incapacitated değil). */
@@ -60,9 +60,9 @@ export const mountSkipsTurn = (state: Pick<BattleState, 'combatants' | 'kuralSur
 /** Kontrollü bineğin yapabildiği komutlar (B5): hareket, Dash, Disengage, Dodge ve bineğin bonus eylemleri. */
 const ALLOWED = new Set<string>([...MOVE_ONLY_COMMANDS, 'dash', 'disengage', 'dodge', 'steed_action']);
 
-/** Görev BINEK-DENIZ-HAVA (218+): binek bağının binicinin turunda bonus eyleme çevirdiği saldırı (Tazyikli Su); yoksa null. */
+/** Görev BINEK-DENIZ-HAVA (219+): binek bağının binicinin turunda bonus eyleme çevirdiği saldırı (Tazyikli Su); yoksa null. */
 export function binekEylemi(state: Pick<BattleState, 'combatants' | 'kuralSurumu'>, m: Combatant, attackIndex: number): string | null {
-  if (!binek218On(state) || !controlledNow(state, m)) return null;
+  if (!binek219On(state) || !controlledNow(state, m)) return null;
   const ad = (gucOf(state, gucKimligi(m))?.ozel?.binekBag as { binekEylemi?: string } | undefined)?.binekEylemi;
   return ad && m.attacks[attackIndex]?.name === ad ? ad : null;
 }

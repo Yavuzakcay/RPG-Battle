@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Binek kuralları (Kuyruk MB3+; harita/belgeler/BINEK-PLAN.md). kafesBoyuFt: Forcecage küpünün kenarı (SRD 5.2.1: kafes 20 ft, kutu 10 ft); yığın (binek + binici) bundan uzunsa binici dökümde dışarı itilir (⚠ yorum). Kuyruk MB2 (kural sürümü 74): egitimli: binicisini kabul etmeye eğitilmiş SRD binek hayvanları (data/monsters.json kimlikleri; B2; Kuyruk MB8: Mastiff eklendi, Medium binek: yalnız Small/Tiny binici, SRD 5.2.1 s. 15, 100); bunlara binilince binek kontrollü olur (kendi turu yok, binicinin turunda hareket eder, eylemi yalnız Dash/Disengage/Dodge). Çağrılan binekte kontrol data/summons.json mount.kontrol, paket yaratığında binek.kontrol alanından. Görev BINEK-DENIZ-HAVA (kural sürümü 218): egitimli218: listeye eklenen deniz ve hava binekleri; 217 ve altı yalnız egitimli listesini okur.",
+  "_aciklama": "Binek kuralları (Kuyruk MB3+; harita/belgeler/BINEK-PLAN.md). kafesBoyuFt: Forcecage küpünün kenarı (SRD 5.2.1: kafes 20 ft, kutu 10 ft); yığın (binek + binici) bundan uzunsa binici dökümde dışarı itilir (⚠ yorum). Kuyruk MB2 (kural sürümü 74): egitimli: binicisini kabul etmeye eğitilmiş SRD binek hayvanları (data/monsters.json kimlikleri; B2; Kuyruk MB8: Mastiff eklendi, Medium binek: yalnız Small/Tiny binici, SRD 5.2.1 s. 15, 100); bunlara binilince binek kontrollü olur (kendi turu yok, binicinin turunda hareket eder, eylemi yalnız Dash/Disengage/Dodge). Çağrılan binekte kontrol data/summons.json mount.kontrol, paket yaratığında binek.kontrol alanından. Görev BINEK-DENIZ-HAVA (kural sürümü 219): egitimli219: listeye eklenen deniz ve hava binekleri; 218 ve altı yalnız egitimli listesini okur.",
   "kafesBoyuFt": {
     "box": 10,
     "bars": 20
@@ -14,7 +14,7 @@
     "elephant",
     "mastiff"
   ],
-  "egitimli218": [
+  "egitimli219": [
     "manta-otter",
     "coral-tortoise",
     "coral-seadragon-young",

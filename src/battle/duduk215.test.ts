@@ -269,10 +269,10 @@ describe('yapay zekânın çağırması', () => {
   });
 });
 
-// Görev BINEK-DENIZ-HAVA (218): düdükle gelen eğitimli yaratığa binilince kontrollü; bağı çağrılan yaratıkta da çalışır.
-describe('düdükle çağırıp binme (218)', () => {
+// Görev BINEK-DENIZ-HAVA (219): düdükle gelen eğitimli yaratığa binilince kontrollü; bağı çağrılan yaratıkta da çalışır.
+describe('düdükle çağırıp binme (219)', () => {
   /** Çağırır, binici yanına konur, biner. */
-  const cagirBin = (duduk: string, id: string, v = 218) => {
+  const cagirBin = (duduk: string, id: string, v = 219) => {
     let s: BattleState = { ...basla([sahip(20, [duduk])]), kuralSurumu: v };
     s = koy(s, 'foe1', { hp: 900, maxHp: 900 });
     s = tamam(s, cagri(s, duduk, id)).state;
@@ -301,10 +301,10 @@ describe('düdükle çağırıp binme (218)', () => {
     expect(e.r.state.combatants[e.y.id]!.controlledBy).toBe('pc1');
     expect(e.r.state.combatants.pc1!.effects?.some((x) => x.sourceId === e.y.id)).toBe(true);
   });
-  it('217: Hippogriff genel düdükle gelmez; çağrılan at kontrollü olmaz', () => {
-    const s = { ...basla([sahip(20, ['steel-whistle'])]), kuralSurumu: 217 };
+  it('218: Hippogriff genel düdükle gelmez; çağrılan at kontrollü olmaz', () => {
+    const s = { ...basla([sahip(20, ['steel-whistle'])]), kuralSurumu: 218 };
     expect(hata(s, cagri(s, 'steel-whistle', 'hippogriff'))).not.toBeNull();
-    const { r, y } = cagirBin('steel-whistle', 'warhorse', 217);
+    const { r, y } = cagirBin('steel-whistle', 'warhorse', 218);
     if (r.ok) expect(r.state.combatants[y.id]!.controlledBy).toBeUndefined();
   });
 });
