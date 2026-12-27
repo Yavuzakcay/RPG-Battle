@@ -9,6 +9,7 @@ import { buyuAdiyla } from '../data';
 import { stoneEnduranceFx } from './karar101';
 import { sakatlikFor } from './sakatlik';
 
+import { catlakAcilir, catlakta, kozmikVurus } from './etki218';
 import { kabukKeser, type HasarParcasi } from './elmasKabuk';
 import { REDUCE_HOOKS } from './damageReduceHook';
 
@@ -25,8 +26,11 @@ export function damageEffects(
 ): { hpAfter: number; effects: DamageEffect[] } {
   const type = damageType.trim().toLowerCase();
   const effects: DamageEffect[] = [];
+  // Görev KATALOG-GUC (218+ eşya verisi): Kozmik Alev Çatlağı bu vuruşun kendisinde de işler.
+  const catlak = catlakta(target) || (kozmikVurus(vurus) && catlakAcilir(target));
+  if (catlak && !catlakta(target)) effects.push({ kind: 'kozmik_catlak' });
   // Kuyruk 19 (Fire/Lightning/Acid Absorption): emilen hasar (eksi miktar) HP verir.
-  if (applied < 0) return { hpAfter: Math.min(target.maxHp, target.hp - applied), effects: [{ kind: 'absorbed', amount: -applied }] };
+  if (applied < 0) return { hpAfter: Math.min(target.maxHp, target.hp - applied), effects: [...effects, { kind: 'absorbed', amount: -applied }] };
   // Görev MAHSER-YOL-A PR2: Elmas Kabuk (yalnız işaretli kâğıt boss): eşik dirençten önceki ham toplama bakar.
   const kesilen = kabukKeser(target, applied, vurus);
   if (kesilen > 0) { effects.push({ kind: 'reduced', label: 'Elmas Kabuk', effectId: 'elmas-kabuk', roll: kesilen, amount: kesilen }); applied -= kesilen; }
@@ -77,7 +81,7 @@ export function damageEffects(
   }
 
   // Kuyruk 41b: Death Ward (SRD 5.2.1): ilk kez 0 HP'ye düşecekken 1 HP'de kalır ve büyü biter.
-  const ward = hpAfter === 0 && target.hp > 0 && applied > 0 ? (target.effects ?? []).find((e) => e.deathWard) : undefined;
+  const ward = hpAfter === 0 && target.hp > 0 && applied > 0 ? (target.effects ?? []).find((e) => e.deathWard && !(catlak && e.e218?.catlakKapatir)) : undefined;
   if (ward) {
     hpAfter = 1;
     effects.push({ kind: 'death_ward', effectId: ward.id, name: ward.name });
@@ -125,7 +129,7 @@ export function damageEffects(
     const marked = !!target.effects?.some((e) => e.k109?.starMark);
     const extra = rollExtras(marked ? saveDice(target, 'con').filter((d) => d.sign < 0) : saveDice(target, 'con'), 'save', rollTag(rng, { by: target.id }));
     // Görev YZ-DUZELT (114; yalnız 114+ kurulan savaşçıda eşya `paket.s114`): konsantrasyon kurtulmasına sabit ek (en büyüğü).
-    const concBonus = Math.max(0, ...(target.effects ?? []).map((e) => e.concBonus ?? 0));
+    const concBonus = Math.max(0, ...(target.effects ?? []).map((e) => (catlak && e.e218?.catlakKapatir ? 0 : e.concBonus ?? 0)));
     const total = roll.kept + target.saves.con + extrasTotal(extra) + concBonus;
     effects.push({ kind: 'concentration', spell: target.concentration.spell, dc, natural: roll.kept, total, success: total >= dc, ...(extra.length ? { extra } : {}) });
   }

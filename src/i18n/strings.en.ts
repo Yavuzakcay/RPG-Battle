@@ -1597,6 +1597,7 @@ export const en: Strings = {
     bonusDice: (list: string) => `bonus dice: ${list}`,
     savage: (a: number, b: number, kept: number) => `Savage Attacker: damage rolled twice (${a} / ${b}), used ${kept}`,
     tempAbsorbed: (n: number, left: number) => `temporary HP absorbed ${n} (left ${left})`,
+    cosmicCrack: 'Cosmic Flame Crack: marked item powers are off until the end of this turn',
     gemShield: (n: number, left: number) => `force shield absorbed ${n} (left ${left})`,
     shellCut: (_label: string, amount: number) => `Diamond Shell: hit below the threshold, damage −${amount}`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, damage −${amount}`,

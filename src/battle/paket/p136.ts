@@ -28,7 +28,7 @@ import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
 import { ayak169 } from '../govde169';
 import { silencedAt } from '../zones';
-import { savasDurusu218 } from '../etki218';
+import { catlakta, savasDurusu218 } from '../etki218';
 import { auraHasarlari } from './p202';
 
 const NOT_LIVING = ['undead', 'construct'];
@@ -64,6 +64,7 @@ registerKosul136((state, actor, k, target) => {
   // KATALOG-GUC (218 verisi): sözcüklerden biri doğruysa.
   if (k.startsWith('veya:')) return k.slice(5).split('|').some((x) => kosulOk(state, actor, { tur: 'x', kosul: [x] }, target));
   switch (k) {
+    case 'catlakYok': return !catlakta(actor);
     case 'sessizlikteDegil': return !silencedAt(state, actor.pos);
     case 'savasDurusu': return !!actor.rage || savasDurusu218(actor);
     case 'hedefKonsantrasyon': return on && !!target?.concentration;

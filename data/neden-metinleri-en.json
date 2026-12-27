@@ -2405,7 +2405,10 @@
   "{1}: yalnız eşyanın bedava hakkıyla yapılır; hakkın yok.": "{1}: can only be cast with the item's free use; you have none left.",
   "{1} ft içinde bir altıgen seç.": "Pick a hex within {1} ft.",
   "{1}: üzerinde kaldırılacak 1–{2}. seviye büyü yok.": "{1}: no level 1–{2} spell on it to remove.",
-  "Bu altıgende kaldırılacak 1–{1}. seviye büyü yok.": "No level 1–{1} spell in this hex to remove."
+  "Bu altıgende kaldırılacak 1–{1}. seviye büyü yok.": "No level 1–{1} spell in this hex to remove.",
+  "Kozmik Alev Çatlağı": "Cosmic Flame Crack",
+  "{1}: yön": "{1}: direction",
+  "{1}: varış altıgeni": "{1}: arrival hex"
  },
  "veri": {
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",

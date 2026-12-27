@@ -3934,18 +3934,15 @@
     },
     "Yüzyıllık Nöbet": {
      "ad": "Vigil of Centuries",
-     "metin": "A flat +3 bonus to all Concentration saving throws.",
-     "oyuncuNotu": "In the game, there is no Cosmic Flame Crack; the bonus always works."
+     "metin": "A flat +3 bonus to all Concentration saving throws."
     },
     "Algıdan Silinme": {
      "ad": "Erased from Sight",
-     "metin": "All attack rolls by enemies 30 feet or farther from you have Disadvantage (this distance shrinks to 15 feet for a Frightened enemy).",
-     "oyuncuNotu": "In the game, there is no Cosmic Flame Crack; this power never shuts off."
+     "metin": "All attack rolls by enemies 30 feet or farther from you have Disadvantage (this distance shrinks to 15 feet for a Frightened enemy)."
     },
     "Gölge Kayması (2/UD, Tepki)": {
      "ad": "Shadow Slip (2/LR, Reaction)",
-     "metin": "When you take damage, it is halved, you leave a black-smoke nightmare image in your hex, and you teleport to an empty hex within 20 feet in your line of sight without provoking Opportunity Attacks. The image explodes at the start of your next turn: enemies within 5 feet of it take 2d8 Psychic damage and have the Frightened condition for 1 round if they fail a DC 19 Wisdom saving throw.",
-     "oyuncuNotu": "In the game, the hex you arrive in is chosen for you (the empty spot farthest from enemies)."
+     "metin": "When you take damage, it is halved, you leave a black-smoke nightmare image in your hex, and you teleport to an empty hex within 20 feet in your line of sight without provoking Opportunity Attacks. The image explodes at the start of your next turn: enemies within 5 feet of it take 2d8 Psychic damage and have the Frightened condition for 1 round if they fail a DC 19 Wisdom saving throw."
     },
     "Zihin Perdesi (1/UD, Bonus Eylem)": {
      "ad": "Mind Veil (1/LR, Bonus Action)",
@@ -3987,8 +3984,7 @@
     },
     "Dağın Derisi": {
      "ad": "Skin of the Mountain",
-     "metin": "While a Barbarian's Rage (or a similar battle stance) is active, you have Resistance to all damage types except Psychic.",
-     "oyuncuNotu": "In the game, only a Barbarian's Rage counts."
+     "metin": "While a Barbarian's Rage (or a similar battle stance) is active, you have Resistance to all damage types except Psychic."
     },
     "Kaya Yankısı": {
      "ad": "Rock Echo",
@@ -4918,8 +4914,7 @@
    "gucler": {
     "Ek Güdümlü Ok": {
      "ad": "Extra Guided Dart",
-     "metin": "When you cast Magic Missile at any level, the spell creates 1 more dart of force (1d4 + 1 Force damage).",
-     "oyuncuNotu": "In the game, the extra dart goes to the first target you hit."
+     "metin": "When you cast Magic Missile at any level, the spell creates 1 more dart of force (1d4 + 1 Force damage)."
     },
     "Element Güçlendirmesi": {
      "ad": "Elemental Boost",

@@ -67,7 +67,7 @@ export const KOSULLAR = ['ofke', 'yarimCanAlti', 'zirhsiz', 'avantajli', 'dostBi
    * `bagliSilah` (paket silah bağıyla bağlı bir silahın var, `silahBagi`); `kendiSekilli` (Wild Shape/Polymorph biçimindesin).
    */
   'hedefKonsantrasyon', 'gizli', 'kendiLos', 'hedefLos', 'kendiParlak', 'hedefParlak', 'hedefSuda', 'kendiSuda', 'yuksekten', 'hedefUcan', 'hedefYasayan',
-  'kendiTurunda', 'tekSilah', 'kalkanli', 'hedefMetal', 'hedefYaniyor', 'hedefBuzda', 'hedefSekilli', 'binekte', 'kosu20', 'dashTurunda', 'ziplamaTurunda', 'kendiYerde', 'kritikDegil', 'bagliSilah', /** 218: bu eşyanın silahı sana bağlı. */ 'bagliBuSilah', 'kendiSekilli',
+  'kendiTurunda', 'tekSilah', 'kalkanli', 'hedefMetal', 'hedefYaniyor', 'hedefBuzda', 'hedefSekilli', 'binekte', 'kosu20', 'dashTurunda', 'ziplamaTurunda', 'kendiYerde', 'kritikDegil', 'bagliSilah', /** 218: bu eşyanın silahı sana bağlı. */ 'bagliBuSilah', /** 218: Kozmik Alev Çatlağı açık değil. */ 'catlakYok', 'kendiSekilli',
   /** YAKINDA-SIFIR Tur 4 (136): geçici canın var; canın en yüksek canının çeyreğinin altında (0'dan büyük); olaydaki yaratık sen değilsin; hedefe sen meydan okudun (`meydanOkuma`). Önekli `kendiZemin:<harfler>` (altıgeninin zemin harfi). */
   'gecicCanli', 'canCeyrekAlti', 'hedefBaskasi', 'hedefMeydan',
   /** YAKINDA-SIFIR Tur 5 (136): çılgın değilsin (`zarEtkisi.cilginlik` etkisi sende yok). Önekli `hedefDirenc:<tür>/<tür>` (hedefin bu türlerden birine direnci var). */
@@ -230,6 +230,7 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   s211: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 211+ savaşta (`"kapali": true` ilkeli 211+ savaştan çıkarır); 210 ve altında atılır (`paket/paket155.ts`).' },
   /** KATALOG-GUC */
   s218: { tip: 'nesne', not: 'Sürüm katmanı: `s156` ile aynı biçimde, 218+ savaşta (`"kapali": true` ilkeli 218+ savaştan çıkarır); 217 ve altında atılır (`paket/paket155.ts`).' },
+  catlakKapatir: B('218: ateş ve ışıltı hasarını birlikte taşıyan bir vuruş ya da büyü bu gücü o turun sonuna dek kapatır (Kozmik Alev Çatlağı; tepki, ölümden dönüş, konsantrasyon eki, görünmezlik).'),
   dugme: { tip: 'kimlik', not: '198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme).' },
   buyuSaldirisi: B('198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır.'),
   surumMin: N('156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli).'),
@@ -315,6 +316,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   tepki: {
     not: 'Tepkiyle çalışan koruma ya da karşılık.', tetikler: ['tepki'],
     alanlar: {
+      /** KATALOG-GUC (218) */ varisSec: B('218 `sonraIsinlanFt`: varış altıgenini sahibi seçer (öneri düşmanlardan en uzak yer).'),
       olay: E(['banaIsabet', 'dostaIsabet', 'hasarAldim', 'zarTesti', /** P7 */ 'dostaVuruldu',
         /** P9 */ 'firsatSaldirisi', 'dusmanBuyuAtiyor', 'isaretliVurdu', 'komsuHedefVuruldu', 'kurtulmaAttirildi',
         /** P10 */ 'hedefAlindi', 'dusmanYaklasti', 'buyuBasardi', /** BOSS-ESYA-KANCA (113) */ 'hasarAlinca'],
@@ -380,7 +382,8 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   hasar: {
     not: 'Doğrudan hasar (kurtulmalı ya da kurtulmasız).', tetikler: ['eylem', 'bonus', 'serbest', 'turBasi', 'oldurunce', /** 136 */ 'isabet', ...OLAY_TETIKLERI, /** 212 */ 'temas'],
     hedefler: ['dusman', 'dusmanlar', 'bitisikDusmanlar', 'alan', /** 136 */ 'vurulan', 'olaydaki', 'vurulanCevresi', 'kendi'],
-    alanlar: { zar: F('Hasar.', { zorunlu: true }), hasarTuru: { tip: 'hasarTuru', zorunlu: true, not: 'Hasar türü.' }, save: SAVE, menzilFt: MENZIL, yaricapFt: YARICAP,
+    alanlar: {
+      /** KATALOG-GUC (218) */ hedefSec: B('218: hedefi sahibi seçer (`menzilFt` içinde gördüğü düşmanlar; öneri olaydaki).'), zar: F('Hasar.', { zorunlu: true }), hasarTuru: { tip: 'hasarTuru', zorunlu: true, not: 'Hasar türü.' }, save: SAVE, menzilFt: MENZIL, yaricapFt: YARICAP,
       enCok: N('En çok hedef (dusmanlar/alan).'),
       /** YAKINDA-SIFIR (136): kurtulmayı geçemeyene (kurtulmasızda her hedefe) ekler. */
       basarisizDurum: { tip: 'durum', not: '136: kurtulmayı geçemeyene durum.' }, basarisizSure: { ...SURE, varsayilan: 1, not: '136: başarısızlık eklerinin süresi.' },

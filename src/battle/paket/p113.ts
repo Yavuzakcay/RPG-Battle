@@ -43,7 +43,8 @@ import { suregidenBuyu } from '../buyuKapsam';
 import { metinDuzelt7On } from '../metinDuzelt7Surum';
 import type { Ability } from '../../rules/abilities';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, DamageEffect, SpellZone } from '../types';
-import { escapeHex } from './kacis';
+import { escapeHex, kacisSec } from './kacis';
+import { catlakta } from '../etki218';
 import { alive, canPay, costOf, dcOf, flatNum, formul, resKey, sonrakiTurSonu, usedKey, val, type Ilkel, type PaketOzellik } from './core';
 import { ftToHex, hexToFt, adjacentFt } from '../../rules/hexScale';
 import { yakindaOn } from '../yakindaSurum';
@@ -162,7 +163,7 @@ export function alanKurtulmaRun(state: BattleState, a: Combatant, p: Record<stri
     const first = rolls[0];
     const raw0 = first ? saveDamage(t0, ab, r.success, first.roll.total, half) : 0;
     const adj0 = first && raw0 > 0 ? adjustDamage(raw0, first.hasarTuru, p.direncYokSay === true ? direncsiz209(profileOf(t0), first.hasarTuru) : profileOf(t0)) : { amount: 0, note: null };
-    const fx = damageEffects(tepkisiBitti(state, t0, r.extra), adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''));
+    const fx = damageEffects(tepkisiBitti(state, t0, r.extra), adj0.amount, first?.hasarTuru ?? '', false, rng, undefined, [...tekParca(raw0, adj0.amount, first?.hasarTuru ?? ''), ...rolls.slice(1).map((h) => ({ raw: 0, applied: 0, type: h.hasarTuru }))]);
     local.push({ type: 'save_resolved', actorId: a.id, targetId: t0.id, label: name, ability: ab, dc, mode, reasons: [],
       d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total, success: r.success, damageRolls: first?.roll.rolls ?? [], rawDamage: first?.roll.total ?? 0,
       appliedDamage: adj0.amount, damageType: first?.hasarTuru ?? '', damageNote: adj0.note, targetHpAfter: fx.hpAfter, effects: fx.effects, conditionsAdded: [],
@@ -381,7 +382,7 @@ registerAllyHit((state, hit, rng) => {
   const g = hit.target;
   if (!canReact(g)) return null;
   for (const r of refs(g, (p) => p.tur === 'tepki' && p.olay === 'banaIsabet' && p.etki === 'iskalat' && !!p.save)) {
-    if (!canPay(g, r.p)) continue;
+    if (!canPay(g, r.p) || (r.p.catlakKapatir === true && catlakta(g))) continue;
     const opt = { id: usedKey(r.feat.key, r.i), name: nameOf(r) };
     const ans = askReaction(rng, { reactorId: g.id, trigger: 'ally', sourceId: hit.attacker.id, info: { label: hit.label, total: hit.total, ac: hit.ac, damage: hit.damage },
       options: [opt], suggested: { option: opt.id } });
@@ -404,7 +405,7 @@ registerSpellTargetHook((state, caster, targetIds, spellName, rng) => {
   const g = state.combatants[targetIds[0] as string];
   if (!g || g.side === caster.side || !canReact(g)) return null;
   for (const r of refs(g, (p) => p.tur === 'tepki' && p.olay === 'dusmanBuyuAtiyor' && p.etki === 'buyuIptal' && p.tekHedef === true)) {
-    if (!canPay(g, r.p)) continue;
+    if (!canPay(g, r.p) || (r.p.catlakKapatir === true && catlakta(g))) continue;
     const opt = { id: usedKey(r.feat.key, r.i), name: nameOf(r) };
     const ans = askReaction(rng, { reactorId: g.id, trigger: 'cast', sourceId: caster.id, info: { spell: spellName }, options: [opt], suggested: { option: opt.id } });
     if (ans?.option !== opt.id) continue;
@@ -491,7 +492,8 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       if (tele) {
         const from = me.pos;
         const feet = flatNum(val(tele.p, 'sonraIsinlanFt'), me);
-        const at = feet > 0 ? escapeHex(cur, me, feet) : null;
+        // KATALOG-GUC (218 verisi) `varisSec`: varış altıgenini sahibi seçer.
+        const at = feet > 0 ? (tele.p.varisSec === true ? kacisSec(cur, me, feet, nameOf(tele), rng) : escapeHex(cur, me, feet)) : null;
         if (at) push(withArrival(cur, [], [teleportEvent(me, at, nameOf(tele))], rng));
         const s = tele.p.suret as { save: Record<string, unknown>; zar: string; hasarTuru: string; durum?: string; sure?: number } | undefined;
         if (s && from) push([{ type: 'effect_added', targetId: me.id, effect: { id: `p113suret:${me.id}:${cur.round}:${out.length}`, name: nameOf(tele), sourceId: me.id, icon: '◐',

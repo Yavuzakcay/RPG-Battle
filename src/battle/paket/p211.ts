@@ -7,7 +7,7 @@
  */
 import { spells } from '../../data';
 import type { Rng } from '../../rules/dice';
-import { distance, offsetToAxial, type Offset } from '../../rules/hex';
+import { distance, type Offset } from '../../rules/hex';
 import { askChoice } from '../../rules/choice';
 import { cagriYerleri165 } from '../cagriYeri165';
 import { moverBand } from '../cells';
@@ -22,6 +22,7 @@ import { applyEvents } from '../reduce';
 import { teleportEvent, teleportProblem } from '../teleport';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from '../types';
 import { within } from './core';
+import { YONLER, yan } from './kacis';
 
 // ------------------------------------------------------------------ büyü kaldırma (Büyükıran Ok)
 
@@ -88,16 +89,6 @@ export function buyuKaldirDugmesi(state: BattleState, a: Combatant, p: Record<st
 }
 
 // ------------------------------------------------------------------ hedefin yanına ışınlanma (Yer Değiştirme Oku)
-
-/** Altı yön, kuzeyden saat yönünde. */
-const YONLER = ['Kuzey', 'Kuzeydoğu', 'Güneydoğu', 'Güney', 'Güneybatı', 'Kuzeybatı'] as const;
-/** Altıgen merkezinin düzlemdeki yeri (kenar uzunluğu 1). */
-const nokta = (h: Offset): { x: number; y: number } => { const a = offsetToAxial(h); return { x: 1.5 * a.q, y: Math.sqrt(3) * (a.r + a.q / 2) }; };
-/** `b`, `a`nın hangi yanında (0 kuzey, saat yönünde). */
-function yan(a: Offset, b: Offset): number {
-  const p = nokta(a), q = nokta(b);
-  return ((Math.round(Math.atan2(q.x - p.x, p.y - q.y) / (Math.PI / 3)) % 6) + 6) % 6;
-}
 
 /** Vurulanın bitişiğinde, altı yandan her birinde okun sahibine en yakın boş yer. */
 export function hedefYaniYerler(state: BattleState, a: Combatant, t: Combatant): Array<{ yan: number; at: Offset }> {

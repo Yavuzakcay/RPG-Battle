@@ -86,6 +86,7 @@ function effectText(e: DamageEffect): string {
     case 'concentration': return L.concentration(e.spell, e.natural, e.total, e.dc, e.success) + (e.extra ? ` (${bonusText(e.extra)})` : '');
     case 'temp_absorbed': return L.tempAbsorbed(e.amount, e.left);
     case 'reduced': return e.effectId === 'elmas-kabuk' ? L.shellCut(e.label, e.amount) : L.reducedBy(e.label, e.roll, e.amount);
+    case 'kozmik_catlak': return L.cosmicCrack;
     case 'gem_kalkan': return L.gemShield(e.amount, e.left);
     case 'effect_save': return L.damageResave(e.name, e.natural, e.total, e.dc, e.success);
   }

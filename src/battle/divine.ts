@@ -9,6 +9,7 @@
  *   Protection from Evil and Good (belli türlerin saldırıları dezavantajlı).
  * - Süren güçlendirmeler (`buffs`): Divine Favor (+1d4 radiant), Magic Weapon (+1), Sacred Weapon.
  */
+import { catlakta } from './etki218';
 import { silahTabani } from '../rules/silahKimlik';
 import { vurusaEkle } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
@@ -354,7 +355,7 @@ export function wardSources(state: BattleState, attacker: Combatant, target: Com
   // Görev MORA-CUBBE-VE-DENGE 3b (118+): uzaktan gelen saldırıya dezavantaj (Kör Nokta Cübbesi "Algıdan Silinme").
   if (moraDengeOn(state)) {
     for (const e of target.effects ?? []) {
-      if (!e.attackedDisFromFt) continue;
+      if (!e.attackedDisFromFt || (e.e218?.catlakKapatir && catlakta(target))) continue;
       const ft = attacker.conditions.includes('Frightened') && e.attackedDisFromFtFrightened ? e.attackedDisFromFtFrightened : e.attackedDisFromFt;
       if (attacker.pos && target.pos && hexToFt(bodyGap(state, attacker, target), state) >= ft) out.push({ effect: 'disadvantage', reason: e.name });
     }

@@ -20,6 +20,8 @@ export interface Etki218 {
   /** Yalnız bu hasar yüzey tepkimesinden geliyorsa bağışık: türün, taşıyan sudayken (Yalıtımlı Taban). */
   tepkimeBagisik?: string;
   /** Bu etki ateş ve ışıltıyı birlikte içeren bir etkiyle o turun sonuna dek kapanır (Kozmik Alev Çatlağı). */
+  catlakKapatir?: true;
+  /** Çatlak işareti: işaretli güçler kapalı; tur bitince kalkar. */
   catlak?: true;
   /** Hedef, etkiyi koyanın bu okuldan ilk büyüsüne karşı kurtarmalarını dezavantajlı atar (Çürütme). */
   okulDez?: string;
@@ -49,6 +51,31 @@ export function savasDurusu218(c: Pick<Combatant, 'id' | 'effects' | 'paket'>): 
   if (!c.effects?.length) return false;
   return !!c.paket?.ozellikler.some((f) => !f.key.startsWith('esya:') && f.ilkeller.some((p) => p.tur === 'bicim' && typeof p.sure === 'number' && p.sure >= 10
     && (['acBonusu', 'direncler', 'ekHasar', 'saldiriAvantaji', 'gecicCan'] as const).some((k) => p[k] !== undefined) && c.effects!.some((e) => e.id === `pk-bicim:${p.id as string}:${c.id}`)));
+}
+
+// ------------------------------------------------------------------ Kozmik Alev Çatlağı
+
+const CATLAK_ID = 'k218:catlak';
+/** Çatlak açık: işaretli güçler bu turun sonuna dek kapalı. */
+export const catlakta = (c: Pick<Combatant, 'effects'> | undefined): boolean => !!c?.effects?.some((e) => e.e218?.catlak);
+/** Tek vuruş (ya da büyü) ateş ve ışıltı hasarını birlikte taşıyor mu. */
+export function kozmikVurus(vurus: ReadonlyArray<{ raw: number; type?: string | undefined }> | undefined): boolean {
+  if (!vurus || !vurus.some((p) => p.raw > 0)) return false;
+  const tur = (t: string) => vurus.some((p) => (p.type ?? '').trim().toLowerCase() === t);
+  return tur('fire') && tur('radiant');
+}
+/** Çatlağın kapatacağı bir gücü var mı (218+ eşya verisi `catlakKapatir`). */
+export const catlakAcilir = (c: Pick<Combatant, 'effects' | 'paket'>): boolean => !!c.effects?.some((e) => e.e218?.catlakKapatir)
+  || !!c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.catlakKapatir === true));
+/** Çatlağın savaşçıya yazdığı: işaret ve kapanan görünmezlik (`suppressed`: etki sürüyorsa tur sonunda geri gelir). */
+export function catlakYamasi(c: Combatant): Partial<Combatant> | null {
+  if (catlakta(c)) return null;
+  const perde = c.effects?.find((e) => e.e218?.catlakKapatir && e.grants?.includes('Invisible'));
+  const gizli = !!perde && c.conditions.includes('Invisible') && !c.effects?.some((e) => e !== perde && !e.e218?.catlakKapatir && e.grants?.includes('Invisible'));
+  return {
+    effects: [...(c.effects ?? []), { id: CATLAK_ID, name: 'Kozmik Alev Çatlağı', sourceId: c.id, icon: '☄', e218: { catlak: true }, ...(gizli ? { suppressed: [{ condition: 'Invisible', by: perde!.id }] } : {}) }],
+    ...(gizli ? { conditions: c.conditions.filter((x) => x !== 'Invisible') } : {}),
+  };
 }
 
 /** Menzilli büyü saldırısına eklenen (süren etkilerin toplamı). */

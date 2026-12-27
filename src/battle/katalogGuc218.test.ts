@@ -11,12 +11,16 @@ import { surfaceEvent, surfacesAt } from './surfaces';
 import { applyEvents } from './reduce';
 import { burstEvents } from './surfaces';
 import { zoneAttackSources } from './zones';
+import { wardSources } from './divine';
 import { itmeyeDirencli } from './itmeKoruma';
 import { olumDez218, savasDurusu218 } from './etki218';
 import type { DiceHook, Rng } from '../rules/dice';
+import registry from '../../data/kagit-dusmanlar.json';
+import type { CharacterSheet } from '../rules/stats';
 import type { ReactionRequest } from '../rules/reactionChoice';
 import type { BattleEvent, Command } from './types';
 
+const MORA = (registry as unknown as { kagitlar: Record<string, { sheet: CharacterSheet }> }).kagitlar.mora!.sheet;
 type Kancali = Rng & { dice: DiceHook };
 const V = KATALOG_GUC_VERSION, ONCE = V - 1;
 afterEach(() => setDefaultRuleVersion(CURRENT_RULES));
@@ -349,6 +353,85 @@ describe('silahlar ve asalar', () => {
     expect(olay(t, 'save_resolved').map((e) => [e.targetId, e.success, e.appliedDamage]).sort((x, y) => String(x[0]).localeCompare(String(y[0])))).toEqual([['B', true, 6], ['C', false, 12], ['D', false, 12]]);
     // Attack eyleminin bir saldırısı yerine: Fighter öbür saldırısını yapabilir.
     expect(vur(q, 'javelin', {}, 'B', true).hata).toBeUndefined();
+  });
+});
+
+describe('Kozmik Alev Çatlağı, cübbe, sarkaç, koşum, kolye', () => {
+  const CUBBE = 'robe-of-the-blindspot', SARKAC = 'abandoned-phylactery-pendulum';
+  const W: Kahraman = { cls: 'wizard', level: 11, scores: { wis: 16, dex: 14 } };
+  const alev = (extra: Array<{ dice: string; type: string }> = [{ dice: '1d4', type: 'radiant' }], attackBonus = 30) => ({ extra, option: { label: 'Kılıç', attackBonus, damage: '1d8', damageType: 'fire', ranged: false, spell: false, tag: 'mace', weaponId: 'mace', ability: 'str' } });
+  /** B, A'ya ateş vurur; ek hasarı verilen türden (Anka alevi: ışıltı). */
+  const alevle = (r: Sahne, tur: string | null, z: Zarlar = {}, attackBonus = 30) => { r.yama('B', { itemHits: tur ? [{ label: 'Anka', dice: '1d4', type: tur }] as never : [], traitTurns: {} }); r.taze('B');
+    return yap(r, { type: 'attack', actorId: 'B', targetId: 'A', option: alev(undefined, attackBonus).option }, z); };
+  const bSirasi = (r: Sahne, uzak = false) => { r.turaGel('B'); if (uzak) r.yama('B', { pos: o(14, 3) }); return r; };
+  const catlak = (r: Sahne) => !!r.c('A').effects?.some((e) => e.e218?.catlak);
+
+  it('yalnız ateş ve ışıltıyı birlikte taşıyan vuruş açar, o turun sonunda kapanır', () => {
+    const at = (v: number, tur: string | null) => { const r = bSirasi(S(CUBBE, v, W)); alevle(r, tur, { tepki: () => null }); const once = catlak(r); r.son(); return [once, catlak(r)]; };
+    expect([at(V, 'radiant'), at(V, 'cold'), at(V, null), at(ONCE, 'radiant')]).toEqual([[true, false], [false, false], [false, false], [false, false]]);
+    // Eşyası olmayanda işaret yok.
+    const r = bSirasi(S([], V, W)); alevle(r, 'radiant'); expect(catlak(r)).toBe(false);
+  });
+
+  it('Yüzyıllık Nöbet: +3 konsantrasyon, çatlağı açan vuruşta ve turun kalanında yok', () => {
+    const zarlari = (v: number, tur: string | null) => { const r = bSirasi(S(CUBBE, v, W)); r.yama('A', { concentration: { spell: 'Fly', slotLevel: 3 } as never });
+      const s = alevle(r, tur, { tepki: () => null, kurtulma: 12 }); const e = olay(s, 'attack_resolved')[0]!.effects.find((x) => x.kind === 'concentration') as { total: number; natural: number }; return e.total - e.natural - r.c('A').saves.con; };
+    expect([zarlari(V, 'cold'), zarlari(V, 'radiant'), zarlari(ONCE, 'radiant')]).toEqual([3, 0, 3]);
+  });
+
+  it('Algıdan Silinme: 30 ft öteden dezavantaj, çatlak açıkken yok', () => {
+    const uzaktan = (r: Sahne) => { r.yama('D', { pos: o(14, 3) }); return wardSources(r.state, r.c('D'), r.c('A')).filter((x) => x.effect === 'disadvantage').length; };
+    const at = (v: number) => { const r = bSirasi(S(CUBBE, v, W)); const once = uzaktan(r); alevle(r, 'radiant', { tepki: () => null }); const acik = uzaktan(r); r.son(); return [once, acik, uzaktan(r)]; };
+    expect(iki(at)).toEqual([[1, 1, 1], [1, 0, 1]]);
+  });
+
+  it('Zihin Perdesi: çatlakta görünür, tur bitince yine Invisible; çatlak açıkken açılamaz', () => {
+    const at = (v: number) => { const r = S(CUBBE, v, W); bas(r, CUBBE, { hedef: null, tetik: ':bonus' }); const g = () => r.c('A').conditions.includes('Invisible'); const ilk = g(); bSirasi(r); alevle(r, 'radiant', { tepki: () => null }); const acik = g(); r.son(); return [ilk, acik, g()]; };
+    expect(iki(at)).toEqual([[true, true, true], [true, false, true]]);
+    const r = S(CUBBE, V, W); r.yama('A', { effects: [...(r.c('A').effects ?? []), { id: 'k218:catlak', name: 'x', sourceId: 'A', e218: { catlak: true } }] });
+    expect(guc(r, CUBBE, { hedef: null, tetik: ':bonus' }).hata).toMatch(/koşul/);
+  });
+
+  it('Gölge Kayması: varış altıgenini oyuncu seçer; kancasız zarda öneri', () => {
+    const at = (v: number, sec: boolean) => { const r = bSirasi(S(CUBBE, v, W)); const sorulan: ReactionRequest[] = [];
+      alevle(r, null, { sorulan, ...(sec ? { tepki: (q: ReactionRequest) => (q.trigger !== 'choice' ? q.suggested : /yön/.test(q.info?.label ?? '') ? { option: 'choice', choice: '0' } : { option: 'choice', choice: q.options[0]!.choices!.find((x) => x.id === '3,1')!.id }) as never } : {}) });
+      return [r.c('A').pos, sorulan.filter((q) => q.trigger === 'choice').length] as const; };
+    const [once] = at(ONCE, false), [oneri, soru] = at(V, false), [secilen] = at(V, true);
+    expect([oneri, soru, secilen]).toEqual([once, 2, o(3, 1)]);
+    expect(at(ONCE, false)[1]).toBe(0);
+  });
+
+  it('Silik Varlık: Stealth ve Intimidation avantajı', () => {
+    const at = (v: number) => { const r = S(CUBBE, v, W); return ['stealth', 'intimidation', 'persuasion'].map((k) => !!r.c('A').effects?.some((e) => e.checkAdvSkill?.some((x) => x.skill === k))); };
+    expect(iki(at)).toEqual([[false, false, false], [true, true, false]]);
+  });
+
+  it('Filakteri Sarkacı: çatlakta Kör Nokta Perdesi ve 0 HP kurtuluşu kilitli', () => {
+    const olur = (v: number, tur: string) => { const r = bSirasi(S(SARKAC, v, W)); r.yama('A', { hp: 1 }); alevle(r, tur, { tepki: () => null }); return r.c('A').hp > 0; };
+    expect([olur(ONCE, 'radiant'), olur(V, 'cold'), olur(V, 'radiant')]).toEqual([true, true, false]);
+    const perde = (v: number) => { const r = bSirasi(S(SARKAC, v, { ...W, A: undefined } as Kahraman)); r.yama('A', { hp: 200, maxHp: 200 }); alevle(r, 'radiant', { tepki: () => null }); r.yama('A', { economy: { ...r.c('A').economy, reaction: false } });
+      const sorulan: ReactionRequest[] = []; alevle(r, null, { sorulan }); return sorulan.some((q) => q.options.some((x) => /Kör Nokta/.test(x.name))); };
+    expect(iki(perde)).toEqual([true, false]);
+  });
+
+  it('Mora: çatlak karakterdeki gibi (cübbesi ve sarkacı aynı veriyle)', () => {
+    const r = bSirasi(S([], V, { cls: 'wizard', sheet: MORA })); alevle(r, 'cold', { tepki: () => null }); const once = catlak(r); alevle(r, 'radiant', { tepki: () => null });
+    expect([once, catlak(r), wardSources(r.state, { ...r.c('D'), pos: o(14, 3) }, r.c('A')).length]).toEqual([false, true, 0]);
+    r.son(); expect([catlak(r), wardSources(r.state, { ...r.c('D'), pos: o(14, 3) }, r.c('A')).length]).toEqual([false, 1]);
+  });
+
+  it("Champion's Crag Harness: Rage ya da sınıfın kendi savaş duruşunda direnç", () => {
+    const at = (rage: boolean | 'durus') => { const r = S('champions-crag-harness', V, { cls: 'barbarian' }); if (rage === true) r.yama('A', { rage: { damage: 2 } as never });
+      if (rage === 'durus') { const a = r.c('A'); r.yama('A', { paket: { ...a.paket!, ozellikler: [...a.paket!.ozellikler, { key: 'ezgi/durus', ad: 'Ezgi', ilkeller: [{ tur: 'bicim', id: 'ezgi', sure: 10, acBonusu: 2 }] }] }, effects: [...(a.effects ?? []), { id: 'pk-bicim:ezgi:A', name: 'Ezgi', sourceId: 'A', ac: 2 }] }); }
+      yap(r, { type: 'dodge' }); return r.c('A').effects?.some((e) => e.resist?.includes('force')) ?? false; };
+    expect([at(false), at(true), at('durus')]).toEqual([false, true, true]);
+  });
+
+  it('Spellspark Pendant: ek okun hedefini büyücü seçer', () => {
+    const at = (v: number, sec: string | null) => { const r = S('spellspark-pendant', v, { cls: 'wizard', sheet: { spellNames: ['Magic Missile'] } });
+      const s = buyu(r, 'Magic Missile', { targetId: 'B', slotLevel: 1 }, sec ? { tepki: (q) => (q.trigger === 'choice' ? { option: 'choice', choice: sec } : null) as never } : {});
+      return s.events.flatMap((e) => (e.type === 'save_resolved' || e.type === 'map_effect' ? [e.targetId] : [])); };
+    expect([at(ONCE, null), at(V, null), at(V, 'D')]).toEqual([['B'], ['B'], ['D']]);
   });
 });
 

@@ -18975,7 +18975,7 @@
       "ad": "Korku Yükleri (6 yük, UD 1d4+2; 30 ft içinde korkmuş düşman ölünce veya kritik başarısız save atınca +1 yük)",
       "metin": "(1) Yüzyıllık Ninni (2 yük, Eylem): 30 ft konide DC 19 WIS — başarısız normal hedef 3d8 psişik hasarı + 1 dk Frightened; zaten Frightened hedef 4d8 psişik hasarı + Kâbus Uykusu (Unconscious, tur başı 2d6 psişik hasarı uyandırmaz, yalnızca fiziksel darbe veya müttefik eylemi uyandırır); koni 2 tur Kâbus Sisi olur (WIS zarlarına −1d4). (2) Kör Nokta Perdesi (1 yük, Tepki): Sana gelen saldırı/tek hedefli büyüde saldıran DC 19 INT geçemezse hedefi haritada yok sayar, saldırı boşa düşer ve fırsat saldırısız 15 ft kayarsın. (3) Boş Filakterinin Yankısı (3 yük, 1/UD): 0 HP'ye düştüğünde 1 HP + 30 geçici canla ayakta kalırsın ve 20 ft çevredeki düşmanlar DC 19 WIS (başarısız: 4d8 psişik hasarı + 15 ft itme + Frightened) yer.",
       "durum": "calisir",
-      "not": "BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. ⚠ Kozmik Alev kilidi yok. METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı)."
+      "not": "BOSS-ESYA-KANCA (kural sürümü 113, paket.s113): 6 yük, +1 yük (30 ft içinde Frightened düşman düşünce ya da kurtulmada doğal 1); Yüzyıllık Ninni (koni, dal, Kâbus Uykusu, Kâbus Sisi), Kör Nokta Perdesi (isabet eden saldırı ya da tek hedefli büyü; DC 19 INT, 15 ft kayma), Boş Filakterinin Yankısı (1 HP + 30 geçici can + 20 ft patlama, uzun dinlenmede bir) çalışır. KATALOG-GUC (kural sürümü 218): Kozmik Alev Çatlağı Kör Nokta Perdesi'ni ve 0 HP kurtuluşunu o turun sonuna dek kapatır (`catlakKapatir`). METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı)."
      }
     ],
     "riskler": "Uykusuzluk Yankısı: Uyumlu karakter (elfler dahil) uzun dinlenmede harcanan Can Zarlarının yalnızca yarısını geri kazanır. Kozmik Alev Çatlağı: Ateş ve ışıltı hasarını birlikte içeren kozmik bir etki (Anka alevi) altında Kör Nokta Perdesi ve 0 HP kurtuluşu kilitlenir.",
@@ -19026,6 +19026,9 @@
        "kaynak": {
         "id": "korku",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true
        }
       },
       {
@@ -19042,6 +19045,9 @@
        "kaynak": {
         "id": "korku",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true
        }
       },
       {
@@ -19079,6 +19085,12 @@
           "durum": "Frightened",
           "sure": 10
          }
+        ]
+       },
+       "s218": {
+        "catlakKapatir": true,
+        "kosul": [
+         "catlakYok"
         ]
        }
       }
@@ -19307,22 +19319,19 @@
       "ad": "Yüzyıllık Nöbet",
       "metin": "Tüm Konsantrasyon kurtarma zarlarına +3 sabit bonus.",
       "durum": "calisir",
-      "not": "YZ-DUZELT (kural sürümü 114, paket.s114): konsantrasyon kurtulmasına +3 (koruma.konsantrasyonBonusu). ⚠ Kozmik Alev kilidi yok.",
-      "oyuncuNotu": "Oyunda Kozmik Alev Çatlağı yok; bonus hep işler."
+      "not": "KATALOG-GUC (kural sürümü 218): +3 konsantrasyon; Kozmik Alev Çatlağı açıkken yok (`catlakKapatir`)."
      },
      {
       "ad": "Algıdan Silinme",
       "metin": "Senden 30 ft veya daha uzaktaki düşmanların tüm saldırı zarları Dezavantajlıdır (hedef Frightened ise bu mesafe 15 ft'e daralır).",
       "durum": "calisir",
-      "not": "MORA-CUBBE-VE-DENGE (kural sürümü 118): pasif `attackedDisFromFt` 30 / `attackedDisFromFtFrightened` 15 (saldıran Frightened ise); uzaklık yatay gövde aralığı × 5 ft. ⚠ Kozmik Alev kilidi yok.",
-      "oyuncuNotu": "Oyunda Kozmik Alev Çatlağı yok; bu güç kapanmaz."
+      "not": "KATALOG-GUC (kural sürümü 218): 30 ft / 15 ft dezavantaj; Kozmik Alev Çatlağı açıkken yok (`catlakKapatir`)."
      },
      {
       "ad": "Gölge Kayması (2/UD, Tepki)",
       "metin": "Hasar aldığında hasarı yarılar, bulunduğun altıgende siyah dumanlı bir kâbus sureti bırakır ve görüş hattındaki 20 ft içindeki boş bir altıgene fırsat saldırısız ışınlanırsın; suret bir sonraki turunun başında patlar ve 5 ft bitişikteki düşmanlara DC 19 WIS ile 2d8 psişik hasarı ve 1 tur Frightened verir.",
       "durum": "calisir",
-      "not": "BOSS-ESYA-KANCA (113): her hasarda tepki (yarılar), görüş hattında 20 ft içinde düşmanlardan en uzak boş altıgene ışınlanma, sonraki tur başında patlayan suret (bitişik düşmanlar DC 19 WIS, 2d8 psişik + 1 tur Frightened). ⚠ varış altıgeni otomatik seçilir. METIN-DUZELT PR D: yük karakterde kalır, uzun dinlenmede dolar (itemCharges.ts 113 katmanı).",
-      "oyuncuNotu": "Oyunda varış altıgeni kendiliğinden seçilir (düşmanlardan en uzak boş yer)."
+      "not": "KATALOG-GUC (kural sürümü 218): varış altıgenini sahibi seçer (`tepki.varisSec`)."
      },
      {
       "ad": "Zihin Perdesi (1/UD, Bonus Eylem)",
@@ -19374,6 +19383,9 @@
        "kaynak": {
         "id": "golge",
         "maliyet": 1
+       },
+       "s218": {
+        "varisSec": true
        }
       },
       {
@@ -19386,6 +19398,12 @@
        "kaynak": {
         "id": "perde",
         "maliyet": 1
+       },
+       "s218": {
+        "catlakKapatir": true,
+        "kosul": [
+         "catlakYok"
+        ]
        }
       }
      ]
@@ -19395,7 +19413,10 @@
       {
        "tur": "koruma",
        "ad": "Yüzyıllık Nöbet",
-       "konsantrasyonBonusu": 3
+       "konsantrasyonBonusu": 3,
+       "s218": {
+        "catlakKapatir": true
+       }
       }
      ]
     },
@@ -19413,8 +19434,27 @@
          ]
         }
        ]
+      },
+      {
+       "id": "silik",
+       "ad": "Silik Varlık",
+       "ilkeller": [
+        {
+         "tur": "beceriBonusu",
+         "beceriler": "stealth,intimidation",
+         "avantaj": true,
+         "surumMin": 218
+        }
+       ]
       }
      ]
+    }
+   },
+   "s218": {
+    "passive": {
+     "e218": {
+      "catlakKapatir": true
+     }
     }
    }
   },
@@ -19653,8 +19693,7 @@
       "ad": "Dağın Derisi",
       "metin": "Barbar Öfkesi (veya benzeri savaş duruşu) açıkken psişik hasarı dışındaki tüm hasar türlerine Direnç kazanırsın.",
       "durum": "calisir",
-      "not": "GECE-KATALOG-KALAN (kural sürümü 110) ile bağlandı: ⚠ yalnız Barbar Öfkesi (benzeri savaş duruşu yok).",
-      "oyuncuNotu": "Oyunda yalnız Barbar Öfkesi sayılır."
+      "not": "KATALOG-GUC (kural sürümü 218): Rage ya da sınıfın kendi savaş duruşu açıkken (`savasDurusu`)."
      },
      {
       "ad": "Kaya Yankısı",
@@ -19707,7 +19746,12 @@
         "radiant",
         "slashing",
         "thunder"
-       ]
+       ],
+       "s218": {
+        "kosul": [
+         "savasDurusu"
+        ]
+       }
       },
       {
        "tur": "koruma",
@@ -25615,8 +25659,7 @@
       "ad": "Ek Güdümlü Ok",
       "metin": "Herhangi bir seviyede Magic Missile yaptığında büyü fazladan 1 kuvvet oku (1d4 + 1 kuvvet hasarı) daha üretir.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): Magic Missile hasar verdiği turda ek ok (1d4 + 1 kuvvet) ilk vurulan hedefe.",
-      "oyuncuNotu": "Oyunda ek ok ilk vurduğun hedefe gider."
+      "not": "KATALOG-GUC (kural sürümü 218): ek okun hedefini büyücü seçer (`hedefSec`)."
      },
      {
       "ad": "Element Güçlendirmesi",
@@ -25642,7 +25685,11 @@
          "hedef": "vurulan",
          "zar": "1d4+1",
          "hasarTuru": "force",
-         "turdaBir": true
+         "turdaBir": true,
+         "s218": {
+          "hedefSec": true,
+          "menzilFt": 120
+         }
         }
        ]
       },

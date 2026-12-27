@@ -52,13 +52,8 @@ Zar, tür, bonus, erişim, menzil ve geri dönme bütün büyülü silahlarda ge
 | Spellblade Coat (`spellblade-coat`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Primordial Knight Plate (`primordial-knight-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Solitude Knight Plate (`solitude-knight-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
-| Robe of the Blindspot (`robe-of-the-blindspot`) | Yüzyıllık Nöbet | Oyunda Kozmik Alev Çatlağı yok; bonus hep işler. |
-| Robe of the Blindspot (`robe-of-the-blindspot`) | Algıdan Silinme | Oyunda Kozmik Alev Çatlağı yok; bu güç kapanmaz. |
-| Robe of the Blindspot (`robe-of-the-blindspot`) | Gölge Kayması (2/UD, Tepki) | Oyunda varış altıgeni kendiliğinden seçilir (düşmanlardan en uzak boş yer). |
-| Champion's Crag Harness (`champions-crag-harness`) | Dağın Derisi | Oyunda yalnız Barbar Öfkesi sayılır. |
 | Hex's Paladin Armor (`kaltakkirans-paladin-armor`) | Gövde Onarımı ve Uyum Bedeli | Oyunda İhanet Çatlağı yok. |
 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`) | Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük) | Oyunda alttaki altıgen yalnız ateş, soğuk, asit ve zehirde değişir; öbür türlerin yüzeyi yok. Karanlık Final'in üçüncü yükü yok. |
-| Spellspark Pendant (`spellspark-pendant`) | Ek Güdümlü Ok | Oyunda ek ok ilk vurduğun hedefe gider. |
 | Ember Sigil Stone (`ember-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |
 | Frost Sigil Stone (`frost-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |
 | Storm Sigil Stone (`storm-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |

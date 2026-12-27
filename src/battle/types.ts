@@ -61,6 +61,8 @@ export type DamageEffect =
   | { kind: 'reduced'; label: string; effectId: string; roll: number; amount: number }
   /** Görev GEM-IMZA-HAREKET (130+): Gamma kuvvet kalkanı hasarı emdi (kalan; 0'da kalkan biter). */
   | { kind: 'gem_kalkan'; effectId: string; amount: number; left: number }
+  /** Görev KATALOG-GUC (218+): ateş ve ışıltıyı birlikte taşıyan vuruş işaretli eşya güçlerini o turun sonuna dek kapattı. */
+  | { kind: 'kozmik_catlak' }
   /** Görev B3: hasar alınca etkinin kurtarma zarı (Hideous Laughter); başarıda etki biter. */
   | { kind: 'effect_save'; effectId: string; name: string; dc: number; natural: number; total: number; success: boolean };
 

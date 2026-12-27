@@ -377,11 +377,11 @@ function runPrim(state: BattleState, c: Ctx): BattleEvent[] | string {
   const key = c.feat.key;
   const id = effId(key, c.i, a.id);
   const effect = (t: Combatant, body: Partial<ActiveEffect>, eid = id): BattleEvent =>
-    ({ type: 'effect_added', targetId: t.id, effect: { ...body, id: eid, name, sourceId: a.id, ...untilOf(state, p, t.id), ...(p.konsantrasyon === true && katalogGucOn(state) ? { concentration: konsAdi(c.feat) } : {}) } as ActiveEffect });
+    ({ type: 'effect_added', targetId: t.id, effect: { ...body, id: eid, name, sourceId: a.id, ...untilOf(state, p, t.id), ...(p.konsantrasyon === true && katalogGucOn(state) ? { concentration: konsAdi(c.feat) } : {}), ...(p.catlakKapatir === true ? { e218: { ...body.e218, catlakKapatir: true } } : {}) } as ActiveEffect });
   const out: BattleEvent[] = [];
   switch (p.tur) {
     case 'gecicCan': case 'iyilestirme': case 'hasar': case 'durumUygula': case 'isaret': case 'zarEtkisi': case 'gorunmezlik': case 'moralEtkisi': case 'zorlaHareket': case 'meydanOkuma': {
-      const ts = p.sec === true ? secilenDostlar(state, c) : targetsOf(state, c);
+      const ts = p.sec === true ? secilenDostlar(state, c) : p.hedefSec === true ? secilenDusman(state, c) : targetsOf(state, c);
       if (typeof ts === 'string') return ts;
       for (const t of ts) {
         if (p.tur === 'gecicCan') { const n0 = amount(p.miktar, a, rng); /* 209 `tavan`: birikir. */ const n = typeof p.tavan === 'number' ? Math.min(p.tavan, (t.tempHp ?? 0) + n0) : n0; if (n > 0) out.push({ type: 'temp_hp', targetId: t.id, amount: n, label: name }); }
@@ -1116,6 +1116,15 @@ function secilenDostlar(state: BattleState, c: Ctx): Combatant[] | string {
   const ids = askPicks(c.rng, { actorId: a.id, label: `${nameOf(c)}: iyileşecek`, options: list.map((x) => ({ id: x.id, label: x.name })), suggested: list.slice(0, max).map((x) => x.id), max });
   return ids.length ? ids.map((id) => state.combatants[id] as Combatant) : 'Bir dost seç.';
 }
+/** KATALOG-GUC (218 verisi) `hedefSec`: gücün hedefi sahibinin seçtiği düşman (menzilde, görünen); öneri olaydaki yaratık, düştüyse en yakını. */
+function secilenDusman(state: BattleState, c: Ctx): Combatant[] | string {
+  const a = c.actor, menzil = ft(c.p, 'menzilFt', a);
+  const list = foesOf(state, a).filter((x) => within(state, a, x, menzil) && checkReach(state, a, x, { kind: 'effect', rangeFt: menzil }).ok && canSeeTarget(state, a, x)).sort((x, y) => near(state, a)(x) - near(state, a)(y) || cmpCode(x.id, y.id));
+  if (!list.length) return [];
+  const oneri = list.find((x) => x.id === c.hit?.id) ?? list[0] as Combatant;
+  const id = list.length === 1 ? oneri.id : askChoice(c.rng, { actorId: a.id, label: nameOf(c), options: list.map((x) => ({ id: x.id, label: x.name })), suggested: oneri.id });
+  return [list.find((x) => x.id === id) ?? oneri];
+}
 /** KATALOG-GUC (218 verisi) `secimli`: aynı özelliğin aynı tetikteki seçenekli ilkellerinden sahibinin seçtiği; öneri yarı canın altında iyileşme. */
 function secimliSira(state: BattleState, a: Combatant, feat: PaketOzellik, tetik: string, rng: Rng, uygun: (p: Ilkel) => boolean): number | null {
   const list = feat.ilkeller.flatMap((p, i) => (p.secimli === true && tetikOf(p) === tetik && uygun(p) ? [{ p, i }] : []));
@@ -1563,7 +1572,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
       if (tetikOf(p) === 'pasif' && p.kosul) {
         const want = me.hp > 0 && kosulOk(cur, me, p);
         if (want && !has) {
-          const body = boundPassive(cur, feat, passiveBody(p, me, cur));
+          const body = boundPassive(cur, feat, passiveBody(p, me, cur), p);
           if (body && Object.keys(body).length) push([{ type: 'effect_added', targetId: me.id, effect: { ...body, id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me.id } as ActiveEffect }]);
         } else if (!want && has) push([{ type: 'effect_ended', targetId: me.id, effectId: eid, name: (p.ad as string | undefined) ?? feat.ad, reason: 'expired' }]);
       }
@@ -1588,7 +1597,7 @@ registerCommandEnd((before, next, events0, cmd, rng) => {
         const ready = me2.hp > 0 && kosulOk(cur, me2, p) && canPay(me2, p) && ekKaynakOk(me2, p)
           // Görev KUCUK-MOTOR 1 (198 verisi): `savastaBir`: kaynaklı olan da savaşta bir kez.
           && ((!!p.kaynak && p.savastaBir !== true) || me2.traitTurns?.[usedFlag] !== 'kullanildi');
-        if (ready && !me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_added', targetId: me2.id, effect: { id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me2.id, deathWard: true, icon: '✚' } }]);
+        if (ready && !me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_added', targetId: me2.id, effect: { id: eid, name: (p.ad as string | undefined) ?? feat.ad, sourceId: me2.id, deathWard: true, icon: '✚', ...(p.catlakKapatir === true ? { e218: { catlakKapatir: true } } : {}) } }]);
         else if (!ready && me2.effects?.some((e) => e.id === eid)) push([{ type: 'effect_ended', targetId: me2.id, effectId: eid, name: (p.ad as string | undefined) ?? feat.ad, reason: 'expired' }]);
       }
     });

@@ -351,7 +351,9 @@ export const paketInitAdv = (c: Combatant): boolean => !!c.paket?.ozellikler.som
  * KANCA-122 D (122+): silaha bağlı eşya özelliğinin pasif saldırı avantajı yalnız o silahla (`attackAdvWeapon`; Bükrek Dişi
  * Kurtuluş Dişi). Bağsız özellik ve 121 ve altı: gövde aynen (`attackAdv` bütün saldırılara).
  */
-export function boundPassive(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, body: Partial<ActiveEffect> | null): Partial<ActiveEffect> | null {
+export function boundPassive(state: BattleState, feat: Pick<PaketOzellik, 'silah'>, body0: Partial<ActiveEffect> | null, p?: Ilkel): Partial<ActiveEffect> | null {
+  // KATALOG-GUC (218 verisi): Kozmik Alev Çatlağı'nın kapattığı pasif.
+  const body = body0 && p?.catlakKapatir === true ? { ...body0, e218: { ...body0.e218, catlakKapatir: true as const } } : body0;
   if (!body?.attackAdv || feat.silah === undefined || !kanca122On(state)) return body;
   const { attackAdv: _a, ...rest } = body;
   return { ...rest, attackAdvWeapon: feat.silah ?? '' };
@@ -528,7 +530,7 @@ export function withPaket(state: BattleState): BattleState {
       // YAKINDA-SIFIR (136+): eksi can artışı (eşya bedeli: azami HP düşer, en az 1).
       if (p.tur === 'algi' && typeof p.titresimFt === 'number' && yakindaOn(state)) tremor = Math.max(tremor, p.titresimFt);
       if (p.tur === 'canArtisi' && p9On(state)) hpPlus += yakindaOn(state) ? flatNum(p.miktar, c) : Math.max(0, flatNum(p.miktar, c));
-      const body = boundPassive(state, f, passiveBody(p, c, state));
+      const body = boundPassive(state, f, passiveBody(p, c, state), p);
       if (body && Object.keys(body).length) effects.push({ ...body, id: effId(f.key, i), name: (p.ad as string | undefined) ?? f.ad, sourceId: c.id } as ActiveEffect);
     });
     combatants[id] = {

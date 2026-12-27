@@ -1629,6 +1629,7 @@ export const TR_EXTRA = {
     bonusDice: (list: string) => `ek zar: ${list}`,
     savage: (a: number, b: number, kept: number) => `Savage Attacker: hasar iki kez atıldı (${a} / ${b}), ${kept} kullanıldı`,
     tempAbsorbed: (n: number, left: number) => `geçici HP ${n} hasarı karşıladı (kalan ${left})`,
+    cosmicCrack: 'Kozmik Alev Çatlağı: işaretli eşya güçleri bu turun sonuna dek kapalı',
     gemShield: (n: number, left: number) => `kuvvet kalkanı ${n} hasarı emdi (kalan ${left})`,
     shellCut: (label: string, amount: number) => `${label}: eşiğin altında, hasar −${amount}`,
     reducedBy: (label: string, roll: number, amount: number) => `${label}: 1d4 = ${roll}, hasar −${amount}`,
