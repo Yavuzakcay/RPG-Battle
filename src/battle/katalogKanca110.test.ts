@@ -51,7 +51,7 @@ describe('GECE-KATALOG-KALAN: kanca listesi 2. tur', () => {
       n++;
     }
     expect(n).toBe(32); // KESIM-VE-EKLEME C: + Under Flame, Bükrek Blade
-    expect(KAT.flatMap((x) => x.katalog.ozellikler).filter((o) => o.not?.startsWith('GECE-KATALOG-KALAN'))).toHaveLength(32);
+    expect(KAT.flatMap((x) => x.katalog.ozellikler).filter((o) => o.not?.startsWith('GECE-KATALOG-KALAN'))).toHaveLength(27); // KATALOG-GUC (218) beşinin notunu yeniledi
   });
 
   it('109 savaşta s110 eşya torbasına girmez, 110 savaşta girer', () => {
