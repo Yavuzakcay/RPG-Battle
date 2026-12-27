@@ -2,7 +2,7 @@
  * Görev KESIM-VE-EKLEME B: füzyon hayvanlar (`data/canavarlar-fuzyon.json`, üretici `scripts/fuzyon-canavarlar.ts`, kural
  * `src/rules/fuzyon.ts`). Ortalama kuralının birim testi (yapay ebeveynlerle), üretilen dosyanın kurala uyması (gerçek ebeveynlerle
  * yeniden üretip karşılaştırma), kimlik/görsel/ortam, Game Master seçicisi, Dungeondex (etiket, ebeveyn adları) ve Wild Shape/Polymorph
- * havuzlarının dışında kalma. Görseller yalnız dosya adıyla denetlenir.
+ * havuzu (FUZYON-56'dan beri bütün Beast füzyonlar). Görseller yalnız dosya adıyla denetlenir.
  */
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -26,7 +26,7 @@ type Fz = {
   canavarlar: Monster[]; kaynak: Record<string, [string, string]>; vekil: Record<string, Record<string, { tr: string; en: string }>>;
   yer: Record<string, { tema: string; ortam: string[] }>; ebeveyn: Record<string, Array<{ tr: string; en: string }>>;
   adlar: Record<string, { tr: string; en: string }>; cr: Record<string, { etiket: string; tahmin: string }>;
-  secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[]; istisna?: FuzyonIstisna }>;
+  secenek: Record<string, { boyut?: FuzyonBoyut; ucmaYok?: string[]; yalnizStat?: string[]; istisna?: FuzyonIstisna; ortamEk?: string[] }>;
   anlati: Record<string, { tr: string; en: string }>;
 };
 const F = fuzyonJson as unknown as Fz;
@@ -66,6 +66,13 @@ const TABLO: Record<string, [string, string, string]> = {
   'wolf-sheep': ['Koyun Kurt', 'worg', 'deer'],
   'komodo-salamander': ['Komodo Semender', 'giant-lizard', 'flying-snake'],
   'giant-mosquito': ['Dev Sivrisinek', 'stirge', 'ankylosaurus'],
+  // Görev FUZYON-56: 6 yeni füzyon (vekil yeniden kullanılabilir; DECISIONS.md FUZYON-56).
+  'grizzly-panda': ['Panda Ayı', 'brown-bear', 'black-bear'],
+  'squirrel-lynx': ['Vaşincap', 'saber-toothed-tiger', 'giant-weasel'],
+  peaswan: ['Tavuskuğu', 'axe-beak', 'pteranodon'],
+  butterlizard: ['Kertenkelebek', 'giant-lizard', 'giant-wasp'],
+  'parrot-gull': ['Martağan', 'pteranodon', 'eagle'],
+  'unlucky-wasp': ['Uğursuz Arı', 'giant-wasp', 'giant-centipede'],
 };
 
 // ------------------------------------------------------------------ kural (yapay ebeveynler)
@@ -145,7 +152,7 @@ const gercek = (id: string, vekil?: { tr: string; en: string }, ucmaYok = false,
 };
 
 describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
-  it('46 kayıt (26 + FUZYON-50 20), görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
+  it('52 kayıt (26 + FUZYON-50 20 + FUZYON-56 6), görev tablosundaki kimlik, ad ve ebeveynler; SRD listesi 330 kalır, hiçbir SRD hayvanı düşmez', () => {
     expect(F.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(fuzyonMonsters().map((m) => m.id)).toEqual(F.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);
@@ -160,7 +167,7 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       const vek = F.vekil[m.id] ?? {};
       expect(F.ebeveyn[m.id], m.id).toEqual([a, b].map((id) => vek[id] ?? { tr: getMonster(id).name, en: getMonster(id).name }));
     }
-    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
+    // KESIM-VE-EKLEME'nin dört vekilli kaydı + FUZYON-50'nin vekilli 19 kaydı + FUZYON-56'nın altısı (Ahtapot Kedi'nin iki ebeveyni de SRD'de).
     expect(Object.keys(F.vekil).sort()).toEqual(['bearhound', 'kiwi-camel', 'lanternfin', 'trunk-penguin',
       ...Object.keys(TABLO).filter((id) => F.adlar[id] && F.canavarlar.findIndex((m) => m.id === id) >= 26 && id !== 'tentacle-cat')].sort());
   });
@@ -188,7 +195,7 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
       expect(e.tema, m.id).toBe('Füzyon');
       expect(e.ortam.length, m.id).toBeGreaterThan(0);
       const [a, b] = F.kaynak[m.id]!;
-      expect(new Set(e.ortam), m.id).toEqual(new Set([...(monsterEnv(a)?.ortam ?? []), ...(monsterEnv(b)?.ortam ?? [])]));
+      expect(new Set(e.ortam), m.id).toEqual(new Set([...(monsterEnv(a)?.ortam ?? []), ...(monsterEnv(b)?.ortam ?? []), ...(F.secenek[m.id]?.ortamEk ?? [])]));
       expect(sec.has(m.id), m.id).toBe(true);
       expect(fitsMap(m.id, e.ortam[0]!), m.id).toBe(true);
     }
@@ -207,15 +214,14 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
     expect(getMonster('emberscorp').unsupported).toContain('Trait: Illumination');
   });
 
-  // Görev ANLATI-BIRLESTIR (kural sürümü 123; kullanıcı kararı 2026-12-05): altı füzyon havuza girer, diğer 20'si girmez;
+  // Görev ANLATI-BIRLESTIR (kural sürümü 123) ve FUZYON-56 eki 2 (kullanıcı kararı 2026-12-27): bütün Beast füzyonlar havuzda;
   // 122 ve altı havuz yalnız SRD. SRD listesi (monsters) füzyon içermez. Ayrıntı src/battle/fuzyonBicim.test.ts.
-  it('Wild Shape ve Polymorph havuzu: 123+ yalnız altı füzyon, 122 ve altı hiç (SRD listesi füzyonsuz)', () => {
+  it('Wild Shape ve Polymorph havuzu: 123+ bütün Beast füzyonlar, 122 ve altı hiç (SRD listesi füzyonsuz)', () => {
     const ids = new Set(F.canavarlar.map((m) => m.id));
-    const alti = ['chameleape', 'hornback-ape', 'hornfang', 'lanternfin', 'trunk-penguin', 'tuskbear'];
     expect(monsters.some((m) => ids.has(m.id))).toBe(false);
     const forms = polymorphForms({ level: 30 } as Combatant, 123);
     expect(forms.length).toBeGreaterThan(50);
-    expect(forms.filter((m) => ids.has(m.id)).map((m) => m.id).sort()).toEqual(alti);
+    expect(forms.filter((m) => ids.has(m.id)).map((m) => m.id).sort()).toEqual([...ids].sort());
     expect(polymorphForms({ level: 30 } as Combatant, 122).some((m) => ids.has(m.id))).toBe(false);
   });
 
@@ -234,17 +240,16 @@ describe('KESIM-VE-EKLEME B: füzyon kayıtları', () => {
 
 // ------------------------------------------------------------------ Görev FUZYON-50
 describe('FUZYON-50: 20 yeni füzyon', () => {
-  const yeni = Object.keys(TABLO).slice(26);
-  const tum = [...F.canavarlar.map((m) => m.id)];
+  const yeni = Object.keys(TABLO).slice(26, 46);
+  const tum = Object.keys(TABLO).slice(0, 46);
 
-  it('Füzyon sekmesi 50 (46 + FUZYON-EK-4), Wild Shape havuzu yine altı', () => {
+  it('20 kayıt, hepsi Wild Shape/Polymorph havuzunda', () => {
     expect(yeni).toHaveLength(20);
-    expect(tum).toHaveLength(46);
     const forms = polymorphForms({ level: 30 } as Combatant, 123).map((m) => m.id);
-    expect(yeni.filter((id) => forms.includes(id))).toEqual([]);
+    expect(yeni.filter((id) => !forms.includes(id))).toEqual([]);
   });
 
-  it('her SRD ebeveyni en çok bir füzyonda (eski iki çifte kullanım hariç: Owl, Reef Shark)', () => {
+  it('her SRD ebeveyni en çok bir füzyonda (eski iki çifte kullanım hariç: Owl, Reef Shark; FUZYON-56 kural dışı)', () => {
     const say = new Map<string, string[]>();
     for (const id of tum) for (const e of F.kaynak[id]!) say.set(e, [...(say.get(e) ?? []), id]);
     // FUZYON-EK-4'ün SRD ebeveynleri (data/canavarlar-yeni.json `ebeveyn`).
@@ -308,5 +313,55 @@ describe('FUZYON-50: 20 yeni füzyon', () => {
       expect(F.anlati[id]!.en, id).toMatch(/Kara Malek's experiments\.$/);
       expect(pub(`boss/${id}.webp`), id).toBe(true);
     }
+  });
+});
+
+// ------------------------------------------------------------------ Görev FUZYON-56
+describe('FUZYON-56: 6 yeni füzyon', () => {
+  it('ek hasar zarı saldırının kısa metninde de motordaki zarla aynı (Uğursuz Arı Sting: 1d6)', () => {
+    const wasp = getMonster('unlucky-wasp').attacks[0]!;
+    expect([wasp.name, wasp.rider]).toEqual(['Sting', '+ 1d6 poison']);
+    for (const m of fuzyonMonsters()) for (const a of m.attacks) for (const x of (m.riders as Record<string, { extra?: Array<{ dice: string; type: string }> }> | undefined)?.[a.name]?.extra ?? []) {
+      if (/^\+ \d+d\d+ \w+/.test(a.rider ?? '')) expect(a.rider, `${m.id}: ${a.name}`).toContain(`${x.dice} ${x.type}`);
+    }
+  });
+
+  /** Kullanıcı kararı: kimlik → EN ad, ebeveynler (gerçek hayvan, TR), boy, CR. */
+  const ALTI: Record<string, [string, string, string, string]> = {
+    'grizzly-panda': ['Grizzly Panda', 'Boz ayı + Panda', 'L', '4'], 'squirrel-lynx': ['Squirrel Lynx', 'Vaşak + Sincap', 'L', '2'],
+    peaswan: ['Peaswan', 'Tavus kuşu + Kuğu', 'M', '1'], butterlizard: ['Butterlizard', 'Kertenkele + Kelebek', 'M', '1/2'],
+    'parrot-gull': ['Parrot Gull', 'Martı + Papağan', 'M', '1/4'], 'unlucky-wasp': ['Unlucky Wasp', 'Eşek arısı + Uğur böceği', 'S', '1/8'],
+  };
+  const ids = Object.keys(ALTI);
+
+  it('boy ve CR kullanıcı kararı; CR tahmini etiketle aynı; ebeveyn gerçek hayvan; anlatı Kara Malek notuyla; görsel var', () => {
+    expect(Object.keys(TABLO).slice(46)).toEqual(ids);
+    for (const id of ids) {
+      const m = getMonster(id), [en, ebeveyn, boy, cr] = ALTI[id]!;
+      expect([m.name, F.ebeveyn[id]!.map((x) => x.tr).join(' + '), m.size, m.cr, F.cr[id]!.etiket, F.cr[id]!.tahmin], id).toEqual([en, ebeveyn, boy, cr, cr, cr]);
+      expect(F.anlati[id]!.tr, id).toMatch(/Kara Malek'in deneylerinden\.$/);
+      expect(F.anlati[id]!.en, id).toMatch(/Kara Malek's experiments\.$/);
+      expect(pub(`boss/${id}.webp`), id).toBe(true);
+    }
+  });
+
+  it('hareket çizimdeki hayvana göre: uçan, yüzen ve tırmanan', () => {
+    const c = Object.fromEntries(ids.map((id) => [id, combatantFromMonster(getMonster(id), { id })]));
+    const tirmanir = (id: string) => (getMonster(id).unsupported ?? []).some((x) => /Climb \d+ ft/.test(x));
+    expect(ids.filter((id) => c[id]!.fly > 0).sort()).toEqual(['butterlizard', 'parrot-gull', 'peaswan', 'unlucky-wasp']);
+    expect(ids.filter((id) => (c[id]!.swimFt ?? 0) > 0).sort()).toEqual(['parrot-gull', 'peaswan']);
+    expect(ids.filter(tirmanir).sort()).toEqual(['butterlizard', 'grizzly-panda', 'squirrel-lynx']);
+  });
+
+  it('saldırılar: Panda Ayı ve Vaşincap Multiattack; Uğursuz Arı zehirli Sting, Martağan Beak', () => {
+    expect(ids.filter((id) => getMonster(id).multiattack)).toEqual(['grizzly-panda', 'squirrel-lynx']);
+    expect(Object.fromEntries(ids.map((id) => [id, getMonster(id).attacks.map((a) => a.name)]))).toEqual({
+      'grizzly-panda': ['Bite', 'Claws'], 'squirrel-lynx': ['Claws', 'Bite'], peaswan: ['Beak', 'Wing Buffet'], butterlizard: ['Bite'],
+      'parrot-gull': ['Beak', 'Talons'], 'unlucky-wasp': ['Sting'] });
+    expect(getMonster('unlucky-wasp').riders?.Sting).toMatchObject({ extra: [{ dice: '1d6', type: 'poison' }] });
+  });
+
+  it('Martağan ve Tavuskuğu kıyı, gemi ve ada haritalarında da çıkar', () => {
+    for (const id of ['parrot-gull', 'peaswan']) for (const h of ['gemi', 'ada', 'orman-heykel-golu', 'hapishane-iskele']) expect(fitsMap(id, h), `${id} ${h}`).toBe(true);
   });
 });

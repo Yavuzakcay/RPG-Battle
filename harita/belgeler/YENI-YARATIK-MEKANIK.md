@@ -69,7 +69,7 @@ Efsanevi eylemler (bosslar, 3 hak, imzalardan): çoğunda imza yakın saldırıs
 | D9 | Buz Altı Kapanı / Göl Atı sürükleme | KISMEN | `wormAmbush` (`desert.ts`, yaratık artık `canavar` parametresinden, 123), `thinIce` (`wilds.ts`), batık konum/nefes (`underwaterCore.ts`, `vertical_move`) | Pusu yalnız kum harfleri ve tur sayısıyla tetiklenir, "üstüne basınca" tetiği yok; yakalayanla birlikte batma (yakalananı eksi irtifaya çekme) yok | küçük kod | evet |
 | D10 | Ork Borucu takviyesi | KISMEN | `hornReinforce` / `hornAlarm` (`forest.ts`): haritaya ve çadırlara bağlı | Kuralın yaratığa bağlanması (yaratık ayaktayken, her haritada) yok | küçük kod | evet |
 | D11 | Kaçırıcı | KISMEN | Hedef `protect`/`retrieve` (`goals.ts`), masum `objective`, yakalama sürükleme yarı hız (`grapple`), YZ hedef koşucusu (`objectiveRunner`), veride `abduct` pasifi | Düşman YZ'sinin masumu yakalayıp çıkışa taşıması, çıkışta hedefin başarısız sayılması, ölünce bırakma: YZ davranışı yok | küçük kod | evet |
-| D12 | Wild Shape / Polymorph / FormPicker / Find Familiar özgün Beast | **VAR (ANLATI-BIRLESTIR, 123)** | `fuzyonBicim.ts` `withFusionForms`/`fusionForms`/`bicimKaydi`; `druid.ts` `eligibleForms` (oluşturucu FormPicker, Serüven, savaş), `polymorph.ts` `polymorphForms`; seçicide "Füzyon" etiketi | Yalnız altı füzyon (§10); Find Familiar listesi değişmedi (`summons.json` sabit) | küçük kod (yapıldı) | evet (123) |
+| D12 | Wild Shape / Polymorph / FormPicker / Find Familiar özgün Beast | **VAR (ANLATI-BIRLESTIR, 123)** | `fuzyonBicim.ts` `withFusionForms`/`fusionForms`/`bicimKaydi`; `druid.ts` `eligibleForms` (oluşturucu FormPicker, Serüven, savaş), `polymorph.ts` `polymorphForms`; seçicide "Füzyon" etiketi | Bütün Beast füzyonlar (FUZYON-56; §10); Find Familiar listesi değişmedi (`summons.json` sabit) | küçük kod (yapıldı) | evet (123) |
 | D13 | Göl Atı binek tuzağı | YOK | Binek `mounted.ts` `mountProblem` | "Yalnızca gönüllü (dost) bir yaratığa binilir": düşman bineğe binilemez; binince Grappled + inememe, binekle dalma yok | küçük kod | evet |
 | D14 | Gemi Kurdu (pusu + çürük güverte) | KISMEN | `wormAmbush` (123'ten beri yaratık `canavar` parametresi, kum harfleri `sand` parametresi), `rottenDeck` (`desert.ts`) | Veri olarak Gemi Enkazı'na `wormAmbush` (`canavar: hullworm`, `sand: ['p']`) yazılabilir, ama CR 12 yaratık o haritanın düşük seviyeli senaryolarına girer (denge kararı); geçtiği güverteyi çürütmek kod ister | yalnız veri (pusu) + küçük kod (çürütme) | evet (pusu 123 içinde) |
 | D15 | False Appearance, başka görselle jeton | YOK | Gizli nesne görünümü (`objectShown`), jeton `Avatar` | Savaşçının "fark edilene dek" başka avatarla çizilmesi (Riding Horse / harita nesnesi) ve fark edilme olayı yok | küçük kod (arayüz + bir olay) | evet |
@@ -193,21 +193,21 @@ sayıları kullanıcı onaylı (AC 24, can 610, +18, DC 25, tur ≈120); 20. sev
 **Sürüm.** birlesik: kural 122, kayıt 33. Kum pususu kendi sürümü **123**'te (`src/battle/anlati123Surum.ts`): 122 ve altı Ankheg.
 Kayıt sürümü 33 aynı (yeni olay yok). Hızlı regresyon `src/sim/anlati123Regresyon.test.ts`: Çöl/Kale/Mağara/Orman 123 = 122.
 
-**Wild Shape / Polymorph füzyon havuzu (kullanıcı kararı 2026-12-05).** Varsayılan girmez; yalnız altısı (`data/fuzyon-bicim.json`,
+**Wild Shape / Polymorph füzyon havuzu (kullanıcı kararı 2026-12-05).** Altısı (`data/fuzyon-bicim.json`; FUZYON-56'dan beri havuzda bütün Beast füzyonlar var, bu tablo yalnız amaç ve beceri eki olan ilk altı içindir;
 `src/battle/fuzyonBicim.ts`; 122 ve altı yalnız SRD). Statlar ve düşman kaydı aynen; havuz kopyasına yalnız amaç becerileri
 (`Monster.skills`; Wild Shape'te druid'inkinden yüksekse o, Polymorph'ta bütünüyle). Wild Shape CR/uçuş/yüzme kuralı aynen.
 
 | Füzyon | CR | Amaç | Veriye yazılan (beceri) | Zaten çalışan | Wild Shape (Druid) | Planlı (kod ister) |
 |---|---|---|---|---|---|---|
-| Fener Yunusu (lanternfin) | 1/4 | suda bir şey bulma | Perception +3 | yüzme 35, su soluma, Blindsight 30, karanlık görüş 60 | 2. seviyeden | fener ışığı (Illumination) yalnız biçimde |
+| Fener Yunusu (lanternfin) | 1/4 | suda bir şey bulma | Perception +3 | yüzme 35 (yalnız canavarken; biçime geçmiyor, FUZYON-56 denetimi), su soluma, Blindsight 30, karanlık görüş 60 | 2. seviyeden | fener ışığı (Illumination) yalnız biçimde |
 | Mamut Ayı (tuskbear) | 4 | güç | Athletics +9 | STR 21, Gore hücumu, tırmanma 30 | yok (CR 4 > 1) | — |
 | Gergedan Maymun (hornback-ape) | 5 | güç | Athletics +12 | STR 22, Gore hücumu (+2d8), tırmanma 40 | yok (CR 5 > 1) | — |
 | Bukalemun Maymun (chameleape) | 1/4 | gizlilik (gerçek Invisible yok) | Stealth +5 | Spider Climb | 2. seviyeden | renk değiştirme (hareketsizken Gizlen avantajı) |
 | Boynuzlu Kılıçdiş (hornfang) | 1 | DEX | Acrobatics +6, Stealth +4 | DEX 14, Running Leap 25 ft, Ram hücumu, tırmanma 30 | 8. seviyeden | — |
-| Hortumlu Penguen (trunk-penguin) | 2 | komedi: yüzme + sevimli imza | Performance +1, Athletics +4 | yüzme 20, Amphibious, Gore hücumu | yok (CR 2 > 1) | Karın Kayması (buzda/suda iki kat hareket) |
+| Hortumlu Penguen (trunk-penguin) | 2 | komedi: yüzme + sevimli imza | Performance +1, Athletics +4 | yüzme 20 (yalnız canavarken), Amphibious, Gore hücumu | yok (CR 2 > 1) | Karın Kayması (buzda/suda iki kat hareket) |
 
 - **Füzyon yalnız seçilince:** seçimsiz druid (sim partisi Yara, yapay zekâ) ve kendiliğinden Polymorph seçimi SRD Beast'lerinden;
-  sim partilerinin biçimleri ve 123'te imzaları değişmez. Diğer 20 füzyon havuz dışı (Serüven düşmanı, Game Master listesi normal).
+  sim partilerinin biçimleri ve 123'te imzaları değişmez. Beast olmayan dört füzyon havuz dışı (FUZYON-56).
 - **Seçici:** oluşturucu biçim listesinde "Füzyon: <amaç>", savaş menüsünde "Wild Shape: <ad> (Füzyon)".
 - **Planlı (tek satır):** Polymorph'un arayüzde biçim seçicisi yok (motor kendiliğinden seçer); füzyon Polymorph'ta yalnız
   komutun `choice` alanıyla. Fener ışığı, renk değiştirme ve Karın Kayması yukarıdaki tabloda.

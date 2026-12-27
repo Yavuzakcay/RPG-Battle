@@ -1,4 +1,4 @@
-// Görev KESIM-VE-EKLEME B ve FUZYON-50: füzyon hayvanların taban kaydı (26 + 20), iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
+// Görev KESIM-VE-EKLEME B, FUZYON-50 ve FUZYON-56: füzyon hayvanların taban kaydı (26 + 20 + 6), iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
 //   npx vite-node scripts/fuzyon-canavarlar.ts            → data/canavarlar-fuzyon.json + açıklamalar (TR/EN) + belge bölümü
 //   npx vite-node scripts/fuzyon-canavarlar.ts -- --tablo → yalnız tabloyu yazdırır
 // Ebeveyn adları SRD 5.2.1 canavar adları; SRD'de olmayan hayvanlar için stat vekili (vekil yalnız sayı/özellik kaynağı, ad olarak geçmez).
@@ -11,7 +11,11 @@ import { fuzyonUret, type FuzyonBoyut, type FuzyonIstisna, type FuzyonEbeveyn, t
 
 type Ebeveyn = string | { id: string; tr: string; en: string; ucmaYok?: boolean; yalnizStat?: boolean };
 /** `boyut`: FUZYON-50 kayıtlarında boyut kuralı (yoksa büyük olan); `yeni`: FUZYON-50 (anlatıya Kara Malek köken cümlesi). */
-interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn; boyut?: FuzyonBoyut; yeni?: true; istisna?: FuzyonIstisna }
+interface Tanim { id: string; en: string; tr: string; a: Ebeveyn; b: Ebeveyn; boyut?: FuzyonBoyut; yeni?: true; istisna?: FuzyonIstisna;
+  /** FUZYON-56: ebeveyn ortamlarına eklenen haritalar. */
+  ortamEk?: string[];
+  /** FUZYON-56: ebeveynden gelmeyen imza güç: `data/canavar-yetenekleri.json` `abilities` kaydı + kart metni. */
+  guc?: Array<{ kayit: { id: string; en: string; tr: string; cost: 'action' } & Record<string, unknown>; metin: { tr: string; en: string } }> }
 
 /**
  * Vekiller (görevin seçtirdiği dördü raporda gerekçeli; DECISIONS.md KESIM-VE-EKLEME):
@@ -76,6 +80,25 @@ const V50 = {
   filBoyu: { id: 'ankylosaurus', tr: 'Fil', en: 'Elephant', yalnizStat: true }, // Elephant kullanıldı; Huge kara hayvanı, yalnız sayılar
 } as const;
 
+/**
+ * FUZYON-56 (kullanıcı kararı): bu altısında "her SRD yaratığı en çok bir füzyonda" kuralı yok, vekil yeniden kullanılır; ebeveyn adında
+ * gerçek hayvan yazar.
+ */
+const V56 = {
+  bozAyi: { id: 'brown-bear', tr: 'Boz ayı', en: 'Grizzly bear' },
+  panda: { id: 'black-bear', tr: 'Panda', en: 'Panda' }, // tırmanan orman ayısı; yüzme alınmaz (istisna)
+  vasak: { id: 'saber-toothed-tiger', tr: 'Vaşak', en: 'Lynx' }, // iri, sıçrayan yaban kedisi (Running Leap, Multiattack)
+  sincap: { id: 'giant-weasel', tr: 'Sincap', en: 'Squirrel' }, // çevik, tırmanan küçük memeli
+  tavus: { id: 'axe-beak', tr: 'Tavus kuşu', en: 'Peacock' }, // yerde gezen iri kuş
+  kugu: { id: 'pteranodon', tr: 'Kuğu', en: 'Swan' }, // kıyıda uçan iri kuş (Flyby)
+  kertenkele: { id: 'giant-lizard', tr: 'Kertenkele', en: 'Lizard' }, // Spider Climb
+  kelebek: { id: 'giant-wasp', tr: 'Kelebek', en: 'Butterfly', yalnizStat: true }, // uçan böcek; iğnesi alınmaz
+  marti: { id: 'pteranodon', tr: 'Martı', en: 'Gull' }, // deniz kıyısında uçup dalan (Flyby)
+  papagan: { id: 'eagle', tr: 'Papağan', en: 'Parrot' }, // orman kuşu (Raven'ın Mimicry'si savaş dışı olduğu için seçilmedi)
+  esekArisi: { id: 'giant-wasp', tr: 'Eşek arısı', en: 'Wasp' }, // zehirli Sting, Flyby
+  ugurBocegi: { id: 'giant-centipede', tr: 'Uğur böceği', en: 'Ladybug', yalnizStat: true }, // kabuklu küçük böcek; yalnız sayılar
+} as const;
+
 const TANIMLAR: Tanim[] = [
   { id: 'tuskwolf', en: 'Tuskwolf', tr: 'Azılı Kurt', a: 'wolf', b: 'boar' },
   { id: 'finjaw', en: 'Finjaw', tr: 'Yüzgeçli Timsah', a: 'crocodile', b: 'reef-shark' },
@@ -132,6 +155,31 @@ const TANIMLAR: Tanim[] = [
   { id: 'giant-mosquito', en: 'Giant Mosquito', tr: 'Dev Sivrisinek', a: V50.sivrisinek, b: V50.filBoyu, boyut: 'H', yeni: true,
     // FUZYON-50 ek (kullanıcı kararı): güçlendirme; yapışma kalıbı aynı, saldırı +2, hasar zarı bir kademe yukarı.
     istisna: { cr: '3', hp: 59, ac: 14, bonusEk: 2, zarKademe: 1 } },
+  // Görev FUZYON-56: boy ve CR kullanıcı kararı; can, AC, isabet, zar ve hareket istisnada (CR tahmini etiketle aynı).
+  { id: 'grizzly-panda', en: 'Grizzly Panda', tr: 'Panda Ayı', a: V56.bozAyi, b: V56.panda, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '4', size: 'L', hp: 102, ac: 14, bonusEk: 1, hiz: { swim: 0 },
+      saldiri: { Bite: { ad: 'Bite', zar: '2d10' }, Rend: { ad: 'Claws', tur: 'slashing', zar: '3d10' } } } },
+  { id: 'squirrel-lynx', en: 'Squirrel Lynx', tr: 'Vaşincap', a: V56.vasak, b: V56.sincap, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '2', size: 'L', hp: 68, saldiri: { Rend: { ad: 'Claws', tur: 'slashing', zar: '2d6' }, Bite: { ad: 'Bite', zar: '2d6' } } } },
+  { id: 'peaswan', en: 'Peaswan', tr: 'Tavuskuğu', a: V56.tavus, b: V56.kugu, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '1', size: 'M', hp: 45, ac: 13, bonusEk: 1, hiz: { swim: 30 },
+      saldiri: { Beak: { ad: 'Beak', zar: '2d6' }, Bite: { ad: 'Wing Buffet', tur: 'bludgeoning', zar: '2d8' } } },
+    ortamEk: ['gemi', 'ada', 'orman-heykel-golu', 'hapishane-iskele'],
+    guc: [{
+      kayit: { id: 'dazzling-display', en: 'Dazzling Display', tr: 'Gösterişli Kuyruk', cost: 'action', kind: 'save', save: 'wis', dc: 12, rangeFt: 30,
+        conditions: ['Charmed'], noHalf: true, breakOnDamage: true, recharge: 5 },
+      metin: {
+        tr: 'Recharge 5–6. Kuyruğunu yelpaze gibi açar: 30 ft içinde gördüğü bir yaratık DC 12 WIS kurtarma zarı atar; kaybederse bir sonraki savaş turunun sonuna dek Charmed olur. Hedef hasar alınca etki biter.',
+        en: 'Recharge 5–6. It fans out its tail. Wisdom Saving Throw: DC 12, one creature the peaswan can see within 30 feet. Failure: The target has the Charmed condition until the end of the next round. The effect ends early if the target takes damage.',
+      },
+    }] },
+  { id: 'butterlizard', en: 'Butterlizard', tr: 'Kertenkelebek', a: V56.kertenkele, b: V56.kelebek, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '1/2', size: 'M', hp: 38, saldiri: { Bite: { ad: 'Bite', zar: '2d8' } } } },
+  { id: 'parrot-gull', en: 'Parrot Gull', tr: 'Martağan', a: V56.marti, b: V56.papagan, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '1/4', size: 'M', hp: 16, hiz: { swim: 20 }, saldiri: { Bite: { ad: 'Beak', zar: '1d6' }, Talons: { ad: 'Talons', zar: '1d4' } } },
+    ortamEk: ['gemi', 'ada', 'orman-heykel-golu', 'hapishane-iskele'] },
+  { id: 'unlucky-wasp', en: 'Unlucky Wasp', tr: 'Uğursuz Arı', a: V56.esekArisi, b: V56.ugurBocegi, boyut: 'ortalama', yeni: true,
+    istisna: { cr: '1/8', size: 'S', hp: 12, hiz: { climb: 0 }, saldiri: { Sting: { ad: 'Sting', zar: '1', ekZar: '1d6' } } } },
 ];
 
 // ------------------------------------------------------------------ veri
@@ -274,7 +322,8 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
       : `Melee Attack Roll: ${isaretli(a.bonus)}${enP ? ` ${enP}` : ''}, reach ${a.reachFt} ft. Hit: ${a.damage}`;
     features.push(['action', a.name, `${trMetin}${trEk ? ` ${trEk}` : ''}`, enMetin, ...(a.name !== sa.ad ? [slug(a.name.replace(/[()]/g, ''))] : [])]);
   }
-  const ortam = [...new Set([A.m.id, B.m.id].flatMap((id) => ORTAM.find((o) => o.id === id)?.ortam ?? []))];
+  for (const g of t.guc ?? []) features.push(['action', g.kayit.en, g.metin.tr, g.metin.en]);
+  const ortam = [...new Set([...[A.m.id, B.m.id].flatMap((id) => ORTAM.find((o) => o.id === id)?.ortam ?? []), ...(t.ortamEk ?? [])])];
   return { t, A, B, s, features, ortam };
 });
 
@@ -299,7 +348,7 @@ const KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar'
   'unsupported', 'creatureType', 'kaynak', 'riders'] as const;
 const pick = (o: Monster) => Object.fromEntries(KEYS.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 const cikti = {
-  _not: 'Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.',
+  _not: 'Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56: 52 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.',
   canavarlar: DEFS.map((d) => pick(d.s.rec)),
   kaynak: Object.fromEntries(DEFS.map((d) => [d.t.id, [d.A.m.id, d.B.m.id]])),
   vekil: Object.fromEntries(DEFS.filter((d) => d.A.vekil || d.B.vekil).map((d) => [d.t.id, Object.fromEntries([d.A, d.B].filter((e) => e.vekil).map((e) => [e.m.id, e.vekil]))])),
@@ -318,7 +367,7 @@ const cikti = {
   cr: Object.fromEntries(DEFS.map((d) => [d.t.id, { etiket: d.s.crEtiket, tahmin: d.s.crTahmin.cr, savunma: d.s.crTahmin.defensive, saldiri: d.s.crTahmin.offensive }])),
   secenek: Object.fromEntries(DEFS.flatMap((d) => {
     const bay = (k: 'ucmaYok' | 'yalnizStat') => [d.A, d.B].filter((e) => e[k]).map((e) => e.m.id);
-    const o = { ...(d.t.boyut ? { boyut: d.t.boyut } : {}), ...(d.t.istisna ? { istisna: d.t.istisna } : {}), ...(bay('ucmaYok').length ? { ucmaYok: bay('ucmaYok') } : {}), ...(bay('yalnizStat').length ? { yalnizStat: bay('yalnizStat') } : {}) };
+    const o = { ...(d.t.boyut ? { boyut: d.t.boyut } : {}), ...(d.t.istisna ? { istisna: d.t.istisna } : {}), ...(d.t.ortamEk ? { ortamEk: d.t.ortamEk } : {}), ...(bay('ucmaYok').length ? { ucmaYok: bay('ucmaYok') } : {}), ...(bay('yalnizStat').length ? { yalnizStat: bay('yalnizStat') } : {}) };
     return Object.keys(o).length ? [[d.t.id, o]] : [];
   })),
 };
@@ -332,14 +381,22 @@ aciklamaYaz(DEFS.map((d) => ({ id: d.t.id, features: d.features })), ours);
 // Diğerleri adıyla çalışır (`packTactics`, `unsupported` "Trait: …": Amphibious, Water Breathing, Hold Breath, Spider Climb, Flyby) ya da yalnız metindir.
 type Yetenek = Record<string, { passive?: Record<string, unknown> } & Record<string, unknown>>;
 const YET = oku<Yetenek>('data/canavar-yetenekleri.json');
-const WS = oku<{ illumination: Record<string, number[]>; atlama: Record<string, unknown> } & Record<string, unknown>>('data/ws92.json');
+const WS = oku<{ illumination: Record<string, number[]>; atlama: Record<string, unknown>; bilesim: Record<string, { en: Record<string, number> }> } & Record<string, unknown>>('data/ws92.json');
 const eskiYet = new Set(Object.keys(YET).filter(ours)); // yerinde yenilenir: dosyadaki sıra korunur
 for (const id of eskiYet) YET[id] = {};
-for (const t of [WS.illumination, WS.atlama] as Array<Record<string, unknown>>) for (const id of Object.keys(t)) if (ours(id)) delete t[id];
+for (const t of [WS.illumination, WS.atlama, WS.bilesim] as Array<Record<string, unknown>>) for (const id of Object.keys(t)) if (ours(id)) delete t[id];
 const MOTOR_AD = new Set(['Pack Tactics', 'Amphibious', 'Water Breathing', 'Hold Breath', 'Spider Climb', 'Flyby']);
+// FUZYON-56 eki 2: Wild Shape havuzuna yeni giren füzyonun Multiattack'ı biçimde de kartındaki gibi (saldırıların birer kez); ilk altı
+// biçim (`data/fuzyon-bicim.json`) olduğu gibi kalır.
+const ILK_BICIM = new Set(oku<{ bicimler: Array<{ id: string }> }>('data/fuzyon-bicim.json').bicimler.map((b) => b.id));
+for (const { s } of DEFS) {
+  const say = s.rec.attacks.filter((a) => a.repeat);
+  if (s.rec.multiattack && say.length > 1 && !ILK_BICIM.has(s.rec.id)) WS.bilesim[s.rec.id] = { en: Object.fromEntries(say.map((a) => [a.name, a.repeat as number])) };
+}
 const motorlu = new Map<string, string[]>();
 const isle = (id: string, ad: string) => motorlu.set(id, [...(motorlu.get(id) ?? []), ad]);
 for (const d of DEFS) {
+  if (d.t.guc) YET[d.t.id] = { ...(YET[d.t.id] ?? {}), abilities: d.t.guc.map((g) => g.kayit) };
   const pas = (k: string, v: unknown) => { YET[d.t.id] = { ...(YET[d.t.id] ?? {}), passive: { ...(YET[d.t.id]?.passive ?? {}), [k]: v } }; };
   const tek = d.s.secim.saldirilar.length === 1 ? d.s.secim.saldirilar[0] : undefined;
   const yarali = d.s.secim.saldirilar.filter((x) => /doesn’t have all its Hit Points/.test(parantez(EN[`${x.ebeveyn}/action:${slug(x.ad)}`]) ?? '')).map((x) => x.yeniAd);

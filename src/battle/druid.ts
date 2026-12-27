@@ -83,7 +83,7 @@ export function shapeLimits(f: UsableFeature, level: number, ek: SekilEki = {}):
 
 /**
  * Bu seviyede alınabilen Beast biçimleri (SRD canavarlarından). Görev D1: `v` kural sürümü (yoksa güncel tür).
- * Görev ANLATI-BIRLESTIR (123+): havuza altı füzyon da girer (`fuzyonBicim.ts`; CR/uçuş kuralı aynı); 122 ve altı yalnız SRD.
+ * Görev ANLATI-BIRLESTIR (123+): havuza füzyonlar da girer (FUZYON-56'dan beri bütün Beast füzyonlar) (`fuzyonBicim.ts`; CR/uçuş kuralı aynı); 122 ve altı yalnız SRD.
  */
 export function eligibleForms(monsters: Monster[], f: UsableFeature, level: number, v?: number, ek?: SekilEki): Monster[] {
   const lim = shapeLimits(f, level, ek);

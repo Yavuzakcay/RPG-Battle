@@ -2157,6 +2157,162 @@
    "icBosluk": 192,
    "atilanParca": 198,
    "kenarSizinti": 0
+  },
+  "grizzly-panda": {
+   "dosya": "boss/grizzly-panda.webp",
+   "kaynak": "fuzyon-panda-ayi.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    430
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff01ff",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 46,
+   "atilanParca": 202,
+   "kenarSizinti": 0
+  },
+  "squirrel-lynx": {
+   "dosya": "boss/squirrel-lynx.webp",
+   "kaynak": "fuzyon-sincaplan.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    483
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 16,
+   "atilanParca": 4,
+   "kenarSizinti": 0
+  },
+  "peaswan": {
+   "dosya": "boss/peaswan.webp",
+   "kaynak": "fuzyon-tavus-kugu.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    476,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 49,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "butterlizard": {
+   "dosya": "boss/butterlizard.webp",
+   "kaynak": "fuzyon-kertenkelebek.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    444,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 24,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "parrot-gull": {
+   "dosya": "boss/parrot-gull.webp",
+   "kaynak": "fuzyon-papagan-marti.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    486,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 293,
+   "kenarSizinti": 0
+  },
+  "unlucky-wasp": {
+   "dosya": "boss/unlucky-wasp.webp",
+   "kaynak": "fuzyon-ugur-arisi.jpg",
+   "kutu": [
+    0,
+    0,
+    2048,
+    2048
+   ],
+   "boyut": [
+    512,
+    402
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe03fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 12,
+   "atilanParca": 3,
+   "kenarSizinti": 0
   }
  }
 }

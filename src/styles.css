@@ -1164,6 +1164,13 @@ p.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8px
 .feature-legend .feature.missing { border-style: dashed; color: var(--mute); }
 .form-pick .form-card { display: inline-flex; align-items: center; gap: 6px; text-align: left; }
 .form-pick .form-card small { display: block; font-size: 11px; }
+/* FUZYON-56: biçim seçicinin arama kutusu ve süzgeci; dar ekranda kartlar tek sütun. */
+.form-suz { flex-basis: 100%; width: 100%; }
+.form-suz input { width: 100%; min-height: 44px; box-sizing: border-box; font-size: 16px; }
+.form-suz .chips { margin: 6px 0; }
+.form-suz .chip { min-height: 44px; padding: 6px 14px; }
+.form-pick .form-daha { width: 100%; min-height: 44px; }
+@media (max-width: 520px) { .form-pick .form-card { width: 100%; min-height: 48px; } }
 .form-pick .form-card.stale { opacity: 0.6; border-style: dashed; }
 .form-pick .form-card.stale small { color: var(--enemy); }
 

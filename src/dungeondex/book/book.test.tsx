@@ -25,7 +25,8 @@ describe('Dungeondex Kitap', () => {
     // FUZYON-50: + 20 füzyon (448 → 468; o görevde güncellenmemişti).
     // CUGGUL-KAYIT: + 36 Cuggul (468 → 504).
     // MALEK-CAGIRMA: + Çekirdek Kulu (504 → 505).
-    expect(m).toContain('505 canavar');
+    // FUZYON-56: + 6 füzyon (505 → 511).
+    expect(m).toContain('511 canavar');
     expect(m).toContain('splash-kapali-kanat');
     expect(m).not.toContain('dex-cat-buyu');
   });

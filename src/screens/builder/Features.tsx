@@ -10,13 +10,14 @@ import { useEffect, useState } from 'react';
 import { altSinifSekli, eligibleForms, shapeLimits } from '../../battle/druid';
 import { kaliciOzellik } from '../../battle/boyutSurum';
 import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
-import { fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
+import { fusionForms, fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
-import { loadMonsters, monsters, monstersLoaded, spells, weapons } from '../../data';
+import { fuzyonAdlari, loadMonsters, monsters, monstersLoaded, spells, weapons } from '../../data';
 import { featureRest, featureSummary } from '../../ui/descriptions';
 import { describeTr } from '../../ui/trDesc';
 import { monsterAvatar } from '../../battle/avatar';
 import { AvatarBadge } from '../../ui/Avatar';
+import { BicimSuzgeci, bicimUyar, BOS_SUZGEC } from '../../ui/BicimSuzgeci';
 import { classKit, gainedFeatures } from '../../rules/classFeatures';
 import { findSubclass } from '../../rules/subclasses';
 import { beceriSecimKey } from '../../rules/stats';
@@ -104,6 +105,11 @@ export function InvocationPicker(props: { classId: string; level: number; invoca
 }
 
 
+/** Biçim seçicide bir sayfada görünen biçim. */
+const FORM_SAYFA = 24;
+/** Füzyon etiketi: amacı olan ilk altıda "Füzyon: <amaç>", ötekilerde yalnız "Füzyon". */
+export const fusionLabel = (id: string, ad: string): string => { const amac = fusionPurpose(id, getLang()); return amac ? `${ad}: ${amac}` : ad; };
+
 /**
  * Görev DRUID, K18: bilinen Wild Shape biçimleri (CR ve uçuş sınırı veriden). Canavar verisi tembel: seçici açılınca
  * yüklenir (önceden yüklenmediği için liste boş kalıyor, yalnızca sayaç görünüyordu). Boş bırakılırsa savaşta en güçlüleri.
@@ -114,6 +120,7 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
   const ek = altSinifSekli(props.classId, props.subclassId, props.level);
   const lim = f ? shapeLimits({ ...f }, props.level, ek) : null;
   const [ready, setReady] = useState(monstersLoaded());
+  const [suz, setSuz] = useState(BOS_SUZGEC), [kac, setKac] = useState(FORM_SAYFA);
   useEffect(() => {
     if (!f || ready) return;
     let live = true;
@@ -125,8 +132,13 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
   // Görev WS87 (kural sürümü 87): seviye düşünce ya da tür düzeltmesiyle (D1: Giant Eagle/Owl/Elk Celestial, Death Dog
   // Monstrosity) artık alınamayan seçili biçimler sayılmaz, savaşta kullanılmaz; kayıtta kalır (seviye geri gelince geçerli).
   const valid = ready ? props.forms.filter((id) => list.some((m) => m.id === id)) : props.forms;
-  const stale = ready ? props.forms.filter((id) => !valid.includes(id)).map((id) => monsters.find((m) => m.id === id)).filter((m): m is (typeof list)[number] => !!m) : [];
+  const stale = ready ? props.forms.filter((id) => !valid.includes(id)).map((id) => [...monsters, ...fusionForms()].find((m) => m.id === id)).filter((m): m is (typeof list)[number] => !!m) : [];
   const full = valid.length >= lim.known;
+  // FUZYON-56: bütün Beast füzyonlar havuzda; ad araması (füzyonda Türkçe adla da), "Hepsi / Hayvan / Füzyon" süzgeci ve sayfalama.
+  // Seçili biçim süzgece uyuyorsa sayfanın dışında kalsa da görünür.
+  const D = t().duduk, uyan = list.filter((m) => bicimUyar(m, suz));
+  const gorunen = uyan.filter((m, i) => i < kac || props.forms.includes(m.id));
+  const adTr = (id: string) => (getLang() === 'tr' ? fuzyonAdlari.get(id)?.tr : undefined);
   // Yüzme hızı da (SRD 5.2.1; data/yuzme-hizi.json, Görev D1).
   const speed = (m: (typeof list)[number]) => [`${m.speed} ft`, m.fly ? `${T.formFly} ${m.fly} ft` : '',
     swimSpeedAt(m.id) ? `${T.formSwim} ${swimSpeedAt(m.id)} ft` : ''].filter(Boolean).join(' · ');
@@ -139,19 +151,22 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
         <button key={m.id} type="button" className="form-card on stale" aria-pressed={true} title={T.formStaleTip}
           onClick={() => props.onForms(props.forms.filter((x) => x !== m.id))}>
           <AvatarBadge avatar={monsterAvatar(m)} size={32} />
-          <span><b>{m.name}</b><small>CR {m.cr} · {T.formStale(creatureTypeAt(m.id) !== 'beast')}</small></span>
+          <span><b>{m.name}</b><small>CR {m.cr} · {T.formStale(!isFusionForm(m.id) && creatureTypeAt(m.id) !== 'beast')}</small></span>
         </button>
       ))}
-      {list.map((m) => {
+      {ready && <BicimSuzgeci deger={suz} onChange={(x) => { setSuz(x); setKac(FORM_SAYFA); }} />}
+      {ready && uyan.length === 0 && <p className="mute" data-testid="form-bos">{D.sonucYok}</p>}
+      {gorunen.map((m) => {
         const on = props.forms.includes(m.id);
         return (
           <button key={m.id} type="button" className={`form-card${on ? ' on' : ''}`} aria-pressed={on} disabled={!on && full}
             onClick={() => props.onForms(on ? props.forms.filter((x) => x !== m.id) : [...props.forms, m.id])}>
             <AvatarBadge avatar={monsterAvatar(m)} size={32} />
-            <span><b>{m.name}</b><small>CR {m.cr} · {speed(m)}{isFusionForm(m.id) ? ` · ${T.formFusion}: ${fusionPurpose(m.id, getLang()) ?? ''}` : ''}</small></span>
+            <span><b>{m.name}</b><small>{[adTr(m.id), `CR ${m.cr}`, speed(m), isFusionForm(m.id) ? fusionLabel(m.id, T.formFusion) : ''].filter(Boolean).join(' · ')}</small></span>
           </button>
         );
       })}
+      {uyan.length > gorunen.length && <button type="button" className="ghost form-daha" data-testid="form-daha" onClick={() => setKac(kac + FORM_SAYFA)}>{D.dahaGoster(Math.min(FORM_SAYFA, uyan.length - gorunen.length))}</button>}
     </div>
     </Fold>
   );
