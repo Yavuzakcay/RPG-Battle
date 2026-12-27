@@ -312,3 +312,80 @@ export function autoSegment(data, w, h, o = {}) {
   const r = segment(data, w, h, { ...o, bgMask: a.bg });
   return { ...r, method: `oto/${r.method}`, ...extra, atilan: 0 };
 }
+
+// ---------------------------------------------------------------- ZAR-KESIM-7: dış çizgiden kesim
+// Zemine karışmış parıltılı sayfalar: parıltı yumuşak geçişlidir, zarın pikselleri (koyu dış çizgi; çizgi dışındaki alev,
+// yaprak, boynuz) keskin kenarlıdır. Kenardan dolgu keskin kenarda durur; parıltının tamamı zemindir. Dış çizgiyi eşikle
+// aramak yetmez: kimi basamak kahverengi, kiminde çizginin yerinde yaprak ya da alev var. Yalnız data/zar-kesim.json `cizgi`.
+
+/** Renk kutusu: { r, g, b: [en az, en çok], gr, gb: en az g−r, g−b }; verilmeyen sınır yok sayılır. */
+export function colorMatch(r, g, b, k) {
+  const inRange = (v, a) => !a || (v >= a[0] && v <= a[1]);
+  return inRange(r, k.r) && inRange(g, k.g) && inRange(b, k.b) && g - r >= (k.gr ?? -255) && g - b >= (k.gb ?? -255);
+}
+
+/** Cam: zarın içinden görünen macenta zemin → açık mavi yarı saydam (parlaklık yeşil kanalından). Macenta değilse null. */
+export function glassPixel(r, g, b, cam) {
+  if (Math.min(r, b) - g < cam.fark || b < cam.mavi) return null;
+  const t = g / 255;
+  return [...cam.renk.map((c) => Math.round(c + (255 - c) * t)), Math.round(cam.alfa[0] + (cam.alfa[1] - cam.alfa[0]) * t)];
+}
+
+/**
+ * `o`: { keskinlik (komşu piksel kanal farkı bundan büyükse kenar), koyu (dış çizgi: en büyük kanal ≤; soyulmaz), soy
+ * (kenarda kalan parıltı tarafı piksel turu), sacak (kenardan bu kadar piksel içeride mor zemin karışımı yansızlanır), cam (bkz.
+ * glassPixel; cam pikseline dokunulmaz), kopuk (renk kutusu: bu renkteki ayrık parça, hizasındaki zara katılır) }.
+ * Dönen `segment` ile aynı biçim; `data` içindeki kenar saçağını yerinde düzeltir.
+ */
+export function outlineSegment(data, w, h, o = {}) {
+  const step = o.onStep ?? (() => {});
+  step('cizgi');
+  const n = w * h, edge = o.keskinlik ?? 20, koyu = o.koyu ?? 45, soy = o.soy ?? 2;
+  const wall = new Uint8Array(n);
+  const differs = (i, j) => Math.abs(data[i * 3] - data[j * 3]) > edge || Math.abs(data[i * 3 + 1] - data[j * 3 + 1]) > edge || Math.abs(data[i * 3 + 2] - data[j * 3 + 2]) > edge;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (x < w - 1 && differs(i, i + 1)) wall[i] = wall[i + 1] = 1;
+    if (y < h - 1 && differs(i, i + w)) wall[i] = wall[i + w] = 1;
+  }
+  const bg = new Uint8Array(n); const stack = new Int32Array(n); let sp = 0;
+  const seed = (i) => { if (!bg[i] && !wall[i]) { bg[i] = 1; stack[sp++] = i; } };
+  for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+  while (sp) {
+    const i = stack[--sp]; const x = i % w, y = (i / w) | 0;
+    if (x > 0) seed(i - 1); if (x < w - 1) seed(i + 1); if (y > 0) seed(i - w); if (y < h - 1) seed(i + w);
+  }
+  for (let pass = 0; pass < soy; pass++) {
+    const add = [];
+    for (let i = 0; i < n; i++) {
+      if (bg[i] || Math.max(data[i * 3], data[i * 3 + 1], data[i * 3 + 2]) <= koyu) continue;
+      const x = i % w, y = (i / w) | 0;
+      if ((x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w])) add.push(i);
+    }
+    for (const i of add) bg[i] = 1;
+  }
+  step('bilesen');
+  const { comp, parts } = components(Uint8Array.from(bg, (v) => (v ? 0 : 1)), w, h);
+  const main = parts.slice().sort((a, b) => b.count - a.count).slice(0, NAMES.length);
+  const owner = new Map(main.map((p) => [p.id, p.id]));
+  if (o.kopuk) {
+    const hit = new Int32Array(parts.length);
+    for (let i = 0; i < n; i++) if (comp[i] >= 0 && colorMatch(data[i * 3], data[i * 3 + 1], data[i * 3 + 2], o.kopuk)) hit[comp[i]]++;
+    for (const p of parts) {
+      if (owner.has(p.id) || hit[p.id] < p.count * 0.5) continue;
+      const cx = (p.minX + p.maxX) / 2;
+      const die = main.find((m) => cx >= m.minX && cx <= m.maxX);
+      if (die) owner.set(p.id, die.id);
+    }
+  }
+  const c2 = Int32Array.from(comp, (v) => owner.get(v) ?? -1);
+  // Kenar saçağı: koyu çizgiye karışmış macenta (JPEG). Kırmızı ve mavi yeşile indirilir; pikselin şekli değişmez.
+  const depth = distanceMap(Uint8Array.from(c2, (v) => (v >= 0 ? 1 : 0)), w, h);
+  for (let i = 0; i < n; i++) {
+    if (c2[i] < 0 || depth[i] > (o.sacak ?? 8)) continue;
+    const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
+    if (Math.min(r, b) - g >= 20 && !(o.cam && glassPixel(r, g, b, o.cam))) data[i * 3] = data[i * 3 + 2] = g;
+  }
+  return finish('cizgi', data, w, h, bg, c2, partsOf(c2, w, h), `çizgi: keskinlik ${edge}; ${parts.length - owner.size} parça atıldı`);
+}

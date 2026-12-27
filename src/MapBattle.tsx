@@ -2539,7 +2539,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       if (left >= dikeyHexes(-alt, 2, state) + 1) { reset(); setPickHexCmd({ make: (h) => ({ type: 'vertical_move', actorId, toFt: 0, to: h }), hint: B.k66.climbHint }); setMode('pickHex'); setMenuOpen(false); return; }
       run({ type: 'vertical_move', actorId, toFt: Math.min(-5, alt + dikeyFtWithin(left, 2, state)) });
     } }] : []),
-    // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphazar) için
+    // Görev ALPHAZAR-RESTRAINED (yalnız arayüz): Game Master'ın yönettiği dalışlı canavar (`data/dalis.json`; Alphatain) için
     // "Dal" (bonus eylem, mevcut `dive` komutu). Yalnız Game Master bağlamı; yapılamıyorsa motorun nedeni.
     ...(contextFor(state, actorId).isGm && dalisSpec(state, actor)
       ? [{ key: 'dive', label: N.dive, cost: 'bonus' as const, reason: why({ type: 'dive', actorId }) ?? undefined,

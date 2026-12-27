@@ -33,7 +33,9 @@ const only = argv.includes('--yalniz') ? (argv[argv.indexOf('--yalniz') + 1] ?? 
 const themeIds = JSON.parse(fs.readFileSync(path.join(root, 'data/zar-gorselleri.json'), 'utf8')).themes.map((x) => x.id);
 const kesim = JSON.parse(fs.readFileSync(path.join(root, 'data/zar-kesim.json'), 'utf8'));
 const rawFiles = fs.existsSync(RAW) ? fs.readdirSync(RAW).filter((f) => /^zar-[a-z0-9-]+\.(jpg|png)$/.test(f)).sort() : [];
-const rawTheme = (f) => f.replace(/^zar-/, '').replace(/\.(jpg|png)$/, '');
+// Ham dosya eski kimliği taşıyorsa (data/eski-kimlik.json) yeni temaya yazılır.
+const ESKI = JSON.parse(fs.readFileSync(path.join(root, 'data/eski-kimlik.json'), 'utf8')).zar;
+const rawTheme = (f) => { const id = f.replace(/^zar-/, '').replace(/\.(jpg|png)$/, ''); return ESKI[id] ?? id; };
 const rawIds = rawFiles.map(rawTheme);
 const unknown = rawIds.filter((id) => !themeIds.includes(id));
 const noRaw = themeIds.filter((id) => !rawIds.includes(id));
@@ -58,7 +60,7 @@ async function runPass(files, extra, label) {
   await pool(files, JOBS, async (f) => {
     const theme = rawTheme(f); const i = wanted.indexOf(f) + 1;
     console.log(`[${i}/${N}] ${f} başladı${label}`);
-    const job = { file: path.join(RAW, f), theme, kutu: kesim.kutular?.[theme], oto: kesim.oto?.[theme], erodeMax: kesim.erozyonMax, write: WRITE, outDir: OUT, inspect: WRITE_INSPECT && (extra.inspectAll || (kesim.incele ?? []).includes(theme)), inspectDir: DOCS, ...extra.job };
+    const job = { file: path.join(RAW, f), theme, kutu: kesim.kutular?.[theme], oto: kesim.oto?.[theme], cizgi: kesim.cizgi?.[theme], erodeMax: kesim.erozyonMax, write: WRITE, outDir: OUT, inspect: WRITE_INSPECT && (extra.inspectAll || (kesim.incele ?? []).includes(theme)), inspectDir: DOCS, ...extra.job };
     const r = await runJob(WORKER, job, { timeoutMs: TIMEOUT });
     if (r.ok) {
       results.set(theme, r.result);

@@ -1,5 +1,5 @@
 /**
- * Görev OMEGA-DREN (kural sürümü 142): Omeganite/Omegazar Crimson Smoke'unun "en yüksek can düşüşü" (`drainMax`) alan yolunda
+ * Görev OMEGA-DREN (kural sürümü 142): Omegalith/Omegatain Crimson Smoke'unun "en yüksek can düşüşü" (`drainMax`) alan yolunda
  * `drainEvents` ile; taş ejderha ek kademesiyle (toplam < 15), 141 ve altında yok.
  */
 import { describe, expect, it } from 'vitest';
@@ -45,7 +45,7 @@ describe('OMEGA-DREN (142)', () => {
     expect(omegaDrenOn({ kuralSurumu: 141 })).toBe(false);
   });
 
-  it('Omeganite: kademe > 0 (toplam < 15) hedefin azami canı aldığı hasar kadar düşer; 141 düşmez', () => {
+  it('Omegalith: kademe > 0 (toplam < 15) hedefin azami canı aldığı hasar kadar düşer; 141 düşmez', () => {
     const yeni = breathe('omegadrake', 142, -20);
     const n = dealt(yeni.events);
     expect(n).toBeGreaterThan(0);
@@ -56,7 +56,7 @@ describe('OMEGA-DREN (142)', () => {
     expect((eski.after.combatants.A as Combatant).maxHp).toBe(400);
   });
 
-  it('Omegazar da düşürür; kademe 0 (toplam ≥ 15) düşürmez; Omeganair\'de azaltma verisi yok', () => {
+  it('Omegatain da düşürür; kademe 0 (toplam ≥ 15) düşürmez; Omegashard\'de azaltma verisi yok', () => {
     expect(drained(breathe('omegawyrm', 142, -20).events)).toHaveLength(1);
     const guclu = breathe('omegadrake', 142, 40);
     expect(dealt(guclu.events)).toBeGreaterThan(0);

@@ -78,7 +78,7 @@ describe('DENGE-SIFIR: taş ejderha denge katmanı 138 (`data/gem-tam3.json` `s1
   // Görev GEM-IMZA-DOGRULA: 140 (s140 katmanı), OMEGA-DREN: 142 (s142) için de aynı sınırlar.
   it.each([DENGE_SIFIR_VERSION, GEM_DOGRULA_VERSION, OMEGA_DREN_VERSION, GOVDE158_VERSION, SIGMA_GORUNMEZ_VERSION])('%i birleşik ayarda her kol ±%%25 (gerekçesiz) ve can sırası korunur', (V) => {
     for (const id of Object.keys({ ...GEM3.s138, ...GEM3.s140, ...GEM3.s142, ...GEM3.s158, ...GEM3.s159 }).filter((k) => !k.startsWith('_'))) {
-      // Yalnız o sürümde etkin katmanı olan kimlik (s142'deki Omegazar 140'ta katmansız).
+      // Yalnız o sürümde etkin katmanı olan kimlik (s142'deki Omegatain 140'ta katmansız).
       const a = gemAyarAt(id, V);
       if (!a) continue;
       const m = getMonster(id);

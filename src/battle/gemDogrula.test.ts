@@ -1,6 +1,6 @@
 /**
  * Görev GEM-IMZA-DOGRULA (kural sürümü 140, `gemDogrulaSurum.ts`): yüzücü yapay zekâsı menzilli tehditten yalnız kaçarken dalar
- * ve batık kalır (Alphatiny); Omega yutacağı rakibi tutarken kazmaz (yapay zekâ) ve Kadim'in tur sonu zorunlu kazısı işlemez.
+ * ve batık kalır (Alphadust); Omega yutacağı rakibi tutarken kazmaz (yapay zekâ) ve Kadim'in tur sonu zorunlu kazısı işlemez.
  * 139 ve altı eski davranış.
  */
 import { afterEach, describe, expect, it } from 'vitest';

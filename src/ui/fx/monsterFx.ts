@@ -111,7 +111,7 @@ export interface Kit {
 }
 
 const PUSH_WAIT = 200;
-/** Etkinin/eylemin yalın adı: "X: Frozen Dread" → Frozen Dread, "Swallow (Omeganair)" → Swallow. */
+/** Etkinin/eylemin yalın adı: "X: Frozen Dread" → Frozen Dread, "Swallow (Omegashard)" → Swallow. */
 const bare = (label: string): string[] => {
   const a = label.split(' (')[0]!.trim();
   return [label, a, ...(a.includes(': ') ? [a.split(': ')[0]!, a.slice(a.lastIndexOf(': ') + 2)] : [])];
