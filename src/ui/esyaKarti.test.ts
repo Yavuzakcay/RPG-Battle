@@ -19,7 +19,7 @@ describe('kart metni', () => {
     expect(kart('boomerang')).toMatch(/^Boomerang · 1d8 ezici · 20\/60 ft, geri döner \| Geri Dönüş/);
     expect(kart('boomerang-l7')).toMatch(/^Boomerang · 1d8 \+3 ezici · 20\/60 ft, geri döner \| Geri Dönüş · Element yuvası/);
     expect(kart('war-fan-l7')).toMatch(/^War Fan · 1d6 \+3 gök gürültüsü · yakın dövüş ya da 30\/60 ft · CHA \|/);
-    expect(kart('arcane-staff-l7')).toMatch(/^Quarterstaff · 1d8 \+3 kuvvet · yakın dövüş ya da 60\/120 ft, geri döner · INT \|/);
+    expect(kart('arcane-staff-l7')).toMatch(/^Quarterstaff · 1d8 \+3 kuvvet · yakın dövüş ya da 60\/120 ft, geri döner · büyü yeteneğiyle \|/);
     expect(kart('eye-medallion-l7')).toMatch(/^Medallion · 1d8 \+3 ışıltı · 60\/120 ft · CHA \|/);
     expect(kart('chakram-l7')).toMatch(/^Chakram · 1d6 \+3 kesici · yakın dövüş ya da 20\/60 ft/);
     expect(kart('whirlwind-katana')).toMatch(/^Katana · 1d8 \(1d10\) \+3 kesici · erişim 10 ft · STR ya da DEX \|/);

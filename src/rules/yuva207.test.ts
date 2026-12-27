@@ -23,7 +23,8 @@ describe('yuva yalnız giyilende', () => {
     expect(anahtar(kusan(kisi({}), 'Shadowknight Half Plate'))).toEqual(['shadowknight-half-plate']);
     expect(anahtar(kusan(kisi({ shield: true }), 'Deflector Knight Shield'))).toEqual(['$armor', 'deflector-knight-shield']);
     expect(anahtar(kusan(kisi({}), 'Armor, +1'))).toEqual(['$armor']);
-    expect(anahtar(kisi({ armorName: 'Zırhsız' }))).toEqual([]);
+    // TAS-VE-DORT-YER: zırhsızın kıyafetinin yuvası 5. seviyede (3. evre) açılır.
+    expect([4, 5, 9].map((level) => anahtar(kisi({ armorName: 'Zırhsız', level })))).toEqual([[], ['$armor'], ['$armor']]);
   });
   it('çantadaki büyülü zırhın yuvası yok', () => {
     const s = cikar(kusan(kisi({}), 'Shadowknight Half Plate', { duzSakla: true }), 'Shadowknight Half Plate');
@@ -58,7 +59,7 @@ describe('açıkta kalan taş çantaya döner', () => {
     const b = kusanmaGecisi(a.list);
     expect(b.list).toBe(a.list); expect(b.notlar).toEqual([]);
     // Büyülü eşyası olmayan zırhsız karakterde de.
-    expect(kusanmaGecisi([{ sheet: kisi({ armorName: 'Zırhsız', yuvalar: { $armor: [ATES] } }) }]).notlar[0]!.not.taslar).toEqual([ad(ATES)]);
+    expect(kusanmaGecisi([{ sheet: kisi({ armorName: 'Zırhsız', level: 4, yuvalar: { $armor: [ATES] } }) }]).notlar[0]!.not.taslar).toEqual([ad(ATES)]);
   });
   it('kopya olmaz; kaynaşmış taş zırhıyla, aile taşı ailesiyle kalır', () => {
     expect(yuvaDuzelt(kisi({ armorName: 'Zırhsız', itemNames: [ad(ATES)], yuvalar: { $armor: [ATES] } })).sheet).toMatchObject({ itemNames: [ad(ATES)] });

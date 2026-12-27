@@ -56,7 +56,7 @@ export const TIPLER: Tip[] = [
     ilerleme: { 4: [ASI, { cha: 2 }], 8: [ASI, { dex: 2 }], 12: [ASI, { cha: 2 }], 16: [ASI, { dex: 2 }], 19: ['boon-of-dimensional-travel', { dex: 1 }] },
     buyu: ['Vicious Mockery', 'True Strike', 'Dancing Lights', 'Healing Word', 'Dissonant Whispers', 'Faerie Fire', 'Feather Fall', 'Mirror Image', 'Invisibility', '~Heat Metal', 'Hypnotic Pattern', 'Slow', 'Greater Invisibility', 'Dimension Door', 'Freedom of Movement', 'Hold Monster', 'Mislead', 'Irresistible Dance', 'Prismatic Spray', 'Mind Blank', 'Power Word Stun', 'Prismatic Wall'],
     turBeceri: ['intimidation'], turFeat: 'alert',
-    esya: { olagandisi: ['Slippers of Spider Climbing', 'Boots of Elvenkind', 'Dust of Disappearance', 'Eversmoking Bottle'], nadir: ['Dagger of Venom', 'Glamoured Studded Leather', 'Potion of Invisibility'], cokNadir: [] } },
+    esya: { olagandisi: ['Slippers of Spider Climbing', 'Boots of Elvenkind', 'Dust of Disappearance', 'Eversmoking Bottle'], nadir: ['Glamoured Studded Leather', 'Potion of Invisibility', 'Cape of the Mountebank'], cokNadir: ['Manual of Quickness of Action'] } },
   { id: 'firtina-cagiran', baslik: ['Fırtına Çağıran', 'Stormcaller'],
     tanitim: ['Fırtına benim emrimle eser, şimşek benim elimde şekillenir. Düşmanlarım sadece benden değil, gökyüzünün gazabından da korkmalı.', 'The storm blows at my command and lightning takes shape in my hand. Fear me if you like, but fear the sky more.'],
     tur: 'human', sinif: 'cleric', altSinif: 'firtina-alani', cinsiyet: 'erkek', gecmis: 'munzevi', sira: 'wis,str,con,cha,int,dex', bonus: { wis: 2, str: 1 },

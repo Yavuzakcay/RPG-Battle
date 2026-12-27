@@ -554,7 +554,7 @@ function silahDegis(s: CharacterSheet, eski: string, yeni: string | null, duz?: 
   let x = esyaSil(s, eski);
   if (yeni) x = kusan(x, yeni);
   else if (duz && !x.weapons?.some((w) => w.name === duz)) x = { ...x, weapons: [...(x.weapons ?? []), { name: duz }] };
-  return { ...x, ...(ad && s.pactWeapon === eski ? { pactWeapon: ad } : {}), ...(ad && s.offHand === eski ? { offHand: ad } : {}) };
+  return withPactWeapon({ ...x, ...(ad && s.pactWeapon === eski ? { pactWeapon: ad } : {}), ...(ad && s.offHand === eski ? { offHand: ad } : {}) });
 }
 
 /** Önerilen aile eşyaları çıkar: ana silahın yerinde aynı türden düz silah, kalkanınkinde düz kalkan kalır. */
@@ -563,7 +563,7 @@ function takimiDuzle(s: CharacterSheet, oneri = s): CharacterSheet {
   return TAKIM_YERLERI.reduce((x, yer) => { const it = t[yer]; return it && x.itemNames.includes(it.name) ? yerDegis(x, yer, it.name, null) : x; }, s);
 }
 /** Bir yerin aile eşyası yenisiyle ya da (yoksa) düz eşyayla değişir. */
-function yerDegis(s: CharacterSheet, yer: (typeof TAKIM_YERLERI)[number], eski: string, yeni: string | null): CharacterSheet {
+export function yerDegis(s: CharacterSheet, yer: (typeof TAKIM_YERLERI)[number], eski: string, yeni: string | null): CharacterSheet {
   if (yer !== 'kalkan') return silahDegis(s, eski, yeni, yer === 'ana' ? aileTabani(kusanmaEsyasi(eski))?.name : undefined);
   const x = esyaSil(s, eski);
   return yeni ? kusan(x, yeni) : aileKalkaniMi(eski) ? { ...x, shield: true } : x;

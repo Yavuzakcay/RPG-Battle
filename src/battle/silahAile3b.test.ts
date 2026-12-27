@@ -20,12 +20,12 @@ import type { AttackOption, BattleState, Combatant } from './types';
 type Aile = { id: string; sinif: string; siniflar?: Array<[string, string]>; taban: string; ustalik: string; buyuSilahi: boolean; uyumKosul?: string; grup: string };
 const AILELER = aileler.silah as unknown as Aile[];
 /** Sınıf başına ilk on iki aile; ALT-SINIF-ESYA alt sınıflar için on dört aile daha ekledi. */
-const EK = ['knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier', 'war-axe', 'war-bow', 'war-yataghan', 'siege-hammer', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff', 'flying-sword', 'katana'];
+const EK = ['tide-trident', 'throwing-dagger', 'knight-sword', 'throwing-star', 'wrist-blade', 'crystal-dagger', 'duelist-rapier', 'war-axe', 'war-bow', 'war-yataghan', 'siege-hammer', 'headsman-axe', 'harpoon-gun', 'wayfarer-staff', 'flying-sword', 'katana'];
 const ILK = AILELER.filter((f) => !EK.includes(f.id));
 const nm = (id: string) => (items.find((i) => i.id === id) as { name: string }).name;
 const MASTERY: Record<string, string> = { Graze: 'graze', Cleave: 'cleave', Sap: 'sap', Topple: 'topple', Vex: 'vex', Nick: 'nick', Slow: 'slow', Push: 'push' };
 
-describe('SILAH-AILELERI 3b: 26 aile × 7 evre', () => {
+describe('SILAH-AILELERI 3b: 28 silah ailesi × 7 evre', () => {
   it('kullanıcının sınıf eşlemesi; 4 yakın, 4 menzilli, 4 hibrit; menzilli olanlar Asa, Göz Madalyonu, Yelpaze, Bumerang', () => {
     const sinif = Object.fromEntries(ILK.map((f) => [f.sinif, f.id]));
     expect(sinif).toEqual({ paladin: 'oath-greatsword', fighter: 'war-halberd', barbarian: 'rage-flail', cleric: 'censer-mace', wizard: 'arcane-staff',
@@ -47,7 +47,7 @@ describe('SILAH-AILELERI 3b: 26 aile × 7 evre', () => {
       expect(it.aile).toBe(f.id);
       expect(it.evre).toBe(n);
       expect(it.uyumSinif).toEqual(f.siniflar ? f.siniflar.map(([id]) => id) : [f.sinif]);
-      expect(it.attunement).toBe(true);
+      expect([it.attunement, it.yer]).toEqual([false, (f as { yer?: string }).yer]);
       expect(it.katalog?.taban).toBe(f.taban);
       expect((bag.esyalar as Record<string, unknown>)[it.id]).toEqual([f.taban]);
       expect(it.bonus?.weapon ?? 0).toBe(aileler.evreler[n - 1]!.bonus);

@@ -58,7 +58,7 @@ export function silahIkonYolu(s: Sahip, tabanId: string | undefined, esya?: stri
   return y ? yadigarKucuk(y) : esya ?? tabanId;
 }
 /** Aile eşyasının yadigâr çizimi; yadigârın kendisi olan ailede ailenin 7. evresi. */
-function aileIkonu(s: Sahip, it: Item | undefined): string | undefined {
+export function aileIkonu(s: Sahip, it: Item | undefined): string | undefined {
   const y = yadigarOlan(s, it);
   return y && it?.aile ? (yadigarAilesiMi(it.aile) ? `${it.aile}-l7` : yadigarKucuk(y)) : undefined;
 }

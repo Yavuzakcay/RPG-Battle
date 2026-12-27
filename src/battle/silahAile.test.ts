@@ -14,7 +14,7 @@ import { itemBag } from './paket/bag';
 import { P1, mk } from './fixtures';
 import { blankCharacter, characterIssues } from '../rules/builder';
 import { activeItemNames, classLockMet, type CharacterSheet } from '../rules/stats';
-import { type SocketHost, evreTier, familySpellWeapon, socketHosts, socketParts, socketProblem, socketedStones, socketItemNames, stoneHostKinds, weaponSocketHits } from '../rules/sockets';
+import { type SocketHost, STONE_IDS, stoneOf, evreTier, familySpellWeapon, socketHosts, socketParts, socketProblem, socketedStones, socketItemNames, stoneHostKinds, weaponSocketHits } from '../rules/sockets';
 import { DEMO_SHEETS } from '../demo';
 import { items } from '../data';
 import aileler from '../../data/esya-aileleri.json';
@@ -34,35 +34,31 @@ describe('SILAH-AILELERI 3a: aile konağı ve taş kuralları', () => {
     for (const n of [1, 2]) expect(fam(ranger({ itemNames: [nm(`boomerang-l${n}`)] }))).toEqual([]);
     for (const [n, tier] of [[3, 1], [4, 1], [5, 2], [6, 2], [7, 3]] as const) {
       const h = fam(ranger({ itemNames: [nm(`boomerang-l${n}`)] }));
-      expect(h).toEqual([{ key: 'boomerang', name: nm(`boomerang-l${n}`), slots: 1, tier, family: 'boomerang', weapon: true }]);
+      expect(h).toEqual([{ key: 'boomerang', name: nm(`boomerang-l${n}`), slots: 1, tier, family: 'boomerang', weapon: true, yer: 'yan' }]);
     }
     // Bir aileden tek konak (ikinci eşya oluşturucu sorunu).
     expect(fam(ranger({ itemNames: [nm('boomerang-l3'), nm('boomerang-l5')] }))).toHaveLength(1);
   });
 
-  it('takılma: Sv.3 yalnız L7 ve yalnız İlkel taş; benzersiz taş ve İlkel taş birbirinin konağına girmez', () => {
+  it('takılma: Sv.3 yalnız L7de; aynı boss taşı Hex\'in zırhına da girer, normal zırha 17. seviyede', () => {
     const [l3, l5, l7] = [3, 5, 7].map((n) => fam(ranger({ itemNames: [nm(`boomerang-l${n}`)] }))[0]!) as [SocketHost, SocketHost, SocketHost];
     expect(socketProblem(l3, 'cracked-elemental-stone-fire')).toBeNull();
     expect(socketProblem(l3, 'awakened-elemental-stone-fire')).toBe('kademe');
     expect(socketProblem(l5, 'awakened-elemental-stone-fire')).toBeNull();
-    expect(socketProblem(l5, 'primal-elemental-stone-fire')).toBe('ozel');
-    expect(socketProblem(l7, 'primal-elemental-stone-fire')).toBeNull();
-    expect(socketProblem(l7, 'ember-core')).toBe('ozel');
+    expect(socketProblem(l5, 'ember-core')).toBe('ozel');
+    expect(socketProblem(l7, 'ember-core')).toBeNull();
     const hex = socketHosts({ ...DEMO_SHEETS.BOR, itemNames: [nm('kaltakkirans-paladin-armor')] } as CharacterSheet).find((h) => h.key === 'kaltakkirans-paladin-armor')!;
-    expect(socketProblem(hex, 'primal-elemental-stone-fire')).toBe('ozel');
     expect(socketProblem(hex, 'ember-core')).toBeNull();
-    // Normal zırh Sv.3 almaz (İlkel de).
-    const armor = socketHosts({ ...DEMO_SHEETS.BOR, armorName: 'Chain Mail', itemNames: [] } as CharacterSheet)[0]!;
-    expect(socketProblem(armor, 'primal-elemental-stone-fire')).toBe('ozel');
-    expect(stoneHostKinds('primal-elemental-stone-fire')).toEqual(['silah', 'kalkan']);
-    expect(stoneHostKinds('cracked-elemental-stone-fire')).toContain('silah');
-    expect(stoneHostKinds('ember-core')).toEqual(['ozel']);
+    const armor = (level: number) => socketHosts({ ...DEMO_SHEETS.BOR, level, armorName: 'Chain Mail', itemNames: [] } as CharacterSheet)[0]!;
+    expect([1, 8, 11, 16, 17].map((n) => socketProblem(armor(n), 'ember-core'))).toEqual(['ozel', 'ozel', 'ozel', 'ozel', null]);
+    expect(stoneHostKinds('ember-core')).toEqual(['zirh', 'cubbe', 'kalkan', 'silah', 'odak', 'ozel']);
+    expect(stoneHostKinds('cracked-elemental-stone-fire')).not.toContain('ozel');
   });
 
   it("Hex'in yuva çıktısı aile konağı varken de aynı", () => {
     const SV3 = ['ember-core', 'frost-heart', 'storm-spire', 'resonance-seal', 'dissolution-drop'];
     const base = { ...DEMO_SHEETS.BOR, itemNames: [nm('kaltakkirans-paladin-armor')], yuvalar: { 'kaltakkirans-paladin-armor': SV3 } } as CharacterSheet;
-    const withFam = { ...base, itemNames: [...base.itemNames, nm('boomerang-l7')], yuvalar: { ...base.yuvalar, boomerang: ['primal-elemental-stone-fire'] } } as CharacterSheet;
+    const withFam = { ...base, itemNames: [...base.itemNames, nm('boomerang-l7')], yuvalar: { ...base.yuvalar, boomerang: ['cracked-elemental-stone-fire'] } } as CharacterSheet;
     expect(socketParts(withFam)).toEqual(socketParts(base));
   });
 
@@ -82,8 +78,9 @@ describe('SILAH-AILELERI 3a: aile konağı ve taş kuralları', () => {
     expect(socketItemNames(s2)).toEqual([]);
     expect(activeItemNames(s2)).not.toContain(nm('awakened-elemental-stone-cold'));
     expect(weaponSocketHits(s2)).toMatchObject([{ dice: '2d6', type: 'cold', tier: 2, once: false }]);
-    const s3 = ranger({ itemNames: [nm('boomerang-l7')], yuvalar: { boomerang: ['primal-elemental-stone-necrotic'] } });
-    expect(weaponSocketHits(s3)).toMatchObject([{ dice: '2d8', type: 'necrotic', tier: 3, once: true }]);
+    const s3 = ranger({ itemNames: [nm('boomerang-l7')], yuvalar: { boomerang: ['sepulcher-orb'] } });
+    expect(weaponSocketHits(s3)).toMatchObject([{ dice: '2d8', type: 'necrotic', tier: 3, once: false }]);
+    expect(weaponSocketHits({ ...s3, dortYerEski: true })).toMatchObject([{ dice: '2d8', type: 'necrotic', tier: 3, once: true }]);
   });
 });
 
@@ -91,13 +88,13 @@ describe('SILAH-AILELERI 3a: sınıfa kilitli uyum', () => {
   it('tek ve çoklu sınıf: kilit karşılanmazsa eşya etkisiz ve oluşturucu söyler', () => {
     const it = items.find((i) => i.id === 'boomerang-l2')!;
     expect(classLockMet(it, { classId: 'ranger', level: 3 })).toBe(true);
-    expect(classLockMet(it, { classId: 'fighter', level: 3 })).toBe(false);
-    expect(classLockMet(it, { classId: 'fighter', level: 5, classes: [{ classId: 'fighter', level: 3 }, { classId: 'ranger', level: 2 }] })).toBe(true);
+    expect(classLockMet(it, { classId: 'bard', level: 3 })).toBe(false);
+    expect(classLockMet(it, { classId: 'bard', level: 5, classes: [{ classId: 'bard', level: 3 }, { classId: 'ranger', level: 2 }] })).toBe(true);
     expect(classLockMet(it, {})).toBe(true);
     expect(activeItemNames(ranger({ itemNames: [it.name] }))).toEqual([it.name]);
-    expect(activeItemNames(ranger({ classId: 'fighter', itemNames: [it.name] }))).toEqual([]);
+    expect(activeItemNames(ranger({ classId: 'bard', itemNames: [it.name] }))).toEqual([]);
     const c = blankCharacter('f1');
-    const f = { ...c, sheet: { ...c.sheet, classId: 'fighter', itemNames: [it.name] } };
+    const f = { ...c, sheet: { ...c.sheet, classId: 'bard', itemNames: [it.name] } };
     expect(characterIssues(f).some((x) => x.step === 'equipment' && x.text.includes(it.name) && x.text.includes('Ranger'))).toBe(true);
   });
 
@@ -146,15 +143,18 @@ describe('SILAH-AILELERI 3a: savaşta taş ek hasarı', () => {
     expect(e.extra?.find((x) => x.type === 'fire')?.rolls.length).toBe(2);
   });
 
-  it('Sv.3 turda bir; büyü silahı olmayan ailede silahın türü değişmez', () => {
-    const s = arena(CURRENT_RULES, ranger({ itemNames: [nm('boomerang-l7')], yuvalar: { boomerang: ['primal-elemental-stone-radiant'] } }));
-    expect(s.combatants.A!.itemHits).toContainEqual(expect.objectContaining({ dice: '2d8', type: 'radiant', bound: 'dart#boomerang-l7', turdaBir: 'tas:boomerang' }));
+  it('Sv.3 her isabette (216 ve altında turda bir); büyü silahı olmayan ailede silahın türü değişmez', () => {
+    const k = ranger({ itemNames: [nm('boomerang-l7')], yuvalar: { boomerang: ['blinding-sun-shard'] } }), s = arena(CURRENT_RULES, k);
+    const ek = (x: BattleState) => x.combatants.A!.itemHits!.filter((h) => h.bound === 'dart#boomerang-l7' && h.type === 'radiant');
+    expect(ek(s)).toEqual([expect.objectContaining({ dice: '2d8' })]);
+    expect(ek(s)[0]!.turdaBir).toBeUndefined();
+    expect(ek(arena(216, k))).toEqual([expect.objectContaining({ dice: '2d8', turdaBir: 'tas:boomerang' })]);
     expect(familySpellWeapon('boomerang')).toBe(false);
     expect(opt(s, 'dart', true).damageType).toBe('bludgeoning');
   });
 
-  it('sınıf kilidi savaşta da: Fighter elindeki L3 bumerang düz Dart, taş eki yok', () => {
-    const s = arena(CURRENT_RULES, ranger({ classId: 'fighter', itemNames: [nm('boomerang-l3')], yuvalar: { boomerang: ['cracked-elemental-stone-fire'] } }));
+  it('sınıf kilidi savaşta da: Bard elindeki L3 bumerang düz Dart, taş eki yok', () => {
+    const s = arena(CURRENT_RULES, ranger({ classId: 'bard', itemNames: [nm('boomerang-l3')], yuvalar: { boomerang: ['cracked-elemental-stone-fire'] } }));
     expect(opt(s, 'dart', true).damage).toMatch(/^1d4/);
     expect(s.combatants.A!.itemHits ?? []).toEqual([]);
   });
@@ -169,15 +169,15 @@ describe('SILAH-AILELERI 3a: savaşta taş ek hasarı', () => {
 });
 
 describe('SILAH-AILELERI 3a: veri ve üretici', () => {
-  it('bumerang 7 evre: kimlik, bonus, nadirlik, sınıf, uyum, taban bağı', () => {
+  it('bumerang 7 evre: kimlik, bonus, nadirlik, sınıf, yer, taban bağı', () => {
     const ev = aileler.evreler;
     for (const e of ev) {
       const it = items.find((i) => i.id === `boomerang-l${e.evre}`)!;
       expect(it, `boomerang-l${e.evre}`).toBeDefined();
       expect(it.aile).toBe('boomerang');
       expect(it.evre).toBe(e.evre);
-      expect(it.attunement).toBe(true);
-      expect(it.uyumSinif).toEqual(['ranger']);
+      expect([it.attunement, it.yer]).toEqual([false, 'yan']);
+      expect(it.uyumSinif).toEqual(['ranger', 'barbarian', 'fighter']);
       expect(it.bonus?.weapon ?? 0).toBe(e.bonus);
       expect(it.katalog?.nadirlik).toBe(e.nadirlik);
       expect(it.katalog?.fiyatGp).toBe(e.fiyatGp);
@@ -185,12 +185,12 @@ describe('SILAH-AILELERI 3a: veri ve üretici', () => {
     }
   });
 
-  it('10 İlkel taş; Sv.3 Mühür Ruhlarında ganimetEk aynı türden', () => {
-    for (const t of ELEM) expect(items.some((i) => i.id === `primal-elemental-stone-${t}`), t).toBe(true);
-    const sv3 = (muhur.canavarlar as Array<{ id: string; kademe?: number; ganimet?: string; ganimetEk?: string }>).filter((b) => b.kademe === 3);
-    expect(sv3).toHaveLength(10);
-    for (const b of sv3) expect(b.ganimetEk, b.id).toMatch(/^primal-elemental-stone-/);
-    expect(new Set(sv3.map((b) => b.ganimetEk)).size).toBe(10);
+  it('30 element taşı: 10 tür × 3 kademe; İlkel taş ve ek ganimeti hiçbir yerde yok (TAS-VE-DORT-YER)', () => {
+    for (const kademe of [1, 2, 3]) expect(STONE_IDS.filter((id) => stoneOf(id)!.kademe === kademe).map((id) => stoneOf(id)!.tur).sort(), String(kademe)).toEqual([...ELEM].sort());
+    expect(items.filter((i) => /primal/i.test(`${i.id} ${i.name}`)).map((i) => i.id)).toEqual([]);
+    const sv3 = (muhur.canavarlar as Array<{ kademe?: number; ganimet?: string }>).filter((b) => b.kademe === 3);
+    expect(new Set(sv3.map((b) => b.ganimet)).size).toBe(10);
+    expect(JSON.stringify(muhur)).not.toContain('ganimetEk');
   });
 
   it('üretici idempotent (ikinci çalıştırma değişiklik yazmaz)', () => {

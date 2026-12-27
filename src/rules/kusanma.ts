@@ -471,7 +471,9 @@ function esyaSil0(raw: CharacterSheet, ad: string): CharacterSheet {
 /** Kuşanınca işe yarar mı: silahta yetkinlik, zırhta eğitim ve AC düşmemesi, kalkanda eğitim ve boş el. */
 export function kusanmaUygun(raw: CharacterSheet, it: Item): boolean {
   const s = eskidenKusan(raw).sheet, t = kusanmaTuru(it);
-  if (t === 'silah') return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n) as Weapon; return sheetWeaponProficient(s, w) && !(kusanmaGorunumu(s).shield && w.twoHanded && !w.twoHandedUnlessMounted); });
+  // Koşullu eşyanın (Pakt Kılıcı) koşulu tutuyorsa yetkinliği de verir (Pact of the Blade).
+  const kosullu = !!it.uyumKosul && !takmaEngeli(s, it);
+  if (t === 'silah') return tabanAdaylari(it).some((n) => { const w = weapons.find((x) => x.name === n) as Weapon; return (kosullu || sheetWeaponProficient(s, w)) && !(kusanmaGorunumu(s).shield && w.twoHanded && !w.twoHandedUnlessMounted); });
   if (t === 'kalkan') return sheetArmorProficient(s, 'shield') && (!!s.shield || (!s.offHand && !ikiElliVar(kusanmaGorunumu(s))));
   if (t === 'kol') return !kusanmaGorunumu(s).shield;
   if (t === 'odak') return true;
@@ -558,7 +560,7 @@ const satir = (ad: string, s: Pick<CharacterSheet, 'esyaTaban'>): KusanmaSatiri 
 /** Karakterin kuşandıkları (zırh, kalkan, silahlar) ve çantadakiler; kart, Akın ve oluşturucu bunu çizer. */
 export function kusanmaSatirlari(raw: CharacterSheet): { ustunde: KusanmaSatiri[]; canta: KusanmaSatiri[] } {
   const s = kusanmaGorunumu(raw), g = giyilenler(raw);
-  const ads = [g.zirh?.name ?? (s.armorName === ZIRHSIZ ? null : s.armorName), g.kalkan?.name ?? g.kol?.name ?? (s.shield ? 'Shield' : null), ...(s.weapons ?? []).map(girdiAdi)];
+  const ads = [g.zirh?.name ?? (s.armorName === ZIRHSIZ ? null : s.armorName), g.kalkan?.name ?? g.kol?.name ?? (s.shield ? 'Shield' : null), ...(s.weapons ?? []).map(girdiAdi), ...s.itemNames.filter((n) => esyaOf(n)?.odak)];
   const f = (l: Array<string | null>) => l.flatMap((n) => { const x = n ? satir(n, s) : null; return x ? [x] : []; });
   return { ustunde: f(ads), canta: f(s.canta ?? []).map((x) => (x.tur === 'kol' ? { ...x, kapali: true as const } : x)) };
 }

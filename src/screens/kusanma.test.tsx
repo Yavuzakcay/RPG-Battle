@@ -56,7 +56,7 @@ describe('oluşturucu Donanım', () => {
     expect(say(w, 'silah', true)[0]).toBeLessThan(say(w, 'silah', false)[0]);
     expect(say(w, 'zirh', true)[0]).toBeLessThan(say(w, 'zirh', false)[0]);
     expect(say(w, 'silah', false)[1]).toBe(24);
-    const hepsi = items.filter((i) => kusanmaTuru(i) === 'silah' && !i.gizli).length;
+    const hepsi = items.filter((i) => ['silah', 'odak'].includes(kusanmaTuru(i)!) && !i.gizli).length;
     expect(say(w, 'silah', false)[0]).toBe(hepsi);
     expect(say(kusan(w, 'Starcleave'), 'silah', false)[0]).toBe(hepsi - 1);
   });

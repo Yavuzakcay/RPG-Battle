@@ -410,11 +410,13 @@
      { "ad": "Eversmoking Bottle" }
     ],
     "nadir": [
-     { "ad": "Dagger of Venom" },
      { "ad": "Glamoured Studded Leather" },
-     { "ad": "Potion of Invisibility" }
+     { "ad": "Potion of Invisibility" },
+     { "ad": "Cape of the Mountebank" }
     ],
-    "cokNadir": []
+    "cokNadir": [
+     { "ad": "Manual of Quickness of Action" }
+    ]
    }
   },
   {

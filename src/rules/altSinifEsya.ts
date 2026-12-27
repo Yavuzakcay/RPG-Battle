@@ -131,7 +131,7 @@ export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): Aileler | nu
   const es = D.cevikEs[s.classId]?.[l.ana];
   return es && gucluYetenek(s) === 'dex' ? { ...l, ana: es } : l;
 }
-const evreEsyasi = (aile: string, evre: number): Item | undefined => items.find((i) => i.aile === aile && i.evre === evre);
+export const evreEsyasi = (aile: string, evre: number): Item | undefined => items.find((i) => i.aile === aile && i.evre === evre);
 /** Aile silahının tabanı (küçük asada ve kalkanda yok). */
 export const aileTabani = (it: Item | null | undefined): Weapon | undefined => weapons.find((w) => w.id === it?.katalog?.taban);
 /** Silahın kendisi ya da tabanı Finesse mi (yatağan: tabanı Longsword). */

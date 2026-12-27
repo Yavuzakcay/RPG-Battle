@@ -4,15 +4,16 @@
  * `[seçim, seviye, bırakıldığı seviye]`); N. seviye hâli plandan süzülür. Kaydedilen karakter bildiğimiz karakterdir, plana bağlı kalmaz.
  */
 import veri from '../../../data/hazir-karakterler.json';
-import { getClass, races } from '../../data';
+import { getClass, items, races, weapons } from '../../data';
 import type { Ability } from '../../rules/abilities';
 import { subclassLevel } from '../../rules/classFeatures';
 import type { Advancement } from '../../rules/advancement';
 import type { MagicInitiatePick } from '../../rules/backgrounds';
 import { newCharacter, type SavedCharacter } from '../../rules/builder';
-import { aileKalkaniMi, aileTabani, esyaSayisi, onerilenTakim, takimAdlari, yerineGectigi } from '../../rules/altSinifEsya';
+import { aileEsyasiMi, aileKalkaniMi, aileTabani, esyaSayisi, onerilenTakim, takimAdlari, yerineGectigi } from '../../rules/altSinifEsya';
 import { itemTier } from '../../rules/itemCategory';
-import { kusan, kusanmaEsyasi, tabanAdaylari } from '../../rules/kusanma';
+import { girdiAdi, kusan, kusanmaEsyasi, silahGirdileri, tabanAdaylari } from '../../rules/kusanma';
+import { invocationKit } from '../../rules/invocations';
 import type { Skill } from '../../rules/skills';
 import type { CharacterSheet } from '../../rules/stats';
 import { findSubclass, subclassPlainName } from '../../rules/subclasses';
@@ -54,7 +55,9 @@ export const silahlarAt = (p: HazirPlan, level: number): string[] => (p.altSilah
 export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const n = esyaSayisi(level);
   // TAS-VE-DORT-YER: ana silah, kalkan ve yan silah eşlemeden; kendi nadirliklerinin ilk eşyalarıdır, sayı aynı kalır (1. evre sayılmaz).
-  const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz), silah = silahlarAt(p, level);
+  const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz), kol = takim.kalkan?.kolKalkani ? takim.kalkan : undefined, silah = silahlarAt(p, level);
+  // Alt sınıf açılmadan da kalkanlı plan kalkanla başlar (Katlanır Kalkan yerine aynı evrenin kalkanı).
+  if (kol && duz.shield) takim.kalkan = items.find((i) => i.yer === 'kalkan' && !i.kolKalkani && i.evre === kol.evre) ?? kol;
   const aile = takimAdlari(takim).map((ad) => { const it = kusanmaEsyasi(ad)!; return { it, e: { ad, ...(aileTabani(it) ? { yerine: yerineGectigi(it, silah) ?? '' } : {}) } as HazirEsya }; });
   const kendi = (t: Nadirlik): HazirEsya[] => aile.filter((x) => x.it.evre !== 1 && itemTier(x.it) === t).map((x) => x.e);
   const plan = (k: Nadirlik): HazirEsya[] => p.esya[k].filter((e) => !e.birak || level < e.birak);
@@ -102,6 +105,11 @@ function duzKarakter(p: HazirPlan, level: number, id = p.id): SavedCharacter {
 export function hazirKarakter(p: HazirPlan, o: HazirSecenek = {}): SavedCharacter {
   const level = o.seviye ?? HAZIR_SEVIYE, c = duzKarakter(p, level, o.id);
   const s = o.esyali === false ? { ...c.sheet } : esyalarAt(p, level).reduce(esyayiVer, c.sheet.shield && !esyalarAt(p, level).some((e) => aileKalkaniMi(e.ad)) ? { ...c.sheet, shield: false } : c.sheet);
+  // Pact of the Blade: pact silahı alt sınıfın ana silahı, yoksa planın ilk yakın dövüş silahı.
+  if (invocationKit(s.classId, level, s.invocations).pactWeapon) {
+    const yakin = silahGirdileri(s).filter((w) => !weapons.find((x) => x.name === w.name)?.ranged).map(girdiAdi), ana = yakin.find(aileEsyasiMi) ?? yakin[0];
+    if (ana) s.pactWeapon = ana;
+  }
   s.name = suggestedName(c.id, s, o.takenNames);
   const feat = suren(p.featBeceri, level);
   return { ...c, hazirIz: { id: p.id, esyali: o.esyali !== false }, classSkills: suren(p.sinifBeceri, level), otherSkills: [...p.turBeceri], ...(feat.length ? { featSkills: feat } : {}), sheet: s };
