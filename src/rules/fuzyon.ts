@@ -15,6 +15,7 @@
  * - Görev FUZYON-50 (yalnız yeni 20 kayıt; ilk 26 aynı): `boyut: 'ortalama'` boyut basamaklarının ortalaması (buçuk yukarı), ya da
  *   sabit boyut (Dev Sivrisinek: Huge). `yalnizStat` ebeveyn yalnız sayıları verir (yetenek, AC, can, hız, duyu, CR): özellik,
  *   saldırı ve Multiattack gelmez (Dev Sivrisinek'in fil boyu vekili; saldırısı yalnız Stirge'nin kan emmesi).
+ * - Görev FUZYON-56 (altı kayıt): boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna`da.
  */
 import type { CreatureSize, Monster, MonsterAttack } from '../data/types';
 import type { Ability } from './abilities';
@@ -46,6 +47,7 @@ export type FuzyonBoyut = 'ortalama' | CreatureSize;
 /**
  * FUZYON-50 ek (kullanıcı kararı 2026-12-21): "statlar ebeveyn ortalaması" kuralının bilinçli istisnası. Ortalama kayıt üretildikten
  * sonra yalnız verilen alanlar değişir; yeni eylem türü yok (saldırı yine yakın dövüş, Multiattack yine iki saldırı).
+ * FUZYON-56 (kullanıcı kararı: boy ve CR sabit): `hiz` ve saldırıda `zar`/`ekZar`.
  */
 export interface FuzyonIstisna {
   cr?: string;
@@ -56,8 +58,13 @@ export interface FuzyonIstisna {
   bonusEk?: number;
   /** Hasar zarı bu kadar kademe yukarı (d4 → d6 → d8 → d10 → d12). */
   zarKademe?: number;
-  /** Ebeveynin saldırı adı → füzyondaki ad ve hasar türü (zar ve bonus ortalamadan). */
-  saldiri?: Record<string, { ad: string; tur?: string }>;
+  /**
+   * Ebeveynin saldırı adı → füzyondaki ad ve hasar türü (zar ve bonus ortalamadan). FUZYON-56: `zar` hasar zarı ("2d8": yetenek değiştiricisi
+   * eklenir; "1": sabit hasar), `ekZar` ebeveynin ek hasar zarının yerine (türü ebeveynden; Sting zehri).
+   */
+  saldiri?: Record<string, { ad: string; tur?: string; zar?: string; ekZar?: string }>;
+  /** FUZYON-56: çizimdeki hayvanın hareketi: verilen hız ortalamanın yerine (0: o hız yok). */
+  hiz?: Partial<Record<HizTuru, number>>;
 }
 const ZAR_KADEME = [4, 6, 8, 10, 12];
 const kademe = (zar: string, n: number) => zar.replace(/d(\d+)$/, (_m, y: string) => {
@@ -130,7 +137,7 @@ const ortalama = (dice: string): number => {
 };
 const zarYaz = (zar: string, k: number) => `${zar}${k > 0 ? `+${k}` : k < 0 ? `-${-k}` : ''}`;
 const ekOrtalama = (ek: unknown): number => {
-  const e = ek as { extra?: Array<{ dice: string }> } | undefined;
+  const e = ek as { extra?: Array<{ dice: string; type: string }> } | undefined;
   return (e?.extra ?? []).reduce((t, x) => t + ortalama(x.dice), 0);
 };
 
@@ -169,7 +176,7 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
   const pb = profOfCr(crEtiket);
 
   // Hızlar.
-  const yurume = ortHiz(A.hiz.walk ?? A.m.speed, B.hiz.walk ?? B.m.speed);
+  const yurume = ist.hiz?.walk ?? ortHiz(A.hiz.walk ?? A.m.speed, B.hiz.walk ?? B.m.speed);
   const hiz: Partial<Record<HizTuru, number>> = { walk: yurume };
   for (const t of ['swim', 'fly', 'climb', 'burrow'] as const) {
     const a = t === 'fly' && A.ucmaYok ? undefined : A.hiz[t];
@@ -177,6 +184,7 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     const v = a && b ? ortHiz(a, b) : (a ?? b);
     if (v) hiz[t] = v;
   }
+  for (const [t, v] of Object.entries(ist.hiz ?? {}) as Array<[HizTuru, number]>) { if (v) hiz[t] = v; else delete hiz[t]; }
   // Duyular.
   const duyu: Partial<Record<DuyuTuru, number>> = {};
   for (const t of ['darkvision', 'blindsight', 'tremorsense', 'truesight'] as const) {
@@ -202,18 +210,20 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
   const attacks: MonsterAttack[] = secilen.map(({ e, a }) => {
     const yetenek = saldiriYetenegi(e.m, a);
     const mod = abilityMod(abilities[yetenek]);
-    const p = zarParca(a.damageDice as string);
-    const dice = p.zar ? zarYaz(ist.zarKademe ? kademe(p.zar, ist.zarKademe) : p.zar, mod) : String(p.k);
     const yeni = ist.saldiri?.[a.name];
+    const p = zarParca(yeni?.zar ?? (a.damageDice as string));
+    const dice = p.zar ? zarYaz(ist.zarKademe ? kademe(p.zar, ist.zarKademe) : p.zar, mod) : String(p.k);
     const yeniAd = yeni?.ad ?? (ayni ? `${a.name} (${e.ad})` : a.name);
     const type = yeni?.tur ?? a.damageType ?? 'bludgeoning';
     const avgTxt = p.zar ? `${Math.max(1, Math.floor(ortalama(dice)))} (${dice.replace(/([+-])/, ' $1 ')})` : dice;
     saldirilar.push({ ebeveyn: e.m.id, ad: a.name, yeniAd, yetenek });
-    if (e.ekler?.[a.name]) riders[yeniAd] = e.ekler[a.name];
+    const ek = e.ekler?.[a.name] as { extra?: Array<{ dice: string; type: string }> } | undefined;
+    if (ek) riders[yeniAd] = yeni?.ekZar && ek.extra ? { ...ek, extra: ek.extra.map((x) => ({ ...x, dice: yeni.ekZar })) } : ek;
     return {
       // Ek etki metni üreticide ebeveynin İngilizce açıklamasından eklenir (kayıttaki `rider` alanı ebeveyninki).
       name: yeniAd, bonus: pb + mod + (ist.bonusEk ?? 0), damage: `${avgTxt} ${tip(type)} damage.`, damageDice: dice, damageType: type,
-      ...(a.rider ? { rider: a.rider } : {}),
+      // `ekZar` verildiyse kayıttaki metnin ek hasar zarı da ondan ("+ 2d4 poison" → "+ 1d6 poison").
+      ...(a.rider ? { rider: yeni?.ekZar ? (ek?.extra ?? []).reduce((r, x) => r.replace(`${x.dice} ${x.type}`, `${yeni.ekZar} ${x.type}`), a.rider) : a.rider } : {}),
       ranged: !!a.ranged, ...(a.reachFt !== undefined ? { reachFt: a.reachFt } : {}), ...(a.range ? { range: a.range } : {}),
       ...(multi ? { repeat: 1 } : {}),
     };

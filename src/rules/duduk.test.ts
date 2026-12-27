@@ -38,9 +38,9 @@ describe('16 düdük', () => {
     const en = enJson.esyalar as Record<string, unknown>;
     for (const id of DUDUK_IDS) expect(JSON.stringify([items.find((i) => i.id === id), en[id]])).not.toMatch(kotu);
   });
-  it('genel düdükler: 90 hayvan ve 50 füzyon, CR sınırı içeride ve dışarıda', () => {
+  it('genel düdükler: 90 hayvan ve 56 füzyon, CR sınırı içeride ve dışarıda', () => {
     const g = genelYaratiklar().map(yaratikBilgisi);
-    expect([g.filter((x) => x.genel === 'hayvan').length, g.filter((x) => x.genel === 'fuzyon').length]).toEqual([90, 50]);
+    expect([g.filter((x) => x.genel === 'hayvan').length, g.filter((x) => x.genel === 'fuzyon').length]).toEqual([90, 56]);
     const sinir = { 'wooden-whistle': 0.5, 'steel-whistle': 2, 'silver-whistle': 4, 'golden-whistle': 6, 'diamond-whistle': Infinity };
     for (const [d, en] of Object.entries(sinir)) for (const x of g) expect(cagriEngeli(cagiran([d], 1), d, x)?.kod ?? null, `${d} ${x.id}`).toBe(x.cr <= en ? null : 'cr');
     expect(engel('diamond-whistle', 'tarrasque')).toBe('tur');
@@ -98,7 +98,7 @@ describe('Game Master izni', () => {
     expect(cagriKartlari(cagiranBilgisi(izinliC, true), 'wooden-whistle', []).map((k) => [k.m.id, k.engel?.kod ?? null])).toEqual([['wolf', null], ['tyrannosaurus-rex', 'cr']]);
     expect(cagriHali(cagiranBilgisi(izinliC, true))).toBe('hazir');
     expect(cagriHali(cagiranBilgisi(CH, true))).toBe('yok');
-    expect(cagriKartlari(cagiranBilgisi(c, false), 'wooden-whistle', [])).toHaveLength(140);
+    expect(cagriKartlari(cagiranBilgisi(c, false), 'wooden-whistle', [])).toHaveLength(146);
   });
   it('süzgeçler: arama, sık yoldaşın adı, CR, tür, uçar, yüzer, renk', () => {
     const b = cagiranBilgisi(duduklu('diamond-whistle', 'chromatic-whistle'), false), sik = [{ canavar: 'wolf', ad: 'Boz' }];
@@ -106,7 +106,7 @@ describe('Game Master izni', () => {
     expect(ids({ ara: 'boz' }).map((k) => k.ad)).toEqual(['Boz']);
     expect(ids({ sik: true }).map((k) => k.m.id)).toEqual(['wolf']);
     expect(ids({ crEnAz: 5, crEnCok: 6 }).every((k) => ['5', '6'].includes(k.m.cr))).toBe(true);
-    expect(ids({ tur: 'fuzyon' })).toHaveLength(50);
+    expect(ids({ tur: 'fuzyon' })).toHaveLength(56);
     for (const f of ['ucar', 'yuzer'] as const) { const l = ids({ [f]: true }); expect(l.length).toBeGreaterThan(5); expect(l.every((k) => k[f])).toBe(true); }
     expect(ids({ renk: 'red' }, 'chromatic-whistle').map((k) => k.evre)).toHaveLength(4);
   });

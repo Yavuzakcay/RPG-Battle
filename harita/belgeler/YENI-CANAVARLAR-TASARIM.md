@@ -98,8 +98,8 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 - Her ebeveynden stat bloğundaki ilk özellik ve ortalama hasarı (ek zarlar dahil) en yüksek saldırı; yeniden dolan (Recharge) saldırı her tur kullanılamadığı için seçilmez. Saldırı bonusu (yeterlilik CR etiketinden) ve hasar değiştiricisi ortalama yeteneklerle; zarlar ve ek etkiler ebeveyninki. Sabit hasar (zarsız "1") sabit kalır. Aynı adlı iki saldırı ebeveynin adıyla ayrılır.
 - Ebeveynlerden birinde Multiattack varsa füzyonda iki saldırıdan birer; yoksa tur başına bir saldırı.
 - Boyut büyük olan; ortam iki ebeveynin ortam listelerinin birleşimi. CR etiketi ebeveyn CR ortalamasına en yakın basamak (eşitlikte büyük olan); CR tahmini `data/cr-tahmini.json` ile.
-- Vekiller (yalnız sayı ve özellik kaynağı; Dungeondex'te gerçek hayvan adı yazar): altın köpek → Mastiff; kivi → Owl (uçma ve Flyby alınmaz); penguen → Crab; yunus → Reef Shark; fener balığı → Piranha.
-- Wild Shape ve Polymorph biçim havuzları SRD listesinden (`monsters`) okunur; füzyonlar varsayılan girmez. Görev ANLATI-BIRLESTIR (kural sürümü 123, kullanıcı kararı 2026-12-05): yalnız altısı havuzda (`data/fuzyon-bicim.json`, `src/battle/fuzyonBicim.ts`): Fener Yunusu, Mamut Ayı, Gergedan Maymun, Bukalemun Maymun, Boynuzlu Kılıçdiş, Hortumlu Penguen. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §10.
+- Vekiller (yalnız sayı ve özellik kaynağı; Dungeondex'te gerçek hayvan adı yazar; FUZYON-56'nın altısında vekil yeniden kullanılır): altın köpek → Mastiff; kivi → Owl (uçma ve Flyby alınmaz); penguen → Crab; yunus → Reef Shark; fener balığı → Piranha.
+- Wild Shape ve Polymorph biçim havuzları SRD listesinden (`monsters`) okunur; füzyonlar varsayılan girmez. Görev ANLATI-BIRLESTIR (kural sürümü 123, kullanıcı kararı 2026-12-05): altısı havuza girdi; FUZYON-56'dan beri bütün Beast füzyonlar (52) kendiliğinden havuzda (`src/battle/fuzyonBicim.ts`). Amaç ve beceri eki yalnız ilk altıda (`data/fuzyon-bicim.json`): Fener Yunusu, Mamut Ayı, Gergedan Maymun, Bukalemun Maymun, Boynuzlu Kılıçdiş, Hortumlu Penguen. Ayrıntı `harita/belgeler/YENI-YARATIK-MEKANIK.md` §10.
 
 <!-- uret:fuzyon-stat -->
 | kimlik | ad | ebeveynler | boyut | AC | can | hız (ft) | saldırılar | özellikler | CR etiketi | CR tahmini |
@@ -150,6 +150,12 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | wolf-sheep | Koyun Kurt | Kurt (vekil Worg) + Koyun (vekil Deer) | M | 13 | 15 | 50 | Bite +4 1d8+2; Ram +4 1d4+2 | Agile | 1/4 | 1/4 |
 | komodo-salamander | Komodo Semender | Komodo ejderi (vekil Giant Lizard) + Semender (vekil Flying Snake) | M | 13 | 12 | 35, yüzme 30, tırmanma 40 | Bite (Komodo dragon) +2 1d8; Bite (Salamander) +4 1 | Spider Climb | 1/4 | 1/4 |
 | giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 59 | 20, uçma 40 | Proboscis +6 1d8+2 | — | 3 | 1/2 |
+| grizzly-panda | Panda Ayı | Boz ayı (vekil Brown Bear) + Panda (vekil Black Bear) | L | 14 | 102 | 35, tırmanma 30 | Bite +6 2d10+3; Claws +6 3d10+3 (Multiattack) | — | 4 | 4 |
+| squirrel-lynx | Vaşincap | Vaşak (vekil Saber-Toothed Tiger) + Sincap (vekil Giant Weasel) | L | 13 | 68 | 40, tırmanma 30 | Claws +4 2d6+2; Bite +5 2d6+3 (Multiattack) | Running Leap | 2 | 2 |
+| peaswan | Tavuskuğu | Tavus kuşu (vekil Axe Beak) + Kuğu (vekil Pteranodon) | M | 13 | 45 | 30, uçma 60, yüzme 30 | Beak +4 2d6+1; Wing Buffet +5 2d8+2 | Flyby | 1 | 1 |
+| butterlizard | Kertenkelebek | Kertenkele (vekil Giant Lizard) + Kelebek (vekil Giant Wasp) | M | 13 | 38 | 25, uçma 50, tırmanma 40 | Bite +3 2d8+1 | Spider Climb | 1/2 | 1/2 |
+| parrot-gull | Martağan | Martı (vekil Pteranodon) + Papağan (vekil Eagle) | M | 13 | 16 | 10, uçma 60, yüzme 20 | Beak +4 1d6+2; Talons +4 1d4+2 | Flyby | 1/4 | 1/4 |
+| unlucky-wasp | Uğursuz Arı | Eşek arısı (vekil Giant Wasp) + Uğur böceği (vekil Giant Centipede) | S | 14 | 12 | 20, uçma 50 | Sting +4 1 | Flyby | 1/8 | 1/8 |
 
 Motorda çalışmayan, yalnız metin olarak duran ebeveyn özellikleri (2. görev): reachhorse: Compression; ravenbaboon: Mimicry; walrus-yak: Beast of Burden.
 <!-- /uret:fuzyon-stat -->

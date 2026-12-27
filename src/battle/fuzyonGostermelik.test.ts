@@ -1,5 +1,5 @@
 /**
- * Görev FUZYON-GOSTERMELIK: FUZYON-50'nin 20 füzyonunda kartta yazan her etki motorda çalışır. Göstermelik kilidi
+ * Görev FUZYON-GOSTERMELIK: FUZYON-50'nin 20 ve FUZYON-56'nın 6 füzyonunda kartta yazan her etki motorda çalışır. Göstermelik kilidi
  * (`src/data/gostermelikYok.test.ts`) yalnız saldırı ekini görür; motorun canavar kimliğiyle okuduğu diğer ebeveyn verileri
  * (süreli durum, pasif, atlama) burada taranır ve düzeltilen davranışlar gerçek savaşta sınanır.
  */
@@ -47,9 +47,9 @@ const vur = (s: BattleState, actorId: string, name: string, targetId = 'A') =>
   run(s, { type: 'monster_attack', actorId, targetId, attackIndex: s.combatants[actorId]!.attacks.findIndex((a) => a.name === name) });
 const saldiri = (r: ReturnType<typeof run>) => r.events.find((e) => e.type === 'attack_resolved') as Extract<(typeof r.events)[number], { type: 'attack_resolved' }>;
 
-describe('20 füzyonun taraması', () => {
+describe('26 füzyonun taraması', () => {
   it('seçilen saldırının ebeveyndeki motor etkisi (A2 eki, süreli durum) füzyonda da var', () => {
-    expect(YENI).toHaveLength(20);
+    expect(YENI).toHaveLength(26);
     let bagli = 0;
     for (const id of YENI) for (const a of getMonster(id).attacks) {
       const ad = a.name.replace(/ \(.*\)$/, '');
@@ -74,6 +74,8 @@ describe('20 füzyonun taraması', () => {
       Amphibious: (c) => breathesWater(c),
       Agile: (c) => !!c.traits?.includes('agile'),
       Jumper: (c) => !!c.effects?.some((e) => e.leap?.dex),
+      Flyby: (c) => !!c.traits?.includes('flyby'),
+      'Running Leap': (c) => !!c.effects?.some((e) => e.leap),
       'Beast of Burden': (_c, id) => /Savaş dışı/.test(TR[`${id}/trait:beast-of-burden`]!) && /Out of combat/.test(EN[`${id}/trait:beast-of-burden`]!),
     };
     const oz = (fuzyonJson as unknown as { ozellikler: Record<string, Array<{ ad: string; tur: string }>> }).ozellikler;
@@ -92,7 +94,7 @@ describe('20 füzyonun taraması', () => {
       expect(EN[k]?.toLowerCase(), k).toContain(`(${x.dice}) ${x.type} damage`);
       expect(a.damage, k).toContain(`(${x.dice})`);
     }
-    expect(n).toBe(11); // 8 yeni + Akrep Porsuk, Kor Akrep, İp Yarasası
+    expect(n).toBe(12); // FUZYON-50'nin 8'i, Uğursuz Arı + Akrep Porsuk, Kor Akrep, İp Yarasası
     for (const k of ['reachhorse/trait:compression', 'ravenbaboon/trait:mimicry']) {
       expect(TR[k], k).toMatch(/Savaş dışı/);
       expect(EN[k], k).toMatch(/Out of combat/);

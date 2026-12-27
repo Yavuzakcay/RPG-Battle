@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME B: 26 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzları yalnız SRD listesinden, füzyon girmez). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.",
+ "_not": "Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56: 52 füzyon hayvanın taban kaydı (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup \"Füzyon\" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.",
  "canavarlar": [
   {
    "id": "tuskwolf",
@@ -2551,6 +2551,282 @@
      "status": "yok"
     }
    }
+  },
+  {
+   "id": "grizzly-panda",
+   "name": "Grizzly Panda",
+   "size": "L",
+   "ac": 14,
+   "hp": 102,
+   "speed": 35,
+   "avatar": "boss/grizzly-panda.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "4",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 6,
+     "damage": "14 (2d10 + 3) Piercing damage.",
+     "damageDice": "2d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claws",
+     "bonus": 6,
+     "damage": "19 (3d10 + 3) Slashing damage.",
+     "damageDice": "3d10+3",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Grizzly Panda makes one Bite attack and one Claws attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "squirrel-lynx",
+   "name": "Squirrel Lynx",
+   "size": "L",
+   "ac": 13,
+   "hp": 68,
+   "speed": 40,
+   "avatar": "boss/squirrel-lynx.webp",
+   "abilities": {
+    "str": 15,
+    "dex": 17,
+    "con": 13,
+    "int": 4,
+    "wis": 12,
+    "cha": 7
+   },
+   "darkvision": 60,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Claws",
+     "bonus": 4,
+     "damage": "9 (2d6 + 2) Slashing damage.",
+     "damageDice": "2d6+2",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "10 (2d6 + 3) Piercing damage.",
+     "damageDice": "2d6+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Running Leap. Multiattack: The Squirrel Lynx makes one Claws attack and one Bite attack.",
+   "unsupported": [
+    "Hız: Climb 30 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Running Leap"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "peaswan",
+   "name": "Peaswan",
+   "size": "M",
+   "ac": 13,
+   "hp": 45,
+   "speed": 30,
+   "fly": 60,
+   "swim": 30,
+   "avatar": "boss/peaswan.webp",
+   "abilities": {
+    "str": 13,
+    "dex": 14,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "cr": "1",
+   "attacks": [
+    {
+     "name": "Beak",
+     "bonus": 4,
+     "damage": "8 (2d6 + 1) Slashing damage.",
+     "damageDice": "2d6+1",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Wing Buffet",
+     "bonus": 5,
+     "damage": "11 (2d8 + 2) Bludgeoning damage.",
+     "damageDice": "2d8+2",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Flyby",
+   "unsupported": [
+    "Trait: Flyby"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "butterlizard",
+   "name": "Butterlizard",
+   "size": "M",
+   "ac": 13,
+   "hp": 38,
+   "speed": 25,
+   "fly": 50,
+   "avatar": "boss/butterlizard.webp",
+   "abilities": {
+    "str": 13,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "darkvision": 60,
+   "cr": "1/2",
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 3,
+     "damage": "10 (2d8 + 1) Piercing damage.",
+     "damageDice": "2d8+1",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Spider Climb",
+   "unsupported": [
+    "Hız: Climb 40 ft (yalnızca yürüme/uçma kullanılır)",
+    "Trait: Spider Climb"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "parrot-gull",
+   "name": "Parrot Gull",
+   "size": "M",
+   "ac": 13,
+   "hp": 16,
+   "speed": 10,
+   "fly": 60,
+   "swim": 20,
+   "avatar": "boss/parrot-gull.webp",
+   "abilities": {
+    "str": 9,
+    "dex": 15,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   },
+   "cr": "1/4",
+   "attacks": [
+    {
+     "name": "Beak",
+     "bonus": 4,
+     "damage": "5 (1d6 + 2) Piercing damage.",
+     "damageDice": "1d6+2",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5
+    },
+    {
+     "name": "Talons",
+     "bonus": 4,
+     "damage": "4 (1d4 + 2) Slashing damage.",
+     "damageDice": "1d4+2",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Flyby",
+   "unsupported": [
+    "Trait: Flyby"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon"
+  },
+  {
+   "id": "unlucky-wasp",
+   "name": "Unlucky Wasp",
+   "size": "S",
+   "ac": 14,
+   "hp": 12,
+   "speed": 20,
+   "fly": 50,
+   "avatar": "boss/unlucky-wasp.webp",
+   "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 11,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   },
+   "cr": "1/8",
+   "attacks": [
+    {
+     "name": "Sting",
+     "bonus": 4,
+     "damage": "1 Piercing damage plus 3 (1d6) Poison damage.",
+     "damageDice": "1",
+     "damageType": "piercing",
+     "rider": "+ 1d6 poison",
+     "ranged": false,
+     "reachFt": 5
+    }
+   ],
+   "traits": "Flyby",
+   "unsupported": [
+    "Duyu: Blindsight 30 ft",
+    "Trait: Flyby"
+   ],
+   "creatureType": "beast",
+   "kaynak": "fuzyon",
+   "riders": {
+    "Sting": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "poison"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   }
   }
  ],
  "kaynak": {
@@ -2737,6 +3013,30 @@
   "giant-mosquito": [
    "stirge",
    "ankylosaurus"
+  ],
+  "grizzly-panda": [
+   "brown-bear",
+   "black-bear"
+  ],
+  "squirrel-lynx": [
+   "saber-toothed-tiger",
+   "giant-weasel"
+  ],
+  "peaswan": [
+   "axe-beak",
+   "pteranodon"
+  ],
+  "butterlizard": [
+   "giant-lizard",
+   "giant-wasp"
+  ],
+  "parrot-gull": [
+   "pteranodon",
+   "eagle"
+  ],
+  "unlucky-wasp": [
+   "giant-wasp",
+   "giant-centipede"
   ]
  },
  "vekil": {
@@ -2944,6 +3244,66 @@
    "ankylosaurus": {
     "tr": "Fil",
     "en": "Elephant"
+   }
+  },
+  "grizzly-panda": {
+   "brown-bear": {
+    "tr": "Boz ayı",
+    "en": "Grizzly bear"
+   },
+   "black-bear": {
+    "tr": "Panda",
+    "en": "Panda"
+   }
+  },
+  "squirrel-lynx": {
+   "saber-toothed-tiger": {
+    "tr": "Vaşak",
+    "en": "Lynx"
+   },
+   "giant-weasel": {
+    "tr": "Sincap",
+    "en": "Squirrel"
+   }
+  },
+  "peaswan": {
+   "axe-beak": {
+    "tr": "Tavus kuşu",
+    "en": "Peacock"
+   },
+   "pteranodon": {
+    "tr": "Kuğu",
+    "en": "Swan"
+   }
+  },
+  "butterlizard": {
+   "giant-lizard": {
+    "tr": "Kertenkele",
+    "en": "Lizard"
+   },
+   "giant-wasp": {
+    "tr": "Kelebek",
+    "en": "Butterfly"
+   }
+  },
+  "parrot-gull": {
+   "pteranodon": {
+    "tr": "Martı",
+    "en": "Gull"
+   },
+   "eagle": {
+    "tr": "Papağan",
+    "en": "Parrot"
+   }
+  },
+  "unlucky-wasp": {
+   "giant-wasp": {
+    "tr": "Eşek arısı",
+    "en": "Wasp"
+   },
+   "giant-centipede": {
+    "tr": "Uğur böceği",
+    "en": "Ladybug"
    }
   }
  },
@@ -3890,6 +4250,126 @@
     "orman",
     "orman-yolu"
    ]
+  },
+  "grizzly-panda": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "dag",
+    "orman-yolu",
+    "orman-oduncu-kampi",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu",
+    "orman-ork-kampi",
+    "orman-kemik-acikligi",
+    "dag-arena"
+   ]
+  },
+  "squirrel-lynx": {
+   "tema": "Füzyon",
+   "ortam": [
+    "dag",
+    "orman",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "dag-arena"
+   ]
+  },
+  "peaswan": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "duz-zemin",
+    "dag",
+    "orman-yolu",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "dag-arena",
+    "ada",
+    "orman-heykel-golu",
+    "gemi",
+    "hapishane-iskele"
+   ]
+  },
+  "butterlizard": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "bataklik",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur",
+    "orman-heykel-golu",
+    "orman",
+    "orman-yolu"
+   ]
+  },
+  "parrot-gull": {
+   "tema": "Füzyon",
+   "ortam": [
+    "ada",
+    "dag",
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci",
+    "orman-heykel-golu",
+    "dag-arena",
+    "orman",
+    "orman-yolu",
+    "gemi",
+    "hapishane-iskele"
+   ]
+  },
+  "unlucky-wasp": {
+   "tema": "Füzyon",
+   "ortam": [
+    "orman",
+    "ada",
+    "orman-yolu",
+    "orman-heykel-golu",
+    "magara",
+    "dungeon",
+    "magara-genis",
+    "orman-heykel-magarasi",
+    "derinlikler-lav-salonu",
+    "derinlikler-isinlanma-salonu",
+    "derinlikler-magara-karakol",
+    "derinlikler-mezar-labirenti",
+    "derinlikler-mantar-magarasi",
+    "yeralti-nehri",
+    "malek-yesim"
+   ]
   }
  },
  "dex": {
@@ -4095,6 +4575,33 @@
   "giant-mosquito": {
    "type": "beast",
    "conditionImmunities": []
+  },
+  "grizzly-panda": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "squirrel-lynx": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 30
+  },
+  "peaswan": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "butterlizard": {
+   "type": "beast",
+   "conditionImmunities": [],
+   "tirmanma": 40
+  },
+  "parrot-gull": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "unlucky-wasp": {
+   "type": "beast",
+   "conditionImmunities": []
   }
  },
  "adlar": {
@@ -4281,6 +4788,30 @@
   "giant-mosquito": {
    "tr": "Dev Sivrisinek",
    "en": "Giant Mosquito"
+  },
+  "grizzly-panda": {
+   "tr": "Panda Ayı",
+   "en": "Grizzly Panda"
+  },
+  "squirrel-lynx": {
+   "tr": "Vaşincap",
+   "en": "Squirrel Lynx"
+  },
+  "peaswan": {
+   "tr": "Tavuskuğu",
+   "en": "Peaswan"
+  },
+  "butterlizard": {
+   "tr": "Kertenkelebek",
+   "en": "Butterlizard"
+  },
+  "parrot-gull": {
+   "tr": "Martağan",
+   "en": "Parrot Gull"
+  },
+  "unlucky-wasp": {
+   "tr": "Uğursuz Arı",
+   "en": "Unlucky Wasp"
   }
  },
  "ebeveyn": {
@@ -4743,6 +5274,66 @@
     "tr": "Fil",
     "en": "Elephant"
    }
+  ],
+  "grizzly-panda": [
+   {
+    "tr": "Boz ayı",
+    "en": "Grizzly bear"
+   },
+   {
+    "tr": "Panda",
+    "en": "Panda"
+   }
+  ],
+  "squirrel-lynx": [
+   {
+    "tr": "Vaşak",
+    "en": "Lynx"
+   },
+   {
+    "tr": "Sincap",
+    "en": "Squirrel"
+   }
+  ],
+  "peaswan": [
+   {
+    "tr": "Tavus kuşu",
+    "en": "Peacock"
+   },
+   {
+    "tr": "Kuğu",
+    "en": "Swan"
+   }
+  ],
+  "butterlizard": [
+   {
+    "tr": "Kertenkele",
+    "en": "Lizard"
+   },
+   {
+    "tr": "Kelebek",
+    "en": "Butterfly"
+   }
+  ],
+  "parrot-gull": [
+   {
+    "tr": "Martı",
+    "en": "Gull"
+   },
+   {
+    "tr": "Papağan",
+    "en": "Parrot"
+   }
+  ],
+  "unlucky-wasp": [
+   {
+    "tr": "Eşek arısı",
+    "en": "Wasp"
+   },
+   {
+    "tr": "Uğur böceği",
+    "en": "Ladybug"
+   }
   ]
  },
  "anlati": {
@@ -4929,6 +5520,30 @@
   "giant-mosquito": {
    "tr": "Bir sivrisineğin kanatlarını, bacaklarını ve hortumunu fil boyunda taşır; bataklıkların ve mağaraların üstünde vızıldar, kanını emdiği avına yapışır. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
    "en": "It has a mosquito's wings, legs and proboscis at the size of an elephant; it drones over swamps and caves and clings to the prey whose blood it drinks. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "grizzly-panda": {
+   "tr": "Boz ayının omuzlarını ve pençelerini, pandanın kara beyaz postunu taşır; orman ve dağ yamaçlarında ağaçlara tırmanıp nöbet tutar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the grizzly bear's shoulders and claws and the panda's black-and-white coat, and climbs the trees of forests and mountain slopes to keep watch. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "squirrel-lynx": {
+   "tr": "Vaşağın püsküllü kulaklarını ve benekli postunu, sincabın kabarık kuyruğunu taşır; orman ve dağ yollarında daldan dala sıçrayıp avının üstüne iner. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the lynx's tufted ears and spotted coat and the squirrel's bushy tail, and leaps from branch to branch along forest and mountain trails to drop onto its prey. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "peaswan": {
+   "tr": "Kuğunun beyaz gövdesini ve perdeli ayaklarını, tavus kuşunun göz benekli kuyruğunu taşır; göl ve deniz kıyılarında yüzer, kuyruğunu açınca bakanı büyüler. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the swan's white body and webbed feet and the peacock's eye-spotted tail; it swims along lake and sea shores and entrances those who watch it fan its tail. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "butterlizard": {
+   "tr": "Kertenkelenin pullu gövdesini, kelebeğin mavi kanatlarını ve antenlerini taşır; adalarda, bataklıklarda ve vahalarda duvardan duvara süzülür. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the lizard's scaly body and the butterfly's blue wings and antennae, and flits from wall to wall across islands, swamps and oases. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "parrot-gull": {
+   "tr": "Martının gagasını ve perdeli ayaklarını, papağanın rengârenk kanatlarını taşır; gemi direklerinde, adalarda ve iskelelerde yem kollar. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the gull's beak and webbed feet and the parrot's many-colored wings, and watches for scraps from ship masts, islands and docks. A fusion of two creatures, one of Kara Malek's experiments."
+  },
+  "unlucky-wasp": {
+   "tr": "Eşek arısının iğnesini ve ince belini, uğur böceğinin benekli kırmızı kabuğunu taşır; orman yollarında uçar ve konduğu kimseye uğur getirmez. İki yaratığın füzyonu, Kara Malek'in deneylerinden.",
+   "en": "It has the wasp's stinger and narrow waist and the ladybug's spotted red shell; it flies along forest paths and brings no luck to anyone it lands on. A fusion of two creatures, one of Kara Malek's experiments."
   }
  },
  "ozellikler": {
@@ -5743,6 +6358,108 @@
     "ad": "Proboscis",
     "tur": "action"
    }
+  ],
+  "grizzly-panda": [
+   {
+    "anahtar": "grizzly-panda/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "grizzly-panda/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "grizzly-panda/action:claws",
+    "ad": "Claws",
+    "tur": "action"
+   }
+  ],
+  "squirrel-lynx": [
+   {
+    "anahtar": "squirrel-lynx/trait:running-leap",
+    "ad": "Running Leap",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "squirrel-lynx/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "squirrel-lynx/action:claws",
+    "ad": "Claws",
+    "tur": "action"
+   },
+   {
+    "anahtar": "squirrel-lynx/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "peaswan": [
+   {
+    "anahtar": "peaswan/trait:flyby",
+    "ad": "Flyby",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "peaswan/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   },
+   {
+    "anahtar": "peaswan/action:wing-buffet",
+    "ad": "Wing Buffet",
+    "tur": "action"
+   },
+   {
+    "anahtar": "peaswan/action:dazzling-display",
+    "ad": "Dazzling Display",
+    "tur": "action"
+   }
+  ],
+  "butterlizard": [
+   {
+    "anahtar": "butterlizard/trait:spider-climb",
+    "ad": "Spider Climb",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "butterlizard/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   }
+  ],
+  "parrot-gull": [
+   {
+    "anahtar": "parrot-gull/trait:flyby",
+    "ad": "Flyby",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "parrot-gull/action:beak",
+    "ad": "Beak",
+    "tur": "action"
+   },
+   {
+    "anahtar": "parrot-gull/action:talons",
+    "ad": "Talons",
+    "tur": "action"
+   }
+  ],
+  "unlucky-wasp": [
+   {
+    "anahtar": "unlucky-wasp/trait:flyby",
+    "ad": "Flyby",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "unlucky-wasp/action:sting",
+    "ad": "Sting",
+    "tur": "action"
+   }
   ]
  },
  "cr": {
@@ -6021,6 +6738,42 @@
    "tahmin": "1/2",
    "savunma": "1/2",
    "saldiri": "1"
+  },
+  "grizzly-panda": {
+   "etiket": "4",
+   "tahmin": "4",
+   "savunma": "3",
+   "saldiri": "5"
+  },
+  "squirrel-lynx": {
+   "etiket": "2",
+   "tahmin": "2",
+   "savunma": "1/2",
+   "saldiri": "3"
+  },
+  "peaswan": {
+   "etiket": "1",
+   "tahmin": "1",
+   "savunma": "1/4",
+   "saldiri": "2"
+  },
+  "butterlizard": {
+   "etiket": "1/2",
+   "tahmin": "1/2",
+   "savunma": "1/4",
+   "saldiri": "1"
+  },
+  "parrot-gull": {
+   "etiket": "1/4",
+   "tahmin": "1/4",
+   "savunma": "1/8",
+   "saldiri": "1/2"
+  },
+  "unlucky-wasp": {
+   "etiket": "1/8",
+   "tahmin": "1/8",
+   "savunma": "1/8",
+   "saldiri": "1/4"
   }
  },
  "secenek": {
@@ -6150,6 +6903,144 @@
    },
    "yalnizStat": [
     "ankylosaurus"
+   ]
+  },
+  "grizzly-panda": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "4",
+    "size": "L",
+    "hp": 102,
+    "ac": 14,
+    "bonusEk": 1,
+    "hiz": {
+     "swim": 0
+    },
+    "saldiri": {
+     "Bite": {
+      "ad": "Bite",
+      "zar": "2d10"
+     },
+     "Rend": {
+      "ad": "Claws",
+      "tur": "slashing",
+      "zar": "3d10"
+     }
+    }
+   }
+  },
+  "squirrel-lynx": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "2",
+    "size": "L",
+    "hp": 68,
+    "saldiri": {
+     "Rend": {
+      "ad": "Claws",
+      "tur": "slashing",
+      "zar": "2d6"
+     },
+     "Bite": {
+      "ad": "Bite",
+      "zar": "2d6"
+     }
+    }
+   }
+  },
+  "peaswan": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "1",
+    "size": "M",
+    "hp": 45,
+    "ac": 13,
+    "bonusEk": 1,
+    "hiz": {
+     "swim": 30
+    },
+    "saldiri": {
+     "Beak": {
+      "ad": "Beak",
+      "zar": "2d6"
+     },
+     "Bite": {
+      "ad": "Wing Buffet",
+      "tur": "bludgeoning",
+      "zar": "2d8"
+     }
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "butterlizard": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "1/2",
+    "size": "M",
+    "hp": 38,
+    "saldiri": {
+     "Bite": {
+      "ad": "Bite",
+      "zar": "2d8"
+     }
+    }
+   },
+   "yalnizStat": [
+    "giant-wasp"
+   ]
+  },
+  "parrot-gull": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "1/4",
+    "size": "M",
+    "hp": 16,
+    "hiz": {
+     "swim": 20
+    },
+    "saldiri": {
+     "Bite": {
+      "ad": "Beak",
+      "zar": "1d6"
+     },
+     "Talons": {
+      "ad": "Talons",
+      "zar": "1d4"
+     }
+    }
+   },
+   "ortamEk": [
+    "gemi",
+    "ada",
+    "orman-heykel-golu",
+    "hapishane-iskele"
+   ]
+  },
+  "unlucky-wasp": {
+   "boyut": "ortalama",
+   "istisna": {
+    "cr": "1/8",
+    "size": "S",
+    "hp": 12,
+    "hiz": {
+     "climb": 0
+    },
+    "saldiri": {
+     "Sting": {
+      "ad": "Sting",
+      "zar": "1",
+      "ekZar": "1d6"
+     }
+    }
+   },
+   "yalnizStat": [
+    "giant-centipede"
    ]
   }
  }

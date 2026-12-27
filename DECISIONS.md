@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FUZYON-56: altı yeni füzyon ve bütün Beast füzyonlar Wild Shape havuzunda (2026-12-27; kural sürümü 217 aynı, kayıt sürümü aynı)
+
+- **Altı füzyon:** Panda Ayı (L, CR 4), Vaşincap (L, CR 2), Tavuskuğu (M, CR 1), Kertenkelebek (M, CR 1/2), Martağan (M, CR 1/4), Uğursuz Arı (S, CR 1/8). Boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna` alanında (yeni alanlar `hiz`, `saldiri.*.zar`, `saldiri.*.ekZar`). CR tahmini altısında da etiketle aynı.
+- **Vekil yeniden kullanılır:** bu altısında "her SRD yaratığı en çok bir füzyonda" kuralı yok. Ebeveyn adında gerçek hayvan yazar.
+- **Gösterişli Kuyruk (Dazzling Display):** Korsan Kaptan'ın Büyüleme kalıbı. Eylem, 30 ft, WIS DC 12, Charmed; bir sonraki savaş turunun sonunda ya da hedef hasar alınca biter; Recharge 5–6. Yeni mekanik yok. Motorda kalıbın süresi budur; Korsan Kaptan'ın kartı "sonraki turunun başına dek" yazdığı için oradaki metin motordan biraz kısa (dokunulmadı).
+- **Martağan ve Tavuskuğu** ebeveyn ortamlarına ek olarak gemi, ada, Mielikki Gölü ve Hapishane Adası iskelesinde (`ortamEk`).
+- **Wild Shape ve Polymorph havuzu (kullanıcı kararı, ek 2):** `data/canavarlar-fuzyon.json`'daki bütün Beast kayıtları (52) kendiliğinden girer; elle liste yok. Beast olmayan dördü (Dikenli Kaplan, Buz Altı Kapanı, Göl Atı, Zulmet) dışarıda. ANLATI-BIRLESTIR'in "yalnız altısı" kararı kalktı. `data/fuzyon-bicim.json` yalnız ilk altının amaç ve beceri ekini taşır. CR ve uçuş kuralı, 122 ve altı, yapay zekânın ve kendiliğinden seçimin füzyon seçmemesi aynı.
+- **Multiattack biçimde:** havuza yeni giren füzyonda her saldırı eylem başına bir kez (`data/ws92.json` `bilesim`, üretici yazar). İlk altı biçim olduğu gibi bırakıldı.
+- **Biçim seçici:** arama kutusu (füzyonda Türkçe adla da), "Hepsi / Hayvan / Füzyon" süzgeci ve 24'erli sayfa; Serüven'in biçim değişiminde de (`src/ui/BicimSuzgeci.tsx`).
+- **Biçimde çalışmayan iki parça (motor değişmedi):** füzyonun yüzme hızı biçime geçmez (biçim yüzme hızını yalnız SRD tablosundan okur, `druid.ts` `shapeOptsAt`; eski altıda da böyleydi) ve Dev Sivrisinek'in yapışması yalnız canavar saldırısı yolunda (`attachEvents`), oyuncu biçiminde yok. Polymorph'un arayüzde biçim seçicisi de yok (önceden bilinen).
+- Denge ölçülmedi (kullanıcı kararı).
+
 ## TAS-VE-DORT-YER: 30 taş, dört taş yeri, her alt sınıfa ana + yan + kalkan (2026-12-27; kural sürümü 217, kayıt ve oda sürümü aynı)
 
 - **Taşlar 30** (10 tür × 3 seviye). İlkel Element Taşları kalktı; 7. evre yuvası boss taşını alır. Silahta Sv.3 taş her isabette +2d8, kalkanda ve zırhta türüne bağışıklık. Savaş Sanatı yalnız Hex'in Paladin Zırhı ve Koruyucu Ejderha Mührü'nde. Silah ve kalkandaki taş savaş dışında sökülür, Hex'in zırhındaki kalıcıdır.

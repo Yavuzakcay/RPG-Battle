@@ -43,6 +43,8 @@ import { aktifMi } from '../rules/kadro';
 import type { BattleState } from '../battle';
 import type { Session } from '../ui/session';
 import { getLang, t } from '../i18n';
+import { isFusionForm } from '../battle/fuzyonBicim';
+import { BicimSuzgeci, bicimUyar, BOS_SUZGEC } from '../ui/BicimSuzgeci';
 import { STRINGS_TR } from '../i18n/strings';
 
 const BASE = import.meta.env.BASE_URL;
@@ -598,12 +600,14 @@ function FormSwap(props: { state: SeruvenState; member: JourneyMember; run: (c: 
   const lim = memberForms(props.member);
   const [from, setFrom] = useState<string>('');
   const [to, setTo] = useState<string>('');
+  const [suz, setSuz] = useState(BOS_SUZGEC);
   if (!lim || !lim.options.length) return null;
   const name = (id: string) => { try { return getMonster(id).name; } catch { return id; } };
   const free = lim.current.length < lim.known;
   const ready = formSwapReady(props.state, props.member.id);
   const fromId = free && from === '' ? null : (lim.current.includes(from) ? from : free ? null : lim.current[0] ?? null);
-  const options = lim.options.filter((x) => !lim.current.includes(x));
+  // FUZYON-56: arama ve "Hepsi / Hayvan / Füzyon" süzgeci (oluşturucuyla ortak); füzyon seçeneği etiketli.
+  const options = lim.options.filter((x) => !lim.current.includes(x) && bicimUyar({ id: x, name: name(x) }, suz));
   const toId = options.includes(to) ? to : options[0] ?? '';
   return (
     <details className="form-swap">
@@ -616,9 +620,11 @@ function FormSwap(props: { state: SeruvenState; member: JourneyMember; run: (c: 
             {lim.current.map((id) => <option key={id} value={id}>{name(id)}</option>)}
           </select>
         </label>
+        <BicimSuzgeci deger={suz} onChange={setSuz} />
         <label className="fx-choice fx-stack"><span className="fx-label">{S.formsTo}</span>
           <select value={toId} onChange={(e: { target: { value: string } }) => setTo(e.target.value)}>
-            {options.map((id) => <option key={id} value={id}>{name(id)}</option>)}
+            {options.map((id) => <option key={id} value={id}>{isFusionForm(id) ? `${name(id)} (${t().builder.formFusion})` : name(id)}</option>)}
+            {!options.length && <option value="">{t().duduk.sonucYok}</option>}
           </select>
         </label>
         <button type="button" className="ghost" disabled={!toId || (fromId !== null && !ready)}
