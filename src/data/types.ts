@@ -1046,6 +1046,10 @@ export interface ItemEffects {
   /** Kuyruk 19: Armor +N (zırh giyiliyken) ve Shield +N (kalkan taşınırken). */
   armorAcBonus?: number;
   shieldAcBonus?: number;
+  /** Görev KATALOG-GUC (218+): orta zırhta DEX'in tamamı AC'ye eklenir (+2 sınırı yok). */
+  zirhTamDex?: true;
+  /** Görev KATALOG-GUC (218+): fazladan 1. seviye büyü yuvası (yalnız büyü yuvası olan karakterde; uzun dinlenmede yenilenir). */
+  ekYuva?: number;
 }
 
 /**
@@ -1167,6 +1171,8 @@ export interface Item {
   s211?: { passive?: Record<string, unknown> };
   /** Görev KATALOG-GUC (218+; `esya205.ts`): `passive` ve `use` alanlarına eklenenler (null: alan kalkar); öbürleri eşyanın alanının yerine geçer (null: yok). */
   s218?: { passive?: Record<string, unknown>; use?: Record<string, unknown>; onHit?: Record<string, unknown> | null; bonus?: Record<string, unknown> | null; spells?: null; charges?: null };
+  /** Görev KATALOG-GUC (218+): el ya da ayak sargısı: elde tutulan silah değil, sahibinin Unarmed Strike'ı bu zarla (Martial Arts zarı yüksekse o), Finesse ve Light. */
+  silahsizVurus?: { zar: string };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */

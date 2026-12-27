@@ -185,6 +185,65 @@ describe('iyileşme, seçim ve konsantrasyon', () => {
   });
 });
 
+describe('iksirler: geçici canla ve süreyle biten etki', () => {
+  const ic = (v: number, id: string, x: { once?: number } = {}) => { const r = S([], v, { sheet: { consumables: [{ id, qty: 1 }], potions: [] } as never }); r.yama('A', { consumables: { [id]: 1 }, ...(x.once ? { tempHp: x.once } : {}) } as never);
+    yap(r, { type: 'use_item', itemId: id, targetId: 'A' }); return r; };
+  const azalt = (r: Sahne) => (r.c('A').effects ?? []).filter((e) => e.k109?.flatReduce).map((e) => e.k109!.flatReduce);
+  const kir = (r: Sahne, n: number) => r.yap({ type: 'adjust_hp', targetId: 'A', delta: -n } as unknown as Command);
+  it('Ironhide: 12 geçici can sürdükçe B/P/S −2; can bitince azaltma da biter', () => {
+    const r = ic(V, 'ironhide-armour-potion');
+    expect([r.c('A').tempHp, azalt(r)]).toEqual([12, [{ bludgeoning: 2, piercing: 2, slashing: 2 }]]);
+    ekle(r, [{ type: 'temp_hp', targetId: 'A', amount: 0, label: 'x' } as BattleEvent]);
+    r.yama('A', { tempHp: 3 }); r.turaGel('B'); r.taze('B');
+    yap(r, { type: 'attack', actorId: 'B', targetId: 'A', option: { label: 'Mace', attackBonus: 19, damage: '3d6', damageType: 'bludgeoning', ranged: false, spell: false, tag: 'mace', weaponId: 'mace', ability: 'str' } });
+    expect([r.c('A').tempHp ?? 0, azalt(r)]).toEqual([0, []]);
+  });
+  it('süre bitince kalan geçici can gider (Ironhide 5, Strong Will 3 tur)', () => {
+    for (const [id, n, tur] of [['ironhide-armour-potion', 12, 5], ['spellward-armour-potion', 12, 5], ['strong-will-draught', 10, 3]] as const) {
+      const kalan = (v: number) => { const r = ic(v, id); for (let i = 0; i < tur - 1; i++) r.turaGel('A'); const once = r.c('A').tempHp ?? 0; r.turaGel('A'); r.turaGel('A'); return [once, r.c('A').tempHp ?? 0] as const; };
+      const [o217, s217] = kalan(ONCE); const [o218, s218] = kalan(V);
+      expect([o217 > 0, s217 > 0, o218 > 0, s218, n >= o218], id).toEqual([true, true, true, 0, true]);
+    }
+  });
+  it('Nimble Tumble: hız 0, Blinded ya da Incapacitated iken saldıran dezavantajsız', () => {
+    const mod = (v: number, conditions: string[]) => { const r = ic(v, 'nimble-tumble-potion'); r.turaGel('B'); r.taze('B'); r.yama('A', { conditions });
+      return olay(yap(r, { type: 'attack', actorId: 'B', targetId: 'A', option: { label: 'Mace', attackBonus: 9, damage: '1d6', damageType: 'bludgeoning', ranged: false, spell: false, tag: 'mace', weaponId: 'mace', ability: 'str' } }), 'attack_resolved')[0]!.mode; };
+    expect([mod(V, []), mod(V, ['Grappled']), mod(V, ['Blinded']), mod(ONCE, ['Grappled']), mod(ONCE, ['Blinded'])]).toEqual(['disadvantage', 'normal', 'advantage', 'disadvantage', 'normal']);
+  });
+});
+
+describe('zırh, kalkan ve sargılar', () => {
+  const ac = (id: string, v: number, dex: number) => S(id, v, { scores: { dex } }).c('A').ac;
+  it('Armor of Fleetness 16 + tam DEX, Serpentscale Mail 15 + tam DEX', () => {
+    // 13. seviyeye dek DEX 20 → +5.
+    expect(iki((v) => [ac('armor-of-fleetness', v, 20), ac('serpentscale-mail', v, 20)])).toEqual([[18, 17], [21, 20]]);
+    expect(iki((v) => [ac('armor-of-fleetness', v, 12), ac('serpentscale-mail', v, 12)])).toEqual([[17, 16], [17, 16]]);
+  });
+  it('Dreadwall Shield: fazladan 1. seviye yuva; yuvası olmayanda yok', () => {
+    const at = (v: number, cls: string) => S('dreadwall-shield', v, { cls }).c('A').spellSlots[0];
+    expect([iki((v) => at(v, 'cleric')), iki((v) => at(v, 'fighter'))]).toEqual([[4, 5], [0, 0]]);
+  });
+  it('Shadecloak Greatshield: Perception avantajı kalkan çıkarılınca kalkar', () => {
+    const at = (v: number, cikar: boolean) => { const r = S('shadecloak-greatshield', v); if (cikar) yap(r, { type: 'shield_toggle' }); else yap(r, { type: 'dodge' }); return !!r.c('A').effects?.some((e) => e.checkAdvSkill?.some((x) => x.skill === 'perception')); };
+    expect([at(V, false), at(V, true), at(ONCE, true)]).toEqual([true, false, true]);
+  });
+  it('Dryleaf ve Gale sargıları: Unarmed Strike 1d6+1 / 1d8+2, Martial Arts zarı yüksekse o; elde silah değil', () => {
+    const al = (id: string, v: number, k: Kahraman) => { const r = S(id, v, k); const a = r.c('A'); const u = a.weaponOptions.find((x) => x.weaponId === 'unarmed-strike')!; return { u, m: Math.max(a.modifiers.str, a.modifiers.dex), pb: a.proficiency, silah: a.weaponOptions.some((x) => x.weaponId?.includes('#')), bonus: a.bonusStrike }; };
+    for (const [id, zarS, n] of [['dryleaf-handwraps', '1d6', 1], ['gale-footwraps', '1d8', 2]] as const) {
+      const f = al(id, V, { level: 9 });
+      expect([f.u.damage, f.u.attackBonus, f.u.finesse, f.u.light, f.silah], id).toEqual([`${zarS}+${f.m + n}`, f.m + f.pb + n, true, true, false]);
+      const k = al(id, V, { cls: 'monk', level: 11 });
+      expect([k.u.damage, k.u.martialArts, k.bonus?.damage], id).toEqual([`1d10+${k.m + n}`, true, `1d10+${k.m + n}`]);
+      const e = al(id, ONCE, { level: 9 }); expect(e.silah, id).toBe(true);
+    }
+    expect(al('gale-footwraps', V, { cls: 'monk', level: 1 }).u.damage).toMatch(/^1d8/);
+  });
+  it('sargının ustalığı: Mace ustalığı seçiliyse Push, Flail seçiliyse Topple', () => {
+    const at = (id: string, w: string) => S(id, V, { sheet: { weaponMasteries: [w] } }).c('A').weaponOptions.find((x) => x.weaponId === 'unarmed-strike')?.mastery;
+    expect([at('dryleaf-handwraps', 'mace'), at('gale-footwraps', 'flail'), at('dryleaf-handwraps', 'flail')]).toEqual(['push', 'topple', undefined]);
+  });
+});
+
 it('savaş duruşu: Rage değil, sınıfın kendi süreli biçimi', () => {
   const r = S([], V); expect(savasDurusu218(r.c('A'))).toBe(false);
 });

@@ -12637,7 +12637,6 @@
     "yuva": "Basit silah (dövüş sargısı)",
     "fiyatGp": 1650,
     "taban": "mace",
-    "tabanFarki": "Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)",
     "hasar": "1d6 + 1 ezici",
     "ustalik": "Push",
     "silahOzellikleri": [
@@ -12650,9 +12649,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d6 + 1 ezici hasarı (Keşiş Martial Arts zarı daha yüksekse o geçerlidir); Finesse ve Light özelliklidir; elleri boş sayılır (Grapple yapılabilir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah mace; fark (Finesse, Light, Push) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Mace verisinden).",
-      "oyuncuNotu": "Oyunda elde tutulan bir silah sayılır; Unarmed Strike güçlerin onunla işlemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): sahibinin Unarmed Strike'ı (`silahsizVurus`); elde silah sayılmaz."
      },
      {
       "ad": "Avuç Patlaması (2 yük, KD)",
@@ -12712,6 +12710,9 @@
       }
      ]
     }
+   },
+   "silahsizVurus": {
+    "zar": "1d6"
    }
   },
   {
@@ -12733,7 +12734,6 @@
     "yuva": "Basit silah (ayak sargısı)",
     "fiyatGp": 7000,
     "taban": "flail",
-    "tabanFarki": "Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)",
     "hasar": "1d8 + 2 ezici",
     "ustalik": "Topple",
     "silahOzellikleri": [
@@ -12746,9 +12746,8 @@
      {
       "ad": "Silah",
       "metin": "Hasar: 1d8 + 2 ezici hasarı; Finesse ve Light özelliklidir (eller tamamen serbest kalır).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): taban silah flail; fark (Finesse, Light, Topple) uygulanır; Unarmed Strike sayılmaz (Monk silahı ve yan el kuralı taban Flail verisinden).",
-      "oyuncuNotu": "Oyunda elde tutulan bir Flail sayılır: Martial Arts zarı ve Monk'un silah yetkinliği ona işlemez."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): sahibinin Unarmed Strike'ı (`silahsizVurus`); elde silah sayılmaz."
      },
      {
       "ad": "Silahın ek etkisi",
@@ -12834,6 +12833,9 @@
       }
      ]
     }
+   },
+   "silahsizVurus": {
+    "zar": "1d8"
    }
   },
   {
@@ -14209,7 +14211,8 @@
    "weight": 28,
    "effects": {
     "armorAcBonus": 2,
-    "saveBonus": 2
+    "saveBonus": 2,
+    "zirhTamDex": true
    },
    "passive": {
     "speedFt": 5
@@ -14222,16 +14225,14 @@
     "yuva": "orta",
     "fiyatGp": 24000,
     "taban": "Breastplate",
-    "tabanFarki": "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)",
     "bonus": "AC: 16 + Tam DEX",
     "ozet": "Egzotik hafif plakalı efsanevi orta zırh: +2 DEX sınırını kaldırarak tam DEX bonusunu AC'ye ekler, bütün kurtarma zarlarını +2 artırır ve hız kazandırır.",
     "ozellikler": [
      {
       "ad": "Zırh",
       "metin": "Temel AC 16'dır ve standart orta zırhların aksine DEX değiştiricinin tamamı AC'ye eklenir; Stealth dezavantajı vermez.",
-      "durum": "kismi",
-      "not": "taban Breastplate (14 + sihirli +2); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DEX değiştiricisinin tamamı AC'ye (`effects.zirhTamDex`)."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -14542,7 +14543,8 @@
    "text": "Esnek sürüngen pullarından örülmüş hafif orta zırh: Stealth cezası olmadan tam DEX değiştiricisini AC'ye katar ve inisiyatifi +1 artırır.",
    "weight": 30,
    "effects": {
-    "armorAcBonus": 1
+    "armorAcBonus": 1,
+    "zirhTamDex": true
    },
    "paket": {
     "ilkeller": [
@@ -14561,16 +14563,14 @@
     "yuva": "orta",
     "fiyatGp": 1950,
     "taban": "Breastplate",
-    "tabanFarki": "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)",
     "bonus": "AC: 15 + Tam DEX",
     "ozet": "Esnek sürüngen pullarından örülmüş hafif orta zırh: Stealth cezası olmadan tam DEX değiştiricisini AC'ye katar ve inisiyatifi +1 artırır.",
     "ozellikler": [
      {
       "ad": "Zırh",
       "metin": "Temel AC 15'tir; standart orta zırhlardaki +2 DEX sınırı yerine DEX değiştiricinin tamamı AC'ye eklenir ve Stealth dezavantajı vermez.",
-      "durum": "kismi",
-      "not": "taban Breastplate (14 + sihirli +1); kural sürümü 204 (KUSANMA) ile kendi başına giyilir, 203 ve altında giyilen zırha ektir; orta zırhta DEX tavanı kalkmıyor (motor sabit +2)",
-      "oyuncuNotu": "Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): DEX değiştiricisinin tamamı AC'ye (`effects.zirhTamDex`)."
      },
      {
       "ad": "Zırh ek etkisi",
@@ -16830,7 +16830,8 @@
    "text": "Dehşet maskesi kabartmalı kalkan: taşıyıcıya fazladan 1. seviye büyü yuvası açar ve 15 ft içindeki düşmanların korkuya direncini kırar.",
    "weight": 6,
    "effects": {
-    "shieldAcBonus": 2
+    "shieldAcBonus": 2,
+    "ekYuva": 1
    },
    "katalog": {
     "ref": "ZK#41",
@@ -16852,9 +16853,8 @@
      {
       "ad": "Kalkan ek etkisi",
       "metin": "Uyum hâlindeyken fazladan 1 adet 1. seviye büyü yuvası kazanırsın (uzun dinlenmede yenilenir).",
-      "durum": "kismi",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): ek yuva yerine: ilk slotlu büyünden sonra bir 1. seviye yuva geri gelir (uzun dinlenmede bir kez).",
-      "oyuncuNotu": "Oyunda bu yuva, harcadığın 1. seviye bir yuvanın yerine gelir."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): fazladan 1. seviye yuva (`effects.ekYuva`)."
      },
      {
       "ad": "Dehşet Yüzü",
@@ -16877,7 +16877,8 @@
          "tur": "kaynak",
          "id": "y",
          "sayi": 1,
-         "yenilenme": "uzun"
+         "yenilenme": "uzun",
+         "surumMax": 217
         },
         {
          "tur": "yuvaGeriKazan",
@@ -16886,7 +16887,8 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
-         }
+         },
+         "surumMax": 217
         }
        ]
       },
@@ -17094,8 +17096,7 @@
       "ad": "Kalkan",
       "metin": "Kalkanın kendi +2'sine ek olarak +2 AC sağlar (toplam +4) ve Perception kontrollerinde avantaj verir.",
       "durum": "calisir",
-      "not": "+2 AC çalışır; Perception avantajı yok (beceri düzeyinde avantaj kancası) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda Shield taşırken işler."
+      "not": "KATALOG-GUC (kural sürümü 218): kalkan takılıyken (`kalkanli`)."
      },
      {
       "ad": "Karanlık Perdesi (1 yük, KD)",
@@ -17171,7 +17172,12 @@
          "tur": "beceriBonusu",
          "beceriler": "perception",
          "avantaj": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s218": {
+          "kosul": [
+           "kalkanli"
+          ]
+         }
         }
        ]
       }
@@ -33235,8 +33241,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki bir dosta içirilir). 5 tur boyunca 12 geçici can kazanırsın ve bu geçici can sürdüğü sürece aldığın tüm ezici, delici ve kesici hasarlar 2 puan azalır.",
       "durum": "calisir",
-      "not": "12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); geçici can sürdükçe B/P/S hasarına −2 her darbede sabit azaltma (O10) ve koşul kancası ister (KATALOG-2) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda hasar azalması geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): azaltma geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
     "riskler": "Yalnız ezici, delici ve kesici hasarı azaltır; element hasarına işlemez.",
@@ -33251,6 +33256,25 @@
         "piercing": 2,
         "slashing": 2
        }
+      }
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "k109": {
+       "flatReduce": {
+        "bludgeoning": 2,
+        "piercing": 2,
+        "slashing": 2
+       }
+      },
+      "e209": {
+       "tempSonda": true
+      },
+      "e218": {
+       "tempBitince": true
       }
      }
     }
@@ -33284,8 +33308,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki dosta içirilir). 5 tur boyunca 12 geçici can kazanırsın ve bu geçici can sürdüğü sürece büyülere karşı kurtarma zarlarında avantaj alırsın.",
       "durum": "calisir",
-      "not": "12 geçici can çalışır; geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir); \"geçici can sürdükçe büyü kurtarma avantajı\" koşul kancası ister (KATALOG-2), avantaj verilmedi METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda avantaj geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): avantaj geçici canla birlikte biter; süre bitince kalan geçici can gider (`tempBitince`, `tempSonda`)."
      }
     ],
     "riskler": "Mevcut geçici canla üst üste birikmez.",
@@ -33297,6 +33320,21 @@
       "saveAdvAgainst": [
        "spell"
       ]
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "saveAdvAgainst": [
+       "spell"
+      ],
+      "e209": {
+       "tempSonda": true
+      },
+      "e218": {
+       "tempBitince": true
+      }
      }
     }
    }
@@ -33331,13 +33369,23 @@
      {
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir. 2 tur boyunca sana yapılan bütün saldırı zarları dezavantajlı olur (Dodge etkisi; hızın 0 değilse ve Blinded değilsen) ve hareketin fırsat saldırısı tetiklemez.",
-      "durum": "kismi",
-      "not": "2 tur sana yapılan saldırılar dezavantajlı (attackedDis) ve hareketin fırsat saldırısı tetiklemez (noProvoke) çalışır; Dodge koşulları (hız 0 ya da Blinded iken kapanması) bu etkiye bağlı değil",
-      "oyuncuNotu": "Oyunda hızın 0'ken ya da Blinded'ken de işler."
+      "durum": "calisir",
+      "not": "KATALOG-GUC (kural sürümü 218): hız 0, Blinded ya da Incapacitated iken savuşturma yok (`savusma`)."
      }
     ],
     "riskler": "Alan büyülerinin kurtarma zarlarını engellemez.",
     "kimlerKullanamaz": "Herkes içebilir."
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "attackedDis": true,
+      "noProvoke": true,
+      "e218": {
+       "savusma": true
+      }
+     }
+    }
    }
   },
   {
@@ -33442,8 +33490,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir (veya 5 ft içindeki bir dosta içirilir). Üzerindeki Frightened, Charmed ve Blinded durumları anında kalkar ve 3 tur boyunca bu üç duruma karşı bağışıklık ile 10 geçici can kazanırsın.",
       "durum": "calisir",
-      "not": "3 tur Frightened/Charmed/Blinded bağışıklığı ve 10 geçici can çalışır; üzerindeki bu durumların anında kalkması eşya yolunda yok (cureOnCast yalnız büyüde işler); geçici canın süre sonunda bitmesi motorda yok (use.effect geçici canı kalıcı verir) METIN-DUZELT PR D (kural sürümü 205): bağlandı.",
-      "oyuncuNotu": "Oyunda kalan geçici can süre bitince gitmez."
+      "not": "KATALOG-GUC (kural sürümü 218): süre bitince kalan geçici can gider (`tempSonda`)."
      }
     ],
     "riskler": "Paralyzed, Stunned veya Incapacitated durumundaki karakter kendi başına içemez (dostunun 5 ft yakından içirmesi gerekir).",
@@ -33462,6 +33509,25 @@
        "Charmed",
        "Blinded"
       ]
+     }
+    }
+   },
+   "s218": {
+    "use": {
+     "effect": {
+      "immune": [
+       "Frightened",
+       "Charmed",
+       "Blinded"
+      ],
+      "cureOnCast": [
+       "Frightened",
+       "Charmed",
+       "Blinded"
+      ],
+      "e209": {
+       "tempSonda": true
+      }
      }
     }
    }
@@ -33654,8 +33720,7 @@
       "ad": "Nasıl kullanılır",
       "metin": "Bonus eylemle içilir ve uzun dinlenmeye kadar sürer (aynı anda tek Eliksir). Süre boyunca inisiyatif zarlarına +5 bonus kazanır ve sürpriz/pusu (Surprised) dezavantajından etkilenmezsin.",
       "durum": "calisir",
-      "not": "YAKINDA-SIFIR (kural sürümü 136): uzun dinlenmeye dek; içildiği savaşın inisiyatif sırası değişmez, sonraki savaşlarda +5 inisiyatif ve baskın dezavantajı yok.",
-      "oyuncuNotu": "Savaş sırasında içersen o savaşın sırası değişmez."
+      "not": "KATALOG-GUC (kural sürümü 218): oyun kartındaki gibiydi; not kalktı."
      }
     ],
     "riskler": "Başka bir Eliksir içildiğinde yerini yenisine bırakır; savaş başladıktan sonra içilirse o savaşın inisiyatif sırasını geriye dönük değiştirmez.",

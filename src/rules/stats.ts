@@ -81,6 +81,8 @@ export interface CharacterSheet {
   silahEgitimiEski?: true;
   /** Görev TAS-VE-DORT-YER: savaş sürümü < 217'de kurulan savaşçıda eski yuva konakları ve aile eşyalarının uyumu (yalnız motor yazar; kayda girmez). */
   dortYerEski?: true;
+  /** Görev KATALOG-GUC: 217 ve altı savaşta kurulan sayfa: katalog eşyasının 218'de gelen AC kuralı ve ek yuvası okunmaz. */
+  katalogEski?: true;
   /** Görev HEX-TAKIM: savaş sürümü < 214'te kurulan savaşçıda her uyumlu eşya bir yuva (yalnız motor yazar; kayda girmez). */
   uyumBedelsiz?: true;
   /** Görev OLUSTURUCU-YUVA-HATASI: seviye seçimleri yuvaya bakmadan sayılır (yalnız kural sürümü 104 ve altında MC öncesi görünüm); kayda yazılmaz. */
@@ -543,6 +545,9 @@ function skillAdds(sheet: CharacterSheet, modifiers: Scores, soy: Partial<Record
   return out;
 }
 
+/** Eşyanın fazladan 1. seviye yuvası (`ItemEffects.ekYuva`); büyü yuvası olmayanda yok. */
+const ekYuvali = (slots: number[], ek: number): number[] => (ek > 0 && slots.some((n) => n > 0) ? slots.map((n, i) => (i === 0 ? n + ek : n)) : slots);
+
 export function deriveStats(raw: CharacterSheet): DerivedStats {
   // Görev OLUSTURUCU-YUVA-HATASI: yuvaya oturmayan seçim yok sayılır (kayıtta kalsa da).
   // Görev KUSANMA: giyilen büyülü zırhın tabanı ve kalkan.
@@ -584,7 +589,8 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     if (soyAc) acParts.push({ kind: 'feat', value: soyAc, name: 'Alt soy' });
   } else {
     acParts.push({ kind: 'armor', value: ar.baseAc, name: ar.name });
-    const dexPart = ar.type === 'light' ? modifiers.dex : ar.type === 'medium' ? Math.min(modifiers.dex, 2) : 0;
+    const tamDex = !sheet.katalogEski && fx.some((e) => e.zirhTamDex);
+    const dexPart = ar.type === 'light' || (ar.type === 'medium' && tamDex) ? modifiers.dex : ar.type === 'medium' ? Math.min(modifiers.dex, 2) : 0;
     if (ar.type !== 'heavy') acParts.push({ kind: 'dex', value: dexPart });
   }
   // Görev K9d: kalkanın AC'si yalnızca eğitimle (SRD 5.2.1 Armor Training: Shield).
@@ -671,7 +677,7 @@ export function deriveStats(raw: CharacterSheet): DerivedStats {
     ...((): Partial<DerivedStats> => { const own = subclassSkills(sheet); const extra = (Object.keys(beceriEki ?? {}) as Skill[]).filter((k) => !own.includes(k)); return extra.length ? { soySkills: extra } : {}; })(),
     spellSaveDc: castCls?.casting ? 8 + prof + castMod : null,
     spellAttack: castCls?.casting ? prof + castMod : null,
-    spellSlots: casting ? casting.slots : spellSlotsFor(cls.id, level),
+    spellSlots: ekYuvali(casting ? casting.slots : spellSlotsFor(cls.id, level), sheet.katalogEski ? 0 : sum((e) => e.ekYuva)),
     ...(casting ? mcImpl().spellExtras(casting, prof, modifiers) : {}),
   };
 }

@@ -26,8 +26,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Pactbound Warhammer (`pactbound-warhammer`) | Bağ Gücü | Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez. |
 | Luster Twinblade (`luster-twinblade`) | Silah | Oyunda öbür elinde kalkan varken de kullanılabilir. |
 | Skybolt Spear (`skybolt-spear`) | Kadim Şimşek Atışı (2 yük, UD 1d2) | Oyunda atışın hasarına DEX değiştiricin de eklenir. |
-| Dryleaf Handwraps (`dryleaf-handwraps`) | Silah | Oyunda elde tutulan bir silah sayılır; Unarmed Strike güçlerin onunla işlemez. |
-| Gale Footwraps (`gale-footwraps`) | Silah | Oyunda elde tutulan bir Flail sayılır: Martial Arts zarı ve Monk'un silah yetkinliği ona işlemez. |
 | Ravenwing Leather (`ravenwing-leather`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Mossmantle Armor (`mossmantle-armor`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Moonshift Hide (`moonshift-hide`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
@@ -38,11 +36,9 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Corsair Captain's Coat (`corsair-captains-coat`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Minstrel's Favor Jerkin (`minstrels-favor-jerkin`) | Zırh | Oyunda Leather Armor kuralları geçerlidir. |
 | Scarlet Scout Leather (`scarlet-scout-leather`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
-| Armor of Fleetness (`armor-of-fleetness`) | Zırh | Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir. |
 | Shadowknight Half Plate (`shadowknight-half-plate`) | Zırh | Oyunda Breastplate kuralları geçerlidir. |
 | Venomcarapace Scale (`venomcarapace-scale`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
 | Stormplate Scale (`stormplate-scale`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
-| Serpentscale Mail (`serpentscale-mail`) | Zırh | Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir. |
 | Barkweave Breastplate (`barkweave-breastplate`) | Zırh | Oyunda Breastplate kuralları geçerlidir. |
 | Sparkmesh Chain Shirt (`sparkmesh-chain-shirt`) | Zırh | Oyunda Breastplate kuralları geçerlidir. |
 | Mindward Half Plate (`mindward-half-plate`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
@@ -58,8 +54,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Dwarven Anvil Splint (`dwarven-anvil-splint`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Scorched Iron Plate (`scorched-iron-plate`) | Zırh | Oyunda Splint Armor kuralları geçerlidir. |
 | Forcewave Chain Mail (`forcewave-chain-mail`) | Zırh | Oyunda Chain Mail kuralları geçerlidir. |
-| Dreadwall Shield (`dreadwall-shield`) | Kalkan ek etkisi | Oyunda bu yuva, harcadığın 1. seviye bir yuvanın yerine gelir. |
-| Shadecloak Greatshield (`shadecloak-greatshield`) | Kalkan | Oyunda Shield taşırken işler. |
 | Raptor Feather Coat (`raptor-feather-coat`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Bramble Iron Plate (`bramble-iron-plate`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
 | Silentblade Scale (`silentblade-scale`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
@@ -95,10 +89,5 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Blightbone Arrow (`blightbone-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
 | Arcing Bolt Arrow (`arcing-bolt-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
 | Shadowpierce Arrow (`shadowpierce-arrow`) | Nasıl kullanılır | Oyunda oku önce düğmesinden takarsın; sonraki menzilli saldırında, ıskalasan da harcanır. |
-| Ironhide Armour Potion (`ironhide-armour-potion`) | Nasıl kullanılır | Oyunda hasar azalması geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez. |
-| Spellward Armour Potion (`spellward-armour-potion`) | Nasıl kullanılır | Oyunda avantaj geçici can bitse de 5 tur sürer; kalan geçici can da süre bitince gitmez. |
-| Nimble Tumble Potion (`nimble-tumble-potion`) | Nasıl kullanılır | Oyunda hızın 0'ken ya da Blinded'ken de işler. |
-| Strong Will Draught (`strong-will-draught`) | Nasıl kullanılır | Oyunda kalan geçici can süre bitince gitmez. |
 | Angelic Reprieve Potion (`angelic-reprieve-potion`) | Nasıl kullanılır | Oyunda Kısa Dinlenme yerine, uykudaki tur başında harcanmış en fazla 2. seviye bir büyü yuvan ve seviyen kadar can gelir. |
-| Elixir of Vigilance (`elixir-of-vigilance`) | Nasıl kullanılır | Savaş sırasında içersen o savaşın sırası değişmez. |
 | Samurai Armor (`samurai-armor`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |

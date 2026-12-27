@@ -44,7 +44,7 @@ describe('kart = savaş', () => {
     const fark: string[] = [];
     for (const i of silahlar) for (const taban of tabanAdaylari(i).length > 3 ? tabanAdaylari(i).filter((n) => ['Longsword', 'Dagger', 'Longbow', 'Glaive', 'Handaxe'].includes(n)).slice(0, 2) : tabanAdaylari(i)) {
       const k = savastaki(i, taban)!, c = savasta(kusan(sayfa(i), i.name, { taban }));
-      const os = c.weaponOptions.filter((o) => silahEsyasi(o.weaponId ?? '') === i.id).map((o) => ({ ...(o.k104Alt ?? o.te99Alt ?? o), returns: o.returns }));
+      const os = c.weaponOptions.filter((o) => (i.silahsizVurus ? o.weaponId === 'unarmed-strike' : silahEsyasi(o.weaponId ?? '') === i.id)).map((o) => ({ ...(o.k104Alt ?? o.te99Alt ?? o), returns: o.returns }));
       const yaz = (ne: string, kart: unknown, savas: unknown) => { if (JSON.stringify(kart) !== JSON.stringify(savas)) fark.push(`${i.id} (${taban}) ${ne}: kart ${JSON.stringify(kart)}, savaş ${JSON.stringify(savas)}`); };
       if (!os.length) { fark.push(`${i.id}: savaşta seçenek yok`); continue; }
       const yakin = os.filter((o) => !o.ranged), uzak = os.filter((o) => o.ranged);

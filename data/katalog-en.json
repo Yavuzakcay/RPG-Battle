@@ -200,8 +200,6 @@
   "Seviye 1 soket": "Level 1 socket",
   "Seviye 2 soket": "Level 2 socket",
   "Silah / Büyü Odağı · Sarkaçlı Asa": "Weapon / spellcasting focus · pendulum staff",
-  "Unarmed Strike'ı silah sayma (1d6 ezici, Finesse/Light, Push)": "Counts your Unarmed Strike as a weapon (1d6 Bludgeoning, Finesse/Light, Push)",
-  "Unarmed Strike'ı silah sayma (1d8 ezici, Finesse/Light, Topple)": "Counts your Unarmed Strike as a weapon (1d8 Bludgeoning, Finesse/Light, Topple)",
   "Yumurta (taşınır)": "Egg (carried)",
   "Zırha Kilitli (Ek Uyum İstemez)": "bound to the armor (needs no extra attunement)",
   "Zırhsız": "Unarmored",
@@ -225,7 +223,6 @@
   "mühür çerçevesi": "Seal frame",
   "nadir çay": "Rare tea",
   "orta": "Medium",
-  "orta zırhta DEX tavanı kalkmaz (AC'ye en çok +2)": "the Medium armor DEX cap stays (at most +2 to AC)",
   "pelerin": "Cloak",
   "serbest (elde tutulmaz)": "Free (not held)",
   "silah kaplaması": "Weapon coating",
@@ -2841,8 +2838,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d6 + 1 Bludgeoning damage (a Monk's Martial Arts die applies if it is higher). It has the Finesse and Light properties. Your hands count as free (you can Grapple).",
-     "oyuncuNotu": "In the game, it counts as a weapon held in your hand; your Unarmed Strike features don't work with it."
+     "metin": "Damage: 1d6 + 1 Bludgeoning damage (a Monk's Martial Arts die applies if it is higher). It has the Finesse and Light properties. Your hands count as free (you can Grapple)."
     },
     "Avuç Patlaması (2 yük, KD)": {
      "ad": "Palm Burst (2 charges, SR)",
@@ -2855,8 +2851,7 @@
    "gucler": {
     "Silah": {
      "ad": "Weapon",
-     "metin": "Damage: 1d8 + 2 Bludgeoning damage. It has the Finesse and Light properties (your hands stay completely free).",
-     "oyuncuNotu": "In the game, it counts as a Flail held in your hand: the Martial Arts die and a Monk's weapon proficiency don't apply to it."
+     "metin": "Damage: 1d8 + 2 Bludgeoning damage. It has the Finesse and Light properties (your hands stay completely free)."
     },
     "Silahın ek etkisi": {
      "ad": "Extra weapon effect",
@@ -3113,8 +3108,7 @@
    "gucler": {
     "Zırh": {
      "ad": "Armor",
-     "metin": "Its base AC is 16, and unlike standard Medium armor it adds your full Dexterity modifier to AC. It doesn't impose Disadvantage on Stealth checks.",
-     "oyuncuNotu": "In the game, it counts as a Breastplate and adds no more than +2 from Dexterity to AC."
+     "metin": "Its base AC is 16, and unlike standard Medium armor it adds your full Dexterity modifier to AC. It doesn't impose Disadvantage on Stealth checks."
     },
     "Zırh ek etkisi": {
      "ad": "Extra armor effect",
@@ -3185,8 +3179,7 @@
    "gucler": {
     "Zırh": {
      "ad": "Armor",
-     "metin": "Its base AC is 15; instead of the +2 Dexterity limit of standard Medium armor, it adds your full Dexterity modifier to AC, and it doesn't impose Disadvantage on Stealth checks.",
-     "oyuncuNotu": "In the game, it counts as a Breastplate and adds no more than +2 from Dexterity to AC."
+     "metin": "Its base AC is 15; instead of the +2 Dexterity limit of standard Medium armor, it adds your full Dexterity modifier to AC, and it doesn't impose Disadvantage on Stealth checks."
     },
     "Zırh ek etkisi": {
      "ad": "Extra armor effect",
@@ -3627,8 +3620,7 @@
     },
     "Kalkan ek etkisi": {
      "ad": "Extra shield effect",
-     "metin": "While attuned, you have 1 extra level 1 spell slot (it returns after a Long Rest).",
-     "oyuncuNotu": "In the game, this slot replaces a level 1 slot you have expended."
+     "metin": "While attuned, you have 1 extra level 1 spell slot (it returns after a Long Rest)."
     },
     "Dehşet Yüzü": {
      "ad": "Face of Dread",
@@ -3667,8 +3659,7 @@
    "gucler": {
     "Kalkan": {
      "ad": "Shield",
-     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total) and Advantage on Perception checks.",
-     "oyuncuNotu": "In the game, it works while you carry a Shield."
+     "metin": "It gives +2 AC on top of the Shield's own +2 (+4 in total) and Advantage on Perception checks."
     },
     "Karanlık Perdesi (1 yük, KD)": {
      "ad": "Curtain of Darkness (1 charge, SR)",
@@ -6318,8 +6309,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last all Bludgeoning, Piercing, and Slashing damage you take is reduced by 2.",
-     "oyuncuNotu": "In the game, the damage reduction lasts 5 rounds even if the Temporary Hit Points run out, and any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last all Bludgeoning, Piercing, and Slashing damage you take is reduced by 2."
     }
    }
   },
@@ -6328,8 +6318,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last you have Advantage on saving throws against spells.",
-     "oyuncuNotu": "In the game, the Advantage lasts 5 rounds even if the Temporary Hit Points run out, and any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). You gain 12 Temporary Hit Points for 5 rounds, and while they last you have Advantage on saving throws against spells."
     }
    }
   },
@@ -6338,8 +6327,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it. For 2 rounds, all attack rolls against you have Disadvantage (as with Dodge, while your Speed isn't 0 and you aren't Blinded), and your movement doesn't provoke Opportunity Attacks.",
-     "oyuncuNotu": "In the game, it also works while your Speed is 0 or you are Blinded."
+     "metin": "As a Bonus Action, you drink it. For 2 rounds, all attack rolls against you have Disadvantage (as with Dodge, while your Speed isn't 0 and you aren't Blinded), and your movement doesn't provoke Opportunity Attacks."
     }
    }
   },
@@ -6357,8 +6345,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). The Frightened, Charmed, and Blinded conditions on you end at once, and you gain Immunity to these three conditions for 3 rounds and 10 Temporary Hit Points.",
-     "oyuncuNotu": "In the game, any Temporary Hit Points left don't go away when the time ends."
+     "metin": "As a Bonus Action, you drink it (or give it to an ally within 5 feet). The Frightened, Charmed, and Blinded conditions on you end at once, and you gain Immunity to these three conditions for 3 rounds and 10 Temporary Hit Points."
     }
    }
   },
@@ -6386,8 +6373,7 @@
    "gucler": {
     "Nasıl kullanılır": {
      "ad": "How to use",
-     "metin": "As a Bonus Action, you drink it, and it lasts until a Long Rest (one Elixir at a time). For the duration, you have a +5 bonus to Initiative rolls, and being Surprised or ambushed doesn't give you Disadvantage.",
-     "oyuncuNotu": "If you drink it during a battle, the turn order of that battle doesn't change."
+     "metin": "As a Bonus Action, you drink it, and it lasts until a Long Rest (one Elixir at a time). For the duration, you have a +5 bonus to Initiative rolls, and being Surprised or ambushed doesn't give you Disadvantage."
     }
    }
   },
