@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZAR-KESIM-7: yedi zar setinde kenar temizliği (2026-12-27; yalnız görünüm, kural ve kayıt sürümü aynı)
+
+- **Setler:** `sinif-cleric`, `sinif-druid`, `sinif-paladin`, `irk-celestial`, `dusman-iblis`, `dusman-lich`, `item-kum-saati`. Ham dosyalar değişmedi; ayar `data/zar-kesim.json` `cizgi`, kesim `outlineSegment` (`scripts/lib/zar-kesim.mjs`).
+- **Yöntem:** parıltı yumuşak geçişli, zarın pikselleri keskin kenarlı olduğundan kenardan dolgu keskin kenarda durur; parıltının tamamı atılır. Dış çizgiyi koyuluk eşiğiyle aramak denendi, yetmedi: kimi basamak kahverengi, Druid ve Lich'te çizginin yerinde yaprak ya da alev var. Yaprak, boynuz ve alev kaldı; Lich alevinin ayrık uçları `kopuk` renk kuralıyla zara katılır; Druid'in ayrık ışıltıları parıltı sayılıp atıldı. Kenardaki macenta saçak yansızlandı.
+- **Kum Saati:** camın içinden görünen macenta yerine açık mavi yarı saydam cam (`cam`); kum ve altın çizgiler aynen.
+- **Kanıt:** kesici 80 setin hepsinde yeniden çalıştırıldı; öteki 73 setin 511 dosyası bayt bayt aynı. Test `src/ui/zarKesim7.test.ts` bu 73 setin özetini sabitler (`src/ui/zarOzet.json`); bir set bilerek yeniden kesilirse yalnız onun satırı güncellenir.
+
 ## EJDER-ADLARI: taş ejderha evre adları ve korunan iç kimlikler (2026-12-27; kural, kayıt ve oda sürümü aynı)
 
 - **Adlar (kullanıcı kararı):** beş hatta Yavru -tiny → **-dust**, Genç -nair → **-shard**, Yetişkin -nite → **-lith**, Kadim -zar → **-tain** (Alphadust … Gammatain). Kimlikler (alphlet, alphyr, alphadrake, alphawyrm …) ve dosya adları aynı. 119 ve 131 altındaki eski kural katmanları da yeni adı taşır. Bu dosyadaki eski kararlar ve denge raporları (`boss-denge-olcum.json` dahil) eski adla kaldı.
