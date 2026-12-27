@@ -275,7 +275,7 @@ const DESTEK = new Set<Command['type']>(['cast_spell', 'use_feature', 'use_item'
 /**
  * Kuyruk K48 (ev kuralı, basit kural): Karadul. Biçimde değilken menzildeki en güçlü uygun düşmana Büyüleyici Bakış;
  * büyülü düşman varsa (ya da slot kalmadıysa) Örümcek Biçimi; dönüşülen turda büyülü hedef erişimdeyse sürpriz vuruş.
- * Görev KARADUL-BICIM (220+): zorlu savaşta önce Karadul Ana; biçim canı bitene dek bırakılmaz, erişimdeki en zayıf düşmana önce ısırık,
+ * Görev KARADUL-BICIM (221+): zorlu savaşta önce Karadul Ana; biçim canı bitene dek bırakılmaz, erişimdeki en zayıf düşmana önce ısırık,
  * sonra bacak darbeleri (elinde yanan alevi atmaz, itmez).
  */
 function karadulAi(state: BattleState, actor: Combatant): Command | null {

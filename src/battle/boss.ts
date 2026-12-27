@@ -95,7 +95,7 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
   if (!globalRule(state, 'legendaryActions')) return null;
   // Görev YAKINDA-SIFIR Tur 7: bağlı gövdenin (Bükrek kıvrımı, saklı baş) efsanevi eylemi yok.
   if (c.yeniBag) return null;
-  // Görev KARADUL-BICIM (220+): Karadul Ana'nın efsanevi eylemleri (boss sayılmaz: `bossEfsanevi`).
+  // Görev KARADUL-BICIM (221+): Karadul Ana'nın efsanevi eylemleri (boss sayılmaz: `bossEfsanevi`).
   if (karadulAna(c)) return karadulEfsanevi(c);
   // Görev WS91: Polymorph biçimindeki canavarın efsanevi eylemleri yok (biçimin stat bloğu).
   const id = formMonsterId(c);

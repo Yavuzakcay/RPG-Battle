@@ -7,8 +7,8 @@
  * - Örümcek Biçimi (`ev:karadul/spider`, bonus eylem; gir/bırak): SRD canavar verisinden biçim (`shape_changed`,
  *   `spider`), biçim canı = canavarın HP'si (geçici HP; bitince geri döner), AC canavarın. Skor takası STR↔CHA,
  *   CON↔WIS (insan biçimindeki skorlardan; save'ler yetkinlikle aynı); ısırık = yeterlilik + max(STR, DEX).
- *   Görev KARADUL-BICIM (220+): biçimler Karadul'un kendi kayıtları (`karadulBicim.ts`), Spider Climb ve 60 ft Darkvision ile.
- * - Karadul Ana (`ev:karadul/matriarch`, 220+, 14. seviye; bonus eylem, uzun dinlenmede bir): üç saldırı, Legendary Resistance,
+ *   Görev KARADUL-BICIM (221+): biçimler Karadul'un kendi kayıtları (`karadulBicim.ts`), Spider Climb ve 60 ft Darkvision ile.
+ * - Karadul Ana (`ev:karadul/matriarch`, 221+, 14. seviye; bonus eylem, uzun dinlenmede bir): üç saldırı, Legendary Resistance,
  *   efsanevi eylemler (`boss.ts`).
  * - Karadul Zehri, Tatlı Tuzak, Ağ Duyusu, Son Öpücük: saldırı kancaları (`features.ts`), yalnız ısırıkta.
  * Alt sınıf DC'si 8 + yeterlilik + insan biçimindeki CHA. Kural kapalıyken özellikler savaşta yok. Saf.
@@ -72,7 +72,7 @@ export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
   ];
 }
 
-/** Görev KARADUL-BICIM: 219 ve altındaki savaşta Karadul Ana ve hakkı yok. */
+/** Görev KARADUL-BICIM: 220 ve altındaki savaşta Karadul Ana ve hakkı yok. */
 function anasiz(c: Combatant): Combatant {
   const { [R.ana]: _k, ...resources } = c.resources;
   const { [R.ana]: _t, ...caps } = c.resourceCaps ?? {};
@@ -107,9 +107,9 @@ const charmCount = (state: BattleState, actor: Combatant) => Object.values(state
 // Görev D1: tür savaşın kural sürümündeki veriden (85 ve altı: SRD düzeltmesi öncesi).
 const typeOf = (state: BattleState, c: Combatant) => (c.monsterId ? creatureTypeAt(c.monsterId, state.kuralSurumu ?? 1) : 'humanoid');
 
-/** Düğmenin verdiği biçim (220+): Karadul Ana ya da Karadul seviyesinin örümcek biçimi. */
+/** Düğmenin verdiği biçim (221+): Karadul Ana ya da Karadul seviyesinin örümcek biçimi. */
 const dugmeBicimi = (actor: Combatant, ana: boolean): KaradulBicimi | undefined => (ana ? KARADUL_ANA : orumcekBicimi(levelIn(actor, KARADUL_ID)));
-/** Görev KARADUL-BICIM (220+): düğme yalnız kendi biçimini bırakır; girerken gövdeye yer gerekir (Wild Shape'teki gibi). */
+/** Görev KARADUL-BICIM (221+): düğme yalnız kendi biçimini bırakır; girerken gövdeye yer gerekir (Wild Shape'teki gibi). */
 function bicimSorunu(state: BattleState, actor: Combatant, f: UsableFeature, ana: boolean): string | null {
   if (actor.shape?.spider && (actor.shape.form === KARADUL_ANA.id) === ana) return null;
   if (actor.shape) return 'Başka bir biçimdesin.';
@@ -159,7 +159,7 @@ function takas(c: Combatant): { mods: Combatant['modifiers']; saves: Combatant['
 const zarli = (zar: string, ek: number): string => `${zar}${ek >= 0 ? '+' : ''}${ek}`;
 
 /**
- * Görev KARADUL-BICIM (220+): Karadul'un kendi biçiminin savaş değerleri. İsabet ve hasar eki eski biçimlerle aynı kuralda. Biçimin
+ * Görev KARADUL-BICIM (221+): Karadul'un kendi biçiminin savaş değerleri. İsabet ve hasar eki eski biçimlerle aynı kuralda. Biçimin
  * canavar parçası (`shape.monster`): kendi direnç, işaret ve duyuların kalır; Spider Climb (duvar ve tavan), en az 60 ft Darkvision,
  * Karadul Ana'da Legendary Resistance. Biçim bitince hepsi geri döner; Hayalet Karadul'un Ethereal hâli de kapanır (`dropEffects`).
  */
@@ -189,7 +189,7 @@ export function bicimStats(b: KaradulBicimi, c: Combatant): ShapeStats & { spide
   };
 }
 
-/** 219 ve altı: SRD örümceğinden biçim: AC/hız/boyut canavardan, skorlar takasla, ısırık yeterlilik + max(STR, DEX). */
+/** 220 ve altı: SRD örümceğinden biçim: AC/hız/boyut canavardan, skorlar takasla, ısırık yeterlilik + max(STR, DEX). */
 export function spiderStats(m: Monster, c: Combatant): ShapeStats & { spider: true } {
   const { mods, saves, ek: hitMod } = takas(c);
   const bite = m.attacks.find((a) => a.damageDice && !a.save);
