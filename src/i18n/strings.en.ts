@@ -2487,6 +2487,7 @@ export const en: Strings = {
     readyLine: (src: string, trig: string) => `${src}: ${trig}.`,
     suggested: 'suggested',
     no: 'Don\'t use',
+    ammoMute: 'Don\'t ask this turn',
     policy: {
       player: (v: string) => `Player reactions: ${v}`, enemy: (v: string) => `Enemy reactions: ${v}`,
       ask: 'Ask', always: 'Always', never: 'Never', ai: 'AI',

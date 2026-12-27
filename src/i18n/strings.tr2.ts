@@ -235,6 +235,8 @@ export const TR_EXTRA = {
     readyLine: (src: string, trig: string): string => `${src}: ${trig}.`,
     suggested: 'önerilen',
     no: 'Kullanma',
+    /** Görev KATALOG-GUC: özel ok istemi; bu atış ve turun kalanı düz ok. */
+    ammoMute: 'Bu tur sorma',
     policy: {
       player: (v: string): string => `Oyuncu tepkileri: ${v}`, enemy: (v: string): string => `Düşman tepkileri: ${v}`,
       ask: 'Sor', always: 'Her zaman', never: 'Asla', ai: 'Yapay zekâ',

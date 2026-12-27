@@ -31887,7 +31887,10 @@
          "kosul": [
           "bicim:ok-su"
          ],
-         "saldiriTuru": "menzilli"
+         "saldiriTuru": "menzilli",
+         "s218": {
+          "menzilFt": 600
+         }
         }
        ],
        "bag": "yok"

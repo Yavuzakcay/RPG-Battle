@@ -517,6 +517,31 @@ describe('özel oklar: yay ya da arbalet atışında seçilir', () => {
     expect([ekler(s).map((x) => [x.type, x.rolls.length]), olay(s, 'save_resolved').map((e) => e.dc), r.c('B').conditions.includes('Blinded'), alanlar(r)]).toEqual([[['necrotic', 2]], [15], true, [['darkness', 7]]]);
   });
 
+  describe('düğmeyle takılan oklar', () => {
+    /** Oku takar, B'ye `yer`den isabet ettirir (kurtulma 1; B Haste altında). */
+    const at = (id: string, v: number, B: { col: number; row: number }) => {
+      const r = yayla(id, v, { place: { ...YER, B, D: o(B.col + 1, 3) } });
+      r.yama('B', { effects: [{ id: 'spells:haste', name: 'Haste', sourceId: 'D', until: 99 }] as never });
+      yap(r, { type: 'use_feature', feature: (r.c('A').features ?? []).find((f) => f.key.endsWith(':serbest'))!.key });
+      return { r, s: vurdu(r, 'longbow', { kurtulma: 1 }) };
+    };
+    const YAKIN = o(4, 3), UZAK = o(8, 3), EN_UZAK = o(13, 3);
+
+    it('Watersplash: 30 ft\'ten uzakta da 5 ft su, 3 tur; 217 ve altında yalnız 30 ft içinde', () => {
+      const su = (v: number, B: { col: number; row: number }) => { const { r } = at('watersplash-arrow', v, B); return (r.state.map!.zones ?? []).map((z) => [z.surface, z.hexes.length, z.until]); };
+      const acik = [['water', 7, 3]];
+      expect([YAKIN, UZAK, EN_UZAK].map((B) => su(V, B))).toEqual([acik, acik, acik]);
+      expect([YAKIN, UZAK, EN_UZAK].map((B) => su(ONCE, B))).toEqual([acik, [], []]);
+    });
+    it('Splitflight, Transposition, Spellsever, Knockdown: uzakta da yakındaki gibi, 218 = 217', () => {
+      for (const id of ['splitflight-arrow', 'transposition-arrow', 'spellsever-arrow', 'knockdown-blunt-arrow']) {
+        const iz = (v: number, B: { col: number; row: number }) => { const { r, s } = at(id, v, B); return JSON.stringify([s.events.map((e) => [e.type, 'targetId' in e ? e.targetId : null]), ekler(s).map((x) => x.type), r.c('B').conditions, (r.c('B').effects ?? []).map((e) => e.name)]); };
+        expect([id, iz(V, UZAK)]).toEqual([id, iz(V, YAKIN)]);
+        expect([id, iz(ONCE, UZAK)]).toEqual([id, iz(V, UZAK)]);
+      }
+    });
+  });
+
   it('yapay zekânın önerisi: sağlam düşmana ek hasarlı ok; ölecek hedefe ve dostun yanına atmaz', () => {
     const on = (id: string, hp: number, c = YER.C) => { const r = yayla(id, V, { place: { ...YER, C: c } }); r.yama('B', { hp }); const q: ReactionRequest[] = []; vurdu(r, 'longbow', { sorulan: q, tepki: () => null }); return !!q.find((x) => x.trigger === 'ammo')?.suggested; };
     expect([on('blightbone-arrow', 300), on('blightbone-arrow', 2), on('hoarfrost-arrow', 300), on('hoarfrost-arrow', 300, o(7, 3)), on('steamveil-arrow', 300)]).toEqual([true, false, true, false, false]);

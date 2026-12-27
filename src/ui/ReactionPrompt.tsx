@@ -67,7 +67,8 @@ export function reactionButtons(req: ReactionRequest): Array<{ key: string; labe
     : [{ key: o.id, label: motorText(o.name), answer: { option: o.id }, suggested: same({ option: o.id }), ...(o.bagisik !== undefined ? { kapali: true } : {}) }]));
 }
 
-export function ReactionPrompt(props: { request: ReactionRequest; state: BattleState; onAnswer: (a: ReactionAnswer) => void; /** Görev ODA-2: ek not. */ note?: string }) {
+export function ReactionPrompt(props: { request: ReactionRequest; state: BattleState; onAnswer: (a: ReactionAnswer) => void; /** Görev ODA-2: ek not. */ note?: string;
+  /** Görev KATALOG-GUC: özel ok isteminde "Bu tur sorma" (düz ok + bu turda yeniden sorulmaz); verilmezse düğme yok. */ onSorma?: () => void }) {
   const R = t().reactions;
   const text = reactionAskText(props.request, props.state);
   const first = useRef<HTMLButtonElement>(null);
@@ -76,6 +77,8 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
   const buttons = reactionButtons(props.request);
   const ilk = buttons.findIndex((b) => !b.kapali);
   const bagisik = reactionImmuneNote(props.request);
+  const hayir = <button type="button" ref={ilk < 0 ? first : undefined} className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>;
+  const sorma = props.request.trigger === 'ammo' ? props.onSorma : undefined;
   return (
     <div className="dice-prompt-backdrop">
       <div className="dice-prompt reaction-prompt" role="dialog" aria-modal="true" aria-label={text.title}>
@@ -83,7 +86,7 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
         <small>{text.line}</small>
         {props.note && <small className="dice-remote-note" role="status">{props.note}</small>}
         {bagisik && <small className="dice-remote-note" role="note" data-testid="tepki-bagisik">{bagisik}</small>}
-        <div className="dice-actions reaction-actions">
+        <div className={`dice-actions reaction-actions${sorma ? ' ok-listesi' : ''}`}>
           {buttons.map((b, i) => {
             // Görev DOKUNMA: seçeneğin sonucu ("Shield: AC 16, yine isabet"). Bağışık hedefte kapalı seçenek yalnız nedenini söyler.
             const sonuc = b.answer && !b.kapali ? tepkiSonucu(props.request, props.state, b.answer.option, b.answer.choice) : null;
@@ -94,8 +97,10 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
               </button>
             );
           })}
-          <button type="button" ref={ilk < 0 ? first : undefined} className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>
+          {!sorma && hayir}
         </div>
+        {/* Kaydırılan listenin dışında: çok okta ve kısa ekranda da görünür. */}
+        {sorma && <div className="dice-actions reaction-alt">{hayir}<button type="button" className="ghost" onClick={sorma}>{R.ammoMute}</button></div>}
       </div>
     </div>
   );
