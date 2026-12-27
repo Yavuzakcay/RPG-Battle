@@ -13,14 +13,14 @@ import { backgroundSkills, bonusesOf, originFeatOf } from '../../rules/backgroun
 import { classSkillTotal, expertiseKit, newCharacter, spellCounts, spellLimits, spellOptions, suggestedScores, withSkills, type SavedCharacter } from '../../rules/builder';
 import { classKit } from '../../rules/classFeatures';
 import { invocationSlots, parseInvocation } from '../../rules/invocations';
-import { sinifKalkaniMi, sinifSilahiMi, yadigarDonanimi } from '../../rules/altSinifEsya';
-import { esyaKazan, kusan, kusanmaTuruAd, silahGirdileri } from '../../rules/kusanma';
+import { aileEsyasiMi, anaAilesiniOturt, evreEsyasi, onerilenTakim, TAKIM_YERLERI, yadigarDonanimi, yerdeki } from '../../rules/altSinifEsya';
+import { esyaKazan, girdiAdi, kusan, kusanmaEsyasi, kusanmaTuruAd, silahGirdileri } from '../../rules/kusanma';
 import { masteryRight } from '../../rules/mastery';
 import { isMulticlass } from '../../rules/multiclass';
 import { attunementCount, maxAttuned, proficientSkills, type CharacterSheet } from '../../rules/stats';
 import type { Skill } from '../../rules/skills';
 import { findSubclass, subclassForGender } from '../../rules/subclasses';
-import { afterStep, reSuggestAfterSubclass, recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMasteries, withRecommendedAsi, withSpeciesSkills, withSuggestions } from '../builderDefaults';
+import { afterStep, reSuggestAfterSubclass, recommendedSkills, recommendedSpells, withCountedChoices, withExpertise, withMasteries, withRecommendedAsi, withSpeciesSkills, withSuggestions, yerDegis } from '../builderDefaults';
 import { silahlarAt, HAZIRLAR, esyalarAt, esyayiVer, hazirKarakter, type HazirPlan } from './hazir';
 
 type Iz = NonNullable<SavedCharacter['hazirIz']>;
@@ -63,7 +63,7 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     cikar[f] = [...new Set([...was.filter((x) => !now.includes(x) && !a.dusen?.includes(x)), ...(a.cikar ?? []).filter((x) => !was.includes(x))])];
   }
   // ALT-SINIF-ESYA: oyuncunun çıkardığı sınıf silahı öbür evresiyle de geri gelmez.
-  for (const mi of [(n: string) => sinifSilahiMi(c.sheet, n), sinifKalkaniMi]) if (cikar.esya!.some(mi)) cikar.esya = [...new Set([...cikar.esya!, ...hedef.esya!.filter(mi)])];
+  for (const mi of TAKIM_YERLERI.map((yer) => (n: string) => kusanmaEsyasi(n)?.yer === yer)) if (cikar.esya!.some(mi)) cikar.esya = [...new Set([...cikar.esya!, ...hedef.esya!.filter(mi)])];
   /** Planın yeni hâli + oyuncunun değişiklikleri; bu seviyede uymayan seçim bekler, fazlası plandan düşer. */
   const birlestir = (f: string, uyar: (x: string) => boolean = () => true, hak = Infinity): string[] => {
     bekleyen[f] = ekle[f]!.filter((x) => !uyar(x));
@@ -116,7 +116,9 @@ export function hazirSeviye(c: SavedCharacter, level: number): SavedCharacter | 
     const dolu = Object.fromEntries(Object.entries(k).filter(([, v]) => v.length));
     if (Object.keys(dolu).length) alan[f] = dolu;
   }
-  return { ...out, hazirIz: { id: p.id, esyali: c.hazirIz!.esyali, ...(Object.keys(alan).length ? { alan } : {}) } };
+  // Oyuncu Pact of the Blade'i planından ayrı seçtiyse ana silahı da ona uyar ve planın ana silahıyla birlikte evre atlar.
+  const evresi = (s: CharacterSheet) => kusanmaEsyasi(yerdeki(s, 'ana') ?? '')?.evre, planda = evresi(out.sheet) === evresi(once.sheet) ? evresi(yeni.sheet) : undefined;
+  return { ...out, sheet: anaAilesiniOturt(c.sheet, out.sheet, planda), hazirIz: { id: p.id, esyali: c.hazirIz!.esyali, ...(Object.keys(alan).length ? { alan } : {}) } };
 }
 
 type Birlestir = (f: string, uyar?: (x: string) => boolean, hak?: number) => string[];
@@ -156,7 +158,9 @@ function donat(p: HazirPlan, c: SavedCharacter, once: SavedCharacter, yeni: Save
     else s = kusan(s, n, s0.esyaTaban?.[n] ? { taban: s0.esyaTaban[n]! } : {});
   }
   if (s0.offHand !== a.offHand) { const { offHand: _x, ...r } = s; s = s0.offHand ? { ...r, offHand: s0.offHand } : r; }
-  put({ canta: undefined, esyaTaban: undefined, offHand: undefined, ...s });
+  // Oyuncu değiştirmediyse pact silahı planınkidir (Pakt Kılıcı evre atlayınca o da).
+  const pact = s0.pactWeapon === a.pactWeapon && b.pactWeapon && silahGirdileri(s).some((w) => girdiAdi(w) === b.pactWeapon) ? b.pactWeapon : s0.pactWeapon;
+  put({ canta: undefined, esyaTaban: undefined, offHand: undefined, ...s, ...(pact ? { pactWeapon: pact } : {}) });
 }
 
 function buyuler(p: HazirPlan, sheet: () => CharacterSheet, level: number, birlestir: Birlestir, put: (x: Partial<CharacterSheet>) => void) {
@@ -202,14 +206,17 @@ export function hazirSinif(c: SavedCharacter, classId: string, takenNames: reado
   let out = withSuggestions(taban, takenNames);
   // Boş kültür boş kalır (öneri doldurmaz).
   if (!s.lineageId && out.sheet.lineageId) { const { lineageId: _x, exileCulture: _e, skinTone: _k, ...rest } = out.sheet; out = { ...out, sheet: { ...rest, ...(s.skinTone ? { skinTone: s.skinTone } : {}) } }; }
-  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n) && !sinifSilahiMi(s, n) && !(p.kalkan && p.sinifSilahi !== undefined && sinifKalkaniMi(n)));
+  const benim = s.itemNames.filter((n) => !a.itemNames.includes(n) && !aileEsyasiMi(n));
   return { ...out, sheet: benim.reduce((x, n) => esyaKazan(x, n, s.esyaTaban?.[n]), out.sheet) };
 }
 
 const kapali = (p: HazirPlan, g: string | undefined): boolean => { const x = findSubclass(p.sinif, p.altSinif)?.cinsiyet; return !!x && x !== (g ?? 'erkek'); };
 
 /** ALT-SINIF-ESYA: önceki alt sınıfın önerilen silahı (planda yoksa) yerini yenisininkine bırakır; kalkan yalnız eli boş olana eklenir. */
-function yadigarDegis(p: HazirPlan, once: CharacterSheet, s: CharacterSheet): CharacterSheet {
+function yadigarDegis(p: HazirPlan, once: CharacterSheet, s0: CharacterSheet): CharacterSheet {
+  // TAS-VE-DORT-YER: önceki alt sınıfın aile eşyası yerinde yenisininkiyle, aynı evrede değişir (oyuncunun çıkardığı gelmez).
+  const [e, n] = [onerilenTakim(once), onerilenTakim(s0)];
+  const s = TAKIM_YERLERI.reduce((x, yer) => { const a = x.itemNames.map(kusanmaEsyasi).find((i) => i?.yer === yer), b = n[yer]?.aile; return a && a.aile === e[yer]?.aile && a.aile !== b ? yerDegis(x, yer, a.name, (b && evreEsyasi(b, a.evre ?? 1)?.name) || null) : x; }, s0);
   const eski = yadigarDonanimi(once).silahlar.filter((n) => !silahlarAt(p, once.level).includes(n)), y = yadigarDonanimi(s);
   const kalan = (s.weapons ?? []).filter((w) => !eski.includes(w.name));
   const out = { ...s, weapons: [...kalan, ...y.silahlar.filter((n) => !kalan.some((w) => w.name === n)).map((name) => ({ name }))] };

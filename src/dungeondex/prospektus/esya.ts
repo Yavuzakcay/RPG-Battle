@@ -6,6 +6,7 @@
  * (`Item.text`) ve sayfa numarası hiç kullanılmaz.
  */
 import { isStone, stoneHostKinds } from '../../rules/sockets';
+import { esyaYuvasi } from '../../rules/yuvaKademe';
 import { itemTone } from '../../rules/itemWorks';
 import { ozelTurAdi, tabanGizli } from '../../rules/turAdi';
 import { gucYazisi, kisaYazi, paragrafYazi } from '../../ui/trDesc';
@@ -72,11 +73,6 @@ export function muhurRuhu(id: string): { id: string; name: string; kademe: numbe
   return m && m.kademe ? { id: m.id, name: m.name, kademe: m.kademe } : null;
 }
 
-/** Görev SILAH-AILELERI: İlkel Element Taşını sonraki zaferlerde düşüren Mühür Ruhları (`data/bosslar-muhur.json` `ganimetEk`). */
-export function ilkelTasKaynagi(id: string): string[] {
-  return katalogMonsters.filter((x) => (x as Monster & { ganimetEk?: string }).ganimetEk === id).map((m) => m.name);
-}
-
 /** Silah özelliği → `ozellik` anahtarı. */
 const weaponProps = (w: Weapon): string[] => [
   w.light && 'light', w.finesse && 'finesse', w.thrown && 'thrown', w.versatileDamage && 'versatile', w.reach && 'reach',
@@ -97,6 +93,8 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
   const par = (text: string | undefined): ProRow[] => (text && text.trim() ? [{ text: text.trim(), trOnly: tr || undefined }] : []);
   const row = (label: string, text: string | undefined | false, trOnly = false): ProRow[] => (text ? [{ label, text, trOnly: (tr && trOnly) || undefined }] : []);
   const dmg = (dice: string, type?: string) => `${dice}${type ? ` ${L.dmg[type.toLowerCase()] ?? type}` : ''}`;
+  const kademe = (n: number): string => (lang === 'en' ? `level ${n}` : `Sv.${n}`);
+  const yuva = (it: Item): string => { const y = esyaYuvasi(it); return y ? `${y.sayi > 1 ? `${y.sayi} × ` : ''}${kademe(y.kademe)}` : ''; };
   const S: Record<ProKey, ProRow[]> = { ne: [], nasil: [], etken: [], risk: [], kimler: [], maliyet: [], durum: [] };
   let tone: ProTone = 'none';
   let weight: number | undefined;
@@ -115,6 +113,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     if (w.range) S.etken.push(...row(L.l.range, `${w.range[0]}/${w.range[1]} ft`));
     if (w.reach) S.etken.push(...row(L.l.reach, '10 ft'));
     if (props.length) S.etken.push(...row(L.l.props, props.map((p) => PROP_NAME[p]).join(', ')));
+    S.etken.push(...row(L.l.tasYuvasi, kademe(1)));
     if (w.ammo) S.etken.push(...row(L.l.props, L.v.ammo(w.ammo)));
     if (k.ustalik) S.etken.push(...row(L.l.mastery, k.ustalik));
     for (const p of props.filter((x) => x === 'heavy' || x === 'loading')) S.risk.push(...row(PROP_NAME[p]!, oz[p], true));
@@ -131,6 +130,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.nasil.push(...par(k.nasil));
     if (k.giyDk !== undefined && k.cikarDk !== undefined) S.nasil.push(...row(L.l.don, L.v.minutes(k.giyDk, k.cikarDk)));
     S.etken.push(...row(L.l.ac, `${a.baseAc}${k.dex ? ` + ${k.dexMax !== undefined ? L.v.dexMax(k.dexMax) : L.v.dexMod}` : ''}`));
+    S.etken.push(...row(L.l.tasYuvasi, kademe(1)));
     if (a.stealthDisadvantage) S.risk.push(...row(L.l.stealth, L.v.stealthDis));
     if (a.strength) S.risk.push(...row(L.l.strength, L.v.strReq(a.strength)));
     if (a.strength) S.risk.push(...par(oz['guc-sarti']));
@@ -159,8 +159,6 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
       if (bilgi) S.ne.push({ text: bilgi });
       else S.ne.push(...par(trAciklama('muhurTasi', id)));
     }
-    const ek = ilkelTasKaynagi(id);
-    if (ek.length) S.ne.push(...row(L.muhur.ganimetEk, ek.join(', ')));
     for (const o of k.ozellikler) {
       const g = gucYazisi(o, lang);
       S.nasil.push({ label: `${g.ad} · ${L.katDurum[o.durum] ?? o.durum}`, text: g.metin, trOnly: (tr && g.tr) || undefined });
@@ -168,6 +166,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
     S.etken.push(...row(L.l.category, kisa(k.yuva)));
     // Görev KATALOG-GUC-TAM D: mühür taşı yuvaya takılır (gevşek taş etkisiz; `src/rules/sockets.ts`).
     if (isStone(id)) S.etken.push(...row(L.muhur.socket, stoneHostKinds(id).map((h) => L.muhur.hosts[h] ?? h).join(', ')));
+    S.etken.push(...row(L.l.tasYuvasi, yuva(it)));
     S.etken.push(...row(L.l.rarity, L.katNadirlik[k.nadirlik] ?? k.nadirlik));
     if (it.attunement) S.etken.push(...row(L.l.attune, k.uyumKosulu ? `${L.v.attune} (${kisa(k.uyumKosulu)})` : L.v.attune));
     S.etken.push(...row(L.l.bonus, kisa(k.bonus)));
@@ -234,6 +233,7 @@ export function esyaProspektus(id: string, L: ProStrings, lang: Lang): ProSectio
         if (u.rounds) S.etken.push(...row(L.l.duration, L.v.rounds(u.rounds)));
       }
     }
+    S.etken.push(...row(L.l.tasYuvasi, yuva(it)));
     const b = it.bonus;
     if (b?.weapon) S.etken.push(...row(L.l.bonus, L.v.weapon(b.weapon)));
     if (b?.armor || b?.shield) S.etken.push(...row(L.l.bonus, L.v.armor((b.armor ?? 0) + (b.shield ?? 0))));

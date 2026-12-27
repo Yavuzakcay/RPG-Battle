@@ -5,6 +5,8 @@
  * altın, iksir, XP aynı alanlarda. Saf; zarlar rng'den (şimdilik zar yok).
  */
 import { kusanili } from '../rules/kusanmaHook';
+import { anaAilesiniOturt } from '../rules/altSinifEsya';
+import { kusanmaYamasi } from '../rules/kusanma';
 import { reduceRoam, roamEvents, type RoamCommand, type RoamEvent } from '../world/roam';
 import { withFog } from '../world/seruvenFog';
 import data from '../../data/seruven.json';
@@ -1054,7 +1056,9 @@ function setChoices(state: SeruvenState, cmd: Extract<SeruvenCommand, { type: 's
   const before = new Set(choiceIssues(m.sheet));
   const fresh = choiceIssues(next).filter((x) => !before.has(x));
   if (fresh.length) return fail(fresh[0]!);
-  return done(state, [{ type: 'seruven_choices', memberId: m.id, patch, use: fit.use }]);
+  // TAS-VE-DORT-YER: Pact of the Blade seçilince ya da bırakılınca kuşanılan Pakt Kılıcı ↔ Göz Madalyonu (taşı çantaya).
+  const oturan = 'invocations' in patch ? anaAilesiniOturt(m.sheet, next) : next;
+  return done(state, [{ type: 'seruven_choices', memberId: m.id, patch: oturan === next ? patch : { ...patch, ...kusanmaYamasi(oturan) }, use: fit.use }]);
 }
 
 const GATE_ONLY = 'Serüven\'de alt sınıf yalnız kapıyla (eşya ya da mentor) seçilir.';

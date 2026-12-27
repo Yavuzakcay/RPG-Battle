@@ -28,7 +28,7 @@ export function BuyuluListe(props: { sheet: CharacterSheet; tur: 'silah' | 'zirh
   // Kartlar kat açılınca çizilir (sihirbazın her tuşunda yüzlerce eşya hesaplanmasın).
   const [acik, setAcik] = useState(props.ilkArama !== undefined);
   const q = ara.trim().toLocaleLowerCase(getLang());
-  const hepsi = items.filter((it) => { const k = kusanmaTuru(it); return !it.gizli && (tur === 'silah' ? k === 'silah' : k === 'zirh' || k === 'kalkan' || k === 'kol') && !esyasiVar(s, it.name); });
+  const hepsi = items.filter((it) => { const k = kusanmaTuru(it); return !it.gizli && (tur === 'silah' ? k === 'silah' || k === 'odak' : k === 'zirh' || k === 'kalkan' || k === 'kol') && !esyasiVar(s, it.name); });
   const uyan = !acik ? [] : hepsi.filter((it) => (!props.yalnizYetkin || kullanabilir(s, it, !!props.engel(it))) && (!tier || itemTier(it) === tier)
     && (!grup || (tur === 'silah' ? tabanGrubunda(it, grup) : zirhGrubunda(it, grup)))
     && (!q || it.name.toLowerCase().includes(ara.trim().toLowerCase()) || !!it.katalog?.tr.toLocaleLowerCase('tr').includes(q)));

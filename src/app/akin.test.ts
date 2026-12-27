@@ -24,7 +24,7 @@ import { hazirParti, HAZIR_SEVIYELER } from './akinHazir';
 import { AKIN_DERECE_KEY, akinDereceleri, dereceAnahtari, dereceYaz, tabloDereceAnahtari } from './akinDerece';
 import { AKIN_KEY, AKIN_SAVAS_KEY, akinOzeti } from './akinKayit';
 import { akinKomut, ekOdulEsyalari, esyaAdaylari, esyaHakki, esyaVer, kapaliZarlar, kazanilanEsyalar, savasSonu } from './akinKosu';
-import { akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
+import { akinEkOdulleri, akinOdulleri, alabilenler, esyaUygun, odulHavuzu, tekKullanimlik } from './akinOdul';
 import { clearAkin, loadAkin, loadAkinSavas, saveAkin, saveAkinSavas, type AkinKayit } from './akinSave';
 import { isUnlocked, loadDiceStore } from './diceUnlock';
 import { characterIssues } from '../rules/builder';
@@ -307,6 +307,14 @@ describe('kayıt, derece ve koşu sonu', () => {
       expect(ekOdulEsyalari(k.state)).toEqual([]);
     }
     expect(esyaHakki(basla().state)).toBe(false);
+  });
+  it('TAS-VE-DORT-YER: 17. seviyeden başlayarak tekliflerden biri 7. evre aile eşyası, partiden biri kullanabilir; altında ve dükkânda yok', () => {
+    const j = tamamla(KADRO, {}, 7).state, son = (level: number, seed: number) => akinEkOdulleri({ ...j, level, seed }).map((id) => items.find((i) => i.id === id)!).filter((i) => i.evre === 7);
+    const gelen = Array.from({ length: 12 }, (_, seed) => son(17, seed));
+    for (const l of gelen) { expect(l).toHaveLength(1); expect([!!l[0]!.yer, l[0]!.katalog!.fiyatGp, alabilenler(j.party, l[0]!).length > 0]).toEqual([true, null, true]); }
+    expect(new Set(gelen.map((l) => l[0]!.id)).size).toBeGreaterThan(3);
+    for (const L of [5, 16]) expect(son(L, 1)).toEqual([]);
+    expect(odulHavuzu().filter((i) => i.evre === 7)).toEqual([]);
   });
   it('7 savaşı bitiren üç yeni eşyadan birini daha seçer: teklif sabit, kazanılanlardan ayrı, her seçim bir kez; 5 savaşta yok', () => {
     expect(ekOdulEsyalari(tamamla().state)).toEqual([]);

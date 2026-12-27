@@ -1,7 +1,7 @@
 {
  "_not": "Görev KATALOG-GUC-TAM D: mühür taşı yuvaları (zırha takılan artifact; src/rules/sockets.ts). Kaynak: PDF §6 (data/items-katalog.json BOSS#7a–#19 metinleri) ve kullanıcı kararı; PDF'te olmayan kurallar DECISIONS.md'de. Elle düzenlenir.",
  "konak": {
-  "_not": "Her zırh/kalkan/cübbe tek normal yuva taşır (PDF: bir zırhta en çok 1 normal soket). Kademe 2 yuva: nadirlikte. Giyilen SRD zırhı ($armor) ve kalkanı ($shield) kademe 1 yuva. Sv.1 cübbeye takılmaz (PDF).",
+  "_not": "Dört yer (TAS-VE-DORT-YER, 217+): zırh, kalkan, ana silah, yan silah; her yerde en çok bir taş. Kademe 2 yuva: nadirlikte; zırh yeri ayrıca `govdeEvresi` ile büyür (data/alt-sinif-esya.json). Giyilen SRD zırhı ($armor) ve kalkanı ($shield) kademe 1 yuva. `cubbeEnAz` yalnız 216 ve altında.",
   "kademe2Nadirlik": [
    "nadir",
    "cokNadir",
@@ -113,8 +113,11 @@
    "wayfarer-staff": true,
    "flying-sword": true,
    "katana": true,
+   "tide-trident": true,
+   "throwing-dagger": true,
    "knight-shield": "zirh",
-   "folding-buckler": "zirh"
+   "folding-buckler": "zirh",
+   "spell-wand": "odak"
   }
  },
  "taslar": {
@@ -367,105 +370,50 @@
      "force"
     ]
    }
-  },
-  "primal-elemental-stone-fire": {
-   "kademe": 3,
-   "tur": "fire",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "fire"
-    ]
-   }
-  },
-  "primal-elemental-stone-cold": {
-   "kademe": 3,
-   "tur": "cold",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "cold"
-    ]
-   }
-  },
-  "primal-elemental-stone-lightning": {
-   "kademe": 3,
-   "tur": "lightning",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "lightning"
-    ]
-   }
-  },
-  "primal-elemental-stone-thunder": {
-   "kademe": 3,
-   "tur": "thunder",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "thunder"
-    ]
-   }
-  },
-  "primal-elemental-stone-acid": {
-   "kademe": 3,
-   "tur": "acid",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "acid"
-    ]
-   }
-  },
-  "primal-elemental-stone-poison": {
-   "kademe": 3,
-   "tur": "poison",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "poison"
-    ]
-   }
-  },
-  "primal-elemental-stone-radiant": {
-   "kademe": 3,
-   "tur": "radiant",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "radiant"
-    ]
-   }
-  },
-  "primal-elemental-stone-necrotic": {
-   "kademe": 3,
-   "tur": "necrotic",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "necrotic"
-    ]
-   }
-  },
-  "primal-elemental-stone-psychic": {
-   "kademe": 3,
-   "tur": "psychic",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "psychic"
-    ]
-   }
-  },
-  "primal-elemental-stone-force": {
-   "kademe": 3,
-   "tur": "force",
-   "ilkel": true,
-   "etki": {
-    "immuneDamage": [
-     "force"
-    ]
+  }
+ },
+ "eskiTaslar": {
+  "_not": "Kalkan İlkel Element Taşları (kimlik → eski ad ve tür): eski kayıtta aynı türün boss taşına, o taş varsa Uyanmış taşına döner (src/rules/sockets.ts `eskiTasGecisi`).",
+  "kayitlar": {
+   "primal-elemental-stone-fire": {
+    "ad": "Primal Elemental Stone (Fire)",
+    "tur": "fire"
+   },
+   "primal-elemental-stone-cold": {
+    "ad": "Primal Elemental Stone (Cold)",
+    "tur": "cold"
+   },
+   "primal-elemental-stone-lightning": {
+    "ad": "Primal Elemental Stone (Lightning)",
+    "tur": "lightning"
+   },
+   "primal-elemental-stone-thunder": {
+    "ad": "Primal Elemental Stone (Thunder)",
+    "tur": "thunder"
+   },
+   "primal-elemental-stone-acid": {
+    "ad": "Primal Elemental Stone (Acid)",
+    "tur": "acid"
+   },
+   "primal-elemental-stone-poison": {
+    "ad": "Primal Elemental Stone (Poison)",
+    "tur": "poison"
+   },
+   "primal-elemental-stone-radiant": {
+    "ad": "Primal Elemental Stone (Radiant)",
+    "tur": "radiant"
+   },
+   "primal-elemental-stone-necrotic": {
+    "ad": "Primal Elemental Stone (Necrotic)",
+    "tur": "necrotic"
+   },
+   "primal-elemental-stone-psychic": {
+    "ad": "Primal Elemental Stone (Psychic)",
+    "tur": "psychic"
+   },
+   "primal-elemental-stone-force": {
+    "ad": "Primal Elemental Stone (Force)",
+    "tur": "force"
    }
   }
  }

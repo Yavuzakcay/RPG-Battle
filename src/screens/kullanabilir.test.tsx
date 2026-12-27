@@ -26,19 +26,19 @@ const kartlar = (h: string) => [...h.matchAll(/<button[^>]*class="pick-card buyu
 afterEach(() => setLang('tr'));
 
 describe('tek kapı', () => {
-  it('12 sınıf × 26 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
-    expect(aileler).toHaveLength(26); expect(classes).toHaveLength(12);
+  it('12 sınıf × 29 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
+    expect(aileler).toHaveLength(29); expect(classes).toHaveLength(12);
     const acik: string[] = [];
     for (const k of classes) for (const a of aileler) {
       const evreler = items.filter((i) => i.aile === a);
       const s = kayit(k.id === 'warlock' ? PAKT : { classId: k.id }).sheet;
       const sonuc = new Set(evreler.map((it) => !takmaEngeli(s, it)));
       expect(sonuc.size, `${k.id}/${a}`).toBe(1);
-      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id) && !evreler[0]!.uyumAltSinif?.[k.id]);
+      expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id) && !(evreler[0]!.uyumAltSinif ?? evreler[0]!.yeniAltSinif)?.[k.id]);
       if ([...sonuc][0]) acik.push(`${k.id}/${a}`);
     }
-    // ALT-SINIF-ESYA: 14 aile daha, kimi birkaç sınıfa açık; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na.
-    expect(acik).toHaveLength(34);
+    // TAS-VE-DORT-YER: küçük asa sekiz büyücü sınıfa, bumerang, çakram, kristal hançer, ninja yıldızı ve fırlatma hançeri birkaç sınıfa açık; bilek bıçağı yalnız Suikastçi'ye; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na.
+    expect(acik).toHaveLength(52);
     expect(takmaEngeli(kayit({ classId: 'warlock' }).sheet, esya('pact-blade-l1'))).toEqual({ neden: 'pakt' });
     expect(takmaEngeli(kayit({ classId: 'bard' }).sheet, esya('pact-blade-l1'))).toMatchObject({ neden: 'sinif', siniflar: ['Warlock'] });
   });
@@ -69,7 +69,7 @@ describe('çanta ve eski kayıt', () => {
     const s = esyaKazan(kayit({ classId: 'bard' }).sheet, bumerang.name);
     expect(s.itemNames).not.toContain(bumerang.name); expect(s.canta).toContain(bumerang.name);
     const h = renderToStaticMarkup(<KusanmaPaneli sheet={s} onIslem={() => {}} />);
-    expect(h).toMatch(/Yalnız Ranger<\/small>.*?<button[^>]*data-testid="kusan" disabled=""/s);
+    expect(h).toMatch(/Yalnız Ranger, Barbarian ya da Fighter<\/small>.*?<button[^>]*data-testid="kusan" disabled=""/s);
     const j = { kosu: {}, stopDone: true, route: { stops: [{ id: 'x', kind: 'battle' }] }, stop: 0, party: [{ id: 'a', name: 'a', sheet: s, status: {} }] } as unknown as JourneyState;
     const r = executeJourney(j, { type: 'equip_item', memberId: 'a', item: bumerang.name, giy: true }, () => 0.5);
     expect(JSON.stringify(r)).toContain('kuşanamaz');
@@ -93,11 +93,11 @@ describe('liste', () => {
   it('Kullanabildiklerim: kendi ailesi üstte, kapalı ya da soluk kart yok; Hepsi: bumerang soluk ve kapalı, yetkinliksiz silah soluk ama açık', () => {
     const benim = kartlar(liste(bard, '', true));
     expect(benim.slice(0, 7).map((x) => esya(x.id).aile)).toEqual(Array(7).fill('war-fan'));
-    expect(benim.some((x) => x.kapali || x.soluk || (esya(x.id).uyumSinif && esya(x.id).aile !== 'war-fan'))).toBe(false);
+    expect(benim.some((x) => x.kapali || x.soluk || (esya(x.id).uyumSinif && !esya(x.id).uyumSinif!.includes('bard')))).toBe(false);
     expect(kartlar(liste(bard, bumerangAdi(), true))).toEqual([]);
     const h = liste(bard, bumerangAdi(), false);
     expect(kartlar(h)).toEqual([{ id: 'boomerang-l3', kapali: true, soluk: false }]);
-    expect(h).toContain('<small class="error">Yalnız Ranger</small>'); expect(h).not.toContain('buyulu-kapsam');
+    expect(h).toContain('<small class="error">Yalnız Ranger, Barbarian ya da Fighter</small>'); expect(h).not.toContain('buyulu-kapsam');
     const buyuk = liste(bard, 'Under Flame', false);
     expect(kartlar(buyuk)[0]).toEqual({ id: 'under-flame', kapali: false, soluk: true });
     expect(buyuk).toContain('Longsword yetkinliği olan'); expect(buyuk).toContain('Bu silahta yetkinliğin yok');
@@ -110,8 +110,8 @@ describe('liste', () => {
   it('kapsam satırı her silah, zırh ve kalkanda; TR ve EN', () => {
     const hepsi = items.filter((i) => kusanmaTuru(i));
     for (const l of ['tr', 'en'] as const) { setLang(l); for (const i of hepsi) expect(kapsamMetni(i), i.id).toMatch(/\S/); }
-    expect(kapsamMetni(esya('boomerang-l7'))).toBe('Ranger only'); expect(kapsamMetni(esya('pact-blade-l1'))).toBe('Warlock only (Pact of the Blade)');
-    expect(liste(bard, bumerangAdi(), false)).toContain('Ranger only');
+    expect(kapsamMetni(esya('boomerang-l7'))).toBe('Ranger, Barbarian or Fighter only'); expect(kapsamMetni(esya('pact-blade-l1'))).toBe('Warlock only (Pact of the Blade)');
+    expect(liste(bard, bumerangAdi(), false)).toContain('Ranger, Barbarian or Fighter only');
     setLang('tr');
     expect(kapsamMetni(esya('boomerang'))).toBe('Dart yetkinliği olan'); expect(kapsamMetni(esya('embercrown-hood'))).toBe('Büyü yapan sınıflar');
     expect(kapsamMetni(esya('kaltakkirans-paladin-armor'))).toBe('Ağır zırh eğitimi olan');

@@ -1826,7 +1826,7 @@ Silahla bağ: zorla elinden alınamaz (Incapacitated değilken) ve yere düşmü
 
 | Alan | Tip | Zorunlu | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `yetenek` | seçenek: `strDex`, `strInt`, `buyu`, `str`, `dex`, `int`, `wis`, `cha` | hayır | `"strDex"` | Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı) ya da sabit. |
+| `yetenek` | seçenek: `strDex`, `strInt`, `buyu`, `sinif`, `str`, `dex`, `int`, `wis`, `cha` | hayır | `"strDex"` | Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı), sinif (aile eşyasının kilidini açan sınıfın büyü yeteneği; yalnız eşyada) ya da sabit. |
 | `hasarTuru` | hasar türü | hayır | — | Silahın hasar türü. |
 | `agirYok` | true/false | hayır | `false` | Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar). |
 | `erisimFt` | tamsayı | hayır | — | Yakın dövüş erişimi (ft). |

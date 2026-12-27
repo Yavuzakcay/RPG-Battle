@@ -9,7 +9,7 @@ import { findSubclass } from '../rules/subclasses';
 import { classesOf } from '../rules/mcHook';
 import { deriveStats, type CharacterSheet } from '../rules/stats';
 import { featEffects, sheetFeats } from '../rules/advancement';
-import { activeMasteries, masteryWorks, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
+import { activeMasteries, esyaYetkin, masteryWorks, sheetWeaponProficient, weaponMasteryId } from '../rules/mastery';
 import { isMultiSheet, mcImpl } from '../rules/mcHook';
 import { offHandProblem, otherHandFree } from '../rules/hands';
 import type { AttackOption } from './types';
@@ -48,7 +48,7 @@ function optionFor(sheet: CharacterSheet, weaponName: string, enchant: number, u
     && classesOf(sheet).some((e) => yakinCha(e.classId, e.subclassId, e.level));
   const mod = cha ? d.modifiers.cha : mod0;
   // Görev MC4: çoklu sınıfta MC2 yetkinliği (ilk sınıf + ek sınıf kutuları); tek sınıfta aynı işlev.
-  const proficient = pact || sheetWeaponProficient(sheet, weapon);
+  const proficient = pact || esyaYetkin(sheet, esya, weapon);
   const feats = featEffects(sheetFeats(sheet));
   const ranged = weapon.ranged || use === 'thrown';
   // Archery (Fighting Style): menzilli silahla saldırıya +2 (fırlatılan yakın dövüş silahı değil).

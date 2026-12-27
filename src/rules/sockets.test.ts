@@ -26,7 +26,7 @@ describe('mühür taşı yuvaları', () => {
     expect(socketProblem(k, 'cracked-elemental-stone-fire')).toBe('ozel');
     expect(socketProblem(h[0]!, 'awakened-elemental-stone-fire')).toBe('kademe');
     expect(socketProblem(h[0]!, 'ember-core')).toBe('ozel');
-    expect(stoneHostKinds('cracked-elemental-stone-cold')).toEqual(['zirh', 'kalkan', 'silah']); // SILAH-AILELERI: aile silah yuvası
+    expect(stoneHostKinds('cracked-elemental-stone-cold')).toEqual(['zirh', 'cubbe', 'kalkan', 'silah', 'odak']); // TAS-VE-DORT-YER: dört yer, küçük asa
   });
 
   it('gevşek taş etkisiz; yuvadaki Uyanmış taş eşya etkisini verir', () => {

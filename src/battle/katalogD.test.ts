@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import katalog from '../../data/items-katalog.json';
 import { combatantFromSheet } from './index';
-import { startBattle } from './create';
+import { setDefaultRuleVersion, startBattle } from './create';
 import { itemParts } from './itemEffects';
 import { blankCharacter } from '../rules/builder';
 import type { CharacterSheet } from '../rules/stats';
@@ -23,7 +23,7 @@ const TAS = kat.filter((x) => /^BOSS#(7|8)[a-j]$|^BOSS#(9|1[0-8])$/.test(x.katal
 const sheet = (itemNames: string[], patch: Partial<CharacterSheet> = {}) => ({ ...blankCharacter('p1').sheet, name: 'Savaşçı', classId: 'fighter', level: 5,
   weapons: [{ name: 'Dagger' }], itemNames, ...patch }) as CharacterSheet;
 const make = (sh: CharacterSheet) => combatantFromSheet(sh, { id: 'A', ownerId: 'p1' });
-const battle = (sh: CharacterSheet) => startBattle('kat-d', 'd', [{ ...make(sh), pos: null }], () => 0.5, { kuralSurumu: CURRENT_RULES } as never).state.combatants.A as Combatant;
+const battle = (sh: CharacterSheet, v = CURRENT_RULES) => startBattle('kat-d', 'd', [{ ...make(sh), pos: null }], () => 0.5, { kuralSurumu: v } as never).state.combatants.A as Combatant;
 const prims = (a: Combatant) => (a.paket?.ozellikler ?? []).flatMap((f) => f.ilkeller);
 
 describe('KATALOG-1 D: yüzük, tılsım, mühür taşı', () => {
@@ -59,7 +59,11 @@ describe('KATALOG-1 D: yüzük, tılsım, mühür taşı', () => {
     expect(p.resist).toEqual(['fire']);
     expect(prims(battle(sheet(['Awakened Elemental Stone (Fire)']))).find((x) => x.tur === 'ekHasar')).toBeUndefined();
     const a = battle(sheet(['Twilight Leather'], { yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } }));
-    expect(prims(a).find((x) => x.tur === 'ekHasar')).toEqual(expect.objectContaining({ zar: '1d4', hasarTuru: 'fire', turdaBir: true }));
+    // TAS-VE-DORT-YER: zırhtaki taş yalnız savunma verir (217); 216 ve altında silaha 1d4 eki sürer.
+    expect(prims(a).find((x) => x.tur === 'ekHasar')).toBeUndefined();
+    setDefaultRuleVersion(216);
+    expect(prims(battle(sheet(['Twilight Leather'], { yuvalar: { 'twilight-leather': ['awakened-elemental-stone-fire'] } }), 216)).find((x) => x.tur === 'ekHasar')).toEqual(expect.objectContaining({ zar: '1d4', hasarTuru: 'fire', turdaBir: true }));
+    setDefaultRuleVersion(CURRENT_RULES);
     // Yuva sistemiyle: Sv.1 temel etki çalışır, Sv.3 temel etki kısmi (bağışıklık); Savaş Sanatları YAKINDA-SIFIR Tur 5'ten (136)
     // beri paket gücüyle (`s136`, 1/UD eylem) çalışır ya da kısmi. METIN-DUZELT PR D: Güneş Parçası ve Vesvese Kristali'nin temel etkisi 205'te tamam.
     // PR F: kalan temel etkiler 209'de tamam.

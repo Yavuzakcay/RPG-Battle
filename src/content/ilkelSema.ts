@@ -1014,7 +1014,7 @@ export const ILKELLER: Record<string, IlkelSpec> = {
   },
   silahOzelligi: {
     not: '136: eşya silahının özelliği (bağlı silah): saldırı/hasar yeteneği seçimi, hasar türü, Heavy yok, erişim; hasar zarı, ustalık, Light, Two-Handed, menzil (katalog silahının taban silahtan farkı).', tetikler: ['pasif'],
-    alanlar: { yetenek: E(['strDex', 'strInt', 'buyu', 'str', 'dex', 'int', 'wis', 'cha'], 'Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı) ya da sabit.'),
+    alanlar: { yetenek: E(['strDex', 'strInt', 'buyu', 'sinif', 'str', 'dex', 'int', 'wis', 'cha'], 'Saldırı ve hasar yeteneği: strDex (Finesse gibi yüksek olanı), strInt, buyu (INT/WIS/CHA yüksek olanı), sinif (aile eşyasının kilidini açan sınıfın büyü yeteneği; yalnız eşyada) ya da sabit.'),
       hasarTuru: { tip: 'hasarTuru', not: 'Silahın hasar türü.' }, agirYok: B('Heavy özelliği yok (düşük STR/DEX dezavantajı kalkar).'), erisimFt: N('Yakın dövüş erişimi (ft).'),
       zar: OBJ('YAKINDA-SIFIR kilit turu: hasar zarı ("1d8"; değiştirici aynı kalır).', zarHata), zarIkiEl: OBJ('İki elle tutulan seçenekte hasar zarı (Versatile ya da `ikiEl`).', zarHata),
       ustalik: E(['cleave', 'graze', 'nick', 'push', 'sap', 'slow', 'topple', 'vex'], 'Silahın ustalığı (karakter bu silahta ustalık seçtiyse onun yerine).'),

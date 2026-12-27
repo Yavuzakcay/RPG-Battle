@@ -1132,6 +1132,16 @@ export interface Item {
   uyumSinif?: string[];
   /** ALT-SINIF-ESYA: kilitli sınıfın yalnız bu alt sınıfları (sınıf kimliği → alt sınıf kimlikleri). */
   uyumAltSinif?: Record<string, string[]>;
+  /** TAS-VE-DORT-YER: ailenin taş yeri (`data/esya-aileleri.json` `yer`): aynı yerden tek aile eşyası kuşanılır. */
+  yer?: 'ana' | 'yan' | 'kalkan';
+  /** TAS-VE-DORT-YER: 216 ve altında kurulan savaşçıda uyum isterdi (`rules/stats.ts` `uyumIster`). */
+  eskiUyum?: true;
+  /** TAS-VE-DORT-YER: yalnız yeni takılırken bakılan alt sınıf kilidi (`rules/takmaKosulu.ts`); eski kayıttaki eşya işler. */
+  yeniAltSinif?: Record<string, string[]>;
+  /** TAS-VE-DORT-YER: takım eşlemesinde bu aile verilen, yalnız bu eşyada yetkin sayılan sınıflar (`rules/mastery.ts` `esyaYetkin`). */
+  yetkinSinif?: string[];
+  /** TAS-VE-DORT-YER: küçük asa: silah değil, büyü odağı; yan yerde kuşanılır, el doldurmaz. */
+  odak?: true;
   /** ALT-SINIF-ESYA: kola takılan Katlanır Kalkan: kalkanın yerine geçer, kalkan sayılmaz (`src/rules/kusanma.ts` `kol`). */
   kolKalkani?: true;
   /** SILAH-AILELERI (3b): ek uyum koşulu (`pact-of-the-blade`: Warlock'un Pact of the Blade Invocation'ı). */

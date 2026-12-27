@@ -49,7 +49,8 @@ export function esyaUygun(sheet: CharacterSheet, it: Item): boolean {
   // Görev KUSANMA: büyülü silah, zırh ve kalkan kuşanılınca işlemeli (yetkinlik, eğitim, AC düşmemesi, boş el); yerinden çıkanın uyumu boşalır.
   const tur = kusanmaTuru(it);
   if (it.attunement && attunementCount(tur ? kusan(sheet, it.name).itemNames : [...kusanili(sheet).itemNames, it.name], kusanili(sheet)) > maxAttuned(sheet)) return false;
-  if (it.aile && sheet.itemNames.some((n) => { const x = items.find((i) => i.name === n); return !!x?.aile && x.katalog?.tur === it.katalog?.tur; })) return false;
+  // TAS-VE-DORT-YER: bir ana ve bir yan silah birlikte; aynı yerde eşit ya da yüksek evreli aile eşyası varsa işlemez.
+  if (it.yer && sheet.itemNames.some((n) => { const x = items.find((i) => i.name === n); return x?.yer === it.yer && (x?.evre ?? 0) >= (it.evre ?? 0); })) return false;
   if (it.requires && !requirementMet(it, bareScores(sheet))) return false;
   if (tur && !kusanmaUygun(sheet, it)) return false;
   if (!tur && itemKind(it) === 'zirh') {
@@ -91,16 +92,22 @@ function iksirSec(party: readonly JourneyMember[], level: number, rng: Rng, hari
   return x ? { tur: 'iksir', id: x.id, ad: x.ad } : null;
 }
 
+/** TAS-VE-DORT-YER: partide kullanabilecek biri olan son evre (7) aile eşyaları; satılmaz (fiyatı yok), yalnız koşu sonunda sunulur. */
+const sonEvreHavuzu = (party: readonly JourneyMember[], verilen: readonly string[]): Item[] =>
+  items.filter((it) => it.yer && it.evre === 7 && !it.gizli && !verilen.includes(it.id) && alabilenler(party, it).length > 0);
+
 /**
  * Uzun koşuyu bitirene sunulan yeni eşyalar (biri seçilir; koşuda kazanılanlardan ayrı). Tohumdan: ekran yeniden açılınca aynı. Eşya
- * asıl karaktere gideceği için kopyanın koşuda aldığı eşyalar ve ölümü sayılmaz.
+ * asıl karaktere gideceği için kopyanın koşuda aldığı eşyalar ve ölümü sayılmaz. `sonEvreSeviye` ve üstünde tekliflerden biri 7. evre
+ * aile silahı ya da kalkanıdır.
  */
 export function akinEkOdulleri(j: JourneyState): string[] {
   const rng = seededRng((j.seed ^ ((j.route.stops.length + 1) * 0x9e3779b1)) >>> 0);
   const alinan = new Set(items.filter((it) => j.items?.includes(it.id)).map((it) => it.name));
   const party = j.party.map((m) => ({ ...m, status: { ...m.status, dead: false }, sheet: [...alinan].reduce((s, n) => (esyasiVar(s, n) ? esyaSil(s, n) : s), m.sheet) }));
-  const out: string[] = [];
-  for (let i = 0; i < data.kosuSonu.ekOdulTeklif; i++) {
+  const son = j.level >= data.kosuSonu.sonEvreSeviye ? sec(sonEvreHavuzu(party, j.items ?? []), rng) : undefined;
+  const out: string[] = son ? [son.id] : [];
+  for (let i = out.length; i < data.kosuSonu.ekOdulTeklif; i++) {
     const p = esyaSec(party, j.level, [...(j.items ?? []), ...out], rng);
     if (p?.tur === 'esya') out.push(p.id);
   }

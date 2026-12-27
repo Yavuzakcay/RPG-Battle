@@ -33,7 +33,7 @@ function gorunum(c: Combatant): Combatant | null {
 }
 
 /** Saldırı zarından önce: avantaj/dezavantaj kaynakları ve isabet eki. */
-export function esyaBuyuKipi(state: BattleState, c: Combatant, t: Combatant, o: { label: string; ranged: boolean }): { sources: ModeSource[]; bonus: number } | null {
+export function esyaBuyuKipi(state: BattleState, c: Combatant, t: Combatant, o: { label: string; ranged: boolean }): { sources: ModeSource[]; bonus: number; /** Yok sayılan siper (217+ büyü saldırısında uygulanır). */ coverIgnore?: number } | null {
   const g = metinDuzelt2On(state) ? gorunum(c) : null;
   return g ? attackMods136(state, g, t, { label: o.label, attackBonus: 0, damage: '0', ranged: o.ranged, spell: true, tag: '' } as AttackOption, false) : null;
 }

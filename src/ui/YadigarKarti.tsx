@@ -5,7 +5,7 @@
  */
 import { t } from '../i18n';
 import { yadigarKucuk, yadigarMetni, yadigarOf } from './yadigar';
-import { acikAltSiniflar, buyuyenAsa, yadigarAilesi, yadigarBicimi } from '../rules/altSinifEsya';
+import { acikAltSiniflar, takimYadigari, yadigarAilesi, yadigarBicimi } from '../rules/altSinifEsya';
 import { ozelTurAdi } from '../rules/turAdi';
 import type { CharacterSheet } from '../rules/stats';
 import './yadigar.css';
@@ -15,7 +15,8 @@ const BASE = import.meta.env.BASE_URL;
 type Eser = { ikon: string; ad: string; metin: string };
 function Satir({ k0, px, kucuk }: { k0: Eser; px: number; kucuk?: boolean }) {
   const o = yadigarMetni(k0), b = yadigarBicimi(o.ikon), a = yadigarAilesi(o.ikon), L = t().dex.yadigar;
-  const nerede = a ? L.aile(ozelTurAdi({ id: '', aile: a }) ?? a) : b && (buyuyenAsa(o.ikon) ? L.buyur : L.shape)(b[0] as string);
+  const f = takimYadigari(o.ikon), tur = (x: string) => ozelTurAdi({ id: '', aile: x }) ?? x;
+  const nerede = a ? L.aile(tur(a)) : f ? L.hep(tur(f)) : b && L.shape(b[0] as string);
   // Kendisi bir aile olan yadigâr (Keskin Ezgi Kılıcı) ailenin 7. evresinin çizimiyle; `o.ikon` kimlik olarak kalır.
   const cizim = a ? `esya/${a}-l7.webp` : o.ikon;
   return (

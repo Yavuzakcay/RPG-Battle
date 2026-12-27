@@ -6,9 +6,9 @@
  * Sahip `src/rules/altSinifEsya.ts` `esyaSahibi` (savaşta `Avatar.esya`).
  */
 import data from '../../data/alt-sinif-yadigar.json';
-import { armor, items, weapons } from '../data';
+import { armor, items, weapons, type Item } from '../data';
 import type { Combatant } from '../battle/types';
-import { buyuyenAsa, KALKAN_CIZIMI, govdeEvresi, yadigarAilesiMi, yadigarOlan, type EsyaSahibi } from '../rules/altSinifEsya';
+import { KALKAN_CIZIMI, govdeEvresi, yadigarAilesiMi, yadigarOlan, type EsyaSahibi } from '../rules/altSinifEsya';
 import type { KusanmaSatiri } from '../rules/kusanma';
 import { silahEsyasi, silahTabani } from '../rules/silahKimlik';
 import { t } from '../i18n';
@@ -33,7 +33,10 @@ export function silahAdi(s: Sahip, metin: string): string {
     const ad = weapons.find((w) => w.id === id)?.name;
     if (ad && kalip(ad).test(metin)) return degistir(metin, ad, yadigarAdi(ikon));
   }
-  // Yadigârın kendisi olan aile (Keskin Ezgi Kılıcı): 17. seviyede ailenin her evresi, 7. evre her zaman.
+  return aileAdi(s, metin);
+}
+/** Aile eşyasının yadigâr adı: her evrede; yadigârın kendisi olan ailede (Keskin Ezgi Kılıcı) 17. seviyede her evre, 7. evre her zaman. */
+function aileAdi(s: Sahip, metin: string): string {
   for (const a of Object.keys(s?.aile ?? {})) for (const it of items) {
     const y = it.aile === a ? yadigarOlan(s, it) : undefined;
     if (y && kalip(it.name).test(metin)) return degistir(metin, it.name, yadigarAdi(y));
@@ -41,26 +44,28 @@ export function silahAdi(s: Sahip, metin: string): string {
   return metin;
 }
 /** Kalkanın görünen adı ("Shield", "Shield +1"). */
-export const kalkanAdi = (s: Sahip, metin: string): string => (s?.kalkan ? degistir(metin, 'Shield', yadigarAdi(s.kalkan)) : metin);
+export const kalkanAdi = (s: Sahip, metin: string): string => aileAdi(s, s?.kalkan ? degistir(metin, 'Shield', yadigarAdi(s.kalkan)) : metin);
 
 /** Kendi adı olmayan büyülü eşya mı ("Weapon, +1" → `weapon-1`). */
 const artili = (id: string): boolean => /^(weapon|shield|armor)-[123]$/.test(id);
 /**
- * Silahın ikonu: yadigâr (düz ve "+N"), sınıf ailesinin asası, yoksa eşyanın kendisi. `esya` büyülü silahın kimliği. Büyüyen asa
- * (`buyuyenAsa`) kendi çizimine 17. seviyede ya da ailenin 7. evresinde ulaşır; o güne dek arcane-staff evresi (düz asada seviyeden).
+ * Silahın ikonu: yadigâr (düz, "+N" ve ailesinin her evresi), yoksa eşyanın kendisi. `esya` büyülü silahın kimliği.
  */
 export function silahIkonYolu(s: Sahip, tabanId: string | undefined, esya?: string): string | undefined {
-  const it = esya ? items.find((i) => i.id === esya) : undefined, aile = it?.aile;
-  if (yadigarOlan(s, it)) return `${aile}-l7`;
-  if (aile && yadigarAilesiMi(aile)) return esya;
-  const y = aile ? s?.aile?.[aile] : !esya || artili(esya) ? s?.silah?.[tabanId ?? ''] : undefined;
-  if (!y || !s) return esya ?? tabanId;
-  const evre = govdeEvresi(s.seviye);
-  if (buyuyenAsa(y) && evre < 7 && it?.evre !== 7) return aile ? esya : `arcane-staff-l${evre}`;
-  return yadigarKucuk(y);
+  const it = esya ? items.find((i) => i.id === esya) : undefined, a = aileIkonu(s, it);
+  if (a) return a;
+  const y = !it?.aile && (!esya || artili(esya)) ? s?.silah?.[tabanId ?? ''] : undefined;
+  return y ? yadigarKucuk(y) : esya ?? tabanId;
 }
-/** Kalkanın ikonu: yadigâr kalkan (düz ve "+N"), sıradan Shield'de kalkan ailesinin ilk evresi, büyülü kalkanda eşyanınki. */
+/** Aile eşyasının yadigâr çizimi; yadigârın kendisi olan ailede ailenin 7. evresi. */
+export function aileIkonu(s: Sahip, it: Item | undefined): string | undefined {
+  const y = yadigarOlan(s, it);
+  return y && it?.aile ? (yadigarAilesiMi(it.aile) ? `${it.aile}-l7` : yadigarKucuk(y)) : undefined;
+}
+/** Kalkanın ikonu: yadigâr kalkan (düz, "+N" ve ailesinin her evresi), sıradan Shield'de kalkan ailesinin ilk evresi, büyülü kalkanda eşyanınki. */
 export function kalkanIkonYolu(s: Sahip, esya?: string): string | undefined {
+  const a = esya ? aileIkonu(s, items.find((i) => i.id === esya)) : undefined;
+  if (a) return a;
   if (esya && !artili(esya)) return esya;
   return s?.kalkan ? yadigarKucuk(s.kalkan) : esya ?? (KALKAN_CIZIMI ? 'knight-shield-l1' : undefined);
 }
@@ -89,6 +94,7 @@ export function satirGorunumu(s: Sahip, x: KusanmaSatiri): EsyaGorunumu {
   if (x.tur === 'zirh') return { ad: x.gorunen, ikon: zirhIkonYolu(s, x.it?.id), deger };
   // Katlanır Kalkan takılıyken açık, çantada kapalı çizimiyle.
   if (x.tur === 'kol') return { ad: x.gorunen, ikon: x.kapali ? `${x.id}-kapali` : x.id, deger };
+  if (x.tur === 'odak') return { ad: aileAdi(s, x.gorunen), ikon: aileIkonu(s, x.it) ?? x.id, deger };
   const kalkan = x.tur === 'kalkan';
   const ad = kalkan ? kalkanAdi(s, x.gorunen) : x.tur === 'silah' ? silahAdi(s, x.gorunen) : x.gorunen;
   const ikon = kalkan ? kalkanIkonYolu(s, x.it?.id) : x.tur === 'silah' ? silahIkonYolu(s, weapons.find((w) => w.name === x.taban)?.id, x.it?.id) : x.id;
@@ -116,6 +122,6 @@ export function savasGiyilen(c: Combatant): EsyaGorunumu[] {
   const duz: EsyaGorunumu[] = s ? [...(s.zirh ? [{ ad: zirhAdi(s.zirh), ikon: zirhIkonYolu(s), deger: '' }] : []), ...(s.duzKalkan ? [{ ad: kalkanAdi(s, 'Shield'), ikon: kalkanIkonYolu(s), deger: '' }] : [])] : [];
   return [...duz, ...(c.giyilen ?? []).map((x) => {
     const ad = kalkanAdi(s, x.ad);
-    return { ad, ikon: /^shield-\d$/.test(x.id) ? kalkanIkonYolu(s, x.id) : /^armor-/.test(x.id) ? zirhIkonYolu(s, x.id) : x.id, deger: '' };
+    return { ad, ikon: /^shield-\d$/.test(x.id) ? kalkanIkonYolu(s, x.id) : /^armor-/.test(x.id) ? zirhIkonYolu(s, x.id) : aileIkonu(s, items.find((i) => i.id === x.id)) ?? x.id, deger: '' };
   })];
 }

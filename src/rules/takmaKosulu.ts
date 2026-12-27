@@ -39,15 +39,22 @@ function buyuYapan(s: CharacterSheet): boolean {
     || classesOf(s).some((e) => classKit(e.classId, e.level, e.subclassId, s.featureChoices).alwaysPrepared.length > 0);
 }
 
-type KilitliEsya = Pick<Item, 'id' | 'uyumSinif' | 'uyumAltSinif' | 'uyumKosul'>;
+type KilitliEsya = Pick<Item, 'id' | 'uyumSinif' | 'uyumAltSinif' | 'uyumKosul' | 'yeniAltSinif' | 'aile'>;
 const sinifAdlari = (ids: readonly string[]): string[] => ids.map((id) => getClass(id).name);
+const altKilit = (it: KilitliEsya) => (it.uyumAltSinif || it.yeniAltSinif ? { ...it.uyumAltSinif, ...it.yeniAltSinif } : undefined);
 const aileKilidi = (it: KilitliEsya): Extract<TakmaEngeli, { neden: 'sinif' }> => ({ neden: 'sinif', siniflar: sinifAdlari(it.uyumSinif ?? []),
-  ...(it.uyumAltSinif ? { altSiniflar: (it.uyumSinif ?? []).map((id) => it.uyumAltSinif?.[id]?.map((a) => findSubclass(id, a)?.name ?? { tr: a, en: a }) ?? null) } : {}) });
+  ...(altKilit(it) ? { altSiniflar: (it.uyumSinif ?? []).map((id) => altKilit(it)?.[id]?.map((a) => findSubclass(id, a)?.name ?? { tr: a, en: a }) ?? null) } : {}) });
 
 /** Sınıf silahı ailesinin kilidi (pakt kılıcında ayrıca Pact of the Blade); kilitsiz ya da kilidi açık eşyada null. */
 export function sinifKilidi(s: CharacterSheet, it: KilitliEsya): TakmaEngeli | null {
   if (classLockMet(it, s)) return null;
   return classLockMet({ ...it, uyumKosul: undefined }, s) ? { neden: 'pakt' } : aileKilidi(it);
+}
+
+/** TAS-VE-DORT-YER: eşyanın kilidini açan ilk büyücü sınıfın büyü yeteneği (`silahOzelligi.yetenek: 'sinif'`); kilitsiz ya da büyüsüzde INT. */
+export function sinifYetenegi(s: CharacterSheet, it: Pick<Item, 'uyumSinif' | 'uyumAltSinif'> | undefined): 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' {
+  const acan = classesOf(s).find((e) => getClass(e.classId).casting && classLockMet({ uyumSinif: it?.uyumSinif, uyumAltSinif: it?.uyumAltSinif }, { classId: e.classId, level: e.level, subclassId: e.subclassId }));
+  return acan ? getClass(acan.classId).casting?.ability ?? 'int' : 'int';
 }
 
 /** Eşya kimin için (kart satırı): kilidi ya da koşulu; koşulsuz eşyada null. */
@@ -64,6 +71,8 @@ const turKosulu = (k: Kosul): TakmaEngeli => ({ neden: 'tur', tur: getRace(k.tur
 export function takmaEngeli(s: CharacterSheet, it: KilitliEsya): TakmaEngeli | null {
   const kilit = sinifKilidi(s, it);
   if (kilit) return kilit;
+  // TAS-VE-DORT-YER: yalnız yeni eşyada bakılan alt sınıf kilidi; ailesi karakterde olan (eski kayıt) kuşanmaya ve büyütmeye devam eder.
+  if (it.yeniAltSinif && !classLockMet({ ...it, uyumAltSinif: altKilit(it) }, s) && ![...s.itemNames, ...(s.canta ?? [])].some((n) => items.find((x) => x.name === n)?.aile === it.aile)) return aileKilidi(it);
   const k = TAKMA_KOSULLARI[it.id];
   if (!k) return null;
   if (k.sinif) return classesOf(s).some((e) => k.sinif?.includes(e.classId)) ? null : { neden: 'sinif', siniflar: sinifAdlari(k.sinif) };

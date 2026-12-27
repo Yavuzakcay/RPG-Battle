@@ -10,6 +10,8 @@ import donanim from '../../data/prospektus/esya-donanim.json';
 import { srdEsyaEn, weapons } from '../data';
 import { itemHasMechanic } from '../rules/itemWorks';
 import { gucYeri, metinYeter, ozelTurAdi, tabanGizli } from '../rules/turAdi';
+import { kusanmaTuru } from '../rules/kusanma';
+import { yuvaMetni } from './yuvaMetni';
 
 export { itemHasMechanic };
 
@@ -146,7 +148,8 @@ export function itemSummary(it: Item, ust = false): string {
   const sinir = Math.max(guc.length, 0) > KART_GUC ? [...guc.slice(0, KART_GUC), e.gucFazla(guc.length - KART_GUC)] : guc;
   const eksik = !it.katalog && (!!it.paket || Object.keys(it.passive ?? {}).length > 0);
   const govde = sinir.length ? [...fx, ...sinir] : fx.length ? [...fx, eksik ? basi(aciklama) : ''] : it.katalog && ust ? [] : [basi(aciklama, 160)];
-  return [...govde, it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
+  // Kuşanılan eşyanın yuvası üst satırda (`kusanmaDegeri`); değnek ve cübbede burada.
+  return [...govde, kusanmaTuru(it) ? '' : yuvaMetni(it), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
 }
 
 /** ⓘ kutusu: etkiler, taban ve ustalık (kendi tür adı olan silahta), sonra bütün güçler ya da açıklamanın tamamı; satır satır. */
@@ -155,7 +158,7 @@ export function itemDetail(it: Item): string {
   const guc = (it.katalog?.ozellikler ?? []).map((o) => gucYazisi(o, dil)).map((g) => `${g.ad}: ${g.metin}`);
   const aciklama = guc.length ? '' : esyaMetni(it);
   const taban = ozelTurAdi(it) && !tabanGizli(it) && weapons.find((w) => w.id === it.katalog?.taban)?.name;
-  const ilk = [...etkiler(it, false), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
+  const ilk = [...etkiler(it, false), yuvaMetni(it), it.attunement ? e.attunement : ''].filter(Boolean).join(' · ');
   const bas = ilk || !aciklama ? [`${it.name}${ilk ? `: ${ilk}` : ''}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}.`, aciklama] : [`${it.name}: ${aciklama}${itemHasMechanic(it) ? '' : ` (${e.noMechanic})`}`];
   return [...bas, taban ? e.tabanla(taban) : '', ...guc].filter(Boolean).join('\n');
 }

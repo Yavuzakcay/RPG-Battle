@@ -129,12 +129,12 @@ describe('640 hâl', () => {
           expect([s.level, s.raceId, s.classId, s.subclassId, s.gender], ad).toEqual([L, p.tur, p.sinif, L < 3 ? undefined : p.altSinif, p.cinsiyet]);
           expect(namePool(p.sinif, p.cinsiyet)).toContain(s.name);
           if (!esyali) { expect(s.itemNames, ad).toEqual([]); continue; }
-          // Eşyalar: SRD tablosu, nadirlik, çalışan mekanik, sınıf koşulu, uyum hakkı, yetkinlik.
+          // Eşyalar: SRD tablosu (sıradan hâldeki aile eşyası, 1. evre, sayılmaz), nadirlik, çalışan mekanik, sınıf koşulu, uyum hakkı, yetkinlik.
           const beklenen = L < 2 ? [0, 0, 0, 0] : L < 5 ? [1, 0, 0, 0] : L < 11 ? [1, 1, 0, 0] : L < 17 ? [2, 3, 1, 0] : [2, 4, 3, 1];
           const liste = esyalarAt(p, L), n = esyaSayisi(L);
           expect(NADIRLIKLER.map((k) => n[k]), ad).toEqual(beklenen);
           expect([...s.itemNames].sort(), ad).toEqual(liste.map((e) => e.ad).sort());
-          expect(NADIRLIKLER.map((k) => liste.filter((e) => nadirlikOf(e.ad) === NADIR[k]).length), `${ad}: ${liste.map((e) => `${e.ad}=${nadirlikOf(e.ad)}`).join(', ')}`).toEqual(beklenen);
+          expect(NADIRLIKLER.map((k) => liste.filter((e) => items.find((i) => i.name === e.ad)?.evre !== 1 && nadirlikOf(e.ad) === NADIR[k]).length), `${ad}: ${liste.map((e) => `${e.ad}=${nadirlikOf(e.ad)}`).join(', ')}`).toEqual(beklenen);
           expect(s.canta ?? [], `${ad}: çantaya düşen`).toEqual([]);
           expect(attunementCount(s.itemNames), `${ad}: uyum`).toBeLessThanOrEqual(maxAttuned(s));
           for (const e of liste) {
@@ -170,7 +170,7 @@ describe('640 hâl', () => {
 describe('HAZIR-TANITIM: Kalkanlı Paladin', () => {
   it('kalkanı seviyeyle büyür: tek kalkan, takılı, doğru AC ile savaşa girer', () => {
     const p = plan('kalkanli-yuzbasi');
-    // ALT-SINIF-ESYA: kalkan ailesi kılıçtan önce büyür. AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
+    // TAS-VE-DORT-YER: bu karakterde kalkan kılıçtan önce büyür (`kalkanOnce`). AC = zırh + kalkan (2 + büyüsü) + Defense 1 + Cloak of Protection 1 (11+) + Armor +1 (17+).
     for (const [L, kalkan, kilic, ac] of [[5, 'Bannerlord Shield', 'Militia Longsword', 21], [11, 'Lionheart Shield', 'Bannerlord Longsword', 24], [17, "Warmaster's Shield", "Warmaster's Longsword", 25], [20, "Warmaster's Shield", "Warmaster's Longsword", 25]] as const) {
       const c = withSkills(hazirKarakter(p, { seviye: L }));
       expect([...c.sheet.itemNames, ...(c.sheet.canta ?? [])].filter((n) => /Shield/.test(n)), `${L}`).toEqual([kalkan]);
@@ -207,7 +207,7 @@ describe('düzenleme', () => {
     const degis = (list: string[], a: string, b: string) => { expect(list).toContain(a); return list.map((x) => (x === a ? b : x)); };
     c = { ...c, sheet: { ...c.sheet, name: 'Benim Adım', spellNames: degis(c.sheet.spellNames!, 'Fireball', 'Lightning Bolt'), metamagic: degis(c.sheet.metamagic!, 'quickened', 'distant'),
       advancements: c.sheet.advancements!.map((a) => (a.level === 4 ? { level: 4, featId: 'savage-attacker' } : a)), weapons: degis((c.sheet.weapons ?? []).map((w) => w.name), 'Quarterstaff', 'Light crossbow').map((name) => ({ name })),
-      // ALT-SINIF-ESYA: 5. seviyenin olağandışı eşyası sınıf silahı; oyuncu onu gözlükle değiştirir, hiçbir evresi geri gelmez.
+      // ALT-SINIF-ESYA: oyuncu madalyonu gözlükle değiştirir, hiçbir evresi geri gelmez; yan silah ve kalkan kalır.
       itemNames: degis(c.sheet.itemNames, 'Steel Eye Medallion', 'Goggles of Night') } };
     for (const L of [12, 20, 3, 1, 5, 17, 11]) {
       c = hazirSeviye(c, L)!;
@@ -221,9 +221,9 @@ describe('düzenleme', () => {
       if (L >= 19) expect(s.advancements!.find((a) => a.level === 19)?.featId, ad).toBe('boon-of-spell-recall');
       expect((s.weapons ?? []).map((w) => w.name).sort(), ad).toEqual(['Dagger', 'Light crossbow']);
       expect(s.itemNames, ad).toContain('Goggles of Night');
-      expect(s.itemNames.filter((n) => items.find((i) => i.name === n)?.aile), ad).toEqual([]);
-      expect(s.itemNames.includes('Wand of the War Mage, +1'), ad).toBe(L >= 11);
-      expect(s.itemNames.includes('Necklace of Fireballs'), ad).toBe(L >= 17);
+      expect(s.itemNames.map((n) => items.find((i) => i.name === n)?.aile).filter(Boolean).sort(), ad).toEqual(['folding-buckler', 'spell-wand']);
+      expect(s.itemNames.includes('Pearl of Power'), ad).toBe(L >= 11);
+      expect(s.itemNames.includes('Helm of Brilliance'), ad).toBe(L >= 17);
       expect(sorunlar(c), ad).toEqual([]);
       expect(bosHaklar(c), ad).toEqual([]);
     }

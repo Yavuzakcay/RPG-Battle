@@ -14,13 +14,14 @@ import { gemTam2Monster } from './gemTam2Core';
 import { gemTam3Monster } from './gemTam3Core';
 import { withSakatlikMarks } from './sakatlik';
 import { yoldaslariBaslat } from './yoldasHak';
-import { familySpellWeapon, socketedStones, socketParts, socketPowerNames, stoneOf, weaponSocketHits } from '../rules/sockets';
+import { familySpellWeapon, odakTasi, socketedStones, socketParts, socketPowerNames, stoneOf, weaponSocketHits } from '../rules/sockets';
 import { BOSS_ESYA113_VERSION } from './bossEsya113Surum';
 import { MORA_DENGE_VERSION } from './moraDengeSurum';
 import { soulBondSetup } from './katalog109Ozel';
 import { KARAR104_VERSION } from './karar104Surum';
 import { boundWeaponId, esyaSilahi } from '../rules/itemBinding';
 import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
+import { DORT_YER_VERSION } from './dortYerSurum';
 import { SILAH_EGITIMI_VERSION } from './silahEgitimiSurum';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
@@ -96,6 +97,7 @@ import { applyForestStart } from './forestStart';
 import monsterReactions from '../../data/monster-reactions.json';
 import { monsterAvatar, sheetAvatar } from './avatar';
 import { savasSahibi } from '../rules/altSinifEsya';
+import { sinifYetenegi } from '../rules/takmaKosulu';
 import { monsterAttackArea } from '../rules/areaParse';
 import { hasBonusUnarmed, kalkanSilahlari, offHandAttackOption, unarmedStrikeOption, weaponAttackOptions } from './weapons';
 import { METIN_DUZELT7_VERSION } from './metinDuzelt7Surum';
@@ -261,7 +263,9 @@ function combatantFromSheetSide(
   // Görev HARIS-ESYA (180+): Use Magic Device'ın dördüncü uyum hakkı; 179 ve altında kurulan savaşçıda sınır 3.
   // Görev KUSANMA (204+): büyülü silah, zırh ve kalkan kuşanılmış hâliyle; 203 ve altında eski bağ kuralı (`silahBagi`, giyilen zırha ek).
   const v0 = defaultRuleVersion();
-  const kus = v0 < KUSANMA_VERSION ? { ...raw, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw, yuvaCift: true as const } : raw);
+  // Görev TAS-VE-DORT-YER (217+): dört taş yeri ve uyumsuz aile eşyaları; 216 ve altında eski konaklar ve uyum.
+  const raw1 = v0 < DORT_YER_VERSION ? { ...raw, dortYerEski: true as const } : raw;
+  const kus = v0 < KUSANMA_VERSION ? { ...raw1, kusanmaKapali: true as const } : kusanili(v0 < TEK_YUVA_VERSION ? { ...raw1, yuvaCift: true as const } : raw1);
   // Görev HEX-TAKIM (214+): kaynaşmış taş sayısına göre uyum bedeli; 213 ve altında her uyumlu eşya bir yuva.
   const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
   // Görev ALT-SINIF-ESYA (216+): Keskin Ezgi Öğretisi ve Keskinlik Disiplini'nin silah yetkinliği.
@@ -286,8 +290,8 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   // iki kat: `rollDice` critical; Sv.3 turda bir). Büyü silahında (`buyuSilahi`) silahın kendi hasarı da taşın türüne döner (KANCA-122
   // `forceType`, savaş başında seçeneğe yazılır). Eşya etkin değilse (uyum sınırı, sınıf kilidi) ek yok. 153 ve altında ek yok.
   const active = defaultRuleVersion() >= SILAH_AILE_VERSION ? new Set(activeItemNames(sheet)) : null;
-  const wh = active ? weaponSocketHits(sheet).filter((h) => active.has(h.itemName)).map((h) => {
-    const bound = boundWeaponId(sheet, h.itemName);
+  const wh = active ? weaponSocketHits(sheet).filter((h) => h.duz || active.has(h.itemName)).map((h) => {
+    const bound = h.silah ?? boundWeaponId(sheet, h.itemName);
     const spellW = items.find((i) => i.name === h.itemName && i.aile && familySpellWeapon(i.aile));
     return { label: h.label, dice: h.dice, type: h.type, bound, ...(h.once ? { turdaBir: `tas:${h.family}` } : {}), ...(spellW ? { forceType: h.type } : {}) };
   }) : [];
@@ -313,6 +317,18 @@ function combatantFromSheet0(
   return magicW.length ? { ...c, buyuluSilahlar: magicW } : c;
 }
 
+/**
+ * Görev TAS-VE-DORT-YER: aile eşyasının `sinif` yeteneği kilidi açan sınıfın büyü yeteneğine çevrilir (asalar, Uçan Kılıç); küçük
+ * asanın taşı büyü saldırısı isabetine turda bir ek hasar gücü olarak eklenir (217+).
+ */
+function aileGucleri(sheet: CharacterSheet, l: NonNullable<Combatant['paket']>['ozellikler']): NonNullable<Combatant['paket']>['ozellikler'] {
+  const out = l.map((f) => (f.ilkeller.some((p) => p.yetenek === 'sinif')
+    ? { ...f, ilkeller: f.ilkeller.map((p) => (p.yetenek === 'sinif' ? { ...p, yetenek: sinifYetenegi(sheet, items.find((i) => f.key.startsWith(`esya:${i.id}/`) || f.key === `esya:${i.id}`)) } : p)) } : f));
+  const t = defaultRuleVersion() >= DORT_YER_VERSION && sheet.yuvalar ? odakTasi(sheet) : null;
+  if (!t || !activeItemNames(sheet).includes(t.itemName)) return out;
+  return [...out, { key: `esya:${t.family}-tas`, ad: t.label, ilkeller: [{ tur: 'ekHasar', tetik: 'isabet', zar: t.dice, hasarTuru: t.type, saldiri: 'buyu', turdaBir: true }] } as typeof l[number]];
+}
+
 function combatantFromSheet0Items(
   sheet: CharacterSheet,
   opts: { id: string; ownerId: string; height?: Height; carryRule?: CarryRule },
@@ -325,10 +341,13 @@ function combatantFromSheet0Items(
   // Görev METIN-DUZELT PR B (201+): Hex'in Paladin Zırhı'na ya da Koruyucu Ejderha Mührü'ne kaynaşmış taşların Boss Savaş Sanatı.
   const v201 = defaultRuleVersion() >= METIN_DUZELT2_VERSION;
   const taslar = sheet.yuvalar && v201 ? socketPowerNames(sheet) : [];
-  const ib = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
+  const ib0 = itemBag([...activeItemNames(sheet), ...taslar], defaultRuleVersion(), (n) => {
     const bn = bindNameOf(sheet, n);
     return slotAllowsBind(sheet, n) ? esyaSilahi(sheet, bn) : undefined;
   }, (n) => muhurSlot(sheet, n));
+  // TAS-VE-DORT-YER: gücü olmayan değneğin taşı da işler (eşya paketi boşsa yalnız taş).
+  const gucler = aileGucleri(sheet, ib0?.bag.ozellikler ?? []);
+  const ib = ib0 ? { ...ib0, bag: { ...ib0.bag, ozellikler: gucler } } : gucler.length ? { bag: { altSinif: 'esya', ozellikler: gucler }, resources: {} } : undefined;
   // METIN-DUZELT PR B (201+): sınıf kaynağını geri veren eşya gücü en çoğu bilir (`esya201.ts`).
   // METIN-DUZELT PR D (205+): `zirhsiz` koşulu alt sınıf paketi olmayan (3. seviyeden önce, ilkelsiz alt sınıf) karakterde de okunur.
   const zirhsiz = defaultRuleVersion() >= METIN_DUZELT4_VERSION && (!sheet.armorName || sheet.armorName === 'Zırhsız') ? { zirhsiz: true } : {};

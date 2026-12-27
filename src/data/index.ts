@@ -268,7 +268,7 @@ export function loadClassData({ aciklamalar = true }: { aciklamalar?: boolean } 
     import('../rules/kusanma'),
   ]).then(([p, m, f, w, sc, s45, isrd, s69, kd, imza, s03, secenek, , ikat, mci, sock, kus]) => {
     setMcImpl(mci.MC_IMPL);
-    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, uyumBedeli: sock.uyumBedeli, yukAdi: sock.yukAdi });
+    setSocketImpl({ isStone: sock.isStone, socketItemNames: sock.socketItemNames, socketPowerNames: sock.socketPowerNames, orphanStones: sock.orphanStones, uyumBedeli: sock.uyumBedeli, eskiTasGecisi: sock.eskiTasGecisi, eskiTasAdi: sock.eskiTasAdi, yukAdi: sock.yukAdi });
     if (classDataLoaded()) return;
     // Büyü seçeneği notu motor olayına Türkçe yazılır: dilden bağımsız (odadaki cihazlar aynı olayı üretir).
     Object.assign(trDescriptions.buyuSecenek, secenek.default.buyuSecenek);
