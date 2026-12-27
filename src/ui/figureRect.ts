@@ -7,6 +7,8 @@ export interface BossFigure {
   ust: number; alt: number; oran: number; rozetBosluk: number;
   /** JETON-SIGDIRMA: figürün alfa sınırı (görsel oranı: sol, üst, sağ, alt) ve jeton kutusunun katı olarak çizim eni/boyu. */
   sigdir?: { kutu: readonly [number, number, number, number]; en: number; boy: number };
+  /** KARADUL-BICIM: can çubuğu figürün ayağının hemen altında, durum rozetleri başının üstünde (`ust`/`alt` figürün gerçek sınırı). */
+  ayakta?: true;
 }
 
 /** Sığdırılmış figürün görsel dikdörtgeni (SVG `image`; saydam kenar kutunun dışına taşar, figür ayak çizgisinde ve yatayda ortalı). */

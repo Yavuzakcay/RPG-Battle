@@ -8,6 +8,7 @@ import { distance, type Offset } from '../rules/hex';
 import type { Combatant } from '../battle/types';
 import type { BossFigure } from './figureRect';
 import { BINEK_KLASOR, binekFigur } from './binekFigur';
+import { karadulFigur } from './karadulFigur';
 import { FOOT_FRAC } from './lineageLook';
 
 type Size = Combatant['size'];
@@ -79,7 +80,7 @@ const JETON = figurler as unknown as { olcu: { enCokEn: number; enCokBoy: number
  * (`tokenReadability`) jeton kutusunda kalır. Jeton ölçeği, ayak izi ve tıklama alanı değişmez.
  */
 function sigdirilmis(src: string): BossFigure | null {
-  const binek = binekFigur(src, JETON.olcu.ayak);
+  const binek = binekFigur(src, JETON.olcu.ayak) ?? karadulFigur(src);
   if (binek) return binek;
   const j = JETON.jeton[src];
   if (!j) return null;

@@ -3031,7 +3031,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 const uykuFig = c.asleep ? bossFigure(c.avatar.asleepSrc) : null;
                 // BOYUT-GERCEK-2: uzayan kılık ayak çizgisinden uzar, başı görünen alanın (kamera payı) üstüne taşmaz; rozetler başın yanında.
                 const uz0 = uzunOf(c), payUst = -(cam.world.ust ?? 0), uzama = uz0 && uzunSigdir(p.y, r * scale, uz0, payUst + 4);
-                const top = uzama ? uzunTepe(p.y, r * scale, uzama) : p.y - r * (uykuFig ? Math.min(scale, Math.max(1, scale * (1 - 2 * uykuFig.ust))) : scale);
+                // KARADUL-BICIM: gövdesi kutusunu doldurmayan geniş figürde çubuk ayağın altında, rozetler başın üstünde.
+                const jf = bossFigure(c.avatar.src), ayakta = jf?.ayakta && !stack ? jf : null, cubukY = ayakta ? p.y + r * scale * (2 * ayakta.alt - 1) + 3 : p.y + r + 3;
+                const top = ayakta ? p.y - r * scale * (1 - 2 * ayakta.ust) : uzama ? uzunTepe(p.y, r * scale, uzama) : p.y - r * (uykuFig ? Math.min(scale, Math.max(1, scale * (1 - 2 * uykuFig.ust))) : scale);
                 return (
                   <g key={c.id} className={dipFt === null ? cls : `${cls} dipte`}>
                     {/* GARGANTUAN-UCUS: gölge yerde ayrı katmanda (bütün jetonların altında); ip gölgeden jetonun ayağına. */}
@@ -3042,7 +3044,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       {/* SUZULME-GORUNUM: yalnız figür sallanır; can çubuğu ve rozetler onu izler ama sallanmaz. */}
                       <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}>
                       <JetonFigur c={c} boy={(x) => readableScale(tokenScaleAt(x, gosterilen), readable)} avatar={c.avatar} cx={p.x} cy={p.y} r={r} asleep={c.asleep === true}
-                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={bossFigure(c.avatar.src)} asleepFigure={uykuFig} uzama={uzama} />
+                        flip={!c.civilian && facesLeft(c)} scale={scale} flying={isAirborne(c)} figure={jf} asleepFigure={uykuFig} uzama={uzama} />
                       {/* Takım halkası yalnızca resimsiz (baş harfli) jetonda: resimli jetonda `.fig ~ .ring` gizler (Görev V2). */}
                       <circle cx={p.x} cy={p.y} r={r} className="ring" />
                       </g>
@@ -3093,12 +3095,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       const f = enemyHpFraction(c);
                       if (f === null) return null;
                       return (<>
-                        <rect x={p.x - r} y={stack ? top - 3 - readable.hpH : p.y + r + 3} width={2 * r} height={readable.hpH} className="hpbg" />
-                        <rect x={p.x - r} y={stack ? top - 3 - readable.hpH : p.y + r + 3} width={2 * r * f} height={readable.hpH} className="hp" />
+                        <rect x={p.x - r} y={stack ? top - 3 - readable.hpH : cubukY} width={2 * r} height={readable.hpH} className="hpbg" />
+                        <rect x={p.x - r} y={stack ? top - 3 - readable.hpH : cubukY} width={2 * r * f} height={readable.hpH} className="hp" />
                       </>);
                     })()}
                     {dipFt !== null && (
-                      <g className="dip-badge" transform={`translate(${p.x},${p.y + r + 8 + readable.hpH * (c.moralMax !== undefined ? 1.6 : 1)}) scale(${readable.badge.toFixed(2)})`}>
+                      <g className="dip-badge" transform={`translate(${p.x},${cubukY + 5 + readable.hpH * (c.moralMax !== undefined ? 1.6 : 1)}) scale(${readable.badge.toFixed(2)})`}>
                         <title>{B.dipte.title(dipFt)}</title>
                         <rect x={-32} y={0} width={64} height={22} rx={11} />
                         <text x={0} y={16.5}>{B.dipte.badge(dipFt)}</text>
@@ -3106,8 +3108,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     )}
                     {/* Kuyruk K48: Moral çubuğu (tam mod; HP'nin altında, ayrı renk). */}
                     {c.moralMax !== undefined && !stack && (<>
-                      <rect x={p.x - r} y={p.y + r + 4 + readable.hpH} width={2 * r} height={readable.hpH / 2} className="hpbg" />
-                      <rect x={p.x - r} y={p.y + r + 4 + readable.hpH} width={2 * r * Math.max(0, (c.moral ?? 0) / Math.max(1, c.moralMax))} height={readable.hpH / 2} className="moral" />
+                      <rect x={p.x - r} y={cubukY + 1 + readable.hpH} width={2 * r} height={readable.hpH / 2} className="hpbg" />
+                      <rect x={p.x - r} y={cubukY + 1 + readable.hpH} width={2 * r * Math.max(0, (c.moral ?? 0) / Math.max(1, c.moralMax))} height={readable.hpH / 2} className="moral" />
                     </>)}
                     {(() => {
                       // Kuyruk A2: en çok 3 rozet (öncelik veriden), fazlası "+N".
@@ -3129,9 +3131,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       // Görev MB6b: 🐎 rozetinde kontrollü / bağımsız.
                       const mb = mountBadge(gosterilen, c);
                       if (mb) for (const x of all) if (x.key === 'mounted' || x.key === 'ridden') x.title = `${x.title} · ${B.mb6b.badge[mb]}`;
-                      const { shown, more } = limitBadges(all);
+                      const { shown, more } = limitBadges(all), bk = Math.max(1, readable.badge);
+                      const rx = ayakta ? p.x + (shown.length + (more > 0 ? 1 : 0) - 1) * 10 * bk : badgeX(c, p.x, r, scale, readable.badge);
                       return (
-                        <g className="status-icons" transform={`translate(${badgeX(c, p.x, r, scale, readable.badge)},${Math.max(30 + payUst, Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
+                        <g className="status-icons" transform={`translate(${rx},${Math.max(30 + payUst, ayakta ? top - 9 * bk : Math.min(top + r * 0.4, p.y - r * 0.7))})${readable.badge > 1 ? ` scale(${readable.badge.toFixed(2)})` : ''}`} aria-hidden="true">
                           {shown.map((s, i) => (s.img
                             // Görev E1: ikon görseli (bitkinlikte kum saati + seviye).
                             ? <g key={s.key}><title>{s.title}</title><image href={`${BASE}${s.img}`} x={-i * 20 - 11} y={-17} width={22} height={22} className="status-img" />
@@ -3147,7 +3150,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       const fs = HAVADA.rozet.yazi, w = label.length * fs * 0.58 + fs * 0.9, h = fs * 1.35;
                       // Görünen pencerenin üst kenarına taşıyorsa jetonun yanına ya da altına (her zaman tam görünür).
                       const k = Math.max(1, readable.badge);
-                      const at = altPillPos({ x: p.x, top, bottom: p.y + r * scale, half: r * scale * 0.8 }, w * k, h * k, pillView);
+                      const at = altPillPos({ x: p.x, top: ayakta ? top - 30 * k : top, bottom: ayakta ? cubukY + 2 * readable.hpH : p.y + r * scale, half: r * scale * 0.8 }, w * k, h * k, pillView);
                       return (
                         <g className="alt-pill" transform={`translate(${at.x},${at.y}) scale(${k.toFixed(2)})`}>
                           <title>{climbingAloft(c) ? B.k68.climbing(c.altitudeFt ?? 0, atCeiling(gosterilen, c)) : B.s2.altitude(c.altitudeFt ?? 0)}</title>
@@ -3157,7 +3160,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       );
                     })()}
                     {c.asleep && (
-                      <g className="zzz" transform={`translate(${p.x + r * 0.62},${Math.max(30, Math.min(top + r * 0.4, p.y - r * 0.7))})`}>
+                      <g className="zzz" transform={`translate(${p.x + r * 0.62},${Math.max(30, ayakta ? top - 34 * Math.max(1, readable.badge) : Math.min(top + r * 0.4, p.y - r * 0.7))})`}>
                         <rect x={-4} y={-22} width={58} height={28} rx={14} />
                         <text x={25} y={-2}>Zzz</text>
                       </g>

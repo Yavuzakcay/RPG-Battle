@@ -10,7 +10,8 @@ import { applyEvents } from '../battle/reduce';
 import { getMonster } from '../data';
 import { blankCharacter } from '../rules/builder';
 import { KaradulBicimleri } from './KaradulBicimleri';
-import { tokenScale } from './tokenSize';
+import { figureRect } from './figureRect';
+import { bossFigure, tokenScale } from './tokenSize';
 import { isSoftToken } from './yumusakJeton';
 import type { Combatant } from '../battle/types';
 
@@ -33,6 +34,22 @@ describe('Karadul biçimlerinin görünümü', () => {
     expect(KARADUL_BICIMLERI.map((b) => tokenScale(bicimde(bicimStats(b, druid()))))).toEqual([boy('M'), boy('L'), boy('L'), boy('H')]);
     expect(boy('H')).toBeGreaterThan(boy('L'));
     expect(tokenScale(bicimde(spiderStats(getMonster('giant-spider'), druid())))).toBe(tokenScale(druid()));
+  });
+  it('haritada görünen genişlik Genç = 1 iken 1,3 / 1,7 / 2,3; oyun boyu ve jeton ölçeği aynı', () => {
+    const en = KARADUL_BICIMLERI.map((b) => tokenScale(bicimde(bicimStats(b, druid()))) * bossFigure(b.jeton)!.sigdir!.en);
+    expect(en.map((x) => Math.round((x / en[0]!) * 100) / 100)).toEqual([1, 1.3, 1.7, 2.3]);
+    expect(KARADUL_BICIMLERI.map((b) => b.boyut)).toEqual(['M', 'L', 'L', 'H']);
+  });
+  it('figür altıgenin ortasında ve orantılı; sınırları (çubuk ve rozetin yeri) çizimin alfa kutusuyla aynı', () => {
+    for (const b of KARADUL_BICIMLERI) {
+      const f = bossFigure(b.jeton)!, r = figureRect(f, 0, 0, 100)!, [x0, y0, x1, y1] = f.sigdir!.kutu;
+      expect(f.ayakta).toBe(true);
+      expect(r.width / r.height).toBeCloseTo(1, 2);
+      expect(r.x + ((x0 + x1) / 2) * r.width).toBeCloseTo(0, 5);
+      expect(r.y + y0 * r.height).toBeCloseTo(f.ust * 100 - 50, 1);
+      expect(r.y + y1 * r.height).toBeCloseTo(f.alt * 100 - 50, 1);
+    }
+    expect(bossFigure('monsters/giant-spider.webp')).toBeNull();
   });
   it('dört biçim resmi, seviyesi ve değerleriyle; Spider Climb yazar (TR ve EN); başka alt sınıfta yok', async () => {
     const tr = renderToStaticMarkup(<KaradulBicimleri subclassId={KARADUL_ID} />);
