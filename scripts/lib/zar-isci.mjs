@@ -3,7 +3,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { NAMES, autoSegment, segment } from './zar-kesim.mjs';
+import { NAMES, autoSegment, glassPixel, outlineSegment, segment } from './zar-kesim.mjs';
 
 const SIZE = 128, LARGEST = 116, FOOT = 122;
 const COLORS = [[255, 80, 80], [80, 200, 255], [255, 220, 60], [120, 255, 120], [255, 140, 255], [255, 160, 60], [180, 180, 255]];
@@ -15,7 +15,7 @@ export async function processFile(job) {
   const { data, info } = await sharp(job.file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
   const segOpts = { kutu: job.kutu, sablon: job.sablon, sablonYok: job.sablonYok, erodeMax: job.erodeMax, onStep: step };
-  const seg = job.oto ? autoSegment(data, w, h, { ...segOpts, oto: job.oto }) : segment(data, w, h, segOpts);
+  const seg = job.cizgi ? outlineSegment(data, w, h, { ...job.cizgi, onStep: step }) : job.oto ? autoSegment(data, w, h, { ...segOpts, oto: job.oto }) : segment(data, w, h, segOpts);
   const res = { theme: job.theme, w, h, ok: seg.ok, method: seg.method, note: seg.note, count: seg.kept.length, ...(seg.zemin ? { zemin: seg.zemin, tol: seg.tol, atilan: seg.atilan } : {}), kept: seg.kept.map((p) => ({ id: p.id, count: p.count, minX: p.minX, minY: p.minY, maxX: p.maxX, maxY: p.maxY })), wrote: 0 };
   if (job.inspect) {
     step('inceleme-gorseli');
@@ -41,6 +41,8 @@ export async function processFile(job) {
         const i = (p.minY + y) * w + p.minX + x;
         if (seg.comp[i] !== p.id) continue;
         const o = (y * bw + x) * 4;
+        const glass = job.cizgi?.cam && glassPixel(data[i * 3], data[i * 3 + 1], data[i * 3 + 2], job.cizgi.cam);
+        if (glass) { rgba.set(glass, o); continue; }
         rgba[o] = data[i * 3]; rgba[o + 1] = data[i * 3 + 1]; rgba[o + 2] = data[i * 3 + 2]; rgba[o + 3] = 255;
       }
       const tw = Math.max(1, Math.round(bw * scale)), th = Math.max(1, Math.round(bh * scale));
