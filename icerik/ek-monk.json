@@ -1649,7 +1649,10 @@
               "hedef": "olaydaki",
               "zar": "5+$wis",
               "hasarTuru": "radiant",
-              "surumMin": 196
+              "surumMin": 196,
+              "s222": {
+                "besFt": true
+              }
             },
             {
               "tur": "algi",
