@@ -273,7 +273,7 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
           : { type: 'effect_ended', targetId: actor.id, effectId: ex.id, name: ex.name, reason: 'used' } };
       }
     }
-      // Görev BINEK-DENIZ-HAVA (219+): binicisi üstündeki kontrollü bineğin bağ saldırısı bonus eylem.
+      // Görev BINEK-DENIZ-HAVA (220+): binicisi üstündeki kontrollü bineğin bağ saldırısı bonus eylem.
       if (actor.controlledBy && binekEylemi(state, actor, cmd.attackIndex)) return spend(actor, 'bonus', actor.attacks[cmd.attackIndex]!.name);
       if (actor.attacks[cmd.attackIndex]?.bonusAction) return spend(actor, 'bonus', actor.attacks[cmd.attackIndex]?.name ?? 'Bonus saldırı');
       // Görev WS92 (92+; Lion "can replace one attack with a use of Roar"): biçimde Attack eyleminin bir saldırısının yerine.

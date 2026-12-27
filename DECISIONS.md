@@ -2,11 +2,11 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## BINEK-DENIZ-HAVA: deniz ve hava binekleri, Mercan Ejderi (2026-12-27; kural sürümü 219, kayıt sürümü aynı)
+## BINEK-DENIZ-HAVA: deniz ve hava binekleri, Mercan Ejderi (2026-12-27; kural sürümü 220, kayıt sürümü aynı)
 
 - **Yedi yeni kayıt:** füzyon Samur Vatoz (H, CR 2), Mercan Kaplumbağası (H, CR 5) ve Mercan Ejderi'nin üç evresi (Genç L CR 2, yetişkin H CR 6, Ulu H CR 12); füzyon olmayan Gece Kuzgunu ve Ak Kartal (L, CR 2, `data/canavarlar-yeni.json`). Üç evre tek çizimi kullanır ve füzyon sayısında bir hayvandır: 57 kayıt, 55 hayvan. CR tahmini yedisinde de etiketle aynı.
-- **Eğitimli binekler (219+):** `data/binek.json` `egitimli219` on bir kimlik. Genç ve Ulu Mercan Ejderi de listede (aile bir bütün). 218 ve altında eski liste. Boy kuralı ve tek binici kuralı değişmedi.
-- **Kontrollü binekle tam hareket:** binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu bineğine gider (219+). Düşme, nefes ve yığın boyu kuralları aynı. Derin sudaki binici mevcut su altı silah kuralına tabi kalır.
+- **Eğitimli binekler (220+):** `data/binek.json` `egitimli220` on bir kimlik. Genç ve Ulu Mercan Ejderi de listede (aile bir bütün). 219 ve altında eski liste. Boy kuralı ve tek binici kuralı değişmedi.
+- **Kontrollü binekle tam hareket:** binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu bineğine gider (220+). Düşme, nefes ve yığın boyu kuralları aynı. Derin sudaki binici mevcut su altı silah kuralına tabi kalır.
 - **Mercan Kabuğu (Coral Shell):** `binekBag` verisi (`scripts/fuzyon-canavarlar.ts` `MERCAN_KABUGU`): binici +2 AC, soğuk direnci, su altında nefes; inince biter. Kodda yaratık kimliği yok.
 - **Kontrollü binek istisnası:** bağında `binekEylemi` yazan bineğin o saldırısı binicinin turunda kullanılır. Harcanan bonus eylem bineğindir, binicinin bonus eylemi durur. Recharge bineğindir ve binicinin tur başında atılır. Öteki saldırılar yalnız binicisizken.
 - **Düdük:** genel düdükler CR sınırıyla Hippogriff, Griffon ve Pegasus'u da çağırır (`data/duduk.json` `ekYaratik`); yeni düdük yok, Game Master izni aynı. Düdükle gelen yaratık eğitimliyse ya da binek bağı varsa binilince kontrollü; taş ejderhalar da. Pencerede evreler "Mercan Ejderi" ailesi olarak yan yana, "Binek" süzgeci.

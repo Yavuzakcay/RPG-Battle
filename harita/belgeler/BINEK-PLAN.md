@@ -816,9 +816,9 @@ Binek hattı (MB1–MB8) kapandı; kalan yalnız MB6b arayüzü ve YZ önerisi.
 
 ---
 
-## 20. BINEK-DENIZ-HAVA sonucu (kural sürümü 219)
+## 20. BINEK-DENIZ-HAVA sonucu (kural sürümü 220)
 
-- Eğitimli liste 219+ on bir binekle genişledi (`egitimli219`); 218 ve altı eski liste.
+- Eğitimli liste 220+ on bir binekle genişledi (`egitimli220`); 219 ve altı eski liste.
 - Binicinin dikey komutları kontrollü bineğe gider; arayüzde Hava paneli ve bağlam satırı bineğin hareketini gösterir.
 - Düdükle gelen eğitimli ya da binek bağlı yaratık binilince kontrollü (`mountControlled`).
 - Kontrollü bineğin tek saldırı istisnası `binekBag.binekEylemi` (Mercan Ejderi, Water Jet): binicinin turunda, bineğin bonus eylemiyle.

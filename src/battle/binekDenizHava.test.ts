@@ -1,6 +1,6 @@
 /**
- * Görev BINEK-DENIZ-HAVA (kural sürümü 219): deniz ve hava binekleri. Binme, tam hareket (havalanma, inme, dalma, su yüzü), inme, havadan
- * düşme, düdükle çağrılan kontrollü binek, Mercan Kabuğu bağı ve bonus eylemle Tazyikli Su; 218'de eski davranış.
+ * Görev BINEK-DENIZ-HAVA (kural sürümü 220): deniz ve hava binekleri. Binme, tam hareket (havalanma, inme, dalma, su yüzü), inme, havadan
+ * düşme, düdükle çağrılan kontrollü binek, Mercan Kabuğu bağı ve bonus eylemle Tazyikli Su; 219'de eski davranış.
  */
 import { describe, expect, it } from 'vitest';
 import binek from '../../data/binek.json';
@@ -33,7 +33,7 @@ const sword: AttackOption = { label: 'Longsword', attackBonus: 9, damage: '1d8+3
 
 /** A yürüyen binici (4,3), H binek (5,3), B düşman (13,3). Sıra A, H, B. */
 function sahne(id: string, op: { v?: number; tiles?: string[]; b?: Offset; h?: Partial<Combatant> } = {}): BattleState {
-  const v = op.v ?? 219;
+  const v = op.v ?? 220;
   const parts = [
     mk('A', { ownerId: 'p1', size: 'M', speed: 30, hp: 60, maxHp: 60, initiative: 15, weaponOptions: [sword] }),
     { ...combatantFromMonster(getMonster(id), { id: 'H', kuralSurumu: v }), side: 'party' as const, ownerId: 'p1', initiative: 5 } as Combatant,
@@ -58,16 +58,16 @@ const bin = (s: BattleState) => yap(s, { type: 'mount', actorId: 'A', mountId: '
 const tur = (s: BattleState): BattleState => { let x = yap(s, { type: 'end_turn', actorId: 'A' }).state; while (currentActorId(x) !== 'A') x = yap(x, { type: 'end_turn', actorId: currentActorId(x) }).state; return x; };
 const ust = (s: BattleState) => { expect(C(s, 'A').riding).toBe('H'); expect(C(s, 'A').pos).toEqual(C(s, 'H').pos); expect(C(s, 'A').altitudeFt ?? 0).toBe(C(s, 'H').altitudeFt ?? 0); };
 
-const HEPSI = binek.egitimli219;
+const HEPSI = binek.egitimli220;
 const EJDER = ['coral-seadragon-young', 'coral-seadragon', 'coral-seadragon-elder'];
 const YUZEN = ['manta-otter', 'coral-tortoise', ...EJDER], UCAN = HEPSI.filter((x) => !YUZEN.includes(x));
 
 describe('eğitimli liste', () => {
-  it('219 listesi kontrollü, 218 ve altı eski liste; eski liste aynen', () => {
+  it('220 listesi kontrollü, 219 ve altı eski liste; eski liste aynen', () => {
     expect(HEPSI).toHaveLength(11);
     for (const id of HEPSI) {
-      expect(mountControlled({ monsterId: id }, { kuralSurumu: 219 }), id).toBe(true);
-      expect(mountControlled({ monsterId: id }, { kuralSurumu: 218 }), id).toBe(false);
+      expect(mountControlled({ monsterId: id }, { kuralSurumu: 220 }), id).toBe(true);
+      expect(mountControlled({ monsterId: id }, { kuralSurumu: 219 }), id).toBe(false);
       expect(egitimliBinek({ id }), id).toBe(true);
     }
     for (const id of binek.egitimli) expect(mountControlled({ monsterId: id }, { kuralSurumu: 80 }), id).toBe(true);
@@ -94,8 +94,8 @@ describe('her binekle binme, hareket, inme', () => {
     expect(C(s, 'A').riding).toBeUndefined();
     expect(replay([{ type: 'battle_started', state: s0 }, ...ev])).toEqual(s);
   });
-  it('218: aynı yaratığa binilir ama kontrollü olmaz', () => {
-    expect(C(bin(sahne('griffon', { v: 218 })), 'H').controlledBy).toBeUndefined();
+  it('219: aynı yaratığa binilir ama kontrollü olmaz', () => {
+    expect(C(bin(sahne('griffon', { v: 219 })), 'H').controlledBy).toBeUndefined();
   });
 });
 
@@ -119,8 +119,8 @@ describe('uçan binek', () => {
     expect(C(r.state, 'A').hp).toBeLessThan(60);
     expect(C(r.state, 'H').altitudeFt).toBe(20);
   });
-  it('218: binicinin dikey komutu eskisi gibi reddedilir', () => {
-    const s = bin(sahne('warhorse', { v: 218 }));
+  it('219: binicinin dikey komutu eskisi gibi reddedilir', () => {
+    const s = bin(sahne('warhorse', { v: 219 }));
     expect(hata(s, { type: 'vertical_move', actorId: 'A', toFt: 5 })).toMatch(/önce in/);
   });
 });
@@ -204,7 +204,7 @@ describe('Mercan Ejderi', () => {
 
 describe('kuşlar', () => {
   it('CR tahmini etiketle aynı; füzyon değil, biçim havuzunda yok', () => {
-    const havuz = new Set(polymorphForms(mk('T', { level: 30 }), 219).map((m) => m.id));
+    const havuz = new Set(polymorphForms(mk('T', { level: 30 }), 220).map((m) => m.id));
     for (const id of ['night-raven', 'white-eagle']) {
       const m = getMonster(id);
       expect(estimateCr({ hp: m.hp, ac: m.ac, attackBonus: m.attacks[0]!.bonus, damage: '2d8+8' }).cr, id).toBe(m.cr);

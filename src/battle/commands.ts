@@ -21,7 +21,7 @@ import { auraOwnerTurnEvents, auraTriggerEvents } from './auraCore';
 import { executeDismount, executeMount, riderCleanup } from './mounted';
 import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds } from './binekMb2';
 import { binekMb2On } from './binekMb2Surum';
-import { binek219On } from './binek219Surum';
+import { binek220On } from './binek220Surum';
 import { binekMb3On, binekOn } from './binekSurum';
 import { climbs, fliesOrHovers } from './flight';
 import { olumDez218 } from './etki218';
@@ -770,9 +770,9 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
     const steed = controlledMountOf(state, state.combatants[cmd.actorId]);
     if (steed && state.order[state.turnIndex] === cmd.actorId) return executeCommand(state, { ...cmd, actorId: steed.id }, ctx, rng);
   }
-  // Görev BINEK-DENIZ-HAVA (219+): binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu da kontrollü bineğine gider.
+  // Görev BINEK-DENIZ-HAVA (220+): binicinin havalanma, inme, dalma, tırmanma ve aşağı atlama komutu da kontrollü bineğine gider.
   if ((cmd.type === 'vertical_move' || cmd.type === 'climb' || cmd.type === 'jump_down') && !('targetId' in cmd && cmd.targetId) && !('objectId' in cmd && cmd.objectId)
-    && binek219On(state) && state.status === 'active' && state.order[state.turnIndex] === cmd.actorId) {
+    && binek220On(state) && state.status === 'active' && state.order[state.turnIndex] === cmd.actorId) {
     const steed = controlledMountOf(state, state.combatants[cmd.actorId]);
     if (steed) return executeCommand(state, { ...cmd, actorId: steed.id }, ctx, rng);
   }

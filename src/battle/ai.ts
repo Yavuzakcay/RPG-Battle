@@ -2782,7 +2782,7 @@ const MOUNT_STEPS = new Set<string>(['move', 'jump', 'dash', 'disengage', 'dodge
 function controlledMountStep(state: BattleState, rider: Combatant): Command | null {
   const m = controlledMountOf(state, rider);
   if (!m || m.hp <= 0) return null;
-  // Görev BINEK-DENIZ-HAVA (219+): bağın bonus eylem saldırısı (Tazyikli Su): dost vurmadan en az bir düşmanı kapsayan en iyi yön.
+  // Görev BINEK-DENIZ-HAVA (220+): bağın bonus eylem saldırısı (Tazyikli Su): dost vurmadan en az bir düşmanı kapsayan en iyi yön.
   const i = binekEylemSirasi(state, m), alan = i >= 0 && !m.economy.bonus && !sarjBekler(m, i) ? monsterAreaOf(m, i, state)?.spec : undefined;
   if (alan) {
     const gorunen = new Set(foesOf(state, rider).map((f) => f.id));
