@@ -926,7 +926,7 @@ export const en: Strings = {
     sumEquip: 'Equipment effects',
     subclass: 'Subclass', subclassAt: (lvl: number) => `Chosen at level ${lvl}.`, subclassNone: 'Choose later',
     subclassGateOnly: 'In the Adventure a subclass opens only through its gate (an item or a mentor).',
-    subclassNotWorking: (n: number) => `${n} features not working`, karadulWarn: 'Circle of the Black Widow removes Wild Shape; Spider Shape replaces it, joined by Widow Matriarch at level 14. Subclass DC uses CHA.',
+    subclassNotWorking: (n: number) => `${n} features not working`, karadulWarn: 'Circle of the Black Widow removes Wild Shape; Spider Shape replaces it, joined by Veshrathul Vidua at level 14. Subclass DC uses CHA.',
     karadulSwap: (rows: string) => `Spider form scores: ${rows}`,
     subclassExternal: 'external content', subclassMissing: (id: string) => `${id} (content missing)`,
     featureOption: { Blinded: 'Blinded', Deafened: 'Deafened', 'gr-auto': 'Automatic (first that applies)', 'gr-exhaustion': '1 Exhaustion level', 'gr-curse': 'Curse', 'gr-maxhp': 'Hit point maximum reduction', 'gr-ability': 'Ability score reduction', Charmed: 'Charmed', Petrified: 'Petrified', protector: 'Protector (Heavy armor and Martial weapon training)', thaumaturge: 'Thaumaturge (one extra Cleric cantrip)', 'divine-strike': 'Divine Strike (+1d8 on one weapon hit per turn)', 'potent-spellcasting': 'Potent Spellcasting (WIS to cantrip damage)', 'colossus-slayer': 'Colossus Slayer (+1d8 to a wounded target)', 'horde-breaker': 'Horde Breaker (extra attack on a second, adjacent target)',
@@ -1964,7 +1964,7 @@ export const en: Strings = {
       // SD2: every feature that can appear in the menu has a short plain name here (same keys as TR).
       anyListSpell: 'Divine Intervention (unprepared spell)',
       sparkChoice: (c: string) => (c === 'heal' ? 'heal' : c === 'necrotic' ? 'Necrotic damage' : c === 'radiant' ? 'Radiant damage' : c),
-      featureName: { 'ev:karadul/gaze': 'Bewitching Gaze', 'ev:karadul/spider': 'Spider Shape', 'ev:karadul/matriarch': 'Widow Matriarch', 'ev:celestial/healing-touch': 'Healing Touch', 'ev:celestial/awakening': 'Celestial Awakening', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
+      featureName: { 'ev:karadul/gaze': 'Bewitching Gaze', 'ev:karadul/spider': 'Spider Shape', 'ev:karadul/matriarch': 'Veshrathul Vidua', 'ev:celestial/healing-touch': 'Healing Touch', 'ev:celestial/awakening': 'Celestial Awakening', 'paladin:lay-on-hands': 'Lay On Hands', 'paladin/oath-of-devotion:sacred-weapon': 'Sacred Weapon',
         'ranger:tireless': 'Tireless', 'ranger:natures-veil': "Nature's Veil",
         'barbarian/path-of-the-berserker:intimidating-presence': 'Intimidating Presence', 'bard:bardic-inspiration': 'Bardic Inspiration',
         'cleric:channel-divinity/divine-spark': 'Divine Spark', 'cleric:channel-divinity/turn-undead': 'Turn Undead', 'cleric/life-domain:preserve-life': 'Preserve Life',

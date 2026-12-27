@@ -36,7 +36,7 @@ describe('Karadul biçimlerinin görünümü', () => {
     expect(boy('H')).toBeGreaterThan(boy('L'));
     expect(tokenScale(bicimde(spiderStats(getMonster('giant-spider'), druid())))).toBe(tokenScale(druid()));
   });
-  it('haritada görünen genişlik Genç = 1 iken 1,4 / 2,0 / 3,3; oyun boyu ve jeton ölçeği aynı', () => {
+  it('haritada görünen genişlik Vesh = 1 iken 1,4 / 2,0 / 3,3; oyun boyu ve jeton ölçeği aynı', () => {
     const en = KARADUL_BICIMLERI.map((b) => tokenScale(bicimde(bicimStats(b, druid()))) * bossFigure(b.jeton)!.sigdir!.en);
     expect(en.map((x) => Math.round((x / en[0]!) * 100) / 100)).toEqual([1, 1.4, 2, 3.3]);
     expect(KARADUL_BICIMLERI.map((b) => b.boyut)).toEqual(['M', 'L', 'L', 'H']);
@@ -61,7 +61,7 @@ describe('Karadul biçimlerinin görünümü', () => {
     expect(tr).toMatch(/Dört biçimde de Spider Climb \(duvar ve tavan\) ve 60 ft Darkvision/);
     await setLang('en');
     const en = renderToStaticMarkup(<KaradulBicimleri subclassId={KARADUL_ID} kompakt />);
-    for (const b of KARADUL_BICIMLERI) expect(en).toContain(b.en);
+    for (const b of KARADUL_BICIMLERI) { expect(en).toContain(b.en); expect(en).toContain(b.unvan.en); expect(en).not.toContain(b.unvan.tr); expect(tr).toContain(`<b>${b.tr}</b> <span class="karadul-unvan">${b.unvan.tr}</span>`); }
     expect(en).toMatch(/Spider Climb \(walls and ceilings\)/);
     expect(renderToStaticMarkup(<KaradulBicimleri subclassId="circle-of-the-moon" />)).toBe('');
   });

@@ -125,6 +125,7 @@ import { jumpTargets, lavaOver } from './battle/jumprisk';
 import { sleepingDragon, wakeRule } from './battle/dragon';
 import { bosses, legendaryLeft, legendaryOf, legendaryUses } from './battle/boss';
 import { karadulAna } from './battle/karadulBicim';
+import { karadulDugmeAdi } from './ui/karadulAdi';
 import { karadulSigmaz } from './battle/karadul';
 import { cagriSayaclari } from './battle/cagirma';
 import { consumablesOf } from './battle/items';
@@ -443,7 +444,7 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
       {c.yoldas && <p>{t().duduk.sahibi(Object.values(props.state.combatants).find((x) => !x.yoldas && !x.summon && !!x.ownerId && x.ownerId === c.ownerId)?.name ?? '?')}</p>}
       {/* Görev WS92: Wild Shape biçimi, kalan geçici HP; biçim savaş sonunda biter. */}
       {c.shape && !c.shape.polymorph && !c.shape.possession && !c.shape.spider && <p className="mount-line">{t().setupUi.wildFormLine(c.shape.name, c.tempHp ?? 0)}</p>}
-      {/* Görev KARADUL-BICIM: Karadul'un biçimi, kalan biçim canı; Karadul Ana'da kalan efsanevi eylem ve Legendary Resistance. */}
+      {/* Görev KARADUL-BICIM: Karadul'un biçimi, kalan biçim canı; Veshrathul Vidua'da kalan efsanevi eylem ve Legendary Resistance. */}
       {c.shape?.spider && c.shape.monster && <p className="mount-line">{t().setupUi.spiderFormLine(motorText(c.shape.name), c.tempHp ?? 0, ((spec) => spec && { ef: legendaryLeft(c, spec), toplam: legendaryUses(c, spec), lr: c.resources.legendaryResistance ?? 0 })(karadulAna(c) ? legendaryOf(props.state, c) : null))}</p>}
       {/* Görev MB6b: binek/binici satırı ve kontrol kipi. */}
       {(() => { const mb = mountBadge(props.state, c); if (!mb) return null; const M = t().battle.mb6b;
@@ -2431,7 +2432,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın gücü soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
         act: () => { reset(); setFeatureKey(f.key); setMode('feature'); setMenuOpen(false); } }
-      : { key: f.key, label: N.featureName[f.key] ?? motorText(f.name),
+      : { key: f.key, label: karadulDugmeAdi(state, actor, f) ?? N.featureName[f.key] ?? motorText(f.name),
         reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.

@@ -8,7 +8,7 @@
  *   `spider`), biçim canı = canavarın HP'si (geçici HP; bitince geri döner), AC canavarın. Skor takası STR↔CHA,
  *   CON↔WIS (insan biçimindeki skorlardan; save'ler yetkinlikle aynı); ısırık = yeterlilik + max(STR, DEX).
  *   Görev KARADUL-BICIM (221+): biçimler Karadul'un kendi kayıtları (`karadulBicim.ts`), Spider Climb ve 60 ft Darkvision ile.
- * - Karadul Ana (`ev:karadul/matriarch`, 221+, 14. seviye; bonus eylem, uzun dinlenmede bir): üç saldırı, Legendary Resistance,
+ * - Veshrathul Vidua (`ev:karadul/matriarch`, 221+, 14. seviye; bonus eylem, uzun dinlenmede bir): üç saldırı, Legendary Resistance,
  *   efsanevi eylemler (`boss.ts`).
  * - Karadul Zehri, Tatlı Tuzak, Ağ Duyusu, Son Öpücük: saldırı kancaları (`features.ts`), yalnız ısırıkta.
  * Alt sınıf DC'si 8 + yeterlilik + insan biçimindeki CHA. Kural kapalıyken özellikler savaşta yok. Saf.
@@ -47,7 +47,7 @@ export const GAZE_KEY = 'ev:karadul/gaze';
 export const SPIDER_KEY = 'ev:karadul/spider';
 export const ANA_KEY = 'ev:karadul/matriarch';
 export const SPIDER_WEAPON = 'karadul:spider';
-/** Karadul Ana'nın bacak darbesi (zehir, tuzak ve öpücük işlemez). */
+/** Veshrathul Vidua'nın bacak darbesi (zehir, tuzak ve öpücük işlemez). */
 export const BACAK_WEAPON = 'karadul:leg';
 const R = data.kaynaklar;
 
@@ -72,7 +72,7 @@ export function karadulFeatures(sheet: CharacterSheet): UsableFeature[] {
   ];
 }
 
-/** Görev KARADUL-BICIM: 220 ve altındaki savaşta Karadul Ana ve hakkı yok. */
+/** Görev KARADUL-BICIM: 220 ve altındaki savaşta Veshrathul Vidua ve hakkı yok. */
 function anasiz(c: Combatant): Combatant {
   const { [R.ana]: _k, ...resources } = c.resources;
   const { [R.ana]: _t, ...caps } = c.resourceCaps ?? {};
@@ -107,8 +107,8 @@ const charmCount = (state: BattleState, actor: Combatant) => Object.values(state
 // Görev D1: tür savaşın kural sürümündeki veriden (85 ve altı: SRD düzeltmesi öncesi).
 const typeOf = (state: BattleState, c: Combatant) => (c.monsterId ? creatureTypeAt(c.monsterId, state.kuralSurumu ?? 1) : 'humanoid');
 
-/** Düğmenin verdiği biçim (221+): Karadul Ana ya da Karadul seviyesinin örümcek biçimi. */
-const dugmeBicimi = (actor: Combatant, ana: boolean): KaradulBicimi | undefined => (ana ? KARADUL_ANA : orumcekBicimi(levelIn(actor, KARADUL_ID)));
+/** Düğmenin verdiği biçim (221+): Veshrathul Vidua ya da Karadul seviyesinin örümcek biçimi. */
+export const dugmeBicimi = (actor: Combatant, ana: boolean): KaradulBicimi | undefined => (ana ? KARADUL_ANA : orumcekBicimi(levelIn(actor, KARADUL_ID)));
 /** Görev KARADUL-BICIM (221+): düğme yalnız kendi biçimini bırakır; girerken gövdeye yer gerekir (Wild Shape'teki gibi). */
 function bicimSorunu(state: BattleState, actor: Combatant, f: UsableFeature, ana: boolean): string | null {
   if (actor.shape?.spider && (actor.shape.form === KARADUL_ANA.id) === ana) return null;
@@ -119,7 +119,7 @@ function bicimSorunu(state: BattleState, actor: Combatant, f: UsableFeature, ana
   if (!b || levelIn(actor, KARADUL_ID) < b.seviye) return 'Örümcek biçimi bulunamadı.';
   return boyut3On(state) && !bicimYeri(state, actor, b.boyut) ? `${b.tr}: gövdesi buraya sığmıyor.` : null;
 }
-/** Örümcek Biçimi ya da Karadul Ana'nın gövdesi buraya sığmıyor mu (menüde öğe gizlenmez, nedeni yazar). */
+/** Örümcek Biçimi ya da Veshrathul Vidua'nın gövdesi buraya sığmıyor mu (menüde öğe gizlenmez, nedeni yazar). */
 export const karadulSigmaz = (state: BattleState, actor: Combatant, f: UsableFeature): boolean => {
   if (f.effect.kind !== 'karadulSpider' || !karadulBicimOn(state) || !boyut3On(state) || actor.shape) return false;
   const b = dugmeBicimi(actor, !!f.effect.ana);
@@ -161,7 +161,7 @@ const zarli = (zar: string, ek: number): string => `${zar}${ek >= 0 ? '+' : ''}$
 /**
  * Görev KARADUL-BICIM (221+): Karadul'un kendi biçiminin savaş değerleri. İsabet ve hasar eki eski biçimlerle aynı kuralda. Biçimin
  * canavar parçası (`shape.monster`): kendi direnç, işaret ve duyuların kalır; Spider Climb (duvar ve tavan), en az 60 ft Darkvision,
- * Karadul Ana'da Legendary Resistance. Biçim bitince hepsi geri döner; Hayalet Karadul'un Ethereal hâli de kapanır (`dropEffects`).
+ * Veshrathul Vidua'da Legendary Resistance. Biçim bitince hepsi geri döner; Veshrath'ın Ethereal hâli de kapanır (`dropEffects`).
  */
 export function bicimStats(b: KaradulBicimi, c: Combatant): ShapeStats & { spider: true } {
   const { mods, saves, ek } = takas(c);
@@ -315,7 +315,7 @@ export function karadulHit(state: BattleState, actor: Combatant, target: Combata
 }
 
 /**
- * Görev KARADUL-BICIM: savaş Karadul Ana'yı açacak kadar zor mu (yapay zekâ): yakında düşman var ve düşmanların toplam canı partininkinin
+ * Görev KARADUL-BICIM: savaş Veshrathul Vidua'yı açacak kadar zor mu (yapay zekâ): yakında düşman var ve düşmanların toplam canı partininkinin
  * `yz.ciddiCanOrani` katına ulaşıyor ya da efsanevi bir düşman var.
  */
 export function anaZamani(state: BattleState, actor: Combatant): boolean {

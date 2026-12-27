@@ -3,7 +3,7 @@
 
   python -X utf8 scripts/karadul-figur.py        (scripts/canavar-kesim.py --veri data/karadul-sayfalar.json sonrası)
 
-Elle yalnız `gencEn`, `genislik` ve `govde` düzenlenir: haritada görünen gövde + bacak genişliği, Genç Karadul = 1 (kullanıcı kararı). `en`, o
+Elle yalnız `gencEn`, `genislik` ve `govde` düzenlenir: haritada görünen gövde + bacak genişliği, Vesh = 1 (kullanıcı kararı). `en`, o
 genişliği boyut sınıfının jeton ölçeğine (data/token-sizes.json `scale`) bölünmüş hâliyle jeton kutusunun katıdır; çizim değişince
 `kutu` (alfa sınırı) yeniden ölçülür, genişlik aynı kalır. `govde`: gövdenin ortası (görsel oranı); `orta` onun figür içindeki yeridir.
 """

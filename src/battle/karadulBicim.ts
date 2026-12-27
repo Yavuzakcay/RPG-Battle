@@ -1,5 +1,5 @@
 /**
- * Görev KARADUL-BICIM: Karadul Çemberi'nin biçim verisi (`data/karadul.json` `bicimler`) ve "Karadul Ana mı" sorusu. Yaprak modül
+ * Görev KARADUL-BICIM: Karadul Çemberi'nin biçim verisi (`data/karadul.json` `bicimler`) ve "Veshrathul Vidua mı" sorusu. Yaprak modül
  * (karadul.ts, boss.ts, economy.ts, reduce.ts ve arayüz içe aktarır). Saf.
  */
 import data from '../../data/karadul.json';
@@ -11,13 +11,15 @@ export { KARADUL_BICIM_VERSION, karadulBicimOn } from './karadulBicimSurum';
 export interface KaradulBicimi {
   id: string; tr: string; en: string; seviye: number; boyut: Combatant['size']; can: number | Record<string, number>; ac: number; hiz: number;
   isirik: string; jeton: string;
+  /** Görev KARADUL-ADLARI: adın (`tr` = `en`) yanındaki unvan; yalnız kartta, Dungeondex'te ve dönüşüm düğmesinde. */
+  unvan: { tr: string; en: string };
   /** Yeteneğini ödünç aldığı canavar (`data/canavar-yetenekleri.json`). */
   yetenek?: string;
   ana?: { bacak: { zar: string; erisimFt: number }; adet: Record<string, number>; direnc: number; efsanevi: LegendarySpec };
 }
 export const KARADUL_BICIMLERI = data.bicimler as unknown as readonly KaradulBicimi[];
 export const ISIRIK = 'Bite', BACAK = 'Leg Strike';
-/** Karadul Ana'nın kaydı. */
+/** Veshrathul Vidua'nın kaydı. */
 export const KARADUL_ANA = KARADUL_BICIMLERI.find((b) => b.ana) as KaradulBicimi & { ana: NonNullable<KaradulBicimi['ana']> };
 
 /** Seviyeye göre veri satırı (`{"3": x, "10": y}` → seviyenin en büyük eşiği). */
@@ -30,9 +32,9 @@ export const orumcekBicimi = (level: number): KaradulBicimi | undefined =>
 export const bicimCani = (b: KaradulBicimi, level: number): number => (typeof b.can === 'number' ? b.can : byLevel(b.can, level) ?? 0);
 
 type Bicimli = Pick<Combatant, 'shape'>;
-/** Karadul Ana biçiminde mi (efsanevi gücü var ama boss sayılmaz). */
+/** Veshrathul Vidua biçiminde mi (efsanevi gücü var ama boss sayılmaz). */
 export const karadulAna = (c: Bicimli | undefined): boolean => !!c?.shape?.spider && c.shape.form === KARADUL_ANA.id;
-/** Biçimin yeteneğini ödünç aldığı canavarın kimliği (Hayalet Karadul: Phase Spider). */
+/** Biçimin yeteneğini ödünç aldığı canavarın kimliği (Veshrath: Phase Spider). */
 export const karadulYetenegi = (c: Bicimli): string | undefined =>
   (c.shape?.spider ? KARADUL_BICIMLERI.find((b) => b.id === c.shape?.form)?.yetenek : undefined);
 
@@ -41,10 +43,10 @@ export const humanMods = (c: Pick<Combatant, 'shape' | 'modifiers'>): Combatant[
 /** Alt sınıf DC'si: 8 + yeterlilik + insan biçimindeki CHA (biçim değişince düşmez). */
 export const karadulDc = (c: Pick<Combatant, 'shape' | 'modifiers' | 'proficiency'>): number => 8 + c.proficiency + humanMods(c).cha;
 
-/** Karadul Ana'nın efsanevi eylemleri (kurtarma DC'si alt sınıfınki). */
+/** Veshrathul Vidua'nın efsanevi eylemleri (kurtarma DC'si alt sınıfınki). */
 export const karadulEfsanevi = (c: Combatant): LegendarySpec => ({ ...KARADUL_ANA.ana.efsanevi,
   actions: KARADUL_ANA.ana.efsanevi.actions.map((a): LegendaryAction => (a.kind === 'save' ? { ...a, dc: karadulDc(c) } : a)) });
 
-/** Efsanevi yaratık sayılır mı (Son Öpücük'ün ölümü, imza güçleri): efsanevi eylemi harcanmış ya da Legendary Resistance'ı olan. Karadul Ana sayılmaz. */
+/** Efsanevi yaratık sayılır mı (Son Öpücük'ün ölümü, imza güçleri): efsanevi eylemi harcanmış ya da Legendary Resistance'ı olan. Veshrathul Vidua sayılmaz. */
 export const efsaneviYaratik = (c: Pick<Combatant, 'shape' | 'legendaryLeft' | 'resources'>): boolean =>
   !karadulAna(c) && (c.legendaryLeft !== undefined || (c.resources.legendaryResistance ?? 0) > 0);

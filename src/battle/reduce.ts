@@ -1289,7 +1289,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (!event.stats) {
         // Kuyruk K48: Örümcek Biçimi bitince biçim canı (geçici HP) da gider. Görev WS91 (s.153): Polymorph bitince kalan geçici HP gider.
         const { shape: _s, ...rest1 } = bare;
-        // Görev KARADUL-BICIM: Karadul Ana bitince kalan efsanevi hak düşer.
+        // Görev KARADUL-BICIM: Veshrathul Vidua bitince kalan efsanevi hak düşer.
         const rest0 = karadulAna(c) ? { ...rest1, legendaryLeft: undefined, legendaryUsed: undefined } : rest1;
         const rest = c.shape?.spider || (c.shape?.polymorph && c.shape.monster) ? { ...rest0, tempHp: 0 } : rest0;
         const { mon: _m, ...back } = base as typeof base & { mon?: unknown };

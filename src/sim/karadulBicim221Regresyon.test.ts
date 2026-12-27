@@ -21,7 +21,7 @@ describe('KARADUL-BICIM: eski sürüm aynı', () => {
   for (const [v, imza] of [[217, altin.imza], [V - 1, altin.imza220]] as const) for (const [id, level] of KARADUL_VAKA) it(`Karadul ${id}/${level}: ${v} = görev öncesi`, () => {
     expect(karadulImza(id, level, v)).toBe((imza as Record<string, string>)[`${id}/${level}`]);
   }, 600_000);
-  it('Karadul 15. seviye: 221\'de Karadul Ana savaşa girer', () => {
+  it('Karadul 15. seviye: 221\'de Veshrathul Vidua savaşa girer', () => {
     const c = Object.values(karadulSavasi('orman', 15, V).combatants).find((x) => x.features?.some((f) => f.key === 'ev:karadul/matriarch'));
     expect(c?.resources.karadulAna).toBe(0);
   }, 600_000);
