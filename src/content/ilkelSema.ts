@@ -240,6 +240,9 @@ export const ORTAK_ALANLAR: Record<string, AlanSpec> = {
   /** BOYUT-ALT-SINIF */
   surumMax: N('193: ilkel yalnız bu kural sürümü ve altındaki savaşta var (üstünde savaş başında çıkar; yerini `surumMin`li yeni ilkel alır).'),
   /** YAKINDA-SIFIR (136). */
+  buSilahla: B('220 `oldurunce` ve `tepki` `firsatSaldirisi`: yalnız eşyanın kendi silahının vuruşuyla (büyü, başka silah, süren hasar değil).'),
+  besFt: B('220 `yakinVuruldum`/`iskalandim`: yalnız saldıran 5 ft içindeyse (erişimli silahla uzaktan vuran değil).'),
+  kaplama: B('220: silaha sürülen kaplamanın gücü (`kosul: bicim:<id>`): sürüldükten sonra ilk saldırılan silaha bağlanır, yalnız onunla işler; Unarmed Strike değil.'),
   bagli: B('136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki).'),
   tepkiyle: B('136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır.'),
   olayTurleri: { tip: 'hasarTurleri', not: '136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri.' },

@@ -100,6 +100,8 @@ export interface ActiveEffect {
   e211?: import('./etki211').Etki211;
   /** Görev KATALOG-GUC (218+ eşya verisi): eşya gücünün kartındaki sınır ve koşullar (`etki218.ts`). */
   e218?: import('./etki218').Etki218;
+  /** Görev HASAR-YUZEY (220): silaha sürülen kaplamanın bağlandığı silah (`silahIzi220.ts`). */
+  e220?: { silah: string };
   /** Görev METIN-DUZELT PR G (212 eşya verisi, Siperli Saplama): alınan ilk silah darbesinde biter. */
   e212?: { ilkDarbe?: true };
   /** Görev HEX-TAKIM (214): iki formlu silah zincir formunda (`ikiForm214.ts`; etki yoksa kılıç). */

@@ -22,6 +22,8 @@ import { adjacentFt, hexToFt } from '../../rules/hexScale';
 import { gap64 } from '../adjacency';
 import { damageProfile } from '../common';
 import { featWeaponOk, flatNum, formul, kosulOk, tetikOf, val } from './core';
+import { kaplamaUygun } from '../silahIzi220';
+import { applyEvents } from '../reduce';
 import { herDurumHedefleri } from './p203';
 import { metinDuzelt4On } from '../metinDuzelt4Surum';
 import type { ModeSource } from '../../rules/modes';
@@ -135,7 +137,7 @@ registerAttackMods136((state, actor, target, option, opportunity): AttackMods136
     if (p.tur !== 'saldiriEtkisi' || tetikOf(p) !== 'pasif' || val<string>(p, 'yon') === 'bana') continue;
     // Tur 5: `digerSilahlar` yalnız eşyanın bağlı silahı dışındaki silahlarla (Berserker Axe laneti); silahsız vuruş ve büyü değil.
     if (p.digerSilahlar === true) { if (option.spell || !option.weaponId || option.weaponId === 'unarmed-strike' || option.weaponId === feat.silah) continue; }
-    else if (!featWeaponOk(state, feat, option.weaponId)) continue;
+    else if (!featWeaponOk(state, feat, option.weaponId) || !kaplamaUygun(actor, p, option.weaponId)) continue;
     if (!kindOk(val<string>(p, 'saldiri'), option) || (p.firsat === true && !opportunity)) continue;
     if (!kosulOk(state, actor, p, target)) continue;
     // Siperi yok say (yarım: 2, üç çeyrek: 5) ve hedefin kalkan AC'sini yok say (kalkan +2 karşılığı saldırı zarına).
@@ -196,6 +198,8 @@ export interface Olay136 {
   tetik: string;
   /** 218 `saldirmadanTurSonu`: o tur saldırdı / hiçbir düşmana hasar vermedi. */
   saldirdi?: boolean; hasarsiz?: boolean;
+  /** 220 `yakinVuruldum`/`iskalandim`: saldıran 5 ft'ten uzaktaydı (erişimli silah); yalnız `besFt` yazan ilkel bakar. */
+  uzaktan?: boolean;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
   /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 205 `vex`: yalnız Vex işareti (`vexDahil`). */
@@ -232,6 +236,14 @@ function damagesOf(events: BattleEvent[]): Dmg[] {
     if (x.type === 'mastery_applied' && typeof x.damage === 'object' && (x.damage.applied ?? 0) > 0) out.push({ dealer: x.actorId, targetId: x.targetId, amount: x.damage.applied!, type: x.damage.type ?? '' });
   }
   return out;
+}
+
+/** HASAR-YUZEY (220 verisi): saldırı anında saldıran 5 ft'ten uzakta mıydı (sonraki itme ve yürüme sayılmaz); `besFt` ilkeli olmayan sahipte sorulmaz. */
+function besFtDisi(before: BattleState, events: BattleEvent[], e: Extract<BattleEvent, { type: 'attack_resolved' }>): boolean {
+  if (!before.combatants[e.targetId]?.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.besFt === true))) return false;
+  const s = applyEvents(before, events.slice(0, events.indexOf(e)));
+  const a = s.combatants[e.actorId], t = s.combatants[e.targetId];
+  return !!s.map && !!a?.pos && !!t?.pos && !adjacentFt(gap64(s, a, t), s);
 }
 
 /** Komutun olaylarından sahiplere 136 olay tetikleri (paketli canlı savaşçılar için). */
@@ -291,7 +303,7 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
       const close = e.melee === true || (!!a && !!t && (!next.map || !a.pos || !t.pos || adjacentFt(gap64(next, a, t), next)));
       // METIN-DUZELT PR F (209 verisi): yakından ya da uzaktan vuruldun.
       if (e.hit) out.push({ ownerId: e.targetId, tetik: 'vuruldum', otherId: e.actorId, hasarTuru: e.damageType });
-      if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}) });
+      if (close) out.push({ ownerId: e.targetId, tetik: e.hit ? 'yakinVuruldum' : 'iskalandim', otherId: e.actorId, ...(e.hit ? { hasarTuru: e.damageType } : {}), ...(besFtDisi(before, events, e) ? { uzaktan: true } : {}) });
       // 5 ft dışından (menzilli silah ya da büyü saldırısı) ıskalandın.
       else if (!e.hit) out.push({ ownerId: e.targetId, tetik: 'uzaktanIskalandim', otherId: e.actorId, ...(spellCmd ? { kaynak: 'buyu' as const } : {}) });
     }
@@ -331,6 +343,7 @@ export function hasarVerenler(next: BattleState, events: BattleEvent[]): string[
 
 /** Olayın kaynak/tür süzgeci (`olayKaynagi`, `olayTurleri`). */
 export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
+  if (p.besFt === true && o.uzaktan) return false;
   if (o.tetik === 'saldirmadanTurSonu') return p.hasarsiz === true ? !!o.hasarsiz : !o.saldirdi;
   const k = val<string>(p as never, 'olayKaynagi');
   if ((k === 'aura') !== (o.kaynak === 'aura')) return false;

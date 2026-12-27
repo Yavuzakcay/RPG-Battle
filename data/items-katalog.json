@@ -1431,7 +1431,10 @@
          "zar": "1d6",
          "hasarTuru": "cold",
          "tepkiyle": true,
-         "surumMin": 201
+         "surumMin": 201,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "hiz",
@@ -1457,7 +1460,10 @@
          },
          "sure": "hedefTurSonu",
          "bagli": true,
-         "surumMin": 201
+         "surumMin": 201,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -1480,7 +1486,10 @@
          ],
          "bagli": true,
          "yaricapFt": 0,
-         "surumMin": 201
+         "surumMin": 201,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -1729,6 +1738,9 @@
          "save": {
           "yetenek": "str",
           "dc": 15
+         },
+         "s220": {
+          "buSilahla": true
          }
         }
        ]
@@ -7126,6 +7138,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s220": {
+          "buSilahla": true
          }
         }
        ]
@@ -8714,7 +8729,10 @@
          "hedef": "dostlar",
          "yaricapFt": 30,
          "miktar": 5,
-         "turdaBir": true
+         "turdaBir": true,
+         "s220": {
+          "buSilahla": true
+         }
         }
        ]
       },
@@ -9414,7 +9432,10 @@
          "miktar": "1d8",
          "kosul": [
           "hedefYasayan"
-         ]
+         ],
+         "s220": {
+          "buSilahla": true
+         }
         }
        ]
       },
@@ -14621,6 +14642,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s220": {
+          "besFt": true
          }
         },
         {
@@ -14629,7 +14653,10 @@
          "yuzey": "poison",
          "yaricapFt": 5,
          "sure": 2,
-         "bagli": true
+         "bagli": true,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -14818,7 +14845,10 @@
          "hasarTuru": "radiant",
          "kosul": [
           "hedefTur:undead"
-         ]
+         ],
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -14939,7 +14969,10 @@
          },
          "basarisizHizFt": 0,
          "basarisizSure": "hedefTurBasi",
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -15969,7 +16002,10 @@
          "kosul": [
           "hedefYuzey:oil/web/grease"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -16058,7 +16094,10 @@
          "hedef": "olaydaki",
          "zar": "1d4",
          "hasarTuru": "force",
-         "turdaBir": true
+         "turdaBir": true,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "zorlaHareket",
@@ -16070,7 +16109,10 @@
           "yetenek": "str",
           "dc": 13
          },
-         "turdaBir": true
+         "turdaBir": true,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -16503,7 +16545,10 @@
          "tur": "ekSaldiri",
          "tetik": "iskalandim",
          "hedef": "olaydaki",
-         "tepkiyle": true
+         "tepkiyle": true,
+         "s220": {
+          "besFt": true
+         }
         }
        ],
        "bag": "silahsiz"
@@ -16881,6 +16926,9 @@
          "kaynak": {
           "id": "y",
           "maliyet": 1
+         },
+         "s220": {
+          "besFt": true
          }
         },
         {
@@ -16894,7 +16942,10 @@
           "dc": 16
          },
          "sonrasi": "yereSer",
-         "bagli": true
+         "bagli": true,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -17204,7 +17255,10 @@
          "hasarTuru": "fire",
          "kosul": [
           "bicim:cinderback-siper"
-         ]
+         ],
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "hasar",
@@ -17214,7 +17268,10 @@
          "hasarTuru": "fire",
          "kosul": [
           "bicim:cinderback-siper"
-         ]
+         ],
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -17225,7 +17282,10 @@
           "bicim:cinderback-siper",
           "hedefYuzey:oil/web/grease"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "yuzeyOlustur",
@@ -17236,7 +17296,10 @@
           "bicim:cinderback-siper",
           "hedefYuzey:oil/web/grease"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -18864,7 +18927,10 @@
          "olayTuru": false,
          "hedefe": true,
          "sure": 2,
-         "turdaBir": true
+         "turdaBir": true,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "sonrakiIsabet",
@@ -18878,7 +18944,10 @@
          "kosul": [
           "kalkanli"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "isaret",
@@ -18887,7 +18956,10 @@
          "id": "siper-karsiligi",
          "sure": 2,
          "avantaj": "yok",
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "isaret",
@@ -18899,7 +18971,10 @@
          "kosul": [
           "kalkanli"
          ],
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         },
         {
          "tur": "durumUygula",
@@ -21677,6 +21752,9 @@
            "yuzey": "ice",
            "suda": true
           }
+         },
+         "s220": {
+          "besFt": true
          }
         },
         {
@@ -21755,7 +21833,10 @@
          },
          "sure": 10,
          "yanma": true,
-         "turdaBir": true
+         "turdaBir": true,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -21822,7 +21903,10 @@
          },
          "sure": "hedefSonrakiTurSonu",
          "turdaBir": true,
-         "surumMin": 205
+         "surumMin": 205,
+         "s220": {
+          "besFt": true
+         }
         }
        ]
       }
@@ -26044,7 +26128,10 @@
          "saldiri": "silah",
          "kosul": [
           "bicim:zehirli-sifa"
-         ]
+         ],
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -32900,7 +32987,10 @@
          "saldiri": "silah",
          "kosul": [
           "bicim:yag-isabet"
-         ]
+         ],
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -32992,7 +33082,10 @@
           "bicim:yag-yanici"
          ],
          "saldiriTuru": "silah",
-         "surumMin": 211
+         "surumMin": 211,
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33087,7 +33180,10 @@
          "saldiriTuru": "silah",
          "buyuDc": -2,
          "buyuSaldiri": -2,
-         "surumMin": 211
+         "surumMin": 211,
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33161,7 +33257,10 @@
           "bicim:yag-kundakci",
           "hedefDirenc:fire"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33281,7 +33380,10 @@
          "kosul": [
           "bicim:yag-lanet"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33353,7 +33455,10 @@
          "kosul": [
           "bicim:yag-uyku"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33426,7 +33531,10 @@
          "kosul": [
           "bicim:yag-felc"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"
@@ -33500,7 +33608,10 @@
          "kosul": [
           "bicim:yag-kizil"
          ],
-         "saldiriTuru": "silah"
+         "saldiriTuru": "silah",
+         "s220": {
+          "kaplama": true
+         }
         }
        ],
        "bag": "yok"

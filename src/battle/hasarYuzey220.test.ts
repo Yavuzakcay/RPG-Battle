@@ -140,8 +140,9 @@ describe('tarama', () => {
   it('hasar verince, büyü yapınca, öldürünce, kritikte, vurulunca: 35 ve 60 ft, 25 ft ile aynı', () => {
     const { fark, calisan } = tara(V, new Set(otomatik().map((x) => x.e)));
     expect(fark).toEqual([]);
-    expect(calisan.size).toBeGreaterThan(60);
-    for (const id of ['hoarfrost-staff', 'snowburst-ring', 'sunburst-breastplate', 'marshals-banner-longsword', 'spellmirror-greatshield', 'rod-of-absorption']) expect([id, calisan.has(id)]).toEqual([id, true]);
+    // Üç "bu kılıçla" gücü büyüyle öldürünce artık çalışmaz (`buSilahla220.test.ts`): 58.
+    expect(calisan.size).toBeGreaterThan(55);
+    for (const id of ['hoarfrost-staff', 'snowburst-ring', 'sunburst-breastplate', 'devouring-bone-plate', 'spellmirror-greatshield', 'rod-of-absorption']) expect([id, calisan.has(id)]).toEqual([id, true]);
     // Tarama hatayı görüyor: 219'da bu iki eşya uzakta buz açmıyordu.
     const eski = tara(ONCE, items.filter((e) => ['hoarfrost-staff', 'snowburst-ring', 'sunburst-breastplate'].includes(e.id))).fark;
     expect([...new Set(eski.map((x) => x.split(':')[0]))].sort()).toEqual(['hoarfrost-staff', 'snowburst-ring']);

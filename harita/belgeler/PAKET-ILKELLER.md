@@ -129,6 +129,9 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `buyuSaldirisi` | true/false | hayır | `false` | 198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır. |
 | `surumMin` | tamsayı | hayır | — | 156: ilkel yalnız bu kural sürümü ve üstündeki savaşta var (altında savaş başında çıkar; `s156.kapali` ilkelin yeni hâli). |
 | `surumMax` | tamsayı | hayır | — | 193: ilkel yalnız bu kural sürümü ve altındaki savaşta var (üstünde savaş başında çıkar; yerini `surumMin`li yeni ilkel alır). |
+| `buSilahla` | true/false | hayır | `false` | 220 `oldurunce` ve `tepki` `firsatSaldirisi`: yalnız eşyanın kendi silahının vuruşuyla (büyü, başka silah, süren hasar değil). |
+| `besFt` | true/false | hayır | `false` | 220 `yakinVuruldum`/`iskalandim`: yalnız saldıran 5 ft içindeyse (erişimli silahla uzaktan vuran değil). |
+| `kaplama` | true/false | hayır | `false` | 220: silaha sürülen kaplamanın gücü (`kosul: bicim:<id>`): sürüldükten sonra ilk saldırılan silaha bağlanır, yalnız onunla işler; Unarmed Strike değil. |
 | `bagli` | true/false | hayır | `false` | 136: aynı özelliğin bu tetikteki kaynaklı ilkeli bu olayda çalıştıysa çalışır; kendisi kaynak harcamaz (bir yükle birden çok etki). |
 | `tepkiyle` | true/false | hayır | `false` | 136 otomatik tetiklerde: tepki hakkı harcanır (yoksa çalışmaz; oyuncuya tepki sorusu). Aynı özelliğin `bagli` ilkelleri onunla çalışır. |
 | `olayTurleri` | hasar türü listesi | hayır | — | 136 `hasarVerince`/`yakinVuruldum`: yalnız bu hasar türleri. |

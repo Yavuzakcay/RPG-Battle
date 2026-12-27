@@ -9,6 +9,7 @@
  *   (ölüm kurtulması başarısında can), `cagirGuclendir.turBasiCan` (çağrıya tur başı
  *   geçici can). Saf; zar `rng` ile. Paketsiz savaşta olay üretmez.
  */
+import { izler } from '../silahIzi220';
 import { ruleVersion } from '../ruleVersion';
 import { adjacentFt, hexToFt } from '../../rules/hexScale';
 import { gap64 } from '../adjacency';
@@ -182,6 +183,8 @@ registerAfterOpportunity((state, attackerId, targetId, events, rng) => {
   for (const r of refs(g, tepkiOf('firsatSaldirisi'))) {
     // P10: hareketEt yürüyüş bitince (komut sonunda; `p10.ts`).
     if (r.p.etki === 'hareketEt') continue;
+    // HASAR-YUZEY (220 verisi): yalnız kartın silahıyla yapılan fırsat saldırısı.
+    if (r.p.buSilahla === true && !izler(events, 'vurdu').some((x) => x.ownerId === g.id && x.key === r.feat.key)) continue;
     if (!ready(cur, cur.combatants[g.id] as Combatant, r, t)) continue;
     const evs = [...costEvents(cur, cur.combatants[g.id] as Combatant, r), ...onFoe(cur, g, r, cur.combatants[t.id] as Combatant, rng)];
     out.push(...evs);

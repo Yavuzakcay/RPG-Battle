@@ -71,6 +71,7 @@ import { celestialStrikeOf } from './celestial';
 import { gazeBreakEvents, karadulHit, karadulOn, kissReady, snareReady } from './karadul';
 import { imzaHit } from './imza';
 import { buyuIsabetEvents, dealtOf, hitHookResults } from './hitHooks';
+import { silahIzi } from './silahIzi220';
 import { nonmagicalProfile } from './magicStrike';
 import { guardExtras, guardedType, magicalOption, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
 import { edictEvents, sealAutoHit, sealBonus } from './imzaK54c';
@@ -580,6 +581,8 @@ export function weaponAttackEvents(
     { hit, appliedDamage: total, opportunity }, rng,
     // 174+: Cleave'in ikinci hedefi de yeni bir saldırı zarı (Sanctuary türü koruma).
     (s, a, t, o, adaylar) => korumaliVurus(s, a.id, t.id, rng, (id, z) => { const r = weaponAttackEvents(s, a, s.combatants[id] as Combatant, o, z, opportunity); return r.ok ? r.events : []; }, { adaylar }));
+  // Görev HASAR-YUZEY (220 verisi): "bu silahla" yazan eşya güçlerinin izi (isabette vuruşun kendisi, ıskada Graze).
+  if (!option.spell || option.weaponId) after.push(...silahIzi(state, actor, target.id, option.weaponId, hit, () => (hit ? vurulmus : applyEvents(vurulmus, after))));
   // Geri yöneltme, karşılık saldırısı ve hasar alanın tepkisi (Hellish Rebuke, Retaliation).
   const reacted = afterAttackReactions(applyEvents(state, [...before, ...after]), actor.id, target.id, hr,
     { melee, damageType: dmgType ?? '', dealt: total }, rng);
