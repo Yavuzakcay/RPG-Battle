@@ -2,6 +2,14 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## HASAR-YUZEY: hasarla açılan buz kartındaki gibi (2026-12-27; kural sürümü 220, kayıt sürümü aynı)
+
+- **Snowburst Ring ve Hoarfrost Staff:** 30 ft'ten uzaktaki hedefe verilen soğuk hasarı da buz açar (`yuzeyOlustur`'un yazılmamış 30 ft sınırı).
+- **Hoarfrost Staff:** yalnız hedefin su altıgeni donar; yazılmamış yarıçap 5 ft sayıldığı için 7 altıgen donuyordu. **Frostcrescent Greatsword**'un hilali aynı hatayı taşıyordu ("su altıgenini dondurur"), o da tek altıgen.
+- Veri ilkelde `s220`; 219 ve altı aynen. Koda eşya kimliği yazılmadı.
+- **Tarama (test olarak kaldı, `src/battle/hasarYuzey220.test.ts`):** kendiliğinden çalışan bütün eşya güçleri (hasar verince, büyü yapınca, öldürünce, kritikte, vurulunca, tepkiyle; katalog, SRD, silah ve kalkan aileleri, taşlar). Veride menzil ve yarıçap açıkça yazar ve kartta geçer; motorda 35 ve 60 ft'teki sonuç 25 ft'tekiyle aynı. Yadigârların ayrı gücü yok (yalnız ad ve ikon). Başka gizli sınır çıkmadı.
+- **Dokunulmadı (başka tür):** "Bu kılıçla … düşürdüğünde" yazan üç kılıç (Marshal's Banner Longsword, Crimson Whisper, Flame-Siphon Greatsword) büyüyle öldürünce de çalışıyor; "5 ft içinden" yazan karşılıklar (Frostbite Dagger, Venomcarapace Scale) 10 ft erişimli silahla 10 ft'ten vuranda da çalışıyor.
+
 ## FIRLATMA-YUZEY: fırlatılan silahın yüzeyi her menzilde (2026-12-27; kural sürümü 219, kayıt sürümü aynı)
 
 - **Hata:** isabetle yüzey açan güç (`yuzeyOlustur`) menzil yazılmamışsa 30 ft ile sınırlıydı; daha uzağa fırlatılan silah isabet ediyor, yüzey sessizce oluşmuyordu.
