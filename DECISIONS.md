@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## FIRLATMA-YUZEY: fırlatılan silahın yüzeyi her menzilde (2026-12-27; kural sürümü 219, kayıt sürümü aynı)
+
+- **Hata:** isabetle yüzey açan güç (`yuzeyOlustur`) menzil yazılmamışsa 30 ft ile sınırlıydı; daha uzağa fırlatılan silah isabet ediyor, yüzey sessizce oluşmuyordu.
+- **Düzelen:** Tidecaller Trident'in suyu; Mountain-Crusher's Chained Monolith'in çatlağı (kritikte ve Prone düşürünce, 20/60 ft fırlatınca). Kartlarında 30 ft sınırı yok. Veri ilkelde `s219`; 218 ve altı aynen.
+- **Bakılan:** fırlatılan ya da menzilli 133 büyülü silahın hepsi (bumeranglar, silah aileleri, yaylar, arbaletler, sapan, üfleme borusu, SRD silahları) 25, 35 ve 60 ft'te karşılaştırıldı: ek hasar, alan hasarı, itme, çekme, durum ve süren etki uzakta da aynı. Kilit `src/battle/firlatmaYuzey219.test.ts`.
+- **Dokunulmadı (silah atışı değil):** Snowburst Ring ve Hoarfrost Staff aynı 30 ft sınırına takılıyor: daha uzaktaki hedefe verilen soğuk hasarı buz yüzeyi açmıyor.
+
 ## KATALOG-GUC: katalog eşyalarının güçleri kartında yazdığı gibi (2026-12-27; kural sürümü 218, kayıt sürümü 48)
 
 - **Kural (kullanıcı kararı):** kartın `metin` alanı doğrudur, oyun ona uydurulur. `harita/belgeler/KATALOG-TAM.md`'deki 111 güçten 58'i oyunda düzeldi; kalan 53'ü sapma değil ("… kuralları geçerlidir", Donanım'da yuva seçimi) ya da kapsam dışı (Hex'in İhanet Çatlağı ve Karanlık Final'i, Angelic Reprieve Potion). Kilit `src/data/katalogGucKilit.test.ts`: yeni sapma notu yazılamaz.
