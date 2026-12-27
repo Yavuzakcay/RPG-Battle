@@ -110,6 +110,7 @@ import { bumerangProblem, bumerangThrowEvents } from './bumerang';
 import { saldiriSuzuldu, SUZULDU } from './yzSuzgec';
 import { cevre166, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
+import { inWater } from './underwaterCore';
 import { fizikselTur, ikiFormEk, ikiFormOrt, kilitNedeni, pasifForm, saldiriOncesi214, zincirSecimi } from './ikiForm214';
 
 const profileOf = (c: Combatant) => damageProfile(c);
@@ -449,6 +450,8 @@ export function weaponAttackEvents(
   // Görev BOSS-ESYA-KANCA (113): turda bir eklerin bu turki kullanımı (`traitTurns`).
   const onceTurns: Record<string, string> = {};
   for (const oh0 of result.hit && !option.spell && k19i ? itemHitsFor(actor, option, target, result.d20.kept === 20) : []) {
+    // KATALOG-GUC (218 verisi): derin suda sönen alev.
+    if (oh0.derinSudaYok && inWater(state, actor)) continue;
     if (oh0.turdaBir && actor.traitTurns?.[oh0.turdaBir] === turnKey(state)) continue;
     // Hükümdar Vuruşu: türü kaynaşmış taşlardan seç (öneri hedefe en çok hasar veren: zaaf, sonra dirençsiz).
     const oh = oh0.secim?.length ? { ...oh0, type: pickHitType(oh0.secim, tprof, actor, target, oh0.label, rng) } : oh0;

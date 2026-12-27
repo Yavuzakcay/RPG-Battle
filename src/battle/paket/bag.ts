@@ -211,7 +211,7 @@ export function itemStat136(bag: PaketBag | undefined): { dc: number; atk: numbe
   const out = { dc: 0, atk: 0, offhand: false };
   for (const f of bag?.ozellikler ?? []) for (const p of f.ilkeller) {
     if (p.kosul || (p.tetik !== undefined && p.tetik !== 'pasif')) continue;
-    if (p.tur === 'buyuGucu') { out.dc += typeof p.dcBonusu === 'number' ? p.dcBonusu : 0; out.atk += typeof p.saldiriBonusu === 'number' ? p.saldiriBonusu : 0; }
+    if (p.tur === 'buyuGucu' && p.yalnizMenzilli !== true) { out.dc += typeof p.dcBonusu === 'number' ? p.dcBonusu : 0; out.atk += typeof p.saldiriBonusu === 'number' ? p.saldiriBonusu : 0; }
     // Tur 4: yan el saldırısına yetenek değiştiricisi (İkiz El Eldivenleri; savaşçı kurulurken seçeneğe yazılır).
     if (p.tur === 'zarEtkisi' && p.yanElDegistirici === true) out.offhand = true;
   }

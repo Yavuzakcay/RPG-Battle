@@ -139,7 +139,8 @@ export function dragEvents(before: BattleState, after: BattleState, events: Batt
     const held = Object.values(after.combatants).filter((c) => c.grapple?.by === e.actorId && c.pos && !(c.riding === e.actorId && metinDuzelt2On(after)));
     for (const c of held) {
       if (itilmez(after, c)) continue;
-      if (itmeyeDirencli(after, c)) {
+      const son = e.path[e.path.length - 1];
+      if (itmeyeDirencli(after, c, son && c.pos ? hexToFt(distance(c.pos, son), after) : undefined)) {
         const dc = c.grapple?.escapeDc ?? 0;
         const r = resolveSave({ extra: saveDice(c, 'str'), modifier: c.saves.str, dc, mode: saveMode('advantage', c, 'str'), autoFail: autoFailsStrDexSave(c.conditions) }, rollTag(rng, { by: c.id }));
         if (r.success) { out.push({ type: 'map_note', text: `${c.name}: zorla harekete direndi (STR ${r.total} / DC ${dc})` }); continue; }

@@ -19,20 +19,9 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 
 | Eşya | Güç | Kartın "Oyunda …" notu |
 |---|---|---|
-| Cinderheart Greatsword (`cinderheart-greatsword`) | Silah | Oyunda 1d4 ateş derin suda da işler. |
-| Gloomfang (`gloomfang`) | Silahın ek etkisi | Oyunda silahın bütün hasar zarları yeniden atılabilir, yalnız temel zarı değil. |
-| Seeping Knife (`seeping-knife`) | Acı Yeri | Oyunda bu ek zar da kritikte iki kat atılır. |
 | Staff of the Confluence (`staff-of-the-confluence`) | Element Uyumu (1 yük, kısa dinlenme) | Oyunda element büyüsünü seçimden bağımsız, asanın yüküyle yaparsın. |
 | Ashen Bone Staff (`ashen-bone-staff`) | Çürütme (2 yük, uzun dinlenme 1d2) | Oyunda hedef o tur bütün kurtarma zarlarını dezavantajlı atar, yalnız senin büyüne karşı değil. |
 | Purging Wand-Staff (`purging-wand-staff`) | Su ve Arındırma (3 yük, uzun dinlenme 1d3) | Oyunda Dispel Magic 3. seviyede yapılır; daha yüksek büyüler için kontrol zarı atarsın. |
-| Skylight Longbow (`skylight-longbow`) | Gök İvmesi (1 yük, uzun dinlenme) | Oyunda konsantrasyon gerekmez. |
-| Giant-Sinew Longbow (`giant-sinew-longbow`) | Ağır Çekiş | Oyunda bonus +5'te durmaz. |
-| Scaldstream Battleaxe (`scaldstream-battleaxe`) | Buhar Gözü | Oyunda 10 ft Truesight verir: yalnız buhara değil, karanlığa ve görünmezliğe karşı da işler. |
-| Mirefang Scimitar (`mirefang-scimitar`) | Batak Dumanı (2 yük, UD 1d2) | Oyunda bulut DC 13'tür ve turuna içinde başlayana işler: tutmazsa o tur Poisoned ve Incapacitated olur. Görüşü de keser. |
-| Sparkling Handaxe (`sparkling-handaxe`) | Metal Çekimi | Oyunda hedef hem metal zırhlı hem suyun içindeyse bonus +2 olur. |
-| Hellcinder Hand Crossbow (`hellcinder-hand-crossbow`) | Pusu Alevi | Oyunda yanma 3 tur sürer. |
-| Incandescent Ember Staff (`incandescent-ember-staff`) | Silahın ek etkisi | Oyunda +1, yakın büyü saldırılarına da işler. |
-| Harmonic Rapier (`harmonic-rapier`) | Uyumlu Tını (1 yük, KD) | Oyunda Performance kontrolü atılmaz, güç hep tutar. |
 | Staff of Arcane Benediction (`staff-of-arcane-benediction`) | Güçlü Kutsama | Oyunda ek 1d4 bütün saldırı zarlarına işler, yalnız büyü saldırısına değil. |
 | Pactbound Warhammer (`pactbound-warhammer`) | Bağ Gücü | Oyunda çekiç savaşa sana bağlı başlar; Pact of the Blade gerekmez. |
 | Luster Twinblade (`luster-twinblade`) | Silah | Oyunda öbür elinde kalkan varken de kullanılabilir. |
@@ -51,7 +40,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Scarlet Scout Leather (`scarlet-scout-leather`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Armor of Fleetness (`armor-of-fleetness`) | Zırh | Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir. |
 | Shadowknight Half Plate (`shadowknight-half-plate`) | Zırh | Oyunda Breastplate kuralları geçerlidir. |
-| Shadowknight Half Plate (`shadowknight-half-plate`) | Karanlık Kalkanı (1 yük, UD) | Oyunda konsantrasyon gerekmez. |
 | Venomcarapace Scale (`venomcarapace-scale`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
 | Stormplate Scale (`stormplate-scale`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
 | Serpentscale Mail (`serpentscale-mail`) | Zırh | Oyunda Breastplate sayılır ve AC'ye DEX'ten en çok +2 eklenir. |
@@ -62,7 +50,6 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Slipstream Chain Shirt (`slipstream-chain-shirt`) | Zırh | Oyunda Chain Shirt kuralları geçerlidir. |
 | Briarwander Hide (`briarwander-hide`) | Zırh | Oyunda Chain Shirt kuralları geçerlidir. |
 | Plate of Endurance (`plate-of-endurance`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
-| Plate of Endurance (`plate-of-endurance`) | Kaya Duruşu | Oyunda 10 ft'ten uzun itme ve çekmelere karşı da işler. |
 | Devouring Bone Plate (`devouring-bone-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Reaper's Iron Plate (`reapers-iron-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Marshal's Crested Plate (`marshals-crested-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
@@ -74,12 +61,10 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Dreadwall Shield (`dreadwall-shield`) | Kalkan ek etkisi | Oyunda bu yuva, harcadığın 1. seviye bir yuvanın yerine gelir. |
 | Shadecloak Greatshield (`shadecloak-greatshield`) | Kalkan | Oyunda Shield taşırken işler. |
 | Raptor Feather Coat (`raptor-feather-coat`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
-| Raptor Feather Coat (`raptor-feather-coat`) | Atlayış Kesimi | Oyunda atlama ve yükseklik ayrı sayılır; ikisi birden olursa +2d6 gelir. |
 | Bramble Iron Plate (`bramble-iron-plate`) | Zırh | Oyunda Half Plate Armor kuralları geçerlidir. |
 | Silentblade Scale (`silentblade-scale`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Crimson Fiend Plate (`crimson-fiend-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Royal Remnant Plate (`royal-remnant-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
-| Royal Remnant Plate (`royal-remnant-plate`) | Kraliyet Dirilişi | Oyunda iyileşme çeyrek sınırında kesilmez. |
 | Verdigris Bastion Plate (`verdigris-bastion-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
 | Spellblade Coat (`spellblade-coat`) | Zırh | Oyunda Studded Leather Armor kuralları geçerlidir. |
 | Primordial Knight Plate (`primordial-knight-plate`) | Zırh | Oyunda Plate Armor kuralları geçerlidir. |
@@ -91,20 +76,7 @@ Karar isteyen: Unbound Balance Staff kartı +1'i yalnız Unarmed Strike için sa
 | Champion's Crag Harness (`champions-crag-harness`) | Dağın Derisi | Oyunda yalnız Barbar Öfkesi sayılır. |
 | Hex's Paladin Armor (`kaltakkirans-paladin-armor`) | Gövde Onarımı ve Uyum Bedeli | Oyunda İhanet Çatlağı yok. |
 | Kaltakkıran (`kaltakkirans-maw-chain-greatsword`) | Boğucu Kıskaç ve Zaaf Akımı (2 yük, UD; Karanlık Final'de 3 yük) | Oyunda alttaki altıgen yalnız ateş, soğuk, asit ve zehirde değişir; öbür türlerin yüzeyi yok. Karanlık Final'in üçüncü yükü yok. |
-| Crimson Fury Circlet (`crimson-fury-circlet`) | Sönmeyen Hırs | Oyunda ıskalayan saldırı da saldırmış sayılır. |
-| Diadem of Spellstrike (`diadem-of-spellstrike`) | Büyüsel Ahenk | Oyunda bonus +5'te durmaz. |
-| Frostmist Cloak (`frostmist-cloak`) | Ayaz Tepkisi | Oyunda saldırgan zarı geçse de altındaki su donar. |
-| Soulcatcher Gauntlets (`soulcatcher-gauntlets`) | Ruh Akışı | Oyunda seçim sorulmaz; ilk isabette ikisi de işler. |
-| Blazing Fist Gauntlets (`blazing-fist-gauntlets`) | Temel etki | Oyunda silaha eklenen 1d4 kritik vuruşta iki katına çıkmaz. |
-| Winterclaw Gloves (`winterclaw-gloves`) | Donan Ayaklar | Oyunda hedef zarı geçse de altıgeni buza döner. |
-| Sparkhand Gloves (`sparkhand-gloves`) | İletken Darbe | Oyunda hedef hem metal zırhlı hem suyun içindeyse ek hasar 2d4 olur. |
-| Gambler's Edge Ring (`gamblers-edge-ring`) | Kumar Bedeli | Oyunda ölüm kurtarma zarların etkilenmez. |
-| Lightcall Ring (`lightcall-ring`) | Aydınlık Avı | Oyunda alan büyüsünde yalnız bir hedefe eklenir. |
-| Spellstrike Ring (`spellstrike-ring`) | Cantrip Ahengi | Oyunda bonus +5'te durmaz. |
-| Sparkswall Ring (`sparkswall-ring`) | Yalıtımlı Taban | Oyunda suyun içindeyken bütün yıldırım hasarına bağışıksın. |
-| Spellwell Amulet (`spellwell-amulet`) | Yuva Pınarı (1 yük, UD) | Oyunda birden çok sınıfı olan Warlock'un Pact Magic yuvası dolmaz. |
 | Spellspark Pendant (`spellspark-pendant`) | Ek Güdümlü Ok | Oyunda ek ok ilk vurduğun hedefe gider. |
-| Silverthread Locket (`silverthread-locket`) | Acil Müdahale (2 yük, UD 1d2) | Oyunda eylemle sana en yakın üç dost iyileşir. |
 | Ember Sigil Stone (`ember-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |
 | Frost Sigil Stone (`frost-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |
 | Storm Sigil Stone (`storm-sigil-stone`) | Temel etki | Oyunda yuvası karakter oluşturucuda, Donanım'da seçilir; seçmezsen tılsım yuvası sayılır. |

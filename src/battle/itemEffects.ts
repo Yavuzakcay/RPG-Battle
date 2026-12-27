@@ -8,7 +8,7 @@
  */
 import { silahTabani } from '../rules/silahKimlik';
 import { items, type Item } from '../data';
-import { pasifAt } from './esya205';
+import { esyaAt, pasifAt } from './esya205';
 import { METIN_DUZELT6_VERSION } from './metinDuzelt6Surum';
 import { direncSecimiOf } from '../rules/esyaDirenc';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
@@ -22,7 +22,7 @@ export type ItemHit = { label: string; dice: string; type: string; vs?: string[]
   /** METIN-DUZELT PR F (209+): türünün direnci yok sayılır (Hükümdar Vuruşu, 10 taş). */
   direncYokSay?: true;
   /** KANCA-122 (122+): bağlı silahın (yoksa `weaponId`) bütün hasarı bu türde (`create.ts` savaş başında seçeneğe yazar). */
-  forceType?: string };
+  forceType?: string; /** KATALOG-GUC (218) */ derinSudaYok?: true };
 
 /** Bu saldırıya uygulanacak eşya isabet ekleri. */
 export function itemHitsFor(actor: Combatant, option: AttackOption, target: Combatant, natural20 = false): ItemHit[] {
@@ -75,7 +75,8 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
   let spellDcBonus = 0;
   const boundBonus: Record<string, number> = {};
   let looseBonus = 0;
-  for (const it of list) {
+  for (const it0 of list) {
+    const it = esyaAt(it0, surum);
     const bound = bind(it.name);
     const pasif0 = pasifAt(it, surum);
     const pasif = it.direncSecimi && surum >= METIN_DUZELT6_VERSION ? { ...pasif0, resist: [...((pasif0?.resist as string[] | undefined) ?? []), ...direncSecimiOf(it.direncSecimi, direncler?.[it.id])] } : pasif0;
@@ -90,7 +91,7 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
     }
     if (it.onHit) hits.push({ label: it.onHit.label ?? it.name, dice: it.onHit.dice, type: it.onHit.type, ...(it.onHit.vs ? { vs: it.onHit.vs } : {}), ...(it.onHit.ranged ? { ranged: true } : {}), ...(it.onHit.melee ? { melee: true } : {}), ...(it.onHit.critOnly ? { critOnly: true } : {}),
       ...(it.onHit.ammo ? { ammo: true } : {}), ...(it.onHit.weaponId ? { weaponId: it.onHit.weaponId } : {}), ...(it.onHit.replaceType ? { replaceType: true } : {}),
-      ...(it.onHit.forceType ? { forceType: it.onHit.forceType } : {}), ...(bound !== undefined ? { bound } : {}) });
+      ...(it.onHit.forceType ? { forceType: it.onHit.forceType } : {}), ...(it.onHit.derinSudaYok ? { derinSudaYok: true as const } : {}), ...(bound !== undefined ? { bound } : {}) });
     if (it.bonus?.weapon && !it.bonus.ammoOnly) {
       if (bound === undefined) looseBonus = Math.max(looseBonus, it.bonus.weapon);
       else if (bound) boundBonus[bound] = Math.max(boundBonus[bound] ?? 0, it.bonus.weapon);

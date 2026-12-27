@@ -27,6 +27,8 @@ import { metinDuzelt4On } from '../metinDuzelt4Surum';
 import type { ModeSource } from '../../rules/modes';
 import type { BattleEvent, BattleState, Combatant, Command, ExtraDamage } from '../types';
 import { ayak169 } from '../govde169';
+import { silencedAt } from '../zones';
+import { savasDurusu218 } from '../etki218';
 import { auraHasarlari } from './p202';
 
 const NOT_LIVING = ['undead', 'construct'];
@@ -59,7 +61,11 @@ export const burning = (c: Combatant): boolean => c.conditions.includes('Burning
 
 registerKosul136((state, actor, k, target) => {
   const on = yakindaOn(state);
+  // KATALOG-GUC (218 verisi): sözcüklerden biri doğruysa.
+  if (k.startsWith('veya:')) return k.slice(5).split('|').some((x) => kosulOk(state, actor, { tur: 'x', kosul: [x] }, target));
   switch (k) {
+    case 'sessizlikteDegil': return !silencedAt(state, actor.pos);
+    case 'savasDurusu': return !!actor.rage || savasDurusu218(actor);
     case 'hedefKonsantrasyon': return on && !!target?.concentration;
     case 'gizli': return on && (!!actor.hidden || actor.conditions.includes('Invisible'));
     case 'kendiLos': return on && dimAt(state, actor);
@@ -185,6 +191,8 @@ export interface Olay136 {
   /** Paket sahibi (tetiklenen). */
   ownerId: string;
   tetik: string;
+  /** 218 `saldirmadanTurSonu`: o tur saldırdı / hiçbir düşmana hasar vermedi. */
+  saldirdi?: boolean; hasarsiz?: boolean;
   /** Karşı yaratık (hasar verilen düşman, kurtulduğun büyücü, iyileştirilen, saldıran). */
   otherId?: string;
   /** 203 `durumVerince`: geniş sayımın bulduğu durum (`paket/p203.ts`); yalnız `herDurum` yazan ilkelde. 205 `vex`: yalnız Vex işareti (`vexDahil`). */
@@ -294,7 +302,10 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
   // Saldırmadan tur sonu (`turSonu` ilkelleri `paket/index.ts` komut sonunda zaten çalışır).
   if (cmd.type === 'end_turn' && actorId && ids.has(actorId)) {
     const b = before.combatants[actorId];
-    if (b && !(b.economy.attackedIds?.length) && !b.economy.lastTargetId) out.push({ ownerId: actorId, tetik: 'saldirmadanTurSonu' });
+    const saldirdi = !!b && (!!b.economy.attackedIds?.length || !!b.economy.lastTargetId);
+    // KATALOG-GUC (218 verisi) `hasarsiz`: turunda hiçbir düşmana hasar vermedin.
+    const hasarsiz = b?.traitTurns?.['k218:hasar'] !== turnKey(before);
+    if (b && (!saldirdi || hasarsiz)) out.push({ ownerId: actorId, tetik: 'saldirmadanTurSonu', ...(saldirdi ? { saldirdi } : {}), ...(hasarsiz ? { hasarsiz } : {}) });
   }
   // METIN-DUZELT PR C (203+): Sarsan Yankı'nın sayımı.
   const g = herDurumHedefleri(before, next, events, cmd);
@@ -307,8 +318,17 @@ export function olayTaramasi(before: BattleState, next: BattleState, events: Bat
   return out;
 }
 
+/** KATALOG-GUC (218 verisi): bu komutta düşmanına hasar veren, `hasarsiz` güçlü yaratıklar. */
+export function hasarVerenler(next: BattleState, events: BattleEvent[]): string[] {
+  const sahip = Object.values(next.combatants).filter((c) => c.paket?.ozellikler.some((f) => f.ilkeller.some((p) => p.hasarsiz === true)));
+  if (!sahip.length) return [];
+  const d = damagesOf(events);
+  return sahip.filter((c) => d.some((x) => x.dealer === c.id && next.combatants[x.targetId]?.side !== c.side)).map((c) => c.id);
+}
+
 /** Olayın kaynak/tür süzgeci (`olayKaynagi`, `olayTurleri`). */
 export function olayUygun(p: Record<string, unknown>, o: Olay136): boolean {
+  if (o.tetik === 'saldirmadanTurSonu') return p.hasarsiz === true ? !!o.hasarsiz : !o.saldirdi;
   const k = val<string>(p as never, 'olayKaynagi');
   if ((k === 'aura') !== (o.kaynak === 'aura')) return false;
   const shove = k === 'shove' || k === 'shoveItme';

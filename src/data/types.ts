@@ -1165,6 +1165,8 @@ export interface Item {
   s209?: { use?: Record<string, unknown> };
   /** Görev METIN-DUZELT PR H (211+ savaş): sabit etkiye eklenen alanlar (`battle/esya205.ts` `pasifAt`). */
   s211?: { passive?: Record<string, unknown> };
+  /** Görev KATALOG-GUC (218+; `esya205.ts`): `passive` ve `use` alanlarına eklenenler (null: alan kalkar); öbürleri eşyanın alanının yerine geçer (null: yok). */
+  s218?: { passive?: Record<string, unknown>; use?: Record<string, unknown>; onHit?: Record<string, unknown> | null; bonus?: Record<string, unknown> | null; spells?: null; charges?: null };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
   bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
@@ -1188,7 +1190,8 @@ export interface Item {
      * KANCA-122 (122+): zorunlu tür: eşyanın silahının (bağlı silah, yoksa `weaponId`) bütün hasarı bu türde (en iyi tür karşılaştırması
      * yok; `replaceType`'ın seçeneği kalkar). Ek hasar zarı (`dice`) ayrıca işler, `replaceType` varsa işlemez.
      */
-    forceType?: string };
+    forceType?: string;
+    /** Görev KATALOG-GUC (218+): saldıran derin suyun içindeyken ek zar yok (sönen alev). */ derinSudaYok?: true };
   /** Kuyruk 19: yüklü büyüler (değnek, asa, yüzük): her yapım `cost` yük harcar; DC/saldırı eşyanınki (yoksa büyücününki). */
   spells?: Array<{ name: string; cost?: number; level?: number }>;
   charges?: number;

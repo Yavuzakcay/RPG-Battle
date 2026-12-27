@@ -23,6 +23,7 @@ import { controlledCommandProblem, controlledMountOf, controlledNow, ridMountIds
 import { binekMb2On } from './binekMb2Surum';
 import { binekMb3On, binekOn } from './binekSurum';
 import { climbs, fliesOrHovers } from './flight';
+import { olumDez218 } from './etki218';
 import { stairsAt } from './stand';
 import { inWater } from './underwaterCore';
 import { brutalOptions } from './brutal';
@@ -202,7 +203,9 @@ function startOfTurnEvents(c: Combatant, rng: Rng): BattleEvent[] {
     // Kuyruk K53 S5: aura ölüm save dezavantajı; avantajla birlikte normal.
     // Mekanik matris B13 (sürüm 83+): Holy Aura "Advantage on all saving throws" ölüm save'ini de kapsar.
     const dsAdv = survivor || !!c.effects?.some((e) => e.deathSaveAdv) || !!c.auraDeathAdv || !!c.allyAura?.saveAdvAll;
-    const dsMode = dsAdv && c.auraDeathDis ? 'normal' : dsAdv ? 'advantage' : c.auraDeathDis ? 'disadvantage' : 'normal';
+    // KATALOG-GUC (218 verisi): Kumar Bedeli ölüm kurtarmasını da dezavantajlı kılar.
+    const dsDis = !!c.auraDeathDis || olumDez218(c);
+    const dsMode = dsAdv && dsDis ? 'normal' : dsAdv ? 'advantage' : dsDis ? 'disadvantage' : 'normal';
     const rolledSave = rollD20(dsMode, rollTag(rng, { kind: 'deathSave', by: c.id })).kept;
     let natural = survivor && rolledSave >= 18 ? 20 : rolledSave;
     // Bitkinlik (Görev S1): ölüm save'i de d20 Testi, −2 × seviye (doğal 20 ve 1 değişmez).

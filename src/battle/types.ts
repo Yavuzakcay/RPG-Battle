@@ -96,6 +96,8 @@ export interface ActiveEffect {
   e209?: import('./etki209').Etki209;
   /** Görev METIN-DUZELT PR H (211+ eşya verisi): eşya güçlerinin hedefe, türe ve yakınlığa bağlı parçaları (`etki211.ts`). */
   e211?: import('./etki211').Etki211;
+  /** Görev KATALOG-GUC (218+ eşya verisi): eşya gücünün kartındaki sınır ve koşullar (`etki218.ts`). */
+  e218?: import('./etki218').Etki218;
   /** Görev METIN-DUZELT PR G (212 eşya verisi, Siperli Saplama): alınan ilk silah darbesinde biter. */
   e212?: { ilkDarbe?: true };
   /** Görev HEX-TAKIM (214): iki formlu silah zincir formunda (`ikiForm214.ts`; etki yoksa kılıç). */
@@ -1158,7 +1160,7 @@ export interface Combatant {
   fateBy?: string;
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
-  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string;
+  itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string; /** KATALOG-GUC (218) */ derinSudaYok?: true;
     /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (209+) */ direncYokSay?: true }>;
   itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
@@ -2585,7 +2587,7 @@ export type BattleEvent =
   | { type: 'turn_lost'; actorId: string; label: string; command: CommandWord }
   /** Görev CLERIC: Sanctuary save'i (saldıran WIS; başarısızsa saldırı ya da büyü boşa gider). */
   /** Görev SORCERER: Font of Magic ile yaratılan slot. */
-  | { type: 'slot_created'; actorId: string; level: number; /** Görev B93: Font of Magic: tablonun üstünde kalabilir, uzun dinlenmede kaybolur. */ extra?: boolean }
+  | { type: 'slot_created'; actorId: string; level: number; /** Görev B93: Font of Magic: tablonun üstünde kalabilir, uzun dinlenmede kaybolur. */ extra?: boolean; /** Görev KATALOG-GUC (218): ayrı Pact Magic havuzunun yuvası. */ pact?: true }
   /** Görev DRUID: Wild Shape biçimi (değerleri olayda) ya da bırakma (`stats: null`). */
   | { type: 'shape_changed'; actorId: string; stats: ShapeStats | null; reason?: string; /** Görev BOYUT-ALT-SINIF (193+): büyüyen biçimin yeni çapası (yer değişmiyorsa yok). */ at?: Offset }
   /** Turda bir kez kullanılan özellik işaretlendi (Wild Resurgence). */

@@ -70,6 +70,7 @@ import { karar104On } from './karar104Surum';
 import { ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import { around165, hexGap165, mesafe165On } from './mesafe165';
 import { uzak166 } from './mesafe166';
+import { buharGozuFt } from './etki218';
 import { ayak169 } from './govde169';
 import { delmeGecerli } from './esya201';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
@@ -616,10 +617,14 @@ export function zoneAttackSources(state: BattleState, attacker: Combatant, targe
   const v64air = k73cOn(state) && (state.map.zones ?? []).some((z) => z.air);
   const alt3 = (((attacker.altitudeFt ?? 0) !== 0 || (target.altitudeFt ?? 0) !== 0) && ruleVersion(state) >= 52) || v64air || attacker.boyFt !== undefined || target.boyFt !== undefined;
   const heavyZ = (z: SpellZone, ft: number) => { const sp = zoneSpecOf(z); return sp?.obscured === 'heavy' && (z.air && v64air ? ft >= z.air.loFt && ft <= z.air.hiFt : ft <= zoneTopFt(z, sp)); };
-  const heavyAt = (at: Offset, ft: number) => zonesAt(state, at).some((z) => heavyZ(z, ft));
-  const heavyOn = (c: Combatant) => zonesAt(state, c.pos).some((z) => (z.air && v64air ? zoneSpecOf(z)?.obscured === 'heavy' && inZoneAir(z, c) : heavyZ(z, altitudeOf(c))));
-  const targetHidden = (alt3 ? heavyOn(target) : heavilyObscured(state, target.pos)) && !(v36 && senseSees(state, attacker, target));
-  const attackerHidden = (alt3 ? heavyOn(attacker) : heavilyObscured(state, attacker.pos)) && !(v36 && senseSees(state, target, attacker));
+  // KATALOG-GUC (218 verisi): Buhar Gözü: bakanın yakınındaki buhar yüzeyi onun görüşünü kesmez (karşı tarafınkini keser).
+  const buharli = !!(buharGozuFt(attacker) || buharGozuFt(target));
+  const gorulur = (bakan: Combatant, z: SpellZone, at: Offset | null) => buharli && z.surface === 'steam' && !!at && !!buharGozuFt(bakan) && hexToFt(uzak166(state, bakan, at), state) <= buharGozuFt(bakan);
+  const yogun = (at: Offset | null, bakan: Combatant) => (buharli ? zonesAt(state, at).some((z) => zoneSpecOf(z)?.obscured === 'heavy' && !gorulur(bakan, z, at)) : heavilyObscured(state, at));
+  const heavyAt = (at: Offset, ft: number, bakan: Combatant) => zonesAt(state, at).some((z) => heavyZ(z, ft) && !gorulur(bakan, z, at));
+  const heavyOn = (c: Combatant, bakan: Combatant) => zonesAt(state, c.pos).some((z) => !gorulur(bakan, z, c.pos) && (z.air && v64air ? zoneSpecOf(z)?.obscured === 'heavy' && inZoneAir(z, c) : heavyZ(z, altitudeOf(c))));
+  const targetHidden = (alt3 ? heavyOn(target, attacker) : yogun(target.pos, attacker)) && !(v36 && senseSees(state, attacker, target));
+  const attackerHidden = (alt3 ? heavyOn(attacker, target) : yogun(attacker.pos, target)) && !(v36 && senseSees(state, target, attacker));
   if (targetHidden) out.push({ effect: 'disadvantage', reason: 'Görülmeyen hedef (yoğun örtü)' });
   if (attackerHidden) out.push({ effect: 'advantage', reason: 'Görülmeyen saldıran (yoğun örtü)' });
   // CILA: aradaki yoğun örtü (Fog Cloud, Stinking Cloud…) görüşü keser: iki taraf da birbirini görmez (avantaj ve
@@ -627,10 +632,12 @@ export function zoneAttackSources(state: BattleState, attacker: Combatant, targe
   // Uçlardan biri örtüdeyse B2'nin kuralı geçerli (yukarıda); yalnızca ikisi de dışındayken aradaki örtü sayılır.
   const path = !targetHidden && !attackerHidden ? line(attacker.pos, target.pos) : [];
   const ea = alt3 ? eyeFt(attacker) : 0; const eb = alt3 ? eyeFt(target) : 0;
-  const between = path.length > 2 && (alt3
-    ? path.some((h, i) => i > 0 && i < path.length - 1 && heavyAt(h, ea + ((eb - ea) * i) / (path.length - 1)))
-    : path.slice(1, -1).some((h) => heavilyObscured(state, h)));
-  if (between) out.push({ effect: 'disadvantage', reason: 'Görülmeyen hedef (arada yoğun örtü)' }, { effect: 'advantage', reason: 'Görülmeyen saldıran (arada yoğun örtü)' });
+  const arada = (bakan: Combatant) => path.length > 2 && (alt3
+    ? path.some((h, i) => i > 0 && i < path.length - 1 && heavyAt(h, ea + ((eb - ea) * i) / (path.length - 1), bakan))
+    : path.slice(1, -1).some((h) => yogun(h, bakan)));
+  const between = arada(attacker);
+  if (between) out.push({ effect: 'disadvantage', reason: 'Görülmeyen hedef (arada yoğun örtü)' });
+  if (buharli ? arada(target) : between) out.push({ effect: 'advantage', reason: 'Görülmeyen saldıran (arada yoğun örtü)' });
   // Kuyruk 18 H2: Antilife Shell: dışarıdan içerideki hedefe yakın dövüş ulaşmaz.
   const shell = !ranged ? (state.map.zones ?? []).find((z) => zoneSpecOf(z)?.repel && inZone(state, z, target.pos) && repelled(state, z, attacker)) : undefined;
   // Görev KARAR104 (sürüm 104, A1 Storm of Vengeance 5–10. tur): "ranged attacks with weapons are impossible there": saldıran ya da

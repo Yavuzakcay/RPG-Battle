@@ -3,6 +3,7 @@
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
 import { gecici209, olay209, var209 } from './etki209';
+import { gecici218 } from './etki218';
 import { SUZULME_ID } from './suzulmeCore';
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
@@ -564,7 +565,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
     s = syncRiders(s, state);
     s = syncAuthority(s);
     s = syncSwallowed(s, state);
-    s = gecici209(state, s);
+    s = gecici218(gecici209(state, s));
   }
   const next = esnekEsitle(state, s);
   esitlenmis.add(next);
@@ -1306,6 +1307,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
     case 'slot_created': {
       const c = state.combatants[event.actorId];
       if (!c) return state;
+      if (event.pact) return c.pactSlots ? withCombatant(state, event.actorId, { pactSlots: { ...c.pactSlots, left: Math.min(c.pactSlots.max, c.pactSlots.left + 1) } }) : state;
       const slots = [...c.spellSlots];
       slots[event.level - 1] = (slots[event.level - 1] ?? 0) + 1;
       // Görev B93: yaratılan slotlar sayılır (savaş sonunda tablonun üstüne çıkabilir; uzun dinlenmede kaybolur).

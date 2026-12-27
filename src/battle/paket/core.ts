@@ -91,6 +91,7 @@ export function formul(v: unknown, c: Combatant): string {
   return flat ? `${dice}${flat > 0 ? '+' : ''}${flat}` : dice;
 }
 /** Sayı (zarlıysa ortalama değil: zar atılır). */
+export const enCokla = (expr: string, enCok: unknown): string => (typeof enCok === 'number' && /^-?\d+$/.test(expr) ? String(Math.min(enCok, Number(expr))) : expr);
 export function amount(v: unknown, c: Combatant, rng?: Rng, kind: 'damage' | 'heal' = 'heal'): number {
   const f = formul(v, c);
   if (!f.includes('d')) return Number(f) || 0;
@@ -271,6 +272,8 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       if (tip === 'azalt') return { k109: { flatReduce: Object.fromEntries(turler.map((t) => [t, flatNum(p.miktar, c)])) } } as Partial<ActiveEffect>;
       // Görev YAKINDA-SIFIR (136 verisi): direnç delme (`zones.ts` `profileIn` → `pierced`; bağışıklık kalır).
       if (tip === 'del') return { k109: { pierceResist: { types: turler } } } as Partial<ActiveEffect>;
+      // KATALOG-GUC (218 verisi): yalnız yüzey tepkimesinin hasarına.
+      if (p.tepkime === true) return { e218: { tepkimeBagisik: turler[0] } };
       return tip === 'bagisiklik' ? { immuneDamage: turler } : tip === 'zaaf' ? { vulnerable: turler } : { resist: turler };
     }
     case 'zarEtkisi': return zarBody(p, c);
@@ -294,7 +297,7 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(typeof p.itmeAzaltFt === 'number' ? { pushShorten136: p.itmeAzaltFt } : {}),
       ...(typeof p.kolayZemin === 'string' && p.kolayZemin ? { normalTiles: [...p.kolayZemin] } : {}),
       ...(p.suUstu === true ? { waterWalk: true as const } : {}),
-      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}), ...koruma209(p) } as Partial<ActiveEffect>;
+      ...(p.carpmaEk !== undefined ? { carpmaEk136: formul(p.carpmaEk, c) } : {}), ...(typeof p.itmeEnCokFt === 'number' ? { e218: { itmeEnCokFt: p.itmeEnCokFt } } : {}), ...koruma209(p) } as Partial<ActiveEffect>;
     case 'algi': return { ...(typeof p.karanlikGorusFt === 'number' ? { darkvision: p.karanlikGorusFt } : {}),
       // METIN-DUZELT PR F (209 verisi): yaratığın kendi karanlık görüşüne eklenir.
       ...(typeof p.karanlikEkFt === 'number' ? { darkvision: Math.max(0, c.darkvision) + p.karanlikEkFt } : {}), ...(typeof p.gercekGorusFt === 'number' ? { pkTruesight: p.gercekGorusFt } : {}),
@@ -303,10 +306,13 @@ export function passiveBody(p: Ilkel, c: Combatant, state?: BattleState): Partia
       ...(typeof p.isikFt === 'number' ? { light: Math.max(0, Math.floor(ftToHex(p.isikFt, state ?? null))) } : {}),
       ...(typeof p.losFt === 'number' ? { lightDim: Math.max(0, Math.floor(ftToHex(p.losFt, state ?? null))) } : {}),
       // YAKINDA-SIFIR Tur 5 (136 verisi): titreşim duyusu (Tremorsense; süren etkide ve savaş başında `senses`).
-      ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}) };
+      ...(typeof p.titresimFt === 'number' ? { tremorsense: p.titresimFt } : {}),
+      // KATALOG-GUC (218 verisi): buhar görüşünü kesmez.
+      ...(typeof p.buharGozuFt === 'number' ? { e218: { buharGozuFt: p.buharGozuFt } } : {}) };
     // METIN-DUZELT PR F (209 verisi): alan büyülerine hedef başına hasar (DC ve saldırı eki savaşçı kurulurken).
     // METIN-DUZELT PR H (211 verisi): hedefin durumuna ya da büyünün hasar türüne bağlı DC eki.
-    case 'buyuGucu': return p.durumDc || p.turDc ? { e211: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
+    case 'buyuGucu': if (p.yalnizMenzilli === true) return { e218: { menzilliBuyu: Number(p.saldiriBonusu ?? 0) } };
+      return p.durumDc || p.turDc ? { e211: { ...(p.durumDc ? { hedefDc: p.durumDc } : {}), ...(p.turDc ? { turDc: p.turDc } : {}) } } as Partial<ActiveEffect>
       : typeof p.alanHasar === 'number' ? { e209: { alanHasar: p.alanHasar } } : null;
     case 'saldirmadanSave': return { sanctuary: { dc: dcOf(p.save as Record<string, unknown>, c) } };
     // YAKINDA-SIFIR (136 verisi): beceri bonusu ve avantajı (koşullu da; `rules/skills.ts` `skillBonus`, `checkAdvSkill`).
@@ -380,6 +386,8 @@ export function zarBody(p: Ilkel, c: Combatant): Partial<ActiveEffect> {
   const e211: Etki211 = { ...(typeof p.buyuDc === 'number' ? { buyuDc: p.buyuDc } : {}), ...(typeof p.buyuSaldiri === 'number' ? { buyuSaldiri: p.buyuSaldiri } : {}),
     ...(p.atesPatlar ? { atesPatlar: p.atesPatlar as Etki211['atesPatlar'] } : {}), ...(p.zayifNokta ? { zayifNokta: p.zayifNokta as Etki211['zayifNokta'] } : {}) };
   if (Object.keys(e211).length) out.e211 = e211;
+  // KATALOG-GUC (218 verisi): ölüm kurtarması da dezavantajlı.
+  if (p.olumDez === true) out.e218 = { olumDez: true };
   if (p.zar !== undefined) {
     const on = ((val<string[]>(p, 'zarIcin')) ?? ['saldiri', 'kurtulma']).map((x) => (x === 'saldiri' ? 'attack' : x === 'kurtulma' ? 'save' : 'check'));
     out.dice = { die: formul(p.zar, c), sign: val<string>(p, 'zarYonu') === 'eksi' ? -1 : 1, on };

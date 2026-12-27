@@ -2399,7 +2399,9 @@
   "Yoldaş iznini yalnız Game Master verir.": "Only the Game Master gives companion permission.",
   "Bu savaşta izin aranmıyor.": "This battle does not require permission.",
   "Action Surge'ün ek eylemiyle Magic eylemi yapılamaz.": "The extra action from Action Surge cannot be used for the Magic action.",
-  "Çevrilecek yoldaş yok.": "There is no companion to convert."
+  "Çevrilecek yoldaş yok.": "There is no companion to convert.",
+  "Menzilde iyileşecek yaralı dost yok.": "There is no wounded ally in range to heal.",
+  "{1}: {2} iyileşmez (Undead ve Construct'a işlemez).": "{1}: {2} can't be healed (no effect on Undead or Constructs)."
  },
  "veri": {
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",
