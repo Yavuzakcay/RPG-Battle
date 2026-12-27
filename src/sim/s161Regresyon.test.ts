@@ -1,7 +1,7 @@
 /**
  * Kural sürümü 161 (BATIK-KILIT-161) hızlı regresyonu:
  * - Çöl/Kale/Mağara/Orman (1 tohum; `$env:S161_TOHUM=2` ile artar): 161 imzası 160 ile aynı (yüzücü ejderha ve köpekbalığı yok).
- * - Kilitlenen tohum (Alphatiny, 5. seviye, k18-fighter, thunder direnci, tohum 24): 160 eski kodla birebir aynı imzayla tur sınırına
+ * - Kilitlenen tohum (Alphadust, 5. seviye, k18-fighter, thunder direnci, tohum 24): 160 eski kodla birebir aynı imzayla tur sınırına
  *   takılır (altın birlesik 58671c88'den), 161'de savaş biter.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -35,7 +35,7 @@ describe('BATIK-KILIT-161: 161 = 160 (yüzücüsüz senaryolar)', () => {
   }
 });
 
-function alphatiny(ver: number): { bitti: boolean; imza: string } {
+function alphadust(ver: number): { bitti: boolean; imza: string } {
   setVarsayilanIzgara(2); // oyundaki gibi (testler varsayılan v1 ızgarada)
   setDefaultRuleVersion(ver); setPartyKind('k18-fighter'); setPartyResist(['thunder']);
   const base = SCENARIOS.find((s) => s.id === 'k29-batak-adalar')!;
@@ -60,10 +60,10 @@ function alphatiny(ver: number): { bitti: boolean; imza: string } {
 }
 
 describe('batık yüzücü kilitlenmesi', () => {
-  it('Alphatiny tohum 24: 160 eski kodla aynı, tur sınırına takılır; 161 biter', () => {
-    const eski = alphatiny(S161_VERSION - 1);
-    console.log(`S161_ALPHATINY ${eski.imza}`);
+  it('Alphadust tohum 24: 160 eski kodla aynı, tur sınırına takılır; 161 biter', () => {
+    const eski = alphadust(S161_VERSION - 1);
+    console.log(`S161_ALPHADUST ${eski.imza}`);
     expect(eski).toEqual({ bitti: false, imza: ALTIN_160 });
-    expect(alphatiny(S161_VERSION).bitti).toBe(true);
+    expect(alphadust(S161_VERSION).bitti).toBe(true);
   }, 600_000);
 });

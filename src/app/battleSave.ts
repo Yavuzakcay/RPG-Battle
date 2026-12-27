@@ -8,6 +8,7 @@ import { getMap, haritaSecimi } from '../map/maps';
 import { createSession, type Session } from '../ui/session';
 import { externalSubclasses } from '../rules/subclasses';
 
+import { ejderAdlariniYenile } from './ejderAdlari';
 import { LOADABLE_VERSIONS, SAVE_KEY, SAVE_VERSION, hasSavedBattle } from './saveKey';
 import type { SaveFile } from './savasKaydi';
 import { HP_VIS, type HpVis } from '../oda/active';
@@ -85,7 +86,7 @@ export type Restored = { ok: true; session: Session; savedAt: string; /** Kaydı
 export function restoreSession(text: string | null): Restored {
   if (!text) return { ok: false, error: 'Kayıt yok.' };
   try {
-    const file = JSON.parse(text) as Partial<SaveFile>;
+    const file = JSON.parse(ejderAdlariniYenile(text)) as Partial<SaveFile>;
     if (typeof file.version === 'number' && file.version > SAVE_VERSION) return { ok: false, error: `Kayıt yüklenemedi: sürüm ${file.version} bu uygulamadan yeni (en çok ${SAVE_VERSION}); uygulamayı güncelle.` };
     if (!LOADABLE_VERSIONS.includes(file.version as number)) return { ok: false, error: `Kayıt yüklenemedi: sürüm ${String(file.version)} desteklenmiyor.` };
     if (!Array.isArray(file.events) || file.events.length === 0) return { ok: false, error: 'Kayıt yüklenemedi: olay günlüğü boş.' };

@@ -17,7 +17,7 @@ const P = (p) => path.join(ROOT, p);
 // GEM-TAM Faz 2 (134): imza verisi.
 const GEM2 = JSON.parse(fs.readFileSync(P('data/gem-tam2.json'), 'utf8'));
 // GEM-IMZA-DOGRULA: Dungeondex metni savaşta geçerli değerleri yazar (kayıt baz kalır; savaş katmanı create.ts'te uygulanır):
-// 135 denge kolları + 138 `s138` + 140 `s140` + 142 `s142` + 158 `s158` + 159 `s159` (data/gem-tam3.json), imzalar (data/gem-imza.json, 131/132 katmanlarıyla), Alphazar dalışı.
+// 135 denge kolları + 138 `s138` + 140 `s140` + 142 `s142` + 158 `s158` + 159 `s159` (data/gem-tam3.json), imzalar (data/gem-imza.json, 131/132 katmanlarıyla), Alphatain dalışı.
 const GEM3 = JSON.parse(fs.readFileSync(P('data/gem-tam3.json'), 'utf8'));
 const GEM_IMZA = JSON.parse(fs.readFileSync(P('data/gem-imza.json'), 'utf8')).canavarlar;
 const DALIS = JSON.parse(fs.readFileSync(P('data/dalis.json'), 'utf8')).canavarlar;
@@ -48,8 +48,8 @@ const HATLAR = {
     ad: { tr: 'Alfa', en: 'Alpha' }, renk: { tr: 'mavi', en: 'blue' }, hasar: 'thunder', tip: { tr: 'deniz ejderi', en: 'sea dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['str', 'con'],
     kimlik: ['alphlet', 'alphyr', 'alphadrake', 'alphawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
-    adlar: ['Alphatiny', 'Alphanair', 'Alphanite', 'Alphazar'],
+    // EJDER-ADLARI (2026-12-27): görünen evre adları (kimlik aynı): Yavru -dust, Genç -shard, Yetişkin -lith, Kadim -tain. Eski adlar: src/app/ejderAdlari.ts.
+    adlar: ['Alphadust', 'Alphashard', 'Alphalith', 'Alphatain'],
     hiz: { yurume: [20, 30, 30], yuzme: [60, 80, 90] }, kanatsiz: true, amfibi: true,
     // DENGE-DUZELT-2: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (Gamma'daki gibi); Tail veri sırasında önde olduğu için
     // her hakkı alıyordu, Body Sweep hiç seçilmiyordu. Artık 2. ve 3. hak Body Sweep (10 ft) ya da Elemental Pulse (20 ft).
@@ -61,7 +61,7 @@ const HATLAR = {
     ekVeri: [{ prone: {} }, { prone: {} }, { prone: {} }],
     // Rider tablosunda yazılmayan parça (109+ katalog-gucler.json `ekler` katmanında); yoksa ek tam ('uygulandı').
     ekEksik: ['itme (109: katalog-gucler ekler)', 'itme (109: katalog-gucler ekler)', 'itme ve konsantrasyon kaybı (109: katalog-gucler ekler)'],
-    // GEM-TAM Faz 1 (kural sürümü 132): ALPHAZAR-HAREKET-SETI'nin (127) Kadim buz nefesi geri alındı; Alphazar da Thunder Breath
+    // GEM-TAM Faz 1 (kural sürümü 132): ALPHAZAR-HAREKET-SETI'nin (127) Kadim buz nefesi geri alındı; Alphatain da Thunder Breath
     // (itme + Prone + konsantrasyon kaybı). 131 ve altı eski kayıt data/gem-tam-eski.json'dan (Ice Breath).
     bag: { tr: 'Binicisine gök gürültüsü direnci verir; tepkisiyle bir müttefik saldırısı yapar.', en: 'Grants its rider Resistance to Thunder damage; it makes an ally attack as a Reaction.' },
     pasif: { tr: 'Savaşta hep açıktır (taşıyıcının STR ya da CON puanı 20 sayılır): Far Realm yaratıklarına +2d10 hasar, dostlara AC +2.', en: 'Always active in battle (the carrier\'s Strength or Constitution counts as 20): +2d10 damage against Far Realm creatures and +2 AC for allies.' },
@@ -70,8 +70,8 @@ const HATLAR = {
     ad: { tr: 'Omega', en: 'Omega' }, renk: { tr: 'kırmızı', en: 'red' }, hasar: 'necrotic', tip: { tr: 'kara ejderi', en: 'land dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['con', 'cha'],
     kimlik: ['omeglet', 'omegyr', 'omegadrake', 'omegawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
-    adlar: ['Omegatiny', 'Omeganair', 'Omeganite', 'Omegazar'],
+    // EJDER-ADLARI (2026-12-27): görünen evre adları (kimlik aynı): Yavru -dust, Genç -shard, Yetişkin -lith, Kadim -tain. Eski adlar: src/app/ejderAdlari.ts.
+    adlar: ['Omegadust', 'Omegashard', 'Omegalith', 'Omegatain'],
     hiz: { yurume: [40, 40, 50], tirmanma: [30, 40, 40] }, kanatsiz: true,
     evre: [{ cr: '6', ac: 16, hp: 135, dc: 15, yet: 'con', zar: '7d8' }, { cr: '17', ac: 19, hp: 265, dc: 20, yet: 'con', zar: '11d8' }, { cr: '26', ac: 23, hp: 515, dc: 24, yet: 'con', zar: '17d10' }],
     ek: [{ tr: ' ve 1 tur iyileşemez', en: 'can\'t regain Hit Points for 1 round' },
@@ -86,8 +86,8 @@ const HATLAR = {
     ad: { tr: 'Delta', en: 'Delta' }, renk: { tr: 'yeşil', en: 'green' }, hasar: 'psychic', tip: { tr: 'Doğu ejderi', en: 'eastern dragon' },
     hizalanma: 'Lawful Neutral', eksen: { tr: 'Yasal Tarafsız', en: 'Lawful Neutral' }, baskin: ['int', 'wis'],
     kimlik: ['deltlet', 'deltyr', 'deltadrake', 'deltawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
-    adlar: ['Deltatiny', 'Deltanair', 'Deltanite', 'Deltazar'],
+    // EJDER-ADLARI (2026-12-27): görünen evre adları (kimlik aynı): Yavru -dust, Genç -shard, Yetişkin -lith, Kadim -tain. Eski adlar: src/app/ejderAdlari.ts.
+    adlar: ['Deltadust', 'Deltashard', 'Deltalith', 'Deltatain'],
     hiz: { yurume: [30, 30, 30], ucus: [60, 80, 100] }, kanatsiz: true, suzulme: true,
     evre: [{ cr: '6', ac: 17, hp: 140, dc: 15, yet: 'int', zar: '7d8' }, { cr: '18', ac: 20, hp: 285, dc: 20, yet: 'int', zar: '11d8' }, { cr: '27', ac: 23, hp: 545, dc: 24, yet: 'int', zar: '18d10' }],
     ek: [{ tr: ' ve sonraki zarlarından 1d4 düşer', en: 'subtracts 1d4 from its next rolls' },
@@ -104,8 +104,8 @@ const HATLAR = {
     tip: { tr: 'couatl: tüy kanatlı, bacaksız yılan ejder', en: 'couatl: a feather-winged, legless serpent dragon' },
     hizalanma: 'Chaotic Neutral', eksen: { tr: 'Kaotik Tarafsız', en: 'Chaotic Neutral' }, baskin: ['cha', 'dex'],
     kimlik: ['sigmlet', 'sigmyr', 'sigmadrake', 'sigmawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
-    adlar: ['Sigmatiny', 'Sigmanair', 'Sigmanite', 'Sigmazar'],
+    // EJDER-ADLARI (2026-12-27): görünen evre adları (kimlik aynı): Yavru -dust, Genç -shard, Yetişkin -lith, Kadim -tain. Eski adlar: src/app/ejderAdlari.ts.
+    adlar: ['Sigmadust', 'Sigmashard', 'Sigmalith', 'Sigmatain'],
     hiz: { yurume: [30, 40, 40], ucus: [60, 80, 80] }, bacaksiz: true,
     evre: [{ cr: '5', ac: 16, hp: 120, dc: 15, yet: 'con', zar: '6d8' }, { cr: '16', ac: 19, hp: 240, dc: 19, yet: 'con', zar: '10d8' }, { cr: '25', ac: 22, hp: 480, dc: 23, yet: 'con', zar: '16d10' }],
     ek: [{ tr: ' ve 1 tur Blinded olur', en: 'has the Blinded condition for 1 round' },
@@ -123,11 +123,11 @@ const HATLAR = {
     tip: { tr: 'basilisk: kanatsız, bacaksız dev yılan ejder', en: 'basilisk: a wingless, legless giant serpent dragon' },
     hizalanma: 'True Neutral', eksen: { tr: 'Gerçek Tarafsız', en: 'True Neutral' }, baskin: ['wis', 'int'],
     kimlik: ['gamlet', 'gammyr', 'gammadrake', 'gammawyrm'],
-    // EJDERHA-AD-YENILE (2026-12-05): görünen evre adları (kimlik aynı): Yavru -tiny, Genç -nair, Yetişkin -nite, Kadim -zar (EJDERHA-AD-DUZELT).
-    adlar: ['Gammatiny', 'Gammanair', 'Gammanite', 'Gammazar'],
+    // EJDER-ADLARI (2026-12-27): görünen evre adları (kimlik aynı): Yavru -dust, Genç -shard, Yetişkin -lith, Kadim -tain. Eski adlar: src/app/ejderAdlari.ts.
+    adlar: ['Gammadust', 'Gammashard', 'Gammalith', 'Gammatain'],
     // MONSTER-BOSS-DENGE: Gamma bütün evrelerde uçmaz (uçuş hızı kalktı; Sigma uçar).
     hiz: { yurume: [30, 40, 40] }, kanatsiz: true, bacaksiz: true,
-    // DENGE-DUZELT 3: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (`oncePerTurn`; Gammanite/Gammazar (eski Gammadrake/Gammawyrm) turda 3 Tail ile
+    // DENGE-DUZELT 3: Yetişkin ve Kadim efsanevi Tail turda en çok bir kez (`oncePerTurn`; Gammalith/Gammatain (eski Gammadrake/Gammawyrm) turda 3 Tail ile
     // savaşı tek başına bitiriyordu). Yavru ve Genç'te efsanevi eylem yok.
     kuyrukTurdaBir: true,
     evre: [{ cr: '8', ac: 18, hp: 175, dc: 16, yet: 'str', zar: '8d8' }, { cr: '20', ac: 21, hp: 340, dc: 22, yet: 'str', zar: '12d8' }, { cr: '30', ac: 25, hp: 650, dc: 26, yet: 'str', zar: '20d10' }],
@@ -577,8 +577,8 @@ const STAGES = [
 // Genç: hepsi eğriden (efsanevi yok). Yetişkin ve Kadim: hepsi eğriden, tur hasarı × 1,15 (boss); Legendary Resistance 3 ve 4,
 // efsanevi eylem hakkı 3. HATLAR `evre` CR/AC/DC/zar değerleri 119 ve altındaki hâl (eski kayıt data/boss-denge-eski.json).
 const DENGE_CR = { sigma: ['5', '11', '18', '25'], omega: ['6', '12', '19', '26'], delta: ['6', '13', '20', '27'], alpha: ['7', '14', '21', '28'], gamma: ['8', '15', '22', '29'] };
-// GEM-TAM Faz 1 (kural sürümü 132; kullanıcı kararı 2026-12-10): Kadim CR'leri sabit 26–30 (Sigmazar 26, Omegazar 27, Deltazar 28,
-// Alphazar 29, Gammazar 30); CR kaydırması (data/boss-cr-ayar.json) Kadim'e uygulanmaz. Değerler eğriden; LR 4, efsanevi hak 3 aynı.
+// GEM-TAM Faz 1 (kural sürümü 132; kullanıcı kararı 2026-12-10): Kadim CR'leri sabit 26–30 (Sigmatain 26, Omegatain 27, Deltatain 28,
+// Alphatain 29, Gammatain 30); CR kaydırması (data/boss-cr-ayar.json) Kadim'e uygulanmaz. Değerler eğriden; LR 4, efsanevi hak 3 aynı.
 // Yavru/Genç/Yetişkin CR'leri değişmedi. 131 ve altı eski kayıt data/gem-tam-eski.json'dan.
 const KADIM_CR = { sigma: '26', omega: '27', delta: '28', alpha: '29', gamma: '30' };
 /** Evrenin ayarlı CR'si (dize). */

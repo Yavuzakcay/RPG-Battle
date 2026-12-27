@@ -41,7 +41,7 @@ Savaş sırası: Ork Kampı → Oduncu Kampı → Patika → Mielikki Gölü →
 | 17–20 | Kolay | **Kadim Yeşil** / Ancient Green | Ejderha ve soyu | 1. *Ork Kampı*: 2 Wyvern, Young Gold Dragon<br>2. *Oduncu Kampı*: 3 Wyvern, Young Gold Dragon<br>3. *Patika*: 4 Wyvern, Young Gold Dragon<br>4. *Mielikki Gölü*: 2 Wyvern, 2 Young Gold Dragon<br>5. *Kemik Açıklığı*: Adult Green Dragon, Young Gold Dragon<br>6. *Kadim Açıklık*: Ancient Green Dragon | Ancient Green Dragon | 5. savaş: Ölüler kalkarken dayan |
 | 17–20 | Normal | **Akarsu Meleği** / Angel of Stream | Melekler | 1. *Ork Kampı*: 3 Couatl, 2 Guardian Naga<br>2. *Oduncu Kampı*: 3 Guardian Naga, 2 Pegasus<br>3. *Patika*: 2 Couatl, 3 Pegasus, Sphinx of Valor<br>4. *Mielikki Gölü*: Couatl, 4 Guardian Naga<br>5. *Kemik Açıklığı*: 2 Guardian Naga, Planetar, 3 Pegasus<br>6. *Kadim Açıklık*: Armağan, Unicorn, Deva, Sphinx of Lore | Armağan (öneri) | 4. savaş: Mielikki’nin muskası |
 | 17–20 | Zor | **Şehvet İblisi** / Demon of Lust | İblisler | 1. *Ork Kampı*: 2 Incubus, 2 Succubus, Marilith<br>2. *Oduncu Kampı*: 2 Succubus, 2 Erinyes, Chain Devil<br>3. *Patika*: 3 Succubus, Erinyes, Marilith<br>4. *Mielikki Gölü*: Erinyes, 3 Chain Devil, Nalfeshnee<br>5. *Kemik Açıklığı*: 2 Marilith, Chain Devil<br>6. *Kadim Açıklık*: Fettan, Chain Devil, Erinyes, Balor, Harpy | Fettan (öneri) | 1. savaş: Ork kampında 6 tur dayan<br>5. savaş: Kemik yığınlarını dağıt |
-| 17–20 | Kâbus | **Delta Hattı** / Delta Line | Taş ejderhası hattı | 1. *Ork Kampı*: 2 Deltatiny, Deltanair<br>2. *Oduncu Kampı*: 3 Deltatiny, Deltanair<br>3. *Patika*: 2 Deltatiny, Deltanite<br>4. *Mielikki Gölü*: Deltanair, Deltanite<br>5. *Kemik Açıklığı*: 4 Deltatiny, Deltanite<br>6. *Kadim Açıklık*: Deltazar | Deltazar ☠ | 3. savaş: Haberciyi geçir |
+| 17–20 | Kâbus | **Delta Hattı** / Delta Line | Taş ejderhası hattı | 1. *Ork Kampı*: 2 Deltadust, Deltashard<br>2. *Oduncu Kampı*: 3 Deltadust, Deltashard<br>3. *Patika*: 2 Deltadust, Deltalith<br>4. *Mielikki Gölü*: Deltashard, Deltalith<br>5. *Kemik Açıklığı*: 4 Deltadust, Deltalith<br>6. *Kadim Açıklık*: Deltatain | Deltatain ☠ | 3. savaş: Haberciyi geçir |
 
 Görevler (Orman):
 
@@ -121,7 +121,7 @@ Savaş sırası: Uçurum Köprüsü → Yüksek Kayalıklar → Sessiz Nöbetçi
 | 17–20 | Kolay | **Kadim Bakır** / Ancient Copper | Ejderha ve soyu | 1. *Uçurum Köprüsü*: 2 Young Copper Dragon, Young Gold Dragon<br>2. *Yüksek Kayalıklar*: Young Copper Dragon, Adult Copper Dragon<br>3. *Sessiz Nöbetçi*: 2 Young Copper Dragon, Adult Copper Dragon<br>4. *Dağ Etekleri Arenası*: Young Copper Dragon, Adult Gold Dragon<br>5. *Geçit Karakolu*: Ancient Copper Dragon | Ancient Copper Dragon | 2. savaş: Kayalık geçidini aş |
 | 17–20 | Normal | **Dağezen Tarvok** / Dağezen Tarvok | Barbarlar ve devler | 1. *Uçurum Köprüsü*: 3 Fire Giant, 3 Berserker<br>2. *Yüksek Kayalıklar*: 3 Fire Giant, Frost Giant, Gladiator<br>3. *Sessiz Nöbetçi*: 3 Fire Giant, 2 Frost Giant, Mammoth<br>4. *Dağ Etekleri Arenası*: 4 Fire Giant, 2 Frost Giant<br>5. *Geçit Karakolu*: Dağezen Tarvok, Berserker | Dağezen Tarvok | 4. savaş: Arenada ayakta kal |
 | 17–20 | Zor | **Savaş Meleği** / Angel of War | Melekler | 1. *Uçurum Köprüsü*: Planetar, Guardian Naga<br>2. *Yüksek Kayalıklar*: Deva, Planetar, Guardian Naga<br>3. *Sessiz Nöbetçi*: 2 Planetar, 3 Pegasus<br>4. *Dağ Etekleri Arenası*: 3 Deva, 3 Guardian Naga<br>5. *Geçit Karakolu*: Yavuz, Couatl, Sphinx of Lore, Sphinx of Valor | Yavuz (öneri) ☠ | 1. savaş: Köprübaşını 6 tur tut |
-| 17–20 | Kâbus | **Gamma Hattı** / Gamma Line | Taş ejderhası hattı | 1. *Uçurum Köprüsü*: Gammatiny, Gammanite<br>2. *Yüksek Kayalıklar*: 2 Gammatiny, Gammanair<br>3. *Sessiz Nöbetçi*: 3 Gammatiny, Gammanair<br>4. *Dağ Etekleri Arenası*: Gammatiny, 2 Gammanair<br>5. *Geçit Karakolu*: Gammazar | Gammazar (öneri) ☠ | 3. savaş: Heykelin dibinde 6 tur dayan |
+| 17–20 | Kâbus | **Gamma Hattı** / Gamma Line | Taş ejderhası hattı | 1. *Uçurum Köprüsü*: Gammadust, Gammalith<br>2. *Yüksek Kayalıklar*: 2 Gammadust, Gammashard<br>3. *Sessiz Nöbetçi*: 3 Gammadust, Gammashard<br>4. *Dağ Etekleri Arenası*: Gammadust, 2 Gammashard<br>5. *Geçit Karakolu*: Gammatain | Gammatain (öneri) ☠ | 3. savaş: Heykelin dibinde 6 tur dayan |
 
 Görevler (Dağ):
 
@@ -160,7 +160,7 @@ Savaş sırası: Cadının Kampı → Kütük Adaları → Batık Çukur → Bat
 | 17–20 | Kolay | **Kadim Kara** / Ancient Black | Ejderha ve soyu | 1. *Cadının Kampı*: Hydra, 2 Young Green Dragon<br>2. *Kütük Adaları*: 2 Hydra, 2 Wyvern, Young Green Dragon<br>3. *Batık Çukur*: Adult Black Dragon, 4 Wyvern<br>4. *Batık Kale*: Ancient Black Dragon | Ancient Black Dragon | 2. savaş: Adadaki sandığı al |
 | 17–20 | Normal | **Gece Meleği** / Angel of Night | Melekler | 1. *Cadının Kampı*: 3 Unicorn, 2 Guardian Naga<br>2. *Kütük Adaları*: Guardian Naga, Sphinx of Valor<br>3. *Batık Çukur*: Sphinx of Lore, 2 Guardian Naga, 2 Deva<br>4. *Batık Kale*: Candan, Couatl, Deva, Planetar | Candan (öneri) | 3. savaş: Çukurun kıyısında 6 tur dayan |
 | 17–20 | Zor | **Oburluk İblisi** / Demon of Gluttony | İblisler | 1. *Cadının Kampı*: 2 Hezrou, Bone Devil, Erinyes<br>2. *Kütük Adaları*: Nalfeshnee, 2 Horned Devil, Bone Devil<br>3. *Batık Çukur*: 2 Nalfeshnee, Horned Devil, 2 Bone Devil<br>4. *Batık Kale*: Semiz, Hezrou, Nalfeshnee, Balor, Wereboar | Semiz (öneri) | 1. savaş: Cadının kazanını devir |
-| 17–20 | Kâbus | **Alfa Hattı** / Alpha Line | Taş ejderhası hattı | 1. *Cadının Kampı*: 3 Alphatiny, 2 Alphanair<br>2. *Kütük Adaları*: 3 Alphatiny, 3 Alphanair<br>3. *Batık Çukur*: 3 Alphatiny, Alphanair, Alphanite<br>4. *Batık Kale*: Alphazar | Alphazar (öneri) ☠ | 2. savaş: Karşı kıyıya geç |
+| 17–20 | Kâbus | **Alfa Hattı** / Alpha Line | Taş ejderhası hattı | 1. *Cadının Kampı*: 3 Alphadust, 2 Alphashard<br>2. *Kütük Adaları*: 3 Alphadust, 3 Alphashard<br>3. *Batık Çukur*: 3 Alphadust, Alphashard, Alphalith<br>4. *Batık Kale*: Alphatain | Alphatain (öneri) ☠ | 2. savaş: Karşı kıyıya geç |
 
 Görevler (Bataklık):
 
@@ -239,7 +239,7 @@ Savaş sırası: Maden Ocağı → Yeraltı Nehri → Mantar Mağarası → Heyk
 | 17–20 | Kolay | **Nekrotik Mührü** / Seal of Necrosis | Mühür ruhları | 1. *Maden Ocağı*: Cerbit, Cerbedo<br>2. *Yeraltı Nehri*: 4 Cerbit, Cerbedo<br>3. *Mantar Mağarası*: Mummy Lord, Wraith<br>4. *Heykel Mağarası*: 2 Cerbit, Cerbedo, 3 Wraith<br>5. *Lav Salonu*: 3 Cerbit, Mummy Lord, 2 Wraith<br>6. *Büyük Mağara*: Cerbones, Crematorium | Cerbones, Crematorium (öneri) | 2. savaş: Kıyıyı 6 tur tut |
 | 17–20 | Normal | **Toprak Meleği** / Angel of Earth | Melekler | 1. *Maden Ocağı*: 2 Couatl, 2 Guardian Naga, 2 Pegasus<br>2. *Yeraltı Nehri*: 3 Couatl, Planetar<br>3. *Mantar Mağarası*: Guardian Naga, Planetar, 2 Pegasus<br>4. *Heykel Mağarası*: Couatl, Guardian Naga, Sphinx of Valor<br>5. *Lav Salonu*: 4 Couatl, Guardian Naga, Sphinx of Valor<br>6. *Büyük Mağara*: Yalın, Unicorn, Deva, Sphinx of Lore | Yalın (öneri) | 4. savaş: Heykelin önünde 6 tur dayan |
 | 17–20 | Zor | **Açgözlülük İblisi** / Demon of Greed | İblisler | 1. *Maden Ocağı*: Glabrezu, 2 Horned Devil<br>2. *Yeraltı Nehri*: 4 Vrock, 2 Horned Devil<br>3. *Mantar Mağarası*: 4 Vrock, Horned Devil, Nalfeshnee<br>4. *Heykel Mağarası*: Glabrezu, Marilith, Nalfeshnee<br>5. *Lav Salonu*: 2 Vrock, 4 Horned Devil<br>6. *Büyük Mağara*: Haris, Glabrezu, Horned Devil, Balor, Griffon | Haris (öneri) | 1. savaş: Barut fıçısını patlat<br>3. savaş: Mantarların arasında 6 tur dayan |
-| 17–20 | Kâbus | **Omega Hattı** / Omega Line | Taş ejderhası hattı | 1. *Maden Ocağı*: 2 Omegatiny, Omeganair<br>2. *Yeraltı Nehri*: 3 Omegatiny, Omeganair<br>3. *Mantar Mağarası*: 4 Omegatiny, Omeganair<br>4. *Heykel Mağarası*: 2 Omegatiny, 2 Omeganair<br>5. *Lav Salonu*: Omegatiny, Omeganite<br>6. *Büyük Mağara*: Omegazar | Omegazar (öneri) ☠ | 1. savaş: Merdivene ulaş |
+| 17–20 | Kâbus | **Omega Hattı** / Omega Line | Taş ejderhası hattı | 1. *Maden Ocağı*: 2 Omegadust, Omegashard<br>2. *Yeraltı Nehri*: 3 Omegadust, Omegashard<br>3. *Mantar Mağarası*: 4 Omegadust, Omegashard<br>4. *Heykel Mağarası*: 2 Omegadust, 2 Omegashard<br>5. *Lav Salonu*: Omegadust, Omegalith<br>6. *Büyük Mağara*: Omegatain | Omegatain (öneri) ☠ | 1. savaş: Merdivene ulaş |
 
 Görevler (Yeraltı):
 
@@ -359,7 +359,7 @@ Savaş sırası: Han İçi → Kasaba Hanı → Demirci ve Tapınak → Şehir M
 | 17–20 | Kolay | **Işıltı Mührü** / Seal of Radiance | Mühür ruhları | 1. *Han İçi*: Lighty, Couatl<br>2. *Kasaba Hanı*: Lumbo, Lighty, 3 Couatl<br>3. *Demirci ve Tapınak*: Lighty, Deva, Couatl<br>4. *Şehir Meydanı*: 3 Lumbo, 3 Deva<br>5. *Saray Avlusu*: Lightaur, Celestial Bull | Lightaur, Celestial Bull (öneri) | 3. savaş: Tapınağın bağış sandığı |
 | 17–20 | Normal | **Al-İha Mora** / Al-İha Mora | Mora ve bölüğü | 1. *Han İçi*: Archmage, 2 Shield Guardian, Mora Bölüğü<br>2. *Kasaba Hanı*: Shield Guardian, Iron Golem, Mora Bölüğü<br>3. *Demirci ve Tapınak*: 2 Archmage, Shield Guardian, 2 Mora Bölüğü<br>4. *Şehir Meydanı*: Shield Guardian, Iron Golem, 4 Mora Bölüğü<br>5. *Saray Avlusu*: Al-İha Mora, 2 Mora Bölüğü | Al-İha Mora + 2 Mora Bölüğü (öneri) | 4. savaş: Meydanı aş |
 | 17–20 | Zor | **Tarrasque** / Tarrasque | Dev canavarlar | 1. *Han İçi*: Remorhaz, 2 Behir<br>2. *Kasaba Hanı*: Remorhaz, 2 Behir, Hydra<br>3. *Demirci ve Tapınak*: Behir, 2 Hydra, Purple Worm<br>4. *Şehir Meydanı*: 2 Remorhaz, 2 Behir<br>5. *Saray Avlusu*: Tarrasque | Tarrasque ☠ | 4. savaş: Pazarı kurtar |
-| 17–20 | Kâbus | **Sigma Hattı** / Sigma Line | Taş ejderhası hattı | 1. *Han İçi*: Sigmatiny, 2 Sigmanair<br>2. *Kasaba Hanı*: 2 Sigmatiny, 2 Sigmanair<br>3. *Demirci ve Tapınak*: Sigmatiny, 3 Sigmanair<br>4. *Şehir Meydanı*: 2 Sigmatiny, Sigmanite<br>5. *Saray Avlusu*: Sigmazar | Sigmazar (öneri) ☠ | 4. savaş: Meydanı aş |
+| 17–20 | Kâbus | **Sigma Hattı** / Sigma Line | Taş ejderhası hattı | 1. *Han İçi*: Sigmadust, 2 Sigmashard<br>2. *Kasaba Hanı*: 2 Sigmadust, 2 Sigmashard<br>3. *Demirci ve Tapınak*: Sigmadust, 3 Sigmashard<br>4. *Şehir Meydanı*: 2 Sigmadust, Sigmalith<br>5. *Saray Avlusu*: Sigmatain | Sigmatain (öneri) ☠ | 4. savaş: Meydanı aş |
 
 Görevler (Şehir):
 
@@ -425,7 +425,7 @@ Görevler (Deniz):
 |---|---|---|
 | SRD canavarları | 330 | 330 |
 | Cuggullar | 36 | 36 |
-| Füzyon hayvanları | 46 | 46 |
+| Füzyon hayvanları | 46 | 52 |
 | Yeni yaratıklar | 35 | 35 |
 | Mühür ruhları | 30 | 30 |
 | Kadim yaratıklar ve taş ejderhaları | 25 | 29 |
@@ -460,15 +460,15 @@ Harita gelene dek Akın'da çıkmazlar (12): Seahorse, Octopus, Piranha, Giant S
 
 | Biyom | Kullanıcının kararı | Öneri |
 |---|---|---|
-| Orman | Boynuzlu Avcı; Yürüyen Koru; Kemik Bekçisi; Yâr-ı Kadim; Deltazar | Göl Atı; Sporoth, Spore Moth; Armağan; Fettan |
+| Orman | Boynuzlu Avcı; Yürüyen Koru; Kemik Bekçisi; Yâr-ı Kadim; Deltatain | Göl Atı; Sporoth, Spore Moth; Armağan; Fettan |
 | Buzul | Efsunbağa; Buz Altı Kapanı; Yeti | Frossgarm, Blizzard Wolf; Duru; Atalet; Tutsak Ejderha |
-| Dağ | Lanetli Gladyatör; Dağezen Tarvok | Dikenli Kaplan; Voltallion, Thunder Stallion; Yavuz; Gammazar |
-| Bataklık | Sülük Anası; Batak Yayını | Yosun Devi; Hydraxe, Sulphur Hydra; Candan; Semiz; Alphazar |
+| Dağ | Lanetli Gladyatör; Dağezen Tarvok | Dikenli Kaplan; Voltallion, Thunder Stallion; Yavuz; Gammatain |
+| Bataklık | Sülük Anası; Batak Yayını | Yosun Devi; Hydraxe, Sulphur Hydra; Candan; Semiz; Alphatain |
 | Çöl | Gonca-i Bükrek; Bükrek Yavrusu; Lanetli Kral; Zincirli Heykel | Nazire; Gongar, Bell Shell Brute; Rafet; Cebin |
-| Yeraltı | Zulmet; Kemik Yılanı | Cerbones, Crematorium; Yalın; Haris; Omegazar |
+| Yeraltı | Zulmet; Kemik Yılanı | Cerbones, Crematorium; Yalın; Haris; Omegatain |
 | Volkan | Kül Sürüngeni | Galathar, Lion of Hell; Mahir; Gazab; Kozmik Anka |
 | Kale | Taht-ı Yağma; Lanetli Yemin Bozan | Korkuluk; Kongark, Tyrant of the Void; Hodbin; Hex, Princeps Tenebrarum |
-| Şehir | Koro-yı Nisyan; Lanetli Kadı; Lanetli Cellat; Lanetli Zindancı; Mora Bölüğü; Han-ı Yağma | Mirage, Life Stealer; Lightaur, Celestial Bull; Al-İha Mora; Sigmazar |
+| Şehir | Koro-yı Nisyan; Lanetli Kadı; Lanetli Cellat; Lanetli Zindancı; Mora Bölüğü; Han-ı Yağma | Mirage, Life Stealer; Lightaur, Celestial Bull; Al-İha Mora; Sigmatain |
 | Deniz | Girdap Ağzı; Gemi Kurdu; Boğulmuş Tayfa; Ocean-Nightmare; Ocean-Nightmare (Open Sea); Titan of Nightmare | Mutedil; Hasid |
 
 Bu tablodaki bosslardan bazıları başka bir akında yardımcı olarak da geçer: Lanetli Gladyatör Şehir'de, lanetliler Kale'de Hex'in maiyetinde, Kemik Yılan Çöl'de. Ork Borucu Orman'da, Korkuluk Kale'den başka Bataklık'ta, Nazire Çöl'den başka Kale ve Şehir'de yardımcıdır.

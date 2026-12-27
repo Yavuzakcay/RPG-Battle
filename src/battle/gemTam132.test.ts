@@ -39,7 +39,7 @@ const ally = (id: string, col: number) => mk(id, { side: 'enemies', hp: 100, max
 const ground = (s: BattleState, tiles?: string[]): BattleState => ({ ...s, map: { ...(s.map as NonNullable<BattleState['map']>), tiles: tiles ?? Array.from({ length: 7 }, () => '.'.repeat(15)), objects: [] } });
 
 describe('GEM-TAM Faz 1: sürüm ve veri', () => {
-  it('132 güncel; Kadim CR 26–30, Alphazar Thunder Breath', () => {
+  it('132 güncel; Kadim CR 26–30, Alphatain Thunder Breath', () => {
     expect(V).toBe(132);
     expect(CURRENT_RULES).toBeGreaterThanOrEqual(V);
     expect(['sigmawyrm', 'omegawyrm', 'deltawyrm', 'alphawyrm', 'gammawyrm'].map((id) => getMonster(id).cr)).toEqual(['26', '27', '28', '29', '30']);

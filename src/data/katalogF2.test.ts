@@ -189,7 +189,7 @@ describe('KATALOG-F2: kadim yaratık kayıtları', () => {
       expect(h.kimlikler).toHaveLength(4);
       for (const id of h.kimlikler) {
         const m = getMonster(id);
-        // GEM-TAM Faz 1 (132): Alphazar'ın buz nefesi (127–131) geri alındı; bütün evrelerde nefes hattın türünde.
+        // GEM-TAM Faz 1 (132): Alphatain'in buz nefesi (127–131) geri alındı; bütün evrelerde nefes hattın türünde.
         expect(m.attacks.find((a) => a.save)!.damageType, id).toBe(h.hasar);
         expect(m.immunities, id).toEqual([h.hasar]);
         expect(m.attacks.map((a) => a.name).slice(0, 2), id).toEqual(['Bite', ['sigma', 'gamma'].includes(hat) ? 'Tail Lash' : 'Claw']); // DENGE-DEVAM 5: bacaksız hatlar
