@@ -1,5 +1,5 @@
 {
- "_aciklama": "Görev YOLDAS-DUDUK: yoldaş düdükleri (eşya kimliği → neyi çağırır). tur: genel (hayvan ve füzyon, crEnCok yoksa sınırsız), tas (taş ejderha hattı; kimlikleri data/gem-tam2.json), ejder (SRD ejderhası, renk çağırırken seçilir; kimlikler `ejder`), tek (tek yaratık, tekSeviye). Evre sırası yavru, genç, yetişkin, kadim; ekYaratik (Görev BINEK-DENIZ-HAVA, kural sürümü 221): Beast olmadığı hâlde genel düdüklerin CR sınırıyla çağırdığı binek hayvanları; evreSeviye o evrenin açıldığı sahip seviyesi. Okuyan src/rules/duduk.ts, src/app/duduk.ts.",
+ "_aciklama": "Görev YOLDAS-DUDUK: yoldaş düdükleri (eşya kimliği → neyi çağırır). tur: genel (hayvan ve füzyon, crEnCok yoksa sınırsız), tas (taş ejderha hattı; kimlikleri data/gem-tam2.json), ejder (SRD ejderhası, renk çağırırken seçilir; kimlikler `ejder`), tek (tek yaratık, tekSeviye). Evre sırası yavru, genç, yetişkin, kadim; ekYaratik (Görev BINEK-DENIZ-HAVA, kural sürümü 222): Beast olmadığı hâlde genel düdüklerin CR sınırıyla çağırdığı binek hayvanları; evreSeviye o evrenin açıldığı sahip seviyesi. Okuyan src/rules/duduk.ts, src/app/duduk.ts.",
  "menzilFt": 60,
  "evreSeviye": [
   5,
