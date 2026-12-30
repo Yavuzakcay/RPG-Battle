@@ -25,6 +25,8 @@ import { genel96On } from './genel96Surum';
 import { rangeBonusFt } from './heights';
 import { stormRangeBonusFt } from './desert';
 import { againstStrongWind } from './forest';
+import { havaArada } from './hava';
+import { zemin225On } from './zemin225Surum';
 import { gap } from './body';
 import { reachFt } from './altitude';
 import { k9Ft } from './vertical';
@@ -36,7 +38,7 @@ import type { Cover } from '../map/terrain';
 import { fail, isIntangible, isTargetable, type Failure } from './common';
 import { zoneAttackSources } from './zones';
 import { lineOfFire, solidWallBetween } from './cover';
-import { lightLevelAt, mapAttackSources } from './maprules';
+import { lightLevelAt, mapAttackSources, siddetliRuzgar } from './maprules';
 import { zulmetGizli } from './yeniImzaCore';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import type { BattleState, Combatant } from './types';
@@ -165,7 +167,10 @@ export function checkReach(
       && !(metinDuzelt2On(state) && target.effects?.some((e) => e.k109?.starMark))) sources.push({ effect: 'disadvantage', reason: 'Uzun menzil' });
     if (enemyAdjacent(state, attacker) && !(reach.noAdjacentDis && kanca122On(state)) && !(reach.spell && spellNoAdjDis136(state, attacker))) sources.push({ effect: 'disadvantage', reason: 'Yanında düşman (menzilli saldırı)' });
     // Gece kuyruğu 2 (K28 ortak): şiddetli rüzgâra karşı menzilli saldırı (Game Master: rüzgâr şiddeti; kural sürümü 7).
-    if (againstStrongWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Şiddetli rüzgâra karşı' });
+    // Görev ZEMIN-SRD (225+; SRD "Strong Wind"): silahla menzilli saldırı her yönde dezavantajlı (iki uç da tavan altında değilse).
+    if (zemin225On(state)) {
+      if (!reach.spell && siddetliRuzgar(state) && havaArada(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Şiddetli rüzgâr' });
+    } else if (againstStrongWind(state, attacker.pos, target.pos)) sources.push({ effect: 'disadvantage', reason: 'Şiddetli rüzgâra karşı' });
   }
   const lof = lineOfFire(state, attacker, target);
   if (lof.blocked) return fail(`Hedef görülemiyor: arada ${lof.blockedBy ?? 'engel'} var.`);

@@ -24,6 +24,9 @@ export { isPlantZone, plantChar, saveDisVs, soyFallMult, soyPlantWalker, soyTele
 import { ucusBody } from './flightPrim';
 import { hasDarkness, lightLevelAt } from './maprules';
 import { terrainTags } from './terrainSpell';
+import { yurtOf, zemineAlisik } from './biyom';
+import { objectAt } from './objectData';
+import { zemin225On } from './zemin225Surum';
 import { terrainAt } from './movement';
 import { zoneMoveCost } from './zones';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant, UsableFeature } from './types';
@@ -162,7 +165,10 @@ export function soyTurnStartEvents(state: BattleState, id: string): BattleEvent[
   const n = (c.effects ?? []).reduce((sum, e) => sum + (e.zorluArazideHiz ?? 0), 0);
   if (n >= 0) return [];
   const at = c.pos as Offset;
-  const difficult = terrainAt(state, at).movement === 'difficult' || (zoneMoveCost(state, c)(at) ?? 0) > 1;
+  // Görev ZEMIN-SRD (225+): alışık ya da muaf olduğu zeminde (yurt, Ice Walk) ceza yok.
+  const ch = terrainAt(state, at).char;
+  const muaf = zemin225On(state) && (zemineAlisik(c, ch) || !!yurtOf(c)?.nesneler?.includes(objectAt(state, at)?.kind ?? ''));
+  const difficult = (!muaf && terrainAt(state, at).movement === 'difficult') || (zoneMoveCost(state, c)(at) ?? 0) > 1;
   return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(ftToHex(-n, state)) }] : [];
 }
 

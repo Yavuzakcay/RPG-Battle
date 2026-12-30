@@ -1,9 +1,29 @@
 {
- "_aciklama": "Görev BIYOM-BINEK (kural sürümü 224; src/battle/biyom.ts, src/battle/lav.ts): elle yazılır. zemin: biyom alışkanlığı (o zemin zorlu arazi sayılmaz, batırmaz); etki süren etkinin alanları (iceWalker ve normalTiles mevcut alanlar; karYurur şiddetli karda açık kar, batmaz derin batak ve batıran çamur). alisik: canavar kimliği → zemin alışkanlıkları. lav: lav canlıları: yuzer (lava girer, içinde durur; yalniz: lavdan çıkamaz), yurur (lav üstünde yürür ve durur), dayanir (giremez; lava gelirse ateşe bağışık herkes gibi); hizFt lavdaki hız. lavdanCikis: kıyılı lava gelenin hasarı (5 ft içinde kara; kıyısızda ölür). lavSaplanma: kıyısız lava gelen ateşe bağışığın batma sayacı, çıkma ve çekme DC’si (derin bataktakiyle aynı). metin: Dungeondex kartı (üreticiler okur).",
+ "_aciklama": "Görev BIYOM-BINEK (kural sürümü 224; src/battle/biyom.ts, src/battle/lav.ts): elle yazılır. zemin: biyom alışkanlığı (o zemin zorlu arazi sayılmaz, batırmaz); etki süren etkinin alanları (iceWalker ve normalTiles mevcut alanlar; karYurur şiddetli karda açık kar, batmaz derin batak ve batıran çamur). alisik: canavar kimliği → zemin alışkanlıkları. lav: lav canlıları: yuzer (lava girer, içinde durur; yalniz: lavdan çıkamaz), yurur (lav üstünde yürür ve durur), dayanir (giremez; lava gelirse ateşe bağışık herkes gibi); hizFt lavdaki hız. lavdanCikis: kıyılı lava gelenin hasarı (5 ft içinde kara; kıyısızda ölür). lavSaplanma: kıyısız lava gelen ateşe bağışığın batma sayacı, çıkma ve çekme DC’si (derin bataktakiyle aynı). metin: Dungeondex kartı (üreticiler okur). yurt (Görev ZEMIN-SRD, 225+): ırkın yurdu: zemin alışkanlıkları + ek (soguk, sicak: o zarı otomatik başarır; lavIsi: lav kenarı ısısı yakmaz; ruzgar: uçarken rüzgâr yavaşlatmaz, indirmez); yalnizMetin: kuralı başka yerde (Wildwood plantWalker, data/races.json). turYurdu: tür ya da tür/soy → yurt (soyun kaydı önce).",
  "zemin": {
   "buz": { "ad": { "tr": "Buz ve kar", "en": "Ice and snow" }, "etki": { "iceWalker": true, "normalTiles": ["i", "q"], "karYurur": true } },
-  "kum": { "ad": { "tr": "Kum", "en": "Sand" }, "etki": { "normalTiles": ["d"] } },
-  "camur": { "ad": { "tr": "Çamur ve batak", "en": "Mud and bog" }, "etki": { "normalTiles": ["n", "b"], "batmaz": true } }
+  "kum": { "ad": { "tr": "Kum", "en": "Sand" }, "etki": { "normalTiles": ["d", "D"] } },
+  "camur": { "ad": { "tr": "Çamur ve batak", "en": "Mud and bog" }, "etki": { "normalTiles": ["n", "b"], "batmaz": true } },
+  "kaya": { "ad": { "tr": "Taşlık ve kaya kümesi", "en": "Rubble and rocks" }, "etki": { "normalTiles": ["t", "r"] } },
+  "taslik": { "ad": { "tr": "Taşlık", "en": "Rubble" }, "etki": { "normalTiles": ["t"] } },
+  "calilik": { "ad": { "tr": "Çalılık ve sazlık", "en": "Brush and reeds" }, "etki": { "normalTiles": ["g"] } },
+  "esya": { "ad": { "tr": "Varil, sandık, masa", "en": "Barrels, crates, tables" }, "etki": { "normalTiles": ["x"], "nesneler": ["oilBarrel", "powderKeg", "chest", "table"] } }
+ },
+ "yurt": {
+  "buzul": { "ad": { "tr": "buz ve kar (yavaşlatmaz, kaydırmaz; dondurucu soğuğa dayanır)", "en": "ice and snow (no slowdown, no slipping; withstands extreme cold)" }, "zemin": ["buz"], "ek": { "soguk": true } },
+  "col": { "ad": { "tr": "çöl kumu (yavaşlatmaz; kavurucu sıcağa dayanır)", "en": "desert sand (no slowdown; withstands extreme heat)" }, "zemin": ["kum"], "ek": { "sicak": true } },
+  "magara": { "ad": { "tr": "taşlık ve kaya kümeleri (yavaşlatmaz)", "en": "rubble and rocks (no slowdown)" }, "zemin": ["kaya"] },
+  "orman": { "ad": { "tr": "çalılık ve sazlık (yavaşlatmaz)", "en": "brush and reeds (no slowdown)" }, "zemin": ["calilik"] },
+  "yabanOrman": { "ad": { "tr": "çalılık, sazlık ve bitkisel zorlu arazi (yavaşlatmaz)", "en": "brush, reeds and other plant-based Difficult Terrain (no slowdown)" }, "zemin": [], "yalnizMetin": true },
+  "bataklik": { "ad": { "tr": "sığ su, çamur ve derin batak (yavaşlatmaz, batırmaz)", "en": "shallow water, mud and deep bog (no slowdown, no sinking)" }, "zemin": ["camur"] },
+  "volkan": { "ad": { "tr": "volkanik toprak (taşlık yavaşlatmaz, lav kenarının ısısı yakmaz)", "en": "volcanic land (no slowdown on rubble, no harm from the heat at a lava’s edge)" }, "zemin": ["taslik"], "ek": { "lavIsi": true } },
+  "kent": { "ad": { "tr": "kent (varil, sandık ve masa yavaşlatmaz)", "en": "the city (no slowdown from barrels, crates and tables)" }, "zemin": ["esya"] },
+  "gok": { "ad": { "tr": "gökyüzü (uçarken şiddetli rüzgâr ve fırtına yavaşlatmaz, indirmez)", "en": "the sky (while flying, not slowed or forced down by strong wind and storms)" }, "zemin": [], "ek": { "ruzgar": true } }
+ },
+ "turYurdu": {
+  "goliath": "buzul", "tiefling": "col", "dwarf": "magara", "elf": "orman", "elf/drow": "magara", "halfling": "orman",
+  "gnome": "bataklik", "gnome/subterranean": "magara", "orc/glacier": "buzul", "orc/wildwood": "yabanOrman", "orc/fen": "bataklik",
+  "dragonborn": "volkan", "human": "kent", "celestial": "gok"
  },
  "alisik": {
   "polar-kangal": ["buz"],

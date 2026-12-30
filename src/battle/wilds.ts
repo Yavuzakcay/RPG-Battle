@@ -24,7 +24,8 @@ import { AXIAL_DIRECTIONS, addAxial, axialToOffset, directionTo, neighbors, offs
 import type { Rng } from '../rules/dice';
 import { getMonster } from '../data';
 import { combatantFromMonster } from './create';
-import { checkEffect, ruleHex, ruleOf, saveEffect } from './maprules';
+import { checkEffect, ruleHex, ruleOf, saveEffect, siddetliRuzgar } from './maprules';
+import { zemin225On } from './zemin225Surum';
 import { fail, finish, type CommandResult } from './common';
 import { applyEvents } from './reduce';
 import { isAirborne } from './flight';
@@ -44,6 +45,7 @@ import { batmaz } from './biyom';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
+const BUYUK = new Set(['L', 'H', 'G']);
 const OFF = 'Bu harita mekaniği kapalı (Game Master) ya da bu savaşta yok.';
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const tileCh = (s: BattleState, h: Offset) => s.map?.tiles[h.row]?.[h.col] ?? '#';
@@ -61,7 +63,8 @@ const FOG = [null, { sight: 30, dis: 15 }, { sight: 20, dis: 10 }, { sight: 10, 
 /** Bu savaştaki kar/sis görüş sınırları (ikisi de varsa sıkı olanı); yoksa null. */
 export function weatherOf(state: BattleState, noFog = false): Weather | null {
   const snow = ruleOf(state, 'snowfall');
-  const fog = noFog ? undefined : ruleOf(state, 'fog');
+  // Görev ZEMIN-SRD (225+; SRD "Strong Wind" sisi dağıtır): şiddetli rüzgârda haritanın sisi yok.
+  const fog = noFog || siddetliRuzgar(state) ? undefined : ruleOf(state, 'fog');
   const s = snow ? SNOW[Math.max(0, Math.min(3, num(snow.severity, 1)))] : null;
   const f = fog ? FOG[Math.max(1, Math.min(3, num(fog.severity, 1)))] : null;
   if (!s && !f) return null;
@@ -110,7 +113,8 @@ export function wildsEnterEvents(state: BattleState, c: Combatant, at: Offset, r
   const events: BattleEvent[] = [];
   const mover = { ...c, pos: at };
   const thin = ruleOf(state, 'thinIce');
-  if (thin && c.heavyArmor && tileCh(state, at) !== 'u' && neighbors(at, sizeOf(state)).some((n) => tileCh(state, n) === 'u')) {
+  // Görev ZEMIN-SRD (225+; SRD "Thin Ice" ağırlık sınırı): Large ve daha büyük yaratık da buzu kırar.
+  if (thin && (c.heavyArmor || (zemin225On(state) && BUYUK.has(c.size))) && tileCh(state, at) !== 'u' && neighbors(at, sizeOf(state)).some((n) => tileCh(state, n) === 'u')) {
     // Görev K26 (sürüm 12): ilk giriş yalnızca uyarı (buz çatırdar); çatırdamış buz kırılır: DEX save, başarısızsa
     // buzlu suya düşer: soğuk hasar + Prone + bir tur Restrained, yürüyüş biter.
     const v12 = k26On(state);

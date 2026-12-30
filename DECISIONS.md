@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZEMIN-SRD: zemin ve hava kurallarının SRD 5.2.1 uyumu, ırk yurdu (2026-12-31; kural sürümü 225, kayıt sürümü aynı)
+
+- Karşılaştırma ve düzeltilmeden listelenen farklar (F1–F10): `harita/belgeler/ZEMIN-SRD.md`.
+- **Buz:** zorlu arazi; DC 10 DEX save turda ilk girişte ve turuna buzda başlayınca. Başarısızlık yalnız Prone: kalan hareket yanmaz. Yerde olan ve kaymayan (Ice Walk, buz yurdu) atmaz. Buz yüzeyi aynı.
+- **Kum ve kar:** kum tepesi `d` ve yeni `D` "Derin kum" (siper yok) zorlu; düz kum normal. Derin kar `q` zaten zorluydu. 224 ve altında `d` ve `i` normal (`ESKI_ZEMIN_224`).
+- **Şiddetli rüzgâr** (şiddet 2, Fırtına): silahla menzilli saldırı her yönde dezavantajlı (büyü saldırısı değil), alev yüzeyi ve mangal/kazan söner, sis ve bulut alanları dağılır, turunu havada bitiren uçan düşer. Yapay zekâ önce iner, bu havada yükselmez.
+- **Yoğun yağış:** Algı zarı dezavantajlı, pasif −5; birikmez. Eskiden zardan da −5 düşülüyordu.
+- **İnce buz:** ağır zırhlının yanı sıra Large ve daha büyük. **Sıcak:** orta ve ağır zırhta zar dezavantajlı; ateşe dirençli ya da bağışık geçer; hasar ve ölçek aynı.
+- **Irk yurdu** (`data/biyom.json` `yurt`, `turYurdu`): yalnız zemin ve hava cezasını kaldırır; siper, görüş ve büyüyle açılan zorlu alan herkes gibi. Biçim değiştirmişken işlemez, binekte bineğinki geçer. Wildwood Orc'un `plantWalker`'ı aynen, yurt kaydı yalnız metin. Khadyrga cezası muaf zeminde yok.
+- **Yorumlar (⚠):** (1) yoğun yağış = Yağmur, Fırtına ve orta/şiddetli kar (Kar, Tipi); hafif kar değil; (2) Levitate altındaki, tırmanan ve tavan altındaki rüzgârdan düşmez; (3) rüzgârın alev ve sis etkisi yeni tur başında işler; duvardaki meşale ve alev zemini `f` sönmez; (4) sıcakta hafif zırhlı ve zırhsız eskisi gibi zar atmaz; (5) buz yurdu buz yüzeyinde de kaydırmaz.
+- Testler: `src/battle/zemin225.test.ts` (ırk başına bir satır). Denge ölçülmedi (kullanıcı kararı).
+
 ## BIYOM-BINEK: biyom binekleri, eyerli/eyersiz görsel ve lav canlıları (2026-12-27; kural sürümü 224, kayıt sürümü aynı)
 
 - **On üç yeni kayıt.** Füzyon (beş; 62 kayıt, 60 hayvan): Kutup Kangalı (L, CR 2), Sarp Keçi (L, CR 1), Pullu Öküz (L, CR 3), Bazalt Gergedan (H, CR 5), Kor Oriks (L, CR 2). SRD'de olmayan ebeveynin yerinde vekil kaydı; kartta gerçek hayvanın adı yazar. Füzyon olmayan (`data/canavarlar-yeni.json`): Kutup Atı (L, CR 1), Kutup Devesi (L, CR 2), Çöl Ayısı (L, CR 3, vahşi), Kor Aksolotl (L, CR 3), Lav Ejderi'nin üç evresi (CR 2 / 6 / 12, tek çizim), Köz Pirana Sürüsü (M, CR 2). CR tahmini hepsinde etiketle aynı. Kutup Devesi ve Çöl Ayısı'nın füzyon olmaması kullanıcı kararı.

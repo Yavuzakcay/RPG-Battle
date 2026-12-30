@@ -41,9 +41,11 @@ describe('eğitimsiz zırh', () => {
   });
   it('eğitimli zırhta (Wizard zırhsız, Fighter Chain Mail) ceza yok; büyü yapılır', () => {
     const a = combatantFromSheet(wizard('Zırhsız'), { id: 'A', ownerId: 'p1' });
-    expect(a.effects ?? []).toEqual([]);
+    // ZEMIN-SRD: ırkının yurdu ceza değil.
+    const cezalar = (c: { effects?: Array<{ yurt?: unknown }> }) => (c.effects ?? []).filter((e) => !e.yurt);
+    expect(cezalar(a)).toEqual([]);
     expect(execute(arena(a), { type: 'cast_spell', actorId: 'A', spellName: 'Fire Bolt', targetId: 'B' }, P1, () => 0.5).ok).toBe(true);
-    expect(combatantFromSheet(sheet({ armorName: 'Chain Mail' }), { id: 'A', ownerId: 'p1' }).effects ?? []).toEqual([]);
+    expect(cezalar(combatantFromSheet(sheet({ armorName: 'Chain Mail' }), { id: 'A', ownerId: 'p1' }))).toEqual([]);
   });
   it('kalkan: eğitimsiz Wizard\'a AC vermez, eğitimli Fighter\'a +2', () => {
     expect(deriveStats(wizard('Zırhsız', true)).ac).toBe(deriveStats(wizard('Zırhsız')).ac);

@@ -92,6 +92,7 @@ import { tarafKilidiEvents } from './tarafKilidi';
 import { soyTurnStartEvents } from './soyEtki';
 import { celestialTurnEndEvents, celestialTurnStartEvents } from './celestial';
 import { glideTurnEndEvents, glideTurnStartEvents } from './flightPrim';
+import { ruzgarRoundEvents, ruzgarTurSonu } from './ruzgar225';
 import { stormStageEvents } from './stormStage';
 import { detachSelfEvents } from './attach';
 import { casterEndZoneEvents, casterTurnZoneEvents, movableZoneOf, repelPushEvents, zoneDriftEnterEvents, zoneDriftEvents, zoneTurnEvents } from './zones';
@@ -885,6 +886,10 @@ function executeCommand(state: BattleState, cmd: Command, ctx: CommandContext, r
         const woods = forestRoundEvents(current, rng);
         events.push(...woods);
         current = applyEvents(current, woods);
+        // Görev ZEMIN-SRD (225+): şiddetli rüzgâr alevi söndürür, sisi dağıtır.
+        const ruzgar = ruzgarRoundEvents(current);
+        events.push(...ruzgar);
+        current = applyEvents(current, ruzgar);
         // Kuyruk 18b: rüzgâr bulutları sürükler.
         const drift = windDriftEvents(current);
         events.push(...drift);
@@ -1323,6 +1328,8 @@ function turnEndChain(state: BattleState, id: string, rng: Rng, global: boolean)
   const glideEnd = glideTurnEndEvents(cur, id);
   push(glideEnd);
   // Kuyruk 19: Telekinesis: önceki turun hedefi bırakılır (havadaysa düşer).
+  // Görev ZEMIN-SRD (225+): şiddetli rüzgârda havada kalan uçan düşer.
+  push(ruzgarTurSonu(cur, id, rng));
   const tkEnd = telekinesisTurnEndEvents(cur, id, rng);
   push(tkEnd);
   // K17 G2 (kural sürümü 13): Monk Self-Restoration: tur sonunda Charmed, Frightened ve Poisoned biter.

@@ -43,6 +43,8 @@ import { savasciSahibi, savasSilahAdi, silahKimlikIkonu } from './esyaGorunumu';
 import { SURFACES, surfacesAt } from '../battle/surfaces';
 import { CONVEYOR_CHAR, conveyorFlow, flowAngle } from '../battle/conveyor';
 import { uzak166 } from '../battle/mesafe166';
+import { buzdaYurur, zemineAlisik } from '../battle/biyom';
+import { zemin225On } from '../battle/zemin225Surum';
 
 /** Standart (15×7) harita görselinin piksel boyutu; ızgara bu koordinatlarda çizilir. */
 export const VIEW = { w: 1280, h: 715 };
@@ -270,13 +272,15 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   const tags = terrainSpellOn(state) ? terrainTags(state, o).map((x) => V.terrainTags[x] ?? x) : [];
   const parts = [`${raw ? `${hexText(o)} · "${tt.char}" ` : ''}${tt.name}${tags.length ? ` (${tags.join(', ')})` : ''}`];
   // Geçiş: maliyet, rampa, tırmanma, saplanma, batma, kayma, basamak.
-  parts.push(V.move[tt.movement] ?? tt.movement);
+  // Görev ZEMIN-SRD (225+): sırası gelenin yurdu ya da alıştığı zemin.
+  const alisik = !!actor && zemin225On(state) && tt.movement === 'difficult' && zemineAlisik(actor, tt.char);
+  parts.push(alisik ? V.moveHome(actor.name) : V.move[tt.movement] ?? tt.movement);
   if (state.map?.heights && isRamp(state, o)) parts.push(V.ramp);
   // Kuyruk K71b (sürüm 57+): geçilmez engelde tırmanma bilgisi (yüzey DC'si ve çarpanı ya da tırmanılmaz).
   if (climbOn(state) && tt.movement === 'blocked' && !tt.outOfBounds && !tt.flyersPass) parts.push(((s) => (s ? V.climbable(s.topFt, s.dc, s.carpan) : V.unclimbable))(surfaceAt(state, o)));
   if (isBog(state, o)) parts.push(V.bog);
   else if (tt.rule === 'deepWater' || (ruleOf(state, 'moat')?.terrain === tt.char)) parts.push(V.deepWater);
-  if (tt.rule === 'ice' && ruleOf(state, 'ice')) parts.push(V.ice);
+  if (tt.rule === 'ice' && ruleOf(state, 'ice')) parts.push(zemin225On(state) ? (actor && buzdaYurur(actor) ? V.iceHome : V.iceSrd) : V.ice);
   if (tt.char === CONVEYOR_CHAR && ruleOf(state, 'conveyor')) parts.push(V.conveyor(conveyorFlow(state) !== null));
   else if (tt.stairs) parts.push(V.stairs);
   // Siper: zeminin verdiği, görüşü kesmesi, hangi düşmana karşı (Görev SIPER-GIZLEN).

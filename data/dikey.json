@@ -99,7 +99,7 @@
   },
   "kazma": {
     "not": "Kuyruk K73c (kural sürümü 64+; SRD 5.2.1 Burrow Speed: kum, toprak, çamur, buz; katı kaya yalnız özel özellikle): kazma hızı olan yaratık `harfler` zeminlerinde kazarak yer altına iner (`derinlikFt`) ve kazma hızıyla ilerler. `kayaOrtam` ortamlarında (mağara/zindan, kasaba) `kayaHarfler` taş döşeme sayılır (kazılmaz). Duvar, sütun, kaya, taşlık, bazalt, tahta/kaldırım, su, lav, uçurum kazılmaz; kat döşemesi ve sur içinden geçilmez.",
-    "harfler": [".", "d", "g", "n", "q", "i"],
+    "harfler": [".", "d", "D", "g", "n", "q", "i"],
     "kayaOrtam": ["yeralt-ma-ara", "kasaba"],
     "kayaHarfler": [".", "g"],
     "derinlikFt": 5

@@ -15,7 +15,7 @@
       "zone": { "ground": true, "color": "#3a7bd5", "icon": "💧" }
     },
     "ice": {
-      "tr": "Buz", "en": "Ice", "rounds": 10, "dc": 10, "srd": "ev kuralı (kaygan buz: zorlu zemin, girişte DEX DC 10 ya da Prone)", "aiRisk": 6,
+      "tr": "Buz", "en": "Ice", "rounds": 10, "dc": 10, "srd": "ev kuralı (kaygan buz: zorlu zemin, turda ilk girişte ve tur başında DEX DC 10 ya da Prone)", "aiRisk": 6,
       "zone": { "ground": true, "difficult": 2, "on": ["enter"], "once": true, "save": "dex", "conditions": ["Prone"], "color": "#bfe8ff", "icon": "❄" }
     },
     "fire": {

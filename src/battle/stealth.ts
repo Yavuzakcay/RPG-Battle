@@ -35,10 +35,11 @@ import { araziSiperi, lineOfFire, type LineOfFire } from './cover';
 import { near5v64 } from './adjacency';
 import { siperGizlenOn } from './siperGizlenSurum';
 import { globalRule } from './ruleControl';
-import { havaArada, havaYagmur } from './hava';
+import { havaArada } from './hava';
+import { zemin225On } from './zemin225Surum';
 import { canSeeTarget, knowsWhere, sightSenseFt } from './sight';
 import { beceriToplami, tuzakBul } from './ornekTuzak';
-import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapAttackSources, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes } from './maprules';
+import { canSee, darkvisionOf, dimLightOn, isUnlit, litHexes, mapAttackSources, mapHideSources, nightStealth, perceivedLevel, ruleNumber, ruleOf, trapHexes, yogunYagis } from './maprules';
 import { line, neighbors, sameHex, type Offset } from '../rules/hex';
 import { hexGap165 } from './mesafe165';
 import { combineModes } from '../rules/modes';
@@ -48,7 +49,7 @@ import type { BattleEvent, BattleState, Combatant, Command } from './types';
 import { te99On } from './te99Surum';
 import { karar104On } from './karar104Surum';
 import { yakindaOn } from './yakindaSurum';
-import { registerGorulenYer, registerPassivePerception } from './moduleHooks';
+import { registerGorulenYer, registerPassivePerception, registerYagis } from './moduleHooks';
 import { menzil166, uzak166 } from './mesafe166';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 
@@ -99,7 +100,7 @@ const watching = (w: Combatant, of: Combatant): boolean =>
  * menzilindeyse 0.
  */
 export function rainPenalty(state: BattleState, watcher: Combatant, at: Offset): number {
-  if (!havaYagmur(state) || !havaArada(state, watcher.pos, at)) return 0;
+  if (!yogunYagis(state) || !havaArada(state, watcher.pos, at)) return 0;
   const ft = watcher.pos ? sightSenseFt(state, watcher) : 0;
   return ft > 0 && watcher.pos && hexToFt(hexGap165(state, watcher, watcher.pos, at), state) <= ft ? 0 : s2rules.hafifOrtu.passivePenalty;
 }
@@ -132,6 +133,8 @@ export function passivePerception(state: BattleState, watcher: Combatant, at: Of
 }
 
 // Görev BECERI-SRD (144+, D6): tuzak ve gizli nesne pasif Algısı aynı hesaptan (`moduleHooks.ts`; döngüsüz).
+// Görev ZEMIN-SRD (225+; SRD 5.2.1 "Heavy Precipitation"): yağışın altındakinin Algı zarı dezavantajlı (pasif −5 yukarıda; birikmez).
+registerYagis((state, c) => zemin225On(state) && !!c.pos && rainPenalty(state, c, c.pos) > 0);
 registerPassivePerception((state, watcher, at) => passivePerception(state, watcher, at));
 
 export interface HideSpot {
@@ -310,29 +313,35 @@ export function executeSearch(state: BattleState, actor: Combatant, rng: Rng): C
   const { total, extra } = finishCheck(actor, 'perception', roll.kept, skillBonus(actor, 'perception'), null, pmode, rng);
   // Görev HAVA-H3-EK (125+, kullanıcı kararı 2026-12-05): yağmur havasında görmeye dayalı aktif Algı −5 (aranan yere göre:
   // tavan altı ve Blindsight/Truesight menzili muaf). Olaydaki toplam zarın toplamı; ceza karşılaştırmada.
-  const rainAt = (at: Offset | null | undefined) => (at ? rainPenalty(state, actor, at) : 0);
+  // Görev ZEMIN-SRD (225+): −5 yerine gerçek dezavantaj: yağışın altındaki arayan zarı baştan dezavantajlı atar (`checkBase`);
+  // tavan altındaki ya da kör görüşlü arayan için yalnız yağıştaki yerler ikinci zarın düşüğüyle.
+  const v225 = zemin225On(state);
+  const islak = v225 && rainPenalty(state, actor, actor.pos) > 0;
+  const yagisli = (at: Offset | null | undefined) => v225 && !islak && !!at && rainPenalty(state, actor, at) > 0;
+  const rainAt = (at: Offset | null | undefined) => (at && !v225 ? rainPenalty(state, actor, at) : 0);
   // Kuyruk S2 (sürüm 41, Web): hafif örtülü alandaki gizlenen için Arama dezavantajlı (ikinci zarın düşüğü).
   // Kuyruk K67a (sürüm 51): gözcünün gördüğü loş ışıktaki gizlenen de (birikmez: tek ikinci zar).
-  const obscured = (at: Offset) => lightlyObscured(state, at) || (dimLightOn(state) && perceivedLevel(state, actor, at) === 'dim');
-  const lowTotal = ruleVersion(state) >= 41 && Object.values(state.combatants).some((c) => c.hidden && c.pos && obscured(c.pos))
+  const obscured = (at: Offset) => !islak && (yagisli(at) || lightlyObscured(state, at) || (dimLightOn(state) && perceivedLevel(state, actor, at) === 'dim'));
+  const lowTotal = ruleVersion(state) >= 41 && !islak && ((v225 && yogunYagis(state)) || Object.values(state.combatants).some((c) => c.hidden && c.pos && obscured(c.pos)))
     ? Math.min(total, rollD20('normal', rollTag(rng, { kind: 'check', by: actor.id })).kept + (total - roll.kept)) : total;
+  const yerde = (at: Offset | null | undefined) => (yagisli(at) ? lowTotal : total) - rainAt(at);
   const found = Object.values(state.combatants)
     .filter((c) => c.side !== actor.side && c.hidden && c.hidden.dc <= (c.pos && lowTotal !== total && obscured(c.pos) ? lowTotal : total) - rainAt(c.pos) && !lineOfFire(state, actor, c).blocked)
     .map((c) => c.id);
   const events: BattleEvent[] = [{ type: 'searched', actorId: actor.id, natural: roll.kept, total, found, ...(extra.length ? { bonusDice: extra } : {}) }];
   // Kuyruk S2 (sürüm 41): gizli alanlar (Spike Growth) da aranır.
-  if (ruleVersion(state) >= 41) events.push(...searchZoneEvents(state, actor, total - rainAt(actor.pos)));
+  if (ruleVersion(state) >= 41) events.push(...searchZoneEvents(state, actor, yerde(actor.pos)));
   // Tuzaklar (Adım 8): 6 altıgen içindeki, bulunmamış ve tetiklenmemiş tuzak Perception DC'sine karşı.
   const trap = ruleOf(state, 'trap');
   const known = new Set([...(state.map.trapsFound ?? []), ...(state.map.trapsSprung ?? [])]);
   for (const h of trapHexes(state)) {
-    if (trap && !known.has(`${h.col},${h.row}`) && withinFt(uzak166(state, actor, h), 30, state) && total - rainAt(h) >= ruleNumber(trap, 'perceptionDc')) {
+    if (trap && !known.has(`${h.col},${h.row}`) && withinFt(uzak166(state, actor, h), 30, state) && yerde(h) >= ruleNumber(trap, 'perceptionDc')) {
       events.push({ type: 'map_note', text: `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`, trapFound: h });
     }
   }
   // Görev SRD-KALAN: Game Master'ın koyduğu örnek tuzaklar.
   const cevir = beceriToplami(actor, total);
-  events.push(...tuzakBul(state, actor, 30, (sk, h) => cevir(sk) - rainAt(h), (h) => `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`));
+  events.push(...tuzakBul(state, actor, 30, (sk, h) => cevir(sk) - (total - yerde(h)), (h) => `${actor.name} bir tuzak buldu (${h.col + 1},${h.row + 1}).`));
   return { ok: true, state: applyEvents(state, events), events };
 }
 

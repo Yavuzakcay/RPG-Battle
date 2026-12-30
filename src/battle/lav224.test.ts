@@ -378,7 +378,7 @@ describe('gerçek lav haritasında bütün savaş (yapay zekâ iki tarafta)', ()
     const party = demoCharacters().slice(0, 4);
     const enemies = ['swarm-of-cinder-piranhas', 'ember-axolotl', 'lava-seadragon-young', 'basalt-rhino'].map((id) => ({ monster: getMonster(id), count: 1 }));
     const plan = { party, enemies, mapId: 'derinlikler-lav-salonu', variantId: getMap('derinlikler-lav-salonu').variants[0]!.id };
-    const rng = seeded(4);
+    const rng = seeded(5); // ZEMIN-SRD: 4 numaralı tohumda (225) karaya çıkan canlı lava girmeden savaş bitiyor
     let s = createMapBattle(planParticipants(plan), plan, rng).state;
     const bas = execute(s, { type: 'start_battle' }, GM, rng);
     if (!bas.ok) throw new Error(bas.error);

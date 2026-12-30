@@ -27,7 +27,9 @@ describe('K28 ortak: rüzgâr şiddeti', () => {
     expect(againstStrongWind(scene(2), o(5, 8), o(5, 3))).toBe(false);
     expect(againstStrongWind(scene(2), o(5, 3), o(5, 8))).toBe(true);
     // Rüzgâr güneye esiyor: A'nın kuzeye atışı rüzgâra karşı.
-    expect(reasons(scene(2, undefined, 'S'))).toContain('Şiddetli rüzgâra karşı');
+    expect(reasons(scene(2, 224, 'S'))).toContain('Şiddetli rüzgâra karşı');
+    // ZEMIN-SRD (225): yön fark etmez.
+    for (const d of ['N', 'S']) expect(reasons(scene(2, undefined, d))).toEqual(['Şiddetli rüzgâr']);
   });
   it('varsayılan (hafif), orta rüzgâr ve eski kural sürümü: etki yok', () => {
     expect(reasons(scene(null, undefined, 'S'))).not.toContain('Şiddetli rüzgâra karşı');

@@ -84,6 +84,17 @@ export type BonusOption = 'dash' | 'disengage' | 'hide';
 /** Command büyüsünün sözcükleri (Görev R2; Görev B3: Approach, Drop, Flee). */
 export type CommandWord = 'grovel' | 'halt' | 'approach' | 'drop' | 'flee';
 
+/** Görev ZEMIN-SRD (225+): ırkın yurdu (`data/biyom.json` `yurt`, `biyom.ts` `yurtOf`): yalnız zemin ve hava cezasını kaldırır. */
+export interface YurtEtki {
+  /** Yavaşlatmayan zemin harfleri. */ normalTiles?: string[];
+  /** Zorlu saymadığı nesne türleri (`data/nesneler.json`). */ nesneler?: string[];
+  /** Buz ve kar yavaşlatmaz, buzda kaymaz. */ iceWalker?: boolean;
+  karYurur?: boolean;
+  batmaz?: boolean;
+  /** Dondurucu soğuk / çöl sıcağı zarını otomatik başarır. */ soguk?: boolean; sicak?: boolean;
+  /** Lav kenarı ısısı hasar vermez. */ lavIsi?: boolean;
+  /** Uçarken şiddetli rüzgâr ve fırtına yavaşlatmaz, indirmez. */ ruzgar?: boolean;
+}
 export interface ActiveEffect {
   id: string;
   name: string;
@@ -385,6 +396,8 @@ export interface ActiveEffect {
   /** Görev BIYOM-BINEK (224+, `biyom.ts`): şiddetli karda açık kar zorlu değil; derin batağa ve çamura batmaz. */
   karYurur?: true;
   batmaz?: true;
+  /** Görev ZEMIN-SRD (225+): ırkın yurdu; biçim değiştirmişken işlemez, bu yüzden ayrı alanda (`biyom.ts` `yurtOf`). */
+  yurt?: YurtEtki;
   /** Kuyruk 19: Fire Shield: 5 ft içinden yakın dövüşle vurana karşılık hasarı. */
   retort?: { dice: string; type: string; /** Görev HAZIRLA-HEDEF (186+): büyünün yapım seviyesi (yoksa büyünün temel seviyesi). */ seviye?: number;
     /** METIN-DUZELT PR H (211+): hasar vurulanın altıgenindeki yüzeyi de etkiler (yıldırım suda yayılır). */ yuzeye?: true };

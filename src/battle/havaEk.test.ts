@@ -130,7 +130,10 @@ describe('HAVA-H3-EK: yağmurda aktif Algı −5 ve 1. tur', () => {
     expect(search(withDc(dry0)).found).toEqual(['B']);
     const rain = withDc(battle('isinlanma-salonu', { A: o(0, 3), B: o(4, 3) }, { weather: 'yagmur' }));
     expect(rainPenalty(rain, C(rain, 'A'), o(4, 3))).toBe(5);
-    expect(search(rain).found).toEqual([]);
+    // ZEMIN-SRD (225): −5 yerine dezavantaj (iki zardan düşüğü); 224 ve altında toplamdan −5.
+    const r225 = execute(rain, { type: 'search', actorId: 'A' }, P1, ((i) => () => [0.5, 0.2][Math.min(i++, 1)] as number)(0));
+    expect(r225.ok && r225.events.flatMap((e) => (e.type === 'searched' ? e.found : []))).toEqual([]);
+    expect(search({ ...rain, kuralSurumu: 224 }).found).toEqual([]);
     const blind = withDc(battle('isinlanma-salonu', { A: o(0, 3), B: o(4, 3) }, { weather: 'yagmur', a: { senses: { blindsight: 30 } } }));
     expect(search(blind).found).toEqual(['B']);
     const blindP = battle('isinlanma-salonu', { A: o(0, 3), B: o(4, 3) }, { weather: 'yagmur', b: { senses: { blindsight: 30 } } });
@@ -141,7 +144,7 @@ describe('HAVA-H3-EK: yağmurda aktif Algı −5 ve 1. tur', () => {
   });
   it('hava etkileri yeni turun başında: 1. turda yok, 2. turun başında var', () => {
     const rng: Rng = () => 0.99;
-    const s = battle('isinlanma-salonu', { A: o(0, 3), B: o(4, 3) }, { weather: 'zehir', toggles: { havaZehir: true } });
+    const s = battle('isinlanma-salonu', { A: o(3, 3), B: o(6, 3) }, { weather: 'zehir', toggles: { havaZehir: true } });
     expect(s.round).toBe(1);
     const r1 = execute(s, { type: 'end_turn', actorId: 'A' }, P1, rng);
     if (!r1.ok) throw new Error(r1.error);

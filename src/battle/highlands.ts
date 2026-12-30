@@ -20,6 +20,7 @@
 import { exhaustionGain } from './deathWard';
 import { distance, sameHex, type Offset } from '../rules/hex';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
+import { yurtOf } from './biyom';
 import { damageEffect, ruleHex, ruleOf, saveEffect } from './maprules';
 import { damageProfile, fail, finish, isTargetable, type CommandResult } from './common';
 import { applyEvents } from './reduce';
@@ -125,7 +126,7 @@ export function highlandsRoundEvents(state: BattleState, rng: Rng): BattleEvent[
   if (cold && s.round >= start && (s.round - start) % Math.max(1, num(cold.interval, 3)) === 0) {
     const evs: BattleEvent[] = [{ type: 'map_note', text: 'Dondurucu soğuk iliklere işliyor (CON save, başarısızsa 1 Exhaustion).' }];
     for (const c of standing(s)) {
-      if (c.civilian || coldProof(c)) continue;
+      if (c.civilian || coldProof(c) || yurtOf(c)?.soguk) continue;
       const ev = saveEffect(c, 'coldExposure', 'dondurucu soğuk', 'con', num(cold.dc, 10), rng);
       evs.push(ev);
       if (ev.type === 'map_effect' && !ev.roll?.success) evs.push(...exhaustionGain(s, c, (c.exhaustion ?? 0) + 1, 'Dondurucu soğuk'));
