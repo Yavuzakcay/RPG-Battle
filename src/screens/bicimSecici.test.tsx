@@ -32,7 +32,7 @@ describe('biçim seçici', () => {
     expect(say('fuzyon').every(isFusionForm)).toBe(true);
     expect(say('hayvan').some(isFusionForm)).toBe(false);
     expect(say('hayvan').length + say('fuzyon').length).toBe(l.length);
-    expect(say('fuzyon')).toHaveLength(41);
+    expect(say('fuzyon')).toHaveLength(42);
     for (const ara of ['tavuskuğu', 'TAVUSKUĞU', 'peaswan', ' Peas ']) expect(say(null, ara), ara).toEqual(['peaswan']);
     expect(say('hayvan', 'peaswan')).toEqual([]);
     expect(say(null, 'wolf')).toContain('wolf');
