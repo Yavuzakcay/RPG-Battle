@@ -11,6 +11,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Yoğun yağış:** Algı zarı dezavantajlı, pasif −5; birikmez. Eskiden zardan da −5 düşülüyordu.
 - **İnce buz:** ağır zırhlının yanı sıra Large ve daha büyük. **Sıcak:** orta ve ağır zırhta zar dezavantajlı; ateşe dirençli ya da bağışık geçer; hasar ve ölçek aynı.
 - **Irk yurdu** (`data/biyom.json` `yurt`, `turYurdu`): yalnız zemin ve hava cezasını kaldırır; siper, görüş ve büyüyle açılan zorlu alan herkes gibi. Biçim değiştirmişken işlemez, binekte bineğinki geçer. Wildwood Orc'un `plantWalker`'ı aynen, yurt kaydı yalnız metin. Khadyrga cezası muaf zeminde yok.
+- **Haritalar:** dört Buzul haritasında derin kar, beş Çöl haritasında tepe ve derin kum işaretlendi (toplam zorlu alan en çok üçte bir, yollar açık); eski hâller `.s224.harita.json` olarak dondu (`src/sim/zemin225Regresyon.test.ts`).
 - **Yorumlar (⚠):** (1) yoğun yağış = Yağmur, Fırtına ve orta/şiddetli kar (Kar, Tipi); hafif kar değil; (2) Levitate altındaki, tırmanan ve tavan altındaki rüzgârdan düşmez; (3) rüzgârın alev ve sis etkisi yeni tur başında işler; duvardaki meşale ve alev zemini `f` sönmez; (4) sıcakta hafif zırhlı ve zırhsız eskisi gibi zar atmaz; (5) buz yurdu buz yüzeyinde de kaydırmaz.
 - Testler: `src/battle/zemin225.test.ts` (ırk başına bir satır). Denge ölçülmedi (kullanıcı kararı).
 

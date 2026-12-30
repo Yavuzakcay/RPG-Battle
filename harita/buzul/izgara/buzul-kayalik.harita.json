@@ -11,9 +11,9 @@
  "size": {"cols":35,"rows":18},
  "hexFeet": 3,
  "tiles": [
-  "vvvvvvvvvvvvvvv...............uuuuu",
-  "vvvvvvvvvvvvvvvv.......rrr....uuuuu",
-  "vvvvvvvvvvv.vvvv.v.....rrrr...uuuuu",
+  "vvvvvvvvvvvvvvv...q.......qqq.uuuuu",
+  "vvvvvvvvvvvvvvvv..q....rrrqqq.uuuuu",
+  "vvvvvvvvvvv.vvvv.vq....rrrr...uuuuu",
   "vvvvvvvvvi.i.vvvvv.....rr.r.....uuu",
   "vvvvvvvviiii.vvvvv..............uuu",
   "vvvvvvvviiii.vvvvvv.............uuu",
@@ -25,10 +25,10 @@
   "vvvvv..iiiiiii....vvvvvvv.rarr..uuu",
   "aa.....iiiiii.....vvvvv.v..a....uuu",
   "aaaa.iiiiiiii.....vvv.v..aaa....uuu",
-  "aaaa.iiviiivi.......v....aaaa..uuuu",
-  "aaaaavvvvvvvvv...........aaaa..uuuu",
-  "aaaaaavvvvvvvvvv.v........a....uuuu",
-  "aaaaaavvvvvvvvvvvvvv...........uuuu"
+  "aaaa.iiviiivi.......vq...aaaa..uuuu",
+  "aaaaavvvvvvvvv......qqq..aaaa..uuuu",
+  "aaaaaavvvvvvvvvv.v..qqq...a....uuuu",
+  "aaaaaavvvvvvvvvvvvvvq..........uuuu"
  ],
  "startZones": {
   "players": {"colRange":[1,35],"hexes":[[18,12],[15,13],[16,13],[17,13],[18,13],[15,14],[16,14],[17,14],[18,14],[15,15],[16,15],[17,15],[18,15],[15,16],[16,16],[17,16],[18,16],[16,12],[17,12],[17,17],[18,11],[15,12],[16,11],[17,11],[14,12],[14,13],[14,14],[14,15],[19,15],[19,16],[19,17],[18,10],[19,11],[15,11]]},
@@ -51,7 +51,7 @@
    "nameEn": "Day",
    "image": "maps/buzul/buzul-kayalik-v2.webp",
    "rules": [
-    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): turda ilk girişte ve tur başında DEX DC 10, başarısızsa Prone (224 ve altında yalnız girişte, hareket biter)."},
     {"id":"iceSeal","surum":8,"content":0,"monster":"ice-mephit","count":2,"note":"Mühür: yıkılınca (ateş/ışık ya da saldırı) altında hazine ya da pusu (Game Master: içerik 0 hazine, 1 pusu)."},
     {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."},
     {"id":"avalanche","surum":12,"warnRounds":1,"autoRound":4,"dc":12,"damage":"2d6","dir":"S","hexes":[[18,7],[20,8],[21,8],[23,9],[25,8],[30,8],[31,8],[18,9],[20,10],[21,9],[23,10],[25,9],[26,10],[28,9],[31,9],[18,8],[19,8],[19,9],[21,7],[22,7],[22,8],[23,8],[24,8],[24,7],[25,7],[29,8],[29,9],[31,7],[32,7],[20,9],[19,10],[22,9],[21,10],[24,9],[25,10],[26,9],[27,10],[32,9],[31,10]],"note":"Çığ: 4. turda kendiliğinden uyarı (Game Master daha önce tetikleyebilir), bir tur sonra kuzeydoğu sırtının altındaki şeritte DEX DC 12, başarısızsa 2d6 ezilme + Prone ve bir altıgen güneye sürüklenme."}
@@ -66,7 +66,7 @@
    "nameEn": "Night",
    "image": "maps/buzul/buzul-kayalik-gece-v2.webp",
    "rules": [
-    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): turda ilk girişte ve tur başında DEX DC 10, başarısızsa Prone (224 ve altında yalnız girişte, hareket biter)."},
     {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
     {"id":"iceSeal","surum":8,"content":0,"monster":"ice-mephit","count":2},
     {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."},

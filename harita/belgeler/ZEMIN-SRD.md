@@ -81,3 +81,19 @@ olmayan yeni fark; yalnız listelendi (aşağıda), düzeltilmedi.
 - **F8 Buzlu su:** kırılan buzda 1d6 soğuk ve bir tur Restrained; SRD'de dakikalar sonra Exhaustion.
 - **F9 Sıcakta zırhsızlar:** SRD'de herkes zar atar, oyunda hafif zırhlı ve zırhsız atmaz (savaş ölçeği korunuyor).
 - **F10 Klasik Dağ soğuğu:** soğuğa dirençli olan da zar atar; yalnız eski (v1) harita.
+
+## Harita işaretleri (aşama 3)
+
+Kaynak `harita/<bolge>/izgara/<ad>.json` `zemin` poligonları; 224 ve altı savaşlar ve kayıtlar dondurulmuş `<ad>.s224.harita.json`'ı açar. Yalnız düz zemin (`.`) değişti, başlangıç bölgeleri ve nesneler aynı. Oran: bütün zorlu zemin (kaya, taşlık, çalılık, buz, sığ su dahil) ÷ yürünebilir alan; derin su ve yarık sayılmaz. Gizli klasik Çöl (`col`) ve Yeraltı Nehri işaretlenmedi.
+
+| Harita | Derin kar `q` | Kum tepesi `d` | Derin kum `D` | Zorlu alan |
+|---|---|---|---|---|
+| Açık Buzul (`buzul-acik`) | 66 | – | – | %32 |
+| Karlı Kamp (`buzul-kamp`) | 13 | – | – | %33 |
+| Buzul Kayalıkları (`buzul-kayalik`) | 17 | – | – | %33 |
+| Buz Tapınağı (`buzul-tapinak`) | 71 | – | – | %26 |
+| Ejder Mezarı (`col-ejder-mezari`) | – | 14 | 63 | %21 |
+| Gemi Enkazı (`col-gemi-enkazi`) | – | 9 | 51 | %23 |
+| Kanyon Nehri (`col-kanyon-nehri`) | – | – | 23 | %32 |
+| Sütun Harabesi (`col-sutun-harabesi`) | – | 41 | 28 | %28 |
+| Vaha (`col-vaha`) | – | – | 22 | %33 |

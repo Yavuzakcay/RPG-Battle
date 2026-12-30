@@ -11,24 +11,24 @@
  "size": {"cols":35,"rows":18},
  "hexFeet": 3,
  "tiles": [
-  "...............rrrrr.........r.....",
-  ".............u..r.r........rrrrr...",
-  "..............uu..........rrrrr....",
-  "...............u............r.r....",
-  ".....rrr.......u.....ggg.g.g.......",
-  "....rrrrr........u....gggggggg.....",
+  "...............rrrrr.qqqqq...r.....",
+  ".............u..r.r..qqqqq.rrrrr...",
+  ".........qqq..uu.....qqqq.rrrrr....",
+  ".........qqqqq.u............r.r....",
+  ".....rrr..qqqq.u.....ggg.g.g.......",
+  "....rrrrr...qq...u....gggggggg.....",
   "...rr....kkk.........ttt.ggggg.....",
   "....r..k...kkk........ttt.......a..",
   "uu.....kk.kk..k.................a..",
   "uuu....k..kk.kk............a.......",
   "u.......kk...kk............a....aaa",
-  "uu..........k........u........aaaaa",
-  "u...k...............u........aaaaaa",
-  "..k.k.k............uu........aaaaaa",
-  "..k....k.k.......uu......r...aaaaaa",
-  ".kkk....k...rr...u....rrrrra.aaaaaa",
-  "..kk.kkk...rrrr..u....r.aaaa.aaaaaa",
-  "..k...k.....rrruu......aaaaa.aaaaaa"
+  "uu......q...k........u...qq...aaaaa",
+  "u...k...qqqqqqqq....u...qqqq.aaaaaa",
+  "..k.k.k..qqqqqqq...uu...q.qq.aaaaaa",
+  "..k....k.k.qqqqq.uu......r...aaaaaa",
+  ".kkk....k...rr...u.qq.rrrrra.aaaaaa",
+  "..kk.kkk...rrrr..uqqq.r.aaaa.aaaaaa",
+  "..k...k.....rrruu.qqq..aaaaa.aaaaaa"
  ],
  "startZones": {
   "players": {"colRange":[1,35],"hexes":[[3,4],[5,3],[3,5],[5,5],[2,4],[1,6],[3,7],[4,6],[6,3],[1,3],[3,3],[4,3],[4,2],[4,5],[3,6],[4,4],[5,4],[1,4],[1,5],[2,5],[2,6],[7,3],[6,4],[7,4],[2,2],[2,3],[6,2],[5,2],[3,2],[4,1],[1,7],[1,2],[2,1]]},
@@ -51,7 +51,7 @@
    "nameEn": "Day",
    "image": "maps/buzul/buzul-acik-v2.webp",
    "rules": [
-    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): turda ilk girişte ve tur başında DEX DC 10, başarısızsa Prone (224 ve altında yalnız girişte, hareket biter)."},
     {"id":"thinIce","surum":8,"dc":10,"damage":"1d6","damageType":"cold","note":"İnce buz: yarık (u) komşusu altıgende ağır zırhlı DEX DC 10; başarısızsa soğuk su 1d6 + Prone."},
     {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."}
    ],
@@ -65,7 +65,7 @@
    "nameEn": "Night",
    "image": "maps/buzul/buzul-acik-gece-v2.webp",
    "rules": [
-    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."},
+    {"id":"ice","terrain":"i","save":"DEX","dc":10,"onFail":"prone","endsMovement":true,"note":"Buz (i): turda ilk girişte ve tur başında DEX DC 10, başarısızsa Prone (224 ve altında yalnız girişte, hareket biter)."},
     {"id":"night","lights":[],"lightRadiusFt":10,"passivePerceptionPenalty":5,"hideAdvantage":true,"note":"Gece: yalnızca ışık kaynaklarının çevresi aydınlık. Işıksız altıgende gizlenene karşı karanlık görüşü olmayan gözcünün pasif Algısı −5, Gizlen zarı avantajlı."},
     {"id":"thinIce","surum":8,"dc":10,"damage":"1d6","damageType":"cold"},
     {"id":"coldExposure","surum":12,"startRound":3,"interval":3,"dc":10,"note":"Dondurucu soğuk (SRD Extreme Cold, savaş ölçeği; varsayılan kapalı): 3. turdan başlayarak her 3 turda CON DC 10, başarısızsa 1 Exhaustion; soğuk direnci/bağışıklığı olan geçer."}
