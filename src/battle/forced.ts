@@ -34,6 +34,8 @@ import { applyEvents } from './reduce';
 import type { BattleEvent, BattleState, Combatant } from './types';
 import type { CreatureSize } from '../data/types';
 import { climbs, groundBound, isAirborne } from './flight';
+import { lavaGeldi, lavaItilince } from './lav';
+import { biyom224On } from './biyom224Surum';
 import { globalRule } from './ruleControl';
 import { ruleVersion } from './ruleVersion';
 import { climbingAloft, fissureDepthAt } from './altitude';
@@ -66,7 +68,16 @@ export function shoveDc(c: Combatant, state?: BattleState): number {
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
 const flies = (c: Combatant) => isAirborne(c);
 /** Kuyruk U1a: lav süzülene de işler (itilen süzülen lava girer). */
-const lavaSafe = (c: Combatant) => !groundBound(c);
+const lavaSafe = (state: BattleState, c: Combatant, to: Offset) => !groundBound(c) || lavaItilince(state, c, to) === 'guvende';
+/** Lava itilenin notu (Görev BIYOM-BINEK, 224+: kıyılı, kıyısız ve ateşe bağışık ayrı; 223 ve altında hep ölüm). */
+const LAV_NOT = { guvende: 'Lav (etkilenmez)', kiyi: 'Kıyılı lav: ateşe bağışık, hasarsız kıyıya çıkar', yanar: 'Kıyılı lav! 10d10 ateş, kıyıya çıkar',
+  saplanir: 'Kıyısız lav! Yanmaz ama saplanır, batarsa ölür', olur: 'Kıyısız lav! Düşerse ölür' } as const;
+const lavNotu = (state: BattleState, c: Combatant, to: Offset, eski: string): string => (biyom224On(state) ? LAV_NOT[lavaItilince(state, c, to)] : eski);
+
+/** Zorla hareketi lavda biten hedefin sonucu (önizleme kartı; 224+), lavda değilse null. */
+export function lavVarisNotu(state: BattleState, c: Combatant, to: Offset): string | null {
+  return biyom224On(state) && !!c.pos && bodyAt(state, c, to).some((h) => terrainAt(state, h).movement === 'deadly') && !lavaSafe(state, c, to) ? LAV_NOT[lavaItilince(state, c, to)] : null;
+}
 
 /** `from`dan `to`ya 5 ft itmenin sonucu: gidilecek altıgen ve ne olacağı, ya da engel. */
 export type PushOutcome =
@@ -103,14 +114,14 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
       if (v2 && th.char === 'u' && fissureDepthAt(state, h) <= 0) { if (!flies(target) && (!chasm || distance(h, to) < distance(chasm, to))) chasm = h; continue; }
       if (k69 && th.char === 'u' && !flies(target) && fissureDepthAt(state, h) > 0) { if (!pit || distance(h, to) < distance(pit, to)) pit = h; continue; }
       if (th.movement === 'blocked') return { ok: false, reason: `arkada ${th.name.toLowerCase()}` };
-      if (k69 && th.movement === 'deadly' && !lavaSafe(target)) lava = true;
+      if (k69 && th.movement === 'deadly' && !lavaSafe(state, target, to)) lava = true;
     }
     if (pit) {
       const depth = fissureDepthAt(state, pit);
       return { ok: true, to: pit, kind: 'fall', fallFeet: depth, fissureFt: depth, note: `Gövde yarığa düşer: ${depth} ft (${Math.min(20, depth / 10)}d6)` };
     }
     if (chasm) return { ok: true, to: chasm, kind: 'chasm', fallFeet: CHASM_FEET + terrainAt(state, from).height * LEVEL_FEET, note: `Uçurum! ${CHASM_FEET + terrainAt(state, from).height * LEVEL_FEET} ft düşer (${Math.min(20, CHASM_FEET / 10 + terrainAt(state, from).height)}d6)` };
-    if (lava) return { ok: true, to, kind: 'lava', fallFeet: 0, note: 'Gövde lava girdi! Düşerse ölür' };
+    if (lava) return { ok: true, to, kind: 'lava', fallFeet: 0, note: lavNotu(state, target, to, 'Gövde lava girdi! Düşerse ölür') };
   }
   const t = terrainAt(state, to);
   const here = terrainAt(state, from);
@@ -143,8 +154,8 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
   }
   if (t.movement === 'blocked') return { ok: false, reason: `arkada ${t.name.toLowerCase()}` };
   if (t.movement === 'deadly') {
-    return lavaSafe(target) ? { ok: true, to, kind: 'move', fallFeet: 0, note: 'Lav (uçuyor, etkilenmez)' }
-      : { ok: true, to, kind: 'lava', fallFeet: 0, note: 'Lav! Düşerse ölür' };
+    return lavaSafe(state, target, to) ? { ok: true, to, kind: 'move', fallFeet: 0, note: groundBound(target) ? LAV_NOT.guvende : 'Lav (uçuyor, etkilenmez)' }
+      : { ok: true, to, kind: 'lava', fallFeet: 0, note: lavNotu(state, target, to, 'Lav! Düşerse ölür') };
   }
   // Kuyruk 26: yükseklik katmanı: seviyeler katmandan; rampadan rampaya düşme yok; düşme hasarı Game Master anahtarıyla;
   // derin suya düşen hasar almaz (yüzme kuralı geçerli).
@@ -159,7 +170,7 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
       const feet = -up * levelFeet(state) + (aloftClimber ? Math.max(0, target.altitudeFt ?? 0) : 0);
       return { ok: true, to, kind: 'fall', fallFeet: feet, ...(aloftClimber ? { landAlt: 0 } : {}), note: `${feet} ft düşer (${Math.min(20, Math.floor(feet / 10))}d6)` };
     }
-    if (isBog(state, to) && !flies(target)) return { ok: true, to, kind: 'bog', fallFeet: 0, note: 'Derin batak! Saplanır, zehirlenir, boğulabilir' };
+    if (isBog(state, to, target) && !flies(target)) return { ok: true, to, kind: 'bog', fallFeet: 0, note: 'Derin batak! Saplanır, zehirlenir, boğulabilir' };
     return { ok: true, to, kind: 'move', fallFeet: 0, note: '5 ft itilir' };
   }
   // Basamaklar (merdiven): yukarı basamağa itilebilir, aşağı basamak düşme değil yuvarlanma.
@@ -172,7 +183,7 @@ export function pushOutcome(state: BattleState, target: Combatant, from: Offset,
   } else if (drop > 0 && !flies(target)) {
     return { ok: true, to, kind: 'fall', fallFeet: drop, note: `${drop} ft düşer (${drop / 10}d6)` };
   }
-  if (isBog(state, to) && !flies(target)) return { ok: true, to, kind: 'bog', fallFeet: 0, note: 'Derin batak! Saplanır, zehirlenir, boğulabilir' };
+  if (isBog(state, to, target) && !flies(target)) return { ok: true, to, kind: 'bog', fallFeet: 0, note: 'Derin batak! Saplanır, zehirlenir, boğulabilir' };
   const extra = t.hazard ? `, ${t.name.toLowerCase()} (${t.hazard.damage} ${t.hazard.damageType})`
     : t.rule === 'bog' ? ', derin batak' : t.rule === 'ice' ? ', buz' : t.rule === 'deepWater' ? ', derin su' : '';
   return { ok: true, to, kind: 'move', fallFeet: 0, note: `5 ft itilir${extra}` };
@@ -236,7 +247,7 @@ export function forcedMoveEvents(state: BattleState, targetId: string, out: Extr
   let current = applyEvents(state, events);
   const push = (evs: BattleEvent[]) => { events.push(...evs); current = applyEvents(current, evs); };
   if (out.kind === 'lava') {
-    push([{ type: 'fell_into_lava', actorId: targetId, at: out.to }]);
+    push(lavaGeldi(current, targetId, out.to, rng));
     return events;
   }
   if ((out.kind === 'fall' || out.kind === 'chasm') && climbOn(current)) {

@@ -11,6 +11,7 @@ import { AYAR, lrOf, taban, vurus } from './lib/boss-egri.mjs';
 import { ANLATI, FUZYON_EK, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import { EN_TUR, P, aciklamaYaz, avg, belgeBolumu, damageText, efsaneviYaz, featKey, mod, profOf, slug, spaced, TR_TUR, zarYaz } from './lib/katalog-cikti.mjs';
 import { IMZA } from './lib/yeni-imza.mjs';
+import { lavOzelligi } from './lib/lav-ozelligi.mjs';
 
 export const KAYNAK = 'yeni-1';
 const BELGE = 'harita/belgeler/YENI-CANAVARLAR-TASARIM.md';
@@ -119,6 +120,30 @@ export const YARATIKLAR = [
   { id: 'white-eagle', en: 'White Eagle', tr: 'Ak Kartal', rol: 'siradan', size: 'L', tur: 'beast', cr: 2, tema: 'Dağ',
     ortam: [...DAG, ...BUZUL, 'gemi', 'ada'], hiz: { yurume: 10, ucma: 80 }, karanlikGorus: 0, yetenek: { dex: 14 }, beceri: ['perception'],
     sabit: { ac: 13, hp: 59, atk: 6, dc: 12, tur: 17, vurus: 2 }, saldiri: [['Beak', 'Gaga', 'piercing', 8], ['Talons', 'Pençeler', 'slashing', 8]] },
+  // Görev BIYOM-BINEK: füzyon olmayan biyom binekleri, vahşi Çöl Ayısı ve lav canlıları (sayılar CR tahmini etiketle aynı çıksın diye).
+  { id: 'polar-horse', en: 'Polar Horse', tr: 'Kutup Atı', rol: 'siradan', size: 'L', tur: 'beast', cr: 1, tema: 'Buzul', ortam: [...BUZUL, ...DAG], hiz: { yurume: 40 },
+    karanlikGorus: 0, yetenek: { dex: 10, con: 16, int: 2, wis: 11 }, ozellik: ['Beast of Burden'],
+    sabit: { ac: 11, hp: 34, atk: 7, dc: 12, tur: 9, vurus: 1 }, saldiri: [['Hooves', 'Toynak', 'bludgeoning', 8, { zarN: 1 }]] },
+  { id: 'polar-camel', en: 'Polar Camel', tr: 'Kutup Devesi', rol: 'siradan', size: 'L', tur: 'beast', cr: 2, tema: 'Buzul', ortam: [...BUZUL, ...COL], hiz: { yurume: 40 },
+    karanlikGorus: 60, yetenek: { dex: 10, con: 17, int: 2, wis: 12, cha: 5 }, ozellik: ['Beast of Burden'],
+    sabit: { ac: 12, hp: 68, atk: 7, dc: 13, tur: 9, vurus: 1 }, saldiri: [['Claw', 'Pençe', 'slashing', 8, { zarN: 1 }]] },
+  { id: 'desert-bear', en: 'Desert Bear', tr: 'Çöl Ayısı', rol: 'siradan', size: 'L', tur: 'beast', cr: 3, tema: 'Çöl', ortam: COL, hiz: { yurume: 40 },
+    karanlikGorus: 60, yetenek: { dex: 12, con: 17, int: 2, wis: 13 },
+    sabit: { ac: 12, hp: 93, atk: 7, dc: 13, tur: 20, vurus: 2 }, saldiri: [['Bite', 'Isırık', 'piercing', 10, { zarN: 1 }], ['Claw', 'Pençe', 'slashing', 10, { zarN: 1 }]] },
+  { id: 'ember-axolotl', en: 'Ember Axolotl', tr: 'Kor Aksolotl', rol: 'siradan', size: 'L', tur: 'beast', cr: 3, tema: 'Volkan', ortam: VOLKAN, hiz: { yurume: 30 },
+    karanlikGorus: 60, yetenek: { dex: 12, con: 16, int: 2, wis: 12, cha: 8 },
+    sabit: { ac: 14, hp: 102, atk: 5, dc: 13, tur: 18, vurus: 2 }, saldiri: [['Bite', 'Isırık', 'piercing', 10, { zarN: 1 }], ['Tail', 'Kuyruk', 'bludgeoning', 8, { zarN: 1 }]] },
+  // Lav Ejderi: Mercan Ejderi'nin lav hâli (üç evre, tek çizim; sayılar `scripts/fuzyon-canavarlar.ts` `mercan` ile aynı).
+  ...[
+    { id: 'lava-seadragon-young', en: 'Young Lava Seadragon', tr: 'Genç Lav Ejderi', size: 'L', cr: 2, ac: 14, hp: 60, atk: 5, dc: 12, tur: 14, bite: [1, 10], tail: [1, 8], kuyruk: 5, ab: { dex: 14, con: 15 } },
+    { id: 'lava-seadragon', en: 'Lava Seadragon', tr: 'Lav Ejderi', size: 'H', cr: 6, ac: 16, hp: 125, atk: 8, dc: 15, tur: 41, bite: [4, 8], tail: [3, 8], kuyruk: 10, ab: { dex: 14, con: 18 } },
+    { id: 'lava-seadragon-elder', en: 'Elder Lava Seadragon', tr: 'Ulu Lav Ejderi', size: 'H', cr: 12, ac: 18, hp: 200, atk: 12, dc: 18, tur: 76, bite: [6, 10], tail: [6, 8], kuyruk: 10, ab: { dex: 14, con: 22 }, olcek: 2.5 },
+  ].map((e) => ({ id: e.id, en: e.en, tr: e.tr, rol: 'siradan', size: e.size, tur: 'beast', cr: e.cr, tema: 'Volkan', ortam: VOLKAN, hiz: { yurume: 30 }, karanlikGorus: 60,
+    yetenek: { ...e.ab, int: 3, wis: 13, cha: 6 }, sabit: { ac: e.ac, hp: e.hp, atk: e.atk, dc: e.dc, tur: e.tur, vurus: 2 }, ...(e.olcek ? { jetonOlcek: e.olcek } : {}),
+    saldiri: [['Bite', 'Isırık', 'piercing', e.bite[1], { zarN: e.bite[0], erisim: 10 }], ['Tail', 'Kuyruk', 'bludgeoning', e.tail[1], { zarN: e.tail[0], erisim: e.kuyruk }]] })),
+  { id: 'swarm-of-cinder-piranhas', en: 'Swarm of Cinder Piranhas', tr: 'Köz Pirana Sürüsü', rol: 'suru', size: 'M', tur: 'beast', cr: 2, tema: 'Volkan', ortam: VOLKAN, ana: 'dex', hiz: { yurume: 5 },
+    karanlikGorus: 60, yetenek: { str: 13, dex: 16, con: 9, int: 1, wis: 7, cha: 2 }, ozellik: ['Swarm'], tekAd: { tr: 'Tek balık', en: 'Single fish' }, jeton: { dosya: 'boss/swarm-of-cinder-piranhas-jeton.webp', olcek: 1.1 },
+    sabit: { ac: 13, hp: 45, atk: 5, dc: 11, tur: 15, vurus: 1 }, saldiri: [['Bites', 'Isırıklar', 'piercing', 4, { zarN: 2 }]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
   { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },
     sabit: { ac: 24, hp: 610, atk: 18, dc: 25, tur: 120 }, jeton: { dosya: 'boss/gonca-i-bukrek-bas.webp', olcek: 3.3 },
@@ -172,6 +197,8 @@ function riderYaz(im, ekZar, T, vurus) {
   const out = {};
   const text = [];
   if (ekZar) { out.extra = [{ dice: ekZar, type: im.ek.tur }]; }
+  // BIYOM-BINEK: koşullu yerine geçen hasar (Bloodied sürü).
+  if (r.yerine) out.replace = r.yerine;
   if (r.grapple) {
     out.grapple = { escapeDc: T.dc, restrained: !!r.grapple.restrained, ...(r.grapple.maxSize ? { maxSize: r.grapple.maxSize } : {}) };
     text.push(`The target has the Grappled condition (escape DC ${T.dc})${r.grapple.restrained ? ' and the Restrained condition while grappled' : ''}`);
@@ -219,6 +246,8 @@ function gucYaz(I, coklu, n) {
 
 /** BINEK-DENIZ-HAVA: SRD özelliği (motor `unsupported` "Trait: …" satırından okur, `src/battle/monsterTraits.ts`). */
 const OZELLIK = {
+  'Beast of Burden': ['trait', 'Beast of Burden', 'Taşıma kapasitesi hesabında bir boy büyük sayılır. Savaş dışı: savaşta etkisi yok.', 'It counts as one size larger for the purpose of determining its carrying capacity. Out of combat: it has no effect in battle.'],
+  Swarm: ['trait', 'Swarm', 'Sürü başka bir yaratığın alanını paylaşabilir (karşılıklı) ve Tiny bir balığın sığabileceği her açıklıktan geçebilir. Sürü Hit Point kazanamaz, geçici Hit Point de alamaz.', 'The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny fish. The swarm can’t regain Hit Points or gain Temporary Hit Points.'],
   Flyby: ['trait', 'Flyby', 'Uçarak düşmanın erişiminden çıkınca fırsat saldırısı almaz.', 'It doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.'],
 };
 
@@ -245,9 +274,9 @@ function kayit(y) {
     const im = I.saldiri?.[ad] ?? {};
     const tur = im.tur ?? tur0;
     // İmza eki: vuruş başına hasarın `pay` kadarı ikinci türde (toplam eğride kalır).
-    const ekOrt = im.ek ? vurusBasina * im.ek.pay : 0;
-    const ekZar = im.ek ? `${Math.max(1, Math.round(ekOrt / ((im.ek.yuz + 1) / 2)))}d${im.ek.yuz}` : undefined;
-    const zarN = Math.max(1, Math.round((vurusBasina - ekOrt - am) / ((yuz + 1) / 2)));
+    const ekOrt = im.ek ? vurusBasina * (im.ek.pay ?? 0) : 0;
+    const ekZar = im.ek ? `${im.ek.zarN ?? Math.max(1, Math.round(ekOrt / ((im.ek.yuz + 1) / 2)))}d${im.ek.yuz}` : undefined;
+    const zarN = o.zarN ?? Math.max(1, Math.round((vurusBasina - ekOrt - am) / ((yuz + 1) / 2))); // `zarN`: sabit zar sayısı (BIYOM-BINEK)
     const dice = zarYaz(zarN, yuz, am);
     const rep = o.tek ? 0 : (tekrar[coklu.indexOf(s)] ?? 1);
     const r = riderYaz(im, ekZar, T, vurusBasina);
@@ -264,7 +293,7 @@ function kayit(y) {
       const dice = zarYaz(Math.max(1, Math.round((vurusBasina - am) / ((n.zar + 1) / 2))), n.zar, am);
       return { atk: { name: n.ad, bonus: T.atk, damage: damageText(dice, n.tur), damageDice: dice, damageType: n.tur, ranged: true, range: n.menzil, repeat: 0 }, n };
     }
-    const dice = n.oran ? `${Math.max(1, Math.round((T.tur * n.oran) / ((n.zar + 1) / 2)))}d${n.zar}` : undefined;
+    const dice = n.zarN ? `${n.zarN}d${n.zar}` : n.oran ? `${Math.max(1, Math.round((T.tur * n.oran) / ((n.zar + 1) / 2)))}d${n.zar}` : undefined;
     const half = n.half !== false && !!dice;
     const r = n.alan.origin === 'point' ? n.alan.rangeFt : n.alan.sizeFt;
     const kosulTxt = (n.kosul ?? []).map((c) => `the ${c.condition} condition${c.saveEnds ? ' (repeat the save at the end of each turn)' : ' until the end of its next turn'}`).join(', ');
@@ -303,15 +332,23 @@ function kayit(y) {
     return dil === 'en' ? ` If it moved ${c.feet}+ feet straight toward the target immediately before the hit, the target takes an extra ${avg(x.dice)} (${x.dice}) ${EN_TUR(x.type)} damage.`
       : ` Hemen önce hedefe doğru düz ${c.feet}+ ft ilerlediyse ayrıca ${x.dice} ${TR_TUR[x.type]} hasar.`;
   };
+  // BIYOM-BINEK: yaralı hedefe avantaj ve Bloodied sürünün küçülen ısırığı (SRD Swarm of Piranhas kalıbı).
+  const suruAv = (a, dil) => (I.yetenek?.passive?.yarali ? (dil === 'en' ? ' (with Advantage if the target doesn’t have all its Hit Points)' : ' (hedefin canı tam değilse Advantage ile)') : '');
+  const suruAz = (a, dil) => {
+    const x = riders[a.name]?.replace;
+    if (!x) return '';
+    return dil === 'en' ? ` If the swarm is Bloodied, the ${EN_TUR(x.type)} damage is ${avg(x.dice)} (${spaced(x.dice)}) instead.` : ` Sürü Bloodied ise ${TR_TUR[x.type]} hasar ${spaced(x.dice)} olur.`;
+  };
   const trSaldiri = (a) => (a.ranged
     ? `Menzilli saldırı +${a.bonus}, menzil ${a.range[0]}/${a.range[1]} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]} hasar.`
-    : `Yakın dövüş saldırısı +${a.bonus}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.${tutma(a, 'tr')}${hucum(a, 'tr')}`);
-  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}, reach ${a.reachFt} ft. Hit: ${a.damage}${tutma(a, 'en')}${hucum(a, 'en')}`);
+    : `Yakın dövüş saldırısı +${a.bonus}${suruAv(a, 'tr')}, erişim ${a.reachFt} ft; isabette ${spaced(a.damageDice)} ${TR_TUR[a.damageType]}${a._ek ? `, ayrıca ${a._ek}` : ''} hasar.${tutma(a, 'tr')}${hucum(a, 'tr')}${suruAz(a, 'tr')}`);
+  const enSaldiri = (a) => (a.ranged ? `Ranged Attack Roll: +${a.bonus}, range ${a.range[0]}/${a.range[1]} ft. Hit: ${a.damage}` : `Melee Attack Roll: +${a.bonus}${suruAv(a, 'en')}, reach ${a.reachFt} ft. Hit: ${a.damage}${tutma(a, 'en')}${hucum(a, 'en')}${suruAz(a, 'en')}`);
   const efsAtk = attacks.find((a) => !a.ranged) ?? attacks[0];
   const efsTr = y.saldiri[efsAtk._k][1];
   const features = [
     ...(yuzucu ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.']] : []),
     ...(y.ozellik ?? []).map((o) => OZELLIK[o]),
+    ...lavOzelligi(y.id),
     ...(lr ? [['trait', `Legendary Resistance (${lr}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${lr} kez).`,
       `If the ${y.en} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
     ...(multi ? [['action', 'Multiattack', cokluMetin('tr'), cokluMetin('en')]] : []),
@@ -336,7 +373,7 @@ function kayit(y) {
     y, T, turHasar, lr,
     rec: {
       id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(y.hiz?.ucma ? { fly: y.hiz.ucma } : {}), ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
-      ...(y.jeton ? { avatar: y.jeton.dosya, jetonOlcek: y.jeton.olcek } : {}),
+      ...(y.jeton ? { avatar: y.jeton.dosya, jetonOlcek: y.jeton.olcek } : y.jetonOlcek ? { jetonOlcek: y.jetonOlcek } : {}),
       abilities: ab,
       ...(boss ? { saves: Object.fromEntries([y.ana ?? 'str', 'con', 'wis'].map((k) => [k, mod(ab[k]) + pb])) } : {}),
       skills: { perception: mod(ab.wis) + pb, ...(['pusu', 'kacak', 'suru'].includes(y.rol) || y.beceri?.includes('stealth') ? { stealth: mod(ab.dex) + pb } : {}) },
@@ -379,6 +416,8 @@ for (const d of DEFS) {
   const g = GORSEL.yaratik?.[d.y.id];
   if (!g) { console.warn(`görsel yok: ${d.y.id}`); continue; }
   if (!d.rec.avatar && fs.existsSync(P(`public/${g.dosya}`))) d.rec.avatar = g.dosya;
+  // BIYOM-BINEK: binici üstündeyken çizilen eyerli görsel (yalnız görünüm).
+  if (g.eyerli) d.rec.eyerli = g.eyerli;
 }
 const ids = new Set(DEFS.map((d) => d.y.id));
 const ours = (id) => ids.has(id);
@@ -391,19 +430,22 @@ for (const d of DEFS) {
     gorunumler[d.y.id] = d.y.gorunum.map(([id, tr, en, dosya]) => ({ id, ad: { tr, en }, dosya: dosya ?? g.dosya, ...(dosya ? {} : { savas: true }) }));
   } else if (g && d.rec.avatar !== g.dosya) {
     // Gonca-i Bükrek: savaş jetonu baş, Dungeondex vitrini tam boy.
-    gorunumler[d.y.id] = [{ id: 'tam', ad: { tr: 'Tam boy', en: 'Full body' }, dosya: g.dosya }];
+    gorunumler[d.y.id] = [{ id: 'tam', ad: d.y.tekAd ?? { tr: 'Tam boy', en: 'Full body' }, dosya: g.dosya }];
   }
 }
 const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
 
-const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
+const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'eyerli', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
   'packTactics', 'faz2', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+const AILELER = [{ id: 'lava-seadragon', tr: 'Lav Ejderi', en: 'Lava Seadragon', uyeler: ['lava-seadragon-young', 'lava-seadragon', 'lava-seadragon-elder'],
+  evre: [{ tr: 'Genç', en: 'Young' }, { tr: 'Yetişkin', en: 'Adult' }, { tr: 'Ulu', en: 'Elder' }] }];
 
 const anlatiOf = (id) => (FUZYON_EK[id] ? { tr: `${ANLATI[id].tr} ${FUZYON_EK_NOT.tr}`, en: `${ANLATI[id].en} ${FUZYON_EK_NOT.en}` } : ANLATI[id]);
 
 const out = {
-  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
+  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (45; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
   canavarlar: DEFS.map((d) => pick(d.rec, MONSTER_KEYS)),
   yer: Object.fromEntries(DEFS.map((d) => [d.y.id, { tema: d.y.tema, ortam: d.y.ortam }])),
   dex: Object.fromEntries(DEFS.map((d) => [d.y.id, d.dex])),
@@ -411,6 +453,8 @@ const out = {
   ozellikler: Object.fromEntries(DEFS.map((d) => [d.y.id, d.features.map((f) => ({ anahtar: featKey(d.y.id, f), ad: f[1], tur: f[0] }))])),
   gorunumler,
   giris,
+  // BIYOM-BINEK: aynı yaratığın yaş evreleri (füzyon dosyasındaki `aile` ile aynı biçim; düdük penceresi yan yana gösterir).
+  aile: AILELER,
   // ANLATI-VE-MEKANIK 6: anlatı metni (Dungeondex kartının açıklaması; tek kaynak scripts/lib/yeni-anlati.mjs).
   // FUZYON-EK-4: füzyon sayılanlarda sonuna köken cümlesi.
   anlati: Object.fromEntries(DEFS.map((d) => [d.y.id, anlatiOf(d.y.id)])),

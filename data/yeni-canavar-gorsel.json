@@ -713,34 +713,58 @@
   },
   "night-raven": {
    "dosya": "boss/night-raven.webp",
-   "kaynak": "binek-gece-kuzgunu.jpg",
+   "kaynak": "binek-gece-kuzgunu-eyersiz.jpg",
    "boyut": [
     512,
-    484
+    452
    ],
    "hamBoyut": [
-    2048,
-    2048
+    2336,
+    1752
    ],
-   "zemin": "#fb03fa",
+   "zemin": "#ff01ff",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 16,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "eyerli": "boss/night-raven-eyerli.webp",
+   "eyerliKaynak": "binek-gece-kuzgunu.jpg"
+  },
+  "white-eagle": {
+   "dosya": "boss/white-eagle.webp",
+   "kaynak": "binek-ak-kartal-eyersiz.jpg",
+   "boyut": [
+    500,
+    512
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff00fe",
    "esik": [
     28,
     83
    ],
    "icBosluk": 13,
    "atilanParca": 0,
-   "kenarSizinti": 0
+   "kenarSizinti": 0,
+   "eyerli": "boss/white-eagle-eyerli.webp",
+   "eyerliKaynak": "binek-ak-kartal.jpg"
   },
-  "white-eagle": {
-   "dosya": "boss/white-eagle.webp",
-   "kaynak": "binek-ak-kartal.jpg",
+  "polar-horse": {
+   "dosya": "boss/polar-horse.webp",
+   "kaynak": "binek-kutup-ati-eyersiz.jpg",
    "boyut": [
-    499,
-    512
+    512,
+    412
    ],
    "hamBoyut": [
-    2048,
-    2048
+    2336,
+    1752
    ],
    "zemin": "#ff00fe",
    "esik": [
@@ -748,8 +772,158 @@
     83
    ],
    "icBosluk": 3,
+   "atilanParca": 11,
+   "kenarSizinti": 0,
+   "eyerli": "boss/polar-horse-eyerli.webp",
+   "eyerliKaynak": "binek-kutup-ati.jpg"
+  },
+  "polar-camel": {
+   "dosya": "boss/polar-camel.webp",
+   "kaynak": "binek-kutup-devesi-eyersiz.jpg",
+   "boyut": [
+    512,
+    381
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#fe01fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 1,
+   "kenarSizinti": 0,
+   "eyerli": "boss/polar-camel-eyerli.webp",
+   "eyerliKaynak": "binek-kutup-devesi.jpg"
+  },
+  "desert-bear": {
+   "dosya": "boss/desert-bear.webp",
+   "kaynak": "binek-col-ayisi.jpg",
+   "boyut": [
+    512,
+    390
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#fe00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 26,
    "atilanParca": 0,
    "kenarSizinti": 0
+  },
+  "ember-axolotl": {
+   "dosya": "boss/ember-axolotl.webp",
+   "kaynak": "binek-kor-aksolotl-eyersiz.jpg",
+   "boyut": [
+    512,
+    240
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#07f701",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 13,
+   "kenarSizinti": 0,
+   "eyerli": "boss/ember-axolotl-eyerli.webp",
+   "eyerliKaynak": "binek-kor-aksolotl.jpg"
+  },
+  "lava-seadragon-young": {
+   "dosya": "boss/lava-seadragon.webp",
+   "kaynak": "binek-lav-ejderi.jpg",
+   "boyut": [
+    512,
+    461
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 12,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "ayni": "lava-seadragon"
+  },
+  "lava-seadragon": {
+   "dosya": "boss/lava-seadragon.webp",
+   "kaynak": "binek-lav-ejderi.jpg",
+   "boyut": [
+    512,
+    461
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 12,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "lava-seadragon-elder": {
+   "dosya": "boss/lava-seadragon.webp",
+   "kaynak": "binek-lav-ejderi.jpg",
+   "boyut": [
+    512,
+    461
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 12,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "ayni": "lava-seadragon"
+  },
+  "swarm-of-cinder-piranhas": {
+   "dosya": "boss/swarm-of-cinder-piranhas.webp",
+   "kaynak": "binek-koz-pirana.jpg",
+   "boyut": [
+    512,
+    376
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#09f903",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 38,
+   "atilanParca": 1,
+   "kenarSizinti": 0,
+   "jeton": "boss/swarm-of-cinder-piranhas-jeton.webp",
+   "jetonKaynak": "binek-koz-pirana.jpg"
   }
  },
  "ikinci": {
@@ -2356,29 +2530,25 @@
   },
   "manta-otter": {
    "dosya": "boss/manta-otter.webp",
-   "kaynak": "binek-samur-vatoz.jpg",
-   "kutu": [
-    0,
-    0,
-    2304,
-    1728
-   ],
+   "kaynak": "binek-samur-vatoz-eyersiz.jpg",
    "boyut": [
     512,
     273
    ],
    "hamBoyut": [
-    2304,
-    1728
+    2336,
+    1752
    ],
-   "zemin": "#fd04fb",
+   "zemin": "#fe01fe",
    "esik": [
     28,
     83
    ],
-   "icBosluk": 30,
-   "atilanParca": 2,
-   "kenarSizinti": 0
+   "icBosluk": 3,
+   "atilanParca": 1,
+   "kenarSizinti": 0,
+   "eyerli": "boss/manta-otter-eyerli.webp",
+   "eyerliKaynak": "binek-samur-vatoz.jpg"
   },
   "coral-tortoise": {
    "dosya": "boss/coral-tortoise.webp",
@@ -2485,6 +2655,116 @@
    "atilanParca": 56,
    "kenarSizinti": 0,
    "ayni": "coral-seadragon"
+  },
+  "polar-kangal": {
+   "dosya": "boss/polar-kangal.webp",
+   "kaynak": "binek-kutup-kangali-eyersiz.jpg",
+   "boyut": [
+    512,
+    330
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#fe03fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 15,
+   "atilanParca": 3,
+   "kenarSizinti": 0,
+   "eyerli": "boss/polar-kangal-eyerli.webp",
+   "eyerliKaynak": "binek-kutup-kangali.jpg"
+  },
+  "crag-goat": {
+   "dosya": "boss/crag-goat.webp",
+   "kaynak": "binek-sarp-keci-eyersiz.jpg",
+   "boyut": [
+    512,
+    429
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff01fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 6,
+   "atilanParca": 1,
+   "kenarSizinti": 0,
+   "eyerli": "boss/crag-goat-eyerli.webp",
+   "eyerliKaynak": "binek-sarp-keci.jpg"
+  },
+  "scaled-ox": {
+   "dosya": "boss/scaled-ox.webp",
+   "kaynak": "binek-pullu-okuz-eyersiz.jpg",
+   "boyut": [
+    512,
+    320
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#ff01fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "eyerli": "boss/scaled-ox-eyerli.webp",
+   "eyerliKaynak": "binek-pullu-okuz.jpg"
+  },
+  "basalt-rhino": {
+   "dosya": "boss/basalt-rhino.webp",
+   "kaynak": "binek-bazalt-gergedan-eyersiz.jpg",
+   "boyut": [
+    512,
+    319
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#0af803",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "eyerli": "boss/basalt-rhino-eyerli.webp",
+   "eyerliKaynak": "binek-bazalt-gergedan.jpg"
+  },
+  "ember-oryx": {
+   "dosya": "boss/ember-oryx.webp",
+   "kaynak": "binek-kor-oriks-eyersiz.jpg",
+   "boyut": [
+    512,
+    414
+   ],
+   "hamBoyut": [
+    2336,
+    1752
+   ],
+   "zemin": "#09f802",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "eyerli": "boss/ember-oryx-eyerli.webp",
+   "eyerliKaynak": "binek-kor-oriks.jpg"
   }
  }
 }

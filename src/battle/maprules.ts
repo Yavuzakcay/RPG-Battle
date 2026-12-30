@@ -45,6 +45,10 @@ import { damageEffects } from './damage-effects';
 import { applyEvents } from './reduce';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { groundBound, hovers, isAirborne } from './flight';
+import { batmaz } from './biyom';
+import { biyom224On } from './biyom224Surum';
+import { lavaGeldi, lavTurBasi } from './lav';
+import { lavIsisizi, stuckInLava } from './lavCore';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
@@ -275,7 +279,9 @@ const adjacentToLava = (state: BattleState, at: Offset) =>
   neighbors(at, sizeOf(state)).some((h) => tileAt(state, h).movement === 'deadly');
 
 /** Batak kuralı açık ve altıgen derin batak mı. */
-export function isBog(state: BattleState, at: Offset): boolean {
+export function isBog(state: BattleState, at: Offset, c?: Combatant): boolean {
+  // Görev BIYOM-BINEK (224+): batağa alışık yaratık batmaz.
+  if (batmaz(c)) return false;
   const bog = ruleOf(state, 'bog');
   return bog !== undefined && state.map?.tiles[at.row]?.[at.col] === bog.terrain;
 }
@@ -291,8 +297,11 @@ export function isUnderwater(state: BattleState, c: Combatant): boolean {
 
 /** Savaşçı batağa saplanmış mı (yürüyemez; çık veya çekilmeli). */
 export function stuckInBog(state: BattleState, c: Combatant): boolean {
-  return c.pos !== null && c.mapStatus.sink > 0 && ayak169(state, c).some((h) => isBog(state, h));
+  return c.pos !== null && c.mapStatus.sink > 0 && ayak169(state, c).some((h) => isBog(state, h, c));
 }
+
+/** Batağa ya da lava saplanmış mı (`escape` ve `pull` ikisinde de; lav 224+). */
+export const saplandi = (state: BattleState, c: Combatant): boolean => stuckInBog(state, c) || stuckInLava(state, c);
 
 /** Batma kuralı olan su (derin su, hendek) ve parametreleri; altıgen öyle değilse undefined. */
 function sinkingWater(state: BattleState, at: Offset): Record<string, unknown> | undefined {
@@ -305,9 +314,9 @@ function sinkingWater(state: BattleState, at: Offset): Record<string, unknown> |
 }
 
 /** Yürürken içinden geçilmemesi tercih edilen altıgen: alev, batak, buz, bulunmuş tuzak. */
-export function isRiskyHex(state: BattleState, at: Offset): boolean {
+export function isRiskyHex(state: BattleState, at: Offset, c?: Combatant): boolean {
   const t = tileAt(state, at);
-  if (t.hazard || isBog(state, at)) return true;
+  if (t.hazard || isBog(state, at, c)) return true;
   const ice = ruleOf(state, 'ice');
   if (ice && state.map?.tiles[at.row]?.[at.col] === ice.terrain) return true;
   if (state.map?.traps?.length && tuzakHexleri(state, true).some((h) => sameHex(h, at))) return true;
@@ -417,7 +426,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
   }
   const lavaEdge = ruleOf(state, 'lavaEdge');
   // MESAFE-GOVDE-3 (169+ ince ızgara): gövdenin herhangi bir altıgeni (lav kenarı, batma suyu); yaratık başına bir kez.
-  if (lavaEdge && !lavaSafe(c) && ayak169(state, c).some((h) => adjacentToLava(state, h))) {
+  if (lavaEdge && !lavaSafe(c) && !lavIsisizi(state, c) && ayak169(state, c).some((h) => adjacentToLava(state, h))) {
     events.push(damageEffect(c, 'lavaEdge', 'lav kenarında sıcak dalga', { dice: text(lavaEdge, 'damage'), type: text(lavaEdge, 'damageType') }, rng));
   }
   const bog = ruleOf(state, 'bog');
@@ -433,6 +442,7 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     const lp = obj(bog, 'lingeringPoison');
     events.push(damageEffect(c, 'bog', 'batak zehri sürüyor', { dice: text(lp, 'damage'), type: text(lp, 'damageType') }, rng));
   }
+  events.push(...lavTurBasi(state, c));
   const water = lavaSafe(c) ? undefined : ayak169(state, c).filter((h) => !(waterWalks(state, c) && isLiquidTile(tileAt(state, h)))).map((h) => sinkingWater(state, h)).find((x) => x);
   if (water && c.heavyArmor) {
     const ev = checkEffect(c, 'deepWater', 'ağır zırhla suda', skill(water.skill), num(water, 'dc'), rng, state);
@@ -533,7 +543,7 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
       { onFailCondition: ice.onFail === 'prone' ? 'Prone' : undefined, stopOnFail: ice.endsMovement === true }));
   }
   const bog = ruleOf(state, 'bog');
-  if (bog && isBog(state, at) && !walker) {
+  if (bog && isBog(state, at, c) && !walker) {
     const enter = obj(bog, 'onEnter');
     events.push({
       type: 'map_effect', rule: 'bog', targetId: c.id, text: 'batağa saplandı',
@@ -946,7 +956,7 @@ export function mapHideSources(state: BattleState, at?: Offset | null): ModeSour
  * Harita kurallarının yürüme maliyeti: tırmanma (`climb`, çıkılan her seviye için) ve derin
  * batak (`bog`, `moveCostPerHex`). Zemin maliyetinden büyükse o geçer.
  */
-export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base: number, climber = false, noBog = false): number {
+export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base: number, climber = false, noBog = false, noSnow = false): number {
   let cost = base;
   const climb = ruleOf(state, 'climb');
   const up = tileAt(state, to).height - tileAt(state, from).height;
@@ -954,7 +964,7 @@ export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base:
   const bog = ruleOf(state, 'bog');
   if (bog && isBog(state, to) && !noBog) cost = Math.max(cost, num(bog, 'moveCostPerHex'));
   // Kuyruk 29 K28b: şiddetli kar yağışında açık kar zorlu zemin.
-  cost = Math.max(cost, snowMoveCost(state, to));
+  if (!noSnow) cost = Math.max(cost, snowMoveCost(state, to));
   return cost;
 }
 
@@ -962,10 +972,22 @@ export function mapEnterCost(state: BattleState, from: Offset, to: Offset, base:
 // Tur başında (yeni tur) lav yükselmesi
 
 /** Yeni tura geçerken: uyarılan altıgenler lav olur, üstündeki (uçmayan) yaratık ölür. */
-export function roundStartMapEvents(state: BattleState): BattleEvent[] {
+export function roundStartMapEvents(state: BattleState, rng?: Rng): BattleEvent[] {
   const warn = state.map?.lavaWarning;
   if (!warn || warn.round >= state.round) return [];
   const events: BattleEvent[] = [];
+  // Görev BIYOM-BINEK (224+): altıgenler önce lav olur, üstündekiler tek denetimden (`lav.ts`) geçer.
+  if (rng && biyom224On(state)) {
+    events.push(...warn.hexes.map((h): BattleEvent => ({ type: 'tile_changed', at: h, to: '~' })));
+    let cur = applyEvents(state, events);
+    for (const c of Object.values(state.combatants)) {
+      if (!c.pos || !groundBound(c) || !warn.hexes.some((x) => ayak169(state, c).some((b) => sameHex(b, x)))) continue;
+      const evs = lavaGeldi(cur, c.id, c.pos, rng);
+      events.push(...evs);
+      cur = applyEvents(cur, evs);
+    }
+    return events;
+  }
   const dusen = new Set<string>();
   for (const h of warn.hexes) {
     events.push({ type: 'tile_changed', at: h, to: '~' });

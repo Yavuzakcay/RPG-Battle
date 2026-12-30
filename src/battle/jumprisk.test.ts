@@ -78,8 +78,13 @@ describe('lav üstünden atlama (lavJump)', () => {
     const burn = r.events.find((e) => e.type === 'map_effect' && e.rule === 'lavJump');
     expect(burn).toMatchObject({ damage: { rolls: [3, 3], type: 'fire' }, addCondition: 'Burning' });
   });
-  it('doğal 1 lava düşer (ölür); doğal 20 bonus ne olursa olsun güvenli', () => {
-    const fell = jump(arena(board([3])), 1);
+  // Lav kuralı (Görev BIYOM-BINEK, 224; kullanıcı kararı): kıyılı lava düşen yanıp kıyıya çıkar; 223 ve altı ölür.
+  it('doğal 1 lava düşer (223: ölür, 224 kıyılı lav: yanar); doğal 20 bonus ne olursa olsun güvenli', () => {
+    const yeni = jump(arena(board([3]), { hp: 200, maxHp: 200 }), 1);
+    expect(check(yeni.events)?.outcome).toBe('fell');
+    expect(yeni.state.combatants.A?.life).toBe('alive');
+    expect(yeni.state.combatants.A?.hp).toBeLessThan(200);
+    const fell = jump({ ...arena(board([3])), kuralSurumu: 223 }, 1);
     expect(check(fell.events)?.outcome).toBe('fell');
     expect(fell.state.combatants.A?.life).toBe('dead');
     expect(fell.events.some((e) => e.type === 'jumped')).toBe(false);

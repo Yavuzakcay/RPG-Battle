@@ -824,3 +824,12 @@ Binek hattı (MB1–MB8) kapandı; kalan yalnız MB6b arayüzü ve YZ önerisi.
 - Kontrollü bineğin tek saldırı istisnası `binekBag.binekEylemi` (Mercan Ejderi, Water Jet): binicinin turunda, bineğin bonus eylemiyle.
 - Binici jetonu `data/binici-yeri.json` ile bineğin sırtında.
 - Kalan: kurulumda eğitimli anahtarı, YZ savaş içi binme, Serüven'de deniz yolculuğu.
+
+---
+
+## 21. BIYOM-BINEK sonucu (kural sürümü 224)
+
+- Eğitimli liste 224+ on dört binekle genişledi (`egitimli224`).
+- Eyer: canavar kaydında `eyerli`; binici varken `src/ui/binekGorsel.ts` eyerli çizimi verir, çift ortak kutuyla çizilir.
+- Lav binekleri: `data/biyom.json` `lav`, tek denetim `src/battle/lav.ts` `lavSonucu`; binici sırtındayken korunur, düşünce lav kuralı herkes gibi işler (kıyılı lav 10d10 ve kıyı, kıyısız lav ölüm; DECISIONS.md BIYOM-BINEK).
+- Kalan: kurulumda eğitimli anahtarı, Serüven'de deniz yolculuğu.

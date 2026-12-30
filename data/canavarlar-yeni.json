@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (35; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
+ "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (45; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
  "canavarlar": [
   {
    "id": "scarecrow",
@@ -2372,6 +2372,7 @@
    "speed": 10,
    "fly": 80,
    "avatar": "boss/night-raven.webp",
+   "eyerli": "boss/night-raven-eyerli.webp",
    "abilities": {
     "str": 18,
     "dex": 16,
@@ -2426,6 +2427,7 @@
    "speed": 10,
    "fly": 80,
    "avatar": "boss/white-eagle.webp",
+   "eyerli": "boss/white-eagle-eyerli.webp",
    "abilities": {
     "str": 18,
     "dex": 14,
@@ -2479,6 +2481,514 @@
       ]
      },
      "text": "If it moved at least 20 feet straight toward the target, +1d8 Slashing",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "polar-horse",
+   "name": "Polar Horse",
+   "size": "L",
+   "ac": 11,
+   "hp": 34,
+   "speed": 40,
+   "avatar": "boss/polar-horse.webp",
+   "eyerli": "boss/polar-horse-eyerli.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 10,
+    "con": 16,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   },
+   "skills": {
+    "perception": 2
+   },
+   "darkvision": 0,
+   "cr": "1",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Hooves",
+     "bonus": 7,
+     "damage": "9 (1d8 + 5) Bludgeoning damage.",
+     "damageDice": "1d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Beast of Burden",
+   "unsupported": [
+    "Trait: Beast of Burden"
+   ],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "polar-camel",
+   "name": "Polar Camel",
+   "size": "L",
+   "ac": 12,
+   "hp": 68,
+   "speed": 40,
+   "avatar": "boss/polar-camel.webp",
+   "eyerli": "boss/polar-camel-eyerli.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 10,
+    "con": 17,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "2",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Claw",
+     "bonus": 7,
+     "damage": "9 (1d8 + 5) Slashing damage.",
+     "damageDice": "1d8+5",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Beast of Burden",
+   "unsupported": [
+    "Trait: Beast of Burden"
+   ],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "desert-bear",
+   "name": "Desert Bear",
+   "size": "L",
+   "ac": 12,
+   "hp": 93,
+   "speed": 40,
+   "avatar": "boss/desert-bear.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 12,
+    "con": 17,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "3",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 7,
+     "damage": "10 (1d10 + 5) Piercing damage.",
+     "damageDice": "1d10+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Claw",
+     "bonus": 7,
+     "damage": "10 (1d10 + 5) Slashing damage.",
+     "damageDice": "1d10+5",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Multiattack: The Desert Bear makes one Bite attack and one Claw attack.",
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "ember-axolotl",
+   "name": "Ember Axolotl",
+   "size": "L",
+   "ac": 14,
+   "hp": 102,
+   "speed": 30,
+   "avatar": "boss/ember-axolotl.webp",
+   "eyerli": "boss/ember-axolotl-eyerli.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 16,
+    "int": 2,
+    "wis": 12,
+    "cha": 8
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "3",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "8 (1d10 + 3) Piercing damage plus 3 (1d6) Fire damage.",
+     "damageDice": "1d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Bludgeoning damage.",
+     "damageDice": "1d8+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Lava Walker. Multiattack: The Ember Axolotl makes one Bite attack and one Tail attack.",
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bite": {
+     "extra": [
+      {
+       "dice": "1d6",
+       "type": "fire"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "lava-seadragon-young",
+   "name": "Young Lava Seadragon",
+   "size": "L",
+   "ac": 14,
+   "hp": 60,
+   "speed": 30,
+   "avatar": "boss/lava-seadragon.webp",
+   "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "2",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 5,
+     "damage": "8 (1d10 + 3) Piercing damage.",
+     "damageDice": "1d10+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 5,
+     "damage": "7 (1d8 + 3) Bludgeoning damage.",
+     "damageDice": "1d8+3",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    },
+    {
+     "name": "Magma Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 12, each creature in a 30-foot-long, 5-foot-wide Line. Failure: 13 (3d8) Fire damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 12,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "3d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 30,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Lava Swimmer, Magma Shell. Multiattack: The Young Lava Seadragon makes one Bite attack and one Tail attack.",
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "lava-seadragon",
+   "name": "Lava Seadragon",
+   "size": "H",
+   "ac": 16,
+   "hp": 125,
+   "speed": 30,
+   "avatar": "boss/lava-seadragon.webp",
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 18,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 4
+   },
+   "darkvision": 60,
+   "cr": "6",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 8,
+     "damage": "23 (4d8 + 5) Piercing damage.",
+     "damageDice": "4d8+5",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 8,
+     "damage": "18 (3d8 + 5) Bludgeoning damage.",
+     "damageDice": "3d8+5",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Magma Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 15, each creature in a 60-foot-long, 5-foot-wide Line. Failure: 27 (6d8) Fire damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 15,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "6d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 60,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Lava Swimmer, Magma Shell. Multiattack: The Lava Seadragon makes one Bite attack and one Tail attack.",
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "lava-seadragon-elder",
+   "name": "Elder Lava Seadragon",
+   "size": "H",
+   "ac": 18,
+   "hp": 200,
+   "speed": 30,
+   "avatar": "boss/lava-seadragon.webp",
+   "jetonOlcek": 2.5,
+   "abilities": {
+    "str": 26,
+    "dex": 14,
+    "con": 22,
+    "int": 3,
+    "wis": 13,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 5
+   },
+   "darkvision": 60,
+   "cr": "12",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 12,
+     "damage": "41 (6d10 + 8) Piercing damage.",
+     "damageDice": "6d10+8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Tail",
+     "bonus": 12,
+     "damage": "35 (6d8 + 8) Bludgeoning damage.",
+     "damageDice": "6d8+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    },
+    {
+     "name": "Magma Jet",
+     "bonus": 0,
+     "damage": "Dexterity Saving Throw: DC 18, each creature in a 90-foot-long, 5-foot-wide Line. Failure: 45 (10d8) Fire damage. Success: Half damage.",
+     "save": {
+      "ability": "dex",
+      "dc": 18,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      90,
+      90
+     ],
+     "damageDice": "10d8",
+     "damageType": "fire",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "line",
+      "sizeFt": 90,
+      "widthFt": 5,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Lava Swimmer, Magma Shell. Multiattack: The Elder Lava Seadragon makes one Bite attack and one Tail attack.",
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "swarm-of-cinder-piranhas",
+   "name": "Swarm of Cinder Piranhas",
+   "size": "M",
+   "ac": 13,
+   "hp": 45,
+   "speed": 5,
+   "avatar": "boss/swarm-of-cinder-piranhas-jeton.webp",
+   "jetonOlcek": 1.1,
+   "abilities": {
+    "str": 13,
+    "dex": 16,
+    "con": 9,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+   },
+   "skills": {
+    "perception": 0,
+    "stealth": 5
+   },
+   "darkvision": 60,
+   "cr": "2",
+   "multiattack": false,
+   "attacks": [
+    {
+     "name": "Bites",
+     "bonus": 5,
+     "damage": "8 (2d4 + 3) Piercing damage plus 7 (2d6) Fire damage.",
+     "damageDice": "2d4+3",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 1
+    }
+   ],
+   "traits": "Swarm, Lava Bound",
+   "resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [
+    "Trait: Swarm",
+    "Durum bağışıklığı: Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned"
+   ],
+   "creatureType": "beast",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bites": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "fire"
+      }
+     ],
+     "replace": {
+      "when": "selfBloodied",
+      "dice": "1d4+3",
+      "type": "piercing"
+     },
      "status": "uygulandı"
     }
    },
@@ -2937,6 +3447,99 @@
     "ada"
    ]
   },
+  "polar-horse": {
+   "tema": "Buzul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "polar-camel": {
+   "tema": "Buzul",
+   "ortam": [
+    "buzul-kamp",
+    "buzul-kayalik",
+    "buzul-acik",
+    "buzul-tapinak",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "desert-bear": {
+   "tema": "Çöl",
+   "ortam": [
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "ember-axolotl": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "lava-seadragon-young": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "lava-seadragon": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "lava-seadragon-elder": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
+  "swarm-of-cinder-piranhas": {
+   "tema": "Volkan",
+   "ortam": [
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane",
+    "derinlikler-lav-salonu"
+   ]
+  },
   "gonca-i-bukrek": {
    "tema": "Çöl",
    "ortam": [
@@ -3141,6 +3744,47 @@
    "type": "beast",
    "conditionImmunities": []
   },
+  "polar-horse": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "polar-camel": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "desert-bear": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "ember-axolotl": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "lava-seadragon-young": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "lava-seadragon": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "lava-seadragon-elder": {
+   "type": "beast",
+   "conditionImmunities": []
+  },
+  "swarm-of-cinder-piranhas": {
+   "type": "beast",
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ]
+  },
   "gonca-i-bukrek": {
    "type": "monstrosity",
    "conditionImmunities": [
@@ -3293,6 +3937,38 @@
   "white-eagle": {
    "tr": "Ak Kartal",
    "en": "White Eagle"
+  },
+  "polar-horse": {
+   "tr": "Kutup Atı",
+   "en": "Polar Horse"
+  },
+  "polar-camel": {
+   "tr": "Kutup Devesi",
+   "en": "Polar Camel"
+  },
+  "desert-bear": {
+   "tr": "Çöl Ayısı",
+   "en": "Desert Bear"
+  },
+  "ember-axolotl": {
+   "tr": "Kor Aksolotl",
+   "en": "Ember Axolotl"
+  },
+  "lava-seadragon-young": {
+   "tr": "Genç Lav Ejderi",
+   "en": "Young Lava Seadragon"
+  },
+  "lava-seadragon": {
+   "tr": "Lav Ejderi",
+   "en": "Lava Seadragon"
+  },
+  "lava-seadragon-elder": {
+   "tr": "Ulu Lav Ejderi",
+   "en": "Elder Lava Seadragon"
+  },
+  "swarm-of-cinder-piranhas": {
+   "tr": "Köz Pirana Sürüsü",
+   "en": "Swarm of Cinder Piranhas"
   },
   "gonca-i-bukrek": {
    "tr": "Gonca-i Bükrek",
@@ -4462,6 +5138,182 @@
     "tur": "action"
    }
   ],
+  "polar-horse": [
+   {
+    "anahtar": "polar-horse/trait:beast-of-burden",
+    "ad": "Beast of Burden",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "polar-horse/action:hooves",
+    "ad": "Hooves",
+    "tur": "action"
+   }
+  ],
+  "polar-camel": [
+   {
+    "anahtar": "polar-camel/trait:beast-of-burden",
+    "ad": "Beast of Burden",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "polar-camel/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "desert-bear": [
+   {
+    "anahtar": "desert-bear/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "desert-bear/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "desert-bear/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   }
+  ],
+  "ember-axolotl": [
+   {
+    "anahtar": "ember-axolotl/trait:lava-walker",
+    "ad": "Lava Walker",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "ember-axolotl/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ember-axolotl/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "ember-axolotl/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   }
+  ],
+  "lava-seadragon-young": [
+   {
+    "anahtar": "lava-seadragon-young/trait:lava-swimmer",
+    "ad": "Lava Swimmer",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon-young/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-young/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-young/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-young/trait:magma-shell",
+    "ad": "Magma Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon-young/action:magma-jet",
+    "ad": "Magma Jet (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "lava-seadragon": [
+   {
+    "anahtar": "lava-seadragon/trait:lava-swimmer",
+    "ad": "Lava Swimmer",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon/trait:magma-shell",
+    "ad": "Magma Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon/action:magma-jet",
+    "ad": "Magma Jet (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "lava-seadragon-elder": [
+   {
+    "anahtar": "lava-seadragon-elder/trait:lava-swimmer",
+    "ad": "Lava Swimmer",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon-elder/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-elder/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-elder/action:tail",
+    "ad": "Tail",
+    "tur": "action"
+   },
+   {
+    "anahtar": "lava-seadragon-elder/trait:magma-shell",
+    "ad": "Magma Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "lava-seadragon-elder/action:magma-jet",
+    "ad": "Magma Jet (Recharge 5–6)",
+    "tur": "action"
+   }
+  ],
+  "swarm-of-cinder-piranhas": [
+   {
+    "anahtar": "swarm-of-cinder-piranhas/trait:swarm",
+    "ad": "Swarm",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "swarm-of-cinder-piranhas/trait:lava-bound",
+    "ad": "Lava Bound",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "swarm-of-cinder-piranhas/action:bites",
+    "ad": "Bites",
+    "tur": "action"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
@@ -4592,6 +5444,16 @@
     "dosya": "boss/drowned-crew-yarim.webp"
    }
   ],
+  "swarm-of-cinder-piranhas": [
+   {
+    "id": "tam",
+    "ad": {
+     "tr": "Tek balık",
+     "en": "Single fish"
+    },
+    "dosya": "boss/swarm-of-cinder-piranhas.webp"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "id": "tam",
@@ -4606,6 +5468,32 @@
  "giris": {
   "gonca-i-bukrek": "boss-giris/gonca-i-bukrek.webp"
  },
+ "aile": [
+  {
+   "id": "lava-seadragon",
+   "tr": "Lav Ejderi",
+   "en": "Lava Seadragon",
+   "uyeler": [
+    "lava-seadragon-young",
+    "lava-seadragon",
+    "lava-seadragon-elder"
+   ],
+   "evre": [
+    {
+     "tr": "Genç",
+     "en": "Young"
+    },
+    {
+     "tr": "Yetişkin",
+     "en": "Adult"
+    },
+    {
+     "tr": "Ulu",
+     "en": "Elder"
+    }
+   ]
+  }
+ ],
  "anlati": {
   "scarecrow": {
    "tr": "Tarla kenarında kollarını açmış bekleyen bir korkuluk. Kimse ona bakmadığında başı döner; yolcu yaklaşınca saman göğsünün altında bir şey kıpırdar.",
@@ -4750,6 +5638,38 @@
   "white-eagle": {
    "tr": "Karlı zirvelerde ve deniz kayalıklarında yuva yapan dev bir kartal; yavruyken alışan, binicisini ömür boyu taşır.",
    "en": "A giant eagle that nests on snowy peaks and sea cliffs; one raised by hand carries its rider for life."
+  },
+  "polar-horse": {
+   "tr": "Soğuk ülkelerin iri, kalın yeleli atı; geniş toynakları karda batmaz. Buzul kampları arasında kızağı ve binicisini o taşır.",
+   "en": "The big, thick-maned horse of the cold lands; its broad hooves don’t sink in snow. It hauls sleds and riders between the glacier camps."
+  },
+  "polar-camel": {
+   "tr": "Soğuk ülkelerin beyaz tüylü, geniş pençeli devesi; karda da kumda da batmadan yürür. Çölde karşına kutup ayısı çıkacak kadar bahtsızsan, bari üstüne bin.",
+   "en": "The white-furred, broad-pawed camel of the cold lands; it walks on snow and sand alike without sinking. If your luck is so bad that you run into a polar bear in the desert, you may as well ride it."
+  },
+  "desert-bear": {
+   "tr": "Hörgücünde su ve yağ saklayan, seyrek tüylü çöl ayısı. Kuyuların çevresinde tek başına dolaşır; kimseyi sırtına almaz.",
+   "en": "A sparsely furred desert bear that stores water and fat in its hump. It roams alone around the wells and lets no one on its back."
+  },
+  "ember-axolotl": {
+   "tr": "Lav göllerinin üstünde sönmeden yürüyen, solungaçları kor gibi yanan dev bir aksolotl. Demirciler yavrularını ocak başında büyütür; büyüyünce binicisini lavın karşısına geçirir.",
+   "en": "A giant axolotl with gills that burn like embers, walking across lava lakes unharmed. Smiths raise its young beside the forge; once grown, it carries its rider across the lava."
+  },
+  "lava-seadragon-young": {
+   "tr": "Mercan Ejderi’nin lavda yaşayan akrabası; kabuğunda ilk magma çatlakları yeni parlar. Uysaldır, insana alışkındır, lav göllerinin kıyısında oynar.",
+   "en": "The Coral Seadragon’s lava-dwelling kin, the first cracks of magma just beginning to glow in its shell. It is gentle, used to people, and plays along the shores of lava lakes."
+  },
+  "lava-seadragon": {
+   "tr": "Mercan Ejderi’nin lavda yaşayan akrabası; kabuğunun çatlaklarından magma parlar. Uysaldır, insana alışkındır, lav gölünü binicisi kabuğunun üstünde aşar.",
+   "en": "The Coral Seadragon’s lava-dwelling kin, with magma glowing through the cracks of its shell. It is gentle, used to people, and crosses lava lakes with a rider on its shell."
+  },
+  "lava-seadragon-elder": {
+   "tr": "Mercan Ejderi’nin lavda yaşayan akrabası; kabuğu yüzyıllık bazalttır, yolcular onu lavın ortasında bir ada sanır. Uysaldır, insana alışkındır.",
+   "en": "The Coral Seadragon’s lava-dwelling kin; its shell is centuries-old basalt, and travelers take it for an island amid the lava. It is gentle and used to people."
+  },
+  "swarm-of-cinder-piranhas": {
+   "tr": "Lavda yaşayan, tek başına bir santimetreden küçük közlü balıklar; binlercesi tek gövde gibi yüzer. Lavdan çıkamazlar, kıyıya fazla yaklaşanı lavın içinden ısırırlar.",
+   "en": "Smoldering fish of the lava, each less than a centimeter long; thousands swim as one body. They can’t leave the lava, but they bite anyone who comes too close to its shore."
   },
   "gonca-i-bukrek": {
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
@@ -5203,6 +6123,94 @@
    "vurus": 2,
    "turGercek": 16
   },
+  "polar-horse": {
+   "cr": 1,
+   "rol": "siradan",
+   "ac": 11,
+   "hp": 34,
+   "atk": 7,
+   "dc": 12,
+   "tur": 9,
+   "vurus": 1,
+   "turGercek": 9
+  },
+  "polar-camel": {
+   "cr": 2,
+   "rol": "siradan",
+   "ac": 12,
+   "hp": 68,
+   "atk": 7,
+   "dc": 13,
+   "tur": 9,
+   "vurus": 1,
+   "turGercek": 9
+  },
+  "desert-bear": {
+   "cr": 3,
+   "rol": "siradan",
+   "ac": 12,
+   "hp": 93,
+   "atk": 7,
+   "dc": 13,
+   "tur": 20,
+   "vurus": 2,
+   "turGercek": 20
+  },
+  "ember-axolotl": {
+   "cr": 3,
+   "rol": "siradan",
+   "ac": 14,
+   "hp": 102,
+   "atk": 5,
+   "dc": 13,
+   "tur": 18,
+   "vurus": 2,
+   "turGercek": 18
+  },
+  "lava-seadragon-young": {
+   "cr": 2,
+   "rol": "siradan",
+   "ac": 14,
+   "hp": 60,
+   "atk": 5,
+   "dc": 12,
+   "tur": 14,
+   "vurus": 2,
+   "turGercek": 15
+  },
+  "lava-seadragon": {
+   "cr": 6,
+   "rol": "siradan",
+   "ac": 16,
+   "hp": 125,
+   "atk": 8,
+   "dc": 15,
+   "tur": 41,
+   "vurus": 2,
+   "turGercek": 41
+  },
+  "lava-seadragon-elder": {
+   "cr": 12,
+   "rol": "siradan",
+   "ac": 18,
+   "hp": 200,
+   "atk": 12,
+   "dc": 18,
+   "tur": 76,
+   "vurus": 2,
+   "turGercek": 76
+  },
+  "swarm-of-cinder-piranhas": {
+   "cr": 2,
+   "rol": "suru",
+   "ac": 13,
+   "hp": 45,
+   "atk": 5,
+   "dc": 11,
+   "tur": 15,
+   "vurus": 1,
+   "turGercek": 15
+  },
   "gonca-i-bukrek": {
    "cr": 27,
    "rol": "buyukBoss",
@@ -5588,6 +6596,51 @@
      }
     }
    ]
+  },
+  "lava-seadragon-young": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "lava-seadragon": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "lava-seadragon-elder": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
+    }
+   }
   },
   "gonca-i-bukrek": {
    "ozel": {

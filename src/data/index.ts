@@ -130,7 +130,9 @@ export function loadMonsters(): Promise<Monster[]> {
       const ekler = [yn.default as unknown as Ek, fz.default as unknown as Ek, cg.default as unknown as Ek, ck.default as unknown as Ek];
       for (const id of Object.keys(ekler[0]!.ebeveyn ?? {})) fuzyonEk.add(id);
       for (const [id, ad] of Object.entries((fz.default as unknown as { adlar: Record<string, { tr: string; en: string }> }).adlar)) fuzyonAdlari.set(id, ad);
-      for (const a of (fz.default as unknown as { aile: Array<{ id: string; tr: string; en: string; uyeler: string[]; evre: Array<{ tr: string; en: string }> }> }).aile)
+      // Görev BIYOM-BINEK: evreli aileler yeni yaratıklarda da (Lav Ejderi).
+      type Aile = { aile?: Array<{ id: string; tr: string; en: string; uyeler: string[]; evre: Array<{ tr: string; en: string }> }> };
+      for (const a of [fz.default, yn.default].flatMap((d) => (d as unknown as Aile).aile ?? []))
         a.uyeler.forEach((u, i) => canavarAileleri.set(u, { id: a.id, tr: a.tr, en: a.en, sira: i, evre: a.evre[i]! }));
       for (const id of (kd.default as unknown as { dexGizli: string[] }).dexGizli) gizliIkizler.add(id);
       const list = [...(k.default as unknown as { canavarlar: Monster[] }).canavarlar, ...(kd.default as unknown as { canavarlar: Monster[] }).canavarlar,

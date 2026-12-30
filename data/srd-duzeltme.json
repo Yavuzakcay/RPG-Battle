@@ -1042,6 +1042,16 @@
    "sayfa": 292,
    "surum": 103,
    "not": "Gece kuyruğu Aşama 4 (KAPSAM103): SRD aktarımında saldırı adı 'Spellcasting' (Weakening Breath metni); 103+ SRD adı ve metni (60/90 ft koni), Multiattack yerine geçmesi çalışır"
+  },
+  {
+   "dosya": "data/canavarlar-fuzyon.json",
+   "kayit": "kiwi-camel",
+   "alan": "speed",
+   "eski": 30,
+   "yeni": 60,
+   "sayfa": 0,
+   "surum": 224,
+   "not": "Görev BIYOM-BINEK (kullanıcı kararı): Deve Kuşu'nun hızı 224+ 60 ft; 223 ve altı 30 ft (füzyon kuralının ortalaması)"
   }
  ]
 }

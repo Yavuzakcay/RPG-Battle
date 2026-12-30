@@ -2147,12 +2147,12 @@ export const TR_EXTRA = {
     object: 'Nesne: bitişik kapıyı aç/kapa (serbest) ya da kilidini aç (Sleight of Hand, eylem), masayı devir (yarım örtü), mangalı dök (alev). Nesneyi kırmak için saldırı kipinde nesneye dokun.',
     dash: 'Koş (Dash): bu tur hızın kadar ek hareket kazan. Eylemini harcar; Rogue bonus eylemle yapabilir.',
     disengage: 'Geri Çekil (Disengage): bu tur düşmanların yanından fırsat saldırısı almadan uzaklaş. Eylemini harcar; Rogue bonus eylemle yapabilir.',
-    escape: 'Batağa saplandın: Athletics zarıyla kurtulmaya çalış. Eylemini harcar.',
+    escape: 'Batağa ya da lava saplandın: Athletics zarıyla kurtulmaya çalış. Eylemini harcar.',
     dive: 'Dal: eylemini kullandıktan sonra derin suya dalar (5 ft aşağı, su altı). Dalmadan önce erişimindeki karşı taraf tepkisini harcayıp Athletics kontrolüyle yakalamayı dener; başarırsa dalış olmaz. Bonus eylemini harcar.',
     escapeSpell: 'Büyü seni tutuyor (Entangle, Web): Athletics zarıyla büyünün DC\'sini geç. Eylemini harcar.',
     stand: 'Yerdesin (Prone): ayağa kalk. Hızının yarısı kadar hareket harcar; yürürken kendiliğinden kalkarsın. Yerdeyken yakın saldırılar sana avantajlı, uzaktan atışlar dezavantajlı.',
     escape_grapple: 'Yakalandın (Grappled): Athletics ya da Acrobatics zarıyla (yüksek olan) kaçış DC\'sini geç. Eylemini harcar. Yakalayan düşer ya da etkisiz kalırsa kendiliğinden kurtulursun.',
-    pull: 'Batağa saplanmış bitişik müttefikini çekip kurtarmaya çalış. Eylemini harcar.',
+    pull: 'Batağa ya da lava saplanmış bitişik müttefikini çekip kurtarmaya çalış. Eylemini harcar.',
     drop_prone: 'Yere yat (Prone): eylem ve hareket harcamaz (SRD Dropping Prone). Uzaktan atışlar sana dezavantajlı; kalkmak hızının yarısı.',
     release_grapple: 'Tuttuğun yaratığı bırak (eylemsiz; SRD Grappling). Elin boşalır: iki elli silah yeniden kullanılır.',
     shield_toggle: 'Kalkanı çıkar ya da tak (Utilize eylemi; SRD Shield). Çıkarınca AC düşer, iki elli silahla saldırabilirsin.',
@@ -2310,7 +2310,7 @@ export const TR_EXTRA = {
     surface: (list: string) => `yüzey: ${list}`, surfaceRounds: (n: number) => `${n} tur`, houseRule: 'ev kuralı',
     /** Kuyruk K56: arazi etiketleri (bilgi kartı). */
     terrainTags: { kuru: 'kuru', yanici: 'yanıcı', islak: 'ıslak', soguk: 'soğuk', sicak: 'sıcak', kayalik: 'kayalık', kumlu: 'kumlu', volkanik: 'volkanik', 'derin-su': 'derin su' } as Record<string, string>,
-    noHideMapless: 'Haritasız savaşta gizlenilmez.', alreadyHidden: (dc: number) => `Zaten gizli (DC ${dc}).`, stuck: 'Batağa saplandı.',
+    noHideMapless: 'Haritasız savaşta gizlenilmez.', alreadyHidden: (dc: number) => `Zaten gizli (DC ${dc}).`, stuck: 'Saplandı.',
     noHideHere: (name: string) => `Burada gizlenilemez (${name}); işaretli bir altıgene yürü.`,
     status: { burning: 'Yanıyor', poison: 'Zehirli', frozen: 'Donmuş', grappled: 'Yakalandı (Grappled)', prone: 'Yerde (Prone)',
       stunned: 'Sersemledi (Stunned): eylem, bonus eylem ve tepki yok; STR/DEX save otomatik başarısız; ona saldırılar avantajlı',
@@ -2384,7 +2384,7 @@ export const TR_EXTRA = {
       // Görev BOSS-ADLARI-DEX: kâğıt boss efsanevi eylemleri (ışınlanma, kendine geçici can, çekme).
       teleport: (ft: number) => `${ft} ft ışınlanır.`, buff: (d: string) => `Kendine ${d} geçici can.`, pulled: (ft: number) => ` ${ft} ft çekilir.`,
       // METIN-DUZELT PR B: oyunda olup kartta yazmayan güçler (değerler veriden).
-      phaseOnly: 'Faz 2', senses: 'Duyular', lr: (n: number) => `Başarısız kurtarma zarını başarılı sayar (günde ${n} kez).`, regen: (n: number) => `Kendi turunun başında ${n} can yeniler.`,
+      phaseOnly: 'Faz 2', senses: 'Duyular', biome: 'Alışkın zemin', lr: (n: number) => `Başarısız kurtarma zarını başarılı sayar (günde ${n} kez).`, regen: (n: number) => `Kendi turunun başında ${n} can yeniler.`,
       bonusActs: 'Bonus eylemle kullanır.', proneSave: (ab: string, dc: number) => ` Kaybeden ayrıca ${ab} kurtarma zarı (DC ${dc}) atar; bunu da kaybederse Prone olur.`,
       charge: (ft: number, ab: string, dc: number) => ` En az ${ft} ft düz koşup vurursa hedef ${ab} kurtarma zarı (DC ${dc}) atar; kaybeden Prone olur.`,
       grapple: (dc: number) => ` Hedef yakalanır (Grappled, kaçış DC ${dc}).`, drain: (tur: string) => ` Hedefin azami canı aldığı ${hasarSoz(tur)} kadar düşer.`, needs: (c: string) => ` Yalnız ${c} hedefi çeker.`,

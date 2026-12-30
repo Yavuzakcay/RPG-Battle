@@ -114,7 +114,7 @@ function al(c: Combatant, kaynak: Combatant, alanlar: ReadonlyArray<keyof Combat
   for (const a of alanlar) { if (a in k) out[a] = k[a]; else delete out[a]; }
   return out as unknown as Combatant;
 }
-const YER = ['pos', 'altitudeFt', 'altitudeGentle', 'climbing', 'burrowed', 'inWater', 'riding', 'rider', 'controlledBy', 'offFloor'] as const;
+const YER = ['pos', 'altitudeFt', 'altitudeGentle', 'climbing', 'burrowed', 'inWater', 'lavHizi', 'riding', 'rider', 'controlledBy', 'offFloor'] as const;
 /** Biçim değişimi ya da diriltme animasyonu oynayan jetonda bekleyenler: figürün eski hâlini animasyon çizer (`JetonFigur`). */
 const DONUSURKEN = ['hp', 'maxHp', 'tempHp', 'moral', 'faz', 'exhaustion', 'concentration', 'conditions', 'mapStatus'] as const;
 

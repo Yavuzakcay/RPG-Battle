@@ -5,6 +5,7 @@
  * hiçbir kartta kullanılmaz. Tembel parça: yalnız `src/screens/Dungeondex.tsx` içe aktarır.
  */
 import { egitimliBinek } from '../battle/binekMb2';
+import { alisikZeminler } from '../battle/biyom';
 import { armor, classes, fuzyonEk, isFusionMonster, isMagicItem, items, loadDescriptions, katalogMonsters, MUHUR_KAYNAK, monsters, obtainable, races, spells, spellDescriptions, trAciklama, weapons, classData, enDescriptions, loadMonsterDescriptions, loadEnMonsterDescriptions, loadClassData } from '../data';
 import { lineageName } from '../rules/lineage';
 import type { BuyusuzSilah, FazBlock, Item, Lineage, Monster, Spell, SubclassDef, Weapon } from '../data';
@@ -679,6 +680,8 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
         [L.fact.abilities, ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => `${k.toUpperCase()} ${ab[k] ?? '—'}`).join(' · ')],
         ...(m.darkvision ? [[L.fact.darkvision, L.ft(m.darkvision)] as [string, string]] : []),
         ...(duyu.length ? [[L.kat.senses, duyu.join(' · ')] as [string, string]] : []),
+        // Görev BIYOM-BINEK: zorlu arazi sayılmayan zeminler.
+        ...(((z) => (z.length ? [[L.kat.biome, z.map((a) => a[lang === 'en' ? 'en' : 'tr']).join(', ')] as [string, string]] : []))(alisikZeminler(m.id))),
         ...(m.attacks?.length ? [[L.fact.attacks, m.attacks.map((a) => a.name).join(', ')] as [string, string]] : []),
       ],
       // Kuyruk A İş 4: özellik ve eylemler (ad İngilizce, açıklama Türkçe `aciklamalar-tr-canavar.json`, `loadMonsterDescriptions`); eksikte "henüz yok".

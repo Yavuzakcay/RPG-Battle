@@ -382,6 +382,9 @@ export interface ActiveEffect {
   burrow?: true;
   /** Kuyruk 19 (SRD Ice Walk): buz ve kar zorlu arazi sayılmaz. */
   iceWalker?: true;
+  /** Görev BIYOM-BINEK (224+, `biyom.ts`): şiddetli karda açık kar zorlu değil; derin batağa ve çamura batmaz. */
+  karYurur?: true;
+  batmaz?: true;
   /** Kuyruk 19: Fire Shield: 5 ft içinden yakın dövüşle vurana karşılık hasarı. */
   retort?: { dice: string; type: string; /** Görev HAZIRLA-HEDEF (186+): büyünün yapım seviyesi (yoksa büyünün temel seviyesi). */ seviye?: number;
     /** METIN-DUZELT PR H (211+): hasar vurulanın altıgenindeki yüzeyi de etkiler (yıldırım suda yayılır). */ yuzeye?: true };
@@ -1202,6 +1205,8 @@ export interface Combatant {
   /** KQ6-8 (sürüm 82): yüzme hızı (ft; yüzücü canavar, data/yuzme-hizi.json) ve şu an suda mı (olaylardan türetilir). */
   swimFt?: number;
   inWater?: boolean;
+  /** Görev BIYOM-BINEK (224+): lavda yüzen/yürüyen lav canlısının şu anki lav hızı (ft; konumdan türetilir, `lavCore.ts` `syncLav`). */
+  lavHizi?: number;
   initiativeBonus: number;
   /** Savaş başında atılan initiative toplamı. */
   initiative: number;

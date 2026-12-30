@@ -9,7 +9,7 @@ import { zeminAdi, zeminHarfAdi } from './zeminAdi';
 import { t } from '../i18n';
 import { sameHex, type Offset } from '../rules/hex';
 import { economyBlock, preferBonus } from '../battle/economy';
-import { stuckInBog } from '../battle/maprules';
+import { saplandi } from '../battle/maprules';
 import { gizlenBaglami, HIDE_DC, hareketIfsasi, hareketYolu, hideCheck, hideRulesOf, hideSpot, hideSpotBonus, type HareketIfsasi } from '../battle/stealth';
 import { siperGizlenOn } from '../battle/siperGizlenSurum';
 import { lineOfFire } from '../battle/cover';
@@ -166,7 +166,7 @@ export function hideBlockReason(state: BattleState, actor: Combatant): string | 
   const V = t().view;
   if (!state.map || !actor.pos) return V.noHideMapless;
   if (actor.hidden) return V.alreadyHidden(actor.hidden.dc);
-  if (stuckInBog(state, actor)) return V.stuck;
+  if (saplandi(state, actor)) return V.stuck;
   if (siperGizlenOn(state)) {
     const c = hideCheck(state, actor, actor.pos, gizlenBaglami(state, actor, true));
     const adi = (id: string | null) => state.combatants[id ?? '']?.name ?? '';

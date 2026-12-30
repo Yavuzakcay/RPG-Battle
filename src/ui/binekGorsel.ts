@@ -4,6 +4,7 @@
  * `binekFigur.ts`. Yalnız savaş parçasında; ana parça bu modülü içe aktarmaz.
  */
 import gorsel from '../../data/binek-gorsel.json';
+import { katalogMonsters } from '../data';
 import { fliesOrHovers } from '../battle/flight';
 import type { BattleState, Combatant } from '../battle/types';
 import { BINEK_KLASOR, figurOf } from './binekFigur';
@@ -31,15 +32,29 @@ export function binekKimligi(state: Pick<BattleState, 'combatants'>, b: Combatan
 
 const kopyalar = new WeakMap<Combatant, Combatant>();
 const durumlar = new WeakMap<object, unknown>();
-/** Çizim için savaş durumu: çağrılan bineklerin görseli yerinde (binek yoksa durumun kendisi). Kayda ve komuta girmez. */
+/**
+ * Görev BIYOM-BINEK: üstünde binici varken eyerli çizim (canavar kaydında `eyerli`; varsayılan görsel eyersiz). Jetonun görselinden
+ * bulunur, düdükle çağrılan ve adı değişen yaratıkta da işler.
+ */
+let eyerler: Map<string, string> | null = null;
+function eyerliGorsel(c: Combatant): string | null {
+  if (!c.rider || !c.avatar.src) return null;
+  if (!eyerler) {
+    const m = new Map(katalogMonsters.flatMap((x) => (x.eyerli && x.avatar ? [[x.avatar, x.eyerli] as const] : [])));
+    if (!m.size) return null; // canavar verisi daha yüklenmedi
+    eyerler = m;
+  }
+  return eyerler.get(c.avatar.src) ?? null;
+}
+/** Çizim için savaş durumu: binicili bineğin eyerli görseli, çağrılan bineklerin görseli yerinde (binek yoksa durumun kendisi). Kayda ve komuta girmez. */
 export function binekliDurum<S extends BattleState>(state: S): S {
   const hazir = durumlar.get(state);
   if (hazir) return hazir as S;
   const degisen: Record<string, Combatant> = {};
   for (const c of Object.values(state.combatants)) {
     const ad = c.summon ? binekKimligi(state, c) : null;
-    if (!ad) continue;
-    const src = `${BINEK_KLASOR}${ad}.webp`;
+    const src = ad ? `${BINEK_KLASOR}${ad}.webp` : eyerliGorsel(c);
+    if (!src) continue;
     let k = kopyalar.get(c);
     if (k?.avatar.src !== src) kopyalar.set(c, k = { ...c, avatar: { ...c.avatar, src, fallbacks: [c.avatar.src, ...(c.avatar.fallbacks ?? [])] } });
     degisen[c.id] = k;

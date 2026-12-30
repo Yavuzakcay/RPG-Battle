@@ -1,10 +1,12 @@
-// Görev KESIM-VE-EKLEME B, FUZYON-50 ve FUZYON-56: füzyon hayvanların taban kaydı (26 + 20 + 6 + BINEK-DENIZ-HAVA 3), iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
+// Görev KESIM-VE-EKLEME B, FUZYON-50 ve FUZYON-56: füzyon hayvanların taban kaydı (26 + 20 + 6 + BINEK-DENIZ-HAVA 3 + BIYOM-BINEK 5), iki ebeveynden (kural `src/rules/fuzyon.ts`; elle sayı yok).
 //   npx vite-node scripts/fuzyon-canavarlar.ts            → data/canavarlar-fuzyon.json + açıklamalar (TR/EN) + belge bölümü
 //   npx vite-node scripts/fuzyon-canavarlar.ts -- --tablo → yalnız tabloyu yazdırır
 // Ebeveyn adları SRD 5.2.1 canavar adları; SRD'de olmayan hayvanlar için stat vekili (vekil yalnız sayı/özellik kaynağı, ad olarak geçmez).
 // @ts-expect-error: .mjs tablo modülü (tip bildirimi yok)
 import { FUZYON_ANLATI, FUZYON_EK_NOT } from './lib/yeni-anlati.mjs';
 import fs from 'node:fs';
+// @ts-expect-error: .mjs modülü (tip bildirimi yok)
+import { lavOzelligi } from './lib/lav-ozelligi.mjs';
 import { P, aciklamaYaz, belgeBolumu, featKey } from './lib/katalog-cikti.mjs';
 import type { CreatureSize, Monster } from '../src/data/types';
 import { fuzyonUret, type FuzyonBoyut, type FuzyonIstisna, type FuzyonEbeveyn, type FuzyonSonuc } from '../src/rules/fuzyon';
@@ -109,6 +111,19 @@ const V218 = {
   pleziozor: { id: 'plesiosaurus', tr: 'Plesiozor', en: 'Plesiosaur' }, // uzun boyunlu ısırık (10 ft)
   denizKaplumbagasi: { id: 'archelon', tr: 'Deniz kaplumbağası', en: 'Sea turtle' }, // Amphibious, Multiattack
 } as const;
+/** BIYOM-BINEK vekilleri (vekil yeniden kullanılır; boy, CR, hız ve sayılar `istisna`da). */
+const V224 = {
+  kangal: { id: 'mastiff', tr: 'Sivas kangalı', en: 'Sivas kangal' }, // iri çoban köpeği
+  dagKecisi: { id: 'giant-goat', tr: 'Dağ keçisi', en: 'Mountain goat' }, // tırmanan, tos vuran
+  geko: { id: 'giant-lizard', tr: 'Geko', en: 'Gecko' }, // Spider Climb
+  miskOkuzu: { id: 'mule', tr: 'Misk öküzü', en: 'Musk ox' }, // yük hayvanı (Beast of Burden)
+  pangolin: { id: 'giant-badger', tr: 'Pangolin', en: 'Pangolin' }, // toprakta avlanan, dayanıklı küçük memeli
+  oriks: { id: 'elk', tr: 'Oriks', en: 'Oryx' }, // hızlı, boynuzlu otçul (hücum)
+  kertenkele: { id: 'giant-lizard', tr: 'Kertenkele', en: 'Lizard' },
+} as const;
+const BUZUL = ['buzul-kamp', 'buzul-kayalik', 'buzul-acik', 'buzul-tapinak'];
+const DAGLIK = ['dag', 'dag-karakol', 'dag-kayalik', 'dag-kopru', 'dag-nobetci'];
+const VOLKAN = ['volkan', 'isinlanma-salonu', 'lav-tapinagi', 'kanyon-koprusu', 'volkanik-demirhane', 'derinlikler-lav-salonu'];
 const KIYI = ['gemi', 'ada', 'orman-heykel-golu', 'hapishane-iskele'];
 /** Mercan Ejderi'nin binici bağı (`src/battle/katalog109Ozel.ts` `mountBondEvents`; `binekEylemi`: `src/battle/binekMb2.ts`). */
 const MERCAN_KABUGU: Tanim['bag'] = {
@@ -149,7 +164,7 @@ const TANIMLAR: Tanim[] = [
   { id: 'silkbat', en: 'Silkbat', tr: 'İp Yarasası', a: 'bat', b: 'spider' },
   { id: 'horned-tyrant', en: 'Horned Tyrant', tr: 'Boynuzlu Tiran', a: 'tyrannosaurus-rex', b: 'triceratops' },
   { id: 'lanternfin', en: 'Lanternfin', tr: 'Fener Yunusu', a: VEKIL.yunus, b: VEKIL.fenerBaligi },
-  { id: 'kiwi-camel', en: 'Camel Bird', tr: 'Deve Kuşu', a: 'camel', b: VEKIL.kivi },
+  { id: 'kiwi-camel', en: 'Camel Bird', tr: 'Deve Kuşu', a: 'camel', b: VEKIL.kivi, istisna: { hiz: { walk: 60 } } },
   { id: 'bearhound', en: 'Bearhound', tr: 'Ayı Köpek', a: 'polar-bear', b: VEKIL.altinKopek },
   { id: 'trunk-penguin', en: 'Trunk Penguin', tr: 'Hortumlu Penguen', a: 'elephant', b: VEKIL.penguen },
   { id: 'hornback-ape', en: 'Hornback Ape', tr: 'Gergedan Maymun', a: 'giant-ape', b: 'rhinoceros' },
@@ -221,6 +236,17 @@ const TANIMLAR: Tanim[] = [
     bite: '4d8', tail: '3d8', dc: 15, zar: '6d8', uzunlukFt: 60 }),
   mercan('coral-seadragon-elder', 'Elder Coral Seadragon', 'Ulu Mercan Ejderi', { cr: '12', size: 'H', hp: 200, ac: 18, yuzme: 80, yetenek: { str: 26, dex: 14, con: 22 },
     bite: '6d10', tail: '6d8', dc: 18, zar: '10d8', uzunlukFt: 90, jetonOlcek: 2.5 }),
+  // Görev BIYOM-BINEK: beş biyom bineği. Kor Oriks ve Bazalt Gergedan lava dayanır (`data/biyom.json` `lav`).
+  { id: 'polar-kangal', en: 'Polar Kangal', tr: 'Kutup Kangalı', a: 'polar-bear', b: V224.kangal, boyut: 'ortalama', yeni: true, ortamEk: [...BUZUL, ...DAGLIK],
+    istisna: { cr: '2', size: 'L', hp: 60, ac: 13, hiz: { walk: 60, swim: 0 }, yetenek: { str: 18, dex: 14, con: 16 }, saldiri: { Rend: { ad: 'Claw', zar: '1d6' }, Bite: { ad: 'Bite', zar: '1d6' } } } },
+  { id: 'crag-goat', en: 'Crag Goat', tr: 'Sarp Keçi', a: V224.dagKecisi, b: V224.geko, boyut: 'ortalama', yeni: true, ortamEk: DAGLIK,
+    istisna: { cr: '1', size: 'L', hp: 45, ac: 14, hiz: { walk: 50, climb: 40 }, yetenek: { str: 17, dex: 16, con: 14 }, saldiri: { Ram: { ad: 'Ram', zar: '2d6' }, Bite: { ad: 'Bite', zar: '1d8' } } } },
+  { id: 'scaled-ox', en: 'Scaled Ox', tr: 'Pullu Öküz', a: V224.miskOkuzu, b: V224.pangolin, boyut: 'ortalama', yeni: true, ortamEk: [...DAGLIK, ...BUZUL],
+    istisna: { cr: '3', size: 'L', hp: 75, ac: 17, hiz: { walk: 30, burrow: 0 }, yetenek: { str: 20, dex: 8, con: 18 }, saldiri: { Hooves: { ad: 'Gore', tur: 'piercing', zar: '2d8' }, Bite: { ad: 'Tail', tur: 'slashing', zar: '1d8' } } } },
+  { id: 'basalt-rhino', en: 'Basalt Rhino', tr: 'Bazalt Gergedan', a: 'rhinoceros', b: 'ankylosaurus', boyut: 'ortalama', yeni: true, ortamEk: VOLKAN,
+    istisna: { cr: '5', size: 'H', hp: 115, ac: 17, hiz: { walk: 30 }, yetenek: { str: 22, dex: 8, con: 18 }, ozellikEk: [{ ebeveyn: 'mule', ad: 'Beast of Burden' }], bagisik: ['fire'] } },
+  { id: 'ember-oryx', en: 'Ember Oryx', tr: 'Kor Oriks', a: V224.oriks, b: V224.kertenkele, boyut: 'ortalama', yeni: true, ortamEk: [...VOLKAN, 'col', 'col-gemi-enkazi', 'col-sutun-harabesi', 'col-vaha', 'col-kanyon-nehri'],
+    istisna: { cr: '2', size: 'L', hp: 60, ac: 14, hiz: { walk: 60, climb: 0 }, yetenek: { str: 18, dex: 14, con: 15 }, ozellikYok: ['Spider Climb'], bagisik: ['fire'], saldiri: { Ram: { ad: 'Gore', tur: 'piercing', zar: '2d10' }, Bite: { ad: 'Bite', zar: '1d8' } } } },
 ];
 /** BINEK-DENIZ-HAVA: tek hayvanın evreleri (füzyon sayısında bir; düdük penceresinde yan yana, aile adıyla). */
 const AILELER = [{ id: 'coral-seadragon', tr: 'Mercan Ejderi', en: 'Coral Seadragon', uyeler: ['coral-seadragon-young', 'coral-seadragon', 'coral-seadragon-elder'],
@@ -232,7 +258,7 @@ const MON = oku<Monster[]>('data/monsters.json');
 const SRD = oku<{ monsters: Record<string, { speed?: Record<string, number>; senses?: Record<string, number> }> }>('data/srd/monsters.json').monsters;
 const RIDERS = oku<{ attacks: Record<string, unknown> }>('data/attack-riders.json').attacks;
 const ORTAM = oku<Array<{ id: string; ortam?: string[] }>>('data/monster-ortamlari.json');
-const GORSEL = oku<{ fuzyon: Record<string, { dosya: string }> }>('data/yeni-canavar-gorsel.json');
+const GORSEL = oku<{ fuzyon: Record<string, { dosya: string; eyerli?: string }> }>('data/yeni-canavar-gorsel.json');
 const TR = oku<{ canavar: Record<string, string> }>('data/aciklamalar-tr-canavar.json').canavar;
 const EN = oku<{ canavar: Record<string, string> }>('data/aciklamalar-en-canavar.json').canavar;
 
@@ -321,15 +347,18 @@ const DEFS: Def[] = TANIMLAR.map((t) => {
   const A = ebeveyn(t.a), B = ebeveyn(t.b);
   const avatar = GORSEL.fuzyon[t.id]?.dosya;
   if (!avatar || !fs.existsSync(P(`public/${avatar}`))) console.warn(`görsel yok: ${t.id}`);
+  const eyerli = GORSEL.fuzyon[t.id]?.eyerli;
   const s = fuzyonUret({ id: t.id, name: t.en, avatar, ...(t.boyut ? { boyut: t.boyut } : {}), ...(t.istisna ? { istisna: t.istisna } : {}) }, A, B);
   const features: Def['features'] = [];
   for (const o of s.secim.ozellikler) {
     const k = `${o.ebeveyn}/trait:${slug(o.ad)}`;
     if (!TR[k] || !EN[k]) console.warn(`özellik açıklaması yok: ${k}`);
-    const e = o.ebeveyn === A.m.id ? A : B;
+    const e = o.ebeveyn === A.m.id ? A : o.ebeveyn === B.m.id ? B : ebeveyn(o.ebeveyn);
     const not = SAVAS_DISI[o.ad];
     features.push(['trait', o.ad, trAd(TR[k] ?? '') + (not ? ` ${not.tr}` : ''), enAd(EN[k] ?? '', e, t.en) + (not ? ` ${not.en}` : '')]);
   }
+  if (eyerli) s.rec.eyerli = eyerli; // BIYOM-BINEK: binici üstündeyken çizilen görsel
+  for (const l of lavOzelligi(t.id) as Array<[string, string, string, string]>) features.push(l);
   if (t.bag) features.push(['trait', t.bag.en, t.bag.metin.tr, t.bag.metin.en]);
   const atk = s.rec.attacks.filter((a) => !a.area);
   if (s.rec.multiattack) {
@@ -397,11 +426,11 @@ if (process.argv.includes('--tablo')) {
 // ------------------------------------------------------------------ çıktı
 const ids = new Set(DEFS.map((d) => d.t.id));
 const ours = (id: string) => ids.has(id);
-const KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'jetonOlcek', 'abilities', 'darkvision', 'cr', 'multiattack', 'attacks', 'traits', 'packTactics',
+const KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'eyerli', 'jetonOlcek', 'abilities', 'darkvision', 'cr', 'multiattack', 'attacks', 'traits', 'packTactics', 'immunities',
   'unsupported', 'creatureType', 'kaynak', 'riders'] as const;
 const pick = (o: Monster) => Object.fromEntries(KEYS.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 const cikti = {
-  _not: 'Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56, BINEK-DENIZ-HAVA: 55 füzyon hayvanın 57 taban kaydı (Mercan Ejderi üç evre, `aile`) (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.',
+  _not: 'Görev KESIM-VE-EKLEME B, FUZYON-50, FUZYON-56, BINEK-DENIZ-HAVA, BIYOM-BINEK: 60 füzyon hayvanın 62 taban kaydı (Mercan Ejderi üç evre, `aile`) (iki ebeveynin ortalaması; kural src/rules/fuzyon.ts, tablo harita/belgeler/YENI-CANAVARLAR-TASARIM.md §5). `npx vite-node scripts/fuzyon-canavarlar.ts` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: fuzyon`, tür Beast); `loadMonsters` `katalogMonsters` dizisine ekler (SRD listesi 330 kalır; Wild Shape/Polymorph havuzuna bütün Beast kayıtları kural sürümü 123+ girer: src/battle/fuzyonBicim.ts). `kaynak`: iki ebeveynin kimliği (vekilde vekil kaydın kimliği, `vekil` gerçek hayvan adı). `yer`: grup "Füzyon" ve ortam (ebeveyn ortamlarının birleşimi). `dex`: Dungeondex yan tablosu. `adlar`: TR/EN ad. `ebeveyn`: Dungeondex\'te yazan ebeveyn adları. `ozellikler`: Dungeondex özellik/eylem listesi. `cr`: etiket ve CR tahmincisi (data/cr-tahmini.json). `secenek` (FUZYON-50): üretim seçenekleri (boyut kuralı; `ucmaYok`/`yalnizStat` ebeveyn kimlikleri), test aynı seçeneklerle yeniden üretir.',
   canavarlar: DEFS.map((d) => pick(d.s.rec)),
   kaynak: Object.fromEntries(DEFS.map((d) => [d.t.id, [d.A.m.id, d.B.m.id]])),
   vekil: Object.fromEntries(DEFS.filter((d) => d.A.vekil || d.B.vekil).map((d) => [d.t.id, Object.fromEntries([d.A, d.B].filter((e) => e.vekil).map((e) => [e.m.id, e.vekil]))])),

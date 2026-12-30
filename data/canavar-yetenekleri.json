@@ -2081,5 +2081,11 @@
     "recharge": 5
    }
   ]
+ },
+ "swarm-of-cinder-piranhas": {
+  "passive": {
+   "swarm": true,
+   "yarali": true
+  }
  }
 }

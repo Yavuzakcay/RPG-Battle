@@ -40,6 +40,7 @@ import { havaOn } from './havaSurum';
 import { havaArada, havaKapali } from './hava';
 import { hexToFt, adjacentFt, dataHexes, hexesWithin } from '../rules/hexScale';
 import { nesneUzak166, uzak166 } from './mesafe166';
+import { batmaz } from './biyom';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
 const str = (v: unknown, d: string): string => (typeof v === 'string' ? v : d);
@@ -125,7 +126,7 @@ export function wildsEnterEvents(state: BattleState, c: Combatant, at: Offset, r
     }
   }
   const mud = ruleOf(state, 'sinkMud');
-  if (mud && c.heavyArmor && tileCh(state, at) === str(mud.terrain, 'n')) {
+  if (mud && c.heavyArmor && !batmaz(c) && tileCh(state, at) === str(mud.terrain, 'n')) {
     const ev = checkEffect(mover, 'sinkMud', 'ağır zırhla çamura batıyor', 'athletics', num(mud.dc, 10), rng, state);
     if (!ev.roll?.success) ev.stopMovement = true;
     events.push(ev);

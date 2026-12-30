@@ -64,7 +64,8 @@ import { readyOn } from './battle/readySurum';
 import { READY_DRAFT, ReadyPanel, type ReadyDraft } from './ui/ReadyPanel';
 import { HOSTILE_COMMANDS, crossProbe } from './ui/crossTarget';
 import { bodyAt, bodyOf, isMultiHex } from './battle/body';
-import { dimLightOn, optionalRules, ruleOf, stuckInBog } from './battle/maprules';
+import { dimLightOn, optionalRules, ruleOf, saplandi } from './battle/maprules';
+import { cekmeyeBitisik } from './battle/mapcommands';
 import { standUpProblem } from './battle/grapple';
 import { rageProblem, recklessProblem } from './battle/rage';
 import { CUNNING, cunningOptions, hasTrait, usedThisTurn } from './battle/classTraits';
@@ -85,7 +86,7 @@ import { flyCapFt } from './battle/altitude';
 import { cloudBaseFt, cloudCastProblem, cloudPointProblem, cloudRing, stormSourceOf } from './battle/cloud';
 import { speedZero as hasSpeedZero } from './rules/conditions';
 import { distance, hexKey, sameHex, type Offset } from './rules/hex';
-import { adjacentFt, adjacentHexes, dikeyFtWithin, dikeyHexes, ftToHex, hexToFt } from './rules/hexScale';
+import { adjacentFt, dikeyFtWithin, dikeyHexes, ftToHex, hexToFt } from './rules/hexScale';
 import { SKILLS, SKILL_IDS, skillBonus } from './rules/skills';
 import { GM_CONTEXT, contextFor, dispatch, setDispatchSink, type RemotePrompt, type Session, type SessionWatch } from './ui/session';
 import type { UzakKomut } from './room/host';
@@ -1639,7 +1640,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     }
     if (mode === 'pull' && actor?.pos) {
       return new Set(Object.values(state.combatants)
-        .filter((c) => c.side === actor.side && c.id !== actor.id && c.pos && uzak166(state, c, actor) === adjacentHexes(state) && stuckInBog(state, c))
+        .filter((c) => c.side === actor.side && c.id !== actor.id && c.pos && saplandi(state, c) && cekmeyeBitisik(state, actor, c))
         .map((c) => c.id));
     }
     return new Set<string>();
@@ -2344,12 +2345,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       act: () => run({ type: 'release_grapple', actorId, targetId: h.id }) })) : []),
     ...(karar101On(state) && actor.shieldAc !== undefined ? [{ key: 'shield_toggle', label: actor.shieldOff ? N.shieldOn : N.shieldOff, reason: why({ type: 'shield_toggle', actorId }) ?? undefined,
       act: () => run({ type: 'shield_toggle', actorId }) }] : []),
-    ...(stuckInBog(state, actor) ? [{ key: 'escape', label: N.escape, reason: why({ type: 'escape', actorId }) ?? undefined, act: () => run({ type: 'escape', actorId }) }] : []),
+    ...(saplandi(state, actor) ? [{ key: 'escape', label: N.escape, reason: why({ type: 'escape', actorId }) ?? undefined, act: () => run({ type: 'escape', actorId }) }] : []),
     // CILA: büyünün tuttuğu yaratık (Entangle, Web) eylemle Athletics kontrolüyle kurtulur.
     // Görev TE99: yanan yaratık (Alchemist's Fire, 99+) aynı düğmeyle eylem harcayıp Prone olarak söndürür.
-    ...(!stuckInBog(state, actor) && actor.effects?.some((e) => e.escapeCheck || e.ongoing?.extinguish) ? [{ key: 'escapeSpell', label: isBuried(actor) ? B.k66.escapeRubble : actor.effects?.some((e) => e.ongoing?.extinguish) ? N.extinguish : N.escapeSpell, reason: why({ type: 'escape', actorId }) ?? undefined, act: () => run({ type: 'escape', actorId }) }] : []),
+    ...(!saplandi(state, actor) && actor.effects?.some((e) => e.escapeCheck || e.ongoing?.extinguish) ? [{ key: 'escapeSpell', label: isBuried(actor) ? B.k66.escapeRubble : actor.effects?.some((e) => e.ongoing?.extinguish) ? N.extinguish : N.escapeSpell, reason: why({ type: 'escape', actorId }) ?? undefined, act: () => run({ type: 'escape', actorId }) }] : []),
     ...(actor.pos && Object.values(state.combatants).some((c) => c.side === actor.side && c.id !== actor.id && c.pos && actor.pos
-      && uzak166(state, c, actor) === adjacentHexes(state) && stuckInBog(state, c))
+      && saplandi(state, c) && cekmeyeBitisik(state, actor, c))
       ? [{ key: 'pull', label: N.pull, reason: why({ type: 'pull', actorId, targetId: '' }) ?? undefined, act: () => { reset(); setMode('pull'); setMenuOpen(false); } }] : []),
     ...(hasFeature('actionSurge') ? [{ key: 'surge', label: N.surge,
       reason: resourceLeft(actor, 'actionSurge') <= 0 ? Y.surgeUsed : actor.economy.surged ? Y.surgeTurn

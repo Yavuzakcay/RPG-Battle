@@ -34,6 +34,7 @@ export default function PreviewCard(props: { state: BattleState; cmd: Command | 
           {l.healing.max > 0 && <span>{P.heal(rangeText(l.healing))}</span>}
           {l.killP > 0.01 && !hpModeFor(props.state.combatants[l.id]) && <span>{P.kill(pct(l.killP))}</span>}
           {l.movedTo && <span>{P.moved(hexText(l.movedTo))}</span>}
+          {l.lav && <em className="warn">{motorText(l.lav)}</em>}
           {l.teleportedTo && <span>{P.teleport(hexText(l.teleportedTo))}</span>}
           {full && l.conditions.length > 0 && <small>{P.conditions}: {l.conditions.map(motorText).join(', ')}</small>}
           {full && l.reasons.length > 0 && <small>{l.reasons.map(motorText).join(' · ')}</small>}

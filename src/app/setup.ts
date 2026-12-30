@@ -34,6 +34,7 @@ import type { CharacterSheet } from '../rules/stats';
 import { teslimOldu } from '../battle/teslimSurum';
 import { describeEvents } from '../ui/log';
 import { GM_CONTEXT, createSession, diceRoll, dispatch, type Session } from '../ui/session';
+import { lavaBagli, lavKaro, lavVar } from '../battle/lavCore';
 
 /** GM'in elle tanımladığı canavar (tek saldırılı). */
 export interface CustomMonsterInput {
@@ -396,6 +397,9 @@ export function createMapBattle(
     // v2 (3 ft): kalabalık düşman bölgeden daha uzağa (30 ft) taşabilir; karşı tarafın bölgesine konmaz.
     const yakin = map.izgara === 2 ? nearZone(session.state, zone, 10, zones[c.side === 'party' ? 'enemies' : 'party']) : null;
     const list = yakin ? [...zone, ...yakin] : multi && isMultiHex(session.state, c) ? [...zone, ...nearZone(session.state, zone)] : zone;
+    // Görev BIYOM-BINEK (224+): lavdan çıkamayan (Köz Pirana) lavı olan haritada bölgesine en yakın lava yerleşir.
+    const lavYeri = lavaBagli(session.state, c) && lavVar(session.state) ? nearZone(session.state, zone, 99, zones.party).filter((h) => lavKaro(session.state, h)) : [];
+    if (lavYeri.length && placeAt(c.id, lavYeri, lavYeri)) continue;
     if (choice.suda?.has(c.id) && placeAt(c.id, suYerleri(session.state, zone, zones.party), suYerleri(session.state, zone, zones.party))) continue;
     if (c.asleep && sleeping) placeAt(c.id, [ruleHex(session.state, sleeping.at)]);
     else if (!c.civilian) placeAt(c.id, list, c.side === 'party' ? choice.partyStart : undefined);

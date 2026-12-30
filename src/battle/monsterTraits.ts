@@ -13,6 +13,7 @@ import { ws92On } from './ws92Surum';
 import ws92Data from '../../data/ws92.json';
 import { getMonster, monsterSpells, spells, type Monster } from '../data';
 import { hasDarkness } from './maprules';
+import { biyomEtkisi } from './biyom';
 import { monsterAt } from './srdD1';
 import { masterExceptions } from './srdD3';
 import { srdD3On } from './srdD3Surum';
@@ -68,6 +69,8 @@ export function monsterTraitParts(state: BattleState, c: Combatant, m0?: Monster
           : { on: ['start', 'enter'], once: true, targets: 'enemies', damageType: 'fire', color: '#ff7a33', icon: '🔥' } });
     }
   }
+  // Görev BIYOM-BINEK (224+): alışık olduğu zemin zorlu arazi sayılmaz, batırmaz.
+  Object.assign(fx, biyomEtkisi(state, kimlik));
   // Görev D3 (89+): efendi istisnası (Vampire Familiar: efendisi Vampire'dan Charmed olur; `data/srd-d3.json`).
   const except = srdD3On(state) && fx.immune?.length ? masterExceptions(kimlik) : undefined;
   if (except) {

@@ -19,6 +19,7 @@ import { auraStepEvents } from './features';
 import { zoneStepEvents } from './zones';
 import { hitEffect } from './maprules';
 import { forcedMoveEvents, pushOutcome } from './forced';
+import { biyom224On } from './biyom224Surum';
 import { teleportEvent, teleportHexes, teleportProblem, type TeleportSpec } from './teleport';
 import { globalRule } from './ruleControl';
 import { houseRule } from './houseRules';
@@ -234,6 +235,14 @@ export function forcedMove(state: BattleState, targetId: string, mode: ForcedMod
         current = applyEvents(current, evs);
       }
       break;
+    }
+    // Görev BIYOM-BINEK (224+): lavın üstünden itilen, itme bitene ya da lav tükenene dek sürüklenir; sonucu durduğu altıgen belirler.
+    if (out.kind === 'lava' && step < total - 1 && biyom224On(current)) {
+      const gecti: BattleEvent[] = [{ type: 'pushed', targetId, from: here, to: out.to, by }];
+      const sonra = applyEvents(current, gecti), t2 = sonra.combatants[targetId] as Combatant;
+      const n2 = mode === 'pull' && mesafe166On(sonra) && cekenBitisik(sonra, t2, o.origin) ? null : nextHex(sonra, out.to, mode, o);
+      const o2 = n2 === null || n2 === 'edge' || cageStepBlocked(sonra, out.to, n2) ? null : pushOutcome(sonra, t2, out.to, n2);
+      if (o2?.ok && o2.kind === 'lava') { events.push(...gecti); current = sonra; continue; }
     }
     const evs = forcedMoveEvents(current, targetId, out, by, rng);
     events.push(...evs);

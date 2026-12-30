@@ -39,7 +39,10 @@ import { mountControlled } from './binekMb2';
 import { adjacent3D } from './adjacency';
 import { bandOf } from './cells';
 import { climbs, flySpeed } from './flight';
-import { bodyFitProblem, occupantAt, placeProblem, stackFitProblem } from './movement';
+import { bodyFitProblem, occupantAt, placeProblem, stackFitProblem, terrainAt } from './movement';
+import { isStandable } from '../map/terrain';
+import { biyom224On } from './biyom224Surum';
+import { lavaBagli, lavda, lavKaro, stuckInLava } from './lavCore';
 import { slabsAt } from './stand';
 import { anyRiders, bodyOutsideSpots, fallOffSpot, riderOnMount } from './riderCore';
 import { bodyAt, covers, isMultiHex53 } from './body';
@@ -55,8 +58,10 @@ const halfSpeed = (state: Pick<BattleState, 'kuralSurumu' | 'hexFeet'>, c: Comba
 const occupied = (state: BattleState, h: Offset) => Object.values(state.combatants).some((o) => o.hp > 0 && !!o.pos && sameHex(o.pos, h) && !o.summon?.gone);
 
 function freeNeighbor(state: BattleState, at: Offset): Offset | null {
+  // Görev BIYOM-BINEK (224+): binici düşerken ya da inerken lava ve engele konmaz.
+  const uygun = (h: Offset) => !biyom224On(state) || !state.map || isStandable(terrainAt(state, h));
   const size = { cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 };
-  return neighbors(at, size).find((h) => !occupied(state, h)) ?? null;
+  return neighbors(at, size).find((h) => !occupied(state, h) && uygun(h)) ?? null;
 }
 
 export { anyRiders, riderOnMount, riderStackFt } from './riderCore';
@@ -64,10 +69,13 @@ export { anyRiders, riderOnMount, riderStackFt } from './riderCore';
 export function mountProblem(state: BattleState, actor: Combatant, mountId: string): string | null {
   if (!globalRule(state, 'srdK19')) return 'Binek kuralları bu kural sürümünde ya da Game Master ayarında kapalı.';
   if (actor.riding) return 'Zaten bir bineğin üstündesin.';
+  // Görev BIYOM-BINEK (224+): lavdan çıkamayan yaratık bineğe binmez.
+  if (lavaBagli(state, actor)) return `${actor.name} lavdan çıkamaz.`;
   const m = state.combatants[mountId];
   if (!m || m.hp <= 0 || m.id === actor.id) return 'Binek bulunamadı.';
   if (m.side !== actor.side) return 'Yalnızca gönüllü (dost) bir yaratığa binilir.';
   if (m.rider) return 'Bineğin üstünde zaten biri var.';
+  if (stuckInLava(state, m)) return 'Lava saplanmış bineğe binilmez.';
   // Görev BOYUT-ALT-SINIF (193+): ikisinin kendi boyu (kalıcı büyüme sayılmaz).
   if (sizeRank(kendiBoy(m)) <= sizeRank(kendiBoy(actor))) return 'Binek senden en az bir boy büyük olmalı.';
   // Kuyruk MB7 (70+): çağrılan yaratığa yalnız binek kuralı varsa binilir (Find Steed, Phantom Steed, paket `binek`).
@@ -145,7 +153,7 @@ function dismount69(state: BattleState, actor: Combatant, to?: Offset, toFt?: nu
     return dismountTail(state, actor, at, ft, alt);
   }
   const at = to ?? (actor.pos ? neighbors(actor.pos, size).find(free) ?? null : null);
-  if (!at || !actor.pos || distance(actor.pos, at) !== adjacentHexes(state) || !free(at)) return fail('İnmek için bitişik boş bir altıgen seç.');
+  if (!at || !actor.pos || distance(actor.pos, at) !== adjacentHexes(state) || !free(at)) return (at ? lavKaro(state, at) : lavKaro(state, actor.pos as Offset)) && ft <= 0 ? fail('Lavın üstünde inilmez: yalnız bitişik karaya.') : fail('İnmek için bitişik boş bir altıgen seç.');
   return dismountTail(state, actor, at, ft, alt);
 }
 
@@ -221,7 +229,8 @@ function riderCleanup68(state: BattleState, rng: Rng, before: BattleState | unde
   if (!anyRiders(state)) return [];
   const out: BattleEvent[] = [];
   // Kuyruk MB4 (72+, çok altıgen): bineğin gövdesinin dışında, gövdeye bitişik boş altıgen.
-  const spot = (m: Combatant): Offset | null => (binekMb4On(state) && isMultiHex53(state, m) ? fallOffSpot(state, m.pos as Offset, m) : freeNeighbor(state, m.pos as Offset));
+  // Görev BIYOM-BINEK (224+): binek lavdaysa binici lava düşer (komut sonunda `lavCleanup` yakar ve kıyıya çıkarır).
+  const spot = (m: Combatant): Offset | null => (biyom224On(state) && lavda(state, m) ? m.pos : binekMb4On(state) && isMultiHex53(state, m) ? fallOffSpot(state, m.pos as Offset, m) : freeNeighbor(state, m.pos as Offset));
   const fallOff = (c: Combatant, m: Combatant, alreadyProne: boolean) => {
     const at = m.pos ? spot(m) ?? m.pos : c.pos;
     if (at) out.push({ type: 'dismounted', actorId: c.id, at, cost: 0, fell: true });

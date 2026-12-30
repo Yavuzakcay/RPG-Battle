@@ -3451,6 +3451,9 @@
   "han-i-yagma": {
    "ozel": {
     "yeni": {
+     "kalp": {
+      "ad": "Hearth"
+     },
      "mekan": {
       "kapiKilit": true
      },
@@ -3460,9 +3463,6 @@
       "dice": "3d8",
       "type": "bludgeoning",
       "dc": 16
-     },
-     "kalp": {
-      "ad": "Hearth"
      }
     }
    }
@@ -3496,6 +3496,9 @@
   "taht-i-yagma": {
    "ozel": {
     "yeni": {
+     "kalp": {
+      "ad": "Throne"
+     },
      "mekan": {
       "kapiKilit": true
      },
@@ -3505,9 +3508,6 @@
       "dice": "4d8",
       "type": "bludgeoning",
       "dc": 18
-     },
-     "kalp": {
-      "ad": "Throne"
      }
     }
    }
@@ -4187,6 +4187,51 @@
       "icon": "🪸"
      },
      "binekEylemi": "Water Jet"
+    }
+   }
+  },
+  "lava-seadragon-young": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "lava-seadragon": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "lava-seadragon-elder": {
+   "ozel": {
+    "binekBag": {
+     "name": "Magma Kabuğu",
+     "etki": {
+      "ac": 2,
+      "resist": [
+       "fire"
+      ],
+      "icon": "🌋"
+     },
+     "binekEylemi": "Magma Jet"
     }
    }
   }

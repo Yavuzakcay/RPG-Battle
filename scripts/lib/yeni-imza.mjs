@@ -336,4 +336,26 @@ for (const k of ['cursed-executioner', 'cursed-judge']) {
 }
 // BINEK-DENIZ-HAVA: Ak Kartal'ın dalışı: 20 ft düz uçuştan sonra Talons'a ek zar (var olan hücum kalıbı).
 IMZA['white-eagle'] = { saldiri: { Talons: { rider: { charge: { feet: 20, zar: '1d8', tur: 'slashing' } } } } };
+// Görev BIYOM-BINEK: lav canlıları ateşe bağışık (lav davranışı `data/biyom.json` `lav`).
+IMZA['ember-axolotl'] = { bagisik: ['fire'], saldiri: { Bite: { ek: { tur: 'fire', zarN: 1, yuz: 6 } } } };
+IMZA['swarm-of-cinder-piranhas'] = {
+  bagisik: ['fire'], direnc: ['bludgeoning', 'piercing', 'slashing'],
+  durum: ['Charmed', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Prone', 'Restrained', 'Stunned'],
+  yetenek: { passive: { swarm: true, yarali: true } },
+  saldiri: { Bites: { ek: { tur: 'fire', zarN: 2, yuz: 6 }, rider: { yerine: { when: 'selfBloodied', dice: '1d4+3', type: 'piercing' } } } },
+};
+// Lav Ejderi: Mercan Ejderi'nin Water Jet'iyle aynı ölçüde ateş çizgisi ve binici bağı (`src/battle/katalog109Ozel.ts` `mountBondEvents`).
+for (const [id, zarN, uzunluk] of [['lava-seadragon-young', 3, 30], ['lava-seadragon', 6, 60], ['lava-seadragon-elder', 10, 90]]) {
+  IMZA[id] = {
+    bagisik: ['fire'],
+    yeni: [{ ad: 'Magma Jet', tr: 'Magma Püskürtme', kind: 'save', yetenek: 'dex', zarN, zar: 8, tur: 'fire', recharge: 5, alan: { shape: 'line', sizeFt: uzunluk, widthFt: 5, origin: 'self', targets: 'all' } }],
+    guc: { ozel: { binekBag: { name: 'Magma Kabuğu', etki: { ac: 2, resist: ['fire'], icon: '🌋' }, binekEylemi: 'Magma Jet' } } },
+    calisan: [
+      ['trait', 'Magma Shell', 'Magma Kabuğu. Binicisi sırtındayken +2 AC ve ateş hasarına direnç kazanır; inince biter. Binicisi sırtındayken binicisinin turunda bonus eylemle Magma Jet kullanabilir; öbür saldırılarını yalnız binicisi yokken yapar.',
+        'While a rider is on its back, the rider gains a +2 bonus to AC and has Resistance to Fire damage; this ends when the rider dismounts. While ridden, it can use its Magma Jet as a Bonus Action on its rider’s turn; it makes its other attacks only when it has no rider.'],
+      ['action', 'Magma Jet (Recharge 5–6)', `Magma Püskürtme: ${uzunluk} ft uzunluğunda, 5 ft genişliğinde bir çizgideki herkes DEX kurtarma zarı atar; kaybeden ateş hasarı alır, başaran yarısını.`,
+        `Each creature in a ${uzunluk}-foot-long, 5-foot-wide Line makes a Dexterity saving throw, taking Fire damage on a failure or half as much on a success.`],
+    ],
+  };
+}
 void D;

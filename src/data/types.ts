@@ -1458,6 +1458,8 @@ export interface Monster {
   fly?: number;
   /** `public/` altındaki jeton resmi; verilmezse `monsters/<id>.webp` (uyurken `avatarUyku`, o da yoksa `<id>-uyku.webp`). */
   avatar?: string;
+  /** Görev BIYOM-BINEK: binicisi üstündeyken savaşta çizilen eyerli görsel (yalnız görünüm); yoksa `avatar`. */
+  eyerli?: string;
   /** TUTSAK-UYKU: `public/` altındaki uyuyan jeton (yalnız savaşta, uyurken; Dungeondex göstermez). */
   avatarUyku?: string;
   /** MUHUR-OLCEK: jetonun görsel ölçeği (boyut sınıfı yerine; `data/bosslar-muhur.json`, Mühür Ruhu kademe ölçeği). Yalnız görünüm. */

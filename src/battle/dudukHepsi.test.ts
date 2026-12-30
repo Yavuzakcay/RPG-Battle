@@ -60,12 +60,13 @@ describe('bütün yaratıklar çağrılır ve yapay zekâyla bir tur oynar', () 
       expect([y.monsterId, !!y.pos, y.side, y.ownerId, y.summon?.turn], id).toEqual([id, true, 'party', 'k0', 'after-owner']);
       expect(r.state.order[r.state.order.indexOf('pc1') + 1], id).toBe(y.id);
       const t = yzTuru(r.state, y.id);
-      expect(t.events.some((e) => ['moved', 'jumped', 'attack_resolved', 'area_used', 'altitude_changed', 'action_used'].includes(e.type)), id).toBe(true);
+      // Köz Pirana lavsız haritada yalnız bekler (lavı olan haritada `lav224.test.ts`).
+      expect(id === 'swarm-of-cinder-piranhas' || t.events.some((e) => ['moved', 'jumped', 'attack_resolved', 'area_used', 'altitude_changed', 'action_used'].includes(e.type)), id).toBe(true);
     }
   };
-  it('156 hayvan, füzyon ve binek', () => {
+  it('169 hayvan, füzyon ve binek', () => {
     const l = hepsi((d) => d === 'diamond-whistle');
-    expect(l).toHaveLength(156);
+    expect(l).toHaveLength(169);
     dene(l, 5);
   }, 120_000);
   it('60 ejderha', () => {

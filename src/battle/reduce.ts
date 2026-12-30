@@ -22,6 +22,7 @@ import { sourceDown } from './sourceDown';
 import nesneAgirlik from '../../data/nesne-agirlik.json';
 import { BOON_TURN_REFILL } from './boons';
 import { syncRiders } from './mounted';
+import { syncLav } from './lavCore';
 import { boyutEsitle, esnekEsitle } from './boyut';
 import { asilBoyut, esnekKapat, golgele } from './boyutSurum';
 import { karadulAna } from './karadulBicim';
@@ -101,7 +102,7 @@ export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş du
   const mult = free ? Math.max(1, mult0) : mult0;
   const bonus = (c.effects ?? []).reduce((n, e) => n + (free ? Math.max(0, e.speedFt ?? 0) : e.speedFt ?? 0), 0);
   // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) yaratık kazma hızıyla ilerler (işaret yalnız 64+ komutlarından gelir).
-  const base = c.burrowed && c.burrowFt ? c.burrowFt : fly > 0 ? fly : c.inWater && c.swimFt ? Math.max(c.speed, c.swimFt) : c.speed; // KQ6-8: suda yüzme hızı
+  const base = c.burrowed && c.burrowFt ? c.burrowFt : fly > 0 ? fly : c.lavHizi !== undefined ? c.lavHizi : c.inWater && c.swimFt ? Math.max(c.speed, c.swimFt) : c.speed; // KQ6-8: suda yüzme hızı
   // Kuyruk KQ3 NA1: ortak taşımada (iki ya da daha çok taşıyıcı) hız yarıya (`data/nesne-agirlik.json`).
   const groupMult = c.groupCarry ? nesneAgirlik.grupHizCarpani : 1;
   const ft = Math.floor(Math.max(0, base + bonus - slowFeet(c) - exhaustionSpeedFt(c.exhaustion)) * mult * groupMult);
@@ -568,6 +569,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
     s = syncRiders(s, state);
     s = syncAuthority(s);
     s = syncSwallowed(s, state);
+    s = syncLav(s);
     s = gecici218(gecici209(state, s));
   }
   const next = esnekEsitle(state, s);

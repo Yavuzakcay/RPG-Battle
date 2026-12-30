@@ -17,6 +17,7 @@
  *   saldırı ve Multiattack gelmez (Dev Sivrisinek'in fil boyu vekili; saldırısı yalnız Stirge'nin kan emmesi).
  * - Görev BINEK-DENIZ-HAVA (beş kayıt, üç hayvan): sayılar kullanıcı kararı; `istisna`ya yetenek, erişim, Multiattack, nefes eklendi.
  * - Görev FUZYON-56 (altı kayıt): boy ve CR kullanıcı kararı; ortalamanın tutmadığı can, AC, isabet, hasar zarı ve hareket `istisna`da.
+ * - Görev BIYOM-BINEK (beş kayıt): boy, CR ve hız kullanıcı kararı; `istisna`ya ek özellik ve hasar bağışıklığı eklendi.
  */
 import type { CreatureSize, Monster, MonsterAttack } from '../data/types';
 import type { Ability } from './abilities';
@@ -70,6 +71,10 @@ export interface FuzyonIstisna {
   multi?: true;
   /** BINEK-DENIZ-HAVA: ebeveynden alınmayan özellikler. */
   ozellikYok?: string[];
+  /** BIYOM-BINEK: ebeveynin ilk özelliği olmayan ek özellik (açıklaması verilen SRD hayvanından). */
+  ozellikEk?: Array<{ ebeveyn: string; ad: string }>;
+  /** BIYOM-BINEK: hasar bağışıklığı (lav canlıları: ateş). */
+  bagisik?: string[];
   /** BINEK-DENIZ-HAVA: yeniden dolan kurtarmalı çizgi nefesi (Multiattack ve CR tahmini dışı; var olan alan saldırısı kalıbı). */
   nefes?: { ad: string; yetenek: Ability; dc: number; zar: string; tur: string; uzunlukFt: number; enFt: number; recharge: number };
   /** BINEK-DENIZ-HAVA: jetonun görsel ölçeği (boyut ölçeğinin yerine; yalnız çizim). */
@@ -221,6 +226,8 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     if (!ozellikler.some((x) => x.ad === o)) ozellikler.push({ ebeveyn: e.m.id, ad: o });
   }
 
+  for (const o of ist.ozellikEk ?? []) if (!ozellikler.some((x) => x.ad === o.ad)) ozellikler.push(o);
+
   // Saldırılar.
   const multi = !!(ist.multi || (!A.yalnizStat && A.m.multiattack) || (!B.yalnizStat && B.m.multiattack));
   const secilen = [A, B].filter((e) => !e.yalnizStat).map((e) => ({ e, a: enIyiSaldiri(e) })).filter((x): x is { e: FuzyonEbeveyn; a: MonsterAttack } => !!x.a);
@@ -271,6 +278,7 @@ export function fuzyonUret(f: { id: string; name: string; avatar?: string; boyut
     attacks: [...attacks, ...nefes],
     traits: [ozellikler.map((o) => o.ad).join(', '), multiMetin].filter(Boolean).join('. '),
     ...(ozellikler.some((o) => o.ad === 'Pack Tactics') ? { packTactics: true } : {}),
+    ...(ist.bagisik ? { immunities: [...ist.bagisik] } : {}),
     ...(unsupported.length ? { unsupported } : {}),
     creatureType: 'beast', kaynak: 'fuzyon',
     ...(Object.keys(riders).length ? { riders } : {}),
