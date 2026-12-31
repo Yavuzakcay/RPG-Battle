@@ -12,9 +12,19 @@
 | Dans Koleji | %42 | %4 | %23 |
 | Zebani (Warlock) | %55 | %32 | %43 |
 | Binbir Suret | %46 | %21 | %33 |
-| Glargin | %21 | %5 | %13 |
+| Glargin (1. ölçüm, CHA puanlı) | %21 | %5 | %13 |
+| Glargin (2. ölçüm, DEX ve CON puanlı) | %21 | %10 | %15 |
 
-Üçü de karşılaştırıldığı alt sınıfın altında: Dans Koleji 11, Binbir Suret 10, Glargin 30 puan. İki partinin 7. seviye satırları SRD alt sınıfıyla da hedefin (%60–80) çok altında. Glargin'in farkının olası nedenleri (ayrı ayrı ölçülmedi): seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez, yakın dövüşe girer, `k18-warlock` üyesinin puanları CHA'ya göre dağıtılmıştır; bu listelerde büyü yapan tek düşman Kale 7. seviyedeki Priest olduğu için midesi neredeyse hiç dolmaz (en güçlü yanı ölçüme girmiyor).
+Üçü de karşılaştırıldığı alt sınıfın altında: Dans Koleji 11, Binbir Suret 10, Glargin 28–30 puan. İki partinin 7. seviye satırları SRD alt sınıfıyla da hedefin (%60–80) çok altında.
+
+**Glargin'in ilk ölçümünün puanları uygun değildi:** `k18-warlock` partisinin Warlock'u (Mor) CHA'ya göre kurulu (STR 8, DEX 14, CON 13, INT 10, WIS 12, CHA 15; bonus CHA +2, CON +1; 4. seviyede CHA +2), oysa Glargin yakın dövüşte DEX ile vurur ve seviyeli büyü yapamaz. İkinci ölçümde yalnız Mor'un puanları değişti: STR 12, DEX 15, CON 14, INT 8, WIS 13, CHA 10; bonus DEX +2, CON +1; 4. seviyede DEX +1, CON +1 (7. seviyede DEX 18, CON 16, CHA 10). Donanım, cantrip'ler, Invocation'lar ve öteki üyeler aynı; alt sınıfın sayıları değişmedi. Puanlar yalnız ölçümün geçici betiğinde değişti, `data/sim-partiler.json` aynı. Kural sürümü 228, 100 tohum.
+
+| Glargin, 2. ölçüm | Çöl | Kale | Mağara | Orman | Ort. |
+|---|---:|---:|---:|---:|---:|
+| 3. seviye | %7 | %48 | %11 | %17 | %21 |
+| 7. seviye | %34 | %3 | %3 | %0 | %10 |
+
+Puanlar farkı kapatmadı: 3. seviye aynı, 7. seviye 5 puan arttı. Bu ölçümün dışında kalan yanı: listelerde büyü yapan tek düşman Kale 7. seviyedeki Priest, yani midesi neredeyse hiç dolmuyor. İki ölçümde de aynı kalan ve ayrı ayrı ölçülmeyen olası nedenler: seviyeli büyüsü yok, dostunun iyileştirme büyüsü işlemez, d8 can zarı ve zırhsız AC ile ön safta durur.
 
 ## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 221; ölçüm KATALOG-GUC birleşmeden ve Ağ Sağanağı'na yarım hasar gelmeden önceki kodla, 100 tohum, v2 haritalar; ayar yapılmadı)
 
