@@ -820,7 +820,10 @@
    "buyuUyari": {
     "tr": "Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez.",
     "en": "Cannot cast leveled spells, and an ally's healing spell does not work on you."
-   }
+   },
+   "replaces": [
+    "warlock:mystic-arcanum"
+   ]
   },
   {
    "id": "imza_dunganga",
@@ -1756,7 +1759,7 @@
    }
   },
   "imzaDansEs": {
-   "name": "Eş: Dost",
+   "name": "Eş",
    "feature": [
     "bard/imza_dans:partner"
    ],

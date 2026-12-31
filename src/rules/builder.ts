@@ -205,19 +205,22 @@ export function tomeCantrips(s: Pick<CharacterSheet, 'classId' | 'level' | 'invo
 
 /** Görev K6: sınıfın bu seviyedeki büyü sınırları (SRD sınıf tablosu "Cantrips", "Prepared Spells"; Wizard büyü kitabı). */
 export interface SpellLimits { cantrips: number; prepared: number; maxLevel: number; spellbook: number | null;
+  /** Görev UC-ALT-SINIF (Glargin Aç El): seviyeli büyü yok; hazırlanmış kalanlar sorun sayılmaz, savaşta yapılamaz. */ seviyeliYok?: true;
   /** Görev B93 (Evocation Savant): kitabın bu okuldan olması gereken ek büyüleri; KAPSAM103: ilk `base` tanesi en çok `maxBaseLevel`. */
   bookSchool?: { school: string; count: number; base?: number; maxBaseLevel?: number } }
 export function spellLimits(classId: string, level: number, choices?: Record<string, string>, invocations?: string[], subclassId?: string): SpellLimits {
   const num = (v: number | string | null) => (typeof v === 'number' ? v : Number.parseInt(String(v ?? '0'), 10) || 0);
   const book = getClass(classId).spellbook;
   const extra = bookBonus(classId, level, subclassId);
+  const seviyeliYok = !!subclassId && !!classKit(classId, level, subclassId).acEl;
   return {
     // Görev CLERIC: Thaumaturge ek cantrip (seçenekli özellikten).
     cantrips: num(tableValue(classId, level, 'Cantrips')) + (num(tableValue(classId, level, 'Cantrips')) > 0 ? optionTraining(classId, choices).cantrips : 0)
       // Görev WARLOCK: Pact of the Tome (+3 cantrip).
       + invocationKit(classId, level, invocations).cantrips,
-    prepared: num(tableValue(classId, level, 'Prepared Spells')),
-    maxLevel: maxSpellLevel(classId, level),
+    prepared: seviyeliYok ? 0 : num(tableValue(classId, level, 'Prepared Spells')),
+    maxLevel: seviyeliYok ? 0 : maxSpellLevel(classId, level),
+    ...(seviyeliYok ? { seviyeliYok: true as const } : {}),
     spellbook: book ? book.initial + book.perLevel * (Math.max(1, level) - 1) + (extra?.count ?? 0) : null,
     ...(book && extra ? { bookSchool: extra } : {}),
   };
@@ -536,7 +539,7 @@ export function characterIssues(c0: SavedCharacter, opts: { carryRule?: CarryRul
     const lim = spellLimits(s.classId, s.level, s.featureChoices, s.invocations, s.subclassId);
     const cnt = spellCounts(s);
     if (cnt.cantrips > lim.cantrips) push(I().cantripsOver(cnt.cantrips, lim.cantrips));
-    if (cnt.prepared > lim.prepared) push(I().preparedOver(cnt.prepared, lim.prepared));
+    if (cnt.prepared > lim.prepared && !lim.seviyeliYok) push(I().preparedOver(cnt.prepared, lim.prepared));
     if (lim.spellbook !== null) {
       if (cnt.book.length > lim.spellbook) push(I().bookOver(cnt.book.length, lim.spellbook));
       // Görev B93 (Evocation Savant): ek büyüler okuldan; okul dışı büyüler temel sınırı aşamaz.

@@ -268,6 +268,7 @@ pas(s, 'bottomless-stomach', 3, {'yutma': {'seviye': {'3': 2, '5': 3, '7': 4, '9
     'Büyü süzgeci: komut sonunda (bossSavunma.ts ile aynı olay süzgeci), alan tetiğinde ve tepki büyüsünde. Kaynak midede kalan yerdir.', k227=True)
 pas(s, 'bottomless-stomach', 3, {'yutmaKilidi': True, 'kaynak': {'id': 'imzaMideKilit', 'sayi': 1, 'yenilenme': 'short'}}, 'Taşınca harcanır; dinlenmeye dek yutma yok.', k227=True)
 pas(s, 'digest', 6, {'hazim': {'carpan': 3}}, 'Kısa dinlenmede ekibe geçici HP: src/rules/hazim.ts.', k227=True)
+alt[-1]['replaces'] = ['warlock:mystic-arcanum']  # Seviyeli büyü yok: Mystic Arcanum kalkar.
 for f_ in alt[-1]['features']:
     if f_['id'] == 'hungry-hand':
         f_['effect'] = {'type': 'free', 'status': 'ok', 'acEl': {'zar': '1d6', 'saldiri': {'5': 2}, 'zirhsizAc': ['dex', 'con']}}
@@ -530,7 +531,7 @@ pasif = [x for x in pasif if 'alwaysPrepared' not in x['etki']]
 
 # Kaynaklar (data/class-features.json `resources` biçimi; yüklemede birleşir, dinlenme yenilemesi oradan).
 # Görev UC-ALT-SINIF: pasif kaynakların okunur adı.
-KAYNAK_AD = {'imzaYanlisKisi': 'Yanlış Kişi', 'imzaMide': 'Dipsiz Mide (boş yer)', 'imzaMideKilit': 'Dipsiz Mide (açık)'}
+KAYNAK_AD = {'imzaDansEs': 'Eş', 'imzaYanlisKisi': 'Yanlış Kişi', 'imzaMide': 'Dipsiz Mide (boş yer)', 'imzaMideKilit': 'Dipsiz Mide (açık)'}
 CLS = {a['id']: a['class'] for a in alt}
 kaynak = {}
 def add_res(sid, fid, k, ad):
@@ -546,7 +547,7 @@ def add_res(sid, fid, k, ad):
     kaynak[k['id']] = {'name': ad, 'feature': [key], 'uses': uses, 'recharge': rec}
 for e in eylem.values():
     if 'kaynak' in e:
-        add_res(e['sinif'], e['ozellik'], e['kaynak'], e.get('ad', e['ozellik']))
+        add_res(e['sinif'], e['ozellik'], e['kaynak'], KAYNAK_AD.get(e['kaynak']['id'], e.get('ad', e['ozellik'])))
 for p_ in pasif:
     if 'kaynak' in p_['etki']:
         add_res(p_['sinif'], p_['ozellik'], p_['etki']['kaynak'], KAYNAK_AD.get(p_['etki']['kaynak']['id'], p_['ozellik']))

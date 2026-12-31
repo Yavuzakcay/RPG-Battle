@@ -891,7 +891,7 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
   // (Karadul Çemberi kadın, İmparator erkek); mevcut seçim her zaman görünür.
   const subs = subclassesOf(s.classId).filter((x) => genderVisible(x, s));
   const chosen = subs.find((x) => x.id === s.subclassId);
-  const swap = chosen?.ev && chosen.replaces?.length ? karadulSwapText(s) : null;
+  const swap = chosen?.ev && chosen.replaces?.length && !chosen.buyuUyari ? karadulSwapText(s) : null;
   // Görev K17: eski sınıfın seçimleri taslakta saklanır, geri dönünce uyanları gelir (`switchClass`). SD3: dokunulmamış
   // öneriler (beceri, geçmiş bonusu, donanım) yeni sınıfa göre yenilenir.
   const choose = (id: string) => chooseClass(setC, id, suggest, taken);
@@ -943,6 +943,8 @@ function ClassStep({ c, setC, set, suggest, taken, lockClass }: StepProps & { /*
         <YadigarKarti classId={s.classId} subclassId={s.subclassId} kompakt />
       </>)}
       {lockClass && subLevel !== null && subs.length > 0 && s.level >= subLevel && <p className="mute">{T.subclassGateOnly}</p>}
+      {/* Görev UC-ALT-SINIF: Glargin seviyeli büyü yapamaz, dostunun büyüsü işlemez. */}
+      {classesOf(s).map((e) => findSubclass(e.classId, e.subclassId ?? '')?.buyuUyari).filter((x) => !!x).map((x) => <p key={x!.en} className="warn" role="note" data-testid="buyu-uyari">{x![getLang()]}</p>)}
       {swap && <p className="warn">{T.karadulWarn} {T.karadulSwap(swap)}</p>}
       {swap && <KaradulBicimleri subclassId={s.subclassId} kompakt />}
       {subLevel !== null && subs.length > 0 && s.level < subLevel && <p className="mute">{T.subclass}: {T.subclassAt(subLevel)}</p>}
@@ -1420,11 +1422,12 @@ function SpellsStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Par
       <RecoBar part="spells" />
       <p className="counters">
         <span className={cnt.cantrips > lim.cantrips ? 'error' : cnt.cantrips === lim.cantrips ? 'ok' : ''}>{W.countCantrips(cnt.cantrips, lim.cantrips)}</span>
-        <span className={cnt.prepared > lim.prepared ? 'error' : cnt.prepared === lim.prepared ? 'ok' : ''}>{W.countPrepared(cnt.prepared, lim.prepared)}</span>
+        {!lim.seviyeliYok && <span className={cnt.prepared > lim.prepared ? 'error' : cnt.prepared === lim.prepared ? 'ok' : ''}>{W.countPrepared(cnt.prepared, lim.prepared)}</span>}
         {book && <span className={cnt.book.length > (lim.spellbook ?? 0) ? 'error' : ''}>{W.countBook(cnt.book.length, lim.spellbook ?? 0)}</span>}
         {alt.length > 0 && <span className={altCount > altKit.max ? 'error' : altCount === altKit.max ? 'ok' : ''}>{W.countAlt(altCount, altKit.max)}</span>}
       </p>
-      {kit.alwaysPrepared.length > 0 && <p className="mute">{T.alwaysPrepared(kit.alwaysPrepared.join(', '))}</p>}
+      {lim.seviyeliYok && <p className="warn" role="note">{findSubclass(s.classId, s.subclassId ?? '')?.buyuUyari?.[getLang()]}</p>}
+      {!lim.seviyeliYok && kit.alwaysPrepared.length > 0 && <p className="mute">{T.alwaysPrepared(kit.alwaysPrepared.join(', '))}</p>}
       <h3>{W.spellsChosen}</h3>
       {chosen.length === 0 && <p className="mute">{W.spellsNone}</p>}
       <ul className="eq-list spells-chosen">

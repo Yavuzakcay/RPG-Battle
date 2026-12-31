@@ -519,6 +519,18 @@
         {
           "kosul": {
             "altSinif": [
+              "imza_glargin"
+            ]
+          },
+          "zirh": "Zırhsız",
+          "kalkan": false,
+          "silahlar": [
+            "Dagger"
+          ]
+        },
+        {
+          "kosul": {
+            "altSinif": [
               "kargisci"
             ]
           },
@@ -678,6 +690,15 @@
       ],
       "imza_astrolog": [
         "pact-of-the-blade"
+      ],
+      "imza_glargin": [
+        "pact-of-the-blade",
+        "eldritch-mind",
+        "fiendish-vigor",
+        "armor-of-shadows",
+        "one-with-shadows",
+        "ascendant-step",
+        "otherworldly-leap"
       ]
     },
     "genel": [

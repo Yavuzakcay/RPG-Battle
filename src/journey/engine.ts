@@ -11,6 +11,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { getClass, items } from '../data';
 import { currentStatus, fullStatus, longRestStatus, shortRestStatus, type CharacterStatus, type ZeroHpRest, zeroHpWakeHours } from '../rules/characterRest';
 import { dirilenDurum } from '../rules/kadro';
+import { hazimla } from '../rules/hazim';
 import type { DudukDurumu } from '../rules/duduk';
 import { dirilenYoldas, type Yoldas } from '../rules/yoldas';
 import { deneme, dirilisHp, dirilterekDinlen, diriltenler, kosuKisaKalan, kosuOdulleri, kosuUzunKalan, duduklerleDinlen, yuvaHarca } from './kosu';
@@ -148,7 +149,8 @@ export function executeJourney(state: JourneyState | null, cmd: JourneyCommand, 
       const rolls: Record<string, number[]> = {};
       for (const m of state.party.filter(alive)) {
         const r = shortRestStatus(m.sheet, m.status, Math.max(0, cmd.dice[m.id] ?? 0), rng);
-        statuses[m.id] = r.status;
+        // Görev UC-ALT-SINIF: Glargin'in Hazım'ı bütün ekibe.
+        statuses[m.id] = hazimla(r.status, state.party);
         rolls[m.id] = r.rolls;
       }
       const free = freeShortRest(state);

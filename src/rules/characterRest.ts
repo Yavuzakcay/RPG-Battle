@@ -69,6 +69,8 @@ export interface CharacterStatus {
   exhaustion?: number;
   /** Kuyruk K48: Moral (ev kuralı; yoksa dolu). Dinlenmeler değiştirmez (kazanç Serüven katmanında). */
   moral?: number;
+  /** Görev UC-ALT-SINIF (Hazım, `hazim.ts`): kısa dinlenmede kazanılan geçici HP; sonraki savaşa taşınır, savaş sonunda ve uzun dinlenmede kalkar. */
+  geciciHp?: number;
   /** Kuyruk K48: Moral 0'da savaş dışında öldü (diriltilince kalkar). */
   moralOlum?: true;
   /**
@@ -122,8 +124,8 @@ export function diseaseAfterLongRest(sheet: CharacterSheet, h: NonNullable<Chara
 }
 
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik' | 'eliksir'> =>
-  ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik' | 'eliksir' | 'geciciHp'> =>
+  ({ ...(s.geciciHp ? { geciciHp: s.geciciHp } : {}), ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
     // Görev YAKINDA-SIFIR Tur 5 (136): eliksir kısa dinlenmede kalır (uzun dinlenme `longRestStatus` öncesinde siler).
     ...(s.eliksir ? { eliksir: { ...s.eliksir, govde: { ...s.eliksir.govde } } } : {}),
     // Görev YAKINDA-SIFIR (136): lanet ve hastalık dinlenmelerde kalır (uzun dinlenme kendi kuralıyla değiştirir).
@@ -392,6 +394,7 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   delete after.dinlenmeLaneti;
   // Tur 5: eliksir uzun dinlenmeye dek.
   delete after.eliksir;
+  delete after.geciciHp;
   return longRestFrom(sheet, after, r, rng);
 }
 

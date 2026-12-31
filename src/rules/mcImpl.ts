@@ -306,7 +306,7 @@ export const MC_IMPL = {
       const lim = spellLimits(e.classId, e.level, sheet.featureChoices, sheet.invocations, e.subclassId);
       const t = tally[e.classId] ?? { cantrips: 0, prepared: [] };
       if (t.cantrips > lim.cantrips) out.push({ kind: 'cantrip', classId: e.classId, n: t.cantrips, max: lim.cantrips });
-      if (t.prepared.length > lim.prepared) out.push({ kind: 'hazir', classId: e.classId, n: t.prepared.length, max: lim.prepared });
+      if (t.prepared.length > lim.prepared && !lim.seviyeliYok) out.push({ kind: 'hazir', classId: e.classId, n: t.prepared.length, max: lim.prepared });
       if (lim.spellbook !== null) {
         const own = new Set(spellOptions(e.classId, e.level, e.subclassId));
         const book = (sheet.spellbook ?? t.prepared).filter((n) => own.has(n));
@@ -378,7 +378,7 @@ function mergeKit(a: ClassKit, b: ClassKit): ClassKit {
     expertiseLimited: [...a.expertiseLimited, ...b.expertiseLimited],
     // Zırhsız AC'nin en yükseği `derive`'da (K8); burada ilk aday.
     unarmoredDefense: a.unarmoredDefense ?? b.unarmoredDefense,
-    acEl: a.acEl ?? b.acEl,
+    ...(a.acEl ?? b.acEl ? { acEl: a.acEl ?? b.acEl } : {}),
     featSlots: [...a.featSlots, ...b.featSlots],
     // K5 (SRD'de açık değil): tek havuz, hak sınıfların en yükseği; yakın dövüş kısıtı yalnız bütün hak veren sınıflarda varsa.
     weaponMastery: best ? { ...best, melee: wm.every((x) => x.melee) } : null,

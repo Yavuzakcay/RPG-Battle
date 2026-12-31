@@ -30,6 +30,8 @@ export function withStatus(c: Combatant, ch: Pick<SavedCharacter, 'sheet' | 'sta
     ...carriedCurse(c, s),
     // Kuyruk K48: kayıtlı Moral (savaş başında kural kapalıysa `withMorale` siler).
     ...(s.moral !== undefined ? { moral: s.moral } : {}),
+    // Görev UC-ALT-SINIF (Hazım): kısa dinlenmede kazanılan geçici HP.
+    ...(s.geciciHp && s.geciciHp > (c.tempHp ?? 0) ? { tempHp: s.geciciHp } : {}),
     // Görev SAKATLIK-S2: kayıtlı sakatlıklar savaşçıya (etkileri savaş başında `withSakatlikMarks`; kural kapalıyken etkisiz durur).
     ...(s.sakatliklar?.length ? { sakatliklar: s.sakatliklar.map((r) => ({ ...r })) } : {}),
     // Kuyruk 19: savaşta harcanan HP zarı (Lifedrinker) kayıtlı durumdan.

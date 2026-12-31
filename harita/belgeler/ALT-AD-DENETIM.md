@@ -1,6 +1,6 @@
 # ALT-AD-DENETIM: alt sınıf adlarının denetimi (2026-12-19)
 
-Kaynak: `icerik/ek-*.json` (108 paket), `data/imza.json` (12 imza), `data/karadul.json` (Karadul) = **121 alt sınıf** (108 + 13 bizim; görevdeki "120 = 108 + 12" Dalgıç eklenmeden önceki sayı). Karşılaştırılan kayıtlar: `icerik-liste.txt`, `data/dungeondex-gorsel-esleme.json` `ad`, `data/jeton-hucre-sirasi.json` ve `scripts/toplu-kesim.py` hücre etiketleri, `scripts/lib/srd12-paket.ts` `AD_TR`, telif temizliği öncesi liste (`git show 77fe3e693^:icerik-liste.txt`) ve kimlikten çıkarılan ad. Betik yalnız okur; kimlikler, kayıtlar ve kural sürümü değişmedi.
+Kaynak: `icerik/ek-*.json` (108 paket), `data/imza.json` (15 imza), `data/karadul.json` (Karadul) = **124 alt sınıf** (108 + 16 bizim; UC-ALT-SINIF 2026-12-31: + Dans Koleji, Binbir Suret, Glargin;  görevdeki "120 = 108 + 12" Dalgıç eklenmeden önceki sayı). Karşılaştırılan kayıtlar: `icerik-liste.txt`, `data/dungeondex-gorsel-esleme.json` `ad`, `data/jeton-hucre-sirasi.json` ve `scripts/toplu-kesim.py` hücre etiketleri, `scripts/lib/srd12-paket.ts` `AD_TR`, telif temizliği öncesi liste (`git show 77fe3e693^:icerik-liste.txt`) ve kimlikten çıkarılan ad. Betik yalnız okur; kimlikler, kayıtlar ve kural sürümü değişmedi.
 
 ## Bulgu
 
@@ -70,7 +70,7 @@ SRD 5.2.1'in 12 alt sınıfı SRD kimliğini taşır, adı kullanıcının kitap
 
 - `imza_hizir` "Hızır Yemini": paket Paladin adları "… Töresi" kalıbında, imza alt sınıfı "Yemini" kalıbında kaldı (telif temizliği yalnız paketi kapsadı). Hata değil; kalıp birliği istenirse kullanıcı kararı.
 
-## Tam liste (121 alt sınıf)
+## Tam liste (124 alt sınıf)
 
 | Sınıf | Kimlik | TR ad | EN ad | Kaynak |
 |---|---|---|---|---|
@@ -92,6 +92,7 @@ SRD 5.2.1'in 12 alt sınıfı SRD kimliğini taşır, adı kullanıcının kitap
 | Bard | `college-of-lore` | Kadim Bilgi Koleji | College of Ancient Lore | paket |
 | Bard | `varolus-koleji` | Varoluş Koleji | College of Existence | paket |
 | Bard | `imza_sair` | Şair Koleji | College of Poets | imza |
+| Bard | `imza_dans` | Dans Koleji | College of the Whirl | imza |
 | Cleric | `aydin-alani` | Aydın Manastırı | Monastery of Illumination | paket |
 | Cleric | `imza_birlik` | Birlik Manastırı | Unity Monastery | imza |
 | Cleric | `demirci-alani` | Demirci Manastırı | Monastery of the Smith | paket |
@@ -170,6 +171,8 @@ SRD 5.2.1'in 12 alt sınıfı SRD kimliğini taşır, adı kullanıcının kitap
 | Sorcerer | `titan-kani` | Titan Kanı | Titan Blood | paket |
 | Sorcerer | `ilahi-kan` | İlahi Kan | Divine Blood | paket |
 | Warlock | `imza_astrolog` | Astrolog | Astrologer | imza |
+| Warlock | `imza_binbir_suret` | Binbir Suret | Thousand Faces | imza |
+| Warlock | `imza_glargin` | Glargin | de Glargin | imza |
 | Warlock | `cin` | Cin | Djinn | paket |
 | Warlock | `gulyabani` | Gulyabani | Ghoul | paket |
 | Warlock | `hortlak` | Hortlak | Revenant | paket |

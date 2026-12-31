@@ -1,5 +1,5 @@
 /**
- * Görev AS2: 121 alt sınıf (108 paket + 13 bizim: 11 imza + Karadul Çemberi + Dalgıç (KANCA-122 B3)). Sayım `icerik/ek-<sınıf>.json`
+ * Görev AS2: 124 alt sınıf (108 paket + 16 bizim: 11 imza + Karadul Çemberi + Dalgıç (KANCA-122 B3) + Dans Koleji, Binbir Suret, Glargin (UC-ALT-SINIF)). Sayım `icerik/ek-<sınıf>.json`
  * dosyalarıyla (ICERIK-DEPOYA: depoda; ICERIK-DEPOYA-AL: test hiç atlanmaz, klasör eksik ya da boşsa kırmızı). Paket dosyalarında 108 alt sınıf: yalnız Barış Alanı
  * (2026-11-21 ad temizliği; kimliği `eskiKimlik` ile Birlik Manastırı'na yönlenir) paket dosyasında yok. Yaşam Manastırı
  * (`life-domain`) pakette kalır (2026-11-22 kullanıcı kararı: yalnız Barış Alanı kaldırılmıştı). Ayrıca SRD'nin 12
@@ -20,12 +20,12 @@ const COUNT = RAWS.reduce((n, r) => { try { return n + ((JSON.parse(r) as { subc
 const SRD = (fixture as unknown as { subclasses: SubclassDef[] }).subclasses;
 /** Görev kararı: sınıf başına yerelleştirilen (paket) + bizim (imza/Karadul). */
 const EXPECTED: Record<string, [number, number]> = {
-  barbarian: [8, 1], bard: [8, 1], cleric: [7, 1], druid: [7, 1], fighter: [10, 1], monk: [10, 1],
-  paladin: [9, 1], ranger: [8, 2], rogue: [9, 1], sorcerer: [8, 1], warlock: [10, 1], wizard: [14, 1],
+  barbarian: [8, 1], bard: [8, 2], cleric: [7, 1], druid: [7, 1], fighter: [10, 1], monk: [10, 1],
+  paladin: [9, 1], ranger: [8, 2], rogue: [9, 1], sorcerer: [8, 1], warlock: [10, 3], wizard: [14, 1],
 };
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 
-describe('Görev AS2: 121 alt sınıf (depodaki icerik/)', () => {
+describe('Görev AS2: 124 alt sınıf (depodaki icerik/)', () => {
   const saved = [...classData.subclasses];
   let rows: ReturnType<typeof applyStoredContent> = [];
   beforeAll(async () => {
@@ -50,14 +50,14 @@ describe('Görev AS2: 121 alt sınıf (depodaki icerik/)', () => {
     expect(rows.some((r) => r.pack.subclasses.some((s) => s.id === 'baris-alani'))).toBe(false);
     expect(rows.some((r) => r.pack.subclasses.some((s) => s.id === 'life-domain'))).toBe(true);
   });
-  it('108 + 13 = 121, sınıf başına beklenen sayılar; Barış Alanı listede yok', () => {
+  it('108 + 16 = 124, sınıf başına beklenen sayılar; Barış Alanı listede yok', () => {
     let total = 0;
     for (const [cls, [pack, own]] of Object.entries(EXPECTED)) {
       const list = visibleSubclasses(cls);
       expect([cls, list.filter((s) => !s.ev).length, list.filter((s) => s.ev).length]).toEqual([cls, pack, own]);
       total += list.length;
     }
-    expect(total).toBe(121);
+    expect(total).toBe(124);
     expect(Object.values(EXPECTED).reduce((n, [p]) => n + p, 0)).toBe(108);
     expect(visibleSubclasses('cleric').some((s) => s.id === 'baris-alani')).toBe(false);
     expect(findSubclass('cleric', 'baris-alani')?.id).toBe('imza_birlik');
@@ -80,7 +80,7 @@ describe('Görev AS2: 121 alt sınıf (depodaki icerik/)', () => {
       }
       total += all.length;
     }
-    expect(total).toBe(121);
+    expect(total).toBe(124);
     // Kullanıcının gördüğü belirti: Fighter'da yalnız İmparator. Paketlerden gelen Fighter alt sınıfları da listede.
     const fighter = subclassesOf('fighter').filter((s) => genderVisible(s, male)).map((s) => s.id);
     expect(fighter).toContain('imza_imparator');

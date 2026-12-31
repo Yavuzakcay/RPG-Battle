@@ -13,6 +13,7 @@
  * - fal / falDusman (Astrolog Yıldız Falı): Uğurlu olmayan en çok saldırılı dost; Uğursuz olmayan en canlı düşman.
  * - bag: bağ yokken 2+ dost yakınken; nobet: bağlı dostlardan biri yaralıyken.
  * - halat (Dalgıç Halatı Çek; KANCA-122): zıpkınlı hedef varken her tur (zıpkın isabette kendiliğinden; dalış K73e su kararında).
+ * - dansFinal / gercekSuret / kusma (UC-ALT-SINIF): Ritim varken 2+ düşman; en canlı düşman; dostsuz koni, midede en az 6 doluluk.
  * - agAt (Dalgıç Ağ At): 15 ft içinde ağa sığan, ağda olmayan menzilli saldırılı ya da kaçan (canı ≤ %25 ya da Frightened) düşman.
  * Saf.
  */
@@ -21,6 +22,9 @@ import { ftToHex, hexesWithin, withinFt } from '../rules/hexScale';
 import { occupantAt, terrainAt } from './movement';
 import type { ImzaSpec } from './imza';
 import { harpoonedBy } from './imza122';
+import { ritimOf } from './imzaDans';
+import { kandirilmis } from './imzaSuret';
+import { kusmaYonu, kusmaZari } from './imzaGlargin';
 import type { BattleState, Combatant, Command } from './types';
 import { uzak166 } from './mesafe166';
 import { govde169On, uzak169 } from './govde169';
@@ -115,6 +119,18 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
       const fleeing = (f: Combatant) => f.hp <= f.maxHp * 0.25 || f.conditions.includes('Frightened');
       return foes.filter((f) => f.pos && withinFt(uzak166(state, actor, f), 15, state) && !f.conditions.includes('Restrained') && (ranged(f) || fleeing(f)))
         .sort((a, b) => b.hp - a.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
+    }
+    // Görev UC-ALT-SINIF (227+): eylem harcayanlar (bonus/serbest olanlar `ai/uc227.ts`).
+    case 'dansFinal': {
+      const n = near(me, hexesWithin(30, state)).length;
+      return ritimOf(actor) >= 1 && (n >= 2 || ritimOf(actor) >= 3) && n >= 1 ? [cmd({})] : [];
+    }
+    case 'gercekSuret':
+      return foes.filter((f) => f.pos && withinFt(uzak166(state, actor, f), 30, state) && !kandirilmis(f, actor.id)).sort((a, b) => b.hp - a.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
+    case 'kusma': {
+      if (kusmaZari(actor) < 3) return [];
+      const y = kusmaYonu(state, actor, spec.param);
+      return y?.aim && y.foes >= 1 && y.allies === 0 ? [cmd({ to: y.aim })] : [];
     }
     default:
       return [];

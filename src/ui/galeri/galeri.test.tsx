@@ -36,7 +36,7 @@ describe('görsel galerisi', () => {
     // KUL-KESIM: + 6 Çekirdek Kulu jetonu; MALEK-CAGIRMA bağladı (22 → 16)
     // UNUTULANLAR-1: + 16 Mahşer kartı (515 → 531); yedi sunak hayvanı kadroya bağlandı (16 → 9)
     expect(tabRecords('bagsiz')).toHaveLength(9);
-    expect(tabRecords('altsinif')).toHaveLength(121); // KANCA-122 B3: + Dalgıç (sınıfın taban jetonu)
+    expect(tabRecords('altsinif')).toHaveLength(124); // UC-ALT-SINIF: + Dans Koleji, Binbir Suret, Glargin (sınıfın taban jetonu)
     expect(tabRecords('nesne').length).toBeGreaterThan(30);
   });
 

@@ -143,8 +143,8 @@ export interface ClassKit {
   expertiseLimited: Array<{ count: number; skills: string[] }>;
   /** Zırhsız AC'ye eklenen yetenekler (Unarmored Defense); null: yok. */
   unarmoredDefense: { abilities: Ability[]; shield: boolean } | null;
-  /** Görev UC-ALT-SINIF (Glargin Aç El): DEX'li silahsız vuruşun zarı; yoksa null. */
-  acEl: { zar: string } | null;
+  /** Görev UC-ALT-SINIF (Glargin Aç El): DEX'li silahsız vuruşun zarı (yoksa yazılmaz). */
+  acEl?: { zar: string };
   /** Feat seçme yuvaları (Fighting Style). */
   featSlots: Array<{ level: number; category: string; feature: string }>;
   /** Weapon Mastery: mastery'si kullanılabilen silah sayısı, yalnızca yakın dövüş mü, uzun dinlenmede kaçı değişir. */
@@ -252,7 +252,7 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
   const kit: ClassKit = { features, traits: [], critOn: 20, saveProficiencies: [], attacksPerAction: 1, bonusActions: [], sneakAttackDice: 0, expertise: 0, unarmoredDefense: null, featSlots: [], weaponMastery: null,
     rage: null, saveAdvantages: [], reckless: false, frenzy: false, extraClassSkills: 0, primalSkills: [], alwaysPrepared: [], usable: [], slotAlternatives: [], expertiseLimited: [], scoreBonus: [],
     martialArts: null, focusActions: [], metabolism: null, deflect: null, fallReduction: 0, stunning: null, openHand: [], reactions: [],
-    metamagic: null, hpPerLevel: 0, resist: [], extraBonus: 0, acEl: null };
+    metamagic: null, hpPerLevel: 0, resist: [], extraBonus: 0 };
   let ward: string | undefined;
   for (const f of features) {
     const m = f.mechanic;
