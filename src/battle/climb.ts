@@ -233,7 +233,7 @@ export function executeClimb(state: BattleState, actor: Combatant, to: Offset, r
 function executeClimb59(state: BattleState, actor: Combatant, from: Offset, to: Offset, t: TerrainType, rng: Rng): CommandResult {
   const alt = altitudeOf(actor);
   const upFt = mutlakFt(state, { pos: to, altitudeFt: 0 }) - mutlakFt(state, actor, from);
-  const cls = upFt > 0 ? cliffClass(state, to) : null;
+  const cls = upFt > 0 ? cliffClass(state, to, actor) : null;
   if (upFt > 0 && !cls) return fail(`${t.name}: bu uçurum tırmanılmaz.`);
   const cost = cls ? 1 + dikeyHexes(upFt, cls.carpan, state) : 1;
   const remaining = speedHexes(actor, state) - actor.movementUsed;
@@ -284,7 +284,7 @@ function climbLabel0(state: BattleState, actor: Combatant, to: Offset): { up: bo
     return { up: up > 0, dc: up > 0 ? (climbOn(state) ? CLIMB_CLASSES[CLIFF]?.dc ?? climbDc(state) : climbDc(state)) : null, cost: null, ft: Math.abs(up) * levelFeet(state) };
   }
   const upFt = mutlakFt(state, { pos: to, altitudeFt: 0 }) - mutlakFt(state, actor, from);
-  const cls = upFt > 0 ? cliffClass(state, to) : null;
+  const cls = upFt > 0 ? cliffClass(state, to, actor) : null;
   return { up: upFt > 0, dc: cls && altitudeOf(actor) <= 0 ? cls.dc : null, cost: cls ? 1 + dikeyHexes(upFt, cls.carpan, state) : 1, ft: Math.abs(upFt) };
 }
 

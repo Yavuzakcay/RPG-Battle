@@ -95,14 +95,15 @@ describe('HAVA-H3: hava mekanikleri (125)', () => {
     expect(ruleOf(battle('orman-ork-kampi', {}, { weather: 'tipi' }), 'wind')).toMatchObject({ kind: 'fire', dir: 'NE', strength: 2 });
     expect(ruleOf(battle('kale-avlu', {}, { weather: 'kar', toggles: { havaKar: false } }), 'snowfall')).toBeUndefined();
   });
-  it('Yağmur: pasif Algı −5, alev yüzeyinin yarısı söner; Fırtına: hepsi söner, menzilli dezavantaj ve uçuş ×2', () => {
+  // ZEMIN-SRD-2 (226): yağmur alevin hepsini söndürür, fırtınada uçuş ×2 değil (`zemin226.test.ts`); buradaki yarım sönme 225 ve altı.
+  it('Yağmur: pasif Algı −5, alev yüzeyinin yarısı söner (225); Fırtına: hepsi söner, menzilli dezavantaj', () => {
     const dry = battle('kale-avlu', { A: o(0, 0), B: o(3, 0) });
     const rain = battle('kale-avlu', { A: o(0, 0), B: o(3, 0) }, { weather: 'yagmur' });
     expect(passivePerception(rain, C(rain, 'B'), o(0, 0))).toBe(passivePerception(dry, C(dry, 'B'), o(0, 0)) - 5);
     expect(stormNow(rain)).toBe(false);
     const fireHexes = [o(5, 5), o(6, 5), o(7, 5), o(8, 5)];
     const lit = (s: BattleState) => applyEvents(s, [surfaceEvent(s, 'fire', fireHexes, 'A', 'party')]);
-    const r1 = lit(rain);
+    const r1 = lit(battle('kale-avlu', { A: o(0, 0), B: o(3, 0) }, { weather: 'yagmur', v: 225 }));
     const after = applyEvents(r1, weatherRoundEvents(r1, () => 0.5));
     expect(after.map?.zones?.find((z) => z.surface === 'fire')?.hexes).toHaveLength(2);
     const storm = battle('kale-avlu', { A: o(0, 0), B: o(3, 0) }, { weather: 'firtina' });

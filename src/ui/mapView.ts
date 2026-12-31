@@ -16,6 +16,7 @@ import { heightAt, isRamp, levelFeet } from '../battle/heights';
 import { OBJECTS, objectAt } from '../battle/objectData';
 import { concealed } from '../battle/hiddenObjects';
 import { zeminAdi } from './zeminAdi';
+import { dikRampada, kucukEsya } from '../battle/zemin226';
 import { nesneDurumMetni } from './mapObjectLook';
 import { bodyOf, isMultiHex } from '../battle/body';
 import { spells, type Spell } from '../data';
@@ -274,7 +275,10 @@ export function terrainInfo(state: BattleState, o: Offset, actor?: Combatant, op
   // Geçiş: maliyet, rampa, tırmanma, saplanma, batma, kayma, basamak.
   // Görev ZEMIN-SRD (225+): sırası gelenin yurdu ya da alıştığı zemin.
   const alisik = !!actor && zemin225On(state) && tt.movement === 'difficult' && zemineAlisik(actor, tt.char);
-  parts.push(alisik ? V.moveHome(actor.name) : V.move[tt.movement] ?? tt.movement);
+  // Görev ZEMIN-SRD-2 (226+): sırası gelenden küçük eşya yavaşlatmaz; 20° ve üstü rampa zorlu.
+  const kucuk = !!actor && tt.movement === 'difficult' && kucukEsya(state, actor, o);
+  const gecis = tt.movement === 'normal' && dikRampada(state, o) ? 'difficult' : tt.movement;
+  parts.push(alisik ? V.moveHome(actor.name) : kucuk ? V.moveSmall(actor.name) : V.move[gecis] ?? gecis);
   if (state.map?.heights && isRamp(state, o)) parts.push(V.ramp);
   // Kuyruk K71b (sürüm 57+): geçilmez engelde tırmanma bilgisi (yüzey DC'si ve çarpanı ya da tırmanılmaz).
   if (climbOn(state) && tt.movement === 'blocked' && !tt.outOfBounds && !tt.flyersPass) parts.push(((s) => (s ? V.climbable(s.topFt, s.dc, s.carpan) : V.unclimbable))(surfaceAt(state, o)));

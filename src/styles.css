@@ -1587,6 +1587,8 @@ body:has(.home-screen) .menu-bg-shade { display: none; }
 .hz-key.hz-aura i { background: rgba(170, 110, 255, 0.7); } .hz-key.hz-barrier i { background: rgba(140, 140, 160, 0.8); }
 .hz-key.hz-threat i { border: 2px dashed rgba(255, 120, 60, 0.9); } .hz-key.hz-oa i { background: rgba(230, 40, 40, 0.7); }
 .hz-key.hz-fireSpread i { background: #ff5a00; } .hz-key.hz-mud i { background: rgba(140, 105, 50, 0.9); }
+.hz.hz-rough { fill: rgba(90, 170, 235, 0.24); stroke: #7cc4ff; stroke-width: 2; stroke-dasharray: 1 5; stroke-linecap: round; }
+.hz-key.hz-rough i { background: rgba(90, 170, 235, 0.5); border: 2px dotted #7cc4ff; }
 .hz.hz-edge { fill: rgba(255, 214, 92, 0.16); stroke: #ffd65c; stroke-width: 2.5; stroke-dasharray: 7 5; }
 .hz-key.hz-edge i { background: transparent; border: 2px dashed #ffd65c; }
 .strip-item { position: relative; }

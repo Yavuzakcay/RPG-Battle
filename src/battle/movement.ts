@@ -40,6 +40,8 @@ import { monsterStepEvents } from './monsterSteps';
 import { applyEvents, speedHexes } from './reduce';
 import { havaOn } from './havaSurum';
 import { havaKapali } from './hava';
+import { dikRampada, kucukEsya } from './zemin226';
+import { zemin226On } from './zemin226Surum';
 import { burnEffect, enterHexEvents, isRiskyHex, mapEnterCost, ruleOf, stuckInBog, stormNow, zeminOf } from './maprules';
 import { islandOf, jumpPath, jumpRisk, lavaLine, lavaOver, rollJump } from './jumprisk';
 import { auraSlows, auraStepEvents, opportunityAttacks, withPos } from './features';
@@ -432,7 +434,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const yurt = yurtOf(actor);
   // Kuyruk U1a (sürüm 61+): süzülen lav altıgenine girmez (zorlu zemin ve diğer yer etkileri uçan gibi).
   const hov = flying && hovers(actor);
-  const stormFly = flying && !aloft && !yurt?.ruzgar && stormNow(state);
+  // Görev ZEMIN-SRD-2 (226+): fırtınada uçuşun iki kat maliyeti yok (şiddetli rüzgârın indirmesi yeter, `ruzgar225.ts`).
+  const stormFly = flying && !aloft && !yurt?.ruzgar && !zemin226On(state) && stormNow(state);
   // Görev HAVA-H3-EK (125+): tavan altında fırtına uçuşu yavaşlatmaz.
   const havaUnder = (h: Offset) => stormFly && havaOn(state) && havaKapali(state, h);
   // Second-Story Work (Thief) ve Spider Climb (Görev K9c): tırmanma ek maliyeti yok.
@@ -511,6 +514,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // KANCA-122 B3 (Dalgıç): etkideki zemin harflerinde zorlu arazi ve batak yürüme maliyeti yok.
   const easyTiles = kolayZemin(actor);
   const kolayNesne = yurt?.nesneler?.length ? (h: Offset) => { const o = objectAt(state, h); return !!o && !!yurt.nesneler?.includes(o.kind); } : null;
+  // Görev ZEMIN-SRD-2 (226+): kendinden küçük masa, varil, sandık zorlu değil; 20° ve üstü rampa zorlu.
+  const z226 = zemin226On(state), dikler = z226 && !!state.map?.dikRampa?.length;
   // Kuyruk 26: yükseklik katmanı (yalnızca katmanlı haritada): çıkış maliyeti, 2+ seviye uçurum/duvar yürünmez.
   // Kuyruk K73c (sürüm 64+): çok altıgenli gövdede adım maliyeti en yüksek ayak altından (`bodyHeightStepFn`).
   const hstep = k73cOn(state) && isMultiHex53(state, actor) ? bodyHeightStepFn(state, flying || climber, actor) : heightStepFn(state, flying || climber);
@@ -604,7 +609,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     // GEM-TAM Faz 1 (132+): Toprak Bükme suya (sığ, derin, nehir) ve boşluğa (çukur; uçurum zaten kapalı) geçemez; batak çamur topraktır.
     if (earthBend && ((isLiquidTile(t0) && t0.rule !== 'bog') || t0.rule === 'pitFall')) return null;
     const free = freeMove || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
-    const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char)) || (!!kolayNesne && kolayNesne(h))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
+    const t1 = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char)) || (!!kolayNesne && kolayNesne(h)) || (z226 && kucukEsya(state, actor, h))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
+    const t = dikler && !free && t1.movement === 'normal' && dikRampada(state, h) ? { ...t1, movement: 'difficult' as const } : t1;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
     const terrain = wall ? through : overTop || climbOver ? 1 : lavGir && t.movement === 'deadly' ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
     const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, !!easyTiles && easyTiles.has(t0.char), karda);
@@ -624,7 +630,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     const sizePass = g96 && !!enemy && Math.abs(sizeRank(enemy.size) - sizeRank(actor.size)) >= 2;
     const cost = ground === null || !enemy ? ground : phase || nimble ? Math.max(through, ground) : tinyPass ? ground
       : isIncapacitated(enemy.conditions) || sizePass ? Math.max(2, ground) : null;
-    // Kuyruk 19 (stormRules): fırtınada uçmak iki kat hareket.
+    // Kuyruk 19 (stormRules): fırtınada uçmak iki kat hareket (225 ve altı).
     // KARAR101 (sürüm 101+; SRD 5.2.1 s. 179 Crawling "each foot of movement costs 1 extra foot (2 extra feet in Difficult
     // Terrain)"; parantezdeki 2 ek ft zorlu arazinin kendi ekini içerir): sürünme zemine 1 ekler (normal 1 → 2, zorlu 2 → 3);
     // 100 ve altı ×2 (zorluda 4).
@@ -1052,7 +1058,8 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   // Kuyruk 19: Step of the Wind bu tur atlama mesafesini iki katına çıkarır.
   const range = jumpRangeFeet(actor, running, state) * (usedThisTurn(state, actor, 'step-of-the-wind') ? 2 : 1);
   const width = hexToFt(gap, state);
-  const walkCost = gap + (enterCost(landing, isAirborne(actor)) ?? 1);
+  const inisZemini = yaratigaGore226(state, actor, to, landing);
+  const walkCost = gap + (enterCost(inisZemini, isAirborne(actor)) ?? 1);
   const remaining = speedHexes(actor, state) - actor.movementUsed;
   // Büyü yalnızca gerekince ya da daha ucuzsa harcanır (engel, menzil ya da maliyet).
   const plain = blocked === 0 && width <= range;
@@ -1067,7 +1074,7 @@ export function executeJump(state: BattleState, actor: Combatant, to: Offset, rn
   const jumped: BattleEvent = useSpell
     ? { type: 'jumped', actorId: actor.id, from, to, gap, cost, running, traitTurns: { [SPELL_JUMP]: turnKey(state) } }
     : { type: 'jumped', actorId: actor.id, from, to, gap, cost, running };
-  const inis = [jumped, ...landingSlide(state, actor, jumped), ...roughLanding(state, actor, landing, rng)];
+  const inis = [jumped, ...landingSlide(state, actor, jumped), ...roughLanding(state, actor, inisZemini, rng)];
   return finish(state, [...inis, ...jumpEdge(state, actor, to, inis, rng)]);
 }
 
@@ -1077,6 +1084,12 @@ function jumpEdge(state: BattleState, actor: Combatant, to: Offset, done: Battle
   const s = k && applyEvents(state, done);
   if (!k || !s || !sameHex(s.combatants[actor.id]?.pos ?? to, to) || (s.combatants[actor.id]?.hp ?? 0) <= 0) return [];
   return kenarOlaylari(s, actor.id, k, [to], rng).events;
+}
+
+/** Görev ZEMIN-SRD-2 (226+): zeminin bu yaratığa göre hâli (küçük eşya normal, dik rampa zorlu). */
+function yaratigaGore226(state: BattleState, actor: Combatant, h: Offset, t: TerrainType): TerrainType {
+  if (t.movement === 'difficult' && kucukEsya(state, actor, h)) return { ...t, movement: 'normal' };
+  return t.movement === 'normal' && dikRampada(state, h) ? { ...t, movement: 'difficult' } : t;
 }
 
 /**

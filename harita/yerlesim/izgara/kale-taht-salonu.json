@@ -129,6 +129,7 @@
  "rampa": [
   {
    "ad": "sol-merdiven-1",
+   "tur": "basamak",
    "alan": [18, 3, 18, 4],
    "alt": 0,
    "ust": 1,
@@ -136,6 +137,7 @@
   },
   {
    "ad": "sol-merdiven-1b",
+   "tur": "basamak",
    "alan": [19, 4, 19, 4],
    "alt": 0,
    "ust": 1,
@@ -143,6 +145,7 @@
   },
   {
    "ad": "sol-merdiven-2",
+   "tur": "basamak",
    "alan": [17, 2, 17, 4],
    "alt": 1,
    "ust": 2,
@@ -150,6 +153,7 @@
   },
   {
    "ad": "sol-merdiven-2b",
+   "tur": "basamak",
    "alan": [18, 2, 18, 2],
    "alt": 1,
    "ust": 2,
@@ -157,6 +161,7 @@
   },
   {
    "ad": "sol-merdiven-3",
+   "tur": "basamak",
    "alan": [16, 1, 16, 2],
    "alt": 2,
    "ust": 3,
@@ -164,6 +169,7 @@
   },
   {
    "ad": "sol-sahanlik",
+   "tur": "basamak",
    "alan": [15, 1, 15, 2],
    "alt": 2,
    "ust": 3,
@@ -171,6 +177,7 @@
   },
   {
    "ad": "sag-merdiven-1",
+   "tur": "basamak",
    "alan": [37, 10, 37, 10],
    "alt": 0,
    "ust": 1,
@@ -178,6 +185,7 @@
   },
   {
    "ad": "sag-merdiven-2",
+   "tur": "basamak",
    "alan": [38, 9, 38, 10],
    "alt": 0,
    "ust": 1,
@@ -185,6 +193,7 @@
   },
   {
    "ad": "sag-merdiven-3",
+   "tur": "basamak",
    "alan": [39, 9, 39, 10],
    "alt": 0,
    "ust": 1,
@@ -192,6 +201,7 @@
   },
   {
    "ad": "sag-merdiven-4",
+   "tur": "basamak",
    "alan": [40, 9, 40, 10],
    "alt": 1,
    "ust": 2,
@@ -199,6 +209,7 @@
   },
   {
    "ad": "sag-sahanlik",
+   "tur": "basamak",
    "alan": [41, 9, 41, 10],
    "alt": 1,
    "ust": 2,
@@ -206,6 +217,7 @@
   },
   {
    "ad": "sag-sahanlik-dogu",
+   "tur": "basamak",
    "alan": [42, 9, 42, 10],
    "alt": 1,
    "ust": 2,

@@ -9,6 +9,7 @@
  * varyantı tavanlı harita; "yerleşim" = bölgesi `yerlesim`/`sehir` olan harita; "suda" = ıslak zemin etiketli altıgen; Celestial
  * Parlayan Ruh'un "karanlıkta" cezası parıltısı kendi ışığını verdiği için harita düzeyinde (karanlık harita) sayılır.
  */
+import { dikRampada, kucukEsya } from './zemin226';
 import { zeminOk } from './yeniImzaCore';
 import { yakindaOn } from './yakindaSurum';
 import { lineageName, lineageEtki, lineageOf } from '../rules/lineage';
@@ -167,8 +168,8 @@ export function soyTurnStartEvents(state: BattleState, id: string): BattleEvent[
   const at = c.pos as Offset;
   // Görev ZEMIN-SRD (225+): alışık ya da muaf olduğu zeminde (yurt, Ice Walk) ceza yok.
   const ch = terrainAt(state, at).char;
-  const muaf = zemin225On(state) && (zemineAlisik(c, ch) || !!yurtOf(c)?.nesneler?.includes(objectAt(state, at)?.kind ?? ''));
-  const difficult = (!muaf && terrainAt(state, at).movement === 'difficult') || (zoneMoveCost(state, c)(at) ?? 0) > 1;
+  const muaf = zemin225On(state) && (zemineAlisik(c, ch) || !!yurtOf(c)?.nesneler?.includes(objectAt(state, at)?.kind ?? '') || kucukEsya(state, c, at));
+  const difficult = (!muaf && (terrainAt(state, at).movement === 'difficult' || dikRampada(state, at))) || (zoneMoveCost(state, c)(at) ?? 0) > 1;
   return difficult ? [{ type: 'map_effect', rule: 'soy', targetId: id, text: `zorlu arazide hız ${n} ft`, burnMove: Math.ceil(ftToHex(-n, state)) }] : [];
 }
 

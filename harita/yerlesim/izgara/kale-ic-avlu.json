@@ -60,7 +60,7 @@
     { "ad": "hendek-dogu", "harf": "w", "poligon": [[1385, 1380], [2220, 1390], [2480, 1440], [2480, 1520], [1400, 1520]] }
   ],
   "rampa": [
-    { "ad": "ic-kale-merdiveni", "alan": [18, 1, 19, 3], "kose": [[1172, 330], [1318, 330], [1328, 545], [1162, 545]], "alt": 0, "ust": 1, "eksen": "satir", "ters": true }
+    { "ad": "ic-kale-merdiveni", "tur": "basamak", "alan": [18, 1, 19, 3], "kose": [[1172, 330], [1318, 330], [1328, 545], [1162, 545]], "alt": 0, "ust": 1, "eksen": "satir", "ters": true }
   ],
   "nesneler": [
     { "id": "donjon-kapi", "tur": "door", "poligon": [[1170, 320], [1320, 320], [1320, 400], [1170, 400]] }

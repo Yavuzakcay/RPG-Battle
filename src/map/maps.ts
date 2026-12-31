@@ -182,6 +182,8 @@ export interface RawMap {
   heights?: number[][];
   /** Kuyruk 26: rampa/merdiven altıgenleri (1 tabanlı [sütun, satır]); 2+ seviye farkı normal maliyetle geçilir. */
   ramps?: Array<[number, number]>;
+  /** Görev ZEMIN-SRD-2: `ramps` içinden eğimi 20° ve üstü olanlar (zorlu arazi, 226+); ızgaradan derlenir. */
+  dikRampa?: Array<[number, number]>;
   /** Görev MALEK-CAGIRMA: boss çağırmasının belirme noktaları (1 tabanlı [sütun, satır]; baca, ocak, koza, kazan…). Yoksa çağıranın yanı.
    *  İsteğe bağlı üçüncü öğe görünüm (`[12, 5, "kizil"]`): nokta yalnız o görünümün yuvası. */
   belirme?: BelirmeKaydi[];
@@ -291,6 +293,8 @@ export interface BattleMap {
   heights?: number[][];
   /** Kuyruk 26: rampa altıgenleri (0 tabanlı). */
   ramps?: Offset[];
+  /** Görev ZEMIN-SRD-2: dik (20° ve üstü) rampa altıgenleri (0 tabanlı). */
+  dikRampa?: Offset[];
   /** Görev MALEK-CAGIRMA: boss çağırmasının belirme noktaları (0 tabanlı; aynalı haritada aynalı; `battle/cagirma.ts`); `gorunum`: yalnız o görünümün. */
   belirme?: Array<Offset & { gorunum?: string }>;
   /** v2 ızgarasından derlenen harita (3 ft altıgen); v1 kaydında yok. */
@@ -344,6 +348,7 @@ function validateHeights(raw: RawMap): string[] {
     const [c, r] = h;
     if (!Number.isInteger(c) || !Number.isInteger(r) || c < 1 || r < 1 || c > raw.size.cols || r > raw.size.rows) errors.push(`${where}: rampa [${String(c)}, ${String(r)}] ızgara dışında`);
   }
+  for (const [c, r] of raw.dikRampa ?? []) if (!raw.ramps?.some(([x, y]) => x === c && y === r)) errors.push(`${where}: dikRampa [${c}, ${r}] rampa listesinde yok`);
   if (raw.ramps?.length && !raw.heights) errors.push(`${where}: rampa listesi yükseklik katmanı ister`);
   // Görev MALEK-CAGIRMA: belirme noktası ızgara içinde ve üstünde durulabilir zeminde.
   for (const h of raw.belirme ?? []) {
@@ -554,6 +559,7 @@ function build(base: RawMap, variantId: string | undefined, mirrored: boolean): 
     ...(raw.kenar ? { kenar: raw.kenar } : {}),
     ...(raw.heights ? { heights: raw.heights.map((row) => [...row]) } : {}),
     ...(raw.ramps?.length ? { ramps: raw.ramps.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
+    ...(raw.dikRampa?.length ? { dikRampa: raw.dikRampa.map((h): Offset => ({ col: h[0] - 1, row: h[1] - 1 })) } : {}),
     ...(raw.belirme?.length ? { belirme: raw.belirme.map(([c, r, gorunum]) => ({ col: c - 1, row: r - 1, ...(gorunum ? { gorunum } : {}) })) } : {}),
     ...(raw.goals ? { goals: hedefler(raw.goals) } : {}),
     ...(raw.oneriHedef ? { oneriHedef: oneri(raw.oneriHedef) } : {}),
@@ -588,6 +594,7 @@ export function mirrorMap(map: BattleMap): BattleMap {
     ...(map.surfaces ? { surfaces: map.surfaces.map((x) => ({ ...x, hexes: x.hexes.map((h) => mirrorHex(h, map.size)) })) } : {}),
     ...(map.heights ? { heights: map.heights.map((row) => [...row].reverse()) } : {}),
     ...(map.ramps ? { ramps: map.ramps.map((h) => mirrorHex(h, map.size)) } : {}),
+    ...(map.dikRampa ? { dikRampa: map.dikRampa.map((h) => mirrorHex(h, map.size)) } : {}),
     ...(map.belirme ? { belirme: map.belirme.map((h) => ({ ...h, ...mirrorHex(h, map.size) })) } : {}),
     ...(map.goals ? { goals: { ...map.goals, list: map.goals.list.map((g) => (g.hexes ? { ...g, hexes: g.hexes.map((h) => mirrorHex(h, map.size)) } : g)) } } : {}) };
 }

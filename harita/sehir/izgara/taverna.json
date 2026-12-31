@@ -129,9 +129,9 @@
     }
   ],
   "rampa": [
-    { "ad": "merdiven-ust", "alan": [5, 1, 5, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
-    { "ad": "merdiven-orta", "alan": [6, 2, 6, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
-    { "ad": "merdiven-alt", "alan": [7, 3, 7, 4], "alt": 0, "ust": 1, "eksen": "sutun" }
+    { "ad": "merdiven-ust", "tur": "basamak", "alan": [5, 1, 5, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
+    { "ad": "merdiven-orta", "tur": "basamak", "alan": [6, 2, 6, 3], "alt": 0, "ust": 1, "eksen": "sutun" },
+    { "ad": "merdiven-alt", "tur": "basamak", "alan": [7, 3, 7, 4], "alt": 0, "ust": 1, "eksen": "sutun" }
   ],
   "yukseklik": [
     {

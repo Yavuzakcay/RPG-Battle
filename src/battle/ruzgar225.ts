@@ -11,7 +11,7 @@ import { yurtOf } from './biyom';
 import { fall } from './fall';
 import { flySpeed } from './flight';
 import { havaKapali } from './hava';
-import { flame } from './havaTur';
+import { atesSondur, flame } from './havaTur';
 import { oturduguBinek } from './lavCore';
 import { siddetliRuzgar } from './maprules';
 import { applyEvents } from './reduce';
@@ -57,10 +57,7 @@ export function ruzgarRoundEvents(state: BattleState): BattleEvent[] {
     if (flame(state, z)) alev.push(...bitir(z, 'expired'));
     else if (!z.anchorId && (isCloudZone(z) || z.spellId === 'incendiary-cloud')) bulut.push(...bitir(z, 'dispelled'));
   }
-  for (const o of state.map.objects ?? []) {
-    if ((o.kind !== 'brazier' && o.kind !== 'cauldron') || o.state === 'out' || o.hp <= 0 || havaKapali(state, o.at)) continue;
-    alev.push({ type: 'object_changed', objectId: o.id, state: 'out', label: 'Rüzgâr ateşi söndürdü' });
-  }
+  alev.push(...atesSondur(state, 'Rüzgâr ateşi söndürdü'));
   return [...(alev.length ? [{ type: 'map_note', text: 'Şiddetli rüzgâr açık alevleri söndürdü.' } as BattleEvent, ...alev] : []),
     ...(bulut.length ? [{ type: 'map_note', text: 'Şiddetli rüzgâr sisi dağıttı.' } as BattleEvent, ...bulut] : [])];
 }

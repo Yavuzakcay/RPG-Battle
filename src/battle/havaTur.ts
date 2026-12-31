@@ -4,7 +4,8 @@
  * `map_note`. Zarlar savaşın Rng'sinden (`rollTag`); replay aynı. Parti ve düşman aynı kuralla; bağışıklık mevcut veriden (zehir
  * hasarı bağışıklığı `damageProfile`, Poisoned/Frightened durum bağışıklığı `effectImmune`).
  * - Yağmur/Fırtına: alev yüzeyleri (fire, burningWeb; Grease yangını dahil, çadır yangını hariç) söner: yağmurda altıgenlerin
- *   yarısı (yukarı yuvarlanır, üstten alta), fırtınada hepsi. Meşale, mangal, kamp ateşi nesneleri, büyülü alev (Wall of Fire…)
+ *   yarısı (yukarı yuvarlanır, üstten alta), fırtınada hepsi. ZEMIN-SRD-2 (226+; SRD Heavy Precipitation): yağmurda da hepsi, mangal ve
+ *   kazan ateşi de. Meşale, mangal, kamp ateşi nesneleri, büyülü alev (Wall of Fire…)
  *   ve lav yüzey değildir, sönmez.
  * - Fırtına: şimşek (d6 ≥ eşik): bütün yaratıklar WIS save, başarısızsa 1 tur Frightened; hasar yok.
  * - Zehir: bütün yaratıklar CON save, 1d4 poison, başarıda yarı. Spor: CON save, başarısızsa 1 tur Poisoned.
@@ -17,6 +18,7 @@ import { saveEffect } from './maprules';
 import { effectImmune } from './srdD3';
 import { HAVA_MEKANIK, havaKapali, havaMekanik } from './hava';
 import { rollDice, rollTag, type Rng } from '../rules/dice';
+import { zemin226On } from './zemin226Surum';
 import type { BattleEvent, BattleState, Combatant, SpellZone } from './types';
 
 /** Şimşek notunun metni (arayüz parlamayı bu nottan ve `havaSimsek` etkilerinden türetir). */
@@ -35,6 +37,12 @@ export function flame(s: BattleState, z: SpellZone): boolean {
   return !(s.map?.objects ?? []).some((o) => o.kind === 'tent' && z.id.endsWith(`:${o.id}`));
 }
 
+/** Açıktaki yanan mangal ve kazanların sönmesi (tavan altındaki sönmez). */
+export function atesSondur(s: BattleState, label: string): BattleEvent[] {
+  return (s.map?.objects ?? []).filter((o) => (o.kind === 'brazier' || o.kind === 'cauldron') && o.state !== 'out' && o.hp > 0 && !havaKapali(s, o.at))
+    .map((o) => ({ type: 'object_changed', objectId: o.id, state: 'out', label }));
+}
+
 export function weatherRoundEvents(state: BattleState, rng: Rng): BattleEvent[] {
   const m = havaMekanik(state);
   if (!m || !state.map) return [];
@@ -44,17 +52,19 @@ export function weatherRoundEvents(state: BattleState, rng: Rng): BattleEvent[] 
 
   if (m.yagmur && m.sonme) {
     const evs: BattleEvent[] = [];
+    const v226 = zemin226On(s), hepsi = v226 || m.sonme === 'hepsi';
     for (const z of s.map?.zones ?? []) {
       if (!flame(s, z)) continue;
       // HAVA-H3-EK: tavan altındaki alev altıgenleri sönmez; yağmur yalnız açıktaki altıgenlere.
       const under = z.hexes.filter((h) => havaKapali(s, h));
       const open = under.length ? z.hexes.filter((h) => !havaKapali(s, h)) : z.hexes;
       if (!open.length) continue;
-      const wet = m.sonme === 'hepsi' ? [] : [...open].sort((a, b) => a.row - b.row || a.col - b.col).slice(Math.ceil(open.length / 2));
+      const wet = hepsi ? [] : [...open].sort((a, b) => a.row - b.row || a.col - b.col).slice(Math.ceil(open.length / 2));
       const keep = under.length ? z.hexes.filter((h) => under.includes(h) || wet.includes(h)) : wet;
       evs.push(keep.length ? { type: 'zone_moved', zoneId: z.id, hexes: keep } : { type: 'zone_ended', zoneId: z.id, name: z.name, reason: 'expired' });
     }
-    if (evs.length) push([{ type: 'map_note', text: m.sonme === 'hepsi' ? 'Sağanak alevleri söndürdü.' : 'Yağmur alevleri söndürüyor.' }, ...evs]);
+    if (v226) evs.push(...atesSondur(s, 'Yağmur ateşi söndürdü'));
+    if (evs.length) push([{ type: 'map_note', text: hepsi ? 'Sağanak alevleri söndürdü.' : 'Yağmur alevleri söndürüyor.' }, ...evs]);
   }
   if (m.simsek) {
     const k = HAVA_MEKANIK.simsek;

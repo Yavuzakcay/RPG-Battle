@@ -146,6 +146,7 @@ export function izgaraHatalari(v: IzgaraVeri, opts: { haritalar?: ReadonlySet<st
       hucre.set(k, ad);
     }
     if (!tamsayi(r.alt, ayar.seviye.min, ayar.seviye.max) || !tamsayi(r.ust, ayar.seviye.min, ayar.seviye.max)) ekle(`rampa "${ad}": alt/ust ${ayar.seviye.min}..${ayar.seviye.max} tamsayı olmalı`);
+    if (r.tur !== undefined && r.tur !== 'basamak' && r.tur !== 'yokus') ekle(`rampa "${ad}": tur basamak|yokus olmalı`);
     if (r.eksen !== 'satir' && r.eksen !== 'sutun') ekle(`rampa "${ad}": eksen satir|sutun olmalı`);
     if (r.kose !== undefined) { const s = dortgenHatasi(r.kose, boyut); if (s) ekle(`rampa "${ad}" kose: ${s}`); }
   });
