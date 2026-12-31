@@ -9,6 +9,8 @@ import { hexToFt } from '../rules/hexScale';
 import { buyuKapsamiAc, buyuKapsamiKapat, buyuYeriYaz } from './buyuKapsam';
 import { ilkBuyuDezavantaji, okulDezleri } from './paket/core';
 import { spellBaseLevel, spellImmuneFilter } from './bossSavunma';
+import { yutmaSuzgeci } from './yutma';
+import { buyuYasak } from './glarginCore';
 import { resourceLevel } from './classLevel';
 import { executeJumpDown } from './drop';
 import { annotateSaveWhy } from './saveWhy';
@@ -191,7 +193,12 @@ export { canControl, currentActorId } from './common';
 
 /** Görev B1: saldırı ve büyü komutları (Gaseous Form'da yasak). */
 // Kuyruk 19: efsanevi büyüler (boss.ts) büyü yolunu kullanır.
-registerLegendaryCaster((s, a, cmd, rng) => executeCast(s, a, cmd, rng));
+registerLegendaryCaster((s, a, cmd, rng) => {
+  const r = executeCast(s, a, cmd, rng);
+  // Görev UC-ALT-SINIF (227+, Glargin): canavarın eylemsiz büyüsü de yutulur.
+  const yutulan = r.ok ? yutmaSuzgeci(s, cmd, r.events) : null;
+  return yutulan ? finish(s, yutulan) : r;
+});
 
 const NO_ATTACK_COMMANDS: string[] = ['attack', 'offhand_attack', 'bonus_strike', 'monster_attack', 'multiattack', 'cast_spell', 'spell_followup', 'breath_weapon'];
 
@@ -359,6 +366,8 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
   // Görev METIN-DUZELT PR B (201+): geri sekme yalnız kabuğun kendi yolundan (`katalog109.ts`).
   if (cmd.type === 'cast_spell' && cmd.sekti) return fail('Kendini hedefleyemezsin.');
+  // Görev UC-ALT-SINIF (227+, Aç El): Glargin seviyeli büyü yapamaz.
+  if (cmd.type === 'cast_spell' && buyuYasak(state, state.combatants[cmd.actorId], spellBaseLevel(cmd.spellName))) return fail('Aç El: seviyeli büyü yapamazsın.');
   if (cmd.type === 'retreat') return execute(state, { type: 'cast_spell', actorId: cmd.actorId, spellName: cmd.spellName, targetIds: cmd.targetIds, ...(cmd.slotLevel ? { slotLevel: cmd.slotLevel } : {}) }, ctx, rng);
   // Eylem ekonomisi: komut çalışmadan önce harcanabilir mi bakılır, başarılıysa harcanır
   // (olay, komutun olaylarının ardına eklenir; ikisi farklı alanları değiştirir).
@@ -385,7 +394,9 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   if (!result0.ok) return result0;
   // Görev BOSS-ATOLYESI (A2, 124+): büyü seviyesi bağışıklığı: karşı taraftaki bağışık yaratığa dokunan olaylar düşer.
   const immuneEvents = spellImmuneFilter(state, cmd, result0.events);
-  const result = immuneEvents ? finish(state, immuneEvents) : result0;
+  // Görev UC-ALT-SINIF (227+, Glargin): başkasının büyüsünü yutma (aynı olay listesinde, dostun büyüsü dahil).
+  const yutulan = yutmaSuzgeci(state, cmd, immuneEvents ?? result0.events);
+  const result = yutulan ? finish(state, yutulan) : immuneEvents ? finish(state, immuneEvents) : result0;
   if (!result.ok) return result;
   let { state: next, events } = result;
   if (sanct && !sanct.blocked) { next = applyEvents(state, [...sanct.events, ...events]); events = [...sanct.events, ...events]; }
@@ -1465,6 +1476,7 @@ registerReadyCast((s, cmd, rng) => {
   try {
     const r = executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng);
     const suzulen = buyu && r.ok ? spellImmuneFilter(s, buyu, r.events) : null;
-    return suzulen ? finish(s, suzulen) : r;
+    const yutulan = buyu && r.ok ? yutmaSuzgeci(s, buyu, suzulen ?? r.events) : null;
+    return yutulan ? finish(s, yutulan) : suzulen ? finish(s, suzulen) : r;
   } finally { readyInner = prev; if (buyu) buyuKapsamiKapat(once); }
 });

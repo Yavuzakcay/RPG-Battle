@@ -200,14 +200,14 @@ export const MC_IMPL = {
    * Görev MC4: sınıf kaynakları her sınıfın kendi seviyesiyle (K6 kimlikleri), yetkinlik bonusuyla sayılan kaynaklar (karakter
    * seviyesinden) toplam seviyeyle; tür/soy kaynakları karakter seviyesiyle.
    */
-  resources(sheet: Sheet, mods: Partial<Record<Ability, number>>, raceId?: string, lineageId?: string): Record<string, number> {
+  resources(sheet: Sheet, mods: Partial<Record<Ability, number>>, raceId?: string, lineageId?: string, scores?: Partial<Record<Ability, number>>): Record<string, number> {
     const list = classesOf(sheet);
     const total = list.reduce((n, e) => n + e.level, 0);
     const ren = MC_IMPL.renames(sheet);
     const out: Record<string, number> = {};
     for (const [id, n] of Object.entries(classResources(list[0]!.classId, total, mods, raceId, lineageId, list[0]!.subclassId))) if (resourceDef(id)?.race) out[id] = n;
     for (const e of list) {
-      for (const [id, n0] of Object.entries(classResources(e.classId, e.level, mods, raceId, lineageId, e.subclassId))) {
+      for (const [id, n0] of Object.entries(classResources(e.classId, e.level, mods, raceId, lineageId, e.subclassId, scores))) {
         const d = resourceDef(id);
         if (d?.race) continue;
         const n = d?.uses.proficiency ? 2 + Math.floor((total - 1) / 4) : n0;
@@ -378,6 +378,7 @@ function mergeKit(a: ClassKit, b: ClassKit): ClassKit {
     expertiseLimited: [...a.expertiseLimited, ...b.expertiseLimited],
     // Zırhsız AC'nin en yükseği `derive`'da (K8); burada ilk aday.
     unarmoredDefense: a.unarmoredDefense ?? b.unarmoredDefense,
+    acEl: a.acEl ?? b.acEl,
     featSlots: [...a.featSlots, ...b.featSlots],
     // K5 (SRD'de açık değil): tek havuz, hak sınıfların en yükseği; yakın dövüş kısıtı yalnız bütün hak veren sınıflarda varsa.
     weaponMastery: best ? { ...best, melee: wm.every((x) => x.melee) } : null,

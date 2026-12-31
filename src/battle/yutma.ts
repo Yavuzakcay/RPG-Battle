@@ -1,0 +1,49 @@
+/**
+ * Görev UC-ALT-SINIF (227+): Dipsiz Mide'nin olay süzgeci. Boss'un büyü bağışıklığı süzgecinin (`bossSavunma.ts` `spellImmuneFilter`)
+ * ardından aynı olay listesinde çalışır: yapanı kendisi olmayan büyünün Glargin'e dokunan olayları düşer, yerine yutma olayları gelir;
+ * sığmayan büyü olduğu gibi kalır, ardından bayılma. Taraf farkı yok. Komut, Hazırla salınımı ve eylemsiz büyü aynı süzgeçten. Saf.
+ */
+import { buyuBilgisi, KEEP, touches } from './bossSavunma';
+import { applyEvents } from './reduce';
+import { alanIzi, buyuIzi, HAZIM, surenYutuldu, yut, yutmaSiniri } from './glarginCore';
+import { ucOn } from './ucAltSinifSurum';
+import type { BattleEvent, BattleState, Command } from './types';
+
+export function yutmaSuzgeci(before: BattleState, cmd: Command, events: readonly BattleEvent[]): BattleEvent[] | null {
+  if (!ucOn(before) || (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup')) return null;
+  const adaylar = Object.values(before.combatants).filter((c) => yutmaSiniri(before, c) !== null && c.id !== cmd.actorId);
+  if (!adaylar.length) return null;
+  const b = buyuBilgisi(before, cmd, events);
+  if (!b) return null;
+  let out: BattleEvent[] = [...events];
+  let degisti = false;
+  for (const c of adaylar) {
+    const dokunan = (e: BattleEvent) => touches(e, c.id, b.caster.id) && !KEEP.has(e.type) && !(e.type === 'temp_hp' && e.label === HAZIM);
+    // Yapımın kendi alanı onu zaten yakaladıysa (alan tetiği `zones.ts`): yutma ya da taşma orada yazıldı.
+    const izli = out.some((e) => e.type === 'trait_turn' && e.actorId === c.id && e.trait.startsWith('glargin:alan:'));
+    const tasti = out.some((e) => e.type === 'feature_used' && e.actorId === c.id && e.feature === 'imzaMideKilit');
+    if (tasti || !out.some(dokunan)) continue;
+    // Sürdürülen büyünün sonraki vuruşu: aynı yapım bir kez doldurur, işlemez.
+    const suren = cmd.type === 'spell_followup' && surenYutuldu(before.combatants[c.id], b.caster.id, b.label);
+    const r = izli || suren ? { tasti: false, events: [] as BattleEvent[] } : yut(before, c, b.caster.id, b.level, b.label, buyuIzi(b.caster.id));
+    if (!r) continue;
+    degisti = true;
+    if (r.tasti) {
+      const son = applyEvents(before, out).combatants[c.id];
+      out = [...out, ...r.events.filter((e) => e.type !== 'effect_added' || (son?.hp ?? 0) > 0)];
+      continue;
+    }
+    const yeni: BattleEvent[] = [];
+    for (const e of out) {
+      if (!dokunan(e)) { yeni.push(e); continue; }
+      if (e.type === 'retreated') { const kalan = e.ids.filter((x) => x !== c.id); if (kalan.length) yeni.push({ ...e, ids: kalan }); continue; }
+      // Büyü saldırısı ıskaya çevrilir (hasar ve etki yok); günlükte zar görünür.
+      if (e.type === 'attack_resolved' && e.actorId === b.caster.id) yeni.push({ ...e, hit: false, critical: false, damageRolls: [], rawDamage: 0, appliedDamage: 0, damageNote: 'immune', targetHpAfter: before.combatants[c.id]?.hp ?? 0, effects: [], extra: undefined });
+    }
+    // Yapımda kurulan alanlar da artık ona işlemez.
+    const alanlar = izli || suren ? [] : out.flatMap((e): BattleEvent[] => (e.type === 'zone_created' ? [{ type: 'trait_turn', actorId: c.id, trait: alanIzi(e.zone.id), key: b.label }] : []));
+    const at = b.cast ? yeni.findIndex((e) => e === b.cast) : -1;
+    out = [...yeni.slice(0, at + 1), ...r.events, ...alanlar, ...yeni.slice(at + 1)];
+  }
+  return degisti ? out : null;
+}

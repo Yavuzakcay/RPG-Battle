@@ -1562,6 +1562,8 @@ export interface SubclassDef {
   cinsiyet?: 'erkek' | 'kadin';
   /** Kuyruk K48: bu alt sınıf seçilince kaybedilen sınıf özellikleri (anahtar; ör. `druid:wild-shape`). */
   replaces?: string[];
+  /** Görev UC-ALT-SINIF (Glargin): oluşturucuda alt sınıf seçilince çıkan uyarı (büyü yapamama gibi). */
+  buyuUyari?: LocalText;
   /** Kuyruk K48: alt sınıf seviyesinde ek beceri yetkinlikleri. */
   ekBeceriler?: string[];
   /** Görev KANCA-122: alt sınıf seviyesinde beceri uzmanlığı (yetkinlik bonusu iki kat; Cuggul Korucusu: Nature). */
@@ -1587,6 +1589,8 @@ export type FeatureStatus = 'ok' | 'partial' | 'none' | 'missing';
 export interface FeatureMechanic {
   type: FeatureType;
   status: FeatureStatus;
+  /** Görev UC-ALT-SINIF (Glargin Aç El): silahsız vuruş zarı (DEX), sınıf seviyesine göre Attack'taki saldırı sayısı, zırhsız AC yetenekleri. */
+  acEl?: { zar: string; saldiri: Record<string, number>; zirhsizAc: Array<'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'> };
   /** Kuyruk P12: ek paket hikâye özelliği (savaş dışı; yalnız gösterim etiketi "Hikâye"). */
   story?: boolean;
   /** Pasif sayının türü. */
@@ -1791,7 +1795,8 @@ export interface ResourceDef {
   name: string;
   /** Kaynağı veren özellik(ler): `sınıf:özellik`. */
   feature: string | string[];
-  uses: { column?: string; byLevel?: Record<string, number>; perLevel?: number; abilityMod?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'; min?: number; fixed?: number; proficiency?: boolean };
+  uses: { column?: string; byLevel?: Record<string, number>; perLevel?: number; abilityMod?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'; min?: number; fixed?: number; proficiency?: boolean;
+    /** Görev UC-ALT-SINIF (Dipsiz Mide): yetenek PUANI kadar. */ abilityScore?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' };
   /** Yenilenme: kısa/uzun dinlenme ya da tur başı; "all" hepsi, sayı o kadar. `shortFrom`: kısa dinlenme bu seviyeden. */
   recharge: { short?: 'all' | number; long?: 'all' | number; turn?: 'all' | number; shortFrom?: number };
   /**

@@ -34,6 +34,12 @@ import { unbrokenGuard } from './imzaBirlik';
 import { metinDuzeltOn } from './metinDuzeltSurum';
 import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
+import { degisEvents, degisProblem, ritimOf, ritimYaz, tempoEvents, tempoProblem } from './imzaDans';
+import { midede } from './glarginCore';
+import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaProblem, withGlargin } from './imzaGlargin';
+import './imzaSuret';
+import { ucOn } from './ucAltSinifSurum';
+import { canSeeTarget } from './sight';
 import { darkvisionPlusFt, halatEvents, halatProblem, harpoonHit, netEvents, netProblem } from './imza122';
 import type { Offset } from '../rules/hex';
 import { resolveSave } from '../rules/attack';
@@ -42,7 +48,7 @@ import { rollDice, rollTag, type Rng } from '../rules/dice';
 import { isIncapacitated } from '../rules/conditions';
 import type { Ability } from '../rules/abilities';
 import type { CharacterSheet } from '../rules/stats';
-import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
+import { resourceLeft, type ActiveEffect, type AttackOption, type BattleEvent, type BattleState, type Combatant, type ExtraDamage, type UsableFeature } from './types';
 import { hexesWithin, hexToFt, type HexScaleSrc } from '../rules/hexScale';
 import { cmpCode } from '../rules/order';
 
@@ -50,12 +56,13 @@ type Etki = Record<string, unknown> & { name: string; sure: number; sureEfsanevi
 export interface ImzaSpec {
   sinif: string; ozellik: string; seviye: number; tur: 'action' | 'bonus' | 'free'; ad: string; not?: string;
   kaynak?: { id: string; sayi: number | string; yenilenme: string }; kullan?: { id: string; maliyet: number }; maliyet?: number;
-  hedef: 'self' | 'ally' | 'allyOrSelf' | 'enemy' | 'allies' | 'enemies' | 'adjEnemies' | 'areaEnemies' | 'bonded' | 'hex';
+  hedef: 'self' | 'ally' | 'allyOrSelf' | 'enemy' | 'allies' | 'enemies' | 'adjEnemies' | 'areaEnemies' | 'bonded' | 'hex' | /** UC-ALT-SINIF: gördüğün herhangi bir yaratık (taraf farkı yok). */ 'gorulen';
   menzilFt?: number; yaricapFt?: number; kendisi?: boolean; enCok?: number | string; enCokCarpan?: Record<string, number>; tek?: boolean;
   yalnizIsaretli?: string; save?: { yetenek: Ability; dc: Ability[]; dezVs?: string[]; dezEtki?: string[] }; yari?: boolean; cesaret?: number;
   hasar?: { zar: Record<string, string>; tur: string }; hasarHep?: boolean; iyilestir?: Record<string, string>; tempHp?: string; moral?: number;
   etki?: Etki; etkiSeviye?: Record<string, Etki>; kendiEtki?: Etki; temizle?: string[]; itme?: number; bag?: boolean;
-  ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi' | 'halat' | 'ag';
+  ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi' | 'halat' | 'ag'
+    | /** UC-ALT-SINIF (227+) */ 'yuz' | 'dansDegis' | 'dansTempo' | 'acElYuva' | 'kusma';
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
@@ -94,8 +101,10 @@ const bardicDie = (c: Combatant): string => {
 };
 /** Belirteçler: $pb, $pbHalf, $lvl, $lvl2, $str…$cha, $bardic. */
 function expr(s: string, c: Combatant): string {
-  return s.replace(/\$(pbHalf|pb|lvl2|lvl|bardic|str|dex|con|int|wis|cha)/g, (_, k: string) => {
+  return s.replace(/\$(ritim2|mide2|pbHalf|pb|lvl2|lvl|bardic|str|dex|con|int|wis|cha)/g, (_, k: string) => {
     switch (k) {
+      case 'ritim2': return String(2 * ritimOf(c));
+      case 'mide2': return String(Math.min(10, Math.floor(midede(c) / 2)));
       case 'pb': return String(c.proficiency);
       case 'pbHalf': return String(Math.max(1, Math.floor(c.proficiency / 2)));
       case 'lvl': return String(imzaLevel(c));
@@ -108,7 +117,7 @@ function expr(s: string, c: Combatant): string {
 const num = (s: string | number | undefined, c: Combatant): number => (typeof s === 'number' ? s : s ? Number(expr(s, c)) || 0 : 0);
 
 /** Arayüz: eylem hedef ister mi (dost/düşman ya da alanın merkezi). */
-export const imzaTargeted = (key: string): boolean => ['ally', 'allyOrSelf', 'enemy', 'areaEnemies'].includes(IMZA_SPECS[key]?.hedef ?? '');
+export const imzaTargeted = (key: string): boolean => ['ally', 'allyOrSelf', 'enemy', 'areaEnemies', 'gorulen'].includes(IMZA_SPECS[key]?.hedef ?? '');
 /** Kuyruk K54: eylem altıgen ister (`hex`: yalnız altıgen; `hedefVeHex`: önce yaratık, sonra altıgen). */
 export const imzaHex = (key: string): 'hex' | 'after' | null => (IMZA_SPECS[key]?.hedef === 'hex' ? 'hex' : IMZA_SPECS[key]?.hedefVeHex ? 'after' : null);
 const rangeOf = (spec: ImzaSpec, c: Combatant): number | undefined => byLevel(spec.menzilSeviye, imzaLevel(c)) ?? spec.menzilFt;
@@ -125,7 +134,7 @@ export function imzaFeatures(sheet: CharacterSheet): UsableFeature[] {
 }
 
 const imzaOf = (c: Combatant): string | undefined => c.imza;
-const pasifler = imzaPasifler;
+const pasifler = (c: Combatant): ReturnType<typeof imzaPasifler> => imzaPasifler(c);
 
 /** Savaş başı: kural açıksa pasif etkiler (bağışıklık, Ölümsüz Taht…); kapalıysa imza özellikleri kaldırılır. */
 export function withImza(state: BattleState): BattleState {
@@ -160,6 +169,8 @@ export function withImza(state: BattleState): BattleState {
       for (const [k, ft] of Object.entries(d)) (acc as Record<string, number>)[k] = Math.max((acc as Record<string, number>)[k] ?? 0, ft);
       return acc;
     }, { ...(withFx0.senses ?? {}) }) } : withFx0;
+    // Görev UC-ALT-SINIF (227+, Glargin): seviyeli büyüler kalkar.
+    if (ucOn(state)) { combatants[id] = withGlargin(state, withFx); continue; }
     // Kuyruk K54c: Yaralı Kalp tavanı (Moral kapalıyken Yıpranma havuzu aynı alanlarla).
     const wh = woundedHeartPatch(state, withFx);
     combatants[id] = wh ? { ...withFx, ...wh } : withFx;
@@ -167,6 +178,7 @@ export function withImza(state: BattleState): BattleState {
   return changed ? { ...state, combatants } : state;
 }
 
+const etkiOf = (spec: ImzaSpec): Etki | undefined => spec.etki;
 const effectId = (key: string, actor: Combatant) => `${key}:${actor.id}`;
 const isLegendary = efsaneviYaratik;
 // Kuyruk K53 S5: Cesaret ortak sayacı (auraCore); kimlik biçimi aynı (`imza:cesaret:<özellik>:<sahip>`).
@@ -202,6 +214,7 @@ function targetsOf(state: BattleState, actor: Combatant, spec: ImzaSpec, key: st
   const near = (c: Combatant) => (state.map && actor.pos && c.pos ? gap64(state, actor, c) : 0);
   switch (spec.hedef) {
     case 'self': case 'hex': return [actor];
+    case 'gorulen': return !t || !alive(t) || t.id === actor.id ? 'Bir yaratık seç.' : state.map && !canSeeTarget(state, actor, t) ? `${t.name} görünmüyor.` : [t];
     case 'ally': case 'allyOrSelf': case 'enemy': {
       if (!t || !alive(t)) return 'Bir hedef seç.';
       const enemy = spec.hedef === 'enemy';
@@ -279,6 +292,12 @@ export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeat
   }
   if (spec.ozel === 'buyrukYer') return decreeMoveProblem(state, t[0], to);
   // Görev KANCA-122 B3 (Dalgıç): Halatı Çek zıpkınlı hedef ister; Ağ At boyut sınırı.
+  // Görev UC-ALT-SINIF (227+).
+  if (spec.param?.ritimEnAz && ritimOf(actor) < Number(spec.param.ritimEnAz)) return 'En az 1 Ritim gerekir.';
+  if (spec.ozel === 'dansDegis') return degisProblem(state, actor, spec.param);
+  if (spec.ozel === 'dansTempo') return tempoProblem(state, actor, spec.param);
+  if (spec.ozel === 'acElYuva') return acElYuvaProblem(state, actor);
+  if (spec.ozel === 'kusma') return kusmaProblem(state, actor, spec.param, to);
   if (spec.ozel === 'halat') return halatProblem(state, actor);
   if (spec.ozel === 'ag') return netProblem(t[0], spec.param);
   return k54Problem(state, actor, spec, t, to);
@@ -289,6 +308,8 @@ function makeEffect(e: Etki, id: string, actor: Combatant, state: BattleState, l
   const { sure, sureEfsanevi, ...rest } = e;
   const out: Record<string, unknown> = { ...rest, id, sourceId: actor.id, until: state.round + (legendary && sureEfsanevi ? sureEfsanevi : sure) };
   if (out.attackDisVs === '$actor') out.attackDisVs = actor.id;
+  // Görev UC-ALT-SINIF: düşman eş (`tauntBy`) ve tekrar kurtulmanın DC'si.
+  if (out.tauntBy === '$actor') out.tauntBy = actor.id;
   // Kuyruk K54c: Hükümdar Sözü (`attackDisNear.id`) ve Yazgı Mührü (`fateSeal.pb`) belirteçleri.
   if ((out.attackDisNear as { id?: string } | undefined)?.id === '$actor') out.attackDisNear = { ...(out.attackDisNear as object), id: actor.id };
   if (typeof (out.fateSeal as { pb?: unknown } | undefined)?.pb === 'string') out.fateSeal = { pb: num((out.fateSeal as { pb: string }).pb, actor) };
@@ -333,6 +354,14 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
   // Kuyruk K54b (sürüm 27): aynı adlı etkiden aynı anda en çok N (Sepet: 1; Dunganga Çağrısı sürerken yeterlilik kadar).
   if (spec.param?.tekAd && ruleVersion(state) >= 27) events.push(...capEvents(state, actor, spec));
   if (spec.bag) for (const c of bondedOf(state, actor)) events.push({ type: 'effect_ended', targetId: c.id, effectId: markId, name: spec.etki?.name ?? spec.ad, reason: 'used' });
+  // Görev UC-ALT-SINIF (227+).
+  if (spec.ozel === 'yuz' && etkiOf(spec) && targets[0]) {
+    return finish(state, [...events, { type: 'effect_added', targetId: actor.id, effect: { ...makeEffect(etkiOf(spec) as Etki, markId, actor, state, false), name: `${spec.ad} (${targets[0].name})` } }]);
+  }
+  if (spec.ozel === 'dansDegis') return finish(state, [...events, ...degisEvents(state, actor, spec.param, spec.ad, rng)]);
+  if (spec.ozel === 'dansTempo') return finish(state, [...events, ...tempoEvents(state, actor, spec.param)]);
+  if (spec.ozel === 'acElYuva') return finish(state, [...events, ...acElYuvaEvents(state, actor, spec.param, spec.ad, rng)]);
+  if (spec.ozel === 'kusma' && to && spec.save) return finish(state, [...events, ...kusmaEvents(applyEvents(state, events), actor, spec.param, spec.ad, imzaDc(actor, spec.save.dc), spec.hasar?.tur ?? 'force', to, rng)]);
   if (spec.ozel === 'buyruk') return finish(state, [...events, ...decreeEvents(state, actor, targets[0] as Combatant, rng)]);
   if (spec.ozel === 'buyrukYer' && to) {
     const ally = targets[0] as Combatant;
@@ -357,6 +386,8 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
   if (typeof special === 'string') return fail(special);
   if (special) return finish(state, [...events, ...special]);
   const etki = (k54(state) ? spec.etki25 : undefined) ?? byLevel(spec.etkiSeviye, imzaLevel(actor)) ?? spec.etki;
+  // Görev UC-ALT-SINIF (Büyük Final): hasar zarı bütün hedeflere bir kez.
+  const ortakZar = spec.param?.tekZar && spec.hasar ? rollDice(expr(byLevel(spec.hasar.zar, imzaLevel(actor)) ?? '0', actor), rollTag(rng, { kind: 'damage', by: actor.id })) : null;
   const applyTo = (t: Combatant, scale: number): void => {
     const sc = (n: number) => (scale === 1 ? n : Math.floor(n * scale));
     const legendary = isLegendary(t);
@@ -370,7 +401,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
       const sv = resolveSave({ extra: saveDice(t, ab), modifier: t.saves[ab], dc, mode }, rollTag(rng, { by: t.id }));
       failed = !sv.success;
       const dice = spec.hasar ? expr(byLevel(spec.hasar.zar, imzaLevel(actor)) ?? '0', actor) : '';
-      const dmg = spec.hasar && (failed || spec.yari) ? rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
+      const dmg = ortakZar && (failed || spec.yari) ? ortakZar : spec.hasar && (failed || spec.yari) ? rollDice(dice, rollTag(rng, { kind: 'damage', by: actor.id })) : { rolls: [] as number[], total: 0 };
       const amount = spec.hasar ? saveDamage(t, ab, sv.success, sc(dmg.total), !!spec.yari) : 0;
       const adj = amount > 0 ? adjustDamage(amount, spec.hasar?.tur ?? '', profileOf(t)) : { amount: 0, note: null };
       const fx = damageEffects(tepkisiBitti(state, t, sv.extra), adj.amount, spec.hasar?.tur ?? '', false, rng, undefined, tekParca(amount, adj.amount, spec.hasar?.tur ?? ''));
@@ -379,6 +410,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
         d20: sv.d20?.rolls ?? [], natural: sv.d20?.kept ?? null, total: sv.total, success: sv.success,
         damageRolls: dmg.rolls, rawDamage: dmg.total, appliedDamage: adj.amount, damageType: spec.hasar?.tur ?? '', damageNote: adj.note,
         targetHpAfter: fx.hpAfter, conditionsAdded: [], effects: fx.effects, ...(sv.extra ? { bonusDice: sv.extra } : {}) });
+      if (failed && spec.param?.yereSer && fx.hpAfter > 0 && !t.conditions.includes('Prone')) events.push({ type: 'condition_changed', targetId: t.id, condition: 'Prone', present: true, reason: spec.ad, sourceId: actor.id });
       if (sv.success && spec.cesaret) events.push(resistImmunityEvent(state, t, 'imza', f.key, actor, spec.cesaret));
       if (sv.success && legendary && spec.efsaneviBasariSure && etki) {
         events.push({ type: 'effect_added', targetId: t.id, effect: makeEffect({ ...etki, sure: spec.efsaneviBasariSure }, markId, actor, state, false) });
@@ -414,9 +446,11 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
     else if (spec.itme && failed && isFoe && actor.pos) events.push(...pushAwayEvents(state, actor.pos, t.id, spec.itme, actor.id, rng));
     const self = t.id === actor.id && spec.kendiEtki;
     const e = self ? spec.kendiEtki : etki;
-    if (e && (!isFoe || failed)) events.push({ type: 'effect_added', targetId: t.id, effect: makeEffect(e, markId, actor, state, legendary) });
+    const etki1 = e && (!isFoe || failed) ? makeEffect(e, markId, actor, state, legendary) : null;
+    if (etki1) events.push({ type: 'effect_added', targetId: t.id, effect: etki1.repeatSave && (etki1.repeatSave.dc as unknown) === '$dc' ? { ...etki1, repeatSave: { ...etki1.repeatSave, dc } } : etki1 });
   };
   for (const t of targets) applyTo(t, 1);
+  if (spec.param?.ritimBiter) events.push(...ritimYaz(state, actor, 0));
   // Kuyruk K54c: Nakarat (Şair 6): ilk hedefin 30 ft içindeki ikinci hedefe (aynı taraftan, en yakın) yarım etki.
   const second = refrainTarget(state, actor, spec, targets);
   if (second) applyTo(second, 0.5);
@@ -469,7 +503,7 @@ function decreeMoveProblem(state: BattleState, ally: Combatant | undefined, to: 
  * (hükümlüye Sneak Attack'lı isabet, uzun dinlenmede bir: zarlar en yüksek ve eşikte CON kurtulması ya da ölüm),
  * Yıpranmışlığın Gücü (öfkedeyken +min(PB, ⌊eksik puan / 2⌋)).
  */
-export function imzaHit(state: BattleState, actor: Combatant, target: Combatant, extras: ExtraDamage[], weaponRaw: number, rng: Rng, critical = false): { extras: ExtraDamage[]; after: BattleEvent[] } | null {
+export function imzaHit(state: BattleState, actor: Combatant, target: Combatant, extras: ExtraDamage[], weaponRaw: number, rng: Rng, critical = false, option?: AttackOption): { extras: ExtraDamage[]; after: BattleEvent[] } | null {
   const sub = imzaOf(actor);
   if (!sub || !imzaOn(state, sub)) return null;
   const out: ExtraDamage[] = [];
@@ -503,6 +537,8 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
     const bonus = Math.min(actor.proficiency, Math.floor((cap - now) * y.carpan));
     if (bonus > 0) out.push({ label: 'Yıpranmışlığın Gücü', rolls: [], raw: bonus, applied: adjustDamage(bonus, extras[0]?.type ?? '', profileOf(target)).amount, type: extras[0]?.type ?? '', note: null });
   }
+  // Görev UC-ALT-SINIF (227+, Glargin): Aç El isabetinin izi (yuva harcaması).
+  if (acElMi(state, actor, option)) after.push(acElIzi(state, actor, target, critical));
   // Görev KANCA-122 B3 (Dalgıç, 122+): Zıpkın (turda bir, 11+ iki ayrı hedef): ek delici hasar + tasma.
   const harpoon = harpoonHit(state, actor, target, critical, rng);
   if (harpoon) { out.push(...harpoon.extras); after.push(...harpoon.after); }

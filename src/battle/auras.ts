@@ -15,6 +15,8 @@ import { k73cOn } from './k73cSurum';
 import { anyPaketSans, paketSansOf } from './paket/sans';
 import { groundWardSave } from './groundWard';
 import { anyBirlik, shoulderOf } from './imzaBirlik';
+import { yutulur } from './glarginCore';
+import { spellBaseLevel } from './bossSavunma';
 import { auraCoreOn, passiveAuraOf } from './auraCore';
 import { imzaAuraBonus } from './imzaCore';
 import { isIncapacitated } from '../rules/conditions';
@@ -92,7 +94,7 @@ export function auraResistOf(state: BattleState, c: Combatant): string[] {
   const out = new Set<string>();
   for (const p of Object.values(state.combatants)) {
     if (p.side !== c.side || p.hp <= 0 || !p.pos) continue;
-    for (const e of p.effects ?? []) if (e.auraLife && hexToFt(auraDist(state, p, c), state) <= e.auraLife.radiusFt) for (const r of e.auraLife.resist) out.add(r);
+    for (const e of p.effects ?? []) if (e.auraLife && !auraYutulur(state, c, p.id, e.name) && hexToFt(auraDist(state, p, c), state) <= e.auraLife.radiusFt) for (const r of e.auraLife.resist) out.add(r);
   }
   // Kuyruk K73c (sürüm 64+, SRD Underwater Combat): su altındaki (derin suda, uçmayan) her şey ateşe dirençli.
   if (k73cOn(state) && inWater(state, c)) out.add('fire');
@@ -126,6 +128,8 @@ export function burstOf(state: BattleState, c: Combatant): Combatant['burstBy'] 
 /** Küçük kayıt eşitliği (yazım sırası dahil); aynı nesne, iki boş liste ya da biri yoksa dizeye çevrilmez. */
 const ayni = (a: unknown, b: unknown): boolean => a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length)
   || (a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b));
+/** Görev UC-ALT-SINIF (227+): başkasının büyü yayılımı Glargin'e işlemez (mide dolmaz; adı büyü olmayan etki seviye 0 sayılır). */
+export const auraYutulur = (state: BattleState, c: Combatant, casterId: string, buyu: string): boolean => casterId !== c.id && !!c.imza && yutulur(state, c, casterId, spellBaseLevel(buyu));
 /**
  * Mekanik matris B13 (sürüm 83+): Holy Aura (SRD 5.2.1: "you emit an aura in a 30-foot Emanation. While in the aura,
  * creatures of your choice have Advantage on all saving throws, and other creatures have Disadvantage on attack rolls
@@ -139,7 +143,7 @@ export function allyAuraOf(state: BattleState, c: Combatant): Combatant['allyAur
     if (p.side !== c.side || !p.pos || p.hp <= 0) continue;
     for (const e of p.effects ?? []) {
       const a = e.allyAura;
-      if (!a || (p.id !== c.id && hexToFt(auraDist(state, p, c), state) > a.radiusFt)) continue;
+      if (!a || auraYutulur(state, c, p.id, e.name) || (p.id !== c.id && hexToFt(auraDist(state, p, c), state) > a.radiusFt)) continue;
       if (best && (best.blindRetort?.dc ?? 0) >= (a.blindRetort?.dc ?? 0)) continue;
       best = { by: p.id, srd: e.id, name: e.name, ...(a.saveAdvAll ? { saveAdvAll: true as const } : {}), ...(a.attackedDis ? { attackedDis: true as const } : {}),
         ...(a.blindRetort ? { blindRetort: a.blindRetort } : {}) };

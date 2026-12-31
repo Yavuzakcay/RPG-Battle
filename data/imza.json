@@ -6,6 +6,7 @@
  "surumK54c": 28,
  "surumK122": 122,
  "surumMetin": 200,
+ "surumUc": 227,
  "kapaliOrtam": {
   "bolgeler": [
    "derinlikler",
@@ -535,6 +536,291 @@
      }
     }
    ]
+  },
+  {
+   "id": "imza_dans",
+   "class": "bard",
+   "ev": true,
+   "evKurali": null,
+   "name": {
+    "tr": "Dans Koleji",
+    "en": "College of the Whirl"
+   },
+   "role": {
+    "tr": "Savaşı dansa çevirir: eş seçer, yer değiştirir, adım attıkça hızlanır",
+    "en": "Turns battle into a dance: picks a partner, trades places and quickens with every step"
+   },
+   "features": [
+    {
+     "id": "partner",
+     "level": 3,
+     "name": {
+      "tr": "Eş",
+      "en": "Partner"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle 30 ft içindeki birini 1 dakikalığına eşin yaparsın; aynı anda tek eşin olur. Dost eş: kendi turunda bir kez, aranızda en çok 30 ft varken 5 ft hareket harcayıp onunla yer değiştirirsin; bu fırsat saldırısı doğurmaz. Düşman eş: WIS kurtulması yapar (DC 8 + yeterlilik + CHA); başaramazsa senden başkasına saldırıları dezavantajlı olur. Yeterlilik bonusun kadar kullanım, uzun dinlenmede yenilenir.",
+      "en": "As a bonus action you make someone within 30 ft your partner for 1 minute; you have one partner at a time. Allied partner: once on each of your turns, while within 30 ft of each other, you spend 5 ft of movement to swap places; this provokes no opportunity attacks. Enemy partner: it makes a WIS save (DC 8 + proficiency + CHA); on a failure its attacks against anyone but you have disadvantage. Uses equal to your proficiency bonus, regained on a long rest."
+     }
+    },
+    {
+     "id": "rhythm",
+     "level": 3,
+     "name": {
+      "tr": "Ritim",
+      "en": "Rhythm"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Kendi turunda en az 15 ft yürürsen 1 Ritim kazanırsın (en çok 3). Her Ritim saldırı zarlarına +1 ekler. Hiç yürümeden biten turun bütün Ritmini sıfırlar.",
+      "en": "If you walk at least 15 ft on your turn you gain 1 Rhythm (maximum 3). Each Rhythm adds +1 to your attack rolls. A turn that ends without any walking resets your Rhythm to zero."
+     }
+    },
+    {
+     "id": "give-tempo",
+     "level": 6,
+     "name": {
+      "tr": "Tempo Ver",
+      "en": "Set the Tempo"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle 3 Ritim harcarsın: dost eşin, kullanım harcamadan Bardic Inspiration zarı alır.",
+      "en": "As a bonus action you spend 3 Rhythm: your allied partner gains a Bardic Inspiration die without expending a use."
+     }
+    },
+    {
+     "id": "grand-finale",
+     "level": 14,
+     "name": {
+      "tr": "Büyük Final",
+      "en": "Grand Finale"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Eylemle bütün Ritmini harcarsın (en az 1). 30 ft içindeki düşmanlar WIS kurtulması yapar (DC 8 + yeterlilik + CHA): başaramayan, Ritim başına 2d8 Psychic hasar alır ve Prone olur; başaran yarım hasar alır. Uzun dinlenmede bir kez.",
+      "en": "As an action you spend all your Rhythm (at least 1). Enemies within 30 ft make a WIS save (DC 8 + proficiency + CHA): on a failure they take 2d8 Psychic damage per Rhythm and fall Prone; on a success they take half damage. Once per long rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "imza_binbir_suret",
+   "class": "warlock",
+   "ev": true,
+   "evKurali": null,
+   "name": {
+    "tr": "Binbir Suret",
+    "en": "Thousand Faces"
+   },
+   "role": {
+    "tr": "Hamin Biçimlenemeyen Sima: kendi yüzü olmayan, üstünde gördüğü yüzler beliren kozmik bir kütle. Sana suret verir, karşılığında kendi yüzünü unutturur.",
+    "en": "Your patron is the Faceless: a cosmic mass with no face of its own, on which every face it has seen surfaces. It grants you guises and, in return, makes you forget your own face."
+   },
+   "features": [
+    {
+     "id": "borrowed-face",
+     "level": 3,
+     "name": {
+      "tr": "Ödünç Yüz",
+      "en": "Borrowed Face"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle, dilediğin kadar, gördüğün birinin yüzünü ve sesini alırsın; değerlerin ve eşyan değişmez. Bu hâldeyken CHA kontrollerin avantajlıdır. Deception ve Insight becerilerinde yetkinsin.",
+      "en": "As a bonus action, as often as you like, you take on the face and voice of someone you can see; your statistics and gear do not change. While in this guise you have advantage on CHA checks. You are proficient in Deception and Insight."
+     }
+    },
+    {
+     "id": "beguile",
+     "level": 3,
+     "name": {
+      "tr": "Kandırma",
+      "en": "Beguile"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "30 ft içindeki bir düşmana bonus eylemle: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan seni dost sanır; sen ona saldırana ya da zarar verene dek (en çok 1 dakika) sana saldıramaz. Yeterlilik bonusun kadar kullanım, uzun dinlenmede yenilenir.",
+      "en": "As a bonus action against an enemy within 30 ft: WIS save (DC 8 + proficiency + CHA). On a failure it takes you for a friend and cannot attack you until you attack or harm it (1 minute at most). Uses equal to your proficiency bonus, regained on a long rest."
+     }
+    },
+    {
+     "id": "guise-spells",
+     "level": 3,
+     "name": {
+      "tr": "Suret Büyüleri",
+      "en": "Guise Spells"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Her zaman hazır büyüler: 3. seviyede Disguise Self, Alter Self, Invisibility, Detect Thoughts; 7. Polymorph, Greater Invisibility; 9. Mislead, Dominate Person.",
+      "en": "Always prepared spells: Disguise Self, Alter Self, Invisibility, Detect Thoughts at 3rd level; Polymorph, Greater Invisibility at 7th; Mislead, Dominate Person at 9th."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "alwaysPrepared": {
+       "3": [
+        "Disguise Self",
+        "Alter Self",
+        "Invisibility",
+        "Detect Thoughts"
+       ],
+       "7": [
+        "Polymorph",
+        "Greater Invisibility"
+       ],
+       "9": [
+        "Mislead",
+        "Dominate Person"
+       ]
+      }
+     }
+    },
+    {
+     "id": "wrong-person",
+     "level": 6,
+     "name": {
+      "tr": "Yanlış Kişi",
+      "en": "Wrong Person"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Sana isabet eden bir saldırıyı tepkinle 5 ft yanındaki başka bir düşmana çevirirsin: hasarı o alır. Kısa ya da uzun dinlenmede bir kez. Ayrıca savaşın ilk turunda saldırıların avantajlıdır.",
+      "en": "When an attack hits you, you use your reaction to turn it onto another enemy within 5 ft of you: that enemy takes the damage. Once per short or long rest. In addition, your attacks have advantage during the first round of combat."
+     }
+    },
+    {
+     "id": "nameless",
+     "level": 10,
+     "name": {
+      "tr": "Kimliksiz",
+      "en": "Nameless"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Büyülenmezsin (Charmed) ve kimse zihnini okuyamaz. Seni dost sanan birine ilk vuruşun avantajlıdır ve isabet ederse 3d8 ek Psychic hasar verir.",
+      "en": "You cannot be Charmed and no one can read your mind. Your first strike against someone who takes you for a friend has advantage and, on a hit, deals 3d8 extra Psychic damage."
+     }
+    },
+    {
+     "id": "true-visage",
+     "level": 14,
+     "name": {
+      "tr": "Gerçek Suret",
+      "en": "True Visage"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Eylemle 30 ft içindeki bir düşmana altındaki yüzü gösterirsin: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan 4d10 Psychic hasar alır ve 1 dakika Frightened olur (her turunun sonunda yeniden dener); başaran yarım hasar alır. Uzun dinlenmede bir kez.",
+      "en": "As an action you show an enemy within 30 ft the face beneath: WIS save (DC 8 + proficiency + CHA). On a failure it takes 4d10 Psychic damage and is Frightened for 1 minute (it repeats the save at the end of each of its turns); on a success it takes half damage. Once per long rest."
+     }
+    }
+   ],
+   "ekBeceriler": [
+    "deception",
+    "insight"
+   ]
+  },
+  {
+   "id": "imza_glargin",
+   "class": "warlock",
+   "ev": true,
+   "evKurali": null,
+   "name": {
+    "tr": "Glargin",
+    "en": "de Glargin"
+   },
+   "role": {
+    "tr": "Adını hamin Glargin'den alırsın: sönmek üzere olan aç bir yıldız. Işığı, sıcaklığı ve büyüyü yutar, hiç doymaz; onunla anlaşan, açlığından pay alır.",
+    "en": "You take your name from your patron Glargin: a starving star on the verge of going out. It swallows light, warmth and magic and is never full; whoever bargains with it takes a share of its hunger."
+   },
+   "features": [
+    {
+     "id": "bottomless-stomach",
+     "level": 3,
+     "name": {
+      "tr": "Dipsiz Mide",
+      "en": "Bottomless Stomach"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır.",
+      "en": "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach."
+     }
+    },
+    {
+     "id": "hungry-hand",
+     "level": 3,
+     "name": {
+      "tr": "Aç El",
+      "en": "Hungry Hand"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Silahsız vuruşun 1d6 + DEX Bludgeoning hasar verir. Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, zarlardan büyük olanı geçer (toplanmaz). Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir).",
+      "en": "Your unarmed strike deals 1d6 + DEX Bludgeoning damage. If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the larger of the two dice applies (they do not add up). While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn)."
+     },
+     "effect": {
+      "type": "free",
+      "status": "ok",
+      "acEl": {
+       "zar": "1d6",
+       "saldiri": {
+        "5": 2
+       },
+       "zirhsizAc": [
+        "dex",
+        "con"
+       ]
+      }
+     }
+    },
+    {
+     "id": "digest",
+     "level": 6,
+     "name": {
+      "tr": "Hazım",
+      "en": "Digest"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Yuttuğun büyünün seviyesinin 3 katı kadar geçici HP kazanırsın. Kısa dinlenmede sen ve ekibin yeterlilik bonusun kadar geçici HP kazanır; bir sonraki savaşın başına dek sürer.",
+      "en": "You gain temporary HP equal to 3 times the level of a spell you swallow. On a short rest you and your party gain temporary HP equal to your proficiency bonus; it lasts until the start of the next battle."
+     }
+    },
+    {
+     "id": "hunger-frenzy",
+     "level": 10,
+     "name": {
+      "tr": "Açlık Krizi",
+      "en": "Hunger Frenzy"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle 1 dakika: Aç El vuruşların avantajlıdır ve verdiğin hasarın yarısı kadar iyileşirsin. Her turunun başında WIS kurtulması yaparsın (DC 15); başaramazsan en yakındaki yaratığa saldırırsın, dost bile olsa. Uzun dinlenmede bir kez.",
+      "en": "As a bonus action for 1 minute: your Hungry Hand strikes have advantage and you heal half the damage you deal. At the start of each of your turns you make a WIS save (DC 15); on a failure you attack the nearest creature, even an ally. Once per long rest."
+     }
+    },
+    {
+     "id": "regurgitate",
+     "level": 14,
+     "name": {
+      "tr": "Geri Kusma",
+      "en": "Regurgitate"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Eylemle midendekini 30 ft'lik bir koni olarak kusarsın: içindeki herkes DEX kurtulması yapar (DC 8 + yeterlilik + CON ya da CHA, yüksek olan). Midendeki her 2 doluluk için 1d6 Force hasar (en çok 10d6), başaran yarım alır; miden boşalır. Kısa ya da uzun dinlenmede bir kez.",
+      "en": "As an action you spew what is in your stomach in a 30 ft cone: everyone in it makes a DEX save (DC 8 + proficiency + CON or CHA, whichever is higher). It deals 1d6 Force damage for every 2 points in your stomach (10d6 at most), half on a success; your stomach empties. Once per short or long rest."
+     }
+    }
+   ],
+   "buyuUyari": {
+    "tr": "Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez.",
+    "en": "Cannot cast leveled spells, and an ally's healing spell does not work on you."
+   }
   },
   {
    "id": "imza_dunganga",
@@ -1469,6 +1755,79 @@
     "long": "all"
    }
   },
+  "imzaDansEs": {
+   "name": "Eş: Dost",
+   "feature": [
+    "bard/imza_dans:partner"
+   ],
+   "uses": {
+    "proficiency": true
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaDansFinal": {
+   "name": "Büyük Final",
+   "feature": [
+    "bard/imza_dans:grand-finale"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaKandirma": {
+   "name": "Kandırma",
+   "feature": [
+    "warlock/imza_binbir_suret:beguile"
+   ],
+   "uses": {
+    "proficiency": true
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaGercekSuret": {
+   "name": "Gerçek Suret",
+   "feature": [
+    "warlock/imza_binbir_suret:true-visage"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaAclik": {
+   "name": "Açlık Krizi",
+   "feature": [
+    "warlock/imza_glargin:hunger-frenzy"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaKusma": {
+   "name": "Geri Kusma",
+   "feature": [
+    "warlock/imza_glargin:regurgitate"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "short": "all",
+    "long": "all"
+   }
+  },
   "imzaNinni": {
    "name": "Ninni",
    "feature": [
@@ -1689,6 +2048,45 @@
     "min": 1
    },
    "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaYanlisKisi": {
+   "name": "Yanlış Kişi",
+   "feature": [
+    "warlock/imza_binbir_suret:wrong-person"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "short": "all",
+    "long": "all"
+   }
+  },
+  "imzaMide": {
+   "name": "Dipsiz Mide (boş yer)",
+   "feature": [
+    "warlock/imza_glargin:bottomless-stomach"
+   ],
+   "uses": {
+    "abilityScore": "con"
+   },
+   "recharge": {
+    "short": "all",
+    "long": "all"
+   }
+  },
+  "imzaMideKilit": {
+   "name": "Dipsiz Mide (açık)",
+   "feature": [
+    "warlock/imza_glargin:bottomless-stomach"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "short": "all",
     "long": "all"
    }
   },
@@ -2262,6 +2660,292 @@
    "yz": "agAt",
    "not": "Large ve küçüğü; başarısız DEX: 10 tur Restrained, eylemle STR (Athletics) kurtulma aynı DC (escapeCheck).",
    "surumMin": 122
+  },
+  "imza:imza_dans/partner-ally": {
+   "sinif": "imza_dans",
+   "ozellik": "partner",
+   "seviye": 3,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaDansEs",
+    "sayi": "pb",
+    "yenilenme": "long"
+   },
+   "hedef": "ally",
+   "menzilFt": 30,
+   "etki": {
+    "name": "Dans Eşi",
+    "sure": 10,
+    "icon": "💃"
+   },
+   "param": {
+    "tekAd": "Dans Eşi"
+   },
+   "ad": "Eş: Dost",
+   "yz": "dansDost",
+   "not": "Tek eş: yenisi eskisini bitirir.",
+   "surumMin": 227
+  },
+  "imza:imza_dans/partner-foe": {
+   "sinif": "imza_dans",
+   "ozellik": "partner",
+   "seviye": 3,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaDansEs",
+    "sayi": "pb",
+    "yenilenme": "long"
+   },
+   "hedef": "enemy",
+   "menzilFt": 30,
+   "save": {
+    "yetenek": "wis",
+    "dc": [
+     "cha"
+    ]
+   },
+   "etki": {
+    "name": "Dans Eşi",
+    "sure": 10,
+    "tauntBy": "$actor",
+    "icon": "💃"
+   },
+   "param": {
+    "tekAd": "Dans Eşi"
+   },
+   "ad": "Eş: Düşman",
+   "yz": "dansDusman",
+   "not": "Tutmazsa eş olmaz; kullanım harcanır.",
+   "surumMin": 227
+  },
+  "imza:imza_dans/swap-places": {
+   "sinif": "imza_dans",
+   "ozellik": "partner",
+   "seviye": 3,
+   "tur": "free",
+   "hedef": "self",
+   "ozel": "dansDegis",
+   "param": {
+    "menzilFt": 30,
+    "bedelFt": 5
+   },
+   "ad": "Eşinle yer değiştir",
+   "yz": "dansDegis",
+   "not": "Turda bir; iki gövde de yeni yerine sığmalı.",
+   "surumMin": 227
+  },
+  "imza:imza_dans/give-tempo": {
+   "sinif": "imza_dans",
+   "ozellik": "give-tempo",
+   "seviye": 6,
+   "tur": "bonus",
+   "hedef": "self",
+   "ozel": "dansTempo",
+   "param": {
+    "ritim": 3
+   },
+   "ad": "Tempo Ver",
+   "yz": "dansTempo",
+   "surumMin": 227
+  },
+  "imza:imza_dans/grand-finale": {
+   "sinif": "imza_dans",
+   "ozellik": "grand-finale",
+   "seviye": 14,
+   "tur": "action",
+   "kaynak": {
+    "id": "imzaDansFinal",
+    "sayi": 1,
+    "yenilenme": "long"
+   },
+   "hedef": "enemies",
+   "yaricapFt": 30,
+   "save": {
+    "yetenek": "wis",
+    "dc": [
+     "cha"
+    ]
+   },
+   "yari": true,
+   "hasar": {
+    "zar": {
+     "14": "$ritim2d8"
+    },
+    "tur": "psychic"
+   },
+   "param": {
+    "tekZar": true,
+    "yereSer": true,
+    "ritimEnAz": 1,
+    "ritimBiter": true
+   },
+   "ad": "Büyük Final",
+   "yz": "dansFinal",
+   "not": "Hasar zarı bir kez atılır (Ritim × 2d8).",
+   "surumMin": 227
+  },
+  "imza:imza_binbir_suret/borrowed-face": {
+   "sinif": "imza_binbir_suret",
+   "ozellik": "borrowed-face",
+   "seviye": 3,
+   "tur": "bonus",
+   "hedef": "gorulen",
+   "ozel": "yuz",
+   "etki": {
+    "name": "Ödünç Yüz",
+    "sure": 100000,
+    "checkAdv": [
+     "cha"
+    ],
+    "icon": "🎭"
+   },
+   "ad": "Ödünç Yüz",
+   "yz": "yok",
+   "not": "Görülen herhangi bir yaratık (taraf farkı yok); etki kendinde, yenisi eskisinin yerine.",
+   "surumMin": 227
+  },
+  "imza:imza_binbir_suret/beguile": {
+   "sinif": "imza_binbir_suret",
+   "ozellik": "beguile",
+   "seviye": 3,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaKandirma",
+    "sayi": "pb",
+    "yenilenme": "long"
+   },
+   "hedef": "enemy",
+   "menzilFt": 30,
+   "save": {
+    "yetenek": "wis",
+    "dc": [
+     "cha"
+    ]
+   },
+   "etki": {
+    "name": "Kandırma",
+    "sure": 10,
+    "charm": true,
+    "icon": "🎭"
+   },
+   "ad": "Kandırma",
+   "yz": "kandirma",
+   "not": "Charmed durumu değil; senin saldırın ya da hasarınla biter (dostunkiyle bitmez).",
+   "surumMin": 227
+  },
+  "imza:imza_binbir_suret/true-visage": {
+   "sinif": "imza_binbir_suret",
+   "ozellik": "true-visage",
+   "seviye": 14,
+   "tur": "action",
+   "kaynak": {
+    "id": "imzaGercekSuret",
+    "sayi": 1,
+    "yenilenme": "long"
+   },
+   "hedef": "enemy",
+   "menzilFt": 30,
+   "save": {
+    "yetenek": "wis",
+    "dc": [
+     "cha"
+    ]
+   },
+   "yari": true,
+   "hasar": {
+    "zar": {
+     "14": "4d10"
+    },
+    "tur": "psychic"
+   },
+   "etki": {
+    "name": "Gerçek Suret",
+    "sure": 10,
+    "grants": [
+     "Frightened"
+    ],
+    "repeatSave": {
+     "ability": "wis",
+     "dc": "$dc"
+    },
+    "icon": "👁"
+   },
+   "ad": "Gerçek Suret",
+   "yz": "gercekSuret",
+   "surumMin": 227
+  },
+  "imza:imza_glargin/slot-force": {
+   "sinif": "imza_glargin",
+   "ozellik": "hungry-hand",
+   "seviye": 3,
+   "tur": "free",
+   "hedef": "self",
+   "ozel": "acElYuva",
+   "param": {
+    "zar": "d8",
+    "tur": "force"
+   },
+   "ad": "Aç El: Yuva",
+   "yz": "acElYuva",
+   "not": "Bu tur Aç El isabeti alan hedefe; en yüksek Pact yuvası; kritikte zarlar iki kat; turda bir.",
+   "surumMin": 227
+  },
+  "imza:imza_glargin/hunger-frenzy": {
+   "sinif": "imza_glargin",
+   "ozellik": "hunger-frenzy",
+   "seviye": 10,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaAclik",
+    "sayi": 1,
+    "yenilenme": "long"
+   },
+   "hedef": "self",
+   "kendiEtki": {
+    "name": "Açlık Krizi",
+    "sure": 10,
+    "aclik": {
+     "dc": 15
+    },
+    "icon": "🌑"
+   },
+   "ad": "Açlık Krizi",
+   "yz": "aclik",
+   "surumMin": 227
+  },
+  "imza:imza_glargin/regurgitate": {
+   "sinif": "imza_glargin",
+   "ozellik": "regurgitate",
+   "seviye": 14,
+   "tur": "action",
+   "kaynak": {
+    "id": "imzaKusma",
+    "sayi": 1,
+    "yenilenme": "short"
+   },
+   "hedef": "hex",
+   "ozel": "kusma",
+   "save": {
+    "yetenek": "dex",
+    "dc": [
+     "con",
+     "cha"
+    ]
+   },
+   "yari": true,
+   "param": {
+    "boyFt": 30,
+    "enCokZar": 10
+   },
+   "hasar": {
+    "zar": {
+     "14": "$mide2d6"
+    },
+    "tur": "force"
+   },
+   "ad": "Geri Kusma",
+   "yz": "kusma",
+   "surumMin": 227
   },
   "imza:imza_dunganga/lullaby": {
    "sinif": "imza_dunganga",
@@ -3731,6 +4415,109 @@
    },
    "not": "Halatı Çek ile çekilen hedefe (seçim istemi; yapay zekâ canı en yüksek zıpkınlıya).",
    "surumMin": 122
+  },
+  {
+   "sinif": "imza_dans",
+   "ozellik": "rhythm",
+   "seviye": 3,
+   "etki": {
+    "ritim": {
+     "yolFt": 15,
+     "enCok": 3,
+     "saldiri": 1
+    }
+   },
+   "not": "Yürüyüş (moved) sayılır; 15 ft dolunca hemen +1 (turda bir). Hiç yürümeden biten tur sıfırlar.",
+   "surumMin": 227
+  },
+  {
+   "sinif": "imza_binbir_suret",
+   "ozellik": "wrong-person",
+   "seviye": 6,
+   "etki": {
+    "yanlisKisi": {
+     "menzilFt": 5
+    },
+    "kaynak": {
+     "id": "imzaYanlisKisi",
+     "sayi": 1,
+     "yenilenme": "short"
+    }
+   },
+   "not": "Tepki: isabet eden saldırının hasarı 5 ft içindeki başka bir düşmana; 1. turda bütün saldırılar avantajlı.",
+   "surumMin": 227
+  },
+  {
+   "sinif": "imza_binbir_suret",
+   "ozellik": "nameless",
+   "seviye": 10,
+   "etki": {
+    "name": "Kimliksiz",
+    "immune": [
+     "Charmed"
+    ],
+    "icon": "🎭",
+    "kimliksiz": {
+     "zar": "3d8",
+     "tur": "psychic"
+    }
+   },
+   "not": "Charmed bağışıklığı; kandırılmış hedefe ilk vuruş avantajlı ve isabette +3d8 Psychic.",
+   "surumMin": 227
+  },
+  {
+   "sinif": "imza_glargin",
+   "ozellik": "bottomless-stomach",
+   "seviye": 3,
+   "etki": {
+    "yutma": {
+     "seviye": {
+      "3": 2,
+      "5": 3,
+      "7": 4,
+      "9": 5,
+      "11": 6,
+      "13": 7,
+      "15": 8,
+      "17": 9
+     },
+     "bayginTur": 10
+    },
+    "kaynak": {
+     "id": "imzaMide",
+     "sayi": "conScore",
+     "yenilenme": "short"
+    }
+   },
+   "not": "Büyü süzgeci: komut sonunda (bossSavunma.ts ile aynı olay süzgeci), alan tetiğinde ve tepki büyüsünde. Kaynak midede kalan yerdir.",
+   "surumMin": 227
+  },
+  {
+   "sinif": "imza_glargin",
+   "ozellik": "bottomless-stomach",
+   "seviye": 3,
+   "etki": {
+    "yutmaKilidi": true,
+    "kaynak": {
+     "id": "imzaMideKilit",
+     "sayi": 1,
+     "yenilenme": "short"
+    }
+   },
+   "not": "Taşınca harcanır; dinlenmeye dek yutma yok.",
+   "surumMin": 227
+  },
+  {
+   "sinif": "imza_glargin",
+   "ozellik": "digest",
+   "seviye": 6,
+   "etki": {
+    "hazim": {
+     "carpan": 3
+    }
+   },
+   "not": "Kısa dinlenmede ekibe geçici HP: src/rules/hazim.ts.",
+   "surumMin": 227
   },
   {
    "sinif": "imza_dunganga",

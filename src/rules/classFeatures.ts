@@ -143,6 +143,8 @@ export interface ClassKit {
   expertiseLimited: Array<{ count: number; skills: string[] }>;
   /** Zırhsız AC'ye eklenen yetenekler (Unarmored Defense); null: yok. */
   unarmoredDefense: { abilities: Ability[]; shield: boolean } | null;
+  /** Görev UC-ALT-SINIF (Glargin Aç El): DEX'li silahsız vuruşun zarı; yoksa null. */
+  acEl: { zar: string } | null;
   /** Feat seçme yuvaları (Fighting Style). */
   featSlots: Array<{ level: number; category: string; feature: string }>;
   /** Weapon Mastery: mastery'si kullanılabilen silah sayısı, yalnızca yakın dövüş mü, uzun dinlenmede kaçı değişir. */
@@ -250,7 +252,7 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
   const kit: ClassKit = { features, traits: [], critOn: 20, saveProficiencies: [], attacksPerAction: 1, bonusActions: [], sneakAttackDice: 0, expertise: 0, unarmoredDefense: null, featSlots: [], weaponMastery: null,
     rage: null, saveAdvantages: [], reckless: false, frenzy: false, extraClassSkills: 0, primalSkills: [], alwaysPrepared: [], usable: [], slotAlternatives: [], expertiseLimited: [], scoreBonus: [],
     martialArts: null, focusActions: [], metabolism: null, deflect: null, fallReduction: 0, stunning: null, openHand: [], reactions: [],
-    metamagic: null, hpPerLevel: 0, resist: [], extraBonus: 0 };
+    metamagic: null, hpPerLevel: 0, resist: [], extraBonus: 0, acEl: null };
   let ward: string | undefined;
   for (const f of features) {
     const m = f.mechanic;
@@ -274,6 +276,12 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
     if (m.metamagic && m.status !== 'none') {
       const count = Math.max(0, ...Object.entries(m.metamagic.counts).filter(([l]) => level >= Number(l)).map(([, n]) => n));
       kit.metamagic = { count, costs: m.metamagic.costs };
+    }
+    // Görev UC-ALT-SINIF: Aç El (silahsız vuruş, iki saldırı, zırhsız AC) tek özellikte.
+    if (m.acEl && m.status !== 'none') {
+      kit.acEl = { zar: m.acEl.zar };
+      kit.attacksPerAction = Math.max(kit.attacksPerAction, ...Object.entries(m.acEl.saldiri).filter(([l]) => level >= Number(l)).map(([, n]) => n));
+      kit.unarmoredDefense = { abilities: m.acEl.zirhsizAc, shield: true };
     }
     if (m.hpPerLevel && m.status !== 'none') kit.hpPerLevel += m.hpPerLevel;
     if (m.stat === 'critOn' && m.value) kit.critOn = Math.min(kit.critOn, m.value);
@@ -354,7 +362,8 @@ export const resourceDef = (id: string): ResourceDef | undefined => classData.me
   ?? (id.includes('@') ? classData.mechanics.resources[id.slice(0, id.indexOf('@'))] : undefined);
 
 /** Kaynağın en çok kullanım sayısı (sınıf, seviye ve yetenek değiştiricilerine göre). */
-export function resourceMax(id: string, classId: string, level: number, mods: Partial<Record<Ability, number>> = {}, raceId?: string, lineageId?: string, subclassId?: string): number {
+export function resourceMax(id: string, classId: string, level: number, mods: Partial<Record<Ability, number>> = {}, raceId?: string, lineageId?: string, subclassId?: string,
+  /** Yetenek puanları (`uses.abilityScore`); yoksa değiştiriciden. */ scores?: Partial<Record<Ability, number>>): number {
   const d = resourceDef(id);
   if (!d) return 0;
   // F1: feat kaynağı sınıf tablosundan değil, karakterin seçimlerinden (`featResources`).
@@ -372,14 +381,15 @@ export function resourceMax(id: string, classId: string, level: number, mods: Pa
   if (u.byLevel) return Object.entries(u.byLevel).filter(([l]) => level >= Number(l)).reduce((n, [, v]) => Math.max(n, v), 0);
   if (u.perLevel) return u.perLevel * level;
   if (u.abilityMod) return Math.max(u.min ?? 0, mods[u.abilityMod] ?? 0);
+  if (u.abilityScore) return scores?.[u.abilityScore] ?? 10 + 2 * (mods[u.abilityScore] ?? 0);
   return u.fixed ?? 0;
 }
 
 /** Karakterin bütün sınıf kaynakları (en çok değerleriyle); sahip olmadığı kaynak listede yok. */
-export function classResources(classId: string, level: number, mods: Partial<Record<Ability, number>> = {}, raceId?: string, lineageId?: string, subclassId?: string): Record<string, number> {
+export function classResources(classId: string, level: number, mods: Partial<Record<Ability, number>> = {}, raceId?: string, lineageId?: string, subclassId?: string, scores?: Partial<Record<Ability, number>>): Record<string, number> {
   const out: Record<string, number> = {};
   for (const id of Object.keys(classData.mechanics.resources)) {
-    const n = resourceMax(id, classId, level, mods, raceId, lineageId, subclassId);
+    const n = resourceMax(id, classId, level, mods, raceId, lineageId, subclassId, scores);
     if (n > 0) out[id] = n;
   }
   return out;

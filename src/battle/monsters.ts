@@ -14,6 +14,7 @@ import { hasSwimSpeed } from './deepWater';
 import { k73cOn } from './k73cSurum';
 import { globalRule } from './ruleControl';
 import { nonmagicalProfile } from './magicStrike';
+import { surenYutuldu } from './glarginCore';
 import { guardExtras, guardedType, magicalMonsterAttack, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
 import { ruleVersion } from './ruleVersion';
 import { profileIn } from './zones';
@@ -73,7 +74,7 @@ function isaretZari(state: BattleState, actor: Combatant, target: Combatant): { 
   const dice = metinDuzelt2On(state) ? yeniOzel(state, actor)?.isaretZari : undefined;
   const c = actor.concentration;
   const m = dice && c?.targetId === target.id ? buyuAdiyla(c.spell)?.mechanics : undefined;
-  if (!dice || !c || m?.kind !== 'mark' || spellImmuneTo(state, target, actor.side, c.slotLevel)) return null;
+  if (!dice || !c || m?.kind !== 'mark' || spellImmuneTo(state, target, actor.side, c.slotLevel) || surenYutuldu(target, actor.id, c.spell)) return null;
   return { ad: c.spell, dice, type: m.damageType ?? 'force' };
 }
 

@@ -17,6 +17,7 @@ import { silahTabani } from '../rules/silahKimlik';
 import data from '../../data/boss-savunma.json';
 import { spells } from '../data';
 import { bossAtolyeOn } from './bossAtolyeSurum';
+import { alanIzi, glarginMi, yut, type Yutma } from './glarginCore';
 import { isMagicStriker } from './magicStrike';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CombatantAttack, Command, ExtraDamage, Side, SpellZone } from './types';
 import { adjustDamage, type DamageProfile } from '../rules/damage';
@@ -95,15 +96,25 @@ export function spellImmuneTo(state: BattleState, target: Combatant | undefined,
 
 /** Büyü alanının tetiği bu yaratığa işlemez mi (alanı yaratan büyünün yapım seviyesi; yüzey ve büyü olmayan alan hariç). */
 export function zoneSpellImmune(state: BattleState, z: SpellZone, c: Combatant): boolean {
+  // Görev UC-ALT-SINIF (227+, Glargin): yutulan (ya da ilk değişte yutulacak) alan işlemez.
+  if (alanYutulur(state, z, c)) return true;
   if (!bossAtolyeOn(state) || c.buyuSeviyeBagisik === undefined || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return false;
   return spellImmuneTo(state, c, z.side, z.slotLevel ?? 0);
 }
+
+/** Görev UC-ALT-SINIF (227+): alanın tetiği bu Glargin'e gelince (büyü alanı, yapan başkası); kural işlemiyorsa null, daha önce yutulmuşsa boş yutma. */
+export function alanYut(state: BattleState, z: SpellZone, c: Combatant): Yutma | null {
+  if (!glarginMi(state, c) || z.casterId === c.id || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return null;
+  if (c.traitTurns?.[alanIzi(z.id)]) return { tasti: false, events: [] };
+  return yut(state, c, z.casterId, z.slotLevel ?? 0, z.name, alanIzi(z.id));
+}
+const alanYutulur = (state: BattleState, z: SpellZone, c: Combatant): boolean => { const r = alanYut(state, z, c); return !!r && !r.tasti; };
 
 /** Büyünün temel seviyesi (adıyla; bulunmazsa 0). */
 export const spellBaseLevel = (name: string | undefined): number => spells.find((s) => s.name === name)?.level ?? 0;
 
 /** Olayın hedefi (süzgeç için): yaratığı doğrudan değiştiren olaylar. */
-function touches(e: BattleEvent, id: string, casterId: string): boolean {
+export function touches(e: BattleEvent, id: string, casterId: string): boolean {
   if (id === casterId) return false;
   const r = e as { targetId?: unknown; actorId?: unknown; ids?: unknown };
   if (e.type === 'retreated') return Array.isArray(r.ids) && (r.ids as string[]).includes(id);
@@ -112,14 +123,11 @@ function touches(e: BattleEvent, id: string, casterId: string): boolean {
 }
 
 /** Süzgeçte kalan (hedefe dokunsa da) olaylar: yapımın kendisi ve yalnız günlük olanlar. */
-const KEEP = new Set<BattleEvent['type']>(['spell_cast', 'slot_spent', 'action_used', 'dice_rolled', 'map_note', 'concentration_started', 'reaction_used', 'spell_immune']);
+export const KEEP = new Set<BattleEvent['type']>(['spell_cast', 'slot_spent', 'action_used', 'dice_rolled', 'map_note', 'concentration_started', 'reaction_used', 'spell_immune']);
 
-/**
- * Büyü komutunun olayları (A2): karşı taraftaki bağışık yaratığa dokunan olaylar düşer (büyü saldırısı ıskaya çevrilir: hasar ve
- * etki yok), her bağışık hedef için `spell_immune` günlük olayı eklenir. Bağışık hedef yoksa `null` (olaylar aynen).
- */
-export function spellImmuneFilter(before: BattleState, cmd: Command, events: readonly BattleEvent[]): BattleEvent[] | null {
-  if (!bossAtolyeOn(before) || (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup')) return null;
+/** Büyü komutunun yapanı, yapım olayı, seviyesi ve adı (süzgeçler ortak: `spellImmuneFilter`, `yutma.ts`); durdurulan büyüde null. */
+export function buyuBilgisi(before: BattleState, cmd: Extract<Command, { type: 'cast_spell' | 'spell_followup' }>, events: readonly BattleEvent[]):
+  { caster: Combatant; cast: Extract<BattleEvent, { type: 'spell_cast' }> | undefined; level: number; label: string } | null {
   const caster = before.combatants[cmd.actorId];
   if (!caster) return null;
   const castIdx = events.findIndex((e) => e.type === 'spell_cast' && e.actorId === caster.id);
@@ -132,6 +140,18 @@ export function spellImmuneFilter(before: BattleState, cmd: Command, events: rea
     ?? (cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : conc?.slotLevel ?? (cast ? spellBaseLevel(cast.label) : null));
   if (level === null) return null;
   const label = cast?.label ?? (cmd.type === 'cast_spell' ? cmd.spellName : conc?.spell ?? '');
+  return { caster, cast, level, label };
+}
+
+/**
+ * Büyü komutunun olayları (A2): karşı taraftaki bağışık yaratığa dokunan olaylar düşer (büyü saldırısı ıskaya çevrilir: hasar ve
+ * etki yok), her bağışık hedef için `spell_immune` günlük olayı eklenir. Bağışık hedef yoksa `null` (olaylar aynen).
+ */
+export function spellImmuneFilter(before: BattleState, cmd: Command, events: readonly BattleEvent[]): BattleEvent[] | null {
+  if (!bossAtolyeOn(before) || (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup')) return null;
+  const b = buyuBilgisi(before, cmd, events);
+  if (!b) return null;
+  const { caster, cast, level, label } = b;
   const immune = Object.values(before.combatants).filter((c) => spellImmuneTo(before, c, caster.side, level) && events.some((e) => touches(e, c.id, caster.id)));
   if (!immune.length) return null;
   const ids = new Set(immune.map((c) => c.id));

@@ -521,8 +521,8 @@ function combatantFromSheetBase(
   // Görev K3: soy (soy büyüleri, karanlık görüş, Giant Ancestry); kaynaklar soya göre.
   const lineage = lineageOf(sheet);
   // F1: feat kaynakları (Magic Initiate'in uzun dinlenmede bir kez slotsuz büyüsü) sınıf kaynaklarına eklenir.
-  const resources = { ...(multi ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineage?.id)
-    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineage?.id, sheet.subclassId)), ...featResources(sheet) };
+  const resources = { ...(multi ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineage?.id, d.scores)
+    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineage?.id, sheet.subclassId, d.scores)), ...featResources(sheet) };
   // Kaynakla slotsuz yapılan büyü her zaman hazır (Favored Enemy → Hunter's Mark).
   const freeSpells = Object.keys(resources).map((id) => resourceDef(id)?.freeSpell).filter((x): x is string => !!x);
   // Her zaman hazır büyüler (Divine Smite, yemin büyüleri; Görev P-Paladin) seçilenlere eklenir.
@@ -714,6 +714,7 @@ function combatantFromSheetBase(
     })(),
     concentration: null,
     // Kuyruk P12: sayaç kaynağı (`depot`) durumsuz savaşçıda başlangıç değerinde (üst sınır `resourceCaps`).
+    ...(resources.imzaMide ? { mideEnCok: resources.imzaMide } : {}),
     resources: depotStart({ ...resources, ...boonResources(featEffects(sheetFeats(sheet)).traits) }),
     // Kuyruk 19 (SRD Ammunition): taşınan cephaneli silahların türü başına 20 (sadak/kese).
     ...((): Partial<Combatant> => {
