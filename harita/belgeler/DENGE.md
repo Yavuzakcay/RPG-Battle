@@ -2,6 +2,22 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## GLARGIN-MIDE: Glargin ve Dans Koleji (kural sürümü 229, 2026-12-31, 100 tohum)
+
+`npx vite-node src/sim/glarginOlcumRun.ts -- 100 --alt <alt sınıf> --seviye <n>`; `k18-warlock` ve `k18-bard` partileri. Puan ve donanım yalnız ölçüm betiğinde değişti:
+Glargin STR 8, DEX 15, CON 14, INT 10, WIS 12, CHA 13 (bonus DEX +2, CON +1; 4. seviyede DEX +2), elleri boş; Dans Koleji'nin Bard'ı Dagger yerine
+Rapier (Shortbow duruyor), DEX zaten CHA'dan sonraki en yüksek puan.
+
+| Alt sınıf | Seviye | Çöl | Kale | Mağara | Orman | Ort. |
+|---|---|---:|---:|---:|---:|---:|
+| Glargin | 3 | %31 | %45 | %29 | %39 | %36 |
+| Glargin | 7 | %45 | %6 | %3 | %0 | %14 |
+| Dans Koleji | 3 | %13 | %79 | %29 | %35 | %39 |
+| Dans Koleji | 7 | %10 | %8 | %0 | %0 | %5 |
+
+İkisi de ortalamada hedefin (%60–80) altında, 7. seviyede çok altında. Aşağıdaki 228 ölçümüyle (Glargin %28 / %14, Dans %42 / %4) birebir
+karşılaştırılamaz: puanlar ve donanım farklı. Başka ayar yapılmadı.
+
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (2026-12-31, 100 tohum; Glargin ikinci ölçümden sonra kullanıcı kararıyla güçlendi)
 
 `npm run sim:imza -- 100 --alt <alt sınıf> --seviye 3,7`; `k18-bard` ve `k18-warlock` partileri, Çöl, Kale, Mağara, Orman ortalaması. Sayılar parti galibiyeti; karşılaştırma aynı partide sınıfın SRD alt sınıfıyla.
