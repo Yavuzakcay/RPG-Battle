@@ -2,14 +2,17 @@
  * Görev UC-ALT-SINIF (228+): Glargin (Warlock; `imza_glargin`). Yutma `glarginCore.ts` + `yutma.ts` + `zones.ts`. Burada:
  * - Aç El (3): silahsız vuruş 1d6 + DEX karakter verisinden (`weapons.ts`; kit `acEl`); biçimin doğal silahında DEX, tür aynı, zarlardan
  *   büyüğü (`acElSecenek`). İsabeti `trait_turn` iziyle tutulur; "Aç El: Yuva" Pact yuvasını seviye başına 1d8 Force yapar (turda bir).
- *   Seviyeli büyüler savaş başında ve komutta kapalı (`withGlargin`, `buyuYasak`).
+ *   Seviyeli büyüler savaş başında ve komutta kapalı (`withGlargin`, `buyuYasak`). Attack eyleminden sonra bonus eylemle bir vuruş daha
+ *   (`bonus_strike`; seçenek `acElVurusu`), turdaki ilk isabette yeterlilik bonusu kadar geçici can. Dayanıklılık (3): azami can Warlock
+ *   seviyesi başına +2, karakter verisinden (`hpPerLevel`).
  * - Açlık Krizi (10): Aç El vuruşu avantajlı (`features.ts`), verdiği hasarın yarısı kadar iyileşme (komut sonu), tur başı WIS DC 15:
  *   başarısızsa en yakındaki yaratığa saldırır (`effects.ts` `aclik`).
  * - Geri Kusma (14): 30 ft koni, midedeki her 2 doluluk 1d6 Force (en çok 10d6), mide boşalır.
  * Sayılar `data/imza.json`'da. Saf.
  */
 import { pickArea, areaSaveEvents, bestAim, type AreaTargetSpec } from './areaAttack';
-import { buyuYasak, glarginMi, midede, MIDE } from './glarginCore';
+import { acElGuc, acElMi, buyuYasak, glarginMi, midede, MIDE, SALDIRI_IZI } from './glarginCore';
+export { acElMi } from './glarginCore';
 import { spellBaseLevel } from './bossSavunma';
 import { turnKey } from './economy';
 import { damageEffects } from './damage-effects';
@@ -26,10 +29,6 @@ const EL_IZI = 'glargin:ac-el';
 const YUVA_IZI = 'glargin:yuva';
 const AC_EL_ZAR = '1d6';
 
-/** Bu vuruş Aç El mi: silahsız vuruş ya da biçimin doğal silahı. */
-export const acElMi = (state: BattleState, c: Combatant, o: Pick<AttackOption, 'weaponId' | 'beast' | 'spell'> | undefined): boolean =>
-  !!o && !o.spell && (o.weaponId === 'unarmed-strike' || !!o.beast) && glarginMi(state, c);
-
 const ort = (z: string): number => { const m = /^(\d+)d(\d+)/.exec(z); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : 0; };
 /** Doğal silah (biçim saldırısı) Aç El ile: DEX, hasar türü doğal silahınki, zarlardan ortalaması büyük olan. Başka seçenek aynen. */
 export function acElSecenek(state: BattleState, c: Combatant, o: AttackOption): AttackOption {
@@ -39,9 +38,12 @@ export function acElSecenek(state: BattleState, c: Combatant, o: AttackOption): 
   return { ...o, attackBonus: c.proficiency + dex, damage: `${ort(zar) >= ort(AC_EL_ZAR) ? zar : AC_EL_ZAR}${dex === 0 ? '' : dex > 0 ? `+${dex}` : dex}`, ability: 'dex', abilityMod: dex };
 }
 
-/** Aç El isabetinin izi (yuva harcaması bu vuruşa eklenir). */
-export const acElIzi = (state: BattleState, actor: Combatant, target: Combatant, critical: boolean): BattleEvent =>
-  ({ type: 'trait_turn', actorId: actor.id, trait: EL_IZI, key: `${turnKey(state)}|${target.id}|${critical ? 1 : 0}` });
+/** Aç El isabetinin izi (yuva harcaması bu vuruşa eklenir); turdaki ilk isabette yeterlilik bonusu kadar geçici can (fazlası varsa kalır). */
+export function acElIzi(state: BattleState, actor: Combatant, target: Combatant, critical: boolean): BattleEvent[] {
+  const can = acElGuc(actor)?.geciciCan === 'pb' && !sonVurus(state, actor) ? actor.proficiency : 0;
+  return [{ type: 'trait_turn', actorId: actor.id, trait: EL_IZI, key: `${turnKey(state)}|${target.id}|${critical ? 1 : 0}` },
+    ...(can > (actor.tempHp ?? 0) ? [{ type: 'temp_hp' as const, targetId: actor.id, amount: can, label: 'Aç El' }] : [])];
+}
 function sonVurus(state: BattleState, c: Combatant): { targetId: string; critical: boolean } | null {
   const [tur, targetId, k] = (c.traitTurns?.[EL_IZI] ?? '').split('|');
   return tur === turnKey(state) && targetId ? { targetId, critical: k === '1' } : null;
@@ -105,6 +107,13 @@ export function withGlargin(state: BattleState, c: Combatant): Combatant {
     ...(c.reactions ? { reactions: c.reactions.filter((r) => !(r.spell && seviyeli(r.name)) && !(r.id.startsWith('spells:') && seviyeli(r.name))) } : {}),
     ...(c.effects ? { effects: c.effects.filter((e) => !(e.id.startsWith('invocation:') && seviyeli(e.name))) } : {}) };
 }
+
+// Attack eylemi yapıldı: bu tur bonus eylemle bir Aç El vuruşu açılır (`economy.ts`).
+registerCommandEnd((_before, next, events) => events.flatMap((e): BattleEvent[] => {
+  if (e.type !== 'action_used' || e.kind !== 'action' || e.what !== 'Attack') return [];
+  const c = next.combatants[e.actorId];
+  return glarginMi(next, c) && acElGuc(c)?.bonusVurus ? [{ type: 'trait_turn', actorId: c.id, trait: SALDIRI_IZI, key: turnKey(next) }] : [];
+}));
 
 // Açlık Krizi: komutta (kendi turu, fırsat saldırısı, tur başı saldırısı) başkasına verdiği hasarın yarısı kadar can.
 registerCommandEnd((before, next, events) => {

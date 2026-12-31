@@ -759,8 +759,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Silahsız vuruşun 1d6 + DEX Bludgeoning hasar verir. Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, zarlardan büyük olanı geçer (toplanmaz). Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir).",
-      "en": "Your unarmed strike deals 1d6 + DEX Bludgeoning damage. If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the larger of the two dice applies (they do not add up). While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn)."
+      "tr": "Silahsız vuruşun 1d6 + DEX Bludgeoning hasar verir. Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, zarlardan büyük olanı geçer (toplanmaz). Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir). Attack eylemini yaptığın turda bonus eylemle bir silahsız vuruş daha yaparsın. Bir turdaki ilk Aç El isabetinde yeterlilik bonusun kadar geçici HP kazanırsın.",
+      "en": "Your unarmed strike deals 1d6 + DEX Bludgeoning damage. If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the larger of the two dice applies (they do not add up). While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn). On a turn you take the Attack action you can make one more unarmed strike as a bonus action. On your first Hungry Hand hit in a turn you gain temporary HP equal to your proficiency bonus."
      },
      "effect": {
       "type": "free",
@@ -775,6 +775,24 @@
         "con"
        ]
       }
+     }
+    },
+    {
+     "id": "toughness",
+     "level": 3,
+     "name": {
+      "tr": "Dayanıklılık",
+      "en": "Toughness"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Azami canın Warlock seviyesi başına 2 artar.",
+      "en": "Your hit point maximum increases by 2 per Warlock level."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "hpPerLevel": 2
      }
     },
     {
@@ -4508,6 +4526,19 @@
     }
    },
    "not": "Taşınca harcanır; dinlenmeye dek yutma yok.",
+   "surumMin": 228
+  },
+  {
+   "sinif": "imza_glargin",
+   "ozellik": "hungry-hand",
+   "seviye": 3,
+   "etki": {
+    "acElGuc": {
+     "bonusVurus": 1,
+     "geciciCan": "pb"
+    }
+   },
+   "not": "Bonus vuruş: komut `bonus_strike` (Attack eyleminden sonra). Geçici can: turdaki ilk Aç El isabeti.",
    "surumMin": 228
   },
   {

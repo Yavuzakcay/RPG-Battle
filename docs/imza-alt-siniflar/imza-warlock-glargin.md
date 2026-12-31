@@ -13,7 +13,10 @@ Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glargi
   eylemsiz canavar büyüsü, Hazırla ile salınan büyü.
 - **S3 · Aç El / Hungry Hand:** silahsız 1d6 + DEX Bludgeoning; doğal silahta (biçim) DEX, tür aynı, zarlardan ortalaması büyük olan. Zırhsız AC
   10 + DEX + CON. 5. seviyede iki saldırı. Seviyeli büyü yok (Mystic Arcanum kalkar; savaş başında listeden düşer, komut reddedilir). İsabetten
-  sonra "Aç El: Yuva": Pact yuvası seviyesi × 1d8 Force, turda bir, kritikte iki kat.
+  sonra "Aç El: Yuva": Pact yuvası seviyesi × 1d8 Force, turda bir, kritikte iki kat. Attack eyleminin yapıldığı turda bonus eylemle bir silahsız
+  vuruş daha (komut `bonus_strike`, menüde "Aç El vuruşu"; Attack hangi silahla yapılmış olursa olsun). Bir turdaki ilk Aç El isabetinde yeterlilik
+  bonusu kadar geçici HP (fazlası varsa o kalır; başkasının turundaki fırsat saldırısı ayrı tur sayılır).
+- **S3 · Dayanıklılık / Toughness:** azami can Warlock seviyesi başına +2 (`hpPerLevel`, çoklu sınıfta yalnız Warlock seviyesi).
 - **S6 · Hazım / Digest:** yutulan büyünün seviyesi × 3 geçici HP; kısa dinlenmede ekibe yeterlilik bonusu kadar (`CharacterStatus.geciciHp`).
 - **S10 · Açlık Krizi / Hunger Frenzy** (bonus eylem, 1 dakika, uzun dinlenmede bir): Aç El avantajlı, verilen hasarın yarısı kadar can; tur başı WIS
   DC 15, tutmazsa en yakındaki yaratığa saldırı (dost dahil).
@@ -22,5 +25,5 @@ Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glargi
 
 Oluşturucuda uyarı (`SubclassDef.buyuUyari`): "Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez."
 
-Yapay zekâ: yuvası varken bitişikteki düşmana Aç El, isabetten sonra yuva; cepheye yalnız bir dostunun çarpıştığı düşmana yürür; yoksa cantrip.
+Yapay zekâ: bitişikteki düşmana Aç El, isabetten sonra yuva, saldırıları bitince bonus vuruş (yarı canın altında iksiri varsa bonus eylem iksire kalır); cepheye yalnız bir dostunun çarpıştığı düşmana yürür; yoksa cantrip.
 Dostlar Glargin'e iyileştirme büyüsü, düşmanlar yutacağı hasar büyüsünü yapmaz.

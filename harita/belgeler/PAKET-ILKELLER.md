@@ -125,6 +125,7 @@ Ek paket alt sınıfının her özelliği `ilkeller` dizisi taşıyabilir: `"ilk
 | `s219` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 219+ savaşta; 218 ve altında atılır (`paket/paket155.ts`). |
 | `s220` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 220+ savaşta; 219 ve altında atılır (`paket/paket155.ts`). |
 | `s222` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 222+ savaşta; 221 ve altında atılır (`paket/paket155.ts`). |
+| `s228` | nesne/liste (açıklamadaki biçim) | hayır | — | Sürüm katmanı: `s156` ile aynı biçimde, 228+ savaşta; 227 ve altında atılır (`paket/paket155.ts`). |
 | `catlakKapatir` | true/false | hayır | `false` | 218: ateş ve ışıltı hasarını birlikte taşıyan bir vuruş ya da büyü bu gücü o turun sonuna dek kapatır (Kozmik Alev Çatlağı; tepki, ölümden dönüş, konsantrasyon eki, görünmezlik). |
 | `dugme` | kimlik | hayır | — | 198: düğme tetiğinde ayrı düğme (aynı özelliğin aynı tetikli, aynı `dugme` adlı ilkelleri bir düğme; adsızlar öbür düğme). |
 | `buyuSaldirisi` | true/false | hayır | `false` | 198 isabet tetikli ilkel: büyü saldırısı isabetinde de (hangi sınıfın büyüsü olursa olsun; Hazırla, sürdürülen ve yinelenen büyü dahil). `turdaBir` silahla ortaktır. |

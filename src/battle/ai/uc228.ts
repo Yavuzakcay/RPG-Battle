@@ -4,15 +4,15 @@
  * - Dans: 3 Ritim ve dost eş varsa Tempo Ver; eş yoksa 6+ seviyede dost, altında en tehlikeli düşman; sıkışmış ve yaralıysa boştaki
  *   eşiyle yer değiştirir; turu bitirmeden önce Ritim için güvenli yürüyüş.
  * - Suret: Kandırma vurmayacağı en tehlikeli düşmana; 10+ seviyede (Kimliksiz) vuracağı hedefe.
- * - Glargin: Aç El isabetinden sonra yuva; yanında yalnız düşman varken Açlık Krizi; yuvası ya da krizi varken bitişikteki düşmana Aç El,
- *   yoksa bir dostunun çarpıştığı düşmanın yanına (güvenliyse) yürür.
+ * - Glargin: Aç El isabetinden sonra yuva; yanında yalnız düşman varken Açlık Krizi; bitişikteki düşmana Aç El, saldırıları bitince bonus
+ *   eylemle bir vuruş daha (yarı canın altında iksiri varsa bonus eylem ona kalır); yanında düşman yoksa bir dostunun çarpıştığı düşmanın yanına (güvenliyse) yürür.
  * Saf; adaylar çağıranın denemesinden (`ok`) geçer.
  */
 import type { Offset } from '../../rules/hex';
 import { withinFt } from '../../rules/hexScale';
 import { dansYolu, DANS, dostEs, esVar, ritimOf } from '../imzaDans';
-import { acElMi, acElYuvaProblem } from '../imzaGlargin';
-import { GLARGIN, glarginMi } from '../glarginCore';
+import { acElYuvaProblem } from '../imzaGlargin';
+import { acElMi, acElVurusu, GLARGIN, glarginMi } from '../glarginCore';
 import { kandirilmis, SURET } from '../imzaSuret';
 import { hasImza, imzaLevelOf } from '../imzaCore';
 import { uzak166 } from '../mesafe166';
@@ -65,8 +65,12 @@ export function ucAdimi(s: BattleState, a: Combatant, h: UcYardim): Command | nu
     if (!a.economy.bonus && !a.economy.action && yanda.length && !dostYanda && resourceLeft(a, 'imzaAclik') > 0 && imzaLevelOf(a, GLARGIN) >= 10) { const c = ilk([guc(a, `${GLARGIN}/hunger-frenzy`)]); if (c) return c; }
     const saldirir = !a.economy.action || a.economy.attacksLeft > 0;
     const yuva = a.pactSlots ? a.pactSlots.left > 0 : a.spellSlots.some((n) => n > 0);
+    // Saldırılar bitti: bonus eylemle bir Aç El vuruşu daha.
+    const iksir = a.hp <= a.maxHp * 0.5 && Object.values(a.consumables ?? {}).some((n) => n > 0);
+    const bonusVurus = !a.economy.bonus && !iksir && (!!a.bonusStrike || !!acElVurusu(s, a));
+    if (bonusVurus && a.economy.action && !saldirir) { const c = ilk(yanda.slice(0, 3).map((f): Command => ({ type: 'bonus_strike', actorId: a.id, targetId: f.id }))); if (c) return c; }
     const el = a.weaponOptions.filter((o) => acElMi(s, a, o)).at(0);
-    if (el && saldirir && (yuva || a.economy.attacksLeft > 0 || a.effects?.some((e) => e.aclik))) {
+    if (el && saldirir && (yuva || bonusVurus || a.economy.attacksLeft > 0 || a.effects?.some((e) => e.aclik))) {
       const c = ilk(yanda.slice(0, 3).map((f): Command => ({ type: 'attack', actorId: a.id, targetId: f.id, option: el })));
       if (c) return c;
       // Yanında düşman yokken, canı yerindeyse bir dostunun çarpıştığı en öncelikli düşmanın yanına yürür (cepheye tek başına çıkmaz).

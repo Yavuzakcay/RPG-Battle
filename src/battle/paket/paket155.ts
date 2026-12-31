@@ -13,6 +13,7 @@ import { KATALOG_GUC_VERSION } from '../katalogGucSurum';
 import { FIRLATMA_YUZEY_VERSION } from '../firlatmaYuzeySurum';
 import { HASAR_YUZEY_VERSION } from '../hasarYuzeySurum';
 import { YAKIN_KARSILIK_VERSION } from '../yakinKarsilikSurum';
+import { UC_VERSION } from '../ucAltSinifSurum';
 import { ucusAt } from '../flightPrim';
 import { classData } from '../../data';
 import { externalSubclasses } from '../../rules/subclasses';
@@ -27,8 +28,8 @@ export function ilkel155(p: Ilkel, rules: number): Ilkel {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s195`–`s197`; KUCUK-MOTOR: `s198`–`s202`; METIN-DUZELT PR H: `s211`; KATALOG-GUC: `s218`; FIRLATMA-YUZEY: `s219`; HASAR-YUZEY: `s220`; YAKIN-KARSILIK: `s222`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
-const KATMANLAR = [['s156', PAKET156_VERSION], ['s195', ALT_SINIF_VERI_VERSION], ['s196', ALT_SINIF_VERI2_VERSION], ['s197', ALT_SINIF_VERI3_VERSION], ['s198', KUCUK_MOTOR_VERSION], ['s199', KUCUK_MOTOR2_VERSION], ['s202', KUCUK_MOTOR3_VERSION], ['s211', METIN_DUZELT6_VERSION], ['s218', KATALOG_GUC_VERSION], ['s219', FIRLATMA_YUZEY_VERSION], ['s220', HASAR_YUZEY_VERSION], ['s222', YAKIN_KARSILIK_VERSION]] as const;
+/** 156 ve sonrasının katmanları (artan sürüm sırası; ALT-SINIF-VERI-1: `s195`–`s197`; KUCUK-MOTOR: `s198`–`s202`; METIN-DUZELT PR H: `s211`; KATALOG-GUC: `s218`; FIRLATMA-YUZEY: `s219`; HASAR-YUZEY: `s220`; YAKIN-KARSILIK: `s222`; UC-ALT-SINIF: `s228`). Yeni katman şemaya da yazılır (`ilkelSema.ts`). */
+const KATMANLAR = [['s156', PAKET156_VERSION], ['s195', ALT_SINIF_VERI_VERSION], ['s196', ALT_SINIF_VERI2_VERSION], ['s197', ALT_SINIF_VERI3_VERSION], ['s198', KUCUK_MOTOR_VERSION], ['s199', KUCUK_MOTOR2_VERSION], ['s202', KUCUK_MOTOR3_VERSION], ['s211', METIN_DUZELT6_VERSION], ['s218', KATALOG_GUC_VERSION], ['s219', FIRLATMA_YUZEY_VERSION], ['s220', HASAR_YUZEY_VERSION], ['s222', YAKIN_KARSILIK_VERSION], ['s228', UC_VERSION]] as const;
 
 /**
  * PAKET-DUZELT-156: ilkelin sürüm katmanları ve sürüm alt sınırı. `surumMin: N` olan ilkel N'nin altındaki savaşta yok (bu

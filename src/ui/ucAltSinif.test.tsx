@@ -1,14 +1,16 @@
 /** Görev UC-ALT-SINIF: üç alt sınıfın menüsü: her gücün, kaynağın ve etkinin iki dilde adı var; hak ve özet satırı motordan gelir. */
 import { afterAll, describe, expect, it } from 'vitest';
 import { ensureLang, setLang } from '../i18n';
-import { ucSahne } from '../battle/ucKit';
+import { secenek, ucSahne } from '../battle/ucKit';
 import imza from '../../data/imza.json';
 import { imzaAlani } from '../battle/imza';
 import { resourceLabel } from './classLabel';
 import { areaActCommand, areaActPreview } from './hud';
 import { hakliOgeler, ogeOzeti } from './menuOge';
 import { motorText } from './motorText';
-import './reasons';
+import { reasonText } from './reasons';
+import { costOfKey } from './actionMenu';
+import { ogeAciklamasi } from './bilgi/aciklama';
 import './veriAdlari';
 
 const ALT = [['bard', 'imza_dans'], ['warlock', 'imza_binbir_suret'], ['warlock', 'imza_glargin']] as const;
@@ -40,6 +42,18 @@ describe('UC-ALT-SINIF: savaş menüsü', () => {
     s.koy('A', { resources: { ...s.c('A').resources, imzaGercekSuret: 0 } });
     const [o] = hakliOgeler(s.state, s.c('A'), [{ key: 'imza:imza_binbir_suret/true-visage', label: 'x', reason: 'x', act: () => undefined }]);
     expect(o).toMatchObject({ bitti: true, reason: 'Hak kalmadı' });
+  });
+  it('Aç El vuruşu: bonus eylem öğesi, sayısı motordan, açıklaması iki dilde', async () => {
+    const r = ucSahne('warlock', 'imza_glargin', 5);
+    r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: secenek(r.c('A'), 'unarmed-strike') });
+    expect(ogeOzeti(r.state, r.c('A'), 'ac-el')).toContain('1d6');
+    expect(costOfKey('ac-el')).toBe('bonus');
+    await setLang('tr');
+    expect(ogeAciklamasi(r.state, r.c('A'), 'ac-el').join(' ')).toMatch(/bonus eylemle bir silahsız vuruş daha/);
+    await setLang('en'); await ensureLang();
+    expect(ogeAciklamasi(r.state, r.c('A'), 'ac-el').join(' ')).toMatch(/one more unarmed strike as a bonus action/);
+    expect(reasonText('Aç El: önce Attack eylemini yapmalısın.')).toBe('Hungry Hand: take the Attack action first.');
+    await setLang('tr');
   });
   it('Geri Kusma yön seçiciyle açılır: önizleme motorun vurduklarını gösterir, komut o yönle gider', () => {
     const key = 'imza:imza_glargin/regurgitate', spec = imzaAlani(key)!;

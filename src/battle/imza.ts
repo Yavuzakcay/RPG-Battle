@@ -540,7 +540,7 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
     if (bonus > 0) out.push({ label: 'Yıpranmışlığın Gücü', rolls: [], raw: bonus, applied: adjustDamage(bonus, extras[0]?.type ?? '', profileOf(target)).amount, type: extras[0]?.type ?? '', note: null });
   }
   // Görev UC-ALT-SINIF (228+, Glargin): Aç El isabetinin izi (yuva harcaması).
-  if (acElMi(state, actor, option)) after.push(acElIzi(state, actor, target, critical));
+  if (acElMi(state, actor, option)) after.push(...acElIzi(state, actor, target, critical));
   // Görev KANCA-122 B3 (Dalgıç, 122+): Zıpkın (turda bir, 11+ iki ayrı hedef): ek delici hasar + tasma.
   const harpoon = harpoonHit(state, actor, target, critical, rng);
   if (harpoon) { out.push(...harpoon.extras); after.push(...harpoon.after); }

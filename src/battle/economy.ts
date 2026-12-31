@@ -27,6 +27,7 @@ import type { Ability } from '../rules/abilities';
 import { fail, type Failure } from './common';
 import { binekEylemi } from './binekMb2';
 import { stunningProblem } from './stunning';
+import { acElBonusProblem, glarginMi } from './glarginCore';
 import { resourceLeft, type BattleEvent, type BattleState, type BonusOption, type Combatant, type Command, type Resources } from './types';
 import { ruleVersion } from './ruleVersion';
 import { te99On } from './te99Surum';
@@ -365,6 +366,8 @@ function baseCost(state: BattleState, actor: Combatant, cmd: Command): Cost {
       if ((e.flurryLeft ?? 0) > 0) {
         return { ok: true, event: { type: 'action_used', actorId: actor.id, kind: 'attack', what: 'Flurry of Blows', attacksLeft: e.attacksLeft, flurryLeft: (e.flurryLeft ?? 0) - 1 } };
       }
+      // Görev UC-ALT-SINIF (228+, Glargin): Aç El'in bonus vuruşu Attack eyleminden sonra.
+      if (!actor.bonusStrike && glarginMi(state, actor)) { const why = acElBonusProblem(state, actor, turnKey(state)); return why ? fail(why) : spend(actor, 'bonus', 'Aç El'); }
       return spend(actor, 'bonus', 'Martial Arts');
     case 'focus_action': {
       const a = (actor.focusActions ?? []).find((x) => x.id === cmd.action);

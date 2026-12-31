@@ -8,7 +8,7 @@
  */
 import { byLevel, hasImza, imzaLevelOf, imzaOn, imzaPasifler } from './imzaCore';
 import { ucOn } from './ucAltSinifSurum';
-import { resourceLeft, type ActiveEffect, type BattleEvent, type BattleState, type Combatant } from './types';
+import { resourceLeft, type ActiveEffect, type AttackOption, type BattleEvent, type BattleState, type Combatant } from './types';
 
 export const GLARGIN = 'imza_glargin';
 export const MIDE = 'imzaMide';
@@ -72,3 +72,20 @@ export const surenYutuldu = (c: Combatant | undefined, casterId: string, label: 
 
 /** Aç El: seviyeli büyü yapamaz (228+). */
 export const buyuYasak = (state: BattleState, c: Combatant | undefined, level: number): boolean => level >= 1 && glarginMi(state, c);
+
+/** Bu vuruş Aç El mi: silahsız vuruş ya da biçimin doğal silahı. */
+export const acElMi = (state: BattleState, c: Combatant, o: Pick<AttackOption, 'weaponId' | 'beast' | 'spell'> | undefined): boolean =>
+  !!o && !o.spell && (o.weaponId === 'unarmed-strike' || !!o.beast) && glarginMi(state, c);
+
+/** Aç El'in ek güçleri (`data/imza.json` pasifi): bonus vuruş ve turdaki ilk isabette geçici can. */
+export const acElGuc = (c: Combatant): { bonusVurus?: number; geciciCan?: string } | undefined => pasif(c, 'acElGuc')?.acElGuc as { bonusVurus?: number; geciciCan?: string } | undefined;
+/** Attack eyleminin yapıldığı turun izi (komut sonunda, `imzaGlargin.ts`). */
+export const SALDIRI_IZI = 'glargin:saldiri';
+/** Bonus vuruşun seçeneği: silahsız vuruş, biçimdeyken doğal silahı; Glargin değilse null. */
+export function acElVurusu(state: BattleState, c: Combatant): AttackOption | null {
+  if (!glarginMi(state, c) || !acElGuc(c)?.bonusVurus) return null;
+  return c.weaponOptions.find((o) => o.weaponId === 'unarmed-strike') ?? c.weaponOptions.find((o) => acElMi(state, c, o)) ?? null;
+}
+/** Bonus vuruş yapılabilir mi (`tur`: bu turun anahtarı); sorun yoksa null. */
+export const acElBonusProblem = (state: BattleState, c: Combatant, tur: string): string | null =>
+  !acElVurusu(state, c) ? 'Aç El vuruşun yok.' : c.traitTurns?.[SALDIRI_IZI] !== tur ? 'Aç El: önce Attack eylemini yapmalısın.' : null;

@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { midede, MIDE, KILIT, GLARGIN } from './glarginCore';
 import { replay } from './reduce';
+import { chooseCommand } from './ai';
 import { sword } from './fixtures';
 import { UC_VERSION } from './ucAltSinifSurum';
 import { deriveStats } from '../rules/stats';
@@ -143,6 +144,56 @@ describe('Glargin: Aç El, Hazım, Açlık Krizi, Geri Kusma', () => {
     expect([e.rolls.length, e.damageType, r.c('A').spellSlots[1]]).toEqual([2, 'force', 1]);
     expect(r.hata(F('slot-force'))).toMatch(/turda bir/);
     expect(replay(r.events)).toEqual(r.state);
+  });
+
+  it('3: Attack eyleminden sonra bonus eylemle bir vuruş daha; Attack olmadan, bonus eylem harcanmışken ve 227 savaşta yok', () => {
+    const vur = { type: 'bonus_strike', actorId: 'A', targetId: 'B' } as Command;
+    const r = S(3);
+    expect(r.hata(vur)).toMatch(/önce Attack/);
+    r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: el(r) } as Command, high);
+    const hp = r.c('B').hp;
+    const e = olay(r.do(vur, high), 'attack_resolved')[0]!;
+    expect([e.hit, r.c('B').hp < hp, r.c('A').economy.bonus]).toEqual([true, true, true]);
+    expect(r.hata(vur)).toBeTruthy();
+    // Sonraki turda yeniden Attack ister.
+    r.sira('A'); r.taze('A'); r.state = { ...r.state, round: r.state.round + 1 };
+    expect(r.hata(vur)).toMatch(/önce Attack/);
+    // Silahla yapılan Attack da açar.
+    const k = S(3); k.do({ type: 'attack', actorId: 'A', targetId: 'B', option: sword } as Command, low); k.do(vur, high);
+    expect(k.c('A').economy.bonus).toBe(true);
+    expect(replay(k.events)).toEqual(k.state);
+    const eski = S(3, { surum: UC_VERSION - 1 });
+    eski.do({ type: 'attack', actorId: 'A', targetId: 'B', option: el(eski) } as Command, high);
+    expect(eski.hata(vur)).toBeTruthy();
+    expect(eski.c('A').tempHp ?? 0).toBe(0);
+  });
+
+  it('yapay zekâ: saldırıları bitince bonus eylemle vurur', () => {
+    const r = S(5, { hero: { spellSlots: [0, 0, 0] } });
+    const turler: string[] = [];
+    for (let i = 0; i < 6; i++) { const c = chooseCommand(r.state); if (c.type === 'end_turn') break; turler.push(c.type); r.do(c, high); }
+    expect(turler.filter((t) => t === 'attack' || t === 'bonus_strike')).toEqual(['attack', 'attack', 'bonus_strike']);
+  });
+
+  it('3: turdaki ilk Aç El isabetinde yeterlilik bonusu kadar geçici can; ikinci isabette yok, fazlası varsa kalır', () => {
+    const r = S(5);
+    const vur = (f: () => number) => olay(r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: el(r) } as Command, f), 'temp_hp').map((e) => e.amount);
+    expect(vur(high)).toEqual([3]);
+    r.koy('A', { tempHp: 0 });
+    expect(vur(high)).toEqual([]);
+    const f = S(5, { hero: { tempHp: 9 } });
+    f.do({ type: 'attack', actorId: 'A', targetId: 'B', option: el(f) } as Command, high);
+    expect(f.c('A').tempHp).toBe(9);
+    const i = S(5); i.do({ type: 'attack', actorId: 'A', targetId: 'B', option: el(i) } as Command, low);
+    expect(i.c('A').tempHp ?? 0).toBe(0);
+  });
+
+  it('Dayanıklılık: azami can Warlock seviyesi başına +2; çoklu sınıfta yalnız Warlock seviyesi', () => {
+    const can = (alt: string, lv: number, x: object = {}) => deriveStats({ ...ucSheet('warlock', alt, lv), ...x }).maxHp;
+    for (const lv of [3, 7, 20]) expect(can(GLARGIN, lv) - can('imza_astrolog', lv)).toBe(2 * lv);
+    const mc = { classes: [{ classId: 'warlock', level: 3, subclassId: '' }, { classId: 'fighter', level: 2 }], level: 5 };
+    const w = (alt: string) => can(alt, 5, { classes: mc.classes.map((c) => (c.classId === 'warlock' ? { ...c, subclassId: alt } : c)) });
+    expect(w(GLARGIN) - w('imza_astrolog')).toBe(6);
   });
 
   it('3: savaş başında seviyeli büyüler listeden kalkar; 5: Attack\'ta iki saldırı', () => {
