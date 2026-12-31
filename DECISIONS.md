@@ -27,7 +27,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - "Eldiven silah ailesi" için tek işaret silah kaydındaki `bosEl`; aile gelince tabanı o kayıt olur.
 - Biçimdeyken tablo, biçim saldırısının zarıyla karşılaştırılır (ortalaması büyük olan).
 
-**Denge:** yalnız istenen ölçüm (`harita/belgeler/DENGE.md`); başka ayar yapılmadı.
+**Denge:** yalnız istenen ölçüm (`harita/belgeler/DENGE.md`: Glargin %36 / %14, Dans Koleji %39 / %5, 3. / 7. seviye ortalaması); başka ayar yapılmadı.
 
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228)
 
