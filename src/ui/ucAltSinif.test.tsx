@@ -3,7 +3,9 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { ensureLang, setLang } from '../i18n';
 import { ucSahne } from '../battle/ucKit';
 import imza from '../../data/imza.json';
+import { imzaAlani } from '../battle/imza';
 import { resourceLabel } from './classLabel';
+import { areaActCommand, areaActPreview } from './hud';
 import { hakliOgeler, ogeOzeti } from './menuOge';
 import { motorText } from './motorText';
 import './reasons';
@@ -38,5 +40,17 @@ describe('UC-ALT-SINIF: savaş menüsü', () => {
     s.koy('A', { resources: { ...s.c('A').resources, imzaGercekSuret: 0 } });
     const [o] = hakliOgeler(s.state, s.c('A'), [{ key: 'imza:imza_binbir_suret/true-visage', label: 'x', reason: 'x', act: () => undefined }]);
     expect(o).toMatchObject({ bitti: true, reason: 'Hak kalmadı' });
+  });
+  it('Geri Kusma yön seçiciyle açılır: önizleme motorun vurduklarını gösterir, komut o yönle gider', () => {
+    const key = 'imza:imza_glargin/regurgitate', spec = imzaAlani(key)!;
+    expect(spec).toMatchObject({ shape: 'cone', sizeFt: 30, origin: 'self' });
+    expect(imzaAlani('imza:imza_glargin/hunger-frenzy')).toBeNull();
+    const r = ucSahne('warlock', 'imza_glargin', 14, { yer: { A: { col: 5, row: 3 }, B: { col: 7, row: 3 }, C: { col: 1, row: 3 } } });
+    r.koy('A', { resources: { ...r.c('A').resources, imzaMide: 4 } });
+    const act = { kind: 'feature', key, label: 'Geri Kusma', spec } as const, aim = { col: 7, row: 3 };
+    const p = areaActPreview(r.state, r.c('A'), act, aim);
+    expect([p.error, p.foes.map((c) => c.id), p.friends.map((c) => c.id)]).toEqual([null, ['B'], []]);
+    const evs = r.do(areaActCommand('A', act, aim));
+    expect(evs.flatMap((e) => (e.type === 'save_resolved' ? [e.targetId] : []))).toEqual(['B']);
   });
 });

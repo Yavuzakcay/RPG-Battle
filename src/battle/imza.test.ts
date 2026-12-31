@@ -51,8 +51,8 @@ function arena(a: Combatant, opts: { on?: boolean; kuralSurumu?: number; mapId?:
 const use = (feature: string, targetId?: string): Command => ({ type: 'use_feature', actorId: 'A', feature, ...(targetId ? { targetId } : {}) });
 
 describe('imza: kayıt ve kural', () => {
-  it('12 alt sınıf kayıtta (KANCA-122: + Dalgıç); Birlik Manastırı eski "baris-alani" kimliğiyle de bulunur', () => {
-    expect(classData.subclasses.filter((s) => s.evKurali !== undefined)).toHaveLength(12); // KANCA-122 B3: + Dalgıç
+  it('15 alt sınıf kayıtta (KANCA-122: + Dalgıç; UC-ALT-SINIF: + 3); Birlik Manastırı eski "baris-alani" kimliğiyle de bulunur', () => {
+    expect(classData.subclasses.filter((s) => s.evKurali !== undefined)).toHaveLength(15); // UC-ALT-SINIF: + Dans Koleji, Binbir Suret, Glargin
     expect(findSubclass('cleric', 'baris-alani')?.id).toBe('imza_birlik');
   });
   it('kural kapalıyken (sürüm 77) ya da eski sürümde (22) özellik yok; 78+ kapı yok; Birlik Manastırı kuralsız ama sürüme bağlı', () => {

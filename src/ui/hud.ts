@@ -275,7 +275,9 @@ export type AreaAct = { kind: 'spell'; spell: Spell } | { kind: 'monster'; index
   /** Kuyruk K67b: Dancing Lights ışıklarını ayrı ayrı taşıma (`count` ışık sayısı; bonus eylem). */
   | { kind: 'danceMove'; zoneId: string; count: number }
   /** Kuyruk K62-ACIK: Delayed Blast Fireball boncuğunu fırlatma (`zoneId` boncuk alanı; dokunma DEX save'i motorda). */
-  | { kind: 'bead'; zoneId: string };
+  | { kind: 'bead'; zoneId: string }
+  /** Görev UC-ALT-SINIF: kendinden çıkan alanı olan sınıf gücü (Geri Kusma). */
+  | { kind: 'feature'; key: string; label: string; spec: AreaTargetSpec };
 
 /** Kuyruk K57: alan büyüsünün savaşın kural sürümündeki nokta sayısı (Meteor Swarm 4; çoğu büyüde 1). */
 export function areaPointCount(state: BattleState, act: AreaAct | null, choice?: string | null, wallShape?: string | null): number {
@@ -345,6 +347,7 @@ export function areaActSpec(actor: Combatant, act: AreaAct, metamagic?: string[]
     const a = actor.attacks[act.index];
     return a?.area ? { spec: a.area, rangeFt: a.area.rangeFt ?? 0, label: attackLabel(a) } : null;
   }
+  if (act.kind === 'feature') return { spec: act.spec, rangeFt: 0, label: act.label };
   const s = breathOf(actor)?.spec.shapes.find((x) => x.shape === act.shape);
   return s ? { spec: { shape: s.shape, sizeFt: s.sizeFt, origin: 'self', targets: 'all', ...(s.widthFt ? { widthFt: s.widthFt } : {}) }, rangeFt: 0, label: 'Breath Weapon' } : null;
 }
@@ -364,6 +367,7 @@ export function areaActCommand(actorId: string, act: AreaAct, aim: Offset | null
   if (act.kind === 'spell') return { type: 'cast_spell', actorId, spellName: act.spell.name, ...(aim ? { targetHex: aim } : {}), ...(slotLevel ? { slotLevel } : {}), ...(choice ? { choice } : {}),
     ...(wallShape && act.spell.area?.shape === 'wall' ? { wallShape } : {}), ...(targetFt ? { targetFt } : {}) };
   if (act.kind === 'monster') return { type: 'monster_attack', actorId: act.by ?? actorId, targetId: '', attackIndex: act.index, ...(aim ? { targetHex: aim } : {}) };
+  if (act.kind === 'feature') return { type: 'use_feature', actorId, feature: act.key, ...(aim ? { to: aim } : {}) };
   return { type: 'breath_weapon', actorId, shape: act.shape, targetHex: aim ?? { col: 0, row: 0 } };
 }
 

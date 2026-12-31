@@ -36,7 +36,8 @@ import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
 import { degisEvents, degisProblem, ritimOf, ritimYaz, tempoEvents, tempoProblem } from './imzaDans';
 import { midede } from './glarginCore';
-import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaProblem, withGlargin } from './imzaGlargin';
+import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaKonisi, kusmaProblem, withGlargin } from './imzaGlargin';
+import type { AreaTargetSpec } from './areaAttack';
 import './imzaSuret';
 import { ucOn } from './ucAltSinifSurum';
 import { canSeeTarget } from './sight';
@@ -120,6 +121,8 @@ const num = (s: string | number | undefined, c: Combatant): number => (typeof s 
 export const imzaTargeted = (key: string): boolean => ['ally', 'allyOrSelf', 'enemy', 'areaEnemies', 'gorulen'].includes(IMZA_SPECS[key]?.hedef ?? '');
 /** Kuyruk K54: eylem altıgen ister (`hex`: yalnız altıgen; `hedefVeHex`: önce yaratık, sonra altıgen). */
 export const imzaHex = (key: string): 'hex' | 'after' | null => (IMZA_SPECS[key]?.hedef === 'hex' ? 'hex' : IMZA_SPECS[key]?.hedefVeHex ? 'after' : null);
+/** Görev UC-ALT-SINIF: kendinden çıkan alanı olan eylem (Geri Kusma konisi): savaş ekranı yönü alan kipinde seçtirir. */
+export const imzaAlani = (key: string): AreaTargetSpec | null => (IMZA_SPECS[key]?.ozel === 'kusma' ? kusmaKonisi(IMZA_SPECS[key]?.param) : null);
 const rangeOf = (spec: ImzaSpec, c: Combatant): number | undefined => byLevel(spec.menzilSeviye, imzaLevel(c)) ?? spec.menzilFt;
 
 /** Alt sınıf DC'si: 8 + yeterlilik + listedeki yeteneklerin en yükseği. */

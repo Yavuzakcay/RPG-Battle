@@ -25,7 +25,7 @@ import { freeAddProblem, freeRemoveProblem, freeShapeOf, pathAddProblem } from '
 import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
 import { beadDice, beadsOf, touchableBeads } from './battle/bead';
 import { isBuried, quakeForecast } from './battle/quake';
-import { imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
+import { imzaAlani, imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
 import type { MapObject, UsableFeature } from './battle/types';
 import type { Rng } from './rules/dice';
 
@@ -2442,7 +2442,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
         act: () => { reset(); setFeatureKey(f.key); setMode('feature'); setMenuOpen(false); } }
       : { key: f.key, label: karadulDugmeAdi(state, actor, f) ?? N.featureName[f.key] ?? motorText(f.name),
-        reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
+        // Görev UC-ALT-SINIF: Geri Kusma boş mideyle soluk durur, nedeni yazar (yönü denenmiş sayılır).
+        reason: imzaAlani(f.key) && actor.pos ? why({ type: 'use_feature', actorId, feature: f.key, to: directionAims(actor.pos, 5, state)[0]!.aim }) ?? undefined
+          : featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
         ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f) || karadulSigmaz(state, actor, f)) ? { goster: true } : {}),
@@ -2450,7 +2452,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && !(f.resource && resourceLeft(actor, f.resource) <= 0) && yuvaIadeEngeli(state, actor, f) ? { goster: true } : {}),
         // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın düğmeleri soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
-        act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
+        ...(!actor.economy.action && imzaAlani(f.key) ? { goster: true } : {}),
+        act: () => (imzaAlani(f.key)
+          ? (reset(), setAreaAct({ kind: 'feature', key: f.key, label: motorText(f.name), spec: imzaAlani(f.key)! }), setAimHex(null), setAimPts([]), setMode('aim'), setMenuOpen(false))
+          : f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.
           ? (reset(), setPickHexCmd({ make: (h) => ({ type: 'use_feature', actorId, feature: f.key, to: h }) }), setMode('pickHex'), setMenuOpen(false))
           : f.effect.kind === 'teleport' || f.effect.kind === 'landsAid' || f.effect.kind === 'blinkStep'

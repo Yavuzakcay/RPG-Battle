@@ -75,26 +75,27 @@ export function acElYuvaEvents(state: BattleState, c: Combatant, p: Record<strin
     targetHpAfter: fx.hpAfter, effects: fx.effects, traitTurns: { [YUVA_IZI]: turnKey(state) } }];
 }
 
-const koni = (p: Record<string, unknown> | undefined): AreaTargetSpec => ({ shape: 'cone', sizeFt: Number(p?.boyFt ?? 30), origin: 'self', targets: 'all' });
+/** Geri Kusma'nın konisi (motor ve savaş ekranının önizlemesi). */
+export const kusmaKonisi = (p: Record<string, unknown> | undefined): AreaTargetSpec => ({ shape: 'cone', sizeFt: Number(p?.boyFt ?? 30), origin: 'self', targets: 'all' });
 /** Midedekinin zar sayısı (her 2 doluluk bir zar, tavanlı). */
 export const kusmaZari = (c: Combatant, enCok = 10): number => Math.min(enCok, Math.floor(midede(c) / 2));
 
 export function kusmaProblem(state: BattleState, c: Combatant, p: Record<string, unknown> | undefined, to?: Offset): string | null {
   if (kusmaZari(c, Number(p?.enCokZar ?? 10)) < 1) return `Midende en az 2 doluluk olmalı (şu an ${midede(c)}).`;
   if (!to) return 'Koninin yönünü seç.';
-  const pick = pickArea(state, c, koni(p), 0, to);
+  const pick = pickArea(state, c, kusmaKonisi(p), 0, to);
   return 'ok' in pick ? pick.error : null;
 }
 
 export function kusmaEvents(state: BattleState, c: Combatant, p: Record<string, unknown> | undefined, ad: string, dc: number, tur: string, to: Offset, rng: Rng): BattleEvent[] {
-  const spec = koni(p);
+  const spec = kusmaKonisi(p);
   const pick = pickArea(state, c, spec, 0, to);
   if ('ok' in pick) return [];
   const bosalt: BattleEvent = { type: 'feature_used', actorId: c.id, feature: MIDE, remaining: c.mideEnCok ?? 0 };
   return [bosalt, ...areaSaveEvents(applyEvents(state, [bosalt]), c, pick, spec, { label: ad, ability: 'dex', dc, damageDice: `${kusmaZari(c, Number(p?.enCokZar ?? 10))}d6`, damageType: tur, halfOnSave: true }, rng, to)];
 }
 /** Yapay zekâ: en çok düşmanı (dost vurmadan) kapsayan yön. */
-export const kusmaYonu = (state: BattleState, c: Combatant, p: Record<string, unknown> | undefined): { aim: Offset | null; foes: number; allies: number } | null => bestAim(state, c, koni(p), 0);
+export const kusmaYonu = (state: BattleState, c: Combatant, p: Record<string, unknown> | undefined): { aim: Offset | null; foes: number; allies: number } | null => bestAim(state, c, kusmaKonisi(p), 0);
 
 /** Savaş başı: seviyeli büyüler, onların tepkileri ve savaştan önce yapılmış sayılanları kalkar (cantrip'ler kalır). */
 export function withGlargin(state: BattleState, c: Combatant): Combatant {
