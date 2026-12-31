@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): Glargin (Warlock; `imza_glargin`). Yutma `glarginCore.ts` + `yutma.ts` + `zones.ts`. Burada:
+ * Görev UC-ALT-SINIF (228+): Glargin (Warlock; `imza_glargin`). Yutma `glarginCore.ts` + `yutma.ts` + `zones.ts`. Burada:
  * - Aç El (3): silahsız vuruş 1d6 + DEX karakter verisinden (`weapons.ts`; kit `acEl`); biçimin doğal silahında DEX, tür aynı, zarlardan
  *   büyüğü (`acElSecenek`). İsabeti `trait_turn` iziyle tutulur; "Aç El: Yuva" Pact yuvasını seviye başına 1d8 Force yapar (turda bir).
  *   Seviyeli büyüler savaş başında ve komutta kapalı (`withGlargin`, `buyuYasak`).

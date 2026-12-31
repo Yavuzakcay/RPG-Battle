@@ -152,7 +152,7 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
     }
     // Görev YAKINDA-SIFIR Tur 5 (136+, SRD 5.2.1 Berserker Axe): çılgın yaratık tur başında 60 ft içinde yaratık yoksa
     // sakinleşir; varsa en yakın yaratığa yürür ve eylemiyle ona saldırır (Extra Attack'la sıradaki en yakına).
-    // Görev UC-ALT-SINIF (227+, Açlık Krizi): tur başı WIS kurtulması; başarısızsa en yakındaki yaratığa saldırır (dost dahil).
+    // Görev UC-ALT-SINIF (228+, Açlık Krizi): tur başı WIS kurtulması; başarısızsa en yakındaki yaratığa saldırır (dost dahil).
     if (e.aclik) {
       const mode = saveMode('normal', c, 'wis');
       const r = resolveSave({ extra: saveDice(c, 'wis'), modifier: c.saves.wis, dc: e.aclik.dc, mode }, rollTag(rng, { by: id }));

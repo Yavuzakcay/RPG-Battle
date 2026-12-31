@@ -380,9 +380,9 @@ export interface ActiveEffect {
   init136?: number;
   noSurprise136?: boolean;
   berserk136?: boolean;
-  /** Görev UC-ALT-SINIF (227+, Açlık Krizi): tur başı WIS kurtulması bu DC'ye; başarısızsa en yakındaki yaratığa saldırı. */
+  /** Görev UC-ALT-SINIF (228+, Açlık Krizi): tur başı WIS kurtulması bu DC'ye; başarısızsa en yakındaki yaratığa saldırı. */
   aclik?: { dc: number };
-  /** Görev UC-ALT-SINIF (227+, Dans Koleji): Ritim sayacı (1–3); saldırı eki `dice` alanında. */
+  /** Görev UC-ALT-SINIF (228+, Dans Koleji): Ritim sayacı (1–3); saldırı eki `dice` alanında. */
   ritim?: number;
   endsOnAttack136?: 'menzilli' | 'silah' | 'hepsi';
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */

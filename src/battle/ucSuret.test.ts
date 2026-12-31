@@ -1,4 +1,4 @@
-/** Görev UC-ALT-SINIF (227): Binbir Suret: Ödünç Yüz, Kandırma, hep hazır büyüler, Yanlış Kişi, Kimliksiz, Gerçek Suret; 226'da yok. */
+/** Görev UC-ALT-SINIF (228): Binbir Suret: Ödünç Yüz, Kandırma, hep hazır büyüler, Yanlış Kişi, Kimliksiz, Gerçek Suret; 227'de yok. */
 import { describe, expect, it } from 'vitest';
 import { kandirilmis } from './imzaSuret';
 import { replay } from './reduce';

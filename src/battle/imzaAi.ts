@@ -120,7 +120,7 @@ export function imzaHintCmds(state: BattleState, actor: Combatant, key: string, 
       return foes.filter((f) => f.pos && withinFt(uzak166(state, actor, f), 15, state) && !f.conditions.includes('Restrained') && (ranged(f) || fleeing(f)))
         .sort((a, b) => b.hp - a.hp).slice(0, 3).map((f) => cmd({ targetId: f.id }));
     }
-    // Görev UC-ALT-SINIF (227+): eylem harcayanlar (bonus/serbest olanlar `ai/uc227.ts`).
+    // Görev UC-ALT-SINIF (228+): eylem harcayanlar (bonus/serbest olanlar `ai/uc228.ts`).
     case 'dansFinal': {
       const n = near(me, hexesWithin(30, state)).length;
       return ritimOf(actor) >= 1 && (n >= 2 || ritimOf(actor) >= 3) && n >= 1 ? [cmd({})] : [];

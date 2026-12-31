@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227): Glargin: Dipsiz Mide (hedefli, alan, kalıcı alan, dost büyüsü, Counterspell, tepki büyüsü, taşma), Aç El,
+ * Görev UC-ALT-SINIF (228): Glargin: Dipsiz Mide (hedefli, alan, kalıcı alan, dost büyüsü, Counterspell, tepki büyüsü, taşma), Aç El,
  * Hazım, Açlık Krizi, Geri Kusma; 226'da yok; replay aynı.
  */
 import { describe, expect, it } from 'vitest';

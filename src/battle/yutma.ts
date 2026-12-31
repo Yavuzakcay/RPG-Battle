@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): Dipsiz Mide'nin olay süzgeci. Boss'un büyü bağışıklığı süzgecinin (`bossSavunma.ts` `spellImmuneFilter`)
+ * Görev UC-ALT-SINIF (228+): Dipsiz Mide'nin olay süzgeci. Boss'un büyü bağışıklığı süzgecinin (`bossSavunma.ts` `spellImmuneFilter`)
  * ardından aynı olay listesinde çalışır: yapanı kendisi olmayan büyünün Glargin'e dokunan olayları düşer, yerine yutma olayları gelir;
  * sığmayan büyü olduğu gibi kalır, ardından bayılma. Taraf farkı yok. Komut, Hazırla salınımı ve eylemsiz büyü aynı süzgeçten. Saf.
  */

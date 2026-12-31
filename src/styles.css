@@ -1175,6 +1175,12 @@ p.soft-warn { color: #9a7a3a; border-left: 3px dashed #c9a24d; padding-left: 8px
 .form-suz .chip { min-height: 44px; padding: 6px 14px; }
 .form-pick .form-daha { width: 100%; min-height: 44px; }
 @media (max-width: 520px) { .form-pick .form-card { width: 100%; min-height: 48px; } }
+/* BICIM-KALAN: Polymorph biçim seçici (savaş balonunda; liste kendi içinde kayar). */
+.poly-pick { display: flex; flex-direction: column; gap: 6px; }
+.poly-pick .form-suz, .poly-list { flex: 0 0 auto; }
+.poly-list { display: flex; flex-direction: column; gap: 4px; max-height: 230px; overflow-y: auto; }
+.poly-list .form-card { flex: 0 0 auto; width: 100%; height: auto; min-height: 44px; padding: 5px 8px; font-weight: 400; background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+.poly-list .form-card.on { color: #fff; border-color: #ffd400; background: rgba(255, 212, 0, 0.14); }
 .form-pick .form-card.stale { opacity: 0.6; border-style: dashed; }
 .form-pick .form-card.stale small { color: var(--enemy); }
 

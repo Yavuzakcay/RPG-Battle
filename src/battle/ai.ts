@@ -172,7 +172,7 @@ import { steerableSummon, carpar, steerHexes } from './summons';
 import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
-import { ritimYuruyusu, ucAdimi, type UcYardim } from './ai/uc227';
+import { ritimYuruyusu, ucAdimi, type UcYardim } from './ai/uc228';
 import { yutulur } from './glarginCore';
 import { hasImza } from './imzaCore';
 import { ANA_KEY, anaZamani, GAZE_KEY, SPIDER_KEY } from './karadul';
@@ -1373,7 +1373,7 @@ function healAlly(state: BattleState, actor: Combatant): Command | null {
     .filter((c) => c.side === (sheetFoe(actor) ? 'enemies' : 'party') && !c.civilian && !c.summon && c.life !== 'dead' && (c.life === 'dying' || c.hp < c.maxHp * 0.25))
     .sort((a, b) => a.hp - b.hp);
   for (const ally of hurt) {
-    // Görev UC-ALT-SINIF (227+): Glargin'e dostun iyileştirmesi işlemez.
+    // Görev UC-ALT-SINIF (228+): Glargin'e dostun iyileştirmesi işlemez.
     if (yutulur(state, ally, actor.id, Math.min(...heals.map((s) => s.level)))) continue;
     for (const s of heals.sort((a, b) => (a.castingTime === 'bonus' ? -1 : 1) - (b.castingTime === 'bonus' ? -1 : 1))) {
       const cmd: Command = { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: ally.id };
@@ -2833,7 +2833,7 @@ function controlledMountStep(state: BattleState, rider: Combatant): Command | nu
   return MOUNT_STEPS.has(c.type) && tryCmd(state, m, c).ok ? c : null;
 }
 
-/** Görev UC-ALT-SINIF (227+): yeni alt sınıf adımlarının (`ai/uc227.ts`) yardımcıları. */
+/** Görev UC-ALT-SINIF (228+): yeni alt sınıf adımlarının (`ai/uc228.ts`) yardımcıları. */
 const ucYardim = (state: BattleState, actor: Combatant): UcYardim => ({
   foes: () => byPriority(actor, foesOf(state, actor), state), tehdit: (c) => threatOf(state, c),
   dene: (c) => { const r = tryCmd(state, actor, c); return r.ok ? r.events : null; },
@@ -2844,7 +2844,7 @@ const ucYardim = (state: BattleState, actor: Combatant): UcYardim => ({
 function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu = false): Command {
   const actorId = actor.id;
   const canAct = !actor.economy.action || actor.economy.attacksLeft > 0;
-  // Görev UC-ALT-SINIF (227+): Dans, Binbir Suret ve Glargin'in bonus/serbest adımları.
+  // Görev UC-ALT-SINIF (228+): Dans, Binbir Suret ve Glargin'in bonus/serbest adımları.
   const uc = ucAdimi(state, actor, ucYardim(state, actor));
   if (uc) return uc;
   const feature = bonusFeature(state, actor, canAct);

@@ -49,6 +49,7 @@ const KARAR: Record<string, [number, string]> = {
   'app/ejderAdlari.ts': [1, 'EJDER-ADLARI: eski kayıttaki taş ejderhanın adı; canavar kaydının kendi adı, kâğıt bossun adı kâğıdında'],
   'app/seruvenBattle.ts': [2, 'XP: profildeki CR'],
   'ui/audio/sound.tsx': [1, 'müzik kuralı'],
+  'ui/PolymorphSecici.tsx': [1, 'BICIM-KALAN: sınır metni; canavarda CR, kâğıtta seviye (polymorphLimit ile aynı)'],
   'ui/bossIntroPlan.ts': [4, 'boss giriş videosu'],
   'ui/reasons.ts': [1, 'KUCUK-ARTIK-2: motorun ek verdiği yaratık adı mı (görünen ad); kâğıt bossun adı aynen'],
   'ui/gorunumDegisim.ts': [1, 'UNUTULANLAR-1 PR 2: kaydın kendi jetonunun ikinci hâli; kâğıt boss kendi portresiyle, tabanın görseline dönmez'],

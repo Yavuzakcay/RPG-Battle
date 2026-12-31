@@ -167,8 +167,8 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
       expect([d.shape, d.ac, d.speed, d.fly, d.size, d.modifiers, d.weaponOptions, d.traits], m.id).toEqual([undefined, once.ac, once.speed, once.fly, once.size, once.modifiers, once.weaponOptions, once.traits]);
     }
     expect(wild).toBe(42);
-    // Bilinen eksik (motor değişmedi, DECISIONS.md FUZYON-56): yapışma yalnız canavar saldırısı yolunda, oyuncu biçiminde yok.
-    expect(eksik).toEqual(['giant-mosquito: Proboscis']);
+    // BICIM-KALAN (227+): Dev Sivrisinek'in yapışması oyuncu biçiminde de (226 ve altı: `bicim227.test.ts`).
+    expect(eksik).toEqual([]);
   });
 
   it('Tavuskuğu biçiminde Gösterişli Kuyruk kullanılır; biçimden çıkınca kalkar; replay aynı', () => {

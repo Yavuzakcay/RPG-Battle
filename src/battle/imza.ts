@@ -62,7 +62,7 @@ export interface ImzaSpec {
   hasar?: { zar: Record<string, string>; tur: string }; hasarHep?: boolean; iyilestir?: Record<string, string>; tempHp?: string; moral?: number;
   etki?: Etki; etkiSeviye?: Record<string, Etki>; kendiEtki?: Etki; temizle?: string[]; itme?: number; bag?: boolean;
   ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi' | 'halat' | 'ag'
-    | /** UC-ALT-SINIF (227+) */ 'yuz' | 'dansDegis' | 'dansTempo' | 'acElYuva' | 'kusma';
+    | /** UC-ALT-SINIF (228+) */ 'yuz' | 'dansDegis' | 'dansTempo' | 'acElYuva' | 'kusma';
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
@@ -171,7 +171,7 @@ export function withImza(state: BattleState): BattleState {
       for (const [k, ft] of Object.entries(d)) (acc as Record<string, number>)[k] = Math.max((acc as Record<string, number>)[k] ?? 0, ft);
       return acc;
     }, { ...(withFx0.senses ?? {}) }) } : withFx0;
-    // Görev UC-ALT-SINIF (227+, Glargin): seviyeli büyüler kalkar.
+    // Görev UC-ALT-SINIF (228+, Glargin): seviyeli büyüler kalkar.
     const son = withGlargin(state, withFx);
     // Kuyruk K54c: Yaralı Kalp tavanı (Moral kapalıyken Yıpranma havuzu aynı alanlarla).
     const wh = woundedHeartPatch(state, son);
@@ -294,7 +294,7 @@ export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeat
   }
   if (spec.ozel === 'buyrukYer') return decreeMoveProblem(state, t[0], to);
   // Görev KANCA-122 B3 (Dalgıç): Halatı Çek zıpkınlı hedef ister; Ağ At boyut sınırı.
-  // Görev UC-ALT-SINIF (227+).
+  // Görev UC-ALT-SINIF (228+).
   if (spec.param?.ritimEnAz && ritimOf(actor) < Number(spec.param.ritimEnAz)) return 'En az 1 Ritim gerekir.';
   if (spec.ozel === 'dansDegis') return degisProblem(state, actor, spec.param);
   if (spec.ozel === 'dansTempo') return tempoProblem(state, actor, spec.param);
@@ -356,7 +356,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
   // Kuyruk K54b (sürüm 27): aynı adlı etkiden aynı anda en çok N (Sepet: 1; Dunganga Çağrısı sürerken yeterlilik kadar).
   if (spec.param?.tekAd && ruleVersion(state) >= 27) events.push(...capEvents(state, actor, spec));
   if (spec.bag) for (const c of bondedOf(state, actor)) events.push({ type: 'effect_ended', targetId: c.id, effectId: markId, name: spec.etki?.name ?? spec.ad, reason: 'used' });
-  // Görev UC-ALT-SINIF (227+).
+  // Görev UC-ALT-SINIF (228+).
   if (spec.ozel === 'yuz' && etkiOf(spec) && targets[0]) {
     return finish(state, [...events, { type: 'effect_added', targetId: actor.id, effect: { ...makeEffect(etkiOf(spec) as Etki, markId, actor, state, false), name: `${spec.ad} (${targets[0].name})` } }]);
   }
@@ -539,7 +539,7 @@ export function imzaHit(state: BattleState, actor: Combatant, target: Combatant,
     const bonus = Math.min(actor.proficiency, Math.floor((cap - now) * y.carpan));
     if (bonus > 0) out.push({ label: 'Yıpranmışlığın Gücü', rolls: [], raw: bonus, applied: adjustDamage(bonus, extras[0]?.type ?? '', profileOf(target)).amount, type: extras[0]?.type ?? '', note: null });
   }
-  // Görev UC-ALT-SINIF (227+, Glargin): Aç El isabetinin izi (yuva harcaması).
+  // Görev UC-ALT-SINIF (228+, Glargin): Aç El isabetinin izi (yuva harcaması).
   if (acElMi(state, actor, option)) after.push(acElIzi(state, actor, target, critical));
   // Görev KANCA-122 B3 (Dalgıç, 122+): Zıpkın (turda bir, 11+ iki ayrı hedef): ek delici hasar + tasma.
   const harpoon = harpoonHit(state, actor, target, critical, rng);

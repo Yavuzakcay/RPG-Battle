@@ -55,6 +55,8 @@ import { parseDice, rollDice, rollTag, type RollMode, type Rng } from '../rules/
 import { globalRule } from './ruleControl';
 import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
+import { attachBlock, attachEvents, attachSources } from './attach';
+import { bicim227On } from './bicim227Surum';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
 import { atisOncesi218, attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
@@ -237,7 +239,7 @@ export function hitExtras(
   if (cel && !usedThisTurn(state, actor, 'celestial-strike')) { add('Göksel Uyanış', String(cel.bonus), cel.type); traitTurns['celestial-strike'] = turnKey(state); }
   // Görev CLERIC: Bestow Curse: lanetleyenin saldırı isabetlerine ek zar (silah ve büyü saldırısı).
   for (const e of target.effects ?? []) if (e.curseDamage && e.sourceId === actor.id) add(e.name, e.curseDamage.dice, e.curseDamage.type);
-  // Görev UC-ALT-SINIF (227+, Binbir Suret Kimliksiz): kandırılana ilk vuruş (silah ve büyü saldırısı).
+  // Görev UC-ALT-SINIF (228+, Binbir Suret Kimliksiz): kandırılana ilk vuruş (silah ve büyü saldırısı).
   const suret = suretEk(state, actor, target);
   if (suret) add(suret.ad, suret.zar, suret.tur);
   return { extras, ...(sneakTurn ? { sneakTurn } : {}), ...(frenzyTurn ? { frenzyTurn } : {}),
@@ -256,7 +258,7 @@ export function weaponAttackEvents(
   const boom = bumerangProblem(state, actor, base);
   if (boom) return fail(boom);
   if (base.ikiForm && actor.kilitliSilah && actor.kilitliSilah.silah === base.weaponId) return fail(kilitNedeni(actor.kilitliSilah));
-  // Görev UC-ALT-SINIF (227+, Glargin): biçimin doğal silahı Aç El ile (DEX, büyük zar).
+  // Görev UC-ALT-SINIF (228+, Glargin): biçimin doğal silahı Aç El ile (DEX, büyük zar).
   if (base.beast && actor.imza) base = acElSecenek(state, actor, base);
   const hands = grappleHands(state, actor, base);
   if ('problem' in hands) return fail(hands.problem);
@@ -273,6 +275,10 @@ export function weaponAttackEvents(
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
   if (!reach.ok) return reach;
+  // Görev BICIM-KALAN (227+): biçimin yapışan saldırısı (Dev Sivrisinek) canavarınkiyle aynı: yapışıkken kısıt, hedefe avantaj, isabette yapışma.
+  const yapisan = option.beast && bicim227On(state) ? option.beast.attack : undefined;
+  const yapisikWhy = yapisan ? attachBlock(state, actor, target, yapisan) : null;
+  if (yapisikWhy) return fail(yapisikWhy);
   // Görev HEX-TAKIM (214): saldırıdan önce serbest form geçişi; başka hedefe vurunca sarmal bırakılır.
   const gecis = saldiriOncesi214(state, actor, target, base);
   if (gecis.length) {
@@ -323,6 +329,7 @@ export function weaponAttackEvents(
     }),
     ...reach.sources,
     ...water.sources,
+    ...(yapisan ? attachSources(state, actor, target) : []),
   ];
   // Silah ustalığı işaretleri: Sap (dezavantaj), Vex (avantaj); kullanılınca kalkar.
   const marks = markSources(actor, target, option);
@@ -337,7 +344,7 @@ export function weaponAttackEvents(
   const boundAdv = option.weaponId ? actor.effects?.find((e) => !!e.attackAdvWeapon && e.attackAdvWeapon === option.weaponId) : undefined;
   if (boundAdv) traitSrc.push({ effect: 'advantage', reason: boundAdv.name });
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin hedefe/koşula bağlı saldırı kipi ve isabet eki (`saldiriEtkisi`, `paket/p136.ts`).
-  // Görev UC-ALT-SINIF (227+, Glargin): Açlık Krizi'nde Aç El vuruşu avantajlı.
+  // Görev UC-ALT-SINIF (228+, Glargin): Açlık Krizi'nde Aç El vuruşu avantajlı.
   const kriz = actor.effects?.find((e) => e.aclik);
   if (kriz && acElMi(state, actor, option)) traitSrc.push({ effect: 'advantage', reason: kriz.name });
   const m136 = attackMods136(state, actor, target, option, opportunity);
@@ -553,6 +560,7 @@ export function weaponAttackEvents(
     const eff = attackEffectEvents(s0, actor, t0, monster, attack, rng);
     const s1 = applyEvents(s0, eff);
     before.push(...eff, ...riderConditionEvents(s1, actor, s1.combatants[target.id] as Combatant, beast, attack, rng, monster));
+    if (yapisan) { const s2 = applyEvents(state, before); before.push(...attachEvents(s2, actor, s2.combatants[target.id] as Combatant, attack, mode === 'advantage')); }
   }
   // Görev F: Cunning Strike etkileri, Studied Attacks / Multiattack Defense işaretleri, Superior Hunter's Prey.
   {
@@ -680,7 +688,9 @@ export function opportunityAttacks(
     const reachable = checkReach(current, o, mover, melee.option ? optionReach(melee.option) : monsterAttackReach(atk as NonNullable<typeof atk>));
     // Görev B95-B (97+): Sneak Attack verebilen silahlı fırsat saldırısında Cunning Strike seçenekleri.
     const oaCunning = sinif97On(current) && melee.option && o.sneakAttackDice > 0 ? cunningOptions(o).options.filter((x) => !cunningProblem(o, [x])) : [];
-    const asked = reachable.ok && canReact(o) ? askOpportunity(o, moverId, rng, oaCunning) : false;
+    // Görev BICIM-KALAN (227+): yapışık biçimin yapamayacağı saldırı için tepki sorulmaz.
+    const yapisik = !!melee.option?.beast && bicim227On(current) && attachBlock(current, o, mover, melee.option.beast.attack) !== null;
+    const asked = reachable.ok && !yapisik && canReact(o) ? askOpportunity(o, moverId, rng, oaCunning) : false;
     if (!asked) continue;
     const spent = reactionUsed(o, { id: OPPORTUNITY, name: 'Opportunity Attack' }, 'leave', moverId);
     const ready = applyEvents(current, [spent]);

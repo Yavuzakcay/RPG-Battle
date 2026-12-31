@@ -14,7 +14,7 @@
  * - Stirge: hedef stirge'nin her tur başında 2d4 Necrotic (`sourceTurnDamage`).
  * - Cloaker (`share`): aldığı hasarı yarıya indirir (bütün türlere direnç, aşağı yuvarlanır), hedef aynı miktarda hasar alır
  *   (komut sonu; aynı türle, hedefin direnci işler: KARAR104-KALAN).
- * Biten: yapışan 0 HP/kaybolmuş, hedef ölü, ayrılma. 103 ve altında yok.
+ * Biten: yapışan 0 HP/kaybolmuş, hedef ölü, ayrılma, yapışanın biçimi bitince (227+; oyuncu biçiminin silah yolu da `features.ts`). 103 ve altında yok.
  */
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { a2Of } from './ridersA2';
@@ -25,6 +25,7 @@ import { damageProfile } from './common';
 import { isAirborne } from './flight';
 import { occupantAt, placeProblem } from './movement';
 import { karar104On } from './karar104Surum';
+import { bicim227On } from './bicim227Surum';
 import { registerCommandEnd } from './turnHooks';
 import { applyEvents } from './reduce';
 import type { ModeSource } from '../rules/modes';
@@ -61,6 +62,10 @@ export function attachSpecOf(state: BattleState, actor: Combatant, attackName: s
   if (!karar104On(state)) return undefined;
   return (a2Of(state, formMonsterId(actor), attackName) as { yapisma?: AttachSpec } | undefined)?.yapisma;
 }
+
+/** Yaratığın (biçimdeyse biçiminin) yapışan bir saldırısı var mı. */
+const yapisabilir = (state: BattleState, c: Combatant): boolean =>
+  [...c.attacks.map((a) => a.name), ...c.weaponOptions.flatMap((o) => (o.beast ? [o.beast.attack] : []))].some((ad) => !!attachSpecOf(state, c, ad));
 
 /** Yapışanın bağlı olduğu hedef ve etki (yoksa null). */
 export function attachedHost(state: BattleState, attacker: Combatant): { host: Combatant; effect: ActiveEffect } | null {
@@ -193,6 +198,8 @@ registerCommandEnd((before, next, events) => {
       const a = s.combatants[e.attachedBy];
       const end = (): void => push([{ type: 'effect_ended', targetId: host.id, effectId: e.id, name: e.name, reason: 'expired' }]);
       if (!a || a.hp <= 0 || a.summon?.gone || a.offFloor || host.life === 'dead' || host.offFloor || !a.pos || !host.pos) { end(); continue; }
+      // Görev BICIM-KALAN (227+): yapışan biçimden çıkınca (ya da yapışamayan biçime dönünce) yapışma biter.
+      if (bicim227On(s) && !yapisabilir(s, a)) { end(); continue; }
       if (adjacentFt(uzak166(s, a, host), s)) continue;
       const to = followSpot(s, a, host);
       if (!to) { end(); continue; }

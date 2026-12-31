@@ -96,13 +96,13 @@ export function spellImmuneTo(state: BattleState, target: Combatant | undefined,
 
 /** Büyü alanının tetiği bu yaratığa işlemez mi (alanı yaratan büyünün yapım seviyesi; yüzey ve büyü olmayan alan hariç). */
 export function zoneSpellImmune(state: BattleState, z: SpellZone, c: Combatant): boolean {
-  // Görev UC-ALT-SINIF (227+, Glargin): yutulan (ya da ilk değişte yutulacak) alan işlemez.
+  // Görev UC-ALT-SINIF (228+, Glargin): yutulan (ya da ilk değişte yutulacak) alan işlemez.
   if (alanYutulur(state, z, c)) return true;
   if (!bossAtolyeOn(state) || c.buyuSeviyeBagisik === undefined || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return false;
   return spellImmuneTo(state, c, z.side, z.slotLevel ?? 0);
 }
 
-/** Görev UC-ALT-SINIF (227+): alanın tetiği bu Glargin'e gelince (büyü alanı, yapan başkası); kural işlemiyorsa null, daha önce yutulmuşsa boş yutma. */
+/** Görev UC-ALT-SINIF (228+): alanın tetiği bu Glargin'e gelince (büyü alanı, yapan başkası); kural işlemiyorsa null, daha önce yutulmuşsa boş yutma. */
 export function alanYut(state: BattleState, z: SpellZone, c: Combatant): Yutma | null {
   if (!glarginMi(state, c) || z.casterId === c.id || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return null;
   if (c.traitTurns?.[alanIzi(z.id)]) return { tasti: false, events: [] };

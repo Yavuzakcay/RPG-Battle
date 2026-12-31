@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): yeni üç alt sınıfın yapay zekâ adımları (bonus ve serbest eylemler, yürüyüş). Eylem harcayanlar
+ * Görev UC-ALT-SINIF (228+): yeni üç alt sınıfın yapay zekâ adımları (bonus ve serbest eylemler, yürüyüş). Eylem harcayanlar
  * (Büyük Final, Gerçek Suret, Geri Kusma) `imzaAi.ts` ipuçlarıyla değerlendiricide puanlanır.
  * - Dans: 3 Ritim ve dost eş varsa Tempo Ver; eş yoksa 6+ seviyede dost, altında en tehlikeli düşman; sıkışmış ve yaralıysa boştaki
  *   eşiyle yer değiştirir; turu bitirmeden önce Ritim için güvenli yürüyüş.

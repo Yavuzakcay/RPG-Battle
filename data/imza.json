@@ -6,7 +6,7 @@
  "surumK54c": 28,
  "surumK122": 122,
  "surumMetin": 200,
- "surumUc": 227,
+ "surumUc": 228,
  "kapaliOrtam": {
   "bolgeler": [
    "derinlikler",
@@ -616,7 +616,7 @@
    },
    "role": {
     "tr": "Hamin Biçimlenemeyen Sima: kendi yüzü olmayan, üstünde gördüğü yüzler beliren kozmik bir kütle. Sana suret verir, karşılığında kendi yüzünü unutturur.",
-    "en": "Your patron is the Faceless: a cosmic mass with no face of its own, on which every face it has seen surfaces. It grants you guises and, in return, makes you forget your own face."
+    "en": "Your patron is the Unshapen Visage: a cosmic mass with no face of its own, on which every face it has seen surfaces. It grants you guises and, in return, makes you forget your own face."
    },
    "features": [
     {
@@ -2687,7 +2687,7 @@
    "ad": "Eş: Dost",
    "yz": "dansDost",
    "not": "Tek eş: yenisi eskisini bitirir.",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_dans/partner-foe": {
    "sinif": "imza_dans",
@@ -2719,7 +2719,7 @@
    "ad": "Eş: Düşman",
    "yz": "dansDusman",
    "not": "Tutmazsa eş olmaz; kullanım harcanır.",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_dans/swap-places": {
    "sinif": "imza_dans",
@@ -2735,7 +2735,7 @@
    "ad": "Eşinle yer değiştir",
    "yz": "dansDegis",
    "not": "Turda bir; iki gövde de yeni yerine sığmalı.",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_dans/give-tempo": {
    "sinif": "imza_dans",
@@ -2749,7 +2749,7 @@
    },
    "ad": "Tempo Ver",
    "yz": "dansTempo",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_dans/grand-finale": {
    "sinif": "imza_dans",
@@ -2785,7 +2785,7 @@
    "ad": "Büyük Final",
    "yz": "dansFinal",
    "not": "Hasar zarı bir kez atılır (Ritim × 2d8).",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_binbir_suret/borrowed-face": {
    "sinif": "imza_binbir_suret",
@@ -2805,7 +2805,7 @@
    "ad": "Ödünç Yüz",
    "yz": "yok",
    "not": "Görülen herhangi bir yaratık (taraf farkı yok); etki kendinde, yenisi eskisinin yerine.",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_binbir_suret/beguile": {
    "sinif": "imza_binbir_suret",
@@ -2834,7 +2834,7 @@
    "ad": "Kandırma",
    "yz": "kandirma",
    "not": "Charmed durumu değil; senin saldırın ya da hasarınla biter (dostunkiyle bitmez).",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_binbir_suret/true-visage": {
    "sinif": "imza_binbir_suret",
@@ -2875,7 +2875,7 @@
    },
    "ad": "Gerçek Suret",
    "yz": "gercekSuret",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_glargin/slot-force": {
    "sinif": "imza_glargin",
@@ -2891,7 +2891,7 @@
    "ad": "Aç El: Yuva",
    "yz": "acElYuva",
    "not": "Bu tur Aç El isabeti alan hedefe; en yüksek Pact yuvası; kritikte zarlar iki kat; turda bir.",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_glargin/hunger-frenzy": {
    "sinif": "imza_glargin",
@@ -2914,7 +2914,7 @@
    },
    "ad": "Açlık Krizi",
    "yz": "aclik",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_glargin/regurgitate": {
    "sinif": "imza_glargin",
@@ -2948,7 +2948,7 @@
    },
    "ad": "Geri Kusma",
    "yz": "kusma",
-   "surumMin": 227
+   "surumMin": 228
   },
   "imza:imza_dunganga/lullaby": {
    "sinif": "imza_dunganga",
@@ -4431,7 +4431,7 @@
     }
    },
    "not": "Yürüyüş (moved) sayılır; 15 ft dolunca hemen +1 (turda bir). Hiç yürümeden biten tur sıfırlar.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_binbir_suret",
@@ -4448,7 +4448,7 @@
     }
    },
    "not": "Tepki: isabet eden saldırının hasarı 5 ft içindeki başka bir düşmana; 1. turda bütün saldırılar avantajlı.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_binbir_suret",
@@ -4466,7 +4466,7 @@
     }
    },
    "not": "Charmed bağışıklığı; kandırılmış hedefe ilk vuruş avantajlı ve isabette +3d8 Psychic.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_glargin",
@@ -4493,7 +4493,7 @@
     }
    },
    "not": "Büyü süzgeci: komut sonunda (bossSavunma.ts ile aynı olay süzgeci), alan tetiğinde ve tepki büyüsünde. Kaynak midede kalan yerdir.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_glargin",
@@ -4508,7 +4508,7 @@
     }
    },
    "not": "Taşınca harcanır; dinlenmeye dek yutma yok.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_glargin",
@@ -4520,7 +4520,7 @@
     }
    },
    "not": "Kısa dinlenmede ekibe geçici HP: src/rules/hazim.ts.",
-   "surumMin": 227
+   "surumMin": 228
   },
   {
    "sinif": "imza_dunganga",

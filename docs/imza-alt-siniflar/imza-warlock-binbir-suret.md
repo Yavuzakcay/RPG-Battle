@@ -1,7 +1,7 @@
 # Binbir Suret / Thousand Faces: Warlock imza alt sınıfı (Görev UC-ALT-SINIF)
 
-Kimlik `imza_binbir_suret`. Hamisi **Biçimlenemeyen Sima** (EN the Faceless): kendi yüzü olmayan, üstünde gördüğü yüzler beliren kozmik kütle.
-Kural sürümü 227. Jeton ve yadigâr ikonu henüz yok. DC: 8 + yeterlilik + CHA. Kod `src/battle/imzaSuret.ts`.
+Kimlik `imza_binbir_suret`. Hamisi **Biçimlenemeyen Sima** (EN the Unshapen Visage): kendi yüzü olmayan, üstünde gördüğü yüzler beliren kozmik kütle.
+Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. DC: 8 + yeterlilik + CHA. Kod `src/battle/imzaSuret.ts`.
 
 - **S3 · Ödünç Yüz / Borrowed Face** (bonus eylem, sınırsız): görülen bir yaratığın yüzü ve sesi; değerler aynı. CHA kontrolleri avantajlı
   (`checkAdv`). Deception ve Insight yetkinliği (`ekBeceriler`).

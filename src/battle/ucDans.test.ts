@@ -1,4 +1,4 @@
-/** Görev UC-ALT-SINIF (227): Dans Koleji: eş (dost/düşman), yer değiştirme, Ritim, Tempo Ver, Büyük Final; 226'da yok; replay aynı. */
+/** Görev UC-ALT-SINIF (228): Dans Koleji: eş (dost/düşman), yer değiştirme, Ritim, Tempo Ver, Büyük Final; 227'de yok; replay aynı. */
 import { describe, expect, it } from 'vitest';
 import { dansYolu, ritimOf } from './imzaDans';
 import { replay } from './reduce';

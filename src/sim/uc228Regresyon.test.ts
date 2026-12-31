@@ -1,6 +1,6 @@
 /**
- * Kural sürümü 227 (UC-ALT-SINIF) regresyonu: partide Dans Koleji, Binbir Suret ya da Glargin yoksa **227 = 226**
- * (Kale, Mağara; 1 tohum, 5 ft). 3 ft'te de: `$env:UC227_TAM=1`.
+ * Kural sürümü 228 (UC-ALT-SINIF) regresyonu: partide Dans Koleji, Binbir Suret ya da Glargin yoksa **228 = 227**
+ * (Kale, Mağara; 1 tohum, 5 ft). 3 ft'te de: `$env:UC228_TAM=1`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { signature } from './mc3EskiYeni';
@@ -10,7 +10,7 @@ import { UC_VERSION } from '../battle/ucAltSinifSurum';
 import { setVarsayilanIzgara } from '../map/maps';
 
 declare const process: { env: Record<string, string | undefined> };
-const TAM = process.env.UC227_TAM === '1';
+const TAM = process.env.UC228_TAM === '1';
 afterEach(() => { setDefaultRuleVersion(CURRENT_RULES); setVarsayilanIzgara(1); });
 
 describe('UC-ALT-SINIF: üç yeni alt sınıf olmayan savaş aynı', () => {

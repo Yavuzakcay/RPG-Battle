@@ -240,6 +240,7 @@ import { AKIN_SAVAS_KEY, asilKimlik } from './app/akinKayit';
 import { storedBossIntro } from './ui/bossIntroSetting';
 import { SoundPanel } from './ui/SoundPanel';
 import { sus } from './ui/sus';
+import { gecerliBicim, PolymorphSecici } from './ui/PolymorphSecici';
 import { sessizce } from './app/parcaYukle';
 import { kurtarmaKaynagi } from './app/kurtarma';
 import { sayfaGizlenince } from './app/depo';
@@ -3835,7 +3836,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
             const E = t().effects;
             const max = effectTargetCount(spell, pickedLevel(actor, slotPick) ?? spell.level);
             const opts = spell.mechanics.effect?.choices ?? [];
-            const size = { w: 250, h: Math.min(box.h - 16, 110 + (opts.length ? 40 : 0) + pickerHeight(actor, spell)) };
+            // Görev BICIM-KALAN: Polymorph ailesinde seçilen hedefin biçim listesi; hedef değişince uymayan seçim düşer.
+            const polyHedef = spell.mechanics.effect?.polymorph ? state.combatants[picked[0] ?? ''] : undefined;
+            const secim = spell.mechanics.effect?.polymorph ? gecerliBicim(state, polyHedef, choicePick) : choicePick;
+            const size = { w: polyHedef ? 320 : 250, h: Math.min(box.h - 16, 110 + (opts.length ? 40 : 0) + (polyHedef ? 390 : 0) + pickerHeight(actor, spell)) };
             const at = bubbleAt(actorPx, size, box, tokenR + 8);
             const label = (o: string) => E.choiceName[o] ?? (SKILL_IDS.includes(o as never) ? SKILLS[o as keyof typeof SKILLS].name : o);
             return (
@@ -3849,11 +3853,12 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                     </select>
                   </label>
                 )}
+                {polyHedef && <PolymorphSecici key={polyHedef.id} state={state} buyucu={actor} hedef={polyHedef} secim={secim} onSec={setChoicePick} />}
                 <SpellOptions actor={actor} spell={spell} value={slotPick} onChange={setSlotPick} mm={mmPick} onMm={setMmPick} tm={tmPick} onTm={setTmPick} state={state} />
                 <button className="cta" disabled={picked.length === 0} onClick={() => {
                   // Görev OYUNCU-HEDEF-DOST: seçilenlerden biri yalnız `crossSide` ile olabiliyorsa onaylı bayrakla.
-                  const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetIds: picked, ...(choicePick ? { choice: choicePick } : {}), ...slotFields(slotPick) };
-                  const crossId = picked.find((id) => crossProbe(state, actorId, { type: 'cast_spell', actorId, spellName: spell.name, targetIds: [id], ...(choicePick ? { choice: choicePick } : {}) }) === 'cross');
+                  const cmd: Command = { type: 'cast_spell', actorId, spellName: spell.name, targetIds: picked, ...(secim ? { choice: secim } : {}), ...slotFields(slotPick) };
+                  const crossId = picked.find((id) => crossProbe(state, actorId, { type: 'cast_spell', actorId, spellName: spell.name, targetIds: [id], ...(secim ? { choice: secim } : {}) }) === 'cross');
                   if (!crossId) { run(cmd); return; }
                   confirmCross(`effect:${spell.name}:${picked.join(',')}`, state.combatants[crossId]?.side === actor.side ? 'ally' : 'foe', () => run({ ...cmd, crossSide: true } as Command));
                 }}>{E.cast}</button>

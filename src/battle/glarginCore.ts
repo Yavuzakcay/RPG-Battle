@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): Glargin'in Dipsiz Midesi: çekirdek (süzgeç `yutma.ts`, alan tetiği `zones.ts`, tepki büyüleri
+ * Görev UC-ALT-SINIF (228+): Glargin'in Dipsiz Midesi: çekirdek (süzgeç `yutma.ts`, alan tetiği `zones.ts`, tepki büyüleri
  * `reactions.ts` buradan okur). Başkasının yaptığı büyü (dostunki dahil) işlemez, mideye gider.
  *
  * Mide sınıf kaynağıdır (`imzaMide`: kalan BOŞ yer; en çoğu CON puanı, kısa dinlenmede dolar yani mide boşalır); taşma kilidi ikinci
@@ -70,5 +70,5 @@ export const alanIzi = (zoneId: string): string => `glargin:alan:${zoneId}`;
 /** Bu yapandan süren bu büyü daha önce yutuldu mu (işaret büyüsü zarı, sürdürülen büyünün sonraki vuruşu). */
 export const surenYutuldu = (c: Combatant | undefined, casterId: string, label: string | undefined): boolean => !!label && c?.traitTurns?.[buyuIzi(casterId)] === label;
 
-/** Aç El: seviyeli büyü yapamaz (227+). */
+/** Aç El: seviyeli büyü yapamaz (228+). */
 export const buyuYasak = (state: BattleState, c: Combatant | undefined, level: number): boolean => level >= 1 && glarginMi(state, c);

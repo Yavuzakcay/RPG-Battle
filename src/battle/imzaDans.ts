@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): Dans Koleji (Bard; `imza_dans`). Eş seçimi genel imza yolundan (dost ve düşman iki eylem, tek eş).
+ * Görev UC-ALT-SINIF (228+): Dans Koleji (Bard; `imza_dans`). Eş seçimi genel imza yolundan (dost ve düşman iki eylem, tek eş).
  * Burada: eşle yer değiştirme (turda bir, 5 ft hareket, fırsat saldırısı yok), Ritim (yürüyüşten sayılan süren etki; saldırı zarına
  * sabit ek), Tempo Ver (3 Ritim → kullanımsız Bardic Inspiration). Büyük Final `imza.ts`'te. Sayılar `data/imza.json`'da. Saf.
  */

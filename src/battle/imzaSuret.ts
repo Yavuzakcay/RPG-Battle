@@ -1,5 +1,5 @@
 /**
- * Görev UC-ALT-SINIF (227+): Binbir Suret (Warlock; `imza_binbir_suret`). Ödünç Yüz ve Gerçek Suret genel imza yolundan (`imza.ts`).
+ * Görev UC-ALT-SINIF (228+): Binbir Suret (Warlock; `imza_binbir_suret`). Ödünç Yüz ve Gerçek Suret genel imza yolundan (`imza.ts`).
  * Burada: Kandırma'nın bitişi (yapanın saldırısı ya da hasarı; dostununki değil), Yanlış Kişi (isabet tepkisi: hasar 5 ft içindeki başka
  * bir düşmana; 1. turda saldırı avantajı) ve Kimliksiz (kandırılana ilk vuruş avantajlı, +3d8 Psychic). Silah ve büyü saldırısı ortak:
  * avantaj `classTraits.ts` `traitSources`, ek zar `features.ts` `hitExtras`. Saf.

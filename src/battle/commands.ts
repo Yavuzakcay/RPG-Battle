@@ -195,7 +195,7 @@ export { canControl, currentActorId } from './common';
 // Kuyruk 19: efsanevi büyüler (boss.ts) büyü yolunu kullanır.
 registerLegendaryCaster((s, a, cmd, rng) => {
   const r = executeCast(s, a, cmd, rng);
-  // Görev UC-ALT-SINIF (227+, Glargin): canavarın eylemsiz büyüsü de yutulur.
+  // Görev UC-ALT-SINIF (228+, Glargin): canavarın eylemsiz büyüsü de yutulur.
   const yutulan = r.ok ? yutmaSuzgeci(s, cmd, r.events) : null;
   return yutulan ? finish(s, yutulan) : r;
 });
@@ -366,7 +366,7 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   if (cmd.type === 'cast_spell' && cmd.fromReady) return fail('Hazırlanan büyü yalnız tetikle salınır.');
   // Görev METIN-DUZELT PR B (201+): geri sekme yalnız kabuğun kendi yolundan (`katalog109.ts`).
   if (cmd.type === 'cast_spell' && cmd.sekti) return fail('Kendini hedefleyemezsin.');
-  // Görev UC-ALT-SINIF (227+, Aç El): Glargin seviyeli büyü yapamaz.
+  // Görev UC-ALT-SINIF (228+, Aç El): Glargin seviyeli büyü yapamaz.
   if (cmd.type === 'cast_spell' && buyuYasak(state, state.combatants[cmd.actorId], spellBaseLevel(cmd.spellName))) return fail('Aç El: seviyeli büyü yapamazsın.');
   if (cmd.type === 'retreat') return execute(state, { type: 'cast_spell', actorId: cmd.actorId, spellName: cmd.spellName, targetIds: cmd.targetIds, ...(cmd.slotLevel ? { slotLevel: cmd.slotLevel } : {}) }, ctx, rng);
   // Eylem ekonomisi: komut çalışmadan önce harcanabilir mi bakılır, başarılıysa harcanır
@@ -394,7 +394,7 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
   if (!result0.ok) return result0;
   // Görev BOSS-ATOLYESI (A2, 124+): büyü seviyesi bağışıklığı: karşı taraftaki bağışık yaratığa dokunan olaylar düşer.
   const immuneEvents = spellImmuneFilter(state, cmd, result0.events);
-  // Görev UC-ALT-SINIF (227+, Glargin): başkasının büyüsünü yutma (aynı olay listesinde, dostun büyüsü dahil).
+  // Görev UC-ALT-SINIF (228+, Glargin): başkasının büyüsünü yutma (aynı olay listesinde, dostun büyüsü dahil).
   const yutulan = yutmaSuzgeci(state, cmd, immuneEvents ?? result0.events);
   const result = yutulan ? finish(state, yutulan) : immuneEvents ? finish(state, immuneEvents) : result0;
   if (!result.ok) return result;

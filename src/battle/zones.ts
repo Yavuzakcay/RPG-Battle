@@ -213,7 +213,7 @@ function budgetEvents(state: BattleState, z: SpellZone, spec: ZoneSpec, amount: 
 export interface TriggerOpts { cover?: number; rolled?: { rolls: number[]; total: number } }
 
 export function triggerEvents(state: BattleState, z: SpellZone, victimId: string, rng: Rng, override?: ZoneSpec, opts?: TriggerOpts): BattleEvent[] {
-  // Görev UC-ALT-SINIF (227+): Glargin'e değen büyü alanı yutulur (alan başına bir kez); sığmayan alan tam işler, ardından bayılır.
+  // Görev UC-ALT-SINIF (228+): Glargin'e değen büyü alanı yutulur (alan başına bir kez); sığmayan alan tam işler, ardından bayılır.
   const victim = state.combatants[victimId];
   const spec = override ?? zoneSpecOf(z);
   const y = victim && spec && victim.imza ? alanYut(state, z, victim) : null;

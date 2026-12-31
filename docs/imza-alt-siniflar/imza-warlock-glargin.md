@@ -1,7 +1,7 @@
 # Glargin / de Glargin: Warlock imza alt sınıfı (Görev UC-ALT-SINIF)
 
 Kimlik `imza_glargin`. Hamisi Glargin: sönmek üzere olan aç yıldız; ışığı, sıcaklığı ve büyüyü yutar, hiç doymaz. Tema açlık ve yutma.
-Kural sürümü 227. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glarginCore.ts` (yutma kararı), `yutma.ts` (komut süzgeci),
+Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glarginCore.ts` (yutma kararı), `yutma.ts` (komut süzgeci),
 `zones.ts` (alan tetiği), `reactions.ts` (tepki büyüleri), `imzaGlargin.ts` (Aç El, Açlık Krizi, Geri Kusma), `src/rules/hazim.ts`.
 
 - **S3 · Dipsiz Mide / Bottomless Stomach:** başkasının yaptığı büyü (dost dahil) işlemez, mideye gider: cantrip 1, öbürleri yapıldığı seviye.

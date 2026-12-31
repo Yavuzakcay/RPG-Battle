@@ -512,7 +512,7 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   // Görev HAZIRLA-HEDEF (186+): karşılık da büyünün etkisi (Fire Shield 4. seviye): büyü seviyesine bağışık saldırana işlemez.
   const seviye = e.retort.seviye ?? spellBaseLevel(e.name);
   if (hazirla186On(state) && spellImmuneTo(state, a, h.side, seviye)) return [{ type: 'spell_immune', actorId: holderId, targetId: attackerId, label: e.name, level: seviye, immuneTo: a.buyuSeviyeBagisik as number }];
-  // Görev UC-ALT-SINIF (227+): karşılık da başkasının büyüsü: Glargin bir kez yutar, süren büyünün sonraki karşılıkları işlemez.
+  // Görev UC-ALT-SINIF (228+): karşılık da başkasının büyüsü: Glargin bir kez yutar, süren büyünün sonraki karşılıkları işlemez.
   if (surenYutuldu(a, holderId, e.name)) return [];
   const y = yut(state, a, holderId, seviye, e.name, buyuIzi(holderId));
   if (y && !y.tasti) return y.events;
@@ -749,7 +749,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const extra = Math.max(0, slot.level - 1);
     const dc = (spec.dc ?? v.spellSaveDc ?? 10) + buyuEk(v, 'buyuDc') + hedefDcEk(v, src);
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
-    // Görev UC-ALT-SINIF (227+): Glargin tepki büyüsünü de yutar; sığmazsa büyü işler, ardından bayılır.
+    // Görev UC-ALT-SINIF (228+): Glargin tepki büyüsünü de yutar; sığmazsa büyü işler, ardından bayılır.
     const y = yut(state, src, v.id, slot.level, spec.name, buyuIzi(v.id));
     if (y && !y.tasti) return [...events, ...y.events];
     events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(state, v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }), ...(y?.events ?? []));
@@ -800,7 +800,7 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
     if (!answer) continue;
     const slot = spendSlot(yapan, spec, answer, 3);
     events.push(...slot.events, reactionUsed(yapan, spec, 'cast', caster.id));
-    // Görev UC-ALT-SINIF (227+): Glargin'e yapılan Counterspell yutulur (tepki ve slot harcanır), büyüsü sürer.
+    // Görev UC-ALT-SINIF (228+): Glargin'e yapılan Counterspell yutulur (tepki ve slot harcanır), büyüsü sürer.
     const yk = buyuTepkisi(spec) ? yut(current, caster, r.id, Math.max(3, slot.level), spec.name, buyuIzi(r.id)) : null;
     if (yk) events.push(...yk.events);
     if (yk && !yk.tasti) { current = applyEvents(state, events); continue; }
