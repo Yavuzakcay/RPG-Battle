@@ -8,7 +8,7 @@ import { resourceLabel } from './classLabel';
 import { areaActCommand, areaActPreview } from './hud';
 import { hakliOgeler, ogeOzeti } from './menuOge';
 import { motorText } from './motorText';
-import { reasonText } from './reasons';
+import './reasons';
 import { costOfKey } from './actionMenu';
 import { ogeAciklamasi } from './bilgi/aciklama';
 import './veriAdlari';
@@ -52,7 +52,7 @@ describe('UC-ALT-SINIF: savaş menüsü', () => {
     expect(ogeAciklamasi(r.state, r.c('A'), 'ac-el').join(' ')).toMatch(/bonus eylemle bir silahsız vuruş daha/);
     await setLang('en'); await ensureLang();
     expect(ogeAciklamasi(r.state, r.c('A'), 'ac-el').join(' ')).toMatch(/one more unarmed strike as a bonus action/);
-    expect(reasonText('Aç El: önce Attack eylemini yapmalısın.')).toBe('Hungry Hand: take the Attack action first.');
+    expect(motorText('Aç El: önce Attack eylemini yapmalısın.')).toBe('Hungry Hand: take the Attack action first.');
     await setLang('tr');
   });
   it('Geri Kusma yön seçiciyle açılır: önizleme motorun vurduklarını gösterir, komut o yönle gider', () => {
