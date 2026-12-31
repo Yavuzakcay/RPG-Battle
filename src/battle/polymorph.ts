@@ -5,7 +5,8 @@
  * hâline döner (`shapeCleanup`). Biçim seçimi `choice` (Beast kimliği); verilmezse düşmana en zayıf (en az HP), dosta
  * sınır içindeki en güçlü (CR, sonra HP) Beast.
  */
-import { monsters, type Monster } from '../data';
+import { katalogMonsters, monsters, type Monster } from '../data';
+import { bicim227At } from './bicim227Surum';
 import { combatantFromMonster } from './create';
 import { shapeOptsAt, shapeStats } from './druid';
 import { creatureTypeAt, monsterAt } from './srdD1';
@@ -16,9 +17,17 @@ import { cmpCode } from '../rules/order';
 
 const crValue = (cr: string | number): number => (typeof cr === 'number' ? cr : cr.includes('/') ? Number(cr.split('/')[0]) / Number(cr.split('/')[1]) : Number(cr));
 
+/** Biçimin CR sınırı: canavarda CR'si, oyuncuda seviyesi. BICIM-KALAN (227+): katalog canavarında da (öncesinde 0 sayılıyordu). */
+export function polymorphLimit(target: Combatant, v?: number): number {
+  const id = target.monsterId;
+  if (!id) return target.level;
+  const kayit = monsters.find((m) => m.id === id) ?? (bicim227At(v) ? katalogMonsters.find((m) => m.id === id) : undefined);
+  return crValue(kayit?.cr ?? 0);
+}
+
 /** Hedefin alabileceği Beast biçimleri (CR sınırı). Görev D1: `v` kural sürümü (yoksa güncel tür). */
 export function polymorphForms(target: Combatant, v?: number): Monster[] {
-  const limit = target.monsterId ? crValue(monsters.find((m) => m.id === target.monsterId)?.cr ?? 0) : target.level;
+  const limit = polymorphLimit(target, v);
   // Görev ANLATI-BIRLESTIR (123+): füzyonlar da biçim havuzunda (`fuzyonBicim.ts`; FUZYON-56'dan beri bütün Beast füzyonlar); 122 ve altı yalnız SRD Beast'leri.
   return [...monsters.filter((m) => creatureTypeAt(m.id, v) === 'beast' && crValue(m.cr) <= limit).map((m) => monsterAt(m, v)),
     ...fusionForms(v).filter((m) => crValue(m.cr) <= limit)];

@@ -202,6 +202,8 @@ export const TR_EXTRA = {
     choice: 'Seçim',
     choiceName: { grovel: 'Grovel (yere kapan)', halt: 'Halt (dur / bekle)', approach: 'Approach (gel / getir)', flee: 'Flee (git / uzaklaş)', drop: 'Drop (silahını bırak)' } as Record<string, string>,
     hint: (spell: string, max: number): string => `${spell}: en çok ${max} hedef seç, sonra "Büyü yap".`,
+    poly: { baslik: 'Biçim', oto: 'Otomatik', yok: 'uygun biçim yok', hp: (n: number): string => `${n} can`,
+      sinirCr: (ad: string, cr: string): string => `${ad} için en çok CR ${cr} Beast (kendi CR'si)`, sinirSeviye: (ad: string, n: number): string => `${ad} için en çok CR ${n} Beast (seviyesi)` },
   },
   reactions: {
     title: (who: string): string => `Tepki: ${who}`,

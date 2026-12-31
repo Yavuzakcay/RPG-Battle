@@ -7,9 +7,9 @@
  * tamamlanmamışsa bölüm açık gelir.
  */
 import { useEffect, useState } from 'react';
-import { altSinifSekli, eligibleForms, shapeLimits } from '../../battle/druid';
+import { altSinifSekli, bicimYuzmeFt, eligibleForms, shapeLimits } from '../../battle/druid';
 import { kaliciOzellik } from '../../battle/boyutSurum';
-import { creatureTypeAt, swimSpeedAt } from '../../battle/srdD1';
+import { creatureTypeAt } from '../../battle/srdD1';
 import { fusionForms, fusionPurpose, isFusionForm } from '../../battle/fuzyonBicim';
 import { eligibleCantrips, invocationKit, invocationSlots, LESSON_FEATS, parseInvocation } from '../../rules/invocations';
 import { fuzyonAdlari, loadMonsters, monsters, monstersLoaded, spells, weapons } from '../../data';
@@ -141,7 +141,7 @@ export function FormPicker(props: { classId: string; level: number; subclassId?:
   const adTr = (id: string) => (getLang() === 'tr' ? fuzyonAdlari.get(id)?.tr : undefined);
   // Yüzme hızı da (SRD 5.2.1; data/yuzme-hizi.json, Görev D1).
   const speed = (m: (typeof list)[number]) => [`${m.speed} ft`, m.fly ? `${T.formFly} ${m.fly} ft` : '',
-    swimSpeedAt(m.id) ? `${T.formSwim} ${swimSpeedAt(m.id)} ft` : ''].filter(Boolean).join(' · ');
+    bicimYuzmeFt(m) ? `${T.formSwim} ${bicimYuzmeFt(m)} ft` : ''].filter(Boolean).join(' · ');
   return (
     <Fold title={t().builder.wiz.formFold(lim.known, valid.length)} className="form-fold">
     <div className="metamagic-pick form-pick">

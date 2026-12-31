@@ -55,6 +55,8 @@ import { parseDice, rollDice, rollTag, type RollMode, type Rng } from '../rules/
 import { globalRule } from './ruleControl';
 import { attackEffectEvents, riderConditionEvents } from './grapple';
 import { riderExtras, riderOf, riderReplace } from './riders';
+import { attachBlock, attachEvents, attachSources } from './attach';
+import { bicim227On } from './bicim227Surum';
 import { distance, neighbors, type Offset } from '../rules/hex';
 import { combineModes, environmentSources, invertMode, underwaterSources } from '../rules/modes';
 import { atisOncesi218, attackMods136, hedefKritik, sonrakiAvantaj } from './paket/p136hook';
@@ -265,6 +267,10 @@ export function weaponAttackEvents(
   if (!isTargetable(target)) return fail('Hedef zaten düşmüş.');
   const reach = checkReach(state, actor, target, optionReach(option));
   if (!reach.ok) return reach;
+  // Görev BICIM-KALAN (227+): biçimin yapışan saldırısı (Dev Sivrisinek) canavarınkiyle aynı: yapışıkken kısıt, hedefe avantaj, isabette yapışma.
+  const yapisan = option.beast && bicim227On(state) ? option.beast.attack : undefined;
+  const yapisikWhy = yapisan ? attachBlock(state, actor, target, yapisan) : null;
+  if (yapisikWhy) return fail(yapisikWhy);
   // Görev HEX-TAKIM (214): saldırıdan önce serbest form geçişi; başka hedefe vurunca sarmal bırakılır.
   const gecis = saldiriOncesi214(state, actor, target, base);
   if (gecis.length) {
@@ -315,6 +321,7 @@ export function weaponAttackEvents(
     }),
     ...reach.sources,
     ...water.sources,
+    ...(yapisan ? attachSources(state, actor, target) : []),
   ];
   // Silah ustalığı işaretleri: Sap (dezavantaj), Vex (avantaj); kullanılınca kalkar.
   const marks = markSources(actor, target, option);
@@ -541,6 +548,7 @@ export function weaponAttackEvents(
     const eff = attackEffectEvents(s0, actor, t0, monster, attack, rng);
     const s1 = applyEvents(s0, eff);
     before.push(...eff, ...riderConditionEvents(s1, actor, s1.combatants[target.id] as Combatant, beast, attack, rng, monster));
+    if (yapisan) { const s2 = applyEvents(state, before); before.push(...attachEvents(s2, actor, s2.combatants[target.id] as Combatant, attack, mode === 'advantage')); }
   }
   // Görev F: Cunning Strike etkileri, Studied Attacks / Multiattack Defense işaretleri, Superior Hunter's Prey.
   {
@@ -668,7 +676,9 @@ export function opportunityAttacks(
     const reachable = checkReach(current, o, mover, melee.option ? optionReach(melee.option) : monsterAttackReach(atk as NonNullable<typeof atk>));
     // Görev B95-B (97+): Sneak Attack verebilen silahlı fırsat saldırısında Cunning Strike seçenekleri.
     const oaCunning = sinif97On(current) && melee.option && o.sneakAttackDice > 0 ? cunningOptions(o).options.filter((x) => !cunningProblem(o, [x])) : [];
-    const asked = reachable.ok && canReact(o) ? askOpportunity(o, moverId, rng, oaCunning) : false;
+    // Görev BICIM-KALAN (227+): yapışık biçimin yapamayacağı saldırı için tepki sorulmaz.
+    const yapisik = !!melee.option?.beast && bicim227On(current) && attachBlock(current, o, mover, melee.option.beast.attack) !== null;
+    const asked = reachable.ok && !yapisik && canReact(o) ? askOpportunity(o, moverId, rng, oaCunning) : false;
     if (!asked) continue;
     const spent = reactionUsed(o, { id: OPPORTUNITY, name: 'Opportunity Attack' }, 'leave', moverId);
     const ready = applyEvents(current, [spent]);

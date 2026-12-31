@@ -32,6 +32,7 @@ import { type Offset } from '../rules/hex';
 import { adjustDamage, halfDamage } from '../rules/damage';
 import { applyHealing } from '../rules/damage';
 import { creatureTypeAt, monsterAt, swimSpeedAt } from './srdD1';
+import { bicim227At } from './bicim227Surum';
 import { bicimYuzmeOn, WS87_VERSION, ws87On } from './wildShape87Surum';
 import { srdD3On } from './srdD3Surum';
 import { ws92On } from './ws92Surum';
@@ -182,10 +183,13 @@ function wildSaves(m: Monster, druid: Combatant, mods: Combatant['modifiers'], w
   return out;
 }
 
+/** Biçimin yüzme hızı (ft; yoksa 0). BICIM-KALAN (227+): SRD tablosunda olmayan füzyonda kendi kaydından (`Monster.swim`). */
+export const bicimYuzmeFt = (m: Monster, v?: number): number => swimSpeedAt(m.id, v) ?? (bicim227At(v) ? m.swim : undefined) ?? 0;
+
 /** Savaşın kural sürümüne göre biçim seçenekleri (87+: SRD aktarımı, anahtar açıksa yüzme hızı). */
 export function shapeOptsAt(state: BattleState, m: Monster, kind: 'wild' | 'poly'): ShapeOpts {
   if (!ws87On(state)) return {};
-  return { srd87: kind, ...(bicimYuzmeOn(state) ? { swimFt: swimSpeedAt(m.id, state.kuralSurumu ?? 1) ?? 0 } : {}),
+  return { srd87: kind, ...(bicimYuzmeOn(state) ? { swimFt: bicimYuzmeFt(m, state.kuralSurumu ?? 1) } : {}),
     ...(srdD3On(state) ? { srd89: true } : {}), ...(ws92On(state) ? { ws92: true } : {}), ...(beceriKalanOn(state) ? { k146: true } : {}) };
 }
 
