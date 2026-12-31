@@ -2,6 +2,22 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GLARGIN-MIDE: midede bağışıklık, direnç ve Geğirti (kural sürümü 229)
+
+**İstek (kullanıcı, 2026-12-31):** Glargin'in mide kuralına iki ek; 228 ve altı aynen. (1) Bağışıklık ve direnç mide hesabından önce, dolu ve boş midede aynı: bütün hasar türlerine ve durumlarına bağışık büyü işlemez ve mideye gitmez; bağışık parça sayılmaz; kalan bütün hasar türlerine dirençliyse yarı yer (yukarı, en az 1); yutma sınırı ve Hazım gerçek seviyeden. (2) 6. seviyede Geğirti (EN Belch): bonus eylemle yeterlilik bonusu kadar yer (en çok midedeki), kısa ya da uzun dinlenmede bir kez; yapay zekâ en çok 3 boş yer kaldıysa ve büyü yapabilen düşman varsa kullanır. (3) Kart ve günlük metinleri; Binbir Suret'in Kimliksiz kartında "Charmed olmazsın; bu, hasara karşı koruma sağlamaz."
+
+**Uygulama:** `src/battle/glarginProfil.ts` (kayıt `mideKanca.ts`). Büyünün ne getirdiği zar sonucundan değil kendi verisinden okunur (yapıldığı sürümün mekaniği), böylece isabette, ıskada ve başarılı kurtulmada aynı. Bağışıklık ve direnç yalnız motorun sorgularından: `profileIn` (büyü direnci dahil), `immuneTo`, `wardedFrom`, Uyku için Elf/Exhaustion (`uykusuz.ts`, `spells.ts` ile ortak).
+
+**Yorumlar:**
+- İtme, yavaşlatma, dezavantaj gibi durum adı olmayan etkiler "bütün durum/etkiler"e girer: böyle bir parçası olan büyü bağışık sayılmaz, mideye gider (buz bağışığına Thunderwave değil; itmesi olan her büyü gibi). Profilin tanımadığı alan da böyle sayılır (eski davranış).
+- Zemin, duvar ve alan geometrisi sayılmaz (yutma onları değiştirmiyordu). Moonbeam'in biçim döndürmesi yalnız biçim değiştirmişken sayılır.
+- Emilen hasar türü (absorb) bağışıklık sayılmadı.
+- Mide kilitliyken ya da büyü yutma sınırının üstündeyken ek bir şey yapılmaz: bağışıklığı motor zaten uygular.
+
+**Bilinen (228'den beri, bu işte değiştirilmedi):** Call Lightning'in olay etiketi tekrarda "Call Lightning (tekrar)" olduğu için "aynı yapım bir kez doldurur" kuralı ilk tekrarda mideyi bir kez daha dolduruyor.
+
+**Denge:** ölçülmedi (istek).
+
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228)
 
 **İstek (kullanıcı, 2026-12-31):** üç yeni alt sınıf, herkes seçebilir; yapay zekâ oynayabilsin; jeton ve ikon yok. İki Warlock hamisi yalnız metinde: Glargin sönmek üzere olan aç yıldız, Binbir Suret'inki Biçimlenemeyen Sima (EN the Unshapen Visage).
