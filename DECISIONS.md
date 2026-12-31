@@ -2,9 +2,9 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
-## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 227)
+## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228)
 
-**İstek (kullanıcı, 2026-12-31):** üç yeni alt sınıf, herkes seçebilir; yapay zekâ oynayabilsin; jeton ve ikon yok. İki Warlock hamisi yalnız metinde: Glargin sönmek üzere olan aç yıldız, Binbir Suret'inki Biçimlenemeyen Sima (EN the Faceless).
+**İstek (kullanıcı, 2026-12-31):** üç yeni alt sınıf, herkes seçebilir; yapay zekâ oynayabilsin; jeton ve ikon yok. İki Warlock hamisi yalnız metinde: Glargin sönmek üzere olan aç yıldız, Binbir Suret'inki Biçimlenemeyen Sima (EN the Unshapen Visage).
 
 **Yapı:** KANCA-122'nin alt sınıfları gibi imza alt yapısında (`data/imza.json` ← `scripts/k50-imza-veri.py`), ev kuralına bağlı değil. Alt sınıf 121 → 124 (108 paket + 16 bizim). Kayıt sürümü aynı (yeni olay türü yok). Ayrıntı `docs/imza-alt-siniflar/imza-bard-dans.md`, `imza-warlock-binbir-suret.md`, `imza-warlock-glargin.md`.
 
@@ -30,7 +30,9 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 **Bekleyen görseller:** üç alt sınıfın jetonları (şimdilik Bard ve Warlock'un taban jetonu), yadigâr ve gövde ikonları.
 
-**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF"; ayar yapılmadı.
+**Sürüm:** 227 bu iş sürerken birleşen BICIM-KALAN'ın; bizimki 228 (kullanıcı kararı). 227 kayıtları BICIM-KALAN kurallarıyla oynar, üç alt sınıfın özellikleri 228'de başlar.
+
+**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF"; ayar yapılmadı. Glargin iki kez ölçüldü: ilkinde partideki Warlock'un puanları CHA'ya göreydi (%13), ikincisinde DEX ve CON'a göre (%15); Zebani %43.
 
 ## BICIM-KALAN: füzyon biçiminin yüzmesi, sivrisinek biçiminin yapışması, Polymorph biçim seçici (2026-12-31; kural sürümü 227, kayıt sürümü aynı)
 
