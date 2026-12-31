@@ -1689,6 +1689,8 @@ export interface MapState {
   heights?: number[][];
   /** Kuyruk 26: rampa altıgenleri ("sütun,satır"). */
   ramps?: string[];
+  /** Görev ZEMIN-SRD-2 (226+): eğimi 20° ve üstü olan rampa altıgenleri (zorlu arazi). */
+  dikRampa?: string[];
   /** Görev KALE-GECE-KAPISI (sürüm 128): kale gece kapısının durumu (olaylarla; yoksa kuraldan başlangıç). */
   kapiGecidi?: KapiDurum;
   /** Görev KALE-GECE-KAPISI: varyantın `kapiGecidi` kuralının yerine geçen ezme (testler, fikstür; `dikey` ezmesi gibi). */

@@ -30,6 +30,14 @@ export function hash12(text: string): string {
   return (a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0')).slice(0, 12);
 }
 
+/** ALT-SINIF-ESYA (#331) partideki savaşçının jetonuna `esya` yazdı: giyilen eşyanın çizimi. Yalnız arayüz okur, zar ve karar aynı;
+ * daha eski ağaçlardan alınan altınlarda yok, karşılaştırmadan önce çıkarılır (altın değerler değişmedi). */
+export function esyasizJeton<T>(avatar: T): T {
+  if (!avatar || typeof avatar !== 'object' || !('esya' in avatar)) return avatar;
+  const { esya: _e, ...rest } = avatar as T & { esya: unknown };
+  return rest as T;
+}
+
 /** Tek sınıflı savaşçıların özeti (anahtar parti/üye/seviye). */
 export function combatantHashes(): Record<string, string> {
   const out: Record<string, string> = {};
@@ -44,7 +52,7 @@ export function combatantHashes(): Record<string, string> {
         const key = `${s.name}/${s.classId}/${level}`;
         // CANAVAR-ESYA PR 2 (208): `yuvaTam` savaşçıda hep durur, 207 ve altı savaşa `startBattle` almaz; altında yok.
         const { yuvaTam: _y, ...c } = combatantFromSheet(s, { id: `pc${i + 1}`, ownerId: `p${i + 1}` });
-        if (!(key in out)) out[key] = hash12(JSON.stringify(c));
+        if (!(key in out)) out[key] = hash12(JSON.stringify({ ...c, avatar: esyasizJeton(c.avatar) }));
       });
     }
   }

@@ -15,7 +15,7 @@ import { createMapBattle, planParticipants } from '../app/setup';
 import { dispatch, GM_CONTEXT, type Session } from '../ui/session';
 import { partyAt } from './balance';
 import mc3 from './mc3-altin.json';
-import { signature } from './mc3EskiYeni';
+import { esyasizJeton, signature } from './mc3EskiYeni';
 import { BOSS_ESYA113_VERSION } from '../battle/bossEsya113Surum';
 
 // Görev KARA-MALEK-KAGIT: altın yalnız dondurulduğu ağaçtaki kâğıtları tutar; sonradan eklenen kâğıdın eski imzası yoktur. Altındaki kâğıt kayıttan silinirse test düşer.
@@ -57,6 +57,7 @@ export function bossSignature(sheet: CharacterSheet, seed: number, version: numb
   // (veri farkı, davranış farkı değil). `ucus` kalır.
   const strip = function (this: unknown, k: string, v: unknown) {
     if (yukBilgisi(this, k)) return undefined;
+    if (k === 'avatar') return esyasizJeton(v);
     // Görev ZIHIN-ATLAMA-1: profilin `zihinAtlama` alanı 115 ve altında okunmaz (veri farkı).
     if (k === 'zihinAtlama') return undefined;
     if (k !== 'yz' || !v || typeof v !== 'object') return v;

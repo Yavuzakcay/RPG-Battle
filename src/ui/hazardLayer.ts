@@ -2,7 +2,7 @@
  * Kuyruk K58 G4: tehlike katmanı (açılır/kapanır). Altıgen başına türler: yüzey, aura (bağlı ya da yarıçaplı alan),
  * geçici engel, alev yayılım riski (alevin komşusu yanıcı yüzey: yağ, kaygan/gres, yanan ağ), hareket menzili,
  * fırsat saldırısı bölgesi (tepkisi duran düşmanların yakın dövüş erişimi), seçili düşmanın tehdit menzili (yaklaşık:
- * hız + erişim), K74: çamur/batak zemini (harita kuralının zemin harfi). Yalnız gösterim: motor sorgusu, durum değişmez. Saf.
+ * hız + erişim), ZEMIN-SRD-2: derin kar, derin kum ve kum tepesi (resimde düz zeminden ayırt edilmeyen zorlu arazi), K74: çamur/batak zemini (harita kuralının zemin harfi). Yalnız gösterim: motor sorgusu, durum değişmez. Saf.
  */
 import { distance, hexKey, neighbors, type Offset } from '../rules/hex';
 import { ftToHex, type HexScaleSrc } from '../rules/hexScale';
@@ -11,13 +11,16 @@ import { zoneHexes } from '../battle/zones';
 import type { BattleState, Combatant } from '../battle/types';
 import { gridOf } from './mapView';
 import { ruleOf } from '../battle/maprules';
+import { terrainAt } from '../battle/movement';
 import { kenarVerisi } from '../battle/darKenar';
 import { cevre166, mesafe166On, uzak166 } from '../battle/mesafe166';
 import k74 from '../../data/k74.json';
 
-export type HazardKind = 'surface' | 'aura' | 'barrier' | 'fireSpread' | 'mud' | 'edge' | 'move' | 'oa' | 'threat';
-export const HAZARD_KINDS: HazardKind[] = ['surface', 'aura', 'barrier', 'fireSpread', 'mud', 'edge', 'move', 'oa', 'threat'];
+export type HazardKind = 'surface' | 'aura' | 'barrier' | 'fireSpread' | 'mud' | 'rough' | 'edge' | 'move' | 'oa' | 'threat';
+export const HAZARD_KINDS: HazardKind[] = ['surface', 'aura', 'barrier', 'fireSpread', 'mud', 'rough', 'edge', 'move', 'oa', 'threat'];
 
+/** Derin kar, kum tepesi, derin kum. */
+const KAR_KUM = new Set(['q', 'd', 'D']);
 const FLAMMABLE = new Set(['oil', 'slick', 'burningWeb']);
 
 /** Yakın dövüş erişimi (altıgen): en uzun yakın dövüş saldırısının erişimi, yoksa 5 ft. */
@@ -54,6 +57,8 @@ export function hazardHexes(state: BattleState, o: { actorId?: string; movable?:
     if (r) letters.add(typeof r.terrain === 'string' ? r.terrain : def);
   }
   if (letters.size) (state.map?.tiles ?? []).forEach((row, r) => [...row].forEach((ch, c) => { if (letters.has(ch)) add({ col: c, row: r }, 'mud'); }));
+  // Görev ZEMIN-SRD-2: resimde düz zemine benzeyen zorlu arazi (224 ve altında kum tepesi normaldi: motorun zemininden).
+  (state.map?.tiles ?? []).forEach((row, r) => [...row].forEach((ch, c) => { if (KAR_KUM.has(ch) && terrainAt(state, { col: c, row: r }).movement === 'difficult') add({ col: c, row: r }, 'rough'); }));
   // Dar kenar (145+): zemini uçurumla paylaşılan altıgenler.
   for (const k of Object.keys(kenarVerisi(state)?.pay ?? {})) add(k, 'edge');
   for (const k of o.movable ?? []) add(k, 'move');

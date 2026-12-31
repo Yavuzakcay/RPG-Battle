@@ -1,8 +1,8 @@
-# Zemin, yüzey ve hava ↔ SRD 5.2.1 (Görev ZEMIN-SRD, kural sürümü 225)
+# Zemin, yüzey ve hava ↔ SRD 5.2.1 (Görev ZEMIN-SRD 225, ZEMIN-SRD-2 226)
 
 Kaynak `docs/SRD_CC_v5.2.1.pdf`: "Difficult Terrain" (s. 181), "Environmental Effects" (s. 195). Karşılaştırma 224 kodu üzerinde yapıldı.
 Durum: **aynı** = SRD ile aynı · **1–8** = görev maddesi, 225'te değişir · **ev** = SRD'de karşılığı olmayan ev kuralı, değişmez · **F1…** = görevde
-olmayan yeni fark; yalnız listelendi (aşağıda), düzeltilmedi.
+olmayan yeni fark (aşağıda); F2, F3, F5, F6 ve F7 226'da düzeltildi, ötekiler kullanıcı kararıyla olduğu gibi kalır.
 
 ## SRD özeti
 
@@ -69,15 +69,15 @@ olmayan yeni fark; yalnız listelendi (aşağıda), düzeltilmedi.
 | Klasik Dağ `cold` | barınaksız herkes, direnç sayılmaz | dirençli geçer | F10 (v1 harita) |
 | Batıran çamur, sülük, zehirli gaz, köprü rüzgârı, çığ, sel | harita kuralı | yok | ev |
 
-## Görevde olmayan yeni farklar (düzeltilmedi, karar kullanıcının)
+## Görevde olmayan yeni farklar (F2, F3, F5, F6, F7: 226'da düzeltildi; F1, F4, F8, F9, F10: kullanıcı kararıyla kalır)
 
 - **F1 Derin batak:** `b` harfi `bog` kuralı kapalıyken normal zemin; SRD'ye göre yine zorlu olurdu. Bugün yalnız v1 Bataklık'ta var.
-- **F2 Mobilya boyu:** masa, varil ve sandık her boydaki yaratığa zorlu; SRD'de Large bir yaratık insan boyu mobilyadan etkilenmez.
-- **F3 Eğim:** rampa ve basamak normal maliyetli; 20° ve üstü eğim SRD'de zorlu.
+- **F2 Mobilya boyu:** masa, varil ve sandık her boydaki yaratığa zorlu; SRD'de Large bir yaratık insan boyu mobilyadan etkilenmez. **226:** yalnız kendi boyundaki ve daha küçük yaratığa zorlu (masa, yağ fıçısı ve `x` harfi Medium; sandık ve barut fıçısı Small).
+- **F3 Eğim:** rampa ve basamak normal maliyetli; 20° ve üstü eğim SRD'de zorlu. **226:** 20° ve üstü rampa zorlu, basamak normal. Eğim ızgara verisinden (seviye farkı × 10 ft / rampanın boyu) hesaplanır. **Değişen v2 haritası yok:** 9 haritadaki 35 rampanın hepsi merdiven, basamak ya da sahanlık (Kale Taht Salonu 12, Kale Esas altıgen 6, Kale Esas kare 5, Malek Yeşim 5, Taverna 3, Malek Kara, Saray Avlusu, Kale İç Avlu ve Demirci-Tapınak 1'er).
 - **F4 Alev zemini:** 1d6, giriş ve tur sonunda; SRD Burning 1d4 ve tur başında.
-- **F5 Fırtınada uçuş iki kat hareket:** SRD'de yok.
-- **F6 Yağmurda alev:** Yağmur havası alev yüzeyinin yarısını söndürür, harita meşalesi ve mangal hiç sönmez; SRD'de yoğun yağmur açık alevi söndürür.
-- **F7 Kum fırtınasında Algı:** SRD'de dezavantajlı; oyunda yalnız görüş menzili ve gizlenme avantajı var. Rüzgâr yönüne menzil eki SRD'de yok.
+- **F5 Fırtınada uçuş iki kat hareket:** SRD'de yok. **226:** kalktı.
+- **F6 Yağmurda alev:** Yağmur havası alev yüzeyinin yarısını söndürür, harita meşalesi ve mangal hiç sönmez; SRD'de yoğun yağmur açık alevi söndürür. **226:** alev yüzeyinin hepsi, mangal ve kazan yeni tur başında söner; tavan altı, çadır yangını ve alev zemini hariç.
+- **F7 Kum fırtınasında Algı:** SRD'de dezavantajlı; oyunda yalnız görüş menzili ve gizlenme avantajı var. Rüzgâr yönüne menzil eki SRD'de yok. **226:** Algı zarı dezavantajlı, pasif −5; yağış ve örtüyle birikmez, yurdu çöl olan muaf değil.
 - **F8 Buzlu su:** kırılan buzda 1d6 soğuk ve bir tur Restrained; SRD'de dakikalar sonra Exhaustion.
 - **F9 Sıcakta zırhsızlar:** SRD'de herkes zar atar, oyunda hafif zırhlı ve zırhsız atmaz (savaş ölçeği korunuyor).
 - **F10 Klasik Dağ soğuğu:** soğuğa dirençli olan da zar atar; yalnız eski (v1) harita.

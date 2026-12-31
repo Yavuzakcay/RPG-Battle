@@ -54,6 +54,8 @@ export interface NesneYeri { id: string; tur: string; poligon: Poligon }
 export interface CikisBolgesi extends AdliPoligon { /** Hedef harita kimliği ya da null (hub/dışarı). */ hedef?: string | null }
 export interface Rampa {
   ad: string;
+  /** Görev ZEMIN-SRD-2: `basamak` merdiven ve sahanlık (hep normal zemin); `yokus` ya da yoksa eğimi 20° ve üstüyse zorlu arazi. */
+  tur?: 'basamak' | 'yokus';
   /** 1 tabanlı, iki uç dahil: [sütun1, satır1, sütun2, satır2]. */
   alan: readonly [number, number, number, number];
   /** Bu parçanın görseldeki dört köşesi (verilmezse zemin homografisi). */
@@ -202,6 +204,13 @@ export interface IzgaraModeli {
 }
 
 const anahtar = (o: Offset): string => `${o.col},${o.row}`;
+
+/** Rampanın eğimi (derece): seviye farkının ft'i / eksen boyunca altıgen sayısının ft'i (flat-top: sütun adımı altıgen eninin √3/2'si). */
+export function rampaEgimi(r: Pick<Rampa, 'alan' | 'alt' | 'ust' | 'eksen'>, hexFeet: number, seviyeFt: number): number {
+  const [c1, r1, c2, r2] = r.alan;
+  const boy = r.eksen === 'satir' ? (r2 - r1 + 1) * hexFeet : (c2 - c1 + 1) * hexFeet * (Math.sqrt(3) / 2);
+  return (Math.atan2(Math.abs(r.ust - r.alt) * seviyeFt, boy) * 180) / Math.PI;
+}
 
 function rampaIcinde(r: Rampa, o: Offset): boolean {
   const [c1, r1, c2, r2] = r.alan;

@@ -1,0 +1,5 @@
+{
+  "_aciklama": "ZEMIN-SRD-2 (kural sürümü 226; SRD 5.2.1 Difficult Terrain). `esya`: yalnız kendi boyundaki ve ondan küçük yaratığa zorlu olan eşya: `nesneler` harita nesnesi türleri (boyu data/nesneler.json `size`), `zemin` zemin harfi → boy. `egimDerece`: rampanın zorlu sayıldığı en küçük eğim; ızgara verisinde `tur: basamak` olan rampa (merdiven, sahanlık) eğimi ne olursa olsun normal.",
+  "esya": { "nesneler": ["oilBarrel", "powderKeg", "chest", "table"], "zemin": { "x": "Medium" } },
+  "egimDerece": 20
+}

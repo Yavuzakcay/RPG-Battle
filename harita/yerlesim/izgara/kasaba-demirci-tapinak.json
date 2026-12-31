@@ -69,7 +69,7 @@
     { "ad": "calilik-5", "harf": "g", "poligon": [[120, 1480], [370, 1470], [390, 1540], [280, 1640], [120, 1640]] }
   ],
   "rampa": [
-    { "ad": "tapinak-merdiveni", "alan": [28, 11, 29, 12], "kose": [[1955, 925], [2130, 1055], [2085, 1165], [1895, 1045]], "alt": 0, "ust": 1, "eksen": "satir", "ters": true }
+    { "ad": "tapinak-merdiveni", "tur": "basamak", "alan": [28, 11, 29, 12], "kose": [[1955, 925], [2130, 1055], [2085, 1165], [1895, 1045]], "alt": 0, "ust": 1, "eksen": "satir", "ters": true }
   ],
   "yukseklik": [
     { "ad": "tapinak-terasi", "seviye": 1, "poligon": [[1800, 880], [2080, 690], [2480, 860], [2480, 1000], [2350, 1110], [2130, 1052], [1962, 925]] }

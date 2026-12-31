@@ -5,13 +5,15 @@
  * `harita/<bolge>/izgara/<kimlik>.harita.json` (RawMap biçimi, `hexFeet` 3, `izgara` 2); test yeniden derleyip karşılaştırır.
  */
 import ayar from '../../../data/v2-izgara.json';
+import kural from '../../../data/kural-kontrol.json';
+import zorlu from '../../../data/zemin-zorlu.json';
 import { footprint } from '../../rules/footprint';
 import { neighbors } from '../../rules/hex';
 import { IMAGE_H, IMAGE_W } from '../effects';
 import { disAnahtar, type RawMap } from '../maps';
 import { isSafeStart, terrainOf } from '../terrain';
 import { inisKaydi, donusturucu, koordinatlariTopla, type KoordinatKaydi } from './koordinat';
-import type { IzgaraModeli, KapiKademesi } from './model';
+import { rampaEgimi, type IzgaraModeli, type KapiKademesi } from './model';
 
 const KAPILAR = new Set(['door', 'gate']);
 
@@ -249,6 +251,11 @@ function bitir(model: IzgaraModeli, h: RawMap, raw: RawMap, sorunlar: string[], 
   const rampa = model.hepsi().filter((b) => b.icerde && b.rampa);
   if (rampa.length) h.ramps = rampa.map((b): [number, number] => [b.hex.col + 1, b.hex.row + 1]);
   else delete h.ramps;
+  // Görev ZEMIN-SRD-2: basamak olmayan, eğimi `egimDerece` ve üstü rampa zorlu arazi (kural sürümü 226+).
+  const dik = new Set((model.veri.rampa ?? []).filter((r) => r.tur !== 'basamak' && rampaEgimi(r, h.hexFeet, kural.rules.heightFall.defaults.levelFt) >= zorlu.egimDerece).map((r) => r.ad));
+  const dikler = rampa.filter((b) => dik.has(b.rampa!));
+  if (dikler.length) h.dikRampa = dikler.map((b): [number, number] => [b.hex.col + 1, b.hex.row + 1]);
+  else delete h.dikRampa;
 
   const kenar = model.hepsi().filter((b) => b.kenar !== undefined && !b.engel);
   if (kenar.length) h.kenar = { ft: Math.max(...kenar.map((b) => b.dusmeFt ?? 0)), pay: Object.fromEntries(kenar.map((b) => [`${b.hex.col},${b.hex.row}`, b.kenar!])) };

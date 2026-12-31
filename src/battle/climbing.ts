@@ -12,6 +12,7 @@
  * Saf; zar `rng` ile (zar defteri ve replay aynen).
  */
 import { duvarKurali } from './donukHavaSurum';
+import { kucukEsya } from './zemin226';
 import dikeyData from '../../data/dikey.json';
 import { isIncapacitated, speedZero } from '../rules/conditions';
 import { rollD20, rollTag, type Rng } from '../rules/dice';
@@ -60,14 +61,14 @@ export interface ClimbSurface { sinif: string; dc: number; carpan: number; topFt
  * `dikey.yuzey` ezmesi (`tirmanilmaz`: null), yoksa `katmanUcurum` (kaba); varış zorlu araziyse çarpan en az `zorluCarpan` (SRD:
  * zorlu arazide her ft 2 ek ft).
  */
-export function cliffClass(state: BattleState, to: Offset): { sinif: string; dc: number; carpan: number; tr: string } | null {
+export function cliffClass(state: BattleState, to: Offset, c?: Pick<Combatant, 'size'>): { sinif: string; dc: number; carpan: number; tr: string } | null {
   const ch = state.map?.tiles[to.row]?.[to.col];
   const over = ch ? dikeyOf(state)?.yuzey?.[ch] : undefined;
   if (over === 'tirmanilmaz') return null;
   const sinif = over && CLIMB_CLASSES[over] ? over : T.katmanUcurum;
   const k = CLIMB_CLASSES[sinif];
   if (!k) return null;
-  const rough = terrainAt(state, to).movement === 'difficult';
+  const rough = terrainAt(state, to).movement === 'difficult' && !(c && kucukEsya(state, c, to));
   return { sinif, dc: k.dc, carpan: rough ? Math.max(k.carpan, T.zorluCarpan) : k.carpan, tr: k.tr };
 }
 

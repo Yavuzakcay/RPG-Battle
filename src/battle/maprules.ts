@@ -48,6 +48,7 @@ import { groundBound, hovers, isAirborne } from './flight';
 import { batmaz, buzdaYurur, yurtOf } from './biyom';
 import { turnKey } from './economy';
 import { zemin225On } from './zemin225Surum';
+import { zemin226On } from './zemin226Surum';
 import { biyom224On } from './biyom224Surum';
 import { lavaGeldi, lavTurBasi } from './lav';
 import { lavIsisizi, oturduguBinek, stuckInLava } from './lavCore';
@@ -1104,11 +1105,14 @@ export function siddetliRuzgar(state: BattleState): boolean {
 }
 /**
  * Görev ZEMIN-SRD (225+; SRD 5.2.1 "Heavy Precipitation"): yoğun yağış var mı: Yağmur ya da Fırtına havası, ya da orta ve şiddetli kar
- * (`snowfall` 2–3). Bilgelik (Algı) zarları dezavantajlı, pasif Algı −5 (`stealth.ts`).
+ * (`snowfall` 2–3); 226+ kum fırtınası. Bilgelik (Algı) zarları dezavantajlı, pasif Algı −5 (`stealth.ts`).
  */
 export function yogunYagis(state: BattleState): boolean {
   if (havaYagmur(state)) return true;
-  return zemin225On(state) && Number(ruleOf(state, 'snowfall')?.severity ?? 0) >= 2;
+  if (zemin225On(state) && Number(ruleOf(state, 'snowfall')?.severity ?? 0) >= 2) return true;
+  // Görev ZEMIN-SRD-2 (226+; SRD 5.2.1 "Heavy Precipitation" etkisi): kum fırtınası da; yurdu çöl olan muaf değil.
+  const kum = zemin226On(state) ? ruleOf(state, 'sandstorm') : undefined;
+  return !!kum && kum.kind !== 'kar';
 }
 /** 124 ve altı: fırtınalı haritada gece pasif Algı −5. 125+: yağmur havası `passivePerception`'da hafif örtü gibi (`havaYagmur`). */
 export const stormRain = (state: BattleState): boolean => !havaOn(state) && !!globalRule(state, 'stormRules') && !!ruleOf(state, 'storm');

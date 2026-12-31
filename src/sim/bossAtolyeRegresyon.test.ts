@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import registry from '../../data/kagit-dusmanlar.json';
 import altin from './bossAtolye-altin.json';
 import { bossSignature, yukBilgisi } from './bossEsya113Regresyon.test';
-import { signature } from './mc3EskiYeni';
+import { esyasizJeton, signature } from './mc3EskiYeni';
 import { setDefaultRuleVersion } from '../battle/create';
 import { CURRENT_RULES } from '../battle/ruleVersion';
 import { BOSS_ATOLYE_VERSION } from '../battle/bossAtolyeSurum';
@@ -33,6 +33,7 @@ const paketOzelligi = (o: unknown): boolean => {
 /** `bossSignature` ile aynı süzgeç + atölye sürümünde eklenen savaşçı alanları; `kanca`: KANCA-122 bağlı silahı da süz (121 altını). */
 const stripTo = (surum: number, kanca: boolean) => function (this: unknown, k: string, v: unknown) {
   if (k === 'zihinAtlama' || k === 'buyuluSilahlar' || yukBilgisi(this, k)) return undefined;
+  if (k === 'avatar') return esyasizJeton(v);
   if (kanca && k === 'silah' && paketOzelligi(this)) return undefined;
   if (k === 'kuralSurumu') return surum;
   if (k !== 'yz' || !v || typeof v !== 'object') return v;

@@ -117,6 +117,7 @@
  "rampa": [
   {
    "ad": "koza-basamaklari",
+   "tur": "basamak",
    "alan": [
     17,
     7,
@@ -130,6 +131,7 @@
   },
   {
    "ad": "dogu-ic-basamak",
+   "tur": "basamak",
    "alan": [
     23,
     8,
@@ -143,6 +145,7 @@
   },
   {
    "ad": "dogu-dis-basamak",
+   "tur": "basamak",
    "alan": [
     31,
     8,
@@ -156,6 +159,7 @@
   },
   {
    "ad": "bati-ic-basamak",
+   "tur": "basamak",
    "alan": [
     10,
     9,
@@ -169,6 +173,7 @@
   },
   {
    "ad": "bati-dis-basamak",
+   "tur": "basamak",
    "alan": [
     4,
     12,

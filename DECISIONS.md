@@ -2,6 +2,30 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZEMIN-SRD-2: beş SRD farkı ve tehlike katmanında kar/kum (2026-12-31; kural sürümü 226, kayıt sürümü aynı)
+
+- **Mobilya (F2):** masa, varil ve sandık yalnız kendi boyundaki ve daha küçük yaratığa zorlu (`src/battle/zemin226.ts` `kucukEsya`, `data/zemin-zorlu.json`). Altındaki zemin zorluysa o kalır. Human yurdu aynı.
+- **Eğim (F3):** 20° ve üstü rampa zorlu (`map.dikRampa`, ızgaradan derlenir: `rampaEgimi`), basamak normal. Izgara rampasında yeni alan `tur`. Bugünkü 35 rampanın hepsi merdiven, basamak ya da sahanlık; **hiçbir harita değişmedi**, kural yeni haritalar için hazır.
+- **Fırtınada uçuş (F5)** iki kat değil; şiddetli rüzgârın indirmesi aynı.
+- **Yağmur (F6):** Yağmur da Fırtına gibi alev yüzeyinin hepsini, mangalı ve kazanı söndürür. Tavan altı, çadır yangını ve alev zemini hariç.
+- **Kum fırtınası (F7):** Algı zarı dezavantajlı, pasif −5; yoğun yağışla aynı kapıdan (`yogunYagis`), birikmez, çöl yurdu muaf değil.
+- F1, F4, F8, F9, F10 olduğu gibi (kullanıcı kararı).
+- **Görünüm:** tehlike katmanında yeni tür "Derin kar/kum (zorlu arazi)" (`q`, `d`, `D`). Altıgen bilgisi bu zeminlerin adını ve "zorlu arazi"yi zaten iki dilde yazıyordu.
+- **Yorumlar (⚠):** (1) `x` harfi Medium eşya sayılır; (2) kum fırtınası haritanın kendi `sandstorm` kuralında da işler, kar türünde değil; (3) mangal ve kazan yeni tur başında söner, sonradan yakılırsa bir sonraki tur başında yine söner.
+- Testler: `src/battle/zemin226.test.ts`, `src/sim/zemin226Regresyon.test.ts` (226 = 225); 225 imzaları #346 ağacıyla aynı ölçüldü. Denge ölçülmedi (kullanıcı kararı).
+
+## ZEMIN-SRD-2 A: 103–124 altınlarındaki 40 kırmızı test (2026-12-31; davranış değişmedi, altınlar yenilenmedi)
+
+- **Bozan birleştirme:** #331 (ALT-SINIF-ESYA, `03a9b0c89`, commit `c04e5087e`). 19 birleştirme noktasında ölçüldü: #299, #330, #333 ve #332'de yeşil, #331 ve sonrasında kırmızı.
+- **Sebep:** `combatantFromSheet` savaşçının jetonuna çizilen eşyayı yazar (`avatar.esya`; yalnız görünüm). Altınlar savaşçının bütün alanlarının özetidir. #331 öncesi ve sonrası savaş tam JSON olarak karşılaştırıldı: tek fark bu alan; olaylar, zarlar ve kararlar bire bir aynı. Kural modülleri bu alanı okumaz.
+- **Karar:** eski sürümün davranışı değişmediği için düzeltilecek kural yok. Altın da yenilenmedi (eski ağaçtan üretilen kanıt korunur); karşılaştırma `avatar.esya`'yı saymaz (`src/sim/mc3EskiYeni.ts` `esyasizJeton`).
+
+| Test | Adet | Farkın yeri |
+|---|---|---|
+| "75 savaşçı aynı kurulur" (mc3, srd106, faz2, riderResist108, katalog109, katalog110, sakatlik111, entegrasyon112) | 10 | savaşçı özetinde `avatar.esya` |
+| Kâğıt boss imzaları (bossEsya113; aynı testler yz114, yz119, yz121 ve bossAtolye dosyalarında da koşar) | 15 | ilk olaydaki savaşçı kopyasında aynı alan |
+| Kâğıt boss imzaları (yz114 6, yz119 3, yz121 3, bossAtolye 3) | 15 | aynı |
+
 ## ZEMIN-SRD: zemin ve hava kurallarının SRD 5.2.1 uyumu, ırk yurdu (2026-12-31; kural sürümü 225, kayıt sürümü aynı)
 
 - Karşılaştırma ve düzeltilmeden listelenen farklar (F1–F10): `harita/belgeler/ZEMIN-SRD.md`.

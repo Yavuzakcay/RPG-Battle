@@ -1106,6 +1106,7 @@ export function buildMapState(m: ReturnType<typeof getMap>, variantId: string, t
     // Kuyruk 26: yükseklik katmanı (yalnızca katmanlı haritada; eski haritalarda alan yok).
     ...(m.heights ? { heights: m.heights.map((row) => [...row]) } : {}),
     ...(m.ramps?.length ? { ramps: m.ramps.map((h) => `${h.col},${h.row}`) } : {}),
+    ...(m.dikRampa?.length ? { dikRampa: m.dikRampa.map((h) => `${h.col},${h.row}`) } : {}),
   };
 }
 

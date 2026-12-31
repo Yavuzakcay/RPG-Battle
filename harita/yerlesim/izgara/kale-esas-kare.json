@@ -227,6 +227,7 @@
  "rampa": [
   {
    "ad": "ic-kale-merdiveni-1",
+   "tur": "basamak",
    "alan": [16, 7, 16, 7],
    "alt": 0,
    "ust": 1,
@@ -234,6 +235,7 @@
   },
   {
    "ad": "ic-kale-merdiveni-1b",
+   "tur": "basamak",
    "alan": [15, 7, 15, 8],
    "alt": 0,
    "ust": 1,
@@ -241,6 +243,7 @@
   },
   {
    "ad": "ic-kale-merdiveni-2",
+   "tur": "basamak",
    "alan": [14, 6, 14, 7],
    "alt": 1,
    "ust": 2,
@@ -248,6 +251,7 @@
   },
   {
    "ad": "ic-kale-merdiveni-2b",
+   "tur": "basamak",
    "alan": [13, 6, 13, 7],
    "alt": 1,
    "ust": 2,
@@ -255,6 +259,7 @@
   },
   {
    "ad": "ic-kale-merdiveni-3",
+   "tur": "basamak",
    "alan": [12, 5, 12, 6],
    "alt": 2,
    "ust": 3,
