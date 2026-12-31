@@ -2,6 +2,20 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (2026-12-31, 100 tohum; ayar yapılmadı)
+
+`npm run sim:imza -- 100 --alt <alt sınıf> --seviye 3,7`; `k18-bard` ve `k18-warlock` partileri, Çöl, Kale, Mağara, Orman ortalaması. Sayılar parti galibiyeti; karşılaştırma aynı partide sınıfın SRD alt sınıfıyla.
+
+| Alt sınıf | 3. seviye | 7. seviye | Ort. |
+|---|---:|---:|---:|
+| Kadim Bilgi Koleji (Bard) | %58 | %10 | %34 |
+| Dans Koleji | %42 | %4 | %23 |
+| Zebani (Warlock) | %55 | %32 | %43 |
+| Binbir Suret | %46 | %21 | %33 |
+| Glargin | %21 | %5 | %13 |
+
+Üçü de karşılaştırıldığı alt sınıfın altında: Dans Koleji 11, Binbir Suret 10, Glargin 30 puan. İki partinin 7. seviye satırları SRD alt sınıfıyla da hedefin (%60–80) çok altında. Glargin'in farkının olası nedenleri (ayrı ayrı ölçülmedi): seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez, yakın dövüşe girer, `k18-warlock` üyesinin puanları CHA'ya göre dağıtılmıştır; bu listelerde büyü yapan tek düşman Kale 7. seviyedeki Priest olduğu için midesi neredeyse hiç dolmaz (en güçlü yanı ölçüme girmiyor).
+
 ## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 221; ölçüm KATALOG-GUC birleşmeden ve Ağ Sağanağı'na yarım hasar gelmeden önceki kodla, 100 tohum, v2 haritalar; ayar yapılmadı)
 
 `npm run sim:karadul -- 100 --seviye N --senaryo <senaryo> --alt <alt sınıf>`, `k18-druid` partisi. Sayılar parti galibiyeti. 15 ve 20'nin düşman listesi olan v2 senaryoları alındı; Kale ve Mağara'nın v2'si yok, Büyük Mağara'nın 20. seviye listesi yok.
