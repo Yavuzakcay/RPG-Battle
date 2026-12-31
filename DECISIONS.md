@@ -2,6 +2,18 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## ZEMIN-SRD-2 A: 103–124 altınlarındaki 40 kırmızı test (2026-12-31; davranış değişmedi, altınlar yenilenmedi)
+
+- **Bozan birleştirme:** #331 (ALT-SINIF-ESYA, `03a9b0c89`, commit `c04e5087e`). 19 birleştirme noktasında ölçüldü: #299, #330, #333 ve #332'de yeşil, #331 ve sonrasında kırmızı.
+- **Sebep:** `combatantFromSheet` savaşçının jetonuna çizilen eşyayı yazar (`avatar.esya`; yalnız görünüm). Altınlar savaşçının bütün alanlarının özetidir. #331 öncesi ve sonrası savaş tam JSON olarak karşılaştırıldı: tek fark bu alan; olaylar, zarlar ve kararlar bire bir aynı. Kural modülleri bu alanı okumaz.
+- **Karar:** eski sürümün davranışı değişmediği için düzeltilecek kural yok. Altın da yenilenmedi (eski ağaçtan üretilen kanıt korunur); karşılaştırma `avatar.esya`'yı saymaz (`src/sim/mc3EskiYeni.ts` `esyasizJeton`).
+
+| Test | Adet | Farkın yeri |
+|---|---|---|
+| "75 savaşçı aynı kurulur" (mc3, srd106, faz2, riderResist108, katalog109, katalog110, sakatlik111, entegrasyon112) | 10 | savaşçı özetinde `avatar.esya` |
+| Kâğıt boss imzaları (bossEsya113; aynı testler yz114, yz119, yz121 ve bossAtolye dosyalarında da koşar) | 15 | ilk olaydaki savaşçı kopyasında aynı alan |
+| Kâğıt boss imzaları (yz114 6, yz119 3, yz121 3, bossAtolye 3) | 15 | aynı |
+
 ## ZEMIN-SRD: zemin ve hava kurallarının SRD 5.2.1 uyumu, ırk yurdu (2026-12-31; kural sürümü 225, kayıt sürümü aynı)
 
 - Karşılaştırma ve düzeltilmeden listelenen farklar (F1–F10): `harita/belgeler/ZEMIN-SRD.md`.
