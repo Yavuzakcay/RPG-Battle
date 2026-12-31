@@ -25,7 +25,7 @@ import { freeAddProblem, freeRemoveProblem, freeShapeOf, pathAddProblem } from '
 import { fissureBudget, fissureProblem, inFissure } from './battle/fissure';
 import { beadDice, beadsOf, touchableBeads } from './battle/bead';
 import { isBuried, quakeForecast } from './battle/quake';
-import { imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
+import { imzaAlani, imzaHex as imzaHex0, imzaTargeted as imzaTargeted0 } from './battle/imza';
 import type { MapObject, UsableFeature } from './battle/types';
 import type { Rng } from './rules/dice';
 
@@ -169,6 +169,7 @@ import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { sarjBekler } from './battle/nefesKip';
 import { mountControlled } from './battle/binekMb2';
+import { acElVurusu } from './battle/glarginCore';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
 import { BuyuOzeti, BuyuSekmesi, HedefOncesi, Kap, OgeOzeti, ogeMetni, ortakHak } from './ui/MenuSatirlari';
 import type { KartIstegi } from './ui/bilgi/kart';
@@ -2390,6 +2391,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     ...(actor.bonusStrike ? [{ key: 'strike', label: (actor.economy.flurryLeft ?? 0) > 0 ? N.flurryStrike(actor.economy.flurryLeft ?? 0) : N.bonusStrike,
       reason: why({ type: 'bonus_strike', actorId, targetId: '' }) ?? undefined,
       act: () => { reset(); setMode('strike'); setMenuOpen(false); } }] : []),
+    // Görev UC-ALT-SINIF (Glargin): Attack eyleminden sonra bonus eylemle bir Aç El vuruşu.
+    ...(!actor.bonusStrike && acElVurusu(state, actor) ? [{ key: 'ac-el', label: N.acEl,
+      reason: why({ type: 'bonus_strike', actorId, targetId: '' }) ?? undefined,
+      act: () => { reset(); setMode('strike'); setMenuOpen(false); } }] : []),
     ...(actor.focusActions ?? []).map((a) => ({ key: a.id, label: N.focusName[a.id] ?? a.name,
       reason: focusActionProblem(actor, a.id) ?? why({ type: 'focus_action', actorId, action: a.id }) ?? undefined,
       act: () => run({ type: 'focus_action', actorId, action: a.id }) })),
@@ -2443,7 +2448,9 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
         act: () => { reset(); setFeatureKey(f.key); setMode('feature'); setMenuOpen(false); } }
       : { key: f.key, label: karadulDugmeAdi(state, actor, f) ?? N.featureName[f.key] ?? motorText(f.name),
-        reason: featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
+        // Görev UC-ALT-SINIF: Geri Kusma boş mideyle soluk durur, nedeni yazar (yönü denenmiş sayılır).
+        reason: imzaAlani(f.key) && actor.pos ? why({ type: 'use_feature', actorId, feature: f.key, to: directionAims(actor.pos, 5, state)[0]!.aim }) ?? undefined
+          : featHex(f) === 'hex' ? (f.resource && resourceLeft(actor, f.resource) <= 0 ? Y.poolEmpty : undefined)
           : featureProblem(state, actor, { feature: f.key }) ?? why({ type: 'use_feature', actorId, feature: f.key }) ?? undefined,
         // Görev BOYUT-GERCEK: Large Form'a (190+ paketin yalnız büyüten gücüne) yer yoksa öğe gizlenmez, nedeni yazar.
         ...(!actor.economy.bonus && (buyumeyeYerYok(state, actor, f) || boyutEngeli(state, actor, f) || karadulSigmaz(state, actor, f)) ? { goster: true } : {}),
@@ -2451,7 +2458,10 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && !(f.resource && resourceLeft(actor, f.resource) <= 0) && yuvaIadeEngeli(state, actor, f) ? { goster: true } : {}),
         // Görev HEX-TAKIM (214): zırhı giyilmeyen silahın düğmeleri soluk durur, nedeni yazar.
         ...(!actor.economy[f.type === 'bonus' ? 'bonus' : 'action'] && ikiFormEngeli(actor, f) ? { goster: true } : {}),
-        act: () => (f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
+        ...(!actor.economy.action && imzaAlani(f.key) ? { goster: true } : {}),
+        act: () => (imzaAlani(f.key)
+          ? (reset(), setAreaAct({ kind: 'feature', key: f.key, label: motorText(f.name), spec: imzaAlani(f.key)! }), setAimHex(null), setAimPts([]), setMode('aim'), setMenuOpen(false))
+          : f.effect.kind === 'sanctuary' || featHex(f) === 'hex'
           // Kuyruk 19 (11–20): Nature's Sanctuary küpünün merkezi (varken taşıma) altıgenle seçilir.
           ? (reset(), setPickHexCmd({ make: (h) => ({ type: 'use_feature', actorId, feature: f.key, to: h }) }), setMode('pickHex'), setMenuOpen(false))
           : f.effect.kind === 'teleport' || f.effect.kind === 'landsAid' || f.effect.kind === 'blinkStep'
@@ -2648,7 +2658,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
     spell: spell && (spell.area || spell.mechanics.zone) ? B.hint.spellArea(spell.name) : spell && freeHexAnyOn(state) && hexCastable(state, spell) ? B.hint.spellHex(spell.name) : B.hint.spell(spell?.name ?? ''), aim: areaFreeShape(state, areaAct, choicePick) ? B.k65.hint : B.hint.aim(actor && areaAct ? areaActSpec(alanSahibi ?? actor, areaAct)?.label ?? '' : ''),
     areas: t().area.pickHint,
     ready: t().readyUi.title, readyHex: t().readyUi.pickHint,
-    pull: B.hint.pull, help: B.hint.help, stabilize: B.hint.stabilize, distract: B.hint.distract, item: B.hint.item, erupt: B.hint.erupt, offhand: B.hint.offhand, horde: B.hint.horde, feature: B.hint.feature, strike: B.hint.strike,
+    pull: B.hint.pull, help: B.hint.help, stabilize: B.hint.stabilize, distract: B.hint.distract, item: B.hint.item, erupt: B.hint.erupt, offhand: B.hint.offhand, horde: B.hint.horde, feature: B.hint.feature, strike: actor && !actor.bonusStrike ? B.hint.acEl : B.hint.strike,
     effect: spell ? t().effects.hint(spell.name, effectTargetCount(spell, pickedLevel(actor, slotPick) ?? spell.level)) : '',
     summon: spell ? t().summons.hint(spell.name) : '',
     teleport: spell ? B.hint.teleport(spell.name, spell.mechanics.teleport?.rangeFt ?? 0)

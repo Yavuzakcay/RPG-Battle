@@ -155,6 +155,16 @@ function martialArtsFor(sheet: CharacterSheet, weapon: Weapon): string | null {
 export function unarmedStrikeOption(sheet: CharacterSheet): AttackOption | null {
   const ma = martialArtsDie(sheet);
   const d = deriveStats(sheet);
+  // Görev UC-ALT-SINIF (Glargin Aç El): silahsız vuruş DEX ile, 1d6 (Martial Arts zarı büyükse o).
+  const el = isMultiSheet(sheet) ? mcImpl().kit(sheet).acEl : classKit(sheet.classId, sheet.level, sheet.subclassId).acEl;
+  if (el && !(ma && Number(ma.die.split('d')[1]) > Number(el.zar.split('d')[1]))) {
+    const dex = d.modifiers.dex;
+    return {
+      label: 'Unarmed Strike', attackBonus: dex + d.proficiency, damage: withBonus(el.zar, dex), damageType: 'bludgeoning', ranged: false, spell: false, reachFt: 5,
+      tag: `${getRace(sheet.raceId).name} ${getClass(sheet.classId).name} unarmed bludgeoning`.toLowerCase(), weaponId: 'unarmed-strike', abilityMod: dex, ability: 'dex',
+      ...(ma ? { martialArts: true as const } : {}),
+    };
+  }
   if (!ma) {
     const str = d.modifiers.str;
     return {

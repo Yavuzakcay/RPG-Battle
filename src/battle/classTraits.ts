@@ -23,6 +23,7 @@ import { damageEffects } from './damage-effects';
 import { sizeRank } from './forced';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CunningOption, MasteryMark } from './types';
 import { hiddenTo } from './k74Surum';
+import { suretKaynak } from './imzaSuret';
 import { withinFt, adjacentFt } from '../rules/hexScale';
 import { uzak166 } from './mesafe166';
 
@@ -37,7 +38,7 @@ export const usedThisTurn = (state: BattleState, c: Combatant, trait: string): b
  * Mark'ının hedefine avantaj), Escape the Horde (hedefe fırsat saldırısı dezavantajlı).
  */
 export function traitSources(state: BattleState, actor: Combatant, target: Combatant, opts: { opportunity?: boolean; attack?: string } = {}): ModeSource[] {
-  const out: ModeSource[] = [];
+  const out: ModeSource[] = suretKaynak(state, actor, target);
   if (actor.steadyAim && actor.steadyAim === turnKey(state)) out.push({ effect: 'advantage', reason: 'Steady Aim' });
   const c = actor.concentration;
   if (hasTrait(actor, 'precise-hunter') && c && c.targetId === target.id && buyuAdiyla(c.spell)?.mechanics.kind === 'mark') {

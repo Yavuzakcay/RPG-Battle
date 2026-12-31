@@ -73,7 +73,7 @@ function komutlar(state: BattleState, c: Combatant, key: string): ((kime: string
     return (kime, at) => [{ ...temel, targetId: kime }, { ...temel, to: at }, { ...temel, targetId: kime, to: at }, temel];
   }
   if (key === 'wind') return () => [{ type: 'second_wind', actorId }];
-  if (key === 'strike') return (kime) => [{ type: 'bonus_strike', actorId, targetId: kime }];
+  if (key === 'strike' || key === 'ac-el') return (kime) => [{ type: 'bonus_strike', actorId, targetId: kime }];
   if (key === 'eldritch-smite') return () => [{ type: 'eldritch_smite', actorId }];
   if (key === 'horde') { const o = c.weaponOptions[0]; return o ? (kime) => [{ type: 'horde_breaker', actorId, targetId: kime, option: o }] : null; }
   if (key === 'followup') return (kime) => [{ type: 'spell_followup', actorId, targetId: kime }];

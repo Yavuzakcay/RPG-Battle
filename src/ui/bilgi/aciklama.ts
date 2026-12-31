@@ -120,6 +120,7 @@ export function ogeAciklamasi(state: BattleState, c: Combatant, key: string, ipu
     if (turMetni) return dolu([turMetni]);
     return sinifOzelligi(f.key, hint);
   }
+  if (key === 'ac-el') return dolu([hint, altSinifKarti('imza_glargin', 'hungry-hand')]);
   const oz = OZELLIK.find(([re]) => re.test(key))?.[1];
   return dolu([hint, ...(oz ? sinifOzelligi(oz, '') : [])]);
 }

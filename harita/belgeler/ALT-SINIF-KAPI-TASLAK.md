@@ -4,8 +4,8 @@ Veri `data/alt-sinif-kapilari.json` (şema `harita/belgeler/ALT-SINIF-KAPI-SEMA.
 
 ## Sayım
 
-- Kapı: **121** (paket 108 + bizim 13: 12 imza + Karadul Çemberi).
-- Tür: eşya 63, mentor 58.
+- Kapı: **124** (paket 108 + bizim 16: 15 imza + Karadul Çemberi; UC-ALT-SINIF: + Dans Koleji, Binbir Suret, Glargin).
+- Tür: eşya 65, mentor 59.
 - Görevde "henüz depoda yok" diye anılan üçü depoda var, ayrı işaret gerekmedi: Yeniçeri (paket kimliği `samuray`), Cuggul Korucusu (`imza_ciftci`), Dalgıç (`imza_dalgic`).
 - Kaldırılmış Barış Alanı (`baris-alani`) kapı almaz; eski kimlik Birlik Manastırı'na (`imza_birlik`) yönlenir.
 
@@ -14,7 +14,7 @@ Veri `data/alt-sinif-kapilari.json` (şema `harita/belgeler/ALT-SINIF-KAPI-SEMA.
 | Sınıf | buzul | dag | orman | bataklik | col | bati-kiyisi | derinlikler | volkan | Toplam | Eşya | Mentor |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | barbarian | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 9 | 5 | 4 |
-| bard | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 1 | 9 | 5 | 4 |
+| bard | 1 | 1 | 2 | 1 | 2 | 1 | 1 | 1 | 10 | 5 | 5 |
 | cleric | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 8 | 4 | 4 |
 | druid | 1 | 1 | 1 | 2 | 1 | 0 | 1 | 1 | 8 | 4 | 4 |
 | fighter | 1 | 2 | 1 | 0 | 2 | 2 | 2 | 1 | 11 | 5 | 6 |
@@ -23,9 +23,9 @@ Veri `data/alt-sinif-kapilari.json` (şema `harita/belgeler/ALT-SINIF-KAPI-SEMA.
 | ranger | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 10 | 6 | 4 |
 | rogue | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 10 | 5 | 5 |
 | sorcerer | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 9 | 5 | 4 |
-| warlock | 2 | 1 | 1 | 2 | 2 | 1 | 1 | 1 | 11 | 6 | 5 |
+| warlock | 2 | 1 | 1 | 3 | 2 | 1 | 2 | 1 | 13 | 8 | 5 |
 | wizard | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 2 | 15 | 9 | 6 |
-| **Toplam** | 15 | 15 | 15 | 15 | 16 | 15 | 15 | 15 | 121 | 63 | 58 |
+| **Toplam** | 15 | 15 | 15 | 16 | 17 | 15 | 16 | 15 | 124 | 65 | 59 |
 
 ## Kimlik listesi
 
@@ -46,6 +46,7 @@ Veri `data/alt-sinif-kapilari.json` (şema `harita/belgeler/ALT-SINIF-KAPI-SEMA.
 | bard | `college-of-lore` | paket | esya | derinlikler |
 | bard | `harp-koleji` | paket | esya | volkan |
 | bard | `hatip-koleji` | paket | mentor | col |
+| bard | `imza_dans` | bizim | mentor | col |
 | bard | `imza_sair` | bizim | mentor | orman |
 | bard | `islik-koleji` | paket | esya | buzul |
 | bard | `varolus-koleji` | paket | esya | bati-kiyisi |
@@ -131,6 +132,8 @@ Veri `data/alt-sinif-kapilari.json` (şema `harita/belgeler/ALT-SINIF-KAPI-SEMA.
 | warlock | `gulyabani` | paket | mentor | col |
 | warlock | `hortlak` | paket | esya | bataklik |
 | warlock | `imza_astrolog` | bizim | mentor | buzul |
+| warlock | `imza_binbir_suret` | bizim | esya | bataklik |
+| warlock | `imza_glargin` | bizim | esya | derinlikler |
 | warlock | `kargisci` | paket | esya | bataklik |
 | warlock | `kraken` | paket | esya | bati-kiyisi |
 | warlock | `melek` | paket | mentor | dag |

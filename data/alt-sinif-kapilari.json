@@ -227,6 +227,20 @@
       }
     },
     {
+      "altSinif": "imza_dans",
+      "sinif": "bard",
+      "tur": "mentor",
+      "ad": {
+        "tr": "Gezgin Dans Hocası",
+        "en": "Wandering Dance Teacher"
+      },
+      "nerede": "col",
+      "aciklama": {
+        "tr": "Kervanla gezen bir hoca, bir geceyi hiç durmadan dans ederek geçirene adımlarını öğretir.",
+        "en": "A teacher travelling with the caravan passes on the steps to whoever dances one whole night without stopping."
+      }
+    },
+    {
       "altSinif": "islik-koleji",
       "sinif": "bard",
       "tur": "esya",
@@ -1400,6 +1414,34 @@
       "aciklama": {
         "tr": "Buz tepesindeki rasathanede yıldızları okuyan hoca, göğe sözleşmeyi öğretir.",
         "en": "The master reading the stars at an icy hilltop observatory teaches a pact with the sky."
+      }
+    },
+    {
+      "altSinif": "imza_binbir_suret",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Yüzsüz Ayna",
+        "en": "Unshapen Mirror"
+      },
+      "nerede": "bataklik",
+      "aciklama": {
+        "tr": "Bakanın yüzünü göstermeyen, daha önce gördüğü yüzleri sırayla gösteren bir ayna.",
+        "en": "A mirror that never shows the face of the one who looks, only the faces it has seen before, one after another."
+      }
+    },
+    {
+      "altSinif": "imza_glargin",
+      "sinif": "warlock",
+      "tur": "esya",
+      "ad": {
+        "tr": "Sönen Yıldızın Külü",
+        "en": "Ash of the Dying Star"
+      },
+      "nerede": "derinlikler",
+      "aciklama": {
+        "tr": "Avucunda ısınmayan, yanına konan mumun ışığını yutan bir tutam kara kül.",
+        "en": "A pinch of black ash that never warms in the hand and swallows the light of any candle set beside it."
       }
     },
     {

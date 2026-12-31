@@ -13,7 +13,7 @@
  */
 import { alanHasar209, direncsiz209, zeminYok209 } from './etki209';
 import { hedefDcEk } from './etki211';
-import { zoneSpellImmune } from './bossSavunma';
+import { alanYut, zoneSpellImmune } from './bossSavunma';
 import { gemHatOf } from './gemTam2Core';
 import { formMonsterId } from './shapeMonsterCore';
 import { katalog109On } from './katalog109Surum';
@@ -148,6 +148,12 @@ export function zonesAt(state: BattleState, at: Offset | null): SpellZone[] {
 
 /** Alan bu yaratığı etkiler mi: ayakta, dokunulabilir, uçan değil (zemin), düşman koşulu, büyücü hariç koşulu. */
 export function affects(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Combatant): boolean {
+  // Görev BOSS-ATOLYESI (A2, 124+): büyü alanının tetiği, alanı yaratan büyünün yapım seviyesine bağışık yaratığa işlemez
+  // (alanın zemini ve yüzeyi aynen; büyü olmayan alan: yüzey, özellik alanı takılmaz).
+  return kapsar(state, z, spec, c) && !zoneSpellImmune(state, z, c);
+}
+/** `affects`, büyü bağışıklığına bakmadan (Glargin'in yutması alanın gerçekten değdiğini buradan sorar). */
+function kapsar(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Combatant): boolean {
   if (isWebZone(z) && c.effects?.some((e) => e.webWalker)) return false;
   // METIN-DUZELT PR F (209 eşya verisi): bu yüzey sana işlemez (kaymaz, tutmaz).
   if (zeminYok209(c, z.surface, z.spellId)) return false;
@@ -160,9 +166,6 @@ export function affects(state: BattleState, z: SpellZone, spec: ZoneSpec, c: Com
   if (spec.targets === 'allies' && c.side !== z.side) return false;
   if (spec.notCaster && c.id === z.casterId) return false;
   if (spec.gate && !globalRule(state, spec.gate)) return false;
-  // Görev BOSS-ATOLYESI (A2, 124+): büyü alanının tetiği, alanı yaratan büyünün yapım seviyesine bağışık yaratığa işlemez
-  // (alanın zemini ve yüzeyi aynen; büyü olmayan alan: yüzey, özellik alanı takılmaz).
-  if (zoneSpellImmune(state, z, c)) return false;
   return true;
 }
 
@@ -210,6 +213,19 @@ function budgetEvents(state: BattleState, z: SpellZone, spec: ZoneSpec, amount: 
 export interface TriggerOpts { cover?: number; rolled?: { rolls: number[]; total: number } }
 
 export function triggerEvents(state: BattleState, z: SpellZone, victimId: string, rng: Rng, override?: ZoneSpec, opts?: TriggerOpts): BattleEvent[] {
+  // Görev UC-ALT-SINIF (228+): Glargin'e değen büyü alanı yutulur (alan başına bir kez); sığmayan alan tam işler, ardından bayılır.
+  const victim = state.combatants[victimId];
+  const spec = override ?? zoneSpecOf(z);
+  const y = victim && spec && victim.imza ? alanYut(state, z, victim) : null;
+  if (!y || !victim || !spec) return tetikEvents(state, z, victimId, rng, override, opts);
+  if (!y.tasti) return kapsar(state, z, spec, victim) ? y.events : [];
+  const evs = tetikEvents(state, z, victimId, rng, override, opts);
+  if (!evs.length) return evs;
+  const ayakta = (applyEvents(state, evs).combatants[victimId]?.hp ?? 0) > 0;
+  return [...evs, ...y.events.filter((e) => e.type !== 'effect_added' || ayakta)];
+}
+
+function tetikEvents(state: BattleState, z: SpellZone, victimId: string, rng: Rng, override?: ZoneSpec, opts?: TriggerOpts): BattleEvent[] {
   // Mekanik matris B05 (sürüm 83+): yapım anı tetiğinin kendi kuralı (`castTrigger`; yalnız 83+ büyü verisinde).
   const spec = override ?? zoneSpecOf(z);
   const victim = state.combatants[victimId];

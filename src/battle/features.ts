@@ -76,6 +76,9 @@ import { imzaHit } from './imza';
 import { buyuIsabetEvents, dealtOf, hitHookResults } from './hitHooks';
 import { silahIzi } from './silahIzi220';
 import { nonmagicalProfile } from './magicStrike';
+import { surenYutuldu } from './glarginCore';
+import { acElMi, acElSecenek } from './imzaGlargin';
+import { kandirmaBiter, suretEk } from './imzaSuret';
 import { guardExtras, guardedType, magicalOption, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
 import { edictEvents, sealAutoHit, sealBonus } from './imzaK54c';
 import { brutalAfterEvents, brutalExtra, brutalOptions, brutalReady, type BrutalBlow } from './brutal';
@@ -226,7 +229,7 @@ export function hitExtras(
   if (w?.hitExtra) add(w.hitExtra.label, w.hitExtra.expr, w.hitExtra.type);
   const c = actor.concentration;
   // Görev BOSS-ATOLYESI (A2, 124+): işaret büyüsünün (Hex, Hunter's Mark) ek zarı bağışık hedefe işlemez.
-  if (c && c.targetId === target.id && spellOf(c.spell)?.mechanics.kind === 'mark' && !spellImmuneTo(state, target, actor.side, c.slotLevel)) {
+  if (c && c.targetId === target.id && spellOf(c.spell)?.mechanics.kind === 'mark' && !spellImmuneTo(state, target, actor.side, c.slotLevel) && !surenYutuldu(target, actor.id, c.spell)) {
     const m = spellOf(c.spell)?.mechanics;
     // Foe Slayer (Görev F): zar d10.
     add(c.spell, markDie(actor, m?.damage ?? '1d6'), m?.damageType ?? 'force');
@@ -236,6 +239,9 @@ export function hitExtras(
   if (cel && !usedThisTurn(state, actor, 'celestial-strike')) { add('Göksel Uyanış', String(cel.bonus), cel.type); traitTurns['celestial-strike'] = turnKey(state); }
   // Görev CLERIC: Bestow Curse: lanetleyenin saldırı isabetlerine ek zar (silah ve büyü saldırısı).
   for (const e of target.effects ?? []) if (e.curseDamage && e.sourceId === actor.id) add(e.name, e.curseDamage.dice, e.curseDamage.type);
+  // Görev UC-ALT-SINIF (228+, Binbir Suret Kimliksiz): kandırılana ilk vuruş (silah ve büyü saldırısı).
+  const suret = suretEk(state, actor, target);
+  if (suret) add(suret.ad, suret.zar, suret.tur);
   return { extras, ...(sneakTurn ? { sneakTurn } : {}), ...(frenzyTurn ? { frenzyTurn } : {}),
     ...(Object.keys(traitTurns).length ? { traitTurns } : {}), ...(cunning ? { cunning } : {}) };
 }
@@ -252,6 +258,8 @@ export function weaponAttackEvents(
   const boom = bumerangProblem(state, actor, base);
   if (boom) return fail(boom);
   if (base.ikiForm && actor.kilitliSilah && actor.kilitliSilah.silah === base.weaponId) return fail(kilitNedeni(actor.kilitliSilah));
+  // Görev UC-ALT-SINIF (228+, Glargin): biçimin doğal silahı Aç El ile (DEX, büyük zar).
+  if (base.beast && actor.imza) base = acElSecenek(state, actor, base);
   const hands = grappleHands(state, actor, base);
   if ('problem' in hands) return fail(hands.problem);
   base = hands.ok;
@@ -336,6 +344,9 @@ export function weaponAttackEvents(
   const boundAdv = option.weaponId ? actor.effects?.find((e) => !!e.attackAdvWeapon && e.attackAdvWeapon === option.weaponId) : undefined;
   if (boundAdv) traitSrc.push({ effect: 'advantage', reason: boundAdv.name });
   // Görev YAKINDA-SIFIR (136+): eşya güçlerinin hedefe/koşula bağlı saldırı kipi ve isabet eki (`saldiriEtkisi`, `paket/p136.ts`).
+  // Görev UC-ALT-SINIF (228+, Glargin): Açlık Krizi'nde Aç El vuruşu avantajlı.
+  const kriz = actor.effects?.find((e) => e.aclik);
+  if (kriz && acElMi(state, actor, option)) traitSrc.push({ effect: 'advantage', reason: kriz.name });
   const m136 = attackMods136(state, actor, target, option, opportunity);
   traitSrc.push(...m136.sources);
   const steadyUsed = traitSrc.some((s) => s.reason === 'Steady Aim');
@@ -421,7 +432,7 @@ export function weaponAttackEvents(
   const widow = result.hit ? karadulHit(state, actor, target, option, { critical: result.critical, weaponRaw: rawDamage }, rng) : null;
   if (widow) bonus = { ...bonus, extras: [...bonus.extras, ...widow.extras], traitTurns: { ...bonus.traitTurns, ...widow.traitTurns } };
   // Kuyruk K50 (ev kuralı): Hüküm, İnfaz, Yıpranmışlığın Gücü (imza alt sınıf saldırı kancası).
-  const sig = result.hit && !option.spell && actor.imza ? imzaHit(state, actor, target, bonus.extras, rawDamage, rng, result.critical) : null;
+  const sig = result.hit && !option.spell && actor.imza ? imzaHit(state, actor, target, bonus.extras, rawDamage, rng, result.critical, option) : null;
   if (sig) bonus = { ...bonus, extras: [...bonus.extras, ...sig.extras] };
   // Görev P0: kayıtlı isabet kancaları (ek paket ilkelleri: ek hasar; zorla hareket, durum, işaret saldırıdan sonra).
   const hooked = result.hit && (actor.paket || actor.effects?.some((e) => e.inspireUses?.length)) ? hitHookResults(state, actor, target, { spell: !!option.spell, melee: !option.ranged && !option.spell, ranged: !!option.ranged && !option.spell,
@@ -538,6 +549,7 @@ export function weaponAttackEvents(
   // Kuyruk K48: Karadul vuruş sonrası (zehir, Stunned, Son Öpücük kullanımı) ve büyüleyenin tarafı saldırınca bakışın bitmesi.
   if (widow && hit) before.push(...widow.after);
   if (sig && hit) before.push(...sig.after);
+  before.push(...kandirmaBiter(actor, target));
   if (hooked && hit) { const dealt = dealtOf(attackEvent as Extract<BattleEvent, { type: 'attack_resolved' }>); for (const f of hooked.after) before.push(...f(applyEvents(state, before), dealt)); }
   if (karadulOn(state)) { const s0 = applyEvents(state, before); const t0 = s0.combatants[target.id]; if (t0) before.push(...gazeBreakEvents(s0, actor, t0)); }
   // K13: biçim saldırısının süreli etkisi ve rider durumları (Prone, yakalama, zehir…), canavar saldırısındaki gibi isabette.

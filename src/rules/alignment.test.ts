@@ -370,8 +370,8 @@ const UCLAR: Array<[string, string]> = [['zafer-yemini', 'kefaret-yemini'], ['th
 describe('HIZALANMA-8EKSEN', () => {
   type Row = { eksenler: number[]; gerekce: { tr: string; en: string }; gerekceDuzen: { tr: string; en: string } };
   const D = tablo as unknown as Record<string, Record<string, Row>>;
-  it('veri: 12 sınıf, 18 geçmiş, 121 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
-    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 18, 121, 10, 41]);
+  it('veri: 12 sınıf, 18 geçmiş, 124 alt sınıf, 10 ırk, 41 alt soy; satırda 12 değer ±100, grup ortalamaları çift tam sayı, TR + EN gerekçe', () => {
+    expect(['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy'].map((k) => Object.keys(D[k]!).length)).toEqual([12, 18, 124, 10, 41]);
     expect((tablo as { sira: string[] }).sira).toEqual([...EKSENLER]);
     expect(ALIGN.eksenler.map((x) => x.id)).toEqual([...EKSENLER]);
     for (const k of ['sinif', 'gecmis', 'altSinif', 'irk', 'altSoy']) for (const [id, r] of Object.entries(D[k]!)) {

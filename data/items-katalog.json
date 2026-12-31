@@ -9613,7 +9613,10 @@
          "saldiriTuru": "menzilli",
          "kosul": [
           "bicim:hilal"
-         ]
+         ],
+         "s228": {
+           "saldiriAdi": "Ayaz Hilali"
+         }
         },
         {
          "tur": "yuzeyOlustur",

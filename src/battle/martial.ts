@@ -24,6 +24,7 @@ import { helpMark, saveMode, timedCondition } from './durations';
 import { weaponAttackEvents } from './features';
 import { pushAwayEvents } from './forced';
 import { stunningProblem } from './stunning';
+import { acElVurusu } from './glarginCore';
 export { stunningProblem } from './stunning';
 import { applyEvents } from './reduce';
 import { resourceLeft, type BattleEvent, type BattleState, type Combatant } from './types';
@@ -32,8 +33,8 @@ import { BEACON_K70_VERSION, beaconMax } from './healMax';
 type Technique = 'addle' | 'push' | 'topple';
 
 /** Bonus eylemle vuruş yapılabilir mi (Flurry kalanı ya da Martial Arts): sorun yoksa null. */
-export function bonusStrikeProblem(actor: Combatant): string | null {
-  if (!actor.bonusStrike) return 'Bonus eylemle Unarmed Strike yok (Martial Arts zırhsız ve kalkansızken).';
+export function bonusStrikeProblem(actor: Combatant, vurus = actor.bonusStrike): string | null {
+  if (!vurus) return 'Bonus eylemle Unarmed Strike yok (Martial Arts zırhsız ve kalkansızken).';
   return null;
 }
 
@@ -88,14 +89,16 @@ function techniqueEvents(state: BattleState, actor: Combatant, targetId: string,
  * Martial Arts'ın bonus vuruşu. Eylem ekonomisi `economy.ts`'te.
  */
 export function executeBonusStrike(state: BattleState, actor: Combatant, targetId: string, technique: Technique | undefined, rng: Rng, /** Görev OYUNCU-HEDEF-DOST */ cross = false): CommandResult {
-  const why = bonusStrikeProblem(actor);
+  // Görev UC-ALT-SINIF (228+): Martial Arts yoksa Glargin'in Aç El vuruşu (Attack koşulu `economy.ts`'te).
+  const vurus = actor.bonusStrike ?? acElVurusu(state, actor) ?? undefined;
+  const why = bonusStrikeProblem(actor, vurus);
   if (why) return fail(why);
   const target = state.combatants[targetId];
   if (!target) return fail('Hedef bulunamadı.');
   // Görev OYUNCU-HEDEF-DOST: onaylı dost hedefe Unarmed Strike (SRD hedefi sınırlamıyor).
   if (target.side === actor.side && !cross) return fail('Dostuna saldıramazsın.');
   const flurry = (actor.economy.flurryLeft ?? 0) > 0;
-  const r = weaponAttackEvents(state, actor, target, { ...actor.bonusStrike as NonNullable<Combatant['bonusStrike']>, label: flurry ? 'Flurry of Blows' : 'Unarmed Strike (bonus)' }, rng);
+  const r = weaponAttackEvents(state, actor, target, { ...vurus as NonNullable<Combatant['bonusStrike']>, label: flurry ? 'Flurry of Blows' : 'Unarmed Strike (bonus)' }, rng);
   if (!r.ok) return r;
   const events = [...r.events];
   const hit = events.some((e) => e.type === 'attack_resolved' && e.actorId === actor.id && e.targetId === targetId && e.hit);

@@ -2,6 +2,42 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (2026-12-31, 100 tohum; Glargin ikinci ölçümden sonra kullanıcı kararıyla güçlendi)
+
+`npm run sim:imza -- 100 --alt <alt sınıf> --seviye 3,7`; `k18-bard` ve `k18-warlock` partileri, Çöl, Kale, Mağara, Orman ortalaması. Sayılar parti galibiyeti; karşılaştırma aynı partide sınıfın SRD alt sınıfıyla.
+
+| Alt sınıf | 3. seviye | 7. seviye | Ort. |
+|---|---:|---:|---:|
+| Kadim Bilgi Koleji (Bard) | %58 | %10 | %34 |
+| Dans Koleji | %42 | %4 | %23 |
+| Zebani (Warlock) | %55 | %32 | %43 |
+| Binbir Suret | %46 | %21 | %33 |
+| Glargin (1. ölçüm, CHA puanlı) | %21 | %5 | %13 |
+| Glargin (2. ölçüm, DEX ve CON puanlı) | %21 | %10 | %15 |
+| Glargin (3. ölçüm, güçlendirilmiş; aynı puanlar) | %28 | %14 | %21 |
+
+Üçü de karşılaştırıldığı alt sınıfın altında: Dans Koleji 11, Binbir Suret 10, Glargin güçlendirmeden önce 28–30, sonra 22 puan. İki partinin 7. seviye satırları SRD alt sınıfıyla da hedefin (%60–80) çok altında.
+
+**Glargin'in ilk ölçümünün puanları uygun değildi:** `k18-warlock` partisinin Warlock'u (Mor) CHA'ya göre kurulu (STR 8, DEX 14, CON 13, INT 10, WIS 12, CHA 15; bonus CHA +2, CON +1; 4. seviyede CHA +2), oysa Glargin yakın dövüşte DEX ile vurur ve seviyeli büyü yapamaz. İkinci ölçümde yalnız Mor'un puanları değişti: STR 12, DEX 15, CON 14, INT 8, WIS 13, CHA 10; bonus DEX +2, CON +1; 4. seviyede DEX +1, CON +1 (7. seviyede DEX 18, CON 16, CHA 10). Donanım, cantrip'ler, Invocation'lar ve öteki üyeler aynı; alt sınıfın sayıları değişmedi. Puanlar yalnız ölçümün geçici betiğinde değişti, `data/sim-partiler.json` aynı. Kural sürümü 228, 100 tohum.
+
+| Glargin, 2. ölçüm | Çöl | Kale | Mağara | Orman | Ort. |
+|---|---:|---:|---:|---:|---:|
+| 3. seviye | %7 | %48 | %11 | %17 | %21 |
+| 7. seviye | %34 | %3 | %3 | %0 | %10 |
+
+Puanlar farkı kapatmadı: 3. seviye aynı, 7. seviye 5 puan arttı. İkinci ve üçüncü ölçümün dışında kalan yanı: listelerde büyü yapan tek düşman Kale 7. seviyedeki Priest, yani midesi neredeyse hiç dolmuyor. Ölçümlerin hepsinde aynı kalan ve ayrı ayrı ölçülmeyen olası nedenler: seviyeli büyüsü yok, dostunun iyileştirme büyüsü işlemez, d8 can zarı ve zırhsız AC ile ön safta durur.
+
+**Üçüncü ölçüm (güçlendirme; kullanıcı kararı):** azami can Warlock seviyesi başına +2, Attack eyleminden sonra bonus eylemle bir silahsız vuruş daha, turdaki ilk Aç El isabetinde yeterlilik bonusu kadar geçici can. Parti, puanlar, haritalar ve 100 tohum ikinci ölçümle aynı. Yapay zekâ bonus vuruşu kullanır; bu yüzden Pact yuvası bitince de bitişikteki düşmana Aç El ile vurur.
+
+| Glargin, 3. ölçüm | Çöl | Kale | Mağara | Orman | Ort. |
+|---|---:|---:|---:|---:|---:|
+| 3. seviye | %13 | %48 | %19 | %32 | %28 |
+| 7. seviye | %45 | %8 | %2 | %0 | %14 |
+
+Artış 3. seviyede 7, 7. seviyede 4 puan. En çok Orman 3 (+15) ve Çöl 7 (+11); Kale 3 aynı, Mağara 7 bir puan aşağıda. Kullanıcı kararıyla başka ayar yapılmadı; Dans Koleji ve Binbir Suret'in sayıları değişmedi, yeniden ölçülmedi.
+
+Glargin test turunda büyü yapan düşmanlara karşı ve eşyalarla yeniden ölçülecek.
+
 ## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 221; ölçüm KATALOG-GUC birleşmeden ve Ağ Sağanağı'na yarım hasar gelmeden önceki kodla, 100 tohum, v2 haritalar; ayar yapılmadı)
 
 `npm run sim:karadul -- 100 --seviye N --senaryo <senaryo> --alt <alt sınıf>`, `k18-druid` partisi. Sayılar parti galibiyeti. 15 ve 20'nin düşman listesi olan v2 senaryoları alındı; Kale ve Mağara'nın v2'si yok, Büyük Mağara'nın 20. seviye listesi yok.

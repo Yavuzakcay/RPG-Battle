@@ -172,6 +172,8 @@ import { steerableSummon, carpar, steerHexes } from './summons';
 import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
+import { ritimYuruyusu, ucAdimi, type UcYardim } from './ai/uc228';
+import { yutulur } from './glarginCore';
 import { hasImza } from './imzaCore';
 import { ANA_KEY, anaZamani, GAZE_KEY, SPIDER_KEY } from './karadul';
 import { karadulAna } from './karadulBicim';
@@ -572,7 +574,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     if (s.area || !m.damage || (m.kind !== 'attack' && m.kind !== 'auto' && m.kind !== 'save')) continue;
     if (s.level > 0 && target.hp < 12) continue; // slotu küçük hedefe harcama
     // Görev BOSS-ATOLYESI (124+): büyü seviyesi bağışıklığına takılan büyü (yukarı slot adayı `withUpcast`'te).
-    if (state && spellImmuneTo(state, target, actor.side, s.level)) continue;
+    if (state && (spellImmuneTo(state, target, actor.side, s.level) || yutulur(state, target, actor.id, s.level))) continue;
     // Eldritch Blast'in ışınları seviyeyle; Agonizing Blast (Görev WARLOCK) her ışına büyü yeteneği.
     const rays = m.raysByLevel ? 1 + (actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0) : (m as { rays?: number }).rays ?? 1;
     const scale = m.scalesWithLevel && actor.level >= 5 ? 2 : 1;
@@ -1371,6 +1373,8 @@ function healAlly(state: BattleState, actor: Combatant): Command | null {
     .filter((c) => c.side === (sheetFoe(actor) ? 'enemies' : 'party') && !c.civilian && !c.summon && c.life !== 'dead' && (c.life === 'dying' || c.hp < c.maxHp * 0.25))
     .sort((a, b) => a.hp - b.hp);
   for (const ally of hurt) {
+    // Görev UC-ALT-SINIF (228+): Glargin'e dostun iyileştirmesi işlemez.
+    if (yutulur(state, ally, actor.id, Math.min(...heals.map((s) => s.level)))) continue;
     for (const s of heals.sort((a, b) => (a.castingTime === 'bonus' ? -1 : 1) - (b.castingTime === 'bonus' ? -1 : 1))) {
       const cmd: Command = { type: 'cast_spell', actorId: actor.id, spellName: s.name, targetId: ally.id };
       if (tryCmd(state, actor, cmd).ok) return cmd;
@@ -2575,7 +2579,8 @@ function kararVer(state: BattleState): Command {
   const cmd1b = binek?.controlledBy === actor.id && ruzgarIndirir(state, binek) ? landCommand(state, binek) ?? cmd1 : cmd1;
   const cmd2 = cmd1b.type === 'end_turn' ? controlledMountStep(state, actor) ?? cmd1b : cmd1b;
   // Görev KALAN100 (100+): yaklaşırken bütün hareketini harcamış, eylemi boş ve düşmana yetişemeyen yaratık Dash yapar.
-  const cmd3 = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
+  const cmd2b = cmd2.type === 'end_turn' ? ritimYuruyusu(state, actor, ucYardim(state, actor)) ?? cmd2 : cmd2;
+  const cmd3 = cmd2b.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2b : cmd2b;
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
   const cmd4 = cmd3.type === 'end_turn' ? mindJumpCommand(state, actor) ?? cmd3 : cmd3;
   // Görev MALEK-CAGIRMA (185+): lav, uçurum ya da asit üstüne itilmiş süzülen boss turu bitirmeden çıkar.
@@ -2828,10 +2833,20 @@ function controlledMountStep(state: BattleState, rider: Combatant): Command | nu
   return MOUNT_STEPS.has(c.type) && tryCmd(state, m, c).ok ? c : null;
 }
 
+/** Görev UC-ALT-SINIF (228+): yeni alt sınıf adımlarının (`ai/uc228.ts`) yardımcıları. */
+const ucYardim = (state: BattleState, actor: Combatant): UcYardim => ({
+  foes: () => byPriority(actor, foesOf(state, actor), state), tehdit: (c) => threatOf(state, c),
+  dene: (c) => { const r = tryCmd(state, actor, c); return r.ok ? r.events : null; },
+  yerler: () => reachable(state, actor).filter((s) => s.kind !== 'jump' && s.toFt === undefined && risk(state, actor, s.to) < 50),
+});
+
 /** `yalnizBuyu`: çağıran yalnız büyü yanıtını kullanır (Quickened yoklaması); yürüyüşle bitecek yer taraması yapılmaz (YZ süresi). */
 function decide(state: BattleState, actor: Combatant, end: Command, yalnizBuyu = false): Command {
   const actorId = actor.id;
   const canAct = !actor.economy.action || actor.economy.attacksLeft > 0;
+  // Görev UC-ALT-SINIF (228+): Dans, Binbir Suret ve Glargin'in bonus/serbest adımları.
+  const uc = ucAdimi(state, actor, ucYardim(state, actor));
+  if (uc) return uc;
   const feature = bonusFeature(state, actor, canAct);
   if (feature) return feature;
   // Kuyruk K48 (Karadul, basit kural): bakış → dönüşüm → büyülü hedefe sürpriz vuruş.

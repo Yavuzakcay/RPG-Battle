@@ -129,6 +129,7 @@ import { ftToHex, hexToFt, withinFt, adjacentFt, costHexes } from '../rules/hexS
 import { nesneUzak166, type Uc, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
 import { yanindaYer169 } from './cagriYeri165';
+import { kandirmaBiter } from './imzaSuret';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -1332,7 +1333,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
         ...(res.extra ? { bonusDice: res.extra } : {}), ...menzilliIz(t, rangedSpell),
       };
-      zarSonrasi = [...(dez && !hit ? dez.kacinca : []), ...sonrakiAvantajBitti(current.combatants[actor.id])];
+      zarSonrasi = [...(dez && !hit ? dez.kacinca : []), ...sonrakiAvantajBitti(current.combatants[actor.id]), ...kandirmaBiter(actor, current.combatants[t.id])];
     } else {
       const d0 = rollDice(expr, rollTag(rng, { kind: 'damage', by: actor.id }));
       // Görev B93 (sürüm 93+): Empowered Spell dartın zarında da; tek-zar eki ilk darta.

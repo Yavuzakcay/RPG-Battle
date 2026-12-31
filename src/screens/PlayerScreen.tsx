@@ -22,7 +22,7 @@ import { alignmentEnabled } from '../app/features';
 // Kuyruk K51: hizalanma etiketi tembel (ana parça sınırı).
 const AlignmentBadge = lazy(() => import('../ui/AlignmentBadge'));
 import { MAX_PARTY, MAX_ROSTER } from '../app/limits';
-import { KADRO_DURUMLARI, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type KadroDurumu, type KadroIslemi } from '../rules/kadro';
+import { KADRO_DURUMLARI, aktifMi, aktifYerVar, kadroOf, kadroSay, kayitYeriVar, type KadroDurumu, type KadroIslemi } from '../rules/kadro';
 import { uyelikleriOf } from '../rules/odaUyeligi';
 import { dudukYorgun, tasidigiDudukler } from '../rules/duduk';
 import { olumMetni } from '../ui/olumText';
@@ -33,6 +33,7 @@ import { t } from '../i18n';
 import { ResourceChip, iconed, plain, sharedIcons } from '../ui/ResourceChip';
 import { HeroicBadge } from '../ui/HeroicGrant';
 import { hasHeroic } from '../rules/heroicInspiration';
+import { hazimla } from '../rules/hazim';
 /** Görev SAKATLIK-S2: sakatlık listesi tembel parçada (tablo ana parçaya girmez). */
 const SakatlikList = lazy(() => import('../ui/SakatlikList'));
 const KartKusanma = lazy(() => import('../ui/KusanmaPaneli').then((m) => ({ default: m.KartKusanma })));
@@ -101,7 +102,7 @@ function CharacterCard(props: { c: SavedCharacter; /** Görev OLUSTURUCU-YUVA-HA
  * Savaşlar arası durum ve dinlenme (Görev N): kalan HP, HP zarı, kaynaklar ve slotlar; kısa dinlenmede HP zarı
  * harcanır, uzun dinlenme her şeyi doldurur. Dinlenmiş karakterde yalnızca "Dinlenmiş" yazar.
  */
-export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharacter) => void }) {
+export function RestPanel(props: { c: SavedCharacter; /** Görev UC-ALT-SINIF: birlikte dinlenen Aktif karakterler (Glargin'in Hazım'ı). */ ekip?: SavedCharacter[]; onUpdate: (c: SavedCharacter) => void }) {
   const R = t().player.rest;
   const { sheet } = props.c;
   const [dice, setDice] = useState(1);
@@ -134,7 +135,7 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
     <div className="rest-panel">
       {/* ARAYUZ-SADE-4: tek durum satırı (HP, HP zarı, sakatlık sayısı, bitkinlik); yaralıyken vurgulu. */}
       <small className={`rest-status${s.hp < full.hp || s.sakatliklar?.length || (s.exhaustion ?? 0) > 0 ? ' hurt' : ''}`}>
-        {[R.status(s.hp, full.hp, left, sheet.level), s.sakatliklar?.length ? R.injuries(s.sakatliklar.length) : '', (s.exhaustion ?? 0) > 0 ? R.exhaustion(s.exhaustion ?? 0) : ''].filter(Boolean).join(' · ')}
+        {[R.status(s.hp, full.hp, left, sheet.level), s.sakatliklar?.length ? R.injuries(s.sakatliklar.length) : '', (s.exhaustion ?? 0) > 0 ? R.exhaustion(s.exhaustion ?? 0) : '', s.geciciHp ? t().effects.tempHp(s.geciciHp) : ''].filter(Boolean).join(' · ')}
       </small>
       {cursed}
       {/* Görev SAKATLIK-S2: kalıcı sakatlıklar (tembel parça). ARAYUZ-SADE-4: başlıkta sayı ve adlar, ayrıntı katta. */}
@@ -186,8 +187,9 @@ export function RestPanel(props: { c: SavedCharacter; onUpdate: (c: SavedCharact
               const recover = Object.fromEntries(Object.entries(recoverPick).filter(([, v]) => v !== '').map(([k, v]) => [k, v === 'skip' ? null : v.split(',').map(Number)]));
               const r = shortRestStatus(sheet, props.c.status, plan ? planTotal : Math.min(dice, left), Math.random, recover, plan ?? undefined);
               setDiePick(null);
-              setNote(R.shortDone(r.rolls.join(' + '), r.healed));
-              dinlendir({ ...props.c, status: r.status }, 'kisa', props.onUpdate);
+              const son = hazimla(r.status, props.ekip ?? [props.c]);
+              setNote([R.shortDone(r.rolls.join(' + '), r.healed), son.geciciHp ? `${t().effects.tempHp(son.geciciHp)}.` : ''].filter(Boolean).join(' '));
+              dinlendir({ ...props.c, status: son }, 'kisa', props.onUpdate);
             }} disabled={s.hp < 1} title={s.hp < 1 ? R.shortNeedsHp : undefined}>{R.short}</button>
             {((): JSX.Element | null => {
               // Görev B93: Font of Magic savaş dışında (slot ↔ Sorcery Point; SRD 5.2.1 s. 66).
@@ -381,7 +383,7 @@ export function PlayerScreen(props: {
               : <button className="ghost" onClick={() => setConfirm(c.id)}>{L.common.delete}</button>;
             const oda = props.onKadro && uyelikleriOf(c).length ? <small className="mute">🔒 {K.oda(uyelikleriOf(c).map((x) => x.ad).join(', '))}</small> : null;
             // Ölü: kâğıt salt okunur (düzenleme, not ve dinlenme yok).
-            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} onUpdate={props.onUpdate} /><KusanmaKati c={c} onUpdate={props.onUpdate} /><DudukKati c={c} onUpdate={props.onUpdate} /></> : null;
+            const rest = olu ? <small className="kadro-olum">{olumMetni(c.status?.olum)}</small> : props.onUpdate ? <><RestPanel c={c} ekip={props.characters.filter((x) => aktifMi(x))} onUpdate={props.onUpdate} /><KusanmaKati c={c} onUpdate={props.onUpdate} /><DudukKati c={c} onUpdate={props.onUpdate} /></> : null;
             return (
               <CharacterCard key={c.id} c={c} {...(olu ? {} : { onFix: (x: CharacterIssue) => props.onEdit(c, x) })} rest={oda ? <>{rest}{oda}</> : rest}>
                 {!olu && <button onClick={() => props.onEdit(c)}>{L.common.edit}</button>}

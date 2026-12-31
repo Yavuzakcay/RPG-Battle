@@ -76,7 +76,7 @@ export function placeOf(key: string): Place {
 }
 
 /** Hızlı eylem harcayan sabit anahtarlar (özelliklerde `UsableFeature.type === 'bonus'`, büyülerde `castingTime`). */
-const BONUS_KEYS = new Set(['rage', 'wind', 'steady', 'strike', 'steer', 'unpossess', 'famOrder', 'gaze', 'commandSummons', 'flurry-of-blows', 'patient-defense', 'step-of-the-wind']);
+const BONUS_KEYS = new Set(['rage', 'wind', 'steady', 'strike', 'ac-el', 'steer', 'unpossess', 'famOrder', 'gaze', 'commandSummons', 'flurry-of-blows', 'patient-defense', 'step-of-the-wind']);
 export function costOfKey(key: string, featureType?: string): MenuCost | undefined {
   if (featureType === 'bonus') return 'bonus';
   if (BONUS_KEYS.has(key) || key.startsWith('shape-') || key.startsWith('steed-') || key.startsWith('mountSteed-')) return 'bonus';

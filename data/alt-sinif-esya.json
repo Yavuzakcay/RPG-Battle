@@ -106,7 +106,8 @@
   "warlock": { "ana": "pact-blade", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "eye-medallion", "altSinif": {
    "muhterem": {"ana": "arcane-staff"},
    "paradoks": {"ana": "arcane-staff"},
-   "imza_astrolog": {"ana": "eye-medallion"}
+   "imza_astrolog": {"ana": "eye-medallion"},
+   "imza_glargin": {"ana": "eye-medallion"}
   } },
   "wizard": { "ana": "arcane-staff", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "arcane-staff", "altSinif": {
    "kilic-sarkisi-ogretisi": {"yan": "flying-sword"}

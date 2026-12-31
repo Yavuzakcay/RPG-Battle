@@ -380,6 +380,10 @@ export interface ActiveEffect {
   init136?: number;
   noSurprise136?: boolean;
   berserk136?: boolean;
+  /** Görev UC-ALT-SINIF (228+, Açlık Krizi): tur başı WIS kurtulması bu DC'ye; başarısızsa en yakındaki yaratığa saldırı. */
+  aclik?: { dc: number };
+  /** Görev UC-ALT-SINIF (228+, Dans Koleji): Ritim sayacı (1–3); saldırı eki `dice` alanında. */
+  ritim?: number;
   endsOnAttack136?: 'menzilli' | 'silah' | 'hepsi';
   /** Görev WS92 (92+): canavar atlama özelliği (Standing Leap, Running Leap, Jumper): uzun atlama en az `long` ft (`running`: yalnız koşarak), yerinde yüksek atlama `high` ft, mesafe DEX skoruyla (`dex`). */
   leap?: { long?: number; high?: number; running?: boolean; dex?: boolean };
@@ -1041,6 +1045,8 @@ export interface Combatant {
   freeSpellsPre94?: Record<string, string>;
   /** Kuyruk K50: imza alt sınıfı (`data/imza.json`; pasifler, saldırı kancası). */
   imza?: string;
+  /** Görev UC-ALT-SINIF (Glargin): midenin kapasitesi (CON puanı); kalan yer `resources.imzaMide`. */
+  mideEnCok?: number;
   /** PAKET-DUZELT-156 (156+ savaş başı, `withImza`): çoklu sınıfta bütün imza alt sınıfları (iki ve üstüyse; ilki `imza`). */
   imzalar?: string[];
   /** Y1 G2: yapay zekâ rolü (Game Master `set_ai_role`; yoksa veriden türetilir, `ai/evaluate.ts`). */

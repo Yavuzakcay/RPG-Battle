@@ -152,6 +152,14 @@ export function effectTurnStartEvents(state: BattleState, id: string, rng: Rng):
     }
     // Görev YAKINDA-SIFIR Tur 5 (136+, SRD 5.2.1 Berserker Axe): çılgın yaratık tur başında 60 ft içinde yaratık yoksa
     // sakinleşir; varsa en yakın yaratığa yürür ve eylemiyle ona saldırır (Extra Attack'la sıradaki en yakına).
+    // Görev UC-ALT-SINIF (228+, Açlık Krizi): tur başı WIS kurtulması; başarısızsa en yakındaki yaratığa saldırır (dost dahil).
+    if (e.aclik) {
+      const mode = saveMode('normal', c, 'wis');
+      const r = resolveSave({ extra: saveDice(c, 'wis'), modifier: c.saves.wis, dc: e.aclik.dc, mode }, rollTag(rng, { by: id }));
+      evs = [...evs, { type: 'save_resolved', actorId: id, targetId: id, label: e.name, ability: 'wis', dc: e.aclik.dc, mode, reasons: [], d20: r.d20?.rolls ?? [], natural: r.d20?.kept ?? null, total: r.total,
+        success: r.success, damageRolls: [], rawDamage: 0, appliedDamage: 0, damageType: '', damageNote: null, targetHpAfter: c.hp, conditionsAdded: [], effects: [], ...(r.extra ? { bonusDice: r.extra } : {}) }];
+      if (!r.success) evs = [...evs, ...berserkTurn(applyEvents(current, evs), id, e, rng, true).events];
+    }
     if (e.berserk136) {
       const r = berserkTurn(current, id, e, rng);
       evs = [...evs, ...r.events];
@@ -319,11 +327,12 @@ function confusionTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng
  * biter. Varsa eylemi en yakın yaratığa saldırmaktır: önce ona yürür (zorlama), sonra `attacksPerAction` kez saldırır; hedef
  * düşerse sıradaki en yakına geçer; eşit uzaklıkta rastgele. ⚠ yorum: "duyulan" ayrımı yok (60 ft içindeki her canlı yaratık).
  */
-function berserkTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng): { events: BattleEvent[]; skip: boolean } {
+function berserkTurn(state: BattleState, id: string, e: ActiveEffect, rng: Rng, /** Açlık Krizi: yakında kimse yoksa etki sürer. */ surer = false): { events: BattleEvent[]; skip: boolean } {
   const me0 = state.combatants[id];
   if (!me0?.pos || me0.hp <= 0) return { events: [], skip: false };
   const others = (s: BattleState): Combatant[] => Object.values(s.combatants).filter((c) => c.id !== id && c.hp > 0 && !!c.pos && !c.summon?.gone && !c.offFloor);
   const near60 = others(state).filter((c) => hexToFt(uzak166(state, me0, c), state) <= 60);
+  if (!near60.length && surer) return { events: [], skip: false };
   if (!near60.length) return { events: [{ type: 'effect_ended', targetId: id, effectId: e.id, name: e.name, reason: 'expired' }], skip: false };
   const nearest = (s: BattleState): Combatant | undefined => {
     const me = s.combatants[id];

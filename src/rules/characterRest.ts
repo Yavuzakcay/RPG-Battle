@@ -69,6 +69,8 @@ export interface CharacterStatus {
   exhaustion?: number;
   /** Kuyruk K48: Moral (ev kuralı; yoksa dolu). Dinlenmeler değiştirmez (kazanç Serüven katmanında). */
   moral?: number;
+  /** Görev UC-ALT-SINIF (Hazım, `hazim.ts`): kısa dinlenmede kazanılan geçici HP; sonraki savaşa taşınır, savaş sonunda ve uzun dinlenmede kalkar. */
+  geciciHp?: number;
   /** Kuyruk K48: Moral 0'da savaş dışında öldü (diriltilince kalkar). */
   moralOlum?: true;
   /**
@@ -122,8 +124,8 @@ export function diseaseAfterLongRest(sheet: CharacterSheet, h: NonNullable<Chara
 }
 
 /** Kuyruk K48: Moral alanları olduğu gibi taşınır (yoksa yazılmaz; eski kayıt aynı). */
-const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik' | 'eliksir'> =>
-  ({ ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
+const moralPart = (s: CharacterStatus): Pick<CharacterStatus, 'moral' | 'moralOlum' | 'lanet' | 'sakatliklar' | 'dinlenmeLaneti' | 'hastalik' | 'eliksir' | 'geciciHp'> =>
+  ({ ...(s.geciciHp ? { geciciHp: s.geciciHp } : {}), ...(s.moral !== undefined ? { moral: s.moral } : {}), ...(s.moralOlum ? { moralOlum: true as const } : {}),
     // Görev YAKINDA-SIFIR Tur 5 (136): eliksir kısa dinlenmede kalır (uzun dinlenme `longRestStatus` öncesinde siler).
     ...(s.eliksir ? { eliksir: { ...s.eliksir, govde: { ...s.eliksir.govde } } } : {}),
     // Görev YAKINDA-SIFIR (136): lanet ve hastalık dinlenmelerde kalır (uzun dinlenme kendi kuralıyla değiştirir).
@@ -184,8 +186,8 @@ export function fullStatus(sheet: CharacterSheet): CharacterStatus {
   // F1: feat kaynakları (Magic Initiate) da uzun dinlenmede dolar.
   // Görev TE99: yüklü eşyaların yükü de durumda (SRD 5.2.1 s. 206 Charges; yenilenme `itemCharges.ts`).
   // Görev MC4: çoklu sınıfta sınıf başına, sınıf seviyesiyle (K6 `kaynak@sınıf`; savaşçıyla aynı işlev).
-  const resources = { ...(isMultiSheet(sheet) ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineageOf(sheet)?.id)
-    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, sheet.subclassId)), ...featResources(activeSheet(sheet)), ...itemResources(sheet) };
+  const resources = { ...(isMultiSheet(sheet) ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, d.scores)
+    : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, sheet.subclassId, d.scores)), ...featResources(activeSheet(sheet)), ...itemResources(sheet) };
   // Kuyruk P12: sayaç kaynağı (paket `yenilenme: depo`) dinlenmiş durumda başlangıç değerinde; en çok değer üst sınır.
   return { hp: d.maxHp, hitDiceSpent: 0, resources: depotStart(resources), slots: [...d.spellSlots], slotMax: [...d.spellSlots], resourceMax: { ...resources }, hpMax: d.maxHp,
     ...(d.pactSlots ? { pactSlots: d.pactSlots.count } : {}) };
@@ -392,6 +394,7 @@ export function longRestStatus(sheet: CharacterSheet, status: CharacterStatus | 
   delete after.dinlenmeLaneti;
   // Tur 5: eliksir uzun dinlenmeye dek.
   delete after.eliksir;
+  delete after.geciciHp;
   return longRestFrom(sheet, after, r, rng);
 }
 

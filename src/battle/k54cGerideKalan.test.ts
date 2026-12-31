@@ -24,6 +24,12 @@ describe('K54c Geride Kalan', () => {
     expect(G(3, { house: false, kuralSurumu: 77 }).c('A').moralMax).toBeUndefined();
     expect(G(3, { house: false }).c('A').moralMax).toBe(a.moralMax);
   });
+  it('Yaralı Kalp 226, 227 ve 228\'de aynı (UC-ALT-SINIF\'ın Glargin yaması ayarı atlamaz)', () => {
+    const v = [226, 227, 228].map((kuralSurumu) => { const a = G(3, { kuralSurumu }).c('A'); return [a.yipranmaNormal, a.moralMax, a.moral]; });
+    expect(v[0]?.[1]).toBeGreaterThan(0);
+    expect(v[1]).toEqual(v[0]);
+    expect(v[2]).toEqual(v[0]);
+  });
   it('Öfkeyle Ayakta: öfkedeyken 0 puanda çökmez, öfke bitince çöker', () => {
     const r = G(3);
     r.do({ type: 'rage', actorId: 'A' });

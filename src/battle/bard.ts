@@ -52,10 +52,10 @@ function perceives(state: BattleState, t: Combatant, actor: Combatant): boolean 
   return sees || hears;
 }
 
-export function inspireProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string | undefined, /** Görev OYUNCU-HEDEF-DOST */ cross = false): string | null {
+export function inspireProblem(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string | undefined, /** Görev OYUNCU-HEDEF-DOST */ cross = false, /** UC-ALT-SINIF (Tempo Ver): kullanım harcanmaz. */ bedava = false): string | null {
   const e = f.effect;
   if (e.kind !== 'inspire') return null;
-  if (!payment(actor, f, state)) return `${f.name}: kullanım kalmadı.`;
+  if (!bedava && !payment(actor, f, state)) return `${f.name}: kullanım kalmadı.`;
   if (!targetId) return 'Bir dost seçmelisin.';
   const t = state.combatants[targetId];
   if (!t || t.id === actor.id) return 'Kendinden başka bir dost seçmelisin.';
@@ -79,6 +79,12 @@ export function inspireEvents(state: BattleState, actor: Combatant, f: UsableFea
     inspire: die, icon: '🎵',
     ...(il?.iade === 'hedefte' ? { inspireKeep: 'target' as const } : il?.iade === 'kaynaga' && f.resource && !free ? { inspireKeep: 'source' as const, inspireRes: f.resource } : {}),
     ...(uses.length ? { inspireUses: uses } : {}) } }];
+}
+
+/** Görev UC-ALT-SINIF (Dans Koleji Tempo Ver): kullanım harcamadan Bardic Inspiration zarı. */
+export function freeInspireEvents(state: BattleState, actor: Combatant, f: UsableFeature, targetId: string): BattleEvent[] {
+  const e = f.effect;
+  return e.kind !== 'inspire' ? [] : [{ type: 'effect_added', targetId, effect: { id: INSPIRATION, name: f.name, sourceId: actor.id, until: state.round + e.rounds - 1, inspire: e.die ?? '1d6', icon: '🎵' } }];
 }
 
 /** Superior Inspiration: savaş başında (inisiyatifte) kullanım en az 2'ye tamamlanır. */

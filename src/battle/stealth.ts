@@ -52,6 +52,7 @@ import { yakindaOn } from './yakindaSurum';
 import { registerGorulenYer, registerPassivePerception, registerYagis } from './moduleHooks';
 import { menzil166, uzak166 } from './mesafe166';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { auraYutulur } from './auras';
 
 /** SRD 5.2.1 Hide eyleminin zorluğu (data/stealth.json). */
 export const HIDE_DC: number = stealthJson.dc;
@@ -244,7 +245,7 @@ export function hideCheck(state: BattleState, actor: Combatant, at: Offset | nul
 export function stealthAuraFor(state: BattleState, c: Combatant): boolean {
   if (!c.pos) return false;
   return Object.values(state.combatants).some((o) => o.side === c.side && o.hp > 0 && o.pos
-    && (o.effects ?? []).some((e) => e.stealthAura !== undefined && uzak166(state, o, c) <= menzil166(state, e.stealthAura * 5)));
+    && (o.effects ?? []).some((e) => e.stealthAura !== undefined && !auraYutulur(state, c, o.id, e.name) && uzak166(state, o, c) <= menzil166(state, e.stealthAura * 5)));
 }
 
 export function executeHide(state: BattleState, actor: Combatant, rng: Rng): CommandResult {

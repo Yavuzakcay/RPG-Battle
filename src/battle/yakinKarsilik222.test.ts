@@ -130,9 +130,20 @@ describe('Frostcrescent Greatsword', () => {
     expect([dondu(V, 'hilal'), dondu(V, 'kilic'), dondu(V, 'yay')]).toEqual([1, 0, 0]);
     expect([dondu(ONCE, 'hilal'), dondu(ONCE, 'kilic'), dondu(ONCE, 'yay')]).toEqual([1, 1, 1]);
   });
+  it('10 ft yavaşlatma 228+ yalnız hilal atışında; 227 ve altında yüklüyken atılan her menzilli saldırıda', () => {
+    const yavas = (surum: number, f: 'hilal' | 'yay') => {
+      const r = kur(surum), bas = r.state;
+      const s = f === 'hilal' ? guc(r, 'frostcrescent-greatsword/o2', { tetik: 'eylem' }) : r.yap({ type: 'attack', actorId: 'A', targetId: 'B', option: opsiyon(r, 'longbow', true) }, zar({ saldiri: 19, kurtulma: 1 }));
+      if (s.hata) throw new Error(s.hata);
+      expect(replay([{ type: 'battle_started', state: bas } as BattleEvent, ...s.events])).toEqual(r.state);
+      return s.events.some((e) => e.type === 'effect_added' && e.targetId === 'B' && e.effect.speedFt === -10);
+    };
+    expect([yavas(228, 'hilal'), yavas(228, 'yay')]).toEqual([true, false]);
+    expect([yavas(227, 'hilal'), yavas(227, 'yay')]).toEqual([true, true]);
+  });
   it('kilit: `saldiriAdi` aynı özelliğin bir atışının adıdır', () => {
     const bag = items.flatMap((e) => Object.values((e as unknown as { paket?: Record<string, { ozellikler?: Array<{ ilkeller: P[] }> }> }).paket ?? {}).flatMap((v) => v.ozellikler ?? []));
-    const l = bag.flatMap((f) => f.ilkeller.filter((p) => p.s222?.saldiriAdi).map((p) => f.ilkeller.some((q) => q.tur === 'ekSaldiri' && (q.silah as { ad?: string }).ad === p.s222!.saldiriAdi)));
-    expect(l).toEqual([true]);
+    const l = bag.flatMap((f) => f.ilkeller.flatMap((p) => [p.s222, p.s228 as P['s222']]).filter((k) => k?.saldiriAdi).map((k) => f.ilkeller.some((q) => q.tur === 'ekSaldiri' && (q.silah as { ad?: string }).ad === k!.saldiriAdi)));
+    expect(l).toEqual([true, true]);
   });
 });

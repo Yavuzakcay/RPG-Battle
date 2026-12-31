@@ -76,7 +76,7 @@ describe('METIN-DUZELT PR C kilit: kartta geliştirici izi yok', () => {
     const k = kartlar(lang);
     // Boş listeyle sessizce geçmez.
     const say = (on: string) => [...k].filter(([id, y]) => id.startsWith(on) && y.length).length;
-    expect(say('prospektüs/alt sınıf/'), 'alt sınıf').toBe(121);
+    expect(say('prospektüs/alt sınıf/'), 'alt sınıf').toBe(124);
     expect(say('prospektüs/eşya/'), 'eşya').toBeGreaterThan(850);
     expect(say('prospektüs/büyü/'), 'büyü').toBe(339);
     expect(say('prospektüs/sınıf/'), 'sınıf özelliği').toBeGreaterThan(150);

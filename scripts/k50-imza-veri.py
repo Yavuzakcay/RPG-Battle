@@ -21,6 +21,8 @@ SURUM_K122 = 122
 # Görev METIN-DUZELT PR A (kural sürümü 200; src/battle/metinDuzeltSurum.ts, test eşitliği denetler): `metin={...}` eylem alanları 200+
 # savaşta kaydın üstüne yazılır (`imza.ts` `specAt`); 199 ve altı eski alanlarla. Kart metinleri sürümsüz.
 SURUM_METIN = 200
+# Görev UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228; src/battle/ucAltSinifSurum.ts, test eşitliği denetler).
+SURUM_UC = 228
 HEPSI = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder']
 
 def F(fid, level, tr, en, dtr, den, status='calisir'):
@@ -30,7 +32,7 @@ alt = []
 eylem = {}
 pasif = []
 
-def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None, uzmanlik=None, eskiAd=None, beceriSecimi=None):
+def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=None, uzmanlik=None, eskiAd=None, beceriSecimi=None, buyuUyari=None):
     d = {'id': sid, 'class': cls, 'ev': True, 'evKurali': sid if kural else None, 'name': {'tr': tr, 'en': en}, 'role': {'tr': rtr, 'en': ren}, 'features': feats}
     if beceri:
         d['ekBeceriler'] = beceri
@@ -40,6 +42,9 @@ def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=Non
     # Görev METIN-DUZELT: oyuncunun seçtiği beceriler (özelliğin kartında; seçilmezse `varsayilan`; zaten yetkinse uzmanlık).
     if beceriSecimi:
         d['beceriSecimi'] = beceriSecimi
+    # Görev UC-ALT-SINIF: seviyeli büyü yapamayan alt sınıf: oluşturucudaki uyarı; hazır büyü istenmez.
+    if buyuUyari:
+        d['buyuUyari'] = buyuUyari
     # Görev KANCA-122: yeniden adlandırılan alt sınıfın eski adı (eski kayıt ve belgeler için kayıt).
     if eskiAd:
         d['eskiAd'] = eskiAd
@@ -61,13 +66,15 @@ def act(sid, fid, **spec):
         spec['surumMax'] = SURUM_K54C - 1
     if spec.pop('k122', False):
         spec['surumMin'] = SURUM_K122
+    if spec.pop('k228', False):
+        spec['surumMin'] = SURUM_UC
     if spec.pop('eski122', False):
         spec['surumMax'] = SURUM_K122 - 1
     eylem[f'imza:{sid}/{fid}'] = {'sinif': sid, 'ozellik': spec.pop('ozellikAdi', fid), **spec}
 
-def pas(sid, fid, seviye, etki, not_=None, k54=False, k54b=False, k54c=False, k122=False):
+def pas(sid, fid, seviye, etki, not_=None, k54=False, k54b=False, k54c=False, k122=False, k228=False):
     pasif.append({'sinif': sid, 'ozellik': fid, 'seviye': seviye, 'etki': etki, **({'not': not_} if not_ else {}), **({'k54': True} if k54 else {}),
-                  **({'surumMin': SURUM_K54B} if k54b else {}), **({'surumMin': SURUM_K54C} if k54c else {}), **({'surumMin': SURUM_K122} if k122 else {})})
+                  **({'surumMin': SURUM_K54B} if k54b else {}), **({'surumMin': SURUM_K54C} if k54c else {}), **({'surumMin': SURUM_K122} if k122 else {}), **({'surumMin': SURUM_UC} if k228 else {})})
 
 PB = {'sayi': 'pb', 'yenilenme': 'short'}
 
@@ -195,6 +202,80 @@ pas(s, 'pressure-born', 7, {'name': 'Basınca Alışkın', 'resist': ['cold'], '
     'Soğuk direnci, kurtulma kontrolünde avantaj (yakalama ve escapeCheck), sığ su/çamur/batakta zorlu arazi yok, karanlık görüş 60 (varsa +30).', k122=True)
 pas(s, 'vurgun', 15, {'vurgun': {'zar': '4d8', 'tur': 'force', 'save': 'con', 'dc': ['wis']}, 'kaynak': {'id': 'imzaVurgun', 'sayi': 'wis', 'yenilenme': 'long'}},
     'Halatı Çek ile çekilen hedefe (seçim istemi; yapay zekâ canı en yüksek zıpkınlıya).', k122=True)
+
+# ---------------- Görev UC-ALT-SINIF (kural sürümü 228+): Dans Koleji, Binbir Suret, Glargin ----------------
+# Mekanik: src/battle/imzaDans.ts, imzaSuret.ts, imzaGlargin.ts. Kaynak belgeler docs/imza-alt-siniflar/imza-{bard-dans,warlock-binbir-suret,warlock-glargin}.md.
+
+# ---------------- Bard: Dans Koleji ----------------
+s = 'imza_dans'
+sub(s, 'bard', 'Dans Koleji', 'College of the Whirl', 'Savaşı dansa çevirir: eş seçer, yer değiştirir, adım attıkça hızlanır', 'Turns battle into a dance: picks a partner, trades places and quickens with every step', [
+    F('partner', 3, 'Eş', 'Partner', "Bonus eylemle 30 ft içindeki birini 1 dakikalığına eşin yaparsın; aynı anda tek eşin olur. Dost eş: kendi turunda bir kez, aranızda en çok 30 ft varken 5 ft hareket harcayıp onunla yer değiştirirsin; bu fırsat saldırısı doğurmaz. Düşman eş: WIS kurtulması yapar (DC 8 + yeterlilik + CHA); başaramazsa senden başkasına saldırıları dezavantajlı olur. Yeterlilik bonusun kadar kullanım, uzun dinlenmede yenilenir.",
+      "As a bonus action you make someone within 30 ft your partner for 1 minute; you have one partner at a time. Allied partner: once on each of your turns, while within 30 ft of each other, you spend 5 ft of movement to swap places; this provokes no opportunity attacks. Enemy partner: it makes a WIS save (DC 8 + proficiency + CHA); on a failure its attacks against anyone but you have disadvantage. Uses equal to your proficiency bonus, regained on a long rest."),
+    F('rhythm', 3, 'Ritim', 'Rhythm', 'Kendi turunda en az 15 ft yürürsen 1 Ritim kazanırsın (en çok 3). Her Ritim saldırı zarlarına +1 ekler. Hiç yürümeden biten turun bütün Ritmini sıfırlar.', 'If you walk at least 15 ft on your turn you gain 1 Rhythm (maximum 3). Each Rhythm adds +1 to your attack rolls. A turn that ends without any walking resets your Rhythm to zero.'),
+    F('give-tempo', 6, 'Tempo Ver', 'Set the Tempo', 'Bonus eylemle 3 Ritim harcarsın: dost eşin, kullanım harcamadan Bardic Inspiration zarı alır.', 'As a bonus action you spend 3 Rhythm: your allied partner gains a Bardic Inspiration die without expending a use.'),
+    F('grand-finale', 14, 'Büyük Final', 'Grand Finale', 'Eylemle bütün Ritmini harcarsın (en az 1). 30 ft içindeki düşmanlar WIS kurtulması yapar (DC 8 + yeterlilik + CHA): başaramayan, Ritim başına 2d8 Psychic hasar alır ve Prone olur; başaran yarım hasar alır. Uzun dinlenmede bir kez.', 'As an action you spend all your Rhythm (at least 1). Enemies within 30 ft make a WIS save (DC 8 + proficiency + CHA): on a failure they take 2d8 Psychic damage per Rhythm and fall Prone; on a success they take half damage. Once per long rest.'),
+], kural=False)
+ES = {'id': 'imzaDansEs', 'sayi': 'pb', 'yenilenme': 'long'}
+act(s, 'partner-ally', seviye=3, tur='bonus', kaynak=ES, hedef='ally', menzilFt=30, etki={'name': 'Dans Eşi', 'sure': 10, 'icon': '💃'}, param={'tekAd': 'Dans Eşi'},
+    ad='Eş: Dost', ozellikAdi='partner', yz='dansDost', k228=True, not_='Tek eş: yenisi eskisini bitirir.')
+act(s, 'partner-foe', seviye=3, tur='bonus', kaynak=ES, hedef='enemy', menzilFt=30, save={'yetenek': 'wis', 'dc': ['cha']}, etki={'name': 'Dans Eşi', 'sure': 10, 'tauntBy': '$actor', 'icon': '💃'},
+    param={'tekAd': 'Dans Eşi'}, ad='Eş: Düşman', ozellikAdi='partner', yz='dansDusman', k228=True, not_='Tutmazsa eş olmaz; kullanım harcanır.')
+act(s, 'swap-places', seviye=3, tur='free', hedef='self', ozel='dansDegis', param={'menzilFt': 30, 'bedelFt': 5}, ad='Eşinle yer değiştir', ozellikAdi='partner', yz='dansDegis', k228=True,
+    not_='Turda bir; iki gövde de yeni yerine sığmalı.')
+act(s, 'give-tempo', seviye=6, tur='bonus', hedef='self', ozel='dansTempo', param={'ritim': 3}, ad='Tempo Ver', yz='dansTempo', k228=True)
+act(s, 'grand-finale', seviye=14, tur='action', kaynak={'id': 'imzaDansFinal', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemies', yaricapFt=30, save={'yetenek': 'wis', 'dc': ['cha']}, yari=True,
+    hasar={'zar': {'14': '$ritim2d8'}, 'tur': 'psychic'}, param={'tekZar': True, 'yereSer': True, 'ritimEnAz': 1, 'ritimBiter': True}, ad='Büyük Final', yz='dansFinal', k228=True,
+    not_='Hasar zarı bir kez atılır (Ritim × 2d8).')
+pas(s, 'rhythm', 3, {'ritim': {'yolFt': 15, 'enCok': 3, 'saldiri': 1}}, 'Yürüyüş (moved) sayılır; 15 ft dolunca hemen +1 (turda bir). Hiç yürümeden biten tur sıfırlar.', k228=True)
+
+# ---------------- Warlock: Binbir Suret ----------------
+s = 'imza_binbir_suret'
+sub(s, 'warlock', 'Binbir Suret', 'Thousand Faces', 'Hamin Biçimlenemeyen Sima: kendi yüzü olmayan, üstünde gördüğü yüzler beliren kozmik bir kütle. Sana suret verir, karşılığında kendi yüzünü unutturur.', 'Your patron is the Unshapen Visage: a cosmic mass with no face of its own, on which every face it has seen surfaces. It grants you guises and, in return, makes you forget your own face.', [
+    F('borrowed-face', 3, 'Ödünç Yüz', 'Borrowed Face', 'Bonus eylemle, dilediğin kadar, gördüğün birinin yüzünü ve sesini alırsın; değerlerin ve eşyan değişmez. Bu hâldeyken CHA kontrollerin avantajlıdır. Deception ve Insight becerilerinde yetkinsin.', 'As a bonus action, as often as you like, you take on the face and voice of someone you can see; your statistics and gear do not change. While in this guise you have advantage on CHA checks. You are proficient in Deception and Insight.'),
+    F('beguile', 3, 'Kandırma', 'Beguile', '30 ft içindeki bir düşmana bonus eylemle: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan seni dost sanır; sen ona saldırana ya da zarar verene dek (en çok 1 dakika) sana saldıramaz. Yeterlilik bonusun kadar kullanım, uzun dinlenmede yenilenir.', 'As a bonus action against an enemy within 30 ft: WIS save (DC 8 + proficiency + CHA). On a failure it takes you for a friend and cannot attack you until you attack or harm it (1 minute at most). Uses equal to your proficiency bonus, regained on a long rest.'),
+    F('guise-spells', 3, 'Suret Büyüleri', 'Guise Spells', 'Her zaman hazır büyüler: 3. seviyede Disguise Self, Alter Self, Invisibility, Detect Thoughts; 7. Polymorph, Greater Invisibility; 9. Mislead, Dominate Person.', 'Always prepared spells: Disguise Self, Alter Self, Invisibility, Detect Thoughts at 3rd level; Polymorph, Greater Invisibility at 7th; Mislead, Dominate Person at 9th.'),
+    F('wrong-person', 6, 'Yanlış Kişi', 'Wrong Person', 'Sana isabet eden bir saldırıyı tepkinle 5 ft yanındaki başka bir düşmana çevirirsin: hasarı o alır. Kısa ya da uzun dinlenmede bir kez. Ayrıca savaşın ilk turunda saldırıların avantajlıdır.', 'When an attack hits you, you use your reaction to turn it onto another enemy within 5 ft of you: that enemy takes the damage. Once per short or long rest. In addition, your attacks have advantage during the first round of combat.'),
+    F('nameless', 10, 'Kimliksiz', 'Nameless', 'Büyülenmezsin (Charmed) ve kimse zihnini okuyamaz. Seni dost sanan birine ilk vuruşun avantajlıdır ve isabet ederse 3d8 ek Psychic hasar verir.', 'You cannot be Charmed and no one can read your mind. Your first strike against someone who takes you for a friend has advantage and, on a hit, deals 3d8 extra Psychic damage.'),
+    F('true-visage', 14, 'Gerçek Suret', 'True Visage', 'Eylemle 30 ft içindeki bir düşmana altındaki yüzü gösterirsin: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan 4d10 Psychic hasar alır ve 1 dakika Frightened olur (her turunun sonunda yeniden dener); başaran yarım hasar alır. Uzun dinlenmede bir kez.', 'As an action you show an enemy within 30 ft the face beneath: WIS save (DC 8 + proficiency + CHA). On a failure it takes 4d10 Psychic damage and is Frightened for 1 minute (it repeats the save at the end of each of its turns); on a success it takes half damage. Once per long rest.'),
+], beceri=['deception', 'insight'], kural=False)
+act(s, 'borrowed-face', seviye=3, tur='bonus', hedef='gorulen', ozel='yuz', etki={'name': 'Ödünç Yüz', 'sure': 100000, 'checkAdv': ['cha'], 'icon': '🎭'}, ad='Ödünç Yüz', yz='yok', k228=True,
+    not_='Görülen herhangi bir yaratık (taraf farkı yok); etki kendinde, yenisi eskisinin yerine.')
+act(s, 'beguile', seviye=3, tur='bonus', kaynak={'id': 'imzaKandirma', 'sayi': 'pb', 'yenilenme': 'long'}, hedef='enemy', menzilFt=30, save={'yetenek': 'wis', 'dc': ['cha']},
+    etki={'name': 'Kandırma', 'sure': 10, 'charm': True, 'icon': '🎭'}, ad='Kandırma', yz='kandirma', k228=True, not_='Charmed durumu değil; senin saldırın ya da hasarınla biter (dostunkiyle bitmez).')
+act(s, 'true-visage', seviye=14, tur='action', kaynak={'id': 'imzaGercekSuret', 'sayi': 1, 'yenilenme': 'long'}, hedef='enemy', menzilFt=30, save={'yetenek': 'wis', 'dc': ['cha']}, yari=True,
+    hasar={'zar': {'14': '4d10'}, 'tur': 'psychic'}, etki={'name': 'Gerçek Suret', 'sure': 10, 'grants': ['Frightened'], 'repeatSave': {'ability': 'wis', 'dc': '$dc'}, 'icon': '👁'}, ad='Gerçek Suret', yz='gercekSuret', k228=True)
+pas(s, 'guise-spells', 3, {'alwaysPrepared': {'3': ['Disguise Self', 'Alter Self', 'Invisibility', 'Detect Thoughts'], '7': ['Polymorph', 'Greater Invisibility'], '9': ['Mislead', 'Dominate Person']}})
+pas(s, 'wrong-person', 6, {'yanlisKisi': {'menzilFt': 5}, 'kaynak': {'id': 'imzaYanlisKisi', 'sayi': 1, 'yenilenme': 'short'}}, 'Tepki: isabet eden saldırının hasarı 5 ft içindeki başka bir düşmana; 1. turda bütün saldırılar avantajlı.', k228=True)
+pas(s, 'nameless', 10, {'name': 'Kimliksiz', 'immune': ['Charmed'], 'icon': '🎭', 'kimliksiz': {'zar': '3d8', 'tur': 'psychic'}}, 'Charmed bağışıklığı; kandırılmış hedefe ilk vuruş avantajlı ve isabette +3d8 Psychic.', k228=True)
+
+# ---------------- Warlock: Glargin ----------------
+s = 'imza_glargin'
+sub(s, 'warlock', 'Glargin', 'de Glargin', 'Adını hamin Glargin\'den alırsın: sönmek üzere olan aç bir yıldız. Işığı, sıcaklığı ve büyüyü yutar, hiç doymaz; onunla anlaşan, açlığından pay alır.', 'You take your name from your patron Glargin: a starving star on the verge of going out. It swallows light, warmth and magic and is never full; whoever bargains with it takes a share of its hunger.', [
+    F('bottomless-stomach', 3, 'Dipsiz Mide', 'Bottomless Stomach', "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır.",
+      "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach."),
+    F('hungry-hand', 3, 'Aç El', 'Hungry Hand', "Silahsız vuruşun 1d6 + DEX Bludgeoning hasar verir. Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, zarlardan büyük olanı geçer (toplanmaz). Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir). Attack eylemini yaptığın turda bonus eylemle bir silahsız vuruş daha yaparsın. Bir turdaki ilk Aç El isabetinde yeterlilik bonusun kadar geçici HP kazanırsın.",
+      "Your unarmed strike deals 1d6 + DEX Bludgeoning damage. If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the larger of the two dice applies (they do not add up). While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn). On a turn you take the Attack action you can make one more unarmed strike as a bonus action. On your first Hungry Hand hit in a turn you gain temporary HP equal to your proficiency bonus."),
+    F('toughness', 3, 'Dayanıklılık', 'Toughness', "Azami canın Warlock seviyesi başına 2 artar.", "Your hit point maximum increases by 2 per Warlock level."),
+    F('digest', 6, 'Hazım', 'Digest', 'Yuttuğun büyünün seviyesinin 3 katı kadar geçici HP kazanırsın. Kısa dinlenmede sen ve ekibin yeterlilik bonusun kadar geçici HP kazanır; bir sonraki savaşın başına dek sürer.', 'You gain temporary HP equal to 3 times the level of a spell you swallow. On a short rest you and your party gain temporary HP equal to your proficiency bonus; it lasts until the start of the next battle.'),
+    F('hunger-frenzy', 10, 'Açlık Krizi', 'Hunger Frenzy', "Bonus eylemle 1 dakika: Aç El vuruşların avantajlıdır ve verdiğin hasarın yarısı kadar iyileşirsin. Her turunun başında WIS kurtulması yaparsın (DC 15); başaramazsan en yakındaki yaratığa saldırırsın, dost bile olsa. Uzun dinlenmede bir kez.", 'As a bonus action for 1 minute: your Hungry Hand strikes have advantage and you heal half the damage you deal. At the start of each of your turns you make a WIS save (DC 15); on a failure you attack the nearest creature, even an ally. Once per long rest.'),
+    F('regurgitate', 14, 'Geri Kusma', 'Regurgitate', "Eylemle midendekini 30 ft'lik bir koni olarak kusarsın: içindeki herkes DEX kurtulması yapar (DC 8 + yeterlilik + CON ya da CHA, yüksek olan). Midendeki her 2 doluluk için 1d6 Force hasar (en çok 10d6), başaran yarım alır; miden boşalır. Kısa ya da uzun dinlenmede bir kez.", 'As an action you spew what is in your stomach in a 30 ft cone: everyone in it makes a DEX save (DC 8 + proficiency + CON or CHA, whichever is higher). It deals 1d6 Force damage for every 2 points in your stomach (10d6 at most), half on a success; your stomach empties. Once per short or long rest.'),
+], kural=False, buyuUyari={'tr': 'Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez.', 'en': 'Cannot cast leveled spells, and an ally\'s healing spell does not work on you.'})
+act(s, 'slot-force', seviye=3, tur='free', hedef='self', ozel='acElYuva', param={'zar': 'd8', 'tur': 'force'}, ad='Aç El: Yuva', ozellikAdi='hungry-hand', yz='acElYuva', k228=True,
+    not_='Bu tur Aç El isabeti alan hedefe; en yüksek Pact yuvası; kritikte zarlar iki kat; turda bir.')
+act(s, 'hunger-frenzy', seviye=10, tur='bonus', kaynak={'id': 'imzaAclik', 'sayi': 1, 'yenilenme': 'long'}, hedef='self', kendiEtki={'name': 'Açlık Krizi', 'sure': 10, 'aclik': {'dc': 15}, 'icon': '🌑'}, ad='Açlık Krizi', yz='aclik', k228=True)
+act(s, 'regurgitate', seviye=14, tur='action', kaynak={'id': 'imzaKusma', 'sayi': 1, 'yenilenme': 'short'}, hedef='hex', ozel='kusma', save={'yetenek': 'dex', 'dc': ['con', 'cha']}, yari=True,
+    param={'boyFt': 30, 'enCokZar': 10}, hasar={'zar': {'14': '$mide2d6'}, 'tur': 'force'}, ad='Geri Kusma', yz='kusma', k228=True)
+pas(s, 'bottomless-stomach', 3, {'yutma': {'seviye': {'3': 2, '5': 3, '7': 4, '9': 5, '11': 6, '13': 7, '15': 8, '17': 9}, 'bayginTur': 10}, 'kaynak': {'id': 'imzaMide', 'sayi': 'conScore', 'yenilenme': 'short'}},
+    'Büyü süzgeci: komut sonunda (bossSavunma.ts ile aynı olay süzgeci), alan tetiğinde ve tepki büyüsünde. Kaynak midede kalan yerdir.', k228=True)
+pas(s, 'bottomless-stomach', 3, {'yutmaKilidi': True, 'kaynak': {'id': 'imzaMideKilit', 'sayi': 1, 'yenilenme': 'short'}}, 'Taşınca harcanır; dinlenmeye dek yutma yok.', k228=True)
+pas(s, 'hungry-hand', 3, {'acElGuc': {'bonusVurus': 1, 'geciciCan': 'pb'}}, 'Bonus vuruş: komut `bonus_strike` (Attack eyleminden sonra). Geçici can: turdaki ilk Aç El isabeti.', k228=True)
+pas(s, 'digest', 6, {'hazim': {'carpan': 3}}, 'Kısa dinlenmede ekibe geçici HP: src/rules/hazim.ts.', k228=True)
+alt[-1]['replaces'] = ['warlock:mystic-arcanum']  # Seviyeli büyü yok: Mystic Arcanum kalkar.
+for f_ in alt[-1]['features']:
+    if f_['id'] == 'hungry-hand':
+        f_['effect'] = {'type': 'free', 'status': 'ok', 'acEl': {'zar': '1d6', 'saldiri': {'5': 2}, 'zirhsizAc': ['dex', 'con']}}
+    if f_['id'] == 'toughness':
+        f_['effect'] = {'type': 'passive', 'status': 'ok', 'hpPerLevel': 2}
 
 # ---------------- Sorcerer: Dunganga ----------------
 s = 'imza_dunganga'
@@ -453,11 +534,13 @@ for p_ in [x for x in pasif if 'alwaysPrepared' in x['etki']]:
 pasif = [x for x in pasif if 'alwaysPrepared' not in x['etki']]
 
 # Kaynaklar (data/class-features.json `resources` biçimi; yüklemede birleşir, dinlenme yenilemesi oradan).
+# Görev UC-ALT-SINIF: pasif kaynakların okunur adı.
+KAYNAK_AD = {'imzaDansEs': 'Eş', 'imzaYanlisKisi': 'Yanlış Kişi', 'imzaMide': 'Dipsiz Mide (boş yer)', 'imzaMideKilit': 'Dipsiz Mide (açık)'}
 CLS = {a['id']: a['class'] for a in alt}
 kaynak = {}
 def add_res(sid, fid, k, ad):
     u = k['sayi']
-    uses = {'proficiency': True} if u == 'pb' else {'abilityMod': u, 'min': 1} if isinstance(u, str) else {'fixed': u}
+    uses = {'proficiency': True} if u == 'pb' else {'abilityScore': u[:3]} if isinstance(u, str) and u.endswith('Score') else {'abilityMod': u, 'min': 1} if isinstance(u, str) else {'fixed': u}
     rec = {'short': 'all', 'long': 'all'} if k['yenilenme'] == 'short' else {'long': 'all'}
     key = f"{CLS[sid]}/{sid}:{fid}"
     old = kaynak.get(k['id'])
@@ -468,10 +551,10 @@ def add_res(sid, fid, k, ad):
     kaynak[k['id']] = {'name': ad, 'feature': [key], 'uses': uses, 'recharge': rec}
 for e in eylem.values():
     if 'kaynak' in e:
-        add_res(e['sinif'], e['ozellik'], e['kaynak'], e.get('ad', e['ozellik']))
+        add_res(e['sinif'], e['ozellik'], e['kaynak'], KAYNAK_AD.get(e['kaynak']['id'], e.get('ad', e['ozellik'])))
 for p_ in pasif:
     if 'kaynak' in p_['etki']:
-        add_res(p_['sinif'], p_['ozellik'], p_['etki']['kaynak'], p_['ozellik'])
+        add_res(p_['sinif'], p_['ozellik'], p_['etki']['kaynak'], KAYNAK_AD.get(p_['etki']['kaynak']['id'], p_['ozellik']))
 
 out = {
     'note': 'K50: imza alt sınıflar (ev kuralı; kaynak docs/imza-alt-siniflar/). `python scripts/k50-imza-veri.py` üretir; elle düzenleme betikte. '
@@ -483,6 +566,7 @@ out = {
     'surumK54c': SURUM_K54C,
     'surumK122': SURUM_K122,
     'surumMetin': SURUM_METIN,
+    'surumUc': SURUM_UC,
     'kapaliOrtam': {'bolgeler': ['derinlikler', 'yeralti', 'hapishane'], 'varyantSozcukleri': ['karanlik', 'los', 'ic'], 'haritalar': ['kale-taht-salonu', 'kasaba-lagim', 'magara', 'magara-genis', 'dungeon', 'orman-heykel-magarasi', 'yeralti-nehri']},
     'eskiKimlik': {'baris-alani': 'imza_birlik'},
     'altSiniflar': alt,

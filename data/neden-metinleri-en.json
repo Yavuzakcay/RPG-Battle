@@ -2433,7 +2433,31 @@
   "Bu altıgende kaldırılacak 1–{1}. seviye büyü yok.": "No level 1–{1} spell in this hex to remove.",
   "Kozmik Alev Çatlağı": "Cosmic Flame Crack",
   "{1}, yön": "{1}, direction",
-  "{1}, varış altıgeni": "{1}, arrival hex"
+  "{1}, varış altıgeni": "{1}, arrival hex",
+  "Aç El: seviyeli büyü yapamazsın.": "Hungry Hand: you can't cast leveled spells.",
+  "Hazım": "Digest",
+  "{1}: {2} midesine sığmadı; büyü tam işler, bayılır ve dinlenmeye dek büyü yutamaz": "{1}: {2} did not fit in the stomach; the spell takes full effect, they pass out and can't swallow spells until a rest",
+  "Tıka Basa": "Overfull",
+  "{1}: {2} büyüsünü yuttu (mide {3}/{4})": "{1} swallowed {2} (stomach {3}/{4})",
+  "En az 1 Ritim gerekir.": "You need at least 1 Rhythm.",
+  "Dost eşin yok.": "You have no allied partner.",
+  "Yer değiştirme haritada yapılır.": "Swapping places needs a map.",
+  "Eşinle turda bir kez yer değiştirirsin.": "You swap places with your partner once per turn.",
+  "Eşin {1} ft içinde olmalı.": "Your partner must be within {1} ft.",
+  "Yeterli hareket yok (5 ft gerekir).": "Not enough movement (5 ft needed).",
+  "{1} şu an yer değiştiremez.": "{1} can't swap places right now.",
+  "{1}: 5 ft hareket": "{1}: 5 ft of movement",
+  "{1} Ritim gerekir (şu an {2}).": "You need {1} Rhythm (you have {2}).",
+  "Bardic Inspiration yok.": "No Bardic Inspiration.",
+  "Aç El": "Hungry Hand",
+  "Aç El vuruşun yok.": "You have no Hungry Hand strike.",
+  "Aç El: önce Attack eylemini yapmalısın.": "Hungry Hand: take the Attack action first.",
+  "Bu tur Aç El isabetin yok.": "No Hungry Hand hit this turn.",
+  "Aç El: Yuva turda bir kez.": "Hungry Hand: Slot works once per turn.",
+  "Midende en az 2 doluluk olmalı (şu an {1}).": "Your stomach must hold at least 2 (now {1}).",
+  "Koninin yönünü seç.": "Choose the cone's direction.",
+  "Yanlış Kişi": "Wrong Person",
+  "Kandırma": "Beguile"
  },
  "veri": {
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",
@@ -2726,6 +2750,13 @@
   "Kızıl Odak: düşman düştü": "Crimson Focus: enemy dropped",
   "Ejderha Aurası (30 ft)": "Dragon Aura (30 ft)",
   "Zihin Zarı": "Mind Die",
-  "Zihin Bıçağı": "Mind Blade"
+  "Zihin Bıçağı": "Mind Blade",
+  "Eş: Dost": "Partner: Ally",
+  "Eş: Düşman": "Partner: Enemy",
+  "Eşinle yer değiştir": "Swap places with your partner",
+  "Dans Eşi": "Dance Partner",
+  "Aç El: Yuva": "Hungry Hand: Slot",
+  "Dipsiz Mide (boş yer)": "Bottomless Stomach (free space)",
+  "Dipsiz Mide (açık)": "Bottomless Stomach (open)"
  }
 }

@@ -22,6 +22,7 @@ import { spells } from '../data';
 import { chainResist } from './chainPact';
 import { gap } from './body';
 import { spellBaseLevel, spellImmuneTo } from './bossSavunma';
+import { buyuIzi, surenYutuldu, yut, yutulur } from './glarginCore';
 import { buyuSeviyesi } from './buyuKapsam';
 import { damageProfile } from './common';
 import { saveDice } from './effectDice';
@@ -511,11 +512,15 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   // Görev HAZIRLA-HEDEF (186+): karşılık da büyünün etkisi (Fire Shield 4. seviye): büyü seviyesine bağışık saldırana işlemez.
   const seviye = e.retort.seviye ?? spellBaseLevel(e.name);
   if (hazirla186On(state) && spellImmuneTo(state, a, h.side, seviye)) return [{ type: 'spell_immune', actorId: holderId, targetId: attackerId, label: e.name, level: seviye, immuneTo: a.buyuSeviyeBagisik as number }];
+  // Görev UC-ALT-SINIF (228+): karşılık da başkasının büyüsü: Glargin bir kez yutar, süren büyünün sonraki karşılıkları işlemez.
+  if (surenYutuldu(a, holderId, e.name)) return [];
+  const y = yut(state, a, holderId, seviye, e.name, buyuIzi(holderId));
+  if (y && !y.tasti) return y.events;
   const d = rollDice(e.retort.dice, rollTag(rng, { kind: 'damage', by: holderId }));
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
   const fx = damageEffects(a, adj.amount, e.retort.type, false, rng, undefined, tekParca(d.total, adj.amount, e.retort.type));
   return [{ type: 'effect_tick', targetId: attackerId, effectId: e.id, name: e.name, damageRolls: d.rolls, appliedDamage: adj.amount, damageType: e.retort.type,
-    targetHpAfter: fx.hpAfter, effects: fx.effects, ...(e.retort.yuzeye ? { yuzeye: holderId } : {}) }];
+    targetHpAfter: fx.hpAfter, effects: fx.effects, ...(e.retort.yuzeye ? { yuzeye: holderId } : {}) }, ...(y?.events ?? [])];
 }
 
 // ---------------------------------------------------------------- Kuyruk 19: SRD canavar tepkileri (srdK19)
@@ -717,7 +722,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
   const src = state.combatants[sourceId];
   // Görev BAGISIK-TEPKI (183+): büyü seviyesine bağışık yaratık bu büyüden hasar almadı (hasarı komut sonunda düşer): tepki yok.
   const seviye = src && tepki183On(state) ? buyuSeviyesi(src.id) : null;
-  if (seviye !== null && spellImmuneTo(state, v, src?.side, seviye)) return [];
+  if (seviye !== null && (spellImmuneTo(state, v, src?.side, seviye) || yutulur(state, v, src?.id, seviye))) return [];
   // Kuyruk 19 (srdK19): Giant Octopus Ink Cloud (hasar alınca; `monsterAbilities.ts` kaydeder).
   if (hookSlots.ink && v && v.hp > 0 && globalRule(state, 'srdK19')) {
     const ink = hookSlots.ink(state, victimId, 'damaged', rng);
@@ -744,7 +749,10 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
     const extra = Math.max(0, slot.level - 1);
     const dc = (spec.dc ?? v.spellSaveDc ?? 10) + buyuEk(v, 'buyuDc') + hedefDcEk(v, src);
     // 174+: hedefli hasarlı büyü: Sanctuary türü koruma (tepki ve slot harcanmış kalır).
-    events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(state, v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }));
+    // Görev UC-ALT-SINIF (228+): Glargin tepki büyüsünü de yutar; sığmazsa büyü işler, ardından bayılır.
+    const y = yut(state, src, v.id, slot.level, spec.name, buyuIzi(v.id));
+    if (y && !y.tasti) return [...events, ...y.events];
+    events.push(...korumaliVurus(state, v.id, src.id, rng, (_id, z) => [saveDamage(state, v, src, spec.name, spec.save ?? 'dex', dc, `${2 + extra}d10`, 'fire', true, z)], { buyu: spec.name }), ...(y?.events ?? []));
     return events;
   }
   // Görev K3: Storm's Thunder: hasar verene zar kadar hasar (saldırı ya da save yok).
@@ -792,6 +800,10 @@ export function counterspellCheck(state: BattleState, caster: Combatant, spellNa
     if (!answer) continue;
     const slot = spendSlot(yapan, spec, answer, 3);
     events.push(...slot.events, reactionUsed(yapan, spec, 'cast', caster.id));
+    // Görev UC-ALT-SINIF (228+): Glargin'e yapılan Counterspell yutulur (tepki ve slot harcanır), büyüsü sürer.
+    const yk = buyuTepkisi(spec) ? yut(current, caster, r.id, Math.max(3, slot.level), spec.name, buyuIzi(r.id)) : null;
+    if (yk) events.push(...yk.events);
+    if (yk && !yk.tasti) { current = applyEvents(state, events); continue; }
     const ability = spec.save ?? 'con';
     const dc = (spec.dc ?? r.spellSaveDc ?? 10) + buyuEk(r, 'buyuDc') + hedefDcEk(r, caster);
     const save = resolveSave({ extra: saveDice(caster, ability), modifier: caster.saves[ability], dc, mode: saveMode('normal', caster, ability) }, rollTag(rng, { by: caster.id }));
