@@ -10,7 +10,13 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 **Karar: Glargin'in büyü yutması boss'un büyü bağışıklığı süzgecinin üstünde.** `yutma.ts` aynı olay listesinde o süzgecin ardından çalışır; komut, Hazırla ile salınan ve eylemsiz büyü aynı yoldan. Kalıcı alan tetikte (`zones.ts`), tepki büyüleri kendi yerinde (`reactions.ts`). Mide ve taşma kilidi sınıf kaynağı: savaşlar arası taşınması ve dinlenmede boşalması ek kod istemedi.
 
-**Yorumlar (metnin boş bıraktığı yerler):**
+**Glargin güçlendirildi (kullanıcı kararı; sürüm 228 içinde):** Dayanıklılık (azami can Warlock seviyesi başına +2, `hpPerLevel`), Attack eyleminden sonra bonus eylemle bir silahsız vuruş daha (`bonus_strike`), turdaki ilk Aç El isabetinde yeterlilik bonusu kadar geçici can. Yorumlar: Attack hangi silahla yapılırsa yapılsın bonus vuruşu açar ve saldırıların arasında da kullanılır; ilk isabet başkasının turundaki fırsat saldırısında ayrıca sayılır; daha yüksek geçici can varsa o kalır; çoklu sınıfta yalnız Warlock seviyesi.
+
+**Frostcrescent Greatsword (228+):** 10 ft yavaşlatma yalnız Ayaz Hilali atışının isabetinde (`hiz` ilkelinde `s228.saldiriAdi`; 222'nin buz kuralıyla aynı). Kılıç yüklüyken atılan başka ok yavaşlatmaz. 227 ve altı aynen.
+
+**Hizalanma metni:** "Yüzsüz Ayna"nın İngilizcesi "Unshapen Mirror".
+
+**Yorumlar (metnin boş bıraktığı yerler; kullanıcı hepsini onayladı):**
 - Kandırma Charmed durumu değil (bağışık yaratıkta da işler); senin saldırın ıska geçse de biter, dostununki bitirmez.
 - Gerçek Suret tek düşmana. Yeni eş seçilince eski eş biter.
 - DC'ler CHA; Geri Kusma'da CON ile CHA'dan yüksek olan.
@@ -32,7 +38,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 **Sürüm:** 227 bu iş sürerken birleşen BICIM-KALAN'ın; bizimki 228 (kullanıcı kararı). 227 kayıtları BICIM-KALAN kurallarıyla oynar, üç alt sınıfın özellikleri 228'de başlar.
 
-**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF"; ayar yapılmadı. Glargin iki kez ölçüldü: ilkinde partideki Warlock'un puanları CHA'ya göreydi (%13), ikincisinde DEX ve CON'a göre (%15); Zebani %43.
+**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF". Glargin üç kez ölçüldü: partideki Warlock'un puanları CHA'ya göreyken %13, DEX ve CON'a göre %15, güçlendirmeden sonra aynı puanlarla %21; Zebani %43. Kullanıcı kararıyla başka ayar yapılmadı.
 
 ## BICIM-KALAN: füzyon biçiminin yüzmesi, sivrisinek biçiminin yapışması, Polymorph biçim seçici (2026-12-31; kural sürümü 227, kayıt sürümü aynı)
 
