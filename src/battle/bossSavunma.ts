@@ -17,7 +17,7 @@ import { silahTabani } from '../rules/silahKimlik';
 import data from '../../data/boss-savunma.json';
 import { spells } from '../data';
 import { bossAtolyeOn } from './bossAtolyeSurum';
-import { alanIzi, glarginMi, yut, type Yutma } from './glarginCore';
+import { alanIzi, baygin0, glarginMi, yut, type Yutma } from './glarginCore';
 import { isMagicStriker } from './magicStrike';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CombatantAttack, Command, ExtraDamage, Side, SpellZone } from './types';
 import { adjustDamage, type DamageProfile } from '../rules/damage';
@@ -104,7 +104,7 @@ export function zoneSpellImmune(state: BattleState, z: SpellZone, c: Combatant):
 
 /** Görev UC-ALT-SINIF (228+): alanın tetiği bu Glargin'e gelince (büyü alanı, yapan başkası); kural işlemiyorsa null, daha önce yutulmuşsa boş yutma. */
 export function alanYut(state: BattleState, z: SpellZone, c: Combatant): Yutma | null {
-  if (!glarginMi(state, c) || z.casterId === c.id || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return null;
+  if (!glarginMi(state, c) || baygin0(state, c) || z.casterId === c.id || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return null;
   if (c.traitTurns?.[alanIzi(z.id)]) return { tasti: false, events: [] };
   return yut(state, c, z.casterId, z.slotLevel ?? 0, z.name, alanIzi(z.id), { id: z.spellId, ad: z.name });
 }

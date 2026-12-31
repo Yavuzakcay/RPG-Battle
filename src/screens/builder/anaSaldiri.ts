@@ -3,9 +3,11 @@
  * DOKUNMA'dan beri, seçili saldırı cantrip'leri: Wizard'da Quarterstaff değil Fire Bolt yazar. Yalnız özet metnidir; büyüye eklenen
  * sınıf güçleri (Agonizing Blast, Potent Spellcasting) sayılmaz.
  */
-import { combatantFromSheet } from '../../battle/create';
+import { combatantFromSheet, defaultRuleVersion } from '../../battle/create';
 import { kartSecenekleri } from '../../battle/weapons';
-import type { Combatant } from '../../battle/types';
+import { acElDurumu, acElGuncel } from '../../battle/glarginCore';
+import { acElMetni } from '../../ui/acElMetni';
+import type { BattleState, Combatant } from '../../battle/types';
 import { spells } from '../../data';
 import { t } from '../../i18n';
 import { savasSilahAdi } from '../../ui/esyaGorunumu';
@@ -43,7 +45,10 @@ export function mainAttack(sheet: CharacterSheet): string {
   const b = t().builder;
   // Görev KUSANMA: büyülü silah da, eşya bonusu ve özellikleriyle (savaştaki seçenekler).
   const cb = ((): Combatant | null => { try { return combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' }); } catch { return null; } })();
-  const options = kartSecenekleri(cb?.weaponOptions ?? []).filter((o) => o.weaponId !== 'unarmed-strike' && !o.spell && !/ \(fırlatma/.test(o.label));
+  // GLARGIN-MIDE: Aç El'li karakterde silahsız vuruş da ana saldırı adayı (zarı o anki ellere göre).
+  const durum = { kuralSurumu: defaultRuleVersion() } as BattleState;
+  const options = kartSecenekleri(cb?.weaponOptions ?? []).filter((o) => (o.weaponId !== 'unarmed-strike' || !!(cb && acElDurumu(durum, cb, o))) && !o.spell && !/ \(fırlatma/.test(o.label))
+    .map((o) => (cb ? acElGuncel(durum, cb, o) : o));
   let d: ReturnType<typeof deriveStats> | null = null;
   try { d = deriveStats(sheet); } catch { /* eksik karakter: yalnız silahlar */ }
   const cantrip = d ? enIyiCantrip(sheet, d) : null;
@@ -52,6 +57,7 @@ export function mainAttack(sheet: CharacterSheet): string {
   const best = options.reduce((x, y) => (averageDamage(y.damage) > averageDamage(x.damage) ? y : x));
   if (cantrip && cantrip.beklenen > averageDamage(best.damage) * vurus) return cantrip.metin;
   const offHand = cb?.offHandOption;
-  return b.sumAttack(best.twoHands ? `${savasSilahAdi(cb!, best.label)} ${b.twoHanded}` : savasSilahAdi(cb!, best.label), mod(best.attackBonus), `${best.damage} ${tur(best.damageType)}`.trim())
+  const el = cb ? acElDurumu(durum, cb, best) : null;
+  return (el ? `${acElMetni(el)} · ` : '') + b.sumAttack(best.twoHands ? `${savasSilahAdi(cb!, best.label)} ${b.twoHanded}` : savasSilahAdi(cb!, best.label), mod(best.attackBonus), `${best.damage} ${tur(best.damageType)}`.trim())
     + (offHand ? ` ${b.sumOffHand(savasSilahAdi(cb!, offHand.label.replace(/ \(.*\)$/, '')), offHand.damage)}` : '');
 }

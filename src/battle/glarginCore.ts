@@ -10,6 +10,8 @@ import { byLevel, hasImza, imzaLevelOf, imzaOn, imzaPasifler } from './imzaCore'
 import { buyuProfili, type BuyuIpucu } from './mideKanca';
 import { mideOn } from './mideSurum';
 import { ucOn } from './ucAltSinifSurum';
+import weaponData from '../../data/weapons.json';
+import { silahTabani } from '../rules/silahKimlik';
 import { resourceLeft, type ActiveEffect, type AttackOption, type BattleEvent, type BattleState, type Combatant } from './types';
 
 export const GLARGIN = 'imza_glargin';
@@ -24,9 +26,12 @@ export const midede = (c: Combatant): number => Math.max(0, (c.mideEnCok ?? 0) -
 
 const pasif = (c: Combatant, alan: string): Record<string, unknown> | undefined => imzaPasifler(c).find((p) => p.sinif === GLARGIN && p.etki[alan] !== undefined)?.etki;
 
+/** Görev GLARGIN-MIDE (229+): 0 HP'deyken Dipsiz Mide çalışmaz (büyü yutulmaz, yer doldurmaz, taşırmaz). */
+export const baygin0 = (state: BattleState, c: Combatant): boolean => mideOn(state) && c.hp <= 0;
+
 /** Şu an yutabildiği en yüksek büyü seviyesi; yutamıyorsa (kilitli, ölü, bu sürümde yok) null. */
 export function yutmaSiniri(state: BattleState, c: Combatant | undefined): number | null {
-  if (!glarginMi(state, c) || c.life === 'dead' || resourceLeft(c, KILIT) < 1) return null;
+  if (!glarginMi(state, c) || c.life === 'dead' || baygin0(state, c) || resourceLeft(c, KILIT) < 1) return null;
   const y = pasif(c, 'yutma')?.yutma as { seviye: Record<string, number> } | undefined;
   return byLevel(y?.seviye, imzaLevelOf(c, GLARGIN)) ?? null;
 }
@@ -110,3 +115,42 @@ export function acElVurusu(state: BattleState, c: Combatant): AttackOption | nul
 /** Bonus vuruş yapılabilir mi (`tur`: bu turun anahtarı); sorun yoksa null. */
 export const acElBonusProblem = (state: BattleState, c: Combatant, tur: string): string | null =>
   !acElVurusu(state, c) ? 'Aç El vuruşun yok.' : c.traitTurns?.[SALDIRI_IZI] !== tur ? 'Aç El: önce Attack eylemini yapmalısın.' : null;
+
+// ---- Görev GLARGIN-MIDE (229+): Aç El zarı elindekine göre ----
+
+const BOS_EL_SILAHLARI = weaponData as Array<{ id: string; bosEl?: boolean }>;
+/** Silah eli dolu sayılır mı (`data/weapons.json` `bosEl`: eldiven silahı boş el sayılır). */
+const eliDoldurur = (weaponId: string): boolean => !BOS_EL_SILAHLARI.find((w) => w.id === silahTabani(weaponId))?.bosEl;
+
+/** İki eli de boş mu: silah, takılı kalkan ve büyü odağı yok (bırakılan silah sayılmaz); biçimdeyken eller boş. */
+export function ellerBos(c: Combatant): boolean {
+  if (c.shape) return true;
+  if ((c.shieldHeld && !c.shieldOff) || c.odakElde) return false;
+  return !c.weaponOptions.some((o) => o.weaponId && !o.spell && !o.beast && o.weaponId !== 'unarmed-strike' && o.weaponId !== 'improvised'
+    && !o.weaponId.startsWith('shield#') && !(c.dropped ?? []).includes(o.weaponId) && eliDoldurur(o.weaponId));
+}
+
+/** Eller boşken geçerli zar (Warlock seviyesiyle; `data/imza.json` pasifi `acElGuc.bosZar`). */
+export function acElBosZar(c: Combatant): string | undefined {
+  return byLevel((pasif(c, 'acElGuc')?.acElGuc as { bosZar?: Record<string, string> } | undefined)?.bosZar, imzaLevelOf(c, GLARGIN)) ?? undefined;
+}
+
+export const zarOrtalamasi = (z: string): number => { const m = /^(\d+)d(\d+)/.exec(z); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : 0; };
+
+/**
+ * Silahsız vuruşun o anki Aç El zarı: eller boşsa (ve ortalaması büyükse) boş el zarı; doluyken seçenek aynen. Doğal silah
+ * (biçim) `imzaGlargin.ts` `acElSecenek`'te. `neden`: kartta ve menüde yazılan durum.
+ */
+export function acElGuncel(state: BattleState, c: Combatant, o: AttackOption): AttackOption {
+  if (o.weaponId !== 'unarmed-strike' || o.spell || !mideOn(state) || !glarginMi(state, c) || !ellerBos(c)) return o;
+  const bos = acElBosZar(c), su = /^\d+d\d+/.exec(o.damage)?.[0] ?? '';
+  return bos && zarOrtalamasi(bos) > zarOrtalamasi(su) ? { ...o, damage: o.damage.replace(/^(\d+d\d+)?\d*/, bos) } : o;
+}
+
+/** Kartta ve menüde yazılacak durum: o anki Aç El zarı ve eller boş mu; bu vuruş Aç El değilse ya da 228 ve altıysa null. */
+export function acElDurumu(state: BattleState, c: Combatant, o: AttackOption): { zar: string; bos: boolean } | null {
+  if (!mideOn(state) || !acElMi(state, c, o)) return null;
+  const bos = ellerBos(c), su = acElGuncel(state, c, o).damage, tablo = o.beast && bos ? acElBosZar(c) : undefined;
+  const zar = /^\d+d\d+/.exec(su)?.[0] ?? '';
+  return { zar: tablo && zarOrtalamasi(tablo) > zarOrtalamasi(zar) ? tablo : zar, bos };
+}

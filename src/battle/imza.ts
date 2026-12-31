@@ -34,8 +34,9 @@ import { unbrokenGuard } from './imzaBirlik';
 import { metinDuzeltOn } from './metinDuzeltSurum';
 import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
-import { degisEvents, degisProblem, ritimOf, ritimYaz, tempoEvents, tempoProblem } from './imzaDans';
+import { withDans, degisEvents, degisProblem, ritimOf, ritimYaz, tempoEvents, tempoProblem } from './imzaDans';
 import { gegirtiEvents, gegirtiProblem, midede } from './glarginCore';
+import { mideOn } from './mideSurum';
 import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaKonisi, kusmaProblem, withGlargin } from './imzaGlargin';
 import type { AreaTargetSpec } from './areaAttack';
 import './imzaSuret';
@@ -69,6 +70,8 @@ export interface ImzaSpec {
   agirlikSeviye?: Record<string, string[]>; hedefVeHex?: boolean; engel?: string; enCokHex?: number; enCokFt?: number;
   /** Kuyruk K54b: eylemin geçerli olduğu kural sürümü aralığı (eski kayıt kendi sürümünün eylemini görür). */
   surumMin?: number; surumMax?: number;
+  /** Görev GLARGIN-MIDE: 229+ savaşta kaydın üstüne yazılan alanlar. */
+  s229?: Partial<ImzaSpec>;
   /** Kuyruk K54b: özel eylem parametreleri (sayılar veride). */
   param?: Record<string, unknown>;
   /** Kuyruk K54b: yedek kaynak (ücretsiz kullanım bitince; Ninni → 1 Büyücülük Puanı). */
@@ -92,7 +95,8 @@ export { imzaId, imzaOn, isImza };
 /** Eylem kaydı bu savaşın kural sürümünde: 200+ savaşta `metin` alanları kaydın üstüne yazılır (kimlik ve etki kimliği aynı). */
 export function specAt(key: string, state: Pick<BattleState, 'kuralSurumu'>): ImzaSpec | undefined {
   const spec = IMZA_SPECS[key];
-  return spec?.metin && metinDuzeltOn(state) ? { ...spec, ...spec.metin } : spec;
+  const m = spec?.metin && metinDuzeltOn(state) ? { ...spec, ...spec.metin } : spec;
+  return m?.s229 && mideOn(state) ? { ...m, ...m.s229 } : m;
 }
 const mod = (c: Combatant, a: string) => (c.modifiers as Record<string, number>)[a] ?? 0;
 const bardicDie = (c: Combatant): string => {
@@ -172,7 +176,7 @@ export function withImza(state: BattleState): BattleState {
       return acc;
     }, { ...(withFx0.senses ?? {}) }) } : withFx0;
     // Görev UC-ALT-SINIF (228+, Glargin): seviyeli büyüler kalkar.
-    const son = withGlargin(state, withFx);
+    const son = withGlargin(state, withDans(state, withFx));
     // Kuyruk K54c: Yaralı Kalp tavanı (Moral kapalıyken Yıpranma havuzu aynı alanlarla).
     const wh = woundedHeartPatch(state, son);
     combatants[id] = wh ? { ...son, ...wh } : son;

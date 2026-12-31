@@ -156,7 +156,8 @@ export function unarmedStrikeOption(sheet: CharacterSheet): AttackOption | null 
   const ma = martialArtsDie(sheet);
   const d = deriveStats(sheet);
   // Görev UC-ALT-SINIF (Glargin Aç El): silahsız vuruş DEX ile, 1d6 (Martial Arts zarı büyükse o).
-  const el = isMultiSheet(sheet) ? mcImpl().kit(sheet).acEl : classKit(sheet.classId, sheet.level, sheet.subclassId).acEl;
+  // GLARGIN-MIDE (229+): kit zarı elde silah/kalkan varkenki; eller boşken büyüğü savaşta (`glarginCore.acElGuncel`).
+  const el = isMultiSheet(sheet) ? mcImpl().kit(sheet).acEl : classKit(sheet.classId, sheet.level, sheet.subclassId, {}, !!sheet.uc229Eski).acEl;
   if (el && !(ma && Number(ma.die.split('d')[1]) > Number(el.zar.split('d')[1]))) {
     const dex = d.modifiers.dex;
     return {

@@ -1922,6 +1922,8 @@ export const TR_EXTRA = {
     fxDensity: (d: string): string => `Efekt yoğunluğu: ${({ low: 'düşük', medium: 'orta', high: 'yüksek' } as Record<string, string>)[d] ?? d}`, changeMap: 'Harita değiştir', toSetup: 'Kuruluma dön', newBattle: 'Yeni savaş', endVideoSkip: 'Sonuca geç (dokun)', bossIntroSkip: 'Haritaya geç (dokun)',
     /** Görev MENU-HASAR-HAK: menü satırının özeti ve kalan hak. */
     menuOzet: {
+      // GLARGIN-MIDE: Aç El zarının nedeni (kart ve menü).
+      acElBos: (zar: string): string => `ellerin boş: ${zar}`, acElDolu: (zar: string): string => `elin dolu (silah, kalkan ya da odak): ${zar}`,
       ort: (n: string): string => `ort. ${n}`, can: 'can', gecici: 'geçici can', herTur: 'her tur',
       kosullu: (s: string, ad?: string): string => `${s} koşullu${ad ? ` (${ad})` : ''}`,
       isabet: (s: string): string => `isabet ${s}`, dc: (yetenek: string, dc: number): string => `${yetenek} DC ${dc}`, alan: (ft: number, sekil: string): string => `${ft} ft ${sekil}`,

@@ -27,6 +27,7 @@ import { gemImzaAiCommand } from './gemImza';
 import { gemOmegaTekTur, gemSpec } from './gemImzaCore';
 import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
+import { mideOn } from './mideSurum';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
 import { dengeSifirOn } from './dengeSifirSurum';
@@ -173,7 +174,7 @@ import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { ritimYuruyusu, ucAdimi, type UcYardim } from './ai/uc228';
-import { yutulur } from './glarginCore';
+import { glarginMi, yutulur } from './glarginCore';
 import { hasImza } from './imzaCore';
 import { ANA_KEY, anaZamani, GAZE_KEY, SPIDER_KEY } from './karadul';
 import { karadulAna } from './karadulBicim';
@@ -2560,7 +2561,8 @@ function kararVer(state: BattleState): Command {
   const mountCmd = mountDecision(state, actor, (c) => tryCmd(state, actor, c).ok);
   if (mountCmd) return mountCmd;
   // Görev KARAR104-KALAN A7 (104+): bayılınca düşen kendi silahını yerden alır (turda serbest nesne etkileşimi).
-  const dropped = ownDroppedNear(state, actor);
+  // GLARGIN-MIDE (229+): Glargin silah kuşanmaz (boş eller Aç El zarını büyütür).
+  const dropped = mideOn(state) && glarginMi(state, actor) ? undefined : ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
   // Görev ZEMIN-SRD (225+): şiddetli rüzgârda havadaysa hareketi varken önce iner (turu havada bitiren düşer).

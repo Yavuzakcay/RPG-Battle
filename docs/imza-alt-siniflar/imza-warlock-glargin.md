@@ -11,7 +11,19 @@ Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glargi
   Bir yapım bir kez doldurur (iz `traitTurns`: `glargin:alan:<alan>`, `glargin:buyu:<yapan>`). Süzgeç boss'un büyü bağışıklığının üstünde
   (`bossSavunma.ts` `buyuBilgisi`, `touches`): hedefli büyü, alan büyüsü, kalıcı alan, Counterspell, Hellish Rebuke, Fire Shield karşılığı,
   eylemsiz canavar büyüsü, Hazırla ile salınan büyü.
-- **S3 · Aç El / Hungry Hand:** silahsız 1d6 + DEX Bludgeoning; doğal silahta (biçim) DEX, tür aynı, zarlardan ortalaması büyük olan. Zırhsız AC
+- **0 HP (229+):** mide çalışmaz: büyü yutulmaz, yer doldurmaz, taşırmaz; dostun iyileştirmesi kaldırır. *At 0 HP the stomach does not work.*
+- **Sürdürülen büyü (229+):** büyü adıyla tanınır; "(tekrar)" etiketi mideyi ikinci kez doldurmaz (Call Lightning hatası).
+- **S3 · Aç El / Hungry Hand:** silahsız DEX Bludgeoning; doğal silahta (biçim) DEX, tür aynı, zarlardan ortalaması büyük olan. Zar (229+;
+  228: hep 1d6):
+
+  | Warlock seviyesi / level | 3 | 5 | 11 | 17 |
+  |---|---|---|---|---|
+  | Elde silah ya da kalkan / holding a weapon or shield | 1d6 | 1d8 | 1d10 | 1d12 |
+  | İki el boş / both hands empty | 1d8 | 1d10 | 1d12 | 2d8 |
+
+  Boş el: ana ve yan elde silah, kalkan ya da büyü odağı (küçük asa) kuşanılmamış; yakalama tutmak, eldiven ve çantadaki silah bozmaz; biçimdeyken
+  eller boş. Eldiven silah ailesi gelince `data/weapons.json` kaydında `bosEl: true`. *Empty hands: no weapon, shield or spell focus equipped.*
+  Hazır donanım silah, kalkan ve odak önermez; yapay zekâ yerden silah almaz. Zırhsız AC
   10 + DEX + CON. 5. seviyede iki saldırı. Seviyeli büyü yok (Mystic Arcanum kalkar; savaş başında listeden düşer, komut reddedilir). İsabetten
   sonra "Aç El: Yuva": Pact yuvası seviyesi × 1d8 Force, turda bir, kritikte iki kat. Attack eyleminin yapıldığı turda bonus eylemle bir silahsız
   vuruş daha (komut `bonus_strike`, menüde "Aç El vuruşu"; Attack hangi silahla yapılmış olursa olsun). Bir turdaki ilk Aç El isabetinde yeterlilik

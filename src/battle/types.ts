@@ -1359,6 +1359,8 @@ export interface Combatant {
   metalArmor?: boolean;
   /** Kuyruk A7: kalkan taşıyor (karakterde; Flame Blade boş el denetimi). */
   shieldHeld?: boolean;
+  /** GLARGIN-MIDE (229+): büyü odağı kuşanılı (yalnız Aç El'li savaşçıda; eller boş sayılmaz). */
+  odakElde?: true;
   /** Görev KUSANMA PR 2: giyilen büyülü zırh ve kalkan (ikon kimliği ve görünen ad; yalnız çekmecede yazar, kural okumaz). */
   giyilen?: Array<{ id: string; ad: string }>;
   /** KARAR101 (sürüm 101+): kalkanın AC katkısı (kalkan + eşya `shieldAcBonus`; tak/çıkar komutu `shield_toggle`). */

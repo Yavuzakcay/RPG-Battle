@@ -9,7 +9,16 @@ import { alanIzi, buyuIzi, HAZIM, islemediNotu, surenYutuldu, yut, yutmaSiniri }
 // GLARGIN-MIDE (229+): büyünün bağışıklık/direnç sorgusu (yaprak `glarginCore.ts`'e kaydolur).
 import './glarginProfil';
 import { ucOn } from './ucAltSinifSurum';
-import type { BattleEvent, BattleState, Command } from './types';
+import { mideOn } from './mideSurum';
+import { heldFollow } from './spellVersion';
+import type { BattleEvent, BattleState, Combatant, Command } from './types';
+
+/** Komutun büyüsünün adı: yapımda komuttaki, sürdürmede tutulan ya da konsantrasyondaki (saklı büyüde olayın etiketi). */
+function buyuAdi(before: BattleState, cmd: Extract<Command, { type: 'cast_spell' | 'spell_followup' }>, b: { caster: Combatant; label: string }): string {
+  if (cmd.type === 'cast_spell') return cmd.spellName;
+  if (cmd.choice === 'sakli') return b.label;
+  return (heldFollow(before, b.caster) ?? b.caster.concentration)?.spell ?? b.label;
+}
 
 export function yutmaSuzgeci(before: BattleState, cmd: Command, events: readonly BattleEvent[]): BattleEvent[] | null {
   if (!ucOn(before) || (cmd.type !== 'cast_spell' && cmd.type !== 'spell_followup')) return null;
@@ -25,14 +34,15 @@ export function yutmaSuzgeci(before: BattleState, cmd: Command, events: readonly
     const izli = out.some((e) => e.type === 'trait_turn' && e.actorId === c.id && e.trait.startsWith('glargin:alan:'));
     const tasti = out.some((e) => e.type === 'feature_used' && e.actorId === c.id && e.feature === 'imzaMideKilit');
     if (tasti || !out.some(dokunan)) continue;
+    // GLARGIN-MIDE (229+): yapım olayın etiketiyle ("… (tekrar)") değil büyünün adıyla tanınır; iz de adla yazılır.
+    const adli = mideOn(before) ? buyuAdi(before, cmd, b) : b.label;
     // Sürdürülen büyünün sonraki vuruşu: aynı yapım bir kez doldurur, işlemez.
-    const suren = cmd.type === 'spell_followup' && surenYutuldu(before.combatants[c.id], b.caster.id, b.label);
+    const suren = cmd.type === 'spell_followup' && surenYutuldu(before.combatants[c.id], b.caster.id, adli);
     // 229+: seçilen tür komuttan (sürdürmede olaylardan): olayların bu yaratığa getirdiği türler de büyünün türü.
     const ek = out.flatMap((e) => (dokunan(e) && 'damageType' in e && typeof e.damageType === 'string' && e.damageType ? [e.damageType] : []));
     const secim = cmd.type === 'cast_spell' ? cmd.choice : undefined;
-    // Sürdürmenin olay etiketi "… (tekrar)" olabilir: büyü adıyla sorulur.
-    const ad = cmd.type === 'cast_spell' ? cmd.spellName : b.caster.concentration?.spell ?? b.label;
-    const r = izli || suren ? { tasti: false, events: [] as BattleEvent[] } : yut(before, c, b.caster.id, b.level, b.label, buyuIzi(b.caster.id), { ad, ek, ...(secim ? { secim } : {}) });
+    const ad = buyuAdi(before, cmd, b);
+    const r = izli || suren ? { tasti: false, events: [] as BattleEvent[] } : yut(before, c, b.caster.id, b.level, adli, buyuIzi(b.caster.id), { ad, ek, ...(secim ? { secim } : {}) });
     if (!r) continue;
     degisti = true;
     if (r.tasti) {
@@ -48,10 +58,10 @@ export function yutmaSuzgeci(before: BattleState, cmd: Command, events: readonly
       if (e.type === 'attack_resolved' && e.actorId === b.caster.id) yeni.push({ ...e, hit: false, critical: false, damageRolls: [], rawDamage: 0, appliedDamage: 0, damageNote: 'immune', targetHpAfter: before.combatants[c.id]?.hp ?? 0, effects: [], extra: undefined });
     }
     // Yapımda kurulan alanlar da artık ona işlemez.
-    const alanlar = izli || suren || ('bagisik' in r && r.bagisik) ? [] : out.flatMap((e): BattleEvent[] => (e.type === 'zone_created' ? [{ type: 'trait_turn', actorId: c.id, trait: alanIzi(e.zone.id), key: b.label }] : []));
+    const alanlar = izli || suren || ('bagisik' in r && r.bagisik) ? [] : out.flatMap((e): BattleEvent[] => (e.type === 'zone_created' ? [{ type: 'trait_turn', actorId: c.id, trait: alanIzi(e.zone.id), key: adli }] : []));
     const at = b.cast ? yeni.findIndex((e) => e === b.cast) : -1;
     // Yapımın alan tetiği "işlemedi" notunu zaten yazdıysa yinelenmez.
-    const notVar = 'bagisik' in r && r.bagisik && yeni.some((e) => e.type === 'map_note' && e.text === islemediNotu(c, b.label));
+    const notVar = 'bagisik' in r && r.bagisik && yeni.some((e) => e.type === 'map_note' && e.text === islemediNotu(c, adli));
     out = [...yeni.slice(0, at + 1), ...(notVar ? [] : r.events), ...alanlar, ...yeni.slice(at + 1)];
   }
   return degisti ? out : null;

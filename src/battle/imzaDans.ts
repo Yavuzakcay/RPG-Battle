@@ -14,6 +14,7 @@ import { yerlesmeSorunu } from './movement';
 import { applyEvents, speedHexes } from './reduce';
 import { registerCommandEnd, registerTurnEnd } from './turnHooks';
 import { ucOn } from './ucAltSinifSurum';
+import { mideOn } from './mideSurum';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 
 export const DANS = 'imza_dans';
@@ -86,8 +87,15 @@ export function tempoEvents(state: BattleState, me: Combatant, p: Record<string,
 export function ritimYaz(state: BattleState, c: Combatant, n: number): BattleEvent[] {
   const id = `${RITIM}${c.id}`;
   if (n <= 0) return c.effects?.some((e) => e.id === id) ? [{ type: 'effect_ended', targetId: c.id, effectId: id, name: 'Ritim', reason: 'used' }] : [];
+  return [{ type: 'effect_added', targetId: c.id, effect: ritimEtkisi(state, c, n) }];
+}
+function ritimEtkisi(state: BattleState, c: Combatant, n: number): ActiveEffect {
   const birim = Number((imzaPasifler(c).find((p) => p.sinif === DANS && p.etki.ritim)?.etki.ritim as { saldiri: number } | undefined)?.saldiri ?? 1);
-  return [{ type: 'effect_added', targetId: c.id, effect: { id, name: 'Ritim', sourceId: c.id, ritim: n, dice: { on: ['attack'], die: String(n * birim), sign: 1 }, icon: '♪', until: state.round + 100000 } as ActiveEffect }];
+  return { id: `${RITIM}${c.id}`, name: 'Ritim', sourceId: c.id, ritim: n, dice: { on: ['attack'], die: String(n * birim), sign: 1 }, icon: '♪', until: state.round + 100000 } as ActiveEffect;
+}
+/** Görev GLARGIN-MIDE (229+): savaş 1 Ritimle başlar (`imza.ts` `withImza`). */
+export function withDans(state: BattleState, c: Combatant): Combatant {
+  return mideOn(state) && dansMi(state, c) ? { ...c, effects: [...(c.effects ?? []), ritimEtkisi(state, c, 1)] } : c;
 }
 
 // Yürüyüş: kendi turunda yürünen yol birikir; 15 ft dolunca 1 Ritim (turda bir, en çok 3).
@@ -103,8 +111,8 @@ registerCommandEnd((_before, next, events) => {
   if (p && once < p.yolFt && son >= p.yolFt && ritimOf(me) < p.enCok) out.push(...ritimYaz(next, me, ritimOf(me) + 1));
   return out;
 });
-// Hiç yürümeden biten tur Ritmi sıfırlar.
+// Hiç yürümeden biten tur 1 Ritim düşürür (228: sıfırlar).
 registerTurnEnd((state, id) => {
   const me = state.combatants[id];
-  return dansMi(state, me) && ritimOf(me) > 0 && dansYolu(state, me) === 0 ? ritimYaz(state, me, 0) : [];
+  return dansMi(state, me) && ritimOf(me) > 0 && dansYolu(state, me) === 0 ? ritimYaz(state, me, mideOn(state) ? ritimOf(me) - 1 : 0) : [];
 });

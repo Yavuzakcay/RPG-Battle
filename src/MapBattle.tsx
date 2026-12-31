@@ -169,7 +169,8 @@ import { actionHint, actionTip } from './ui/actionHints';
 import { contextStarters } from './ui/contextActions';
 import { sarjBekler } from './battle/nefesKip';
 import { mountControlled } from './battle/binekMb2';
-import { acElVurusu } from './battle/glarginCore';
+import { acElDurumu, acElVurusu } from './battle/glarginCore';
+import { acElEtiketi } from './ui/acElMetni';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
 import { BuyuOzeti, BuyuSekmesi, HedefOncesi, Kap, OgeOzeti, ogeMetni, ortakHak } from './ui/MenuSatirlari';
 import type { KartIstegi } from './ui/bilgi/kart';
@@ -2392,7 +2393,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
       reason: why({ type: 'bonus_strike', actorId, targetId: '' }) ?? undefined,
       act: () => { reset(); setMode('strike'); setMenuOpen(false); } }] : []),
     // Görev UC-ALT-SINIF (Glargin): Attack eyleminden sonra bonus eylemle bir Aç El vuruşu.
-    ...(!actor.bonusStrike && acElVurusu(state, actor) ? [{ key: 'ac-el', label: N.acEl,
+    ...(!actor.bonusStrike && acElVurusu(state, actor) ? [{ key: 'ac-el', label: acElEtiketi(N.acEl, acElDurumu(state, actor, acElVurusu(state, actor) as AttackOption)),
       reason: why({ type: 'bonus_strike', actorId, targetId: '' }) ?? undefined,
       act: () => { reset(); setMode('strike'); setMenuOpen(false); } }] : []),
     ...(actor.focusActions ?? []).map((a) => ({ key: a.id, label: N.focusName[a.id] ?? a.name,

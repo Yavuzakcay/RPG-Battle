@@ -81,6 +81,8 @@ describe('veri', () => {
 describe('önerilen donanım', () => {
   /** Görev UC-ALT-SINIF: yadigâr ikonu bekleyen üç alt sınıf (yadigâr kaydı yok). */
   const YENI: Record<string, string[]> = { bard: ['imza_dans'], warlock: ['imza_binbir_suret', 'imza_glargin'] };
+  /** GLARGIN-MIDE: elleri boş dövüşen alt sınıf: silah, kalkan ve odak önerilmez. */
+  const BOS_ELLI = ['imza_glargin'];
   const TUM = () => classes.flatMap((c) => [...Object.keys(KAYIT[c.id]!), ...(YENI[c.id] ?? [])].map((a) => [c.id, a] as const));
   it.each([1, 3, 5, 11, 17, 20])('124 alt sınıf, %i. seviye: dört yer dolu, yetkin, sayı ve uyum sınırı aşılmaz, taş yalnız kendi silahına', (L) => {
     expect(TUM()).toHaveLength(124);
@@ -90,6 +92,7 @@ describe('önerilen donanım', () => {
       if (!YENI[cls]?.includes(alt)) expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
       expect(sorun(c), ad).toEqual([]);
       expect(isAutoKit(c), ad).toBe(true);
+      if (acik && BOS_ELLI.includes(alt)) { expect([s.weapons ?? [], s.shield, ...evreler(s)], ad).toEqual([[], false, 0, 0, 0]); continue; }
       // Dört yer: her yerde tek eşya; ana evre önce büyür, öbürleri 11'de 4., 17'de 6. evre.
       const [ana, yan, kalkan] = evreler(s), buyuk = takimEvresi('ana', L), obur = takimEvresi('yan', L);
       expect([ana, yan, kalkan], ad).toEqual([buyuk, obur, obur]);
@@ -187,13 +190,13 @@ describe('önerilen donanım', () => {
   });
   it('124 alt sınıf × 5, 11, 17, 20: dört taş yeri de dolu (Warlock Pact of the Blade ile ve onsuz)', () => {
     const PAKT = 'pact-of-the-blade', bos: string[] = [];
-    for (const [cls, alt] of TUM()) for (const L of [5, 11, 17, 20]) {
+    for (const [cls, alt] of TUM().filter(([, a]) => !BOS_ELLI.includes(a))) for (const L of [5, 11, 17, 20]) {
       const c = yeni(cls, alt, L), inv = c.sheet.invocations ?? [];
       const haller = cls !== 'warlock' ? [c.sheet] : [[...inv.filter((x) => x !== PAKT).slice(1), PAKT], inv.filter((x) => x !== PAKT)].map((invocations) => afterStep(c, { ...c, sheet: { ...c.sheet, invocations } }, true).sheet);
       for (const s of haller) {
         const h = new Set(socketHosts(s).map((x) => x.yer)), dolu: Record<string, boolean> = { ana: !!yerde(s, 'ana'), yan: !!yerde(s, 'yan'), kalkan: !!yerde(s, 'kalkan'), govde: L < 11 || h.has('govde') };
         for (const [y, var_] of Object.entries(dolu)) if (!var_) bos.push(`${cls}/${alt} ${L}${cls === 'warlock' ? (s.invocations?.includes(PAKT) ? ' pakt' : ' paktsız') : ''}: ${y}`);
-        if (cls === 'warlock') expect(aileler(s)[0], `${alt} ${L}`).toBe(['muhterem', 'paradoks'].includes(alt) ? 'arcane-staff' : ['imza_astrolog', 'imza_glargin'].includes(alt) || !s.invocations?.includes(PAKT) ? 'eye-medallion' : 'pact-blade');
+        if (cls === 'warlock') expect(aileler(s)[0], `${alt} ${L}`).toBe(['muhterem', 'paradoks'].includes(alt) ? 'arcane-staff' : alt === 'imza_astrolog' || !s.invocations?.includes(PAKT) ? 'eye-medallion' : 'pact-blade');
       }
     }
     expect(bos).toEqual([]);

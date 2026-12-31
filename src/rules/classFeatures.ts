@@ -144,6 +144,7 @@ export interface ClassKit {
   /** Zırhsız AC'ye eklenen yetenekler (Unarmored Defense); null: yok. */
   unarmoredDefense: { abilities: Ability[]; shield: boolean } | null;
   /** Görev UC-ALT-SINIF (Glargin Aç El): DEX'li silahsız vuruşun zarı (yoksa yazılmaz). */
+  /** `zar`: bu seviyede elde silah/kalkan varken (229+; eskiden sabit). */
   acEl?: { zar: string };
   /** Feat seçme yuvaları (Fighting Style). */
   featSlots: Array<{ level: number; category: string; feature: string }>;
@@ -200,13 +201,15 @@ export interface ClassKit {
  * özelliğin etkin seviyesinden). Paketsiz alt sınıfta boş.
  */
 export interface PaketEgitimi { armor: string[]; martialWeapons: boolean; /** Finesse özellikli yakın dövüş harp silahları. */ cevikHarp: boolean; /** Adıyla yetkin olunan silahlar (`data/weapons.json` kimlikleri). */ silahlar: string[]; /** Bunlardan Monk silahı sayılanlar. */ monkSilahlari: string[] }
-export function packTraining(classId: string, who?: { subclassId?: string; level?: number; silahEgitimiEski?: true }): PaketEgitimi {
+export function packTraining(classId: string, who?: { subclassId?: string; level?: number; silahEgitimiEski?: true; uc229Eski?: true }): PaketEgitimi {
   const out: PaketEgitimi = { armor: [], martialWeapons: false, cevikHarp: false, silahlar: [], monkSilahlari: [] };
   const sub = who?.subclassId ? findSubclass(classId, who.subclassId) : undefined;
   if (!sub) return out;
   const p = getProgression(classId);
   for (const f of sub.features) {
     if (Math.max(f.level, p.subclassLevel ?? 3) > (who?.level ?? 1)) continue;
+    // GLARGIN-MIDE (229+, Dans Koleji): özelliğin kendi Finesse harp silahı yetkinliği.
+    if (f.effect?.cevikHarp && !who?.uc229Eski) out.cevikHarp = true;
     for (const q of f.ilkeller ?? []) {
       if (q.tur !== 'yetkinlik') continue;
       const z = Array.isArray(q.zirhlar) ? q.zirhlar as string[] : [];
@@ -247,7 +250,7 @@ export function optionTraining(classId: string, choices: Record<string, string> 
   return out;
 }
 
-export function classKit(classId: string, level: number, subclassId?: string, choices: Record<string, string> = {}): ClassKit {
+export function classKit(classId: string, level: number, subclassId?: string, choices: Record<string, string> = {}, eski229 = false): ClassKit {
   const features = gainedFeatures(classId, level, subclassId);
   const kit: ClassKit = { features, traits: [], critOn: 20, saveProficiencies: [], attacksPerAction: 1, bonusActions: [], sneakAttackDice: 0, expertise: 0, unarmoredDefense: null, featSlots: [], weaponMastery: null,
     rage: null, saveAdvantages: [], reckless: false, frenzy: false, extraClassSkills: 0, primalSkills: [], alwaysPrepared: [], usable: [], slotAlternatives: [], expertiseLimited: [], scoreBonus: [],
@@ -256,7 +259,7 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
   let ward: string | undefined;
   for (const f of features) {
     const m = f.mechanic;
-    if (!m || m.status === 'missing') continue;
+    if (!m || m.status === 'missing' || (eski229 && m.yeni229)) continue;
     // Görev F: pasif işaretler, seçenekli özellikler (seçilen ya da varsayılan), kritik eşiği, ek save yetkinliği.
     if (m.trait && m.status !== 'none' && !kit.traits.includes(m.trait)) kit.traits.push(m.trait);
     // Kuyruk 19: bir özellik birden çok işaret verebilir (Archdruid: Evergreen Wild Shape + Nature Magician).
@@ -279,7 +282,8 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
     }
     // Görev UC-ALT-SINIF: Aç El (silahsız vuruş, iki saldırı, zırhsız AC) tek özellikte.
     if (m.acEl && m.status !== 'none') {
-      kit.acEl = { zar: m.acEl.zar };
+      const elde = Object.entries(m.acEl.silahli ?? {}).filter(([l]) => level >= Number(l)).sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
+      kit.acEl = { zar: (eski229 ? undefined : elde) ?? m.acEl.zar };
       kit.attacksPerAction = Math.max(kit.attacksPerAction, ...Object.entries(m.acEl.saldiri).filter(([l]) => level >= Number(l)).map(([, n]) => n));
       kit.unarmoredDefense = { abilities: m.acEl.zirhsizAc, shield: true };
     }

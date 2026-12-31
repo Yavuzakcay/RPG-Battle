@@ -23,7 +23,7 @@ export const TAKIM_YERLERI: readonly TakimYeri[] = ['ana', 'kalkan', 'yan'];
 type Aileler = Record<TakimYeri, string>;
 const D = data as unknown as {
   yadigar: YadigarSilahi[]; evre: Record<TakimYeri, Array<[number, number]>>; /** Kalkanı önce büyüyen hazır karakter: yerler sırasıyla. */ kalkanOnce: Record<TakimYeri, Array<[number, number]>>; govdeEvresi: Array<[number, number]>; kalkanCizimi: boolean;
-  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler>> }>;
+  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler> & { bosEller?: true }> }>;
   /** DEX'i yüksek karakterde ailenin yerine gelen: sınıf → aile → aile. */ cevikEs: Record<string, Record<string, string>>;
   esyaTablosu: Array<{ enAz: number } & Record<EsyaNadirligi, number>>;
 };
@@ -126,7 +126,8 @@ export function gucluYetenek(s: Pick<CharacterSheet, 'classId'> & Partial<Charac
 /** Karakterin eşlemesi: sınıfın üç ailesi, açılmış alt sınıfın ayrıldıklarıyla (yetkinlik ve kilit denetimi olmadan). */
 export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): Aileler | null {
   const t = D.takim[s.classId], alt = acikAltSiniflar(s).find((e) => e.classId === s.classId)?.subclassId;
-  if (!t) return null;
+  // GLARGIN-MIDE: elleri boş dövüşen alt sınıfa silah, kalkan ve odak önerilmez.
+  if (!t || (alt && t.altSinif?.[alt]?.bosEller)) return null;
   const l = { ana: t.ana, yan: t.yan, kalkan: t.kalkan, ...(alt ? t.altSinif?.[alt] : {}) };
   const es = D.cevikEs[s.classId]?.[l.ana];
   return es && gucluYetenek(s) === 'dex' ? { ...l, ana: es } : l;

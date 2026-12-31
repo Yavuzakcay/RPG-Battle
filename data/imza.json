@@ -565,6 +565,25 @@
      }
     },
     {
+     "id": "stage-arms",
+     "level": 3,
+     "name": {
+      "tr": "Sahne Silahları",
+      "en": "Stage Arms"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Finesse özelliği olan Martial yakın dövüş silahlarında yetkinsin.",
+      "en": "You are proficient with Martial melee weapons that have the Finesse property."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "cevikHarp": true,
+      "yeni229": true
+     }
+    },
+    {
      "id": "rhythm",
      "level": 3,
      "name": {
@@ -573,8 +592,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Kendi turunda en az 15 ft yürürsen 1 Ritim kazanırsın (en çok 3). Her Ritim saldırı zarlarına +1 ekler. Hiç yürümeden biten turun bütün Ritmini sıfırlar.",
-      "en": "If you walk at least 15 ft on your turn you gain 1 Rhythm (maximum 3). Each Rhythm adds +1 to your attack rolls. A turn that ends without any walking resets your Rhythm to zero."
+      "tr": "Kendi turunda en az 15 ft yürürsen 1 Ritim kazanırsın (en çok 3). Her Ritim saldırı zarlarına +1 ekler. Savaşa 1 Ritimle başlarsın. Hiç yürümeden biten turun 1 Ritim düşürür.",
+      "en": "If you walk at least 15 ft on your turn you gain 1 Rhythm (maximum 3). Each Rhythm adds +1 to your attack rolls. You start a battle with 1 Rhythm. A turn that ends without any walking costs you 1 Rhythm."
      }
     },
     {
@@ -588,6 +607,26 @@
      "description": {
       "tr": "Bonus eylemle 3 Ritim harcarsın: dost eşin, kullanım harcamadan Bardic Inspiration zarı alır.",
       "en": "As a bonus action you spend 3 Rhythm: your allied partner gains a Bardic Inspiration die without expending a use."
+     }
+    },
+    {
+     "id": "extra-attack",
+     "level": 6,
+     "name": {
+      "tr": "Extra Attack",
+      "en": "Extra Attack"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Attack eylemini yaptığında iki kez saldırırsın. Başka bir Extra Attack ile toplanmaz.",
+      "en": "When you take the Attack action you attack twice. It does not add up with another Extra Attack."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "stat": "attacksPerAction",
+      "value": 2,
+      "yeni229": true
      }
     },
     {
@@ -713,8 +752,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Eylemle 30 ft içindeki bir düşmana altındaki yüzü gösterirsin: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan 4d10 Psychic hasar alır ve 1 dakika Frightened olur (her turunun sonunda yeniden dener); başaran yarım hasar alır. Uzun dinlenmede bir kez.",
-      "en": "As an action you show an enemy within 30 ft the face beneath: WIS save (DC 8 + proficiency + CHA). On a failure it takes 4d10 Psychic damage and is Frightened for 1 minute (it repeats the save at the end of each of its turns); on a success it takes half damage. Once per long rest."
+      "tr": "Eylemle 30 ft içindeki bir düşmana altındaki yüzü gösterirsin: WIS kurtulması (DC 8 + yeterlilik + CHA). Başaramayan 8d10 Psychic hasar alır ve 1 dakika Frightened olur (her turunun sonunda yeniden dener); başaran yarım hasar alır. Uzun dinlenmede bir kez.",
+      "en": "As an action you show an enemy within 30 ft the face beneath: WIS save (DC 8 + proficiency + CHA). On a failure it takes 8d10 Psychic damage and is Frightened for 1 minute (it repeats the save at the end of each of its turns); on a success it takes half damage. Once per long rest."
      }
     }
    ],
@@ -746,8 +785,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır. Yutmadan önce bağışıklığın ve direncin sayılır: büyünün bütün hasar türlerine ve durumlarına bağışıksan büyü sana işlemez, midene de gitmez; yalnız bir kısmına bağışıksan o kısım sayılmaz. Kalan hasar türlerinin hepsine dirençliysen büyü yarı yer kaplar (yukarı yuvarlanır, en az 1); yutabileceğin seviye değişmez. Yalnız büyülere karşı: silah, nefes ve büyü olmayan hasar normal işler.",
-      "en": "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach. Your immunities and resistances count before swallowing: if you are immune to every damage type and condition of a spell, it has no effect on you and does not go to your stomach; if you are immune to only part of it, that part does not count. If you resist all the remaining damage types, the spell takes up half the space (rounded up, at least 1); the highest level you can swallow does not change. This applies to spells only: weapons, breath attacks and non-spell damage work normally."
+      "tr": "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır. 0 HP iken miden çalışmaz: büyü yutulmaz, sana her zamanki gibi işler (dostunun iyileştirmesi seni kaldırır). Yutmadan önce bağışıklığın ve direncin sayılır: büyünün bütün hasar türlerine ve durumlarına bağışıksan büyü sana işlemez, midene de gitmez; yalnız bir kısmına bağışıksan o kısım sayılmaz. Kalan hasar türlerinin hepsine dirençliysen büyü yarı yer kaplar (yukarı yuvarlanır, en az 1); yutabileceğin seviye değişmez. Yalnız büyülere karşı: silah, nefes ve büyü olmayan hasar normal işler.",
+      "en": "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach. At 0 HP your stomach does not work: nothing is swallowed and spells affect you as usual (an ally's healing gets you up). Your immunities and resistances count before swallowing: if you are immune to every damage type and condition of a spell, it has no effect on you and does not go to your stomach; if you are immune to only part of it, that part does not count. If you resist all the remaining damage types, the spell takes up half the space (rounded up, at least 1); the highest level you can swallow does not change. This applies to spells only: weapons, breath attacks and non-spell damage work normally."
      }
     },
     {
@@ -759,14 +798,20 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Silahsız vuruşun 1d6 + DEX Bludgeoning hasar verir. Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, zarlardan büyük olanı geçer (toplanmaz). Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir). Attack eylemini yaptığın turda bonus eylemle bir silahsız vuruş daha yaparsın. Bir turdaki ilk Aç El isabetinde yeterlilik bonusun kadar geçici HP kazanırsın.",
-      "en": "Your unarmed strike deals 1d6 + DEX Bludgeoning damage. If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the larger of the two dice applies (they do not add up). While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn). On a turn you take the Attack action you can make one more unarmed strike as a bonus action. On your first Hungry Hand hit in a turn you gain temporary HP equal to your proficiency bonus."
+      "tr": "Silahsız vuruşun DEX Bludgeoning hasar verir; zarı Warlock seviyenle büyür. Elinde silah ya da kalkan varken: 3. seviyede 1d6, 5'te 1d8, 11'de 1d10, 17'de 1d12. İki elin de boşken: 1d8, 1d10, 1d12, 2d8. Boş el: ana elde ve yan elde silah, kalkan ya da büyü odağı kuşanılmamış (yakalama tutmak, eldiven ve çantadaki silah boş eli bozmaz). Irkından, biçiminden ya da gövdenden gelen doğal silahın varsa bununla da çalışır: DEX kullanırsın, hasar türü doğal silahınki kalır, ortalaması büyük olan zar geçer (toplanmaz); biçimdeyken ellerin boş sayılır. Zırhsızken AC'n 10 + DEX + CON. 5. seviyeden sonra Attack eyleminde iki kez saldırırsın. Seviyeli büyü yapamazsın; bunun yerine Aç El isabetinden sonra bir Pact yuvası harcayıp yuva seviyesi başına 1d8 ek Force hasar verirsin (turda bir). Attack eylemini yaptığın turda bonus eylemle bir silahsız vuruş daha yaparsın. Bir turdaki ilk Aç El isabetinde yeterlilik bonusun kadar geçici HP kazanırsın.",
+      "en": "Your unarmed strike deals DEX Bludgeoning damage with a die that grows with your Warlock level. While holding a weapon or shield: 1d6 at 3rd level, 1d8 at 5th, 1d10 at 11th, 1d12 at 17th. With both hands empty: 1d8, 1d10, 1d12, 2d8. Empty hands: no weapon, shield or spell focus equipped in either hand (holding a grapple, gloves and weapons in your pack do not count). If you have a natural weapon from your species, form or body it works with this too: you use DEX, the damage type stays the natural weapon's, and the die with the larger average applies (they do not add up); in a form your hands count as empty. While unarmored your AC is 10 + DEX + CON. From 5th level you attack twice with the Attack action. You cannot cast leveled spells; instead, after a Hungry Hand hit you can spend a Pact slot to deal 1d8 extra Force damage per slot level (once per turn). On a turn you take the Attack action you can make one more unarmed strike as a bonus action. On your first Hungry Hand hit in a turn you gain temporary HP equal to your proficiency bonus."
      },
      "effect": {
       "type": "free",
       "status": "ok",
       "acEl": {
        "zar": "1d6",
+       "silahli": {
+        "3": "1d6",
+        "5": "1d8",
+        "11": "1d10",
+        "17": "1d12"
+       },
        "saldiri": {
         "5": 2
        },
@@ -2919,6 +2964,14 @@
    },
    "ad": "Gerçek Suret",
    "yz": "gercekSuret",
+   "s229": {
+    "hasar": {
+     "zar": {
+      "14": "8d10"
+     },
+     "tur": "psychic"
+    }
+   },
    "surumMin": 228
   },
   "imza:imza_glargin/slot-force": {
@@ -4490,7 +4543,7 @@
      "saldiri": 1
     }
    },
-   "not": "Yürüyüş (moved) sayılır; 15 ft dolunca hemen +1 (turda bir). Hiç yürümeden biten tur sıfırlar.",
+   "not": "Yürüyüş (moved) sayılır; 15 ft dolunca hemen +1 (turda bir). Hiç yürümeden biten tur 1 düşürür (228: sıfırlar); savaş 1 ile başlar (229+).",
    "surumMin": 228
   },
   {
@@ -4577,7 +4630,13 @@
    "etki": {
     "acElGuc": {
      "bonusVurus": 1,
-     "geciciCan": "pb"
+     "geciciCan": "pb",
+     "bosZar": {
+      "3": "1d8",
+      "5": "1d10",
+      "11": "1d12",
+      "17": "2d8"
+     }
     }
    },
    "not": "Bonus vuruş: komut `bonus_strike` (Attack eyleminden sonra). Geçici can: turdaki ilk Aç El isabeti.",

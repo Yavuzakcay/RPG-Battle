@@ -208,7 +208,8 @@ describe('Glargin: Aç El, Hazım, Açlık Krizi, Geri Kusma', () => {
     const vur = (damage: string) => { const r = S(3, { hero: { weaponOptions: [dogal(damage)] } }); return olay(r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: r.c('A').weaponOptions[0] } as Command, high), 'attack_resolved')[0]!; };
     const [kucuk, buyuk] = [vur('1d4+5'), vur('2d6+5')];
     expect([kucuk.damageRolls.length, kucuk.damageType, buyuk.damageRolls.length]).toEqual([1, 'piercing', 2]);
-    expect(kucuk.appliedDamage).toBe(6 + 3); // 1d6 (0,85 → 6) + DEX 3
+    // GLARGIN-MIDE (229): sahnede silah yok (eller boş): 3. seviyede 1d8.
+    expect(kucuk.appliedDamage).toBe(7 + 3); // 1d8 (0,85 → 7) + DEX 3
   });
 
   it('6: Hazım: yutulan büyünün 3 katı geçici HP', () => {

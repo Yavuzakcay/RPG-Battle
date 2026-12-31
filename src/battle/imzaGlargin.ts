@@ -11,7 +11,8 @@
  * Sayılar `data/imza.json`'da. Saf.
  */
 import { pickArea, areaSaveEvents, bestAim, type AreaTargetSpec } from './areaAttack';
-import { acElGuc, acElMi, buyuYasak, glarginMi, midede, MIDE, SALDIRI_IZI } from './glarginCore';
+import { acElBosZar, acElGuc, acElMi, buyuYasak, glarginMi, midede, MIDE, SALDIRI_IZI, zarOrtalamasi as ort } from './glarginCore';
+import { mideOn } from './mideSurum';
 export { acElMi } from './glarginCore';
 import { spellBaseLevel } from './bossSavunma';
 import { turnKey } from './economy';
@@ -29,13 +30,14 @@ const EL_IZI = 'glargin:ac-el';
 const YUVA_IZI = 'glargin:yuva';
 const AC_EL_ZAR = '1d6';
 
-const ort = (z: string): number => { const m = /^(\d+)d(\d+)/.exec(z); return m ? Number(m[1]) * (Number(m[2]) + 1) / 2 : 0; };
 /** Doğal silah (biçim saldırısı) Aç El ile: DEX, hasar türü doğal silahınki, zarlardan ortalaması büyük olan. Başka seçenek aynen. */
 export function acElSecenek(state: BattleState, c: Combatant, o: AttackOption): AttackOption {
   if (!o.beast || !acElMi(state, c, o)) return o;
   const zar = /^\d+d\d+/.exec(o.damage)?.[0] ?? '';
   const dex = c.modifiers.dex;
-  return { ...o, attackBonus: c.proficiency + dex, damage: `${ort(zar) >= ort(AC_EL_ZAR) ? zar : AC_EL_ZAR}${dex === 0 ? '' : dex > 0 ? `+${dex}` : dex}`, ability: 'dex', abilityMod: dex };
+  // GLARGIN-MIDE (229+): biçimdeyken eller boş sayılır; tablo Warlock seviyesiyle.
+  const el = (mideOn(state) ? acElBosZar(c) : undefined) ?? AC_EL_ZAR;
+  return { ...o, attackBonus: c.proficiency + dex, damage: `${ort(zar) >= ort(el) ? zar : el}${dex === 0 ? '' : dex > 0 ? `+${dex}` : dex}`, ability: 'dex', abilityMod: dex };
 }
 
 /** Aç El isabetinin izi (yuva harcaması bu vuruşa eklenir); turdaki ilk isabette yeterlilik bonusu kadar geçici can (fazlası varsa kalır). */

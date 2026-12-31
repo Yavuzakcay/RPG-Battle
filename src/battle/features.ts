@@ -76,7 +76,7 @@ import { imzaHit } from './imza';
 import { buyuIsabetEvents, dealtOf, hitHookResults } from './hitHooks';
 import { silahIzi } from './silahIzi220';
 import { nonmagicalProfile } from './magicStrike';
-import { surenYutuldu } from './glarginCore';
+import { acElGuncel, surenYutuldu } from './glarginCore';
 import { acElMi, acElSecenek } from './imzaGlargin';
 import { kandirmaBiter, suretEk } from './imzaSuret';
 import { guardExtras, guardedType, magicalOption, spellImmuneTo, strikeGuard, withGuard } from './bossSavunma';
@@ -260,6 +260,8 @@ export function weaponAttackEvents(
   if (base.ikiForm && actor.kilitliSilah && actor.kilitliSilah.silah === base.weaponId) return fail(kilitNedeni(actor.kilitliSilah));
   // Görev UC-ALT-SINIF (228+, Glargin): biçimin doğal silahı Aç El ile (DEX, büyük zar).
   if (base.beast && actor.imza) base = acElSecenek(state, actor, base);
+  // GLARGIN-MIDE (229+): silahsız vuruşun zarı o an elindekine göre (bonus vuruş ve fırsat saldırısı da bu yoldan).
+  else if (actor.imza) base = acElGuncel(state, actor, base);
   const hands = grappleHands(state, actor, base);
   if ('problem' in hands) return fail(hands.problem);
   base = hands.ok;
