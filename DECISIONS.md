@@ -2,6 +2,36 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 227)
+
+**İstek (kullanıcı, 2026-12-31):** üç yeni alt sınıf, herkes seçebilir; yapay zekâ oynayabilsin; jeton ve ikon yok. İki Warlock hamisi yalnız metinde: Glargin sönmek üzere olan aç yıldız, Binbir Suret'inki Biçimlenemeyen Sima (EN the Faceless).
+
+**Yapı:** KANCA-122'nin alt sınıfları gibi imza alt yapısında (`data/imza.json` ← `scripts/k50-imza-veri.py`), ev kuralına bağlı değil. Alt sınıf 121 → 124 (108 paket + 16 bizim). Kayıt sürümü aynı (yeni olay türü yok). Ayrıntı `docs/imza-alt-siniflar/imza-bard-dans.md`, `imza-warlock-binbir-suret.md`, `imza-warlock-glargin.md`.
+
+**Karar: Glargin'in büyü yutması boss'un büyü bağışıklığı süzgecinin üstünde.** `yutma.ts` aynı olay listesinde o süzgecin ardından çalışır; komut, Hazırla ile salınan ve eylemsiz büyü aynı yoldan. Kalıcı alan tetikte (`zones.ts`), tepki büyüleri kendi yerinde (`reactions.ts`). Mide ve taşma kilidi sınıf kaynağı: savaşlar arası taşınması ve dinlenmede boşalması ek kod istemedi.
+
+**Yorumlar (metnin boş bıraktığı yerler):**
+- Kandırma Charmed durumu değil (bağışık yaratıkta da işler); senin saldırın ıska geçse de biter, dostununki bitirmez.
+- Gerçek Suret tek düşmana. Yeni eş seçilince eski eş biter.
+- DC'ler CHA; Geri Kusma'da CON ile CHA'dan yüksek olan.
+- Bir yapım mideyi bir kez doldurur (Magic Missile, süren alan, sürdürülen büyü). Alanın zemini, görüşü ve duvarı Glargin'e de aynen; yalnız hasar ve etkisi yutulur. Dostun büyüyle kurduğu aura mideyi doldurmadan işlemez.
+- Counterspell, Hellish Rebuke ve Fire Shield karşılığı da yutulur: yapan slotunu ve tepkisini harcar.
+- Taşınca Unconscious en çok 1 dakika; hasar ya da sarsma uyandırır.
+- "Seviyeli büyü yapamazsın" eşyadan büyüyü ve Invocation büyülerini de kapsar; Mystic Arcanum kalkar.
+- Doğal silahta DEX her zaman kullanılır (STR yüksek olsa da). Kalkan zırhsız AC'yi bozmaz.
+- Yuvadan Force isabetten sonra ayrı düğme, eylemsiz, en yüksek Pact yuvasıyla; kritikte zar iki kat.
+- Açlık Krizi'nin iyileşmesi o sürede verilen bütün hasarın yarısı.
+- Hazım'ın kısa dinlenme payı sonraki savaşa taşınır (`CharacterStatus.geciciHp`); karakter listesinde, listede Aktif bir Glargin varken dinlenen her Aktif karaktere. Uzun dinlenmede kalkar.
+- Hizalanma katkıları ve Serüven kapıları öneri.
+
+**Oluşturucu:** Glargin'de seviyeli büyü seçtirilmez, "Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez." uyarısı alt sınıfın altında durur.
+
+**Yapay zekâ:** `src/battle/ai/uc227.ts` ve `imzaAi.ts`. Dostlar Glargin'e iyileştirme büyüsü yapmaz.
+
+**Bekleyen görseller:** üç alt sınıfın jetonları (şimdilik Bard ve Warlock'un taban jetonu), yadigâr ve gövde ikonları.
+
+**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF"; ayar yapılmadı.
+
 ## BICIM-KALAN: füzyon biçiminin yüzmesi, sivrisinek biçiminin yapışması, Polymorph biçim seçici (2026-12-31; kural sürümü 227, kayıt sürümü aynı)
 
 - **Yüzme:** füzyonun yüzme hızı kendi kaydından (`Monster.swim`) Wild Shape ve Polymorph biçimine geçer (`druid.ts` `bicimYuzmeFt`); Game Master anahtarı `bicimYuzme` aynı. SRD Beast'lerinde değer değişmedi. Oluşturucudaki biçim kartı da bu hızı yazar.
