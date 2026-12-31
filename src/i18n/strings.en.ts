@@ -2423,6 +2423,8 @@ export const en: Strings = {
     choice: 'Choice',
     choiceName: { grovel: 'Grovel', halt: 'Halt (wait)', approach: 'Approach (come / fetch)', flee: 'Flee (go away)', drop: 'Drop (drop your weapon)' } as Record<string, string>,
     hint: (spell: string, max: number) => `${spell}: pick up to ${max} targets, then "Cast".`,
+    poly: { baslik: 'Form', oto: 'Automatic', yok: 'no eligible form', hp: (n: number) => `${n} HP`,
+      sinirCr: (ad: string, cr: string) => `Beast of CR ${cr} or lower for ${ad} (its CR)`, sinirSeviye: (ad: string, n: number) => `Beast of CR ${n} or lower for ${ad} (its level)` },
   },
   area: {
     menu: 'Breath / area',

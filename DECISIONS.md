@@ -2,6 +2,15 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## BICIM-KALAN: füzyon biçiminin yüzmesi, sivrisinek biçiminin yapışması, Polymorph biçim seçici (2026-12-31; kural sürümü 227, kayıt sürümü aynı)
+
+- **Yüzme:** füzyonun yüzme hızı kendi kaydından (`Monster.swim`) Wild Shape ve Polymorph biçimine geçer (`druid.ts` `bicimYuzmeFt`); Game Master anahtarı `bicimYuzme` aynı. SRD Beast'lerinde değer değişmedi. Oluşturucudaki biçim kartı da bu hızı yazar.
+- **Yapışma:** Dev Sivrisinek biçimindeki oyuncunun Proboscis'i canavarınkiyle aynı kuraldan (`attach.ts`): isabette yapışır, yapışıkken yeniden sokamaz (fırsat saldırısı da sorulmaz), kendi tur başında 2d4 Necrotic, hedef ya da yanındaki eylemle zarsız ayırır, kendi hareketiyle ayrılır. CR 3 olduğu için yalnız Polymorph'la.
+- **Biçim bitince yapışma biter (⚠ yorum):** sivrisinek biçimi düşünce hortum da kalmaz; Polymorph'la başka biçime çevrilen Stirge/Darkmantle/Cloaker için de aynı.
+- **Polymorph biçim seçici (yalnız arayüz):** hedef seçilince CR sınırına uyan Beast'ler, arama, Hepsi/Hayvan/Füzyon süzgeci, kartta CR, can, AC, hızlar, saldırılar. Seçilmezse "Otomatik": motorun eski seçimi (düşmana en zayıf, dosta en güçlü SRD Beast'i). Motorda biçimleri aynı listeden gelen True Polymorph ve Shapechange'de de görünür.
+- **Bulunan hata (227+ düzeldi):** katalog canavarının (füzyon, boss, Kadim Yaratık) Polymorph sınırı CR 0 sayılıyordu; artık kendi CR'si.
+- Yapay zekâ kararı değişmedi. Testler: `src/battle/bicim227.test.ts`, `src/ui/polymorphSecici.test.tsx`, regresyon `src/sim/bicim227Regresyon.test.ts` (227 = 226). Denge ölçülmedi.
+
 ## ZEMIN-SRD-2: beş SRD farkı ve tehlike katmanında kar/kum (2026-12-31; kural sürümü 226, kayıt sürümü aynı)
 
 - **Mobilya (F2):** masa, varil ve sandık yalnız kendi boyundaki ve daha küçük yaratığa zorlu (`src/battle/zemin226.ts` `kucukEsya`, `data/zemin-zorlu.json`). Altındaki zemin zorluysa o kalır. Human yurdu aynı.
