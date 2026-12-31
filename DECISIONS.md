@@ -26,7 +26,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 **Oluşturucu:** Glargin'de seviyeli büyü seçtirilmez, "Seviyeli büyü yapamaz, dostunun iyileştirme büyüsü işlemez." uyarısı alt sınıfın altında durur.
 
-**Yapay zekâ:** `src/battle/ai/uc227.ts` ve `imzaAi.ts`. Dostlar Glargin'e iyileştirme büyüsü yapmaz.
+**Yapay zekâ:** `src/battle/ai/uc228.ts` ve `imzaAi.ts`. Dostlar Glargin'e iyileştirme büyüsü yapmaz.
 
 **Bekleyen görseller:** üç alt sınıfın jetonları (şimdilik Bard ve Warlock'un taban jetonu), yadigâr ve gövde ikonları.
 
