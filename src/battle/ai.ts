@@ -574,7 +574,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     if (s.area || !m.damage || (m.kind !== 'attack' && m.kind !== 'auto' && m.kind !== 'save')) continue;
     if (s.level > 0 && target.hp < 12) continue; // slotu küçük hedefe harcama
     // Görev BOSS-ATOLYESI (124+): büyü seviyesi bağışıklığına takılan büyü (yukarı slot adayı `withUpcast`'te).
-    if (state && (spellImmuneTo(state, target, actor.side, s.level) || yutulur(state, target, actor.id, s.level))) continue;
+    if (state && (spellImmuneTo(state, target, actor.side, s.level) || yutulur(state, target, actor.id, s.level, { ad: s.name }))) continue;
     // Eldritch Blast'in ışınları seviyeyle; Agonizing Blast (Görev WARLOCK) her ışına büyü yeteneği.
     const rays = m.raysByLevel ? 1 + (actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0) : (m as { rays?: number }).rays ?? 1;
     const scale = m.scalesWithLevel && actor.level >= 5 ? 2 : 1;

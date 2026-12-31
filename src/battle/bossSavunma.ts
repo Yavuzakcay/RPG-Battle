@@ -106,7 +106,7 @@ export function zoneSpellImmune(state: BattleState, z: SpellZone, c: Combatant):
 export function alanYut(state: BattleState, z: SpellZone, c: Combatant): Yutma | null {
   if (!glarginMi(state, c) || z.casterId === c.id || z.surface || z.esya || !spells.some((s) => s.id === z.spellId)) return null;
   if (c.traitTurns?.[alanIzi(z.id)]) return { tasti: false, events: [] };
-  return yut(state, c, z.casterId, z.slotLevel ?? 0, z.name, alanIzi(z.id));
+  return yut(state, c, z.casterId, z.slotLevel ?? 0, z.name, alanIzi(z.id), { id: z.spellId, ad: z.name });
 }
 const alanYutulur = (state: BattleState, z: SpellZone, c: Combatant): boolean => { const r = alanYut(state, z, c); return !!r && !r.tasti; };
 

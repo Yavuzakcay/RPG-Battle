@@ -6,7 +6,7 @@ import { executePlaceTrap, tuzakTurBasiTas } from './ornekTuzak';
 import { bagliSilah } from './yeniImzaCore';
 import { diveProblem, executeDive } from './dalis';
 import { hexToFt } from '../rules/hexScale';
-import { buyuKapsamiAc, buyuKapsamiKapat, buyuYeriYaz } from './buyuKapsam';
+import { buyuAdiYaz, buyuKapsamiAc, buyuKapsamiKapat, buyuYeriYaz } from './buyuKapsam';
 import { ilkBuyuDezavantaji, okulDezleri } from './paket/core';
 import { spellBaseLevel, spellImmuneFilter } from './bossSavunma';
 import { yutmaSuzgeci } from './yutma';
@@ -325,6 +325,7 @@ function executeBase(state: BattleState, cmd: Command, ctx: CommandContext, rng:
   const dezler = cmd.type === 'cast_spell' ? okulDezleri(state, cmd.actorId, cmd.spellName) : [];
   const once = buyuKapsamiAc(cmd.actorId, cmd.type === 'cast_spell' ? cmd.slotLevel ?? spellBaseLevel(cmd.spellName) : state.combatants[cmd.actorId]?.concentration?.slotLevel ?? null,
     cmd.type === 'cast_spell' && ilkBuyuDezavantaji(state, cmd.actorId), dezler.map((x) => x.id));
+  buyuAdiYaz(cmd.type === 'cast_spell' ? cmd.spellName : state.combatants[cmd.actorId]?.concentration?.spell, cmd.type === 'cast_spell' ? cmd.choice : undefined);
   buyuYeriYaz(state.combatants[cmd.actorId]?.pos ?? undefined, hexToFt(1, state));
   try {
     const r = executeInner(state, cmd, ctx, rng);
@@ -1473,6 +1474,7 @@ registerReadyCast((s, cmd, rng) => {
   // Görev BAGISIK-TEPKI-2 (184+): salınan büyü de büyü komutu gibi: bağışık yaratığa işlemez, o da buna hasar tepkisi vermez.
   const buyu = cmd.type === 'cast_spell' && tepki184On(s) ? cmd : null;
   const once = buyu ? buyuKapsamiAc(buyu.actorId, buyu.slotLevel ?? spellBaseLevel(buyu.spellName), ilkBuyuDezavantaji(s, buyu.actorId)) : null;
+  if (buyu) buyuAdiYaz(buyu.spellName, buyu.choice);
   try {
     const r = executeCommand(s, cmd, { isGm: true, playerId: s.combatants[(cmd as { actorId: string }).actorId]?.ownerId ?? null }, rng);
     const suzulen = buyu && r.ok ? spellImmuneFilter(s, buyu, r.events) : null;

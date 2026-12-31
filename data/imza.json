@@ -700,8 +700,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Büyülenmezsin (Charmed) ve kimse zihnini okuyamaz. Seni dost sanan birine ilk vuruşun avantajlıdır ve isabet ederse 3d8 ek Psychic hasar verir.",
-      "en": "You cannot be Charmed and no one can read your mind. Your first strike against someone who takes you for a friend has advantage and, on a hit, deals 3d8 extra Psychic damage."
+      "tr": "Charmed olmazsın; bu, hasara karşı koruma sağlamaz. Kimse zihnini okuyamaz. Seni dost sanan birine ilk vuruşun avantajlıdır ve isabet ederse 3d8 ek Psychic hasar verir.",
+      "en": "You cannot be Charmed; this does not protect you against damage. No one can read your mind. Your first strike against someone who takes you for a friend has advantage and, on a hit, deals 3d8 extra Psychic damage."
      }
     },
     {
@@ -746,8 +746,8 @@
      },
      "status": "calisir",
      "description": {
-      "tr": "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır.",
-      "en": "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach."
+      "tr": "Başkasının yaptığı büyü, dostununki bile, sana işlemez ve midene gider: cantrip 1, öbür büyüler yapıldığı seviye kadar yer kaplar. Kendi büyün ve iksirler işler. Yutabildiğin en yüksek seviye: 3. seviyede 2, 5'te 3, 7'de 4, 9'da 5, 11'de 6, 13'te 7, 15'te 8, 17'de 9; daha güçlü büyü normal işler. Midenin aldığı en çok miktar CON puanındır. Midene sığmayan büyü tam işler, Unconscious olursun (1 dakika; hasar ya da eylemiyle sarsan biri uyandırır) ve kısa ya da uzun dinlenmeye dek büyü yutamazsın. Dinlenme mideni boşaltır. Yutmadan önce bağışıklığın ve direncin sayılır: büyünün bütün hasar türlerine ve durumlarına bağışıksan büyü sana işlemez, midene de gitmez; yalnız bir kısmına bağışıksan o kısım sayılmaz. Kalan hasar türlerinin hepsine dirençliysen büyü yarı yer kaplar (yukarı yuvarlanır, en az 1); yutabileceğin seviye değişmez. Yalnız büyülere karşı: silah, nefes ve büyü olmayan hasar normal işler.",
+      "en": "A spell cast by anyone else, even an ally, has no effect on you and goes to your stomach: a cantrip takes up 1, any other spell takes up the level it was cast at. Your own spells and potions work. The highest level you can swallow: 2 at 3rd level, 3 at 5th, 4 at 7th, 5 at 9th, 6 at 11th, 7 at 13th, 8 at 15th, 9 at 17th; a stronger spell works normally. Your stomach holds as much as your CON score. A spell that does not fit works fully, you fall Unconscious (1 minute; damage or someone shaking you with an action wakes you) and you cannot swallow spells until a short or long rest. A rest empties your stomach. Your immunities and resistances count before swallowing: if you are immune to every damage type and condition of a spell, it has no effect on you and does not go to your stomach; if you are immune to only part of it, that part does not count. If you resist all the remaining damage types, the spell takes up half the space (rounded up, at least 1); the highest level you can swallow does not change. This applies to spells only: weapons, breath attacks and non-spell damage work normally."
      }
     },
     {
@@ -806,6 +806,19 @@
      "description": {
       "tr": "Yuttuğun büyünün seviyesinin 3 katı kadar geçici HP kazanırsın. Kısa dinlenmede sen ve ekibin yeterlilik bonusun kadar geçici HP kazanır; bir sonraki savaşın başına dek sürer.",
       "en": "You gain temporary HP equal to 3 times the level of a spell you swallow. On a short rest you and your party gain temporary HP equal to your proficiency bonus; it lasts until the start of the next battle."
+     }
+    },
+    {
+     "id": "belch",
+     "level": 6,
+     "name": {
+      "tr": "Geğirti",
+      "en": "Belch"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "Bonus eylemle midenden yeterlilik bonusun kadar yer boşaltırsın (en çok midendeki kadar). Hasar vermez. Mide boşken ve kilitliyken kullanılamaz. Kısa ya da uzun dinlenmede bir kez.",
+      "en": "As a bonus action you free space in your stomach equal to your proficiency bonus (no more than what is in it). It deals no damage. Cannot be used while your stomach is empty or locked. Once per short or long rest."
      }
     },
     {
@@ -1821,6 +1834,19 @@
     "fixed": 1
    },
    "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaGegirti": {
+   "name": "Geğirti",
+   "feature": [
+    "warlock/imza_glargin:belch"
+   ],
+   "uses": {
+    "fixed": 1
+   },
+   "recharge": {
+    "short": "all",
     "long": "all"
    }
   },
@@ -2910,6 +2936,22 @@
    "yz": "acElYuva",
    "not": "Bu tur Aç El isabeti alan hedefe; en yüksek Pact yuvası; kritikte zarlar iki kat; turda bir.",
    "surumMin": 228
+  },
+  "imza:imza_glargin/belch": {
+   "sinif": "imza_glargin",
+   "ozellik": "belch",
+   "seviye": 6,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaGegirti",
+    "sayi": 1,
+    "yenilenme": "short"
+   },
+   "hedef": "self",
+   "ozel": "gegirti",
+   "ad": "Geğirti",
+   "yz": "gegirti",
+   "surumMin": 229
   },
   "imza:imza_glargin/hunger-frenzy": {
    "sinif": "imza_glargin",

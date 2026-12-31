@@ -23,7 +23,7 @@ import { chainResist } from './chainPact';
 import { gap } from './body';
 import { spellBaseLevel, spellImmuneTo } from './bossSavunma';
 import { buyuIzi, surenYutuldu, yut, yutulur } from './glarginCore';
-import { buyuSeviyesi } from './buyuKapsam';
+import { buyuSeviyesi, suregidenBuyu } from './buyuKapsam';
 import { damageProfile } from './common';
 import { saveDice } from './effectDice';
 import { resolveSave } from '../rules/attack';
@@ -514,7 +514,7 @@ function retortEvents(state: BattleState, holderId: string, attackerId: string, 
   if (hazirla186On(state) && spellImmuneTo(state, a, h.side, seviye)) return [{ type: 'spell_immune', actorId: holderId, targetId: attackerId, label: e.name, level: seviye, immuneTo: a.buyuSeviyeBagisik as number }];
   // Görev UC-ALT-SINIF (228+): karşılık da başkasının büyüsü: Glargin bir kez yutar, süren büyünün sonraki karşılıkları işlemez.
   if (surenYutuldu(a, holderId, e.name)) return [];
-  const y = yut(state, a, holderId, seviye, e.name, buyuIzi(holderId));
+  const y = yut(state, a, holderId, seviye, e.name, buyuIzi(holderId), { ad: e.name, turler: [e.retort.type] });
   if (y && !y.tasti) return y.events;
   const d = rollDice(e.retort.dice, rollTag(rng, { kind: 'damage', by: holderId }));
   const adj = adjustDamage(d.total, e.retort.type, damageProfile(a));
@@ -713,6 +713,9 @@ export function targetedReactions(state: BattleState, attacker: Combatant, targe
 // ---------------------------------------------------------------- hasar alınca (Hellish Rebuke, Retaliation)
 
 
+/** GLARGIN-MIDE (229+): çalışan büyünün ipucu (bu yapanınki). */
+const buyuIpucu = (yapan: string | undefined) => { const b = suregidenBuyu(); return b && b.yapan === yapan ? { ad: b.ad, secim: b.secim } : undefined; };
+
 /**
  * Hasar alan yaratığın tepkisi (hasar uygulandıktan sonra, ayaktaysa): Hellish Rebuke (60 ft içindeki, gördüğü
  * hasar verene DEX save, 2d10 fire + slot başına 1d10) ya da Retaliation (5 ft içindekine bir yakın dövüş saldırısı).
@@ -722,7 +725,7 @@ export function damagedReactions(state: BattleState, victimId: string, sourceId:
   const src = state.combatants[sourceId];
   // Görev BAGISIK-TEPKI (183+): büyü seviyesine bağışık yaratık bu büyüden hasar almadı (hasarı komut sonunda düşer): tepki yok.
   const seviye = src && tepki183On(state) ? buyuSeviyesi(src.id) : null;
-  if (seviye !== null && (spellImmuneTo(state, v, src?.side, seviye) || yutulur(state, v, src?.id, seviye))) return [];
+  if (seviye !== null && (spellImmuneTo(state, v, src?.side, seviye) || yutulur(state, v, src?.id, seviye, buyuIpucu(src?.id)))) return [];
   // Kuyruk 19 (srdK19): Giant Octopus Ink Cloud (hasar alınca; `monsterAbilities.ts` kaydeder).
   if (hookSlots.ink && v && v.hp > 0 && globalRule(state, 'srdK19')) {
     const ink = hookSlots.ink(state, victimId, 'damaged', rng);

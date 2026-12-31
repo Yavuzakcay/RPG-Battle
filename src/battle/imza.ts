@@ -35,7 +35,7 @@ import { metinDuzeltOn } from './metinDuzeltSurum';
 import { freeVerdict } from './imzaInfazci';
 import { woundedHeartPatch } from './imzaK54c';
 import { degisEvents, degisProblem, ritimOf, ritimYaz, tempoEvents, tempoProblem } from './imzaDans';
-import { midede } from './glarginCore';
+import { gegirtiEvents, gegirtiProblem, midede } from './glarginCore';
 import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaKonisi, kusmaProblem, withGlargin } from './imzaGlargin';
 import type { AreaTargetSpec } from './areaAttack';
 import './imzaSuret';
@@ -62,7 +62,7 @@ export interface ImzaSpec {
   hasar?: { zar: Record<string, string>; tur: string }; hasarHep?: boolean; iyilestir?: Record<string, string>; tempHp?: string; moral?: number;
   etki?: Etki; etkiSeviye?: Record<string, Etki>; kendiEtki?: Etki; temizle?: string[]; itme?: number; bag?: boolean;
   ozel?: 'buyruk' | 'buyrukYer' | 'havuz' | 'zihin' | 'zihinNesne' | 'firlat' | 'duvar' | 'isaret' | 'zemin' | 'plan' | 'ferman' | 'yolAdimi' | 'halat' | 'ag'
-    | /** UC-ALT-SINIF (228+) */ 'yuz' | 'dansDegis' | 'dansTempo' | 'acElYuva' | 'kusma';
+    | /** UC-ALT-SINIF (228+) */ 'yuz' | 'dansDegis' | 'dansTempo' | 'acElYuva' | 'kusma' | /** GLARGIN-MIDE (229+) */ 'gegirti';
   acikHava?: boolean; dostlarDahil?: boolean; efsaneviBasariSure?: number;
   /** Kuyruk K54 (sürüm 25+): yeni eylem; eski savaşta yok. `etki25` sürüm 25'te `etki` yerine (Son Ders aurası). */
   k54?: boolean; etki25?: Etki; menzilSeviye?: Record<string, number>; boyutEnCok?: string; kip?: string; mesafe?: number;
@@ -300,6 +300,7 @@ export function imzaProblem(state: BattleState, actor0: Combatant, f: UsableFeat
   if (spec.ozel === 'dansTempo') return tempoProblem(state, actor, spec.param);
   if (spec.ozel === 'acElYuva') return acElYuvaProblem(state, actor);
   if (spec.ozel === 'kusma') return kusmaProblem(state, actor, spec.param, to);
+  if (spec.ozel === 'gegirti') return gegirtiProblem(actor);
   if (spec.ozel === 'halat') return halatProblem(state, actor);
   if (spec.ozel === 'ag') return netProblem(t[0], spec.param);
   return k54Problem(state, actor, spec, t, to);
@@ -363,6 +364,7 @@ export function executeImza(state: BattleState, actor0: Combatant, f: UsableFeat
   if (spec.ozel === 'dansDegis') return finish(state, [...events, ...degisEvents(state, actor, spec.param, spec.ad, rng)]);
   if (spec.ozel === 'dansTempo') return finish(state, [...events, ...tempoEvents(state, actor, spec.param)]);
   if (spec.ozel === 'acElYuva') return finish(state, [...events, ...acElYuvaEvents(state, actor, spec.param, spec.ad, rng)]);
+  if (spec.ozel === 'gegirti') return finish(state, [...events, ...gegirtiEvents(actor)]);
   if (spec.ozel === 'kusma' && to && spec.save) return finish(state, [...events, ...kusmaEvents(applyEvents(state, events), actor, spec.param, spec.ad, imzaDc(actor, spec.save.dc), spec.hasar?.tur ?? 'force', to, rng)]);
   if (spec.ozel === 'buyruk') return finish(state, [...events, ...decreeEvents(state, actor, targets[0] as Combatant, rng)]);
   if (spec.ozel === 'buyrukYer' && to) {

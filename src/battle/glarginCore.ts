@@ -7,6 +7,8 @@
  * kez doldurur: iz `traitTurns`'te (`glargin:alan:<alan>`, `glargin:buyu:<yapan>` → büyü adı). Yeni olay türü yok. Saf.
  */
 import { byLevel, hasImza, imzaLevelOf, imzaOn, imzaPasifler } from './imzaCore';
+import { buyuProfili, type BuyuIpucu } from './mideKanca';
+import { mideOn } from './mideSurum';
 import { ucOn } from './ucAltSinifSurum';
 import { resourceLeft, type ActiveEffect, type AttackOption, type BattleEvent, type BattleState, type Combatant } from './types';
 
@@ -29,16 +31,22 @@ export function yutmaSiniri(state: BattleState, c: Combatant | undefined): numbe
   return byLevel(y?.seviye, imzaLevelOf(c, GLARGIN)) ?? null;
 }
 
-/** Yutma sonucu: `tasti` büyü sığmadı (tam işler, ardından `events`); değilse büyü ona işlemez, yerine `events`. */
-export interface Yutma { tasti: boolean; events: BattleEvent[] }
+/** Yutma sonucu: `tasti` büyü sığmadı (tam işler, ardından `events`); değilse büyü ona işlemez, yerine `events`. `bagisik` (229+): mideye gitmedi. */
+export interface Yutma { tasti: boolean; bagisik?: boolean; events: BattleEvent[] }
+
+export const islemediNotu = (c: Combatant, label: string): string => `${c.name}: ${label} büyüsü işlemedi, midesine gitmedi`;
 
 /**
  * Bu büyü bu Glargin'e gelince ne olur; yutma kuralı işlemiyorsa (kendi büyüsü, seviyesi yüksek, kilitli) null. `iz`: yapımın izi.
  */
-export function yut(state: BattleState, c: Combatant | undefined, casterId: string | undefined, level: number, label: string, iz: string): Yutma | null {
+export function yut(state: BattleState, c: Combatant | undefined, casterId: string | undefined, level: number, label: string, iz: string, ipucu?: BuyuIpucu): Yutma | null {
   const sinir = yutmaSiniri(state, c);
   if (!c || sinir === null || casterId === c.id || level > sinir) return null;
-  const yer = Math.max(1, level);
+  // 229+: bağışıklık ve direnç mide hesabından önce (dolu ve boş midede aynı).
+  const karsi = mideOn(state) ? buyuProfili(state, c, casterId, ipucu ?? { ad: label }) : null;
+  if (karsi === 'bagisik') return { tasti: false, bagisik: true, events: [{ type: 'map_note', text: islemediNotu(c, label) }] };
+  const tam = Math.max(1, level);
+  const yer = karsi === 'direncli' ? Math.ceil(tam / 2) : tam;
   const bos = resourceLeft(c, MIDE);
   if (yer > bos) {
     const y = pasif(c, 'yutma')?.yutma as { bayginTur: number };
@@ -54,14 +62,27 @@ export function yut(state: BattleState, c: Combatant | undefined, casterId: stri
   return { tasti: false, events: [
     { type: 'trait_turn', actorId: c.id, trait: iz, key: label },
     { type: 'feature_used', actorId: c.id, feature: MIDE, remaining: bos - yer },
-    { type: 'map_note', text: `${c.name}: ${label} büyüsünü yuttu (mide ${midede(c) + yer}/${c.mideEnCok ?? 0})` },
+    { type: 'map_note', text: karsi === 'direncli' ? `${c.name}: ${label} büyüsünü yuttu (yarı yer; mide ${midede(c) + yer}/${c.mideEnCok ?? 0})`
+      : `${c.name}: ${label} büyüsünü yuttu (mide ${midede(c) + yer}/${c.mideEnCok ?? 0})` },
     ...(can > (c.tempHp ?? 0) && c.hp > 0 ? [{ type: 'temp_hp' as const, targetId: c.id, amount: can, label: HAZIM }] : []),
   ] };
 }
 
+/** Görev GLARGIN-MIDE (229+): Geğirti'nin boşaltacağı yer (yeterlilik bonusu, en çok midedeki). */
+export const gegirtiYeri = (c: Combatant): number => Math.min(c.proficiency, midede(c));
+export const gegirtiProblem = (c: Combatant): string | null =>
+  resourceLeft(c, KILIT) < 1 ? 'Miden kilitli: dinlenmeye dek geğiremezsin.' : midede(c) < 1 ? 'Miden boş.' : null;
+export const gegirtiEvents = (c: Combatant): BattleEvent[] => {
+  const n = gegirtiYeri(c);
+  return [
+    { type: 'feature_used', actorId: c.id, feature: MIDE, remaining: resourceLeft(c, MIDE) + n },
+    { type: 'map_note', text: `${c.name}: geğirdi, midesinde ${n} yer açıldı (mide ${midede(c) - n}/${c.mideEnCok ?? 0})` },
+  ];
+};
+
 /** Büyü ona işlemez mi (yalnız soru; sığmayan büyü işler). */
-export const yutulur = (state: BattleState, c: Combatant | undefined, casterId: string | undefined, level: number): boolean => {
-  const r = yut(state, c, casterId, level, '', '');
+export const yutulur = (state: BattleState, c: Combatant | undefined, casterId: string | undefined, level: number, ipucu?: BuyuIpucu): boolean => {
+  const r = yut(state, c, casterId, level, ipucu?.ad ?? '', '', ipucu);
   return !!r && !r.tasti;
 };
 

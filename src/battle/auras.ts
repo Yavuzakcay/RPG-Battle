@@ -129,7 +129,7 @@ export function burstOf(state: BattleState, c: Combatant): Combatant['burstBy'] 
 const ayni = (a: unknown, b: unknown): boolean => a === b || (Array.isArray(a) && Array.isArray(b) && !a.length && !b.length)
   || (a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b));
 /** Görev UC-ALT-SINIF (228+): başkasının büyü yayılımı Glargin'e işlemez (mide dolmaz; adı büyü olmayan etki seviye 0 sayılır). */
-export const auraYutulur = (state: BattleState, c: Combatant, casterId: string, buyu: string): boolean => casterId !== c.id && !!c.imza && yutulur(state, c, casterId, spellBaseLevel(buyu));
+export const auraYutulur = (state: BattleState, c: Combatant, casterId: string, buyu: string): boolean => casterId !== c.id && !!c.imza && yutulur(state, c, casterId, spellBaseLevel(buyu), { ad: buyu });
 /**
  * Mekanik matris B13 (sürüm 83+): Holy Aura (SRD 5.2.1: "you emit an aura in a 30-foot Emanation. While in the aura,
  * creatures of your choice have Advantage on all saving throws, and other creatures have Disadvantage on attack rolls
