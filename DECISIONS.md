@@ -14,9 +14,20 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - Emilen hasar türü (absorb) bağışıklık sayılmadı.
 - Mide kilitliyken ya da büyü yutma sınırının üstündeyken ek bir şey yapılmaz: bağışıklığı motor zaten uygular.
 
-**Bilinen (228'den beri, bu işte değiştirilmedi):** Call Lightning'in olay etiketi tekrarda "Call Lightning (tekrar)" olduğu için "aynı yapım bir kez doldurur" kuralı ilk tekrarda mideyi bir kez daha dolduruyor.
+**Ekler (kullanıcı, 2026-12-31; PR #350 incelemesinden sonra, aynı sürüm 229; kod ve Thunderwave yorumu onaylı):**
+1. Call Lightning hatası: yapım artık olayın etiketiyle ("… (tekrar)") değil büyünün adıyla tanınır (`yutma.ts` `buyuAdi`: tutulan ya da konsantrasyondaki büyü; iz de adla yazılır). Sürdürülen öbür büyüler (Heat Metal, Vampiric Touch, Sunbeam, Eyebite, Telekinesis, Moonbeam) testte; aynı yolu kullandıkları için hepsi bu düzeltmenin altında.
+2. 0 HP'de mide çalışmaz (yutma, yer, taşma yok; daha önce yutulmuş kalıcı alan da o sırada işler).
+3. Aç El zarı Warlock seviyesiyle ve ellere göre (tablo belge ve kartta). Zar saldırı anında okunur; silahı bırakınca ya da kalkanı çıkarınca büyür.
+4. Dans Koleji: 3'te Finesse Martial yakın dövüş yetkinliği; savaşa 1 Ritim; yürümeyen tur 1 düşürür; 6'da Extra Attack.
+5. Gerçek Suret 8d10.
 
-**Denge:** ölçülmedi (istek).
+**Eklerde yorumlar:**
+- Küçük asa "büyü odağı" sayılır (katalogda "Büyü odağı (yan yer)"), kendi metni "elini doldurmaz" dese de: kullanıcının boş el tanımı odağı saydı. Katlanır Kalkan kalkan sayılmadığı için eli doldurmaz, ama önerilmez.
+- Göz madalyonu elde tutulan silah olduğu için Glargin'in eşlemesi boşaltıldı (`bosEller`); "124 alt sınıfta dört yer dolu" kuralının tek istisnası.
+- "Eldiven silah ailesi" için tek işaret silah kaydındaki `bosEl`; aile gelince tabanı o kayıt olur.
+- Biçimdeyken tablo, biçim saldırısının zarıyla karşılaştırılır (ortalaması büyük olan).
+
+**Denge:** yalnız istenen ölçüm (`harita/belgeler/DENGE.md`); başka ayar yapılmadı.
 
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228)
 
