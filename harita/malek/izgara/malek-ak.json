@@ -188,7 +188,7 @@
       "dc": 10,
       "onFail": "prone",
       "endsMovement": true,
-      "note": "Buz (i): girince DEX DC 10, başarısızsa Prone ve hareket biter (mevcut buz kuralı)."
+      "note": "Buz (i): turda ilk girişte ve tur başında DEX DC 10, başarısızsa Prone (224 ve altında yalnız girişte, hareket biter)."
      }
     ],
     "effects": []

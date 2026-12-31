@@ -11,6 +11,7 @@ import type { Skill } from '../rules/skills';
 import { soyCheckHook } from './altSoySurum';
 import { genel96On } from './genel96Surum';
 import { ilkKontrolKipi } from './ilkZar';
+import { moduleSlots } from './moduleHooks';
 import type { BattleState, Combatant } from './types';
 import { uzak166 } from './mesafe166';
 
@@ -77,7 +78,7 @@ export function fearBlocksStep(state: BattleState, c: Combatant): ((to: { col: n
  * skorlar `checkBasePasif` ile hesaplanır.
  */
 export const checkBase = (state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' =>
-  ilkKontrolKipi(c, checkBasePasif(state, c, base, skill));
+  ilkKontrolKipi(c, checkBasePasif(state, c, skill === 'perception' && moduleSlots.yagis?.(state, c) ? (base === 'advantage' ? 'normal' : 'disadvantage') : base, skill));
 
 /** Yetenek kontrolünün temel kipi: sürüm 2'de korku kaynağı görüş hattındaki Frightened yaratık dezavantajlı. */
 export function checkBasePasif(state: BattleState, c: Combatant, base: 'normal' | 'advantage' | 'disadvantage' = 'normal', skill?: Skill): 'normal' | 'advantage' | 'disadvantage' {

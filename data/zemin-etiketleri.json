@@ -4,6 +4,7 @@
   "zemin": {
     ".": ["kuru"],
     "d": ["kumlu", "kuru"],
+    "D": ["kumlu", "kuru"],
     "r": ["kayalik"],
     "c": ["kayalik"],
     "k": ["kayalik"],

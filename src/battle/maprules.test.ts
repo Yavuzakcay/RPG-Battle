@@ -55,7 +55,8 @@ describe('kural verisi', () => {
 describe('Çöl', () => {
   it('gündüz: ağır zırhlı ve gölgesizse tur sonunda CON DC 12, başarısızsa 1d4 ateş', () => {
     const s = field({ id: 'col', variantId: 'gunduz' }, [A({ heavyArmor: true }), B()], { A: o(7, 3), B: o(12, 3) }, board('.'));
-    const r = endTurn(s, 'A', scripted([20, 5], [4, 3]));
+    // ZEMIN-SRD (225): zar dezavantajlı.
+    const r = endTurn(s, 'A', scripted([20, 18], [20, 5], [4, 3]));
     const [heat] = effects(r.events, 'heat');
     expect(heat?.roll).toMatchObject({ dc: 12, total: 5, success: false });
     expect(r.state.combatants.A?.hp).toBe(27);
@@ -243,9 +244,12 @@ describe('su, buz ve tuzak', () => {
     const slip = ok(execute(s, { type: 'move', actorId: 'A', to: o(6, 3) }, P1, scripted([20, 4])));
     expect(slip.state.combatants.A?.pos?.col).toBe(4);
     expect(slip.state.combatants.A?.conditions).toEqual(['Prone']);
+    // ZEMIN-SRD (225): başarısızlık yalnız Prone; kalan hareketiyle kalkabilir. 224 ve altında kalan hareket yanar.
+    expect(execute(slip.state, { type: 'stand_up', actorId: 'A' }, P1, scripted()).ok).toBe(true);
+    const eski = ok(execute(field({ id: 'dag', variantId: 'kis' }, [A(), B()], { A: o(3, 3), B: o(12, 3) }, tiles, 224), { type: 'move', actorId: 'A', to: o(6, 3) }, P1, scripted([20, 4])));
     // Görev E: yerdeyken yürümek önce ayağa kalkmayı ister; kalan hareket hızın yarısına yetmiyor.
     // Kuyruk 20 A2: kalkamayan yaratık sürünmeyi dener (altıgen başına 2); kalan hareket ona da yetmiyor.
-    expect(errorOf(execute(slip.state, { type: 'move', actorId: 'A', to: o(5, 3) }, P1, scripted()))).toContain('Hareket yetmiyor: 2 altıgen gerekli');
+    expect(errorOf(execute(eski.state, { type: 'move', actorId: 'A', to: o(5, 3) }, P1, scripted()))).toContain('Hareket yetmiyor: 2 altıgen gerekli');
     const fine = ok(execute(s, { type: 'move', actorId: 'A', to: o(6, 3) }, P1, scripted([20, 15])));
     expect(fine.state.combatants.A?.pos).toEqual(o(6, 3));
   });

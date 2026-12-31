@@ -112,7 +112,8 @@ describe('dost etkileri', () => {
     const ev = hit.events.find((e) => e.type === 'attack_resolved') as Extract<BattleEvent, { type: 'attack_resolved' }>;
     expect(ev.effects).toContainEqual({ kind: 'reduced', label: 'Resistance', effectId: 'spells:resistance', roll: 3, amount: 3 });
     expect(hit.state.combatants.A?.hp).toBe((atB.combatants.A?.hp ?? 0) - 5);
-    expect(fx(hit.state, 'A')[0]?.reduce?.spent).toBe(true);
+    // ZEMIN-SRD: savaşçının ilk etkisi ırkının yurdu; büyünün etkisi kimliğiyle.
+    expect(fx(hit.state, 'A').find((e) => e.reduce)?.reduce?.spent).toBe(true);
   });
   it('Heroism: her tur başında geçici HP (önce o harcanır), Frightened bağışıklığı', () => {
     const s = start(fields(sheet('paladin', 3, ['Heroism'], { subclassId: 'oath-of-devotion' })));

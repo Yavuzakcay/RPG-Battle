@@ -70,7 +70,8 @@ describe('kademeli kural', () => {
     expect(heavy.load).toBe('heavy');
     expect(heavy.effects?.[0]).toMatchObject({ saveDis: ['str', 'dex', 'con'], checkDis: ['str', 'dex', 'con'] });
     expect(off.load).toBeUndefined();
-    expect(off.effects ?? []).toEqual([]);
+    // Yurt etkisi (kural sürümü 225, `yurt:human`) yükten bağımsız: yalnız yük etkisi olmadığına bakılır.
+    expect((off.effects ?? []).filter((e) => !e.id.startsWith('yurt:'))).toEqual([]);
     expect(heavy.speed).toBe(off.speed - 20);
     const state = { combatants: {}, round: 1 } as unknown as BattleState;
     expect(wardSources(state, heavy, mk('B', { side: 'enemies' }))).toEqual([{ effect: 'disadvantage', reason: 'Ağır yüklü' }]);

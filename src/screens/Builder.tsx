@@ -53,6 +53,7 @@ import { offHandOptionProblem, offHandProblem } from '../rules/hands';
 import { ustalikSilahi } from '../rules/turAdi';
 import { masteryOptions, masteryRight, masteryText, weaponMasteryId, weaponProficient } from '../rules/mastery';
 import { AvatarBadge, CharacterFigure, preloadImages, thumbOf } from '../ui/Avatar';
+import { yurtMetni } from '../battle/biyom';
 import { abilityTip, lineageAbilityList, lineageLine } from '../ui/lineageText';
 import { lineageName, lineageOf, lineageSummary, lineageSwapKey, lineageSwapOptions, raceDarkvision, raceSpeed, type LineageAbility } from '../rules/lineage';
 import { lineageNotes } from '../ui/lineageNotes';
@@ -704,6 +705,7 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
   const race = races.find((r) => r.id === s.raceId);
   const lineage = lineageOf(s);
   const abilities = lineageAbilityList(s);
+  const yurt = yurtMetni(s.raceId, lineage?.id);
   const card = (r: (typeof races)[number]) => (
     <button key={r.id} className={`pick-card race-card-small${r.id === s.raceId ? ' on' : ''}`} aria-pressed={r.id === s.raceId}
       onClick={() => set(racePatch(r, s))}>
@@ -722,6 +724,8 @@ function RaceStep({ sheet: s, set }: { sheet: CharacterSheet; set: (patch: Parti
               race.resistances?.length || lineage?.resistances.length ? W.resist([...new Set([...race.resistances, ...(lineage?.resistances ?? [])])].join(', ')) : '',
               race.evKurali ? [CELESTIAL.hikaye[lang], ...CELESTIAL.ozellikler.map((o) => `${o[lang]}: ${o.metin[lang]}`)].join('\n') : race.traits,
               ...raceTraitLines(race.id, lang)].filter(Boolean).join(race.evKurali ? ' · ' : '\n')} /></p>
+          {/* Görev ZEMIN-SRD: ırkın (soyun) yurdu tek satır. */}
+          {yurt && <p className="mute race-note">{W.homeland(yurt[lang])}</p>}
           {abilities.length > 0 && <LineageAbilities list={abilities} />}
           {/* Görev YAKINDA-SIFIR: değiştirilebilir soy cantrip'i (High Elf: Prestidigitation yerine bir Wizard cantrip'i). */}
           {lineage && (lineage.spells ?? []).filter((x) => x.degistir && s.level >= x.level).map((x) => {

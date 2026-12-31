@@ -30,7 +30,7 @@ const creatures = (s: BattleState): Combatant[] =>
 const poisonImmune = (c: Combatant): boolean => damageProfile(c).immunities.includes('poison');
 
 /** Söndürülecek alev yüzeyi mi (çadır yangını, yürüyen alan hariç). */
-function flame(s: BattleState, z: SpellZone): boolean {
+export function flame(s: BattleState, z: SpellZone): boolean {
   if (!z.surface || !FIRE.has(z.surface) || z.anchorId) return false;
   return !(s.map?.objects ?? []).some((o) => o.kind === 'tent' && z.id.endsWith(`:${o.id}`));
 }

@@ -838,6 +838,7 @@ export const TR_EXTRA = {
       bgOnly: (list: string) => `Yalnızca geçmişin yetenekleri: ${list}.`,
       skillFromBg: (bg: string) => `Geçmiş (${bg})`, countOther: (n: number, max: number) => `Ek beceri (tür) ${n}/${max}`,
       skillConflict: 'sınıftan da seçilmiş: başka bir sınıf becerisi seç',
+      homeland: (x: string): string => `Yurdu: ${x}`,
       raceBonusNote: 'Yetenek puanı bonusu türden değil, geçmişten gelir.',
       // Kuyruk AS1a: alt soy buff/debuff açıklamaları (AS1b'den beri etkileri çalışır: `soyEtki.ts`).
       lineageBuff: 'Artı', lineageDebuff: 'Eksi',
@@ -1275,7 +1276,7 @@ export const TR_EXTRA = {
   },
   sheet: {
     button: 'Karakter kâğıdı', title: 'Karakter kâğıdı', close: 'Kapat', print: 'Yazdır / PDF', png: 'PNG indir', json: 'JSON dışa aktar', share: 'Paylaş', importJson: 'JSON içe aktar',
-    page1: 'Sayfa 1', page2: 'Sayfa 2', level: (n: number): string => `Seviye ${n}`, background: 'Geçmiş', race: 'Tür', klass: 'Sınıf',
+    homeland: (x: string): string => `Yurdu: ${x}`, page1: 'Sayfa 1', page2: 'Sayfa 2', level: (n: number): string => `Seviye ${n}`, background: 'Geçmiş', race: 'Tür', klass: 'Sınıf',
     scores: 'Yetenekler', saves: 'Kurtarma atışları', skills: 'Beceriler', proficiency: 'Yeterlilik', ac: 'AC', hp: 'HP', speed: 'Hız', initiative: 'İnisiyatif', passive: 'Pasif Algı',
     attacks: 'Silahlar', atk: 'Saldırı', dmg: 'Hasar', features: 'Özellikler', spells: 'Büyüler', cantrips: 'Cantrip', slots: 'Slotlar', spellDc: 'Büyü DC', spellAtk: 'Büyü saldırısı',
     gear: 'Donanım', carry: (w: number, cap: number): string => `Yük ${w} / ${cap} lb`, alignment: 'Alignment', story: 'Hikâye', missing: 'İçerik eksik', ft: 'ft', expertise: 'uzmanlık', prof: 'yeterli',
@@ -2298,7 +2299,7 @@ export const TR_EXTRA = {
     concentrating: (spell: string): string => `Konsantrasyon: ${spell}`, more: (n: number): string => `+${n}`,
     bog: 'derin batak: saplanırsın', deepWater: 'ağır zırhla batılır',
     pit: (fall: string, burn?: string): string => `düşersin: ${fall} düşme hasarı${burn ? ` + ${burn} ateş hasarı` : ''}, sonraki turun kaybolur`,
-    ice: 'kaygan: DEX kurtarma zarı', stairs: 'basamak (tırmanma yok)', conveyor: (on: boolean): string => (on ? 'yürüyen merdiven: aşağı akar; yukarı adım atan bir altıgen geri kayar (uçan ve ışınlanan muaf; kol durdurur)' : 'yürüyen merdiven durdu (kol çekili): sıradan basamak'), leverState: (pulled: boolean): string => (pulled ? 'çekili' : 'çekilmemiş'), loot: (note: string) => `hazine: ${note}`, lootDefault: 'Game Master hikâyede işler',
+    ice: 'kaygan: DEX kurtarma zarı', iceSrd: 'kaygan: turda ilk girişte ve turuna burada başlayınca DEX DC 10, tutmazsa Prone', iceHome: 'kaymaz', moveHome: (ad: string): string => `zorlu arazi, ama ${ad} alışık: yavaşlatmaz`, stairs: 'basamak (tırmanma yok)', conveyor: (on: boolean): string => (on ? 'yürüyen merdiven: aşağı akar; yukarı adım atan bir altıgen geri kayar (uçan ve ışınlanan muaf; kol durdurur)' : 'yürüyen merdiven durdu (kol çekili): sıradan basamak'), leverState: (pulled: boolean): string => (pulled ? 'çekili' : 'çekilmemiş'), loot: (note: string) => `hazine: ${note}`, lootDefault: 'Game Master hikâyede işler',
     trap: 'Tuzak', lavaRising: 'lav yükseliyor!', dark: 'karanlık',
     /** Görev S2: altıgendeki nesne. */
     object: (name: string, hp: number, max: number, ac: number, st: string) => `nesne: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,

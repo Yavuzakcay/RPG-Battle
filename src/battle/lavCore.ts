@@ -7,6 +7,7 @@
  */
 import biyom from '../../data/biyom.json';
 import { sameHex, type Offset } from '../rules/hex';
+import { yurtOf } from './biyom';
 import { biyom224On } from './biyom224Surum';
 import { groundBound, isAirborne } from './flight';
 import { leafBody, riderOnMount } from './riderCore';
@@ -54,7 +55,7 @@ export const oturduguBinek = (state: BattleState, c: Combatant): Combatant | und
   (c.riding && riderOnMount(state, c) ? state.combatants[c.riding] : undefined);
 
 /** Lav kenarı ısısı işlemez mi: lav canlısı ya da lavda yüzen/yürüyen bineğin binicisi. */
-export const lavIsisizi = (state: BattleState, c: Combatant): boolean => biyom224On(state) && (!!lavKaydi(state, c) || lavaGirer(state, oturduguBinek(state, c)));
+export const lavIsisizi = (state: BattleState, c: Combatant): boolean => biyom224On(state) && (!!yurtOf(c)?.lavIsi || !!lavKaydi(state, c) || lavaGirer(state, oturduguBinek(state, c)));
 
 /** Lava saplanmış mı (224+; ateşe bağışık, kıyısız lav): yürüyemez, çık ya da çekilmeli; sayaç `mapStatus.sink` (bataktaki alan). */
 export const stuckInLava = (state: BattleState, c: Combatant): boolean =>

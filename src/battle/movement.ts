@@ -50,7 +50,7 @@ import { waterHexAt, swimTile } from './yuzme';
 import type { Rng } from '../rules/dice';
 import type { BattleEvent, BattleState, MapState, Combatant, CommandContext } from './types';
 import { climbs, flySpeed, hovers, isAirborne, spellJumpFt } from './flight';
-import { batmaz, karYurur } from './biyom';
+import { batmaz, buzdaYurur, karYurur, kolayZemin, yurtOf } from './biyom';
 import { lavaGeldi } from './lav';
 import { biyom224On } from './biyom224Surum';
 import { lavaBagli, lavaGirer, lavKaro, lavVar, stuckInLava } from './lavCore';
@@ -428,9 +428,11 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   const onCeiling = aloft && atCeiling(state, actor);
   const bodyWall = aloft && isMultiHex53(state, actor);
   const flying = isAirborne(actor);
+  // Görev ZEMIN-SRD (225+): ırkının yurdu (biçim değiştirmişken yok).
+  const yurt = yurtOf(actor);
   // Kuyruk U1a (sürüm 61+): süzülen lav altıgenine girmez (zorlu zemin ve diğer yer etkileri uçan gibi).
   const hov = flying && hovers(actor);
-  const stormFly = flying && !aloft && stormNow(state);
+  const stormFly = flying && !aloft && !yurt?.ruzgar && stormNow(state);
   // Görev HAVA-H3-EK (125+): tavan altında fırtına uçuşu yavaşlatmaz.
   const havaUnder = (h: Offset) => stormFly && havaOn(state) && havaKapali(state, h);
   // Second-Story Work (Thief) ve Spider Climb (Görev K9c): tırmanma ek maliyeti yok.
@@ -501,13 +503,14 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // Görev YOLDAS-SAVAS (179+): Omega yoldaşın çevresinde partiye zorlu arazi yok.
   const yol = toprakYolu(state, actor);
   // Kuyruk 19 (SRD Ice Walk): buz ve kar zemini zorlu arazi değil.
-  const iceWalk = !!actor.effects?.some((e) => e.iceWalker);
+  const iceWalk = buzdaYurur(actor);
   // Görev BIYOM-BINEK (224+): kara alışık yaratığa şiddetli karda açık kar da zorlu değil.
   const karda = karYurur(actor);
   // Kuyruk AS1b (alt soy etkisi `plantWalker`, Orc Orman): bitkisel zeminin (çalılık, sazlık) zorlu arazisi yok sayılır.
   const plantWalk = soyPlantWalker(actor);
   // KANCA-122 B3 (Dalgıç): etkideki zemin harflerinde zorlu arazi ve batak yürüme maliyeti yok.
-  const easyTiles = actor.effects?.some((e) => e.normalTiles) ? new Set(actor.effects.flatMap((e) => e.normalTiles ?? [])) : null;
+  const easyTiles = kolayZemin(actor);
+  const kolayNesne = yurt?.nesneler?.length ? (h: Offset) => { const o = objectAt(state, h); return !!o && !!yurt.nesneler?.includes(o.kind); } : null;
   // Kuyruk 26: yükseklik katmanı (yalnızca katmanlı haritada): çıkış maliyeti, 2+ seviye uçurum/duvar yürünmez.
   // Kuyruk K73c (sürüm 64+): çok altıgenli gövdede adım maliyeti en yüksek ayak altından (`bodyHeightStepFn`).
   const hstep = k73cOn(state) && isMultiHex53(state, actor) ? bodyHeightStepFn(state, flying || climber, actor) : heightStepFn(state, flying || climber);
@@ -601,7 +604,7 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     // GEM-TAM Faz 1 (132+): Toprak Bükme suya (sığ, derin, nehir) ve boşluğa (çukur; uçurum zaten kapalı) geçemez; batak çamur topraktır.
     if (earthBend && ((isLiquidTile(t0) && t0.rule !== 'bog') || t0.rule === 'pitFall')) return null;
     const free = freeMove || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
-    const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
+    const t = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char)) || (!!kolayNesne && kolayNesne(h))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
     const terrain = wall ? through : overTop || climbOver ? 1 : lavGir && t.movement === 'deadly' ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
     const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, !!easyTiles && easyTiles.has(t0.char), karda);

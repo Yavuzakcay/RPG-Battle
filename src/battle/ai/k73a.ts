@@ -16,6 +16,7 @@ import { bandOf, heightLevels, levelOf, levelToFt } from '../cells';
 import { flySpeed, fliesOrHovers, isAirborne } from '../flight';
 import { meleeOf } from '../features';
 import { moveCostFn, speedHexes } from '../movement';
+import { ruzgarIndirir } from '../ruzgar225';
 import { landingFt, standAlt, standingOn } from '../stand';
 import { bodyZeminFt } from '../vertical';
 import { hexKey, type Offset } from '../../rules/hex';
@@ -74,7 +75,8 @@ export function landingWanted(state: BattleState, c: Combatant): number | null {
   const alt = altitudeOf(c);
   if (alt <= 0 || !c.pos || !fliesOrHovers(c) || standingOn(state, c) || c.climbing) return null;
   const low = concentrationFlight(c) && c.hp <= c.maxHp * K73A.inisCanOrani;
-  if (!flightEndsThisTurn(state, c) && !low) return null;
+  // Görev ZEMIN-SRD (225+): şiddetli rüzgârda turunu havada bitiren düşer.
+  if (!flightEndsThisTurn(state, c) && !low && !ruzgarIndirir(state, c)) return null;
   return landingFt(state, c.pos, alt);
 }
 

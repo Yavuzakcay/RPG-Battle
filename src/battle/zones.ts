@@ -20,6 +20,8 @@ import { katalog109On } from './katalog109Surum';
 import { sourceDown } from './sourceDown';
 import { b94On } from './b94Surum';
 import { isPlantZone, soyPlantWalker } from './altSoySurum';
+import { buzdaYurur } from './biyom';
+import { zemin225On } from './zemin225Surum';
 import { freeShapeFor, freeShapeProblem, pathProblem, scaleFreeShape, wallPathOf } from './freeShape';
 import { cageOpenEvents, cageStepBlocked, castCageHexes } from './forcecage';
 import { healRoll } from './healMax';
@@ -217,6 +219,8 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   // Kuyruk 19: Conjure Elemental: ruhun bir tutsağı varken başka yaratık save atmaz.
   const captiveId = `${z.spellId}:${z.id}`;
   if (spec.captive && globalRule(state, 'spellsK19') && Object.values(state.combatants).some((c) => c.hp > 0 && (c.effects ?? []).some((e) => e.id === captiveId))) return [];
+  // Görev ZEMIN-SRD (225+): buz yüzeyinde kaymayan ve zaten yerde olan zar atmaz.
+  if (z.surface === 'ice' && zemin225On(state) && (buzdaYurur(victim) || victim.conditions.includes('Prone'))) return [];
   const events: BattleEvent[] = spec.once ? [{ type: 'zone_triggered', zoneId: z.id, targetId: victim.id, turn }] : [];
   // Görev P7: iyileştiren zemin (ek paket): hasar yerine can.
   if (spec.heal) {
@@ -377,7 +381,8 @@ export function zoneTurnEvents(state: BattleState, id: string, phase: 'start' | 
   if (!c.pos || !state.map) return pulled;
   const k19 = globalRule(state, 'spellsK19');
   const here = strongestPerSpell((state.map.zones ?? []).filter((z) => (bodyInZone(state, z, c, c.pos) || (phase === 'end' && !!z.endHexes?.some((h) => sameHex(h, c.pos as Offset))))
-    && zoneSpecOf(z)?.on?.includes(phase) && !(k19 && zoneSpecOf(z)?.casterTurn)
+    // Görev ZEMIN-SRD (225+; SRD "Slippery Ice"): buz yüzeyi turuna orada başlayanı da kaydırır.
+    && (zoneSpecOf(z)?.on?.includes(phase) || (phase === 'start' && z.surface === 'ice' && zemin225On(state))) && !(k19 && zoneSpecOf(z)?.casterTurn)
     // Görev B94 (A2): büyücüsü düşmüşken duran alan (Holy Nimbus).
     && !(z.pausedIfCasterDown && sourceDown(state.combatants[z.casterId]))));
   return [...pulled, ...chain(state, here.map((z) => (s: BattleState) => { const live = liveZone(s, z.id); return live ? triggerEvents(s, live, id, rng) : []; }))];
@@ -502,7 +507,7 @@ export function zoneMoveCost(state: BattleState, mover: Combatant): (h: Offset, 
   const small = mover.size === 'T' || mover.size === 'S';
   const gaseous = !!mover.effects?.some((e) => e.noAttack);
   const web = !!mover.effects?.some((e) => e.webWalker);
-  const ice = !!mover.effects?.some((e) => e.iceWalker);
+  const ice = buzdaYurur(mover);
   // Kuyruk AS1b (alt soy etkisi `plantWalker`): bitkisel alanların zorlu arazisi yok sayılır.
   const plant = soyPlantWalker(mover);
   // Kuyruk S1 (sürüm 40): Gust of Wind'de büyücüye yaklaşma adım adım (önceki altıgene göre).

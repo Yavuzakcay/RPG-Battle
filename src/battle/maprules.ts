@@ -32,7 +32,7 @@ import { saveMode } from './durations';
 import { getMap, haritaSecimi, type MapRuleData } from '../map/maps';
 import { mechanicsAt } from './spellVersion';
 import { buyuAdiyla, buyuKimlikle } from '../data';
-import { haritaZemini, terrainOf, zeminTuru, type TerrainType } from '../map/terrain';
+import { ESKI_ZEMIN_224, haritaZemini, terrainOf, zeminTuru, type TerrainType } from '../map/terrain';
 import type { Ability } from '../rules/abilities';
 import { autoFailsStrDexSave } from '../rules/conditions';
 import { adjustDamage, halfDamage } from '../rules/damage';
@@ -40,19 +40,21 @@ import { parseDice, rollD20, rollDice, rollTag, type RollMode, type Rng } from '
 import { distance, neighbors, sameHex, withinRange, type Offset } from '../rules/hex';
 import type { ModeSource } from '../rules/modes';
 import { checkMode, skillBonus, SKILLS, type Skill } from '../rules/skills';
-import { fail, finish, isTargetable, type CommandResult, type Failure } from './common';
+import { damageProfile, fail, finish, isTargetable, type CommandResult, type Failure } from './common';
 import { damageEffects } from './damage-effects';
 import { applyEvents } from './reduce';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
 import { groundBound, hovers, isAirborne } from './flight';
-import { batmaz } from './biyom';
+import { batmaz, buzdaYurur, yurtOf } from './biyom';
+import { turnKey } from './economy';
+import { zemin225On } from './zemin225Surum';
 import { biyom224On } from './biyom224Surum';
 import { lavaGeldi, lavTurBasi } from './lav';
-import { lavIsisizi, stuckInLava } from './lavCore';
+import { lavIsisizi, oturduguBinek, stuckInLava } from './lavCore';
 import { standingOn } from './stand';
 import { soyFallMult } from './altSoySurum';
 import { havaOn } from './havaSurum';
-import { havaArada, havaFirtina, havaKapali, withWeatherRules } from './hava';
+import { havaArada, havaFirtina, havaKapali, havaYagmur, withWeatherRules } from './hava';
 import { withOldWeatherRules } from '../map/havaEski';
 import { alanda166, mesafe166On, uzak166 } from './mesafe166';
 import { ayak169, govde169On } from './govde169';
@@ -150,7 +152,7 @@ export function ruleHex(state: BattleState, xy: unknown): Offset {
 }
 
 /** Görev MALEK-HARITA-V2: harfin savaştaki zemini ve (varsa) `zeminTuru` kaydı; ad, hasar türü ve etiketler yalnız buradan. */
-export const zeminOf = (state: BattleState, ch: string): TerrainType => haritaZemini(ch, () => activeRules(state));
+export const zeminOf = (state: BattleState, ch: string): TerrainType => (!zemin225On(state) && ESKI_ZEMIN_224[ch]) || haritaZemini(ch, () => activeRules(state));
 export const zeminTuruOf = (state: BattleState, ch: string) => zeminTuru(ch, () => activeRules(state));
 const tileAt = (state: BattleState, o: Offset): TerrainType => zeminOf(state, state.map?.tiles[o.row]?.[o.col] ?? '#');
 const sizeOf = (state: BattleState) => ({ cols: state.map?.tiles[0]?.length ?? 0, rows: state.map?.tiles.length ?? 0 });
@@ -197,11 +199,11 @@ function roll(c: Combatant, label: string, bonus: number, dc: number, mode: Roll
 /** Save'li etki: başarısızsa hasar (veya `halfOnSave` ile başarılıysa yarısı) ve durum. */
 export function saveEffect(
   c: Combatant, rule: string, what: string, save: Ability, dc: number, rng: Rng,
-  opts: { hit?: Hit; onFailCondition?: string; onFailStatus?: Partial<Combatant['mapStatus']>; stopOnFail?: boolean } = {},
+  opts: { hit?: Hit; onFailCondition?: string; onFailStatus?: Partial<Combatant['mapStatus']>; stopOnFail?: boolean; /** ZEMIN-SRD (225+): zarın temel kipi (orta/ağır zırhla sıcak). */ mode?: 'disadvantage' } = {},
 ): BattleEvent {
   const auto = (save === 'str' || save === 'dex') && autoFailsStrDexSave(c.conditions);
   // Görev AS1a (77+): alt soyun hasar/durum kurtarma dezavantajı harita mekaniklerinde de (`genis`).
-  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode('normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), ...(rule === 'trap' || rule === 'vineTrap' ? { kind: 'trap' } : {}), genis: true }), rng, auto, saveDice(c, save));
+  const r = roll(c, `${save.toUpperCase()} save`, c.saves[save], dc, saveMode(opts.mode ?? 'normal', c, save, undefined, { ...(opts.hit?.type ? { damage: opts.hit.type } : {}), ...(opts.onFailCondition ? { against: [opts.onFailCondition] } : {}), ...(rule === 'trap' || rule === 'vineTrap' ? { kind: 'trap' } : {}), genis: true }), rng, auto, saveDice(c, save));
   const ev: Extract<BattleEvent, { type: 'map_effect' }> = { type: 'map_effect', rule, targetId: c.id, text: what, roll: r };
   if (opts.hit && (!r.success || opts.hit.halfOnSave)) Object.assign(ev, hurt(c, opts.hit, r.success, rng));
   if (!r.success && opts.onFailCondition && !c.conditions.includes(opts.onFailCondition)) ev.addCondition = opts.onFailCondition;
@@ -313,12 +315,27 @@ function sinkingWater(state: BattleState, at: Offset): Record<string, unknown> |
   return undefined;
 }
 
+/** Buzda kaymaz mı: Ice Walk, buz yurdu ya da eşya (`etki209.ts`). */
+const kaymaz = (c: Combatant): boolean => buzdaYurur(c) || zeminYok209(c, 'ice');
+const BUZ_ZARI = 'zemin:buz';
+/**
+ * Görev ZEMIN-SRD (225+; SRD 5.2.1 "Slippery Ice": "when a creature moves onto slippery ice for the first time on a turn or starts its turn
+ * there, it must succeed on a DC 10 Dexterity saving throw or have the Prone condition"): turda bir kez; zaten yerde olan zar atmaz.
+ * Başarısızlık yalnız Prone: kalan hareket yanmaz (kuraldaki `endsMovement` 224 ve altı için).
+ */
+function buzZari(state: BattleState, c: Combatant, ice: MapRuleData, rng: Rng): BattleEvent[] {
+  const key = turnKey(state);
+  if (kaymaz(c) || c.conditions.includes('Prone') || c.traitTurns?.[BUZ_ZARI] === key) return [];
+  return [{ type: 'trait_turn', actorId: c.id, trait: BUZ_ZARI, key },
+    saveEffect(c, 'ice', 'buzda kaydı mı', ability(ice.save), num(ice, 'dc'), rng, { onFailCondition: ice.onFail === 'prone' ? 'Prone' : undefined })];
+}
+
 /** Yürürken içinden geçilmemesi tercih edilen altıgen: alev, batak, buz, bulunmuş tuzak. */
 export function isRiskyHex(state: BattleState, at: Offset, c?: Combatant): boolean {
   const t = tileAt(state, at);
   if (t.hazard || isBog(state, at, c)) return true;
   const ice = ruleOf(state, 'ice');
-  if (ice && state.map?.tiles[at.row]?.[at.col] === ice.terrain) return true;
+  if (ice && state.map?.tiles[at.row]?.[at.col] === ice.terrain && !(c && zemin225On(state) && kaymaz(c))) return true;
   if (state.map?.traps?.length && tuzakHexleri(state, true).some((h) => sameHex(h, at))) return true;
   return t.rule === 'trap' && (state.map?.trapsFound ?? []).includes(trapKey(at));
 }
@@ -443,6 +460,9 @@ export function turnStartMapEvents(state: BattleState, c: Combatant, rng: Rng): 
     events.push(damageEffect(c, 'bog', 'batak zehri sürüyor', { dice: text(lp, 'damage'), type: text(lp, 'damageType') }, rng));
   }
   events.push(...lavTurBasi(state, c));
+  // ZEMIN-SRD (225+): turuna buzda başlayan (binici değil: bineği atar).
+  const buz = zemin225On(state) ? ruleOf(state, 'ice') : undefined;
+  if (buz && !flying(c) && (c.altitudeFt ?? 0) <= 0 && !oturduguBinek(state, c) && ayak169(state, c).some((h) => state.map?.tiles[h.row]?.[h.col] === buz.terrain)) events.push(...buzZari(state, c, buz, rng));
   const water = lavaSafe(c) ? undefined : ayak169(state, c).filter((h) => !(waterWalks(state, c) && isLiquidTile(tileAt(state, h)))).map((h) => sinkingWater(state, h)).find((x) => x);
   if (water && c.heavyArmor) {
     const ev = checkEffect(c, 'deepWater', 'ağır zırhla suda', skill(water.skill), num(water, 'dc'), rng, state);
@@ -480,7 +500,14 @@ export function turnEndMapEvents(state: BattleState, c: Combatant, rng: Rng): Ba
     events.push(damageEffect(c, here.hazard.damageType, `${here.name} içinde turu bitirdi`, { dice: here.hazard.damage, type: here.hazard.damageType }, rng));
   }
   const heat = ruleOf(state, 'heat');
-  if (heat && c.heavyArmor && !inShade(state, c.pos)) {
+  // ZEMIN-SRD (225+; SRD 5.2.1 "Extreme Heat"): orta ve ağır zırhta zar dezavantajlı; ateşe dirençli ya da bağışık ve yurdu sıcak olan geçer.
+  if (heat && zemin225On(state)) {
+    const p = damageProfile(c);
+    if ((c.heavyArmor || c.mediumArmor) && !inShade(state, c.pos) && !p.resistances.includes('fire') && !p.immunities.includes('fire') && !p.absorb?.includes('fire') && !yurtOf(c)?.sicak) {
+      events.push(saveEffect(c, 'heat', c.heavyArmor ? 'kavurucu sıcak (ağır zırh, gölgesiz)' : 'kavurucu sıcak (orta zırh, gölgesiz)', ability(heat.save), num(heat, 'dc'), rng,
+        { hit: { dice: text(heat, 'damage'), type: text(heat, 'damageType') }, mode: 'disadvantage' }));
+    }
+  } else if (heat && c.heavyArmor && !inShade(state, c.pos)) {
     events.push(saveEffect(c, 'heat', 'kavurucu sıcak (ağır zırh, gölgesiz)', ability(heat.save), num(heat, 'dc'), rng,
       { hit: { dice: text(heat, 'damage'), type: text(heat, 'damageType') } }));
   }
@@ -495,7 +522,8 @@ export function turnEndMapEvents(state: BattleState, c: Combatant, rng: Rng): Ba
     events.push(ev);
   }
   const cold = ruleOf(state, 'cold');
-  if (cold && !inShelter(state, c.pos)) {
+  // ZEMIN-SRD (225+): yurdu soğuk olan geçer.
+  if (cold && !inShelter(state, c.pos) && !yurtOf(c)?.soguk) {
     events.push(saveEffect(c, 'cold', 'dondurucu soğuk (barınaksız)', ability(cold.save), num(cold, 'dc'), rng,
       { hit: { dice: text(cold, 'damage'), type: text(cold, 'damageType') } }));
   }
@@ -538,7 +566,9 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
     events.push({ type: 'map_effect', rule: 'deepWater', targetId: c.id, text: 'sudan çıktı', mapStatus: { sink: 0 } });
   }
   const ice = ruleOf(state, 'ice');
-  if (ice && state.map.tiles[at.row]?.[at.col] === ice.terrain && !zeminYok209(c, 'ice')) {
+  if (ice && zemin225On(state)) {
+    if (state.map.tiles[at.row]?.[at.col] === ice.terrain) events.push(...buzZari(state, mover, ice, rng));
+  } else if (ice && state.map.tiles[at.row]?.[at.col] === ice.terrain && !zeminYok209(c, 'ice')) {
     events.push(saveEffect(mover, 'ice', 'buzda kaydı mı', ability(ice.save), num(ice, 'dc'), rng,
       { onFailCondition: ice.onFail === 'prone' ? 'Prone' : undefined, stopOnFail: ice.endsMovement === true }));
   }
@@ -597,7 +627,8 @@ export function enterHexEvents(state: BattleState, c: Combatant, at: Offset, rng
   events.push(...desertEnterEvents(state, c, at, rng));
   // Kuyruk 30 D1: komşudaki gizli nesne bulunur.
   events.push(...discoverOnEnter(state, c, at));
-  const stop = events.some((e) => e.type === 'map_effect' && (e.stopMovement === true || (e.hpAfter ?? 1) <= 0));
+  // ZEMIN-SRD (225+): buzda düşen olduğu yerde kalır; kalan hareketiyle kalkabilir ya da sürünebilir.
+  const stop = events.some((e) => e.type === 'map_effect' && (e.stopMovement === true || (e.hpAfter ?? 1) <= 0 || (e.rule === 'ice' && e.addCondition === 'Prone')));
   return { events, stop };
 }
 
@@ -913,7 +944,8 @@ export function mapAttackSources(
   // Kuyruk 19 (stormRules): fırtına ve kuvvetli rüzgârda menzilli saldırı dezavantajlı.
   // Görev HAVA-H3-EK (125+): iki uç da tavan altındaysa hava (fırtına, kum, tipi) işlemez.
   const havaAcik = !havaOn(state) || havaArada(state, attacker.pos, target.pos);
-  if (ranged && havaAcik && stormNow(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
+  // ZEMIN-SRD (225+): şiddetli rüzgâr yalnız silahla atışı etkiler (`range.ts`); burada kalan, rüzgârsız `stormRules` payı.
+  if (ranged && havaAcik && stormNow(state) && !siddetliRuzgar(state)) sources.push({ effect: 'disadvantage', reason: 'Fırtına' });
   // Görev GEM-TAM Faz 2 (134+): Delta Storm Veil (Delta'nın düşmanı örtünün içinden ya da içine atış yapıyor).
   else if (ranged && (gemStormVeilOn(state, attacker) || gemStormVeilOn(state, attacker, target.pos))) sources.push({ effect: 'disadvantage', reason: 'Storm Veil' });
   const crenel = ruleOf(state, 'crenel');
@@ -1060,6 +1092,23 @@ export function stormNow(state: BattleState): boolean {
   if (!globalRule(state, 'stormRules')) return false;
   const wind = ruleOf(state, 'wind');
   return !!ruleOf(state, 'storm') || !!ruleOf(state, 'sandstorm') || (!!wind && Number(wind.strength ?? 0) >= 2);
+}
+/**
+ * Görev ZEMIN-SRD (225+; SRD 5.2.1 "Strong Wind"): şiddetli rüzgâr var mı: rüzgâr şiddeti 2 (Game Master, Tipi) ya da Fırtına (hava, ya da
+ * `stormRules` açıkken haritanın `storm` kuralı). Hafif rüzgâr (0–1) sayılmaz. Tavan altı muafiyeti çağıranda (`hava.ts`).
+ */
+export function siddetliRuzgar(state: BattleState): boolean {
+  if (!zemin225On(state) || !state.map) return false;
+  const wind = ruleOf(state, 'wind');
+  return (!!wind && Number(wind.strength ?? 0) >= 2) || havaFirtina(state) || (!!globalRule(state, 'stormRules') && !!ruleOf(state, 'storm'));
+}
+/**
+ * Görev ZEMIN-SRD (225+; SRD 5.2.1 "Heavy Precipitation"): yoğun yağış var mı: Yağmur ya da Fırtına havası, ya da orta ve şiddetli kar
+ * (`snowfall` 2–3). Bilgelik (Algı) zarları dezavantajlı, pasif Algı −5 (`stealth.ts`).
+ */
+export function yogunYagis(state: BattleState): boolean {
+  if (havaYagmur(state)) return true;
+  return zemin225On(state) && Number(ruleOf(state, 'snowfall')?.severity ?? 0) >= 2;
 }
 /** 124 ve altı: fırtınalı haritada gece pasif Algı −5. 125+: yağmur havası `passivePerception`'da hafif örtü gibi (`havaYagmur`). */
 export const stormRain = (state: BattleState): boolean => !havaOn(state) && !!globalRule(state, 'stormRules') && !!ruleOf(state, 'storm');

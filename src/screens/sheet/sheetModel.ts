@@ -33,11 +33,12 @@ import { alignmentOf, labelOf } from '../../rules/alignment';
 import { filledStory, type StoryField } from '../../rules/story';
 import type { SavedCharacter } from '../../rules/builder';
 import { currentStatus } from '../../rules/characterRest';
+import { yurtMetni } from '../../battle/biyom';
 import { hasHeroic } from '../../rules/heroicInspiration';
 import type { Lang } from '../../i18n/strings';
 
 export interface SheetModel {
-  name: string; race: string; klass: string; subclass: string | null; level: number; background: string | null; tokenSrc: string | null;
+  name: string; race: string; /** Görev ZEMIN-SRD: ırkının yurdu (tek satır). */ yurt: string | null; klass: string; subclass: string | null; level: number; background: string | null; tokenSrc: string | null;
   scores: Array<{ ability: Ability; score: number; mod: number }>;
   proficiency: number; ac: number; maxHp: number; speed: number; initiative: number; passivePerception: number;
   saves: Array<{ ability: Ability; bonus: number; proficient: boolean }>;
@@ -130,7 +131,7 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   const bg = backgroundOf(sheet);
   const a = opts.alignmentOn && c.hizalanma && !c.hizalanma.gizli ? labelOf(alignmentOf(c.hizalanma), lang === 'en' ? 'en' : 'tr') : null;
   return {
-    name: sheet.name, race, klass, subclass, level: sheet.level, background: bg ? (typeof bg.name === 'string' ? bg.name : bg.name[lang === 'en' ? 'en' : 'tr']) : null, tokenSrc: null,
+    name: sheet.name, race, yurt: yurtMetni(sheet.raceId, lin?.id)?.[lang === 'en' ? 'en' : 'tr'] ?? null, klass, subclass, level: sheet.level, background: bg ? (typeof bg.name === 'string' ? bg.name : bg.name[lang === 'en' ? 'en' : 'tr']) : null, tokenSrc: null,
     scores: ABILITIES.map((ab) => ({ ability: ab, score: scores[ab], mod: d.modifiers[ab] })),
     proficiency: d.proficiency, ac: d.ac, maxHp: d.maxHp, speed: d.speed, initiative: d.initiative, passivePerception: passive,
     saves: ABILITIES.map((ab) => ({ ability: ab, bonus: d.saves[ab], proficient: d.saveProficiencies.includes(ab) })),

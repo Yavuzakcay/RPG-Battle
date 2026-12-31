@@ -49,7 +49,9 @@ export interface TerrainType {
 
 const TYPES: TerrainType[] = [
   { char: '.', name: 'Açık zemin', height: 0, movement: 'normal', cover: 0 },
-  { char: 'd', name: 'Kum tepesi', height: 0, movement: 'normal', cover: 2 },
+  // Görev ZEMIN-SRD (kural sürümü 225+): kum tepesi, derin kum ve buz zorlu arazi (SRD 5.2.1 "Difficult Terrain"); 224 ve altı `ESKI_ZEMIN_224`.
+  { char: 'd', name: 'Kum tepesi', height: 0, movement: 'difficult', cover: 2 },
+  { char: 'D', name: 'Derin kum', height: 0, movement: 'difficult', cover: 0 },
   { char: 'r', name: 'Kaya kümesi', height: 0, movement: 'difficult', cover: 5, shade: true, noStart: true },
   { char: 'c', name: 'Ayakta sütun', height: 0, movement: 'blocked', cover: 5, shade: true },
   { char: 'k', name: 'Alçak engel', height: 0, movement: 'difficult', cover: 2, shade: true },
@@ -63,7 +65,7 @@ const TYPES: TerrainType[] = [
   { char: 'h', name: 'Yükseltili zemin', height: 1, movement: 'normal', cover: 0, climbCost: 2 },
   { char: 'z', name: 'Zirve, kule üstü', height: 2, movement: 'normal', cover: 0, climbCost: 2 },
   { char: 'u', name: 'Uçurum, yarık', height: 0, movement: 'blocked', cover: 0, flyersPass: true },
-  { char: 'i', name: 'Buz', height: 0, movement: 'normal', cover: 0, rule: 'ice' },
+  { char: 'i', name: 'Buz', height: 0, movement: 'difficult', cover: 0, rule: 'ice' },
   { char: 'q', name: 'Kar', height: 0, movement: 'difficult', cover: 0 },
   { char: 'a', name: 'Ağaç', height: 0, movement: 'blocked', cover: 5, blocksSight: true },
   { char: 'g', name: 'Çalılık, sazlık', height: 0, movement: 'difficult', cover: 2 },
@@ -91,13 +93,15 @@ const TYPES: TerrainType[] = [
 ];
 
 export const TERRAIN: Readonly<Record<string, TerrainType>> = Object.fromEntries(TYPES.map((t) => [t.char, t]));
+/** Görev ZEMIN-SRD: 224 ve altı savaşta zorlu olmayan harfler (`maprules.ts` `zeminOf`). */
+export const ESKI_ZEMIN_224: Readonly<Record<string, TerrainType>> = Object.fromEntries(TYPES.filter((t) => t.char === 'd' || t.char === 'i').map((t) => [t.char, { ...t, movement: 'normal' }]));
 
 /**
  * Görev H1/H2: zemin harfinin düz rengi (mini harita ve görselsiz geniş haritaların üretilen arka planı,
  * `npm run harita-gorsel`). Görsel; kurala dokunmaz.
  */
 export const TERRAIN_COLOR: Readonly<Record<string, string>> = {
-  '.': '#7d8a5a', d: '#c2a76a', r: '#6d6a62', c: '#8b8578', k: '#7a7468', t: '#8a8270', H: '#4a4440', '~': '#d2521f', f: '#e07a24',
+  '.': '#7d8a5a', d: '#c2a76a', D: '#d6be84', r: '#6d6a62', c: '#8b8578', k: '#7a7468', t: '#8a8270', H: '#4a4440', '~': '#d2521f', f: '#e07a24',
   '#': '#1b1c20', s: '#4b4a50', h: '#9a9478', z: '#b0aa90', u: '#151515', i: '#b9dbe8', q: '#e6eef0', a: '#2f5a2c', g: '#557a3a',
   v: '#5b5650', e: '#7fe0e8', n: '#6b6a4a', b: '#3f4a2c', w: '#2b5d8a', p: '#a48a62', m: '#7b7268', x: '#8a6a44', o: '#b08a52',
   O: '#5a3e24', l: '#9a907a', y: '#b4a88e', j: '#7d8a5a', Y: '#c0a070', R: '#1f4f7a',

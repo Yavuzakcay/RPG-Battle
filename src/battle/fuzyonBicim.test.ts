@@ -41,9 +41,9 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     for (const id of ALTI) expect(getMonster(id)?.creatureType).toBe('beast');
   });
 
-  it('123+ havuzda bütün Beast füzyonlar (57 kayıt, 55 hayvan: Mercan Ejderi\'nin üç evresi bir), Beast olmayan dördü dışarıda; 122 ve altı boş; amaç yalnız altısında', () => {
+  it('123+ havuzda bütün Beast füzyonlar (62 kayıt, 60 hayvan: Mercan Ejderi\'nin üç evresi bir), Beast olmayan dördü dışarıda; 122 ve altı boş; amaç yalnız altısında', () => {
     const beast = fuzyonMonsters().filter((m) => m.creatureType === 'beast');
-    expect(beast).toHaveLength(57);
+    expect(beast).toHaveLength(62);
     expect(ids(fusionForms()).sort()).toEqual(ids(beast).sort());
     expect(fusionForms(122)).toEqual([]);
     expect([...fuzyonEk]).toHaveLength(4);
@@ -109,7 +109,7 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
     expect(polymorphForm(caster, ally, 'hornback-ape', 122)?.id).not.toBe('hornback-ape');
   });
 
-  it('57 füzyonun her biri: uygun seviyede seçilir, biçime girilir, saldırıları (ek etkileriyle) çalışır, sorunsuz çıkılır', () => {
+  it('62 füzyonun her biri: uygun seviyede seçilir, biçime girilir, saldırıları (ek etkileriyle) çalışır, sorunsuz çıkılır', () => {
     /** Canavarın aynı isabette bıraktığı izler (sınıf eki Primal Strike hariç). */
     const iz = (evs: BattleEvent[]) => evs.flatMap((e) => (e.type === 'attack_resolved' ? [`isabet ${e.hit}`, ...(e.extra ?? []).filter((x) => x.label !== 'Primal Strike').map((x) => `${x.label} ${x.raw}`)]
       : e.type === 'condition_changed' ? [`durum ${e.condition}`] : e.type === 'grappled' ? ['yakaladı'] : e.type === 'effect_added' ? [`etki ${Object.keys(e.effect).filter((k) => !['id', 'name', 'sourceId', 'until'].includes(k)).join()}`] : []));
@@ -166,7 +166,7 @@ describe('ANLATI-BIRLESTIR: füzyon biçim havuzu', () => {
       const d = son.state.combatants.A as Combatant;
       expect([d.shape, d.ac, d.speed, d.fly, d.size, d.modifiers, d.weaponOptions, d.traits], m.id).toEqual([undefined, once.ac, once.speed, once.fly, once.size, once.modifiers, once.weaponOptions, once.traits]);
     }
-    expect(wild).toBe(41);
+    expect(wild).toBe(42);
     // Bilinen eksik (motor değişmedi, DECISIONS.md FUZYON-56): yapışma yalnız canavar saldırısı yolunda, oyuncu biçiminde yok.
     expect(eksik).toEqual(['giant-mosquito: Proboscis']);
   });

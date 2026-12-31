@@ -250,7 +250,7 @@ export const en: Strings = {
   },
   sheet: {
     button: 'Character sheet', title: 'Character sheet', close: 'Close', print: 'Print / PDF', png: 'Download PNG', json: 'Export JSON', share: 'Share', importJson: 'Import JSON',
-    page1: 'Page 1', page2: 'Page 2', level: (n: number): string => `Level ${n}`, background: 'Background', race: 'Species', klass: 'Class',
+    homeland: (x: string): string => `Homeland: ${x}`, page1: 'Page 1', page2: 'Page 2', level: (n: number): string => `Level ${n}`, background: 'Background', race: 'Species', klass: 'Class',
     scores: 'Abilities', saves: 'Saving throws', skills: 'Skills', proficiency: 'Proficiency', ac: 'AC', hp: 'HP', speed: 'Speed', initiative: 'Initiative', passive: 'Passive Perception',
     attacks: 'Weapons', atk: 'Attack', dmg: 'Damage', features: 'Features', spells: 'Spells', cantrips: 'Cantrips', slots: 'Slots', spellDc: 'Spell DC', spellAtk: 'Spell attack',
     gear: 'Equipment', carry: (w: number, cap: number): string => `Load ${w} / ${cap} lb`, alignment: 'Alignment', story: 'Story', missing: 'Content missing', ft: 'ft', expertise: 'expertise', prof: 'proficient',
@@ -1130,6 +1130,7 @@ export const en: Strings = {
       bgOnly: (list: string) => `Only the background's abilities: ${list}.`,
       skillFromBg: (bg: string) => `Background (${bg})`, countOther: (n: number, max: number) => `Extra skill (species) ${n}/${max}`,
       skillConflict: 'also picked as a class skill: choose another class skill',
+      homeland: (x: string): string => `Homeland: ${x}`,
       raceBonusNote: 'Ability score bonuses come from your background, not your species.',
       // Kuyruk AS1a: sub-lineage buff/debuff descriptions (text only; effects do not work in the game yet).
       lineageBuff: 'Plus', lineageDebuff: 'Minus',
@@ -2390,7 +2391,7 @@ export const en: Strings = {
     concentrating: (spell: string): string => `Concentrating: ${spell}`, more: (n: number): string => `+${n}`,
     bog: 'deep bog: you get stuck', deepWater: 'heavy armor sinks',
     pit: (fall: string, burn?: string): string => `you fall: ${fall} falling damage${burn ? ` + ${burn} fire damage` : ''}, you lose your next turn`,
-    ice: 'slippery: DEX saving throw', stairs: 'stairs (no climbing)', conveyor: (on: boolean) => (on ? 'conveyor stairs: flow downward; a creature stepping up slides back one hex (flying and teleporting are exempt; a lever stops it)' : 'conveyor stairs stopped (lever pulled): ordinary stairs'), leverState: (pulled: boolean) => (pulled ? 'pulled' : 'not pulled'), loot: (note: string) => `treasure: ${note}`, lootDefault: 'the Game Master works it into the story',
+    ice: 'slippery: DEX saving throw', iceSrd: 'slippery: DEX DC 10 on first entering it on a turn or starting a turn here, or Prone', iceHome: 'no slipping', moveHome: (ad: string): string => `Difficult Terrain, but ${ad} is used to it: no slowdown`, stairs: 'stairs (no climbing)', conveyor: (on: boolean) => (on ? 'conveyor stairs: flow downward; a creature stepping up slides back one hex (flying and teleporting are exempt; a lever stops it)' : 'conveyor stairs stopped (lever pulled): ordinary stairs'), leverState: (pulled: boolean) => (pulled ? 'pulled' : 'not pulled'), loot: (note: string) => `treasure: ${note}`, lootDefault: 'the Game Master works it into the story',
     trap: 'Trap', lavaRising: 'lava rising!', dark: 'dark',
     object: (name: string, hp: number, max: number, ac: number, st: string) => `object: ${name} (HP ${hp}/${max}, AC ${ac}${st ? `, ${st}` : ''})`,
     objectState: { open: 'open', closed: 'closed', locked: 'locked', tipped: 'tipped' } as Record<string, string>,

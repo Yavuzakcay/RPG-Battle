@@ -104,6 +104,12 @@
       "en": "dune",
       "draw": "a sand dune"
     },
+    "D": {
+      "color": "#d6be84",
+      "tr": "Derin kum",
+      "en": "deep loose sand",
+      "draw": "deep, soft, rippled loose sand"
+    },
     "c": {
       "color": "#9c9c8c",
       "tr": "Ayakta sütun",

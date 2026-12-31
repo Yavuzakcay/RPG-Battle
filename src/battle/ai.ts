@@ -42,6 +42,7 @@ import { foeField, wallClimbCommand } from './ai/climbAi';
 import { bodyUnfit, riderStays } from './ai/binekMb5';
 import { mountDecision } from './ai/k75';
 import { binekEylemSirasi, controlledMountOf } from './binekMb2';
+import { ruzgardaUcamaz, ruzgarIndirir } from './ruzgar225';
 import { approachField, engaged, highGroundBonus, k73aOn, K73A, landingWanted, riseFt, concentrationFlight } from './ai/k73a';
 import { K73B } from './ai/k73b';
 import { K73C } from './ai/k73c';
@@ -2035,7 +2036,8 @@ function airSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot[] 
   // Havadaki uçan: yer ve düşük düzey yerleri şimdiki irtifadaki erişimden (yatay maliyet, düzey farkı: çapraz adım tek adım;
   // ek Dijkstra yok). Kendi altıgeninde iniş de aday.
   const here: Spot = { to: actor.pos, cost: 0, kind: 'move' };
-  for (const l of [...new Set([0, low])]) {
+  // Görev ZEMIN-SRD (225+): şiddetli rüzgârda yalnız yere inen yerler.
+  for (const l of ruzgardaUcamaz(state, actor) ? [0] : [...new Set([0, low])]) {
     if (l === cur) continue;
     const ft = levelToFt(l);
     const band = bandOf(actor, ft);
@@ -2089,7 +2091,7 @@ const lowLevel = (state: BattleState, actor: Combatant): number =>
  * bulunamazsa çağrılır). Yerden varılabilen altıgenler eklenmez.
  */
 function airLowSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot[] {
-  if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor)) return [];
+  if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || ruzgardaUcamaz(state, actor)) return [];
   airAiStats.calls++;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const budget = speedHexes(actor, state) - actor.movementUsed;
@@ -2119,7 +2121,7 @@ function airLowSpots(state: BattleState, actor: Combatant, ground: Spot[]): Spot
  * seyir irtifasında (en çok 30 ft, üst sınır) en çok yaklaştıran altıgene uçar; sonraki turda yer/düşük yerlerinden iner.
  */
 function cruiseMove(state: BattleState, actor: Combatant, near: (h: Offset) => number, here: number): Command | null {
-  if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor)) return null;
+  if (!airSide(state, actor) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || ruzgardaUcamaz(state, actor)) return null;
   const size = { cols: state.map.tiles[0]?.length ?? 0, rows: state.map.tiles.length };
   const budget = speedHexes(actor, state) - actor.movementUsed;
   const cur = levelOf(actor.altitudeFt ?? 0);
@@ -2557,6 +2559,9 @@ function kararVer(state: BattleState): Command {
   const dropped = ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
+  // Görev ZEMIN-SRD (225+): şiddetli rüzgârda havadaysa hareketi varken önce iner (turu havada bitiren düşer).
+  const inis = ruzgarIndirir(state, actor) ? landCommand(state, actor) : null;
+  if (inis) return inis;
   const karar0 = withMetamagic(state, actor, basitAdim(state, actor, end) ?? decide(state, actor, end), end);
   // Görev KUCUK-MOTOR 3 (202+): savaş boyu görünmezlik (Düşün Sisi), saldırı ya da tur sonu yerine.
   const cmd0 = ['attack', 'end_turn'].includes(karar0.type) ? sisAdimi(state, actor, karar0.type === 'end_turn' || (actor.sneakAttackDice > 0 && sneakBonus(state, actor, karar0) === 0),
@@ -2565,7 +2570,10 @@ function kararVer(state: BattleState): Command {
   // azalanın inişi (düşme riski yok).
   const cmd1 = cmd0.type === 'end_turn' && k73aOn(state) ? landCommand(state, actor) ?? cmd0 : cmd0;
   // Kuyruk MB2 (74+): binici bu adımda bir şey yapamıyorsa kontrollü bineğini yürütür (binicinin turunda, binicinin kararıyla).
-  const cmd2 = cmd1.type === 'end_turn' ? controlledMountStep(state, actor) ?? cmd1 : cmd1;
+  // Görev ZEMIN-SRD (225+): binici önce uçan bineğini indirir.
+  const binek = cmd1.type === 'end_turn' && actor.riding ? state.combatants[actor.riding] : undefined;
+  const cmd1b = binek?.controlledBy === actor.id && ruzgarIndirir(state, binek) ? landCommand(state, binek) ?? cmd1 : cmd1;
+  const cmd2 = cmd1b.type === 'end_turn' ? controlledMountStep(state, actor) ?? cmd1b : cmd1b;
   // Görev KALAN100 (100+): yaklaşırken bütün hareketini harcamış, eylemi boş ve düşmana yetişemeyen yaratık Dash yapar.
   const cmd3 = cmd2.type === 'end_turn' && kalan100On(state) ? dashCommand(state, actor) ?? cmd2 : cmd2;
   // Görev ZIHIN-ATLAMA-2 (116): kendi saldırısından sonra (turu bitirecekken) zihin zincirini başlatır.
@@ -4042,7 +4050,7 @@ function rangedCommand(cmd: Command | null, state?: BattleState, actor?: Combata
  */
 function riseCommand(state: BattleState, actor: Combatant, now: Command | null, canAct: boolean): Command | null {
   // Kuyruk K73b (sürüm 63+, Görev 5): düşman tarafındaki uçan menzilli de (aynı parametreler).
-  if (!canAct || yalnizSuzulur(actor) || (actor.side !== 'party' && !k73bOn(state)) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || !rangedCommand(now, state, actor)) return null;
+  if (!canAct || ruzgardaUcamaz(state, actor) || yalnizSuzulur(actor) || (actor.side !== 'party' && !k73bOn(state)) || actor.civilian || !actor.pos || !state.map || !canAirMove(state, actor) || !rangedCommand(now, state, actor)) return null;
   const foes = foesOf(state, actor);
   if (engaged(state, actor, foes)) return null;
   const ft = riseFt(state, actor, foes);
