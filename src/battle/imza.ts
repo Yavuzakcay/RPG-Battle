@@ -39,7 +39,6 @@ import { midede } from './glarginCore';
 import { acElIzi, acElMi, acElYuvaEvents, acElYuvaProblem, kusmaEvents, kusmaKonisi, kusmaProblem, withGlargin } from './imzaGlargin';
 import type { AreaTargetSpec } from './areaAttack';
 import './imzaSuret';
-import { ucOn } from './ucAltSinifSurum';
 import { canSeeTarget } from './sight';
 import { darkvisionPlusFt, halatEvents, halatProblem, harpoonHit, netEvents, netProblem } from './imza122';
 import type { Offset } from '../rules/hex';
@@ -173,10 +172,10 @@ export function withImza(state: BattleState): BattleState {
       return acc;
     }, { ...(withFx0.senses ?? {}) }) } : withFx0;
     // Görev UC-ALT-SINIF (227+, Glargin): seviyeli büyüler kalkar.
-    if (ucOn(state)) { combatants[id] = withGlargin(state, withFx); continue; }
+    const son = withGlargin(state, withFx);
     // Kuyruk K54c: Yaralı Kalp tavanı (Moral kapalıyken Yıpranma havuzu aynı alanlarla).
-    const wh = woundedHeartPatch(state, withFx);
-    combatants[id] = wh ? { ...withFx, ...wh } : withFx;
+    const wh = woundedHeartPatch(state, son);
+    combatants[id] = wh ? { ...son, ...wh } : son;
   }
   return changed ? { ...state, combatants } : state;
 }
