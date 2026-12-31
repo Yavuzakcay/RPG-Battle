@@ -36,6 +36,8 @@ Puanlar farkı kapatmadı: 3. seviye aynı, 7. seviye 5 puan arttı. İkinci ve 
 
 Artış 3. seviyede 7, 7. seviyede 4 puan. En çok Orman 3 (+15) ve Çöl 7 (+11); Kale 3 aynı, Mağara 7 bir puan aşağıda. Kullanıcı kararıyla başka ayar yapılmadı; Dans Koleji ve Binbir Suret'in sayıları değişmedi, yeniden ölçülmedi.
 
+Glargin test turunda büyü yapan düşmanlara karşı ve eşyalarla yeniden ölçülecek.
+
 ## KARADUL-BICIM: Karadul Çemberi ↔ Toprak Çemberi (2026-12-27, kural sürümü 221; ölçüm KATALOG-GUC birleşmeden ve Ağ Sağanağı'na yarım hasar gelmeden önceki kodla, 100 tohum, v2 haritalar; ayar yapılmadı)
 
 `npm run sim:karadul -- 100 --seviye N --senaryo <senaryo> --alt <alt sınıf>`, `k18-druid` partisi. Sayılar parti galibiyeti. 15 ve 20'nin düşman listesi olan v2 senaryoları alındı; Kale ve Mağara'nın v2'si yok, Büyük Mağara'nın 20. seviye listesi yok.

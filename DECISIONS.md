@@ -38,7 +38,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 **Sürüm:** 227 bu iş sürerken birleşen BICIM-KALAN'ın; bizimki 228 (kullanıcı kararı). 227 kayıtları BICIM-KALAN kurallarıyla oynar, üç alt sınıfın özellikleri 228'de başlar.
 
-**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF". Glargin üç kez ölçüldü: partideki Warlock'un puanları CHA'ya göreyken %13, DEX ve CON'a göre %15, güçlendirmeden sonra aynı puanlarla %21; Zebani %43. Kullanıcı kararıyla başka ayar yapılmadı.
+**Ölçüm:** `harita/belgeler/DENGE.md` "UC-ALT-SINIF". Glargin üç kez ölçüldü: partideki Warlock'un puanları CHA'ya göreyken %13, DEX ve CON'a göre %15, güçlendirmeden sonra aynı puanlarla %21; Zebani %43. Kullanıcı kararıyla başka ayar yapılmadı. Glargin test turunda büyü yapan düşmanlara karşı ve eşyalarla yeniden ölçülecek.
 
 ## BICIM-KALAN: füzyon biçiminin yüzmesi, sivrisinek biçiminin yapışması, Polymorph biçim seçici (2026-12-31; kural sürümü 227, kayıt sürümü aynı)
 
