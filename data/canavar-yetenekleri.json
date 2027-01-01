@@ -2177,7 +2177,7 @@
     "recharge": 5,
     "save": "con",
     "dc": 22,
-    "damage": "11d10",
+    "damage": "15d8",
     "damageType": "radiant",
     "half": true,
     "area": {
@@ -2204,7 +2204,7 @@
     "single": true,
     "save": "str",
     "dc": 21,
-    "dice": "8d6",
+    "dice": "6d10",
     "type": "necrotic",
     "escapeDamage": 40,
     "escapeDc": 21,

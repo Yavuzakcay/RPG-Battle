@@ -5,21 +5,29 @@
 ## KOZMIK-BESLI: beş yeni boss (kural sürümü 232, 2027-01-01, 30 tohum)
 
 `npx vite-node src/sim/yeniDengeRun.ts -- 30 --id <boss> --zorluk normal --tohum 1`; `boss-hedef` partisi: 4 kişi, büyülü eşya yok, yapay zekâ iki tarafta. Harita v2.
-Hedef %40–75. İstek gereği boss başına tek ayar (yalnız can ve DC); son satırlar olduğu gibi yazıldı.
+Hedef %40–75. İki ayar (ikisi de kullanıcı isteği): önce yalnız can ve DC, sonra yalnız hasar; kalın satırlar son hâl, başka ayar yapılmadı.
 
 | Boss | CR | Harita | Parti seviyesi | Ayar | Parti galibiyeti | Tur |
 |---|---:|---|---:|---|---:|---:|
 | **Mah-ı Mevt** | 25 | `buyuk-magara` | 20 | ayarsız (440 can, DC 23) | **%63** | 6,0 |
 | Karabasan | 23 | `buyuk-magara` | 20 | 400 can, DC 22 | %100 | 3,8 |
-| **Karabasan** | 23 | `buyuk-magara` | 20 | 540 can, DC 23 | **%90** (hedef üstü) | 5,5 |
+| Karabasan | 23 | `buyuk-magara` | 20 | 540 can, DC 23 | %90 | 5,5 |
+| **Karabasan** | 23 | `buyuk-magara` | 20 | + hasar ≈ %20 | **%90** (hedef üstü) | 5,6 |
 | Fecr-i Kâzip | 22 | `buyuk-magara` | 20 | 380 can, DC 21 | %100 | 3,5 |
-| **Fecr-i Kâzip** | 22 | `buyuk-magara` | 20 | 570 can, DC 22 | **%80** (hedef üstü) | 6,5 |
+| Fecr-i Kâzip | 22 | `buyuk-magara` | 20 | 570 can, DC 22 | %80 | 6,5 |
+| **Fecr-i Kâzip** | 22 | `buyuk-magara` | 20 | + hasar ≈ %10–15 | **%80** (hedef üstü) | 6,4 |
 | Hiçlik Billuru | 22 | `buyuk-magara` | 20 | 330 can, DC 21 | %100 | 3,3 |
-| **Hiçlik Billuru** | 22 | `buyuk-magara` | 20 | 520 can, DC 22 | **%83** (hedef üstü) | 6,1 |
+| Hiçlik Billuru | 22 | `buyuk-magara` | 20 | 520 can, DC 22 | %83 | 6,1 |
+| **Hiçlik Billuru** | 22 | `buyuk-magara` | 20 | + hasar ≈ %10–15 | **%63** | 6,0 |
 | Kefen Kurdu | 21 | `buyuk-magara` | 20 | 380 can, DC 21 | %87 | 6,1 |
-| **Kefen Kurdu** | 21 | `buyuk-magara` | 20 | 440 can, DC 21 | **%90** (hedef üstü) | 6,7 |
+| Kefen Kurdu | 21 | `buyuk-magara` | 20 | 440 can, DC 21 | %90 | 6,7 |
+| **Kefen Kurdu** | 21 | `buyuk-magara` | 20 | + hasar ≈ %20 | **%63** | 6,8 |
 
-30 tohumda hata payı geniştir (%80 için yaklaşık ±14 puan); Kefen Kurdu'nun %87 → %90 farkı bu payın içinde.
+Hasar ayarı: Karabasan Bite 4d12, Constrict 4d10, Dream Tide 14d10; Fecr Claw + 2d8 Radiant, Bite 5d8, False Dawn 15d8; Billur Shard Slam + 2d8 Force,
+Force Ray 3d12; Kefen Bites 4d8 + 2d6 Necrotic (yarı canda 3d8), Engulf 6d10. Tek vuruşun en yükseği 140 (Dream Tide); partinin en düşük canı 162.
+Hasar ölçümü 1, 11 ve 21'den başlayan onar tohum (toplam aynı 30). Karabasan ve Fecr hedefin üstünde kaldı; test aşamasında bakılır.
+
+30 tohumda hata payı geniştir (%80 için yaklaşık ±14 puan).
 
 ## KOZMIK-IKI: Glargin ve Biçimlenemeyen Sima (kural sürümü 230, 2027-01-01, 100 tohum)
 

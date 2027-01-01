@@ -16,7 +16,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **İskeletler** Mah-ı Mevt'in kendi turunun başında kalkar, sıraları onun ardındadır. Ay Yağmuru'nun üç dairesi çakışmaz, yalnız düşmanlara işler.
 - **Kefen Kurdu** aynı anda bir kişi yutar; içeriden 40 hasar kusturur.
 - **Yalancı Tan** (Fecr, biçim 2) en çok düşmanı kapsayan yöne kendisi döner.
-- **Can ve DC ayarı** (istekteki tek ayar hakkı): Karabasan 400 → 540 can, DC 22 → 23; Fecr-i Kâzip 380 → 570, DC 21 → 22; Hiçlik Billuru 330 → 520, DC 21 → 22; Kefen Kurdu 380 → 440. Mah-ı Mevt istendiği gibi. Ayardan sonra dördü hâlâ hedefin (%40–75) üstünde (%80–90); ikinci ayar yapılmadı (DENGE.md).
+- **Can ve DC ayarı** (istekteki tek ayar hakkı): Karabasan 400 → 540 can, DC 22 → 23; Fecr-i Kâzip 380 → 570, DC 21 → 22; Hiçlik Billuru 330 → 520, DC 21 → 22; Kefen Kurdu 380 → 440. Mah-ı Mevt istendiği gibi. Ardından kullanıcı isteğiyle yalnız hasar arttı (Karabasan ve Kefen ≈ %20, Fecr ve Billur ≈ %10–15): Billur %63, Kefen Kurdu %63, Fecr %80, Karabasan %90 (hedef %40–75). Son ikisi test aşamasına kaldı (DENGE.md).
 
 **Çizim:** yedi jeton `public/boss/`; Fecr'in fenerlerindeki pembe hale kesimde temizlendi (`hale`), çizim değişmedi.
 

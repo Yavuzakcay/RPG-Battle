@@ -419,7 +419,7 @@ export const IMZA = {
   karabasan: {
     bagisik: ['psychic'], direnc: ['necrotic'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Prone'],
     saldiri: { Bite: { rider: { korkan: '2d8' } }, Constrict: { rider: { grapple: { maxSize: 'H', restrained: true }, korkan: '2d8' } } },
-    yeni: [{ ad: 'Dream Tide', tr: 'Düş Dalgası', kind: 'save', yetenek: 'wis', zarN: 12, zar: 10, tur: 'psychic', recharge: 5, alan: { shape: 'cone', sizeFt: 60, origin: 'self', targets: 'enemies' } }],
+    yeni: [{ ad: 'Dream Tide', tr: 'Düş Dalgası', kind: 'save', yetenek: 'wis', zarN: 14, zar: 10, tur: 'psychic', recharge: 5, alan: { shape: 'cone', sizeFt: 60, origin: 'self', targets: 'enemies' } }],
     fazlar: [{ gorsel: 'boss/karabasan-2.webp', not: { tr: 'Gözler açılır: kimse ondan saklanamaz, yakınındakiler korkar.', en: 'The eyes open: no one can hide from it, and those nearby are afraid.' } }],
     guc: (T) => ({ faz2: { auralar: [{ id: 'open-eyes', name: 'Açık Gözler', radiusFt: 30, filter: 'enemies', trigger: 'turnStart', save: { ability: 'wis', dc: T.dc }, cesaret: 0,
       effect: { kind: 'effect', rounds: 1, effect: { name: 'Karabasan', grants: ['Frightened'], icon: '👁' } } }], etki: { truesight: 300 } } }),
@@ -439,10 +439,10 @@ export const IMZA = {
   },
   'fecr-i-kazip': {
     bagisik: ['radiant'], direnc: ['psychic', 'cold'], durum: ['Blinded', 'Charmed', 'Exhaustion', 'Frightened'],
-    saldiri: { Claw: { ek: { tur: 'radiant', yuz: 8, zarN: 1 }, rider: { grapple: { maxSize: 'L' } } } },
+    saldiri: { Claw: { ek: { tur: 'radiant', yuz: 8, zarN: 2 }, rider: { grapple: { maxSize: 'L' } } } },
     fazlar: [{ gorsel: 'boss/fecr-i-kazip-2.webp', not: { tr: 'Tomurcuk açılır: fener söner, içindeki göz bakar.', en: 'The bud opens: the lantern goes dark and the eye within looks out.' } }],
     mek: (T) => ({ fener: { radiusFt: 60, save: 'wis', dc: T.dc } }),
-    yetenek: (T) => ({ abilities: [{ id: 'false-dawn', en: 'False Dawn', tr: 'Yalancı Tan', cost: 'action', kind: 'save', faz: 2, recharge: 5, save: 'con', dc: T.dc, damage: '11d10', damageType: 'radiant', half: true,
+    yetenek: (T) => ({ abilities: [{ id: 'false-dawn', en: 'False Dawn', tr: 'Yalancı Tan', cost: 'action', kind: 'save', faz: 2, recharge: 5, save: 'con', dc: T.dc, damage: '15d8', damageType: 'radiant', half: true,
       area: { shape: 'cone', sizeFt: 60, origin: 'self' }, yalnizDusman: true, conditions: ['Blinded'], hedefTurSonu: true }] }),
     efsanevi: [
       { id: 'claw', tr: 'Pençe', en: 'Claw', kind: 'strike', attack: 'Claw' },
@@ -450,8 +450,8 @@ export const IMZA = {
       { id: 'bite', tr: 'Isırık', en: 'Bite', kind: 'strike', attack: 'Bite' },
     ],
     calisan: (T) => [
-      ['action', 'False Dawn (Recharge 5–6)', `Yalnız ikinci biçimde. 60 ft konideki her düşman CON kurtarma zarı atar (DC ${T.dc}); kaybeden 11d10 ışıltı hasarı alır ve bir sonraki turunun sonuna dek Blinded olur, başaran yarı hasar alır.`,
-        `Second form only. Each foe in a 60-foot Cone makes a DC ${T.dc} Constitution saving throw, taking 60 (11d10) Radiant damage and having the Blinded condition until the end of its next turn on a failure, or half as much damage on a success.`],
+      ['action', 'False Dawn (Recharge 5–6)', `Yalnız ikinci biçimde. 60 ft konideki her düşman CON kurtarma zarı atar (DC ${T.dc}); kaybeden 15d8 ışıltı hasarı alır ve bir sonraki turunun sonuna dek Blinded olur, başaran yarı hasar alır.`,
+        `Second form only. Each foe in a 60-foot Cone makes a DC ${T.dc} Constitution saving throw, taking 67 (15d8) Radiant damage and having the Blinded condition until the end of its next turn on a failure, or half as much damage on a success.`],
       ['legendary', 'Creep', 'Hızının yarısı kadar ilerler ve bir Pençe saldırısı yapar.', 'It moves up to half its Speed and makes one Claw attack.']],
     calisanEk: (T) => [
       ['trait', 'Lantern Light', `İlk biçimde: 60 ft içinde onu gören her düşman turunun başında WIS kurtarma zarı atar (DC ${T.dc}); kaybeden hızının yettiği kadar ona doğru yürür, sonra turuna devam eder. Lavdan, tuzaktan, başka tehlikeli zeminden ya da uçurum kenarından geçmez. Onu görmeyen ve tam siperdeki etkilenmez.`,
@@ -461,7 +461,7 @@ export const IMZA = {
   },
   'hiclik-billuru': {
     bagisik: [...CONSTRUCT.bagisik], direnc: ['force'], durum: [...CONSTRUCT.durum, 'Prone'], iz: ['Trait: Magic Resistance', 'Hover'],
-    saldiri: { 'Shard Slam': { ek: { tur: 'force', yuz: 8, zarN: 1 } } },
+    saldiri: { 'Shard Slam': { ek: { tur: 'force', yuz: 8, zarN: 2 } } },
     faz2: { surum: 232, ac: -3, not: { tr: 'Kabuğu kırılır: AC 3 düşer, turda bir saldırı fazla yapar.', en: 'Its shell breaks: its AC drops by 3, and it makes one more attack each turn.' } },
     guc: { auralar: [{ id: 'null-field', name: 'Hiçlik Alanı', radiusFt: 30, filter: 'enemies', trigger: 'passive', effect: { kind: 'noReactions' } }], faz2: { tekrar: { 'Shard Slam': 4 } } },
     tepki: (T) => [{ id: 'hiclik-billuru:counterspell', name: 'Counterspell', status: 'ok', kind: 'counterspell', save: 'con', dc: T.dc, rangeFt: 60 }],
@@ -481,12 +481,12 @@ export const IMZA = {
   },
   'kefen-kurdu': {
     ...KEFEN_SURU,
-    saldiri: { Bites: { ek: { tur: 'necrotic', yuz: 12, zarN: 1 }, rider: { grapple: { maxSize: 'L' }, yerine: { when: 'selfBloodied', dice: '2d8+7', type: 'piercing' } } } },
+    saldiri: { Bites: { ek: { tur: 'necrotic', yuz: 6, zarN: 2 }, rider: { grapple: { maxSize: 'L' }, yerine: { when: 'selfBloodied', dice: '3d8+7', type: 'piercing' } } } },
     faz2: { surum: 232, not: { tr: 'Ayrılma: yanında iki Kefen Sürüsü belirir.', en: 'Scatter: two Shroudworm Swarms break away beside it.' } },
     guc: (T) => ({ auralar: [{ id: 'grave-stench', name: 'Mezar Kokusu', radiusFt: 10, filter: 'enemies', trigger: 'turnStart', save: { ability: 'con', dc: T.dc }, cesaret: 0,
       effect: { kind: 'effect', rounds: 1, effect: { name: 'Mezar Kokusu', grants: ['Poisoned'], icon: '☠' } } }], faz2: { cagir: { 'kefen-surusu': 2 }, dagilir: true } }),
     yetenek: (T) => ({
-      abilities: [{ id: 'swallow', en: 'Engulf', tr: 'Yutma', cost: 'bonus', kind: 'swallow', single: true, save: 'str', dc: T.dc, dice: '8d6', type: 'necrotic', escapeDamage: 40, escapeDc: T.dc, maxSize: 'L' }],
+      abilities: [{ id: 'swallow', en: 'Engulf', tr: 'Yutma', cost: 'bonus', kind: 'swallow', single: true, save: 'str', dc: T.dc, dice: '6d10', type: 'necrotic', escapeDamage: 40, escapeDc: T.dc, maxSize: 'L' }],
       passive: { swarm: true },
     }),
     efsanevi: [
@@ -497,8 +497,8 @@ export const IMZA = {
     calisan: (T) => [
       ['trait', 'Grave Stench', `10 ft içindeki her düşman turunun başında CON kurtarma zarı atar (DC ${T.dc}); kaybeden bir sonraki turunun başına dek Poisoned olur.`, `Each foe within 10 feet makes a DC ${T.dc} Constitution saving throw at the start of its turn or has the Poisoned condition until the start of its next turn.`],
       ['trait', 'Scatter', 'Canı ilk kez yarıya inince yanında iki Kefen Sürüsü belirir; sıraları onun ardındadır. Kefen Kurdu düşünce onlar da dağılır.', 'The first time it is reduced to half its Hit Points, two Shroudworm Swarms break away beside it and act right after it. When the Host falls, they disperse.'],
-      ['bonus', 'Engulf', `Tuttuğu Large ya da küçük bir yaratık STR kurtarma zarı atar (DC ${T.dc}); kaybeden sürünün içine yutulur: Blinded ve Restrained olur, turlarının başında 8d6 nekrotik hasar alır. Aynı anda tek yaratık yutar; içeriden tek turda 40 hasar alırsa bırakır.`,
-        `One Large or smaller creature it is grappling makes a DC ${T.dc} Strength saving throw or is engulfed: it has the Blinded and Restrained conditions and takes 28 (8d6) Necrotic damage at the start of its turns. The Host can hold one creature this way and releases it after taking 40 damage from inside in a single turn.`],
+      ['bonus', 'Engulf', `Tuttuğu Large ya da küçük bir yaratık STR kurtarma zarı atar (DC ${T.dc}); kaybeden sürünün içine yutulur: Blinded ve Restrained olur, turlarının başında 6d10 nekrotik hasar alır. Aynı anda tek yaratık yutar; içeriden tek turda 40 hasar alırsa bırakır.`,
+        `One Large or smaller creature it is grappling makes a DC ${T.dc} Strength saving throw or is engulfed: it has the Blinded and Restrained conditions and takes 33 (6d10) Necrotic damage at the start of its turns. The Host can hold one creature this way and releases it after taking 40 damage from inside in a single turn.`],
       ['legendary', 'Shroud Pull', `30 ft içinde, yanında olmayan bir düşman STR kurtarma zarı atar (DC ${T.dc}); kaybeden 20 ft ona doğru çekilir. Turda bir kez.`, `One foe within 30 feet that isn't next to it makes a DC ${T.dc} Strength saving throw or is pulled 20 feet toward it. Once per round.`],
       ['legendary', 'Crawl', 'Hızının yarısı kadar ilerler ve bir Isırıklar saldırısı yapar.', 'It moves up to half its Speed and makes one Bites attack.'],
     ],
