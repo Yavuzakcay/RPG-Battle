@@ -11,6 +11,7 @@ import { items, type Item } from '../data';
 import { esyaAt, pasifAt } from './esya205';
 import { METIN_DUZELT6_VERSION } from './metinDuzelt6Surum';
 import { direncSecimiOf } from '../rules/esyaDirenc';
+import { eldivenEkleri, eldivenUstu } from './eldiven';
 import type { ActiveEffect, AttackOption, Combatant } from './types';
 
 
@@ -22,7 +23,8 @@ export type ItemHit = { label: string; dice: string; type: string; vs?: string[]
   /** METIN-DUZELT PR F (209+): türünün direnci yok sayılır (Hükümdar Vuruşu, 10 taş). */
   direncYokSay?: true;
   /** KANCA-122 (122+): bağlı silahın (yoksa `weaponId`) bütün hasarı bu türde (`create.ts` savaş başında seçeneğe yazar). */
-  forceType?: string; /** KATALOG-GUC (218) */ derinSudaYok?: true };
+  forceType?: string; /** KATALOG-GUC (218) */ derinSudaYok?: true;
+  /** ELDIVEN-AILESI (234+; `eldiven.ts`) */ eldiven?: true; tas?: true };
 
 /** Bu saldırıya uygulanacak eşya isabet ekleri. */
 export function itemHitsFor(actor: Combatant, option: AttackOption, target: Combatant, natural20 = false): ItemHit[] {
@@ -30,10 +32,10 @@ export function itemHitsFor(actor: Combatant, option: AttackOption, target: Comb
   // Görev TE99 (99+, `te99` işareti): eşya silaha bağlı: tür değişimi ek hasar değil (Javelin of Lightning, savaş başında
   // `altDamageType`), cephane eki yalnız cephaneli silahta (Ammunition of Slaying), silah eki yalnız o silahta.
   const t99 = !!actor.te99;
-  return (actor.itemHits ?? []).filter((h) => (!h.critOnly || natural20) && (!h.vs || h.vs.includes(type)) && (!h.ranged || option.ranged) && (!h.melee || !option.ranged)
+  return eldivenEkleri(actor, option, (actor.itemHits ?? []).filter((h) => (!h.critOnly || natural20) && (!h.vs || h.vs.includes(type)) && (!h.ranged || option.ranged) && (!h.melee || !option.ranged)
     && !(t99 && (h.replaceType || (h.ammo && !option.ammo) || (h.weaponId && silahTabani(option.weaponId ?? '') !== h.weaponId)))
     // Görev KARAR104 (A10, 104+): silah eşyasının eki yalnız bağlı silahla (SRD "made with this magic weapon").
-    && !(actor.k104 && h.bound !== undefined && option.weaponId !== h.bound));
+    && !(actor.k104 && h.bound !== undefined && option.weaponId !== h.bound)));
 }
 
 /** Karakterin etkin (ayarlanmış) eşyalarından savaşçı parçaları. */
@@ -127,7 +129,7 @@ export function itemParts(owned: string[], ownerId: string, bind: BindFn = () =>
 export function itemAttackPlus(actor: Combatant, option: AttackOption, on: boolean): number {
   if (!on || option.spell) return 0;
   const fx = actor.effects ?? [];
-  const plus = Math.max(0, ...fx.map((e) => e.weaponPlus ?? 0));
+  const plus = eldivenUstu(actor, option.weaponId, Math.max(0, ...fx.map((e) => e.weaponPlus ?? 0)));
   const floor = Math.max(0, ...fx.map((e) => e.strFloor ?? 0));
   const str = option.ability === 'str' && floor > actor.strScore ? Math.floor((floor - 10) / 2) - Math.floor((actor.strScore - 10) / 2) : 0;
   // Kargış Bağı (CHA ile vuran): iksirin STR'si daha yüksekse fark kadar.

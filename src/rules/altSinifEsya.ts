@@ -23,7 +23,7 @@ export const TAKIM_YERLERI: readonly TakimYeri[] = ['ana', 'kalkan', 'yan'];
 type Aileler = Record<TakimYeri, string>;
 const D = data as unknown as {
   yadigar: YadigarSilahi[]; evre: Record<TakimYeri, Array<[number, number]>>; /** Kalkanı önce büyüyen hazır karakter: yerler sırasıyla. */ kalkanOnce: Record<TakimYeri, Array<[number, number]>>; govdeEvresi: Array<[number, number]>; kalkanCizimi: boolean;
-  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler> & { bosEller?: true }> }>;
+  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler>> }>;
   /** DEX'i yüksek karakterde ailenin yerine gelen: sınıf → aile → aile. */ cevikEs: Record<string, Record<string, string>>;
   esyaTablosu: Array<{ enAz: number } & Record<EsyaNadirligi, number>>;
 };
@@ -124,12 +124,10 @@ export function gucluYetenek(s: Pick<CharacterSheet, 'classId'> & Partial<Charac
   return order.indexOf('dex') < order.indexOf('str') ? 'dex' : 'str';
 }
 /** Karakterin eşlemesi: sınıfın üç ailesi, açılmış alt sınıfın ayrıldıklarıyla (yetkinlik ve kilit denetimi olmadan). */
-export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): (Omit<Aileler, 'ana'> & { ana?: string }) | null {
+export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): Aileler | null {
   const t = D.takim[s.classId], alt = acikAltSiniflar(s).find((e) => e.classId === s.classId)?.subclassId;
   if (!t) return null;
   const l = { ana: t.ana, yan: t.yan, kalkan: t.kalkan, ...(alt ? t.altSinif?.[alt] : {}) };
-  // GLARGIN-MIDE: elleri boş dövüşen alt sınıfta ana silah boş kalır (küçük asa ve Katlanır Kalkan el doldurmaz).
-  if (alt && t.altSinif?.[alt]?.bosEller) return { yan: l.yan, kalkan: l.kalkan };
   const es = D.cevikEs[s.classId]?.[l.ana];
   return es && gucluYetenek(s) === 'dex' ? { ...l, ana: es } : l;
 }
@@ -143,7 +141,7 @@ function uygun(s: CharacterSheet, aile: string, dex: boolean): boolean {
   const it = evreEsyasi(aile, 1), w = aileTabani(it);
   if (!it || takmaEngeli(s, it)) return false;
   // Pact of the Blade pact silahında yetkinlik verir (koşulu kapı denetler); kendi yeteneğiyle vuran silahta (asa) Finesse aranmaz.
-  if (!w) return it.kolKalkani || it.odak ? true : sheetArmorProficient(s, 'shield');
+  if (!w) return it.kolKalkani || it.odak || it.eldiven ? true : sheetArmorProficient(s, 'shield');
   return (!!it.uyumKosul || esyaYetkin(s, it, w)) && !(dex && !cevikMi(it, w) && !w.ranged && !silahKarti(it, w.name)?.yetenek);
 }
 
@@ -197,8 +195,9 @@ export function anaAilesiniOturt(once: Pick<CharacterSheet, 'invocations'>, s: C
 /** Takımın eşya adları, kuşanma sırasıyla: önce yan silah (ana silah elde kalsın), sonra ana silah ve kalkan. */
 export const takimAdlari = (t: Takim): string[] => [t.yan, t.ana, t.kalkan].flatMap((it) => (it ? [it.name] : []));
 
-/** Ana silahın yerini aldığı düz silah: aynı tabandan, yoksa aynı türden (yakın dövüş / menzilli) ilk silah. */
+/** Ana silahın yerini aldığı düz silah: aynı tabandan, yoksa aynı türden (yakın dövüş / menzilli) ilk silah; eldivende yakın dövüş. */
 export function yerineGectigi(it: Item | undefined, duz: readonly string[]): string | undefined {
   const w = aileTabani(it), ilk = weapons.find((x) => x.name === duz[0]);
+  if (it?.eldiven) return ilk && !ilk.ranged ? ilk.name : undefined;
   return !w ? undefined : duz.includes(w.name) ? w.name : it?.yer === 'ana' && ilk && ilk.ranged === w.ranged ? ilk.name : undefined;
 }

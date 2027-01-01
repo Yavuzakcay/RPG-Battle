@@ -26,8 +26,8 @@ const kartlar = (h: string) => [...h.matchAll(/<button[^>]*class="pick-card buyu
 afterEach(() => setLang('tr'));
 
 describe('tek kapı', () => {
-  it('12 sınıf × 29 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
-    expect(aileler).toHaveLength(29); expect(classes).toHaveLength(12);
+  it('12 sınıf × 30 aile: yalnız kendi sınıfı; pakt kılıcı ayrıca Pact of the Blade ister', () => {
+    expect(aileler).toHaveLength(30); expect(classes).toHaveLength(12);
     const acik: string[] = [];
     for (const k of classes) for (const a of aileler) {
       const evreler = items.filter((i) => i.aile === a);
@@ -37,8 +37,8 @@ describe('tek kapı', () => {
       expect([...sonuc][0], `${k.id}/${a}`).toBe(evreler[0]!.uyumSinif!.includes(k.id) && !(evreler[0]!.uyumAltSinif ?? evreler[0]!.yeniAltSinif)?.[k.id]);
       if ([...sonuc][0]) acik.push(`${k.id}/${a}`);
     }
-    // TAS-VE-DORT-YER: küçük asa sekiz büyücü sınıfa, bumerang, çakram, kristal hançer, ninja yıldızı ve fırlatma hançeri birkaç sınıfa açık; bilek bıçağı yalnız Suikastçi'ye; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na.
-    expect(acik).toHaveLength(52);
+    // TAS-VE-DORT-YER: küçük asa sekiz büyücü sınıfa, bumerang, çakram, kristal hançer, ninja yıldızı ve fırlatma hançeri birkaç sınıfa açık; bilek bıçağı yalnız Suikastçi'ye; meç ve Uçan Kılıç Wizard'da yalnız Kılıç Şarkısı'na; dövüş eldiveni Monk'a (Warlock'ta yalnız Glargin'e).
+    expect(acik).toHaveLength(53);
     expect(takmaEngeli(kayit({ classId: 'warlock' }).sheet, esya('pact-blade-l1'))).toEqual({ neden: 'pakt' });
     expect(takmaEngeli(kayit({ classId: 'bard' }).sheet, esya('pact-blade-l1'))).toMatchObject({ neden: 'sinif', siniflar: ['Warlock'] });
   });

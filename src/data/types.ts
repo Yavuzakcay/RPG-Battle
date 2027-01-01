@@ -1148,6 +1148,8 @@ export interface Item {
   yetkinSinif?: string[];
   /** TAS-VE-DORT-YER: küçük asa: silah değil, büyü odağı; yan yerde kuşanılır, el doldurmaz. */
   odak?: true;
+  /** ELDIVEN-AILESI (234+): dövüş eldiveni: silah değil, ana yerde kuşanılır, el doldurmaz; `bonus.unarmed` ve taşı silahsız vuruşa. */
+  eldiven?: true;
   /** ALT-SINIF-ESYA: kola takılan Katlanır Kalkan: kalkanın yerine geçer, kalkan sayılmaz (`src/rules/kusanma.ts` `kol`). */
   kolKalkani?: true;
   /** SILAH-AILELERI (3b): ek uyum koşulu (`pact-of-the-blade`: Warlock'un Pact of the Blade Invocation'ı). */
@@ -1178,7 +1180,7 @@ export interface Item {
   /** Görev KATALOG-GUC (218+): el ya da ayak sargısı: elde tutulan silah değil, sahibinin Unarmed Strike'ı bu zarla (Martial Arts zarı yüksekse o), Finesse ve Light. */
   silahsizVurus?: { zar: string };
   /** Kuyruk 19: büyülü bonus: zırh AC'si, kalkan AC'si, silah saldırı ve hasarı, büyü saldırısı ve DC'si. */
-  bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number;
+  bonus?: { armor?: number; shield?: number; weapon?: number; spell?: number; /** Yalnız silahsız vuruş (`eldiven`). */ unarmed?: number;
     /** Görev MORA-CUBBE-VE-DENGE 3b (118+; `moraDengeSurum.ts`): büyü saldırısı ve büyü DC'si ayrı bonus (`spell` ikisine birden). */
     spellAttack?: number; spellDc?: number; /** Görev TE99 (99+): `weapon` bonusu yalnız cephaneli silaha (Ammunition, +N). */ ammoOnly?: boolean };
   /**

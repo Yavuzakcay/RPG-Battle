@@ -27,6 +27,8 @@ import { DORT_YER_VERSION } from './dortYerSurum';
 import { KATALOG_GUC_VERSION } from './katalogGucSurum';
 import { SILAH_EGITIMI_VERSION } from './silahEgitimiSurum';
 import { MIDE_VERSION } from './mideSurum';
+import { ELDIVEN_VERSION } from './eldivenSurum';
+import { eldivenKur, eldivensiz } from './eldiven';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
 import { KUSANMA_VERSION, TEK_YUVA_VERSION } from './kusanmaSurum';
@@ -285,12 +287,12 @@ function combatantFromSheetSide(
   const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus3, uyumEski: true as const } : kus3);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
-  const c = sargili(sheet, withSockets(sheet, ((): Combatant => {
+  const c = eldivenli(sheet, sargili(sheet, withSockets(sheet, ((): Combatant => {
     if (!isMultiSheet(sheet)) return combatantFromSheet0(sheet, opts);
     // Görev MC3: kural sürümü 104 ve altında çoklu sınıflı sayfa MC öncesi gibi (ilk sınıf + toplam seviye); 105+ büyü parçaları.
     if (defaultRuleVersion() < MC3_VERSION) { const { classes: _c, spellClass: _s, ...old } = sheet; return combatantFromSheet0({ ...old, yuvaKapali: true }, opts); }
     return mcCombatant(combatantFromSheet0(sheet, opts), sheet);
-  })()));
+  })())));
   return buyume ? { ...c, kaliciBoy: buyume } : c;
 }
 
@@ -320,6 +322,12 @@ function sargili(sheet: CharacterSheet, c0: Combatant): Combatant {
       ...(c.paket ? { paket: { ...c.paket, ozellikler: c.paket.ozellikler.map((f) => (f.silah === kimlik ? { ...f, silah: 'unarmed-strike' } : f)) } } : {}) };
   }, c0);
 }
+/** Görev ELDIVEN-AILESI (234+): etkin dövüş eldiveni (sınıf kilidi ve uyumu tutan; aynı anda bir tane). */
+function eldivenli(sheet: CharacterSheet, c: Combatant): Combatant {
+  if (defaultRuleVersion() < ELDIVEN_VERSION) return c;
+  const it = activeItemNames(sheet).map((n) => items.find((i) => i.name === n)).find((i) => i?.eldiven);
+  return it ? eldivenKur(c, it.bonus?.unarmed ?? 0, new Set(weaponSocketHits(sheet).map((h) => h.label)), withWeaponBonus) : c;
+}
 const zarOrta = (d: string): number => { const m = /^(\d+)d(\d+)/.exec(d); return m ? (Number(m[1]) * (Number(m[2]) + 1)) / 2 : 0; };
 
 /** Görev KATALOG-GUC-TAM D: yuvadaki mühür taşlarının etkileri ve Hükümdar Vuruşu (yuva yoksa aynen). */
@@ -330,10 +338,13 @@ function withSockets(sheet: CharacterSheet, c: Combatant): Combatant {
   // iki kat: `rollDice` critical; Sv.3 turda bir). Büyü silahında (`buyuSilahi`) silahın kendi hasarı da taşın türüne döner (KANCA-122
   // `forceType`, savaş başında seçeneğe yazılır). Eşya etkin değilse (uyum sınırı, sınıf kilidi) ek yok. 153 ve altında ek yok.
   const active = defaultRuleVersion() >= SILAH_AILE_VERSION ? new Set(activeItemNames(sheet)) : null;
-  const wh = active ? weaponSocketHits(sheet).filter((h) => h.duz || active.has(h.itemName)).map((h) => {
+  const wh = active ? weaponSocketHits(sheet).filter((h) => h.duz || active.has(h.itemName)).flatMap((h) => {
+    // Görev ELDIVEN-AILESI: eldivenin taşı 234'ten beri (233 ve altında kurulan savaşçıda yok).
+    const eldiven = !!items.find((i) => i.name === h.itemName)?.eldiven;
+    if (eldiven && defaultRuleVersion() < ELDIVEN_VERSION) return [];
     const bound = h.silah ?? boundWeaponId(sheet, h.itemName);
     const spellW = items.find((i) => i.name === h.itemName && i.aile && familySpellWeapon(i.aile));
-    return { label: h.label, dice: h.dice, type: h.type, bound, ...(h.once ? { turdaBir: `tas:${h.family}` } : {}), ...(spellW ? { forceType: h.type } : {}) };
+    return [{ label: h.label, dice: h.dice, type: h.type, bound, ...(h.once ? { turdaBir: `tas:${h.family}` } : {}), ...(spellW ? { forceType: h.type } : {}), ...(eldiven ? { eldiven: true as const } : {}) }];
   }) : [];
   if (!sk.effects.length && !sk.hits.length && !wh.length) return c;
   // Görev BOSS-ESYA-KANCA (113): Hükümdar Vuruşu turda bir ve kaynaşmış taşların türünden seçilir (112 ve altı: her isabet, ilk taş).
@@ -1211,6 +1222,8 @@ export function startBattle(
   if (rules < BECERI_SRD_VERSION) participants = participants.map((p) => (p.nonProfSkills ? (({ nonProfSkills: _n, ...rest }) => rest)(p) : p));
   // Görev CANAVAR-ESYA PR 2: 207 ve altı savaşta dolu yuva tablosu taşınmaz (eşya yuvayı eski kuralla verir).
   if (rules < YUVA_IADE_VERSION) participants = participants.map((p) => (p.yuvaTam ? (({ yuvaTam: _y, ...rest }) => rest)(p) : p));
+  // Görev ELDIVEN-AILESI: 233 ve altı savaşta eldivenin bonusu ve taşı yok.
+  if (rules < ELDIVEN_VERSION) participants = participants.map(eldivensiz);
   // Görev PAKET-DUZELT-155: paket ilkellerinin sürüm katmanı (`s155`; 155+ ilkele yazılır, altında atılır).
   participants = participants.map((p) => paket155(p, rules));
   // Görev KATALOG-F0: 106 ve altı savaşta yarı can fazı bloğu taşınmaz (eski kurallar aynen).

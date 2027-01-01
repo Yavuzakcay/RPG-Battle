@@ -37,6 +37,7 @@ export function esyaYuvasi(it: Item, taban?: string | null): EsyaYuvasi | null {
   const kademe = nadirlikKademesi(it), tur = kusanmaTuru(it);
   if (tur === 'silah') { const ad = taban ?? tabanAdaylari(it)[0]; return { kademe, yer: it.yer ?? silahYeri(weapons.find((w) => w.name === ad)?.id ?? ''), sayi: 1 }; }
   if (tur === 'zirh' || (it.katalog?.tur === 'zirh' && !tur)) return { kademe, yer: 'govde', sayi: 1 };
+  if (tur === 'eldiven') return { kademe, yer: 'ana', sayi: 1 };
   if (tur === 'kalkan' || tur === 'kol') return { kademe, yer: 'kalkan', sayi: 1 };
   return tur === 'odak' || degnekMi(it) ? { kademe, yer: 'yan', sayi: 1, odak: true } : null;
 }

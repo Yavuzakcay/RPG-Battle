@@ -18,6 +18,7 @@ import data from '../../data/boss-savunma.json';
 import { spells } from '../data';
 import { bossAtolyeOn } from './bossAtolyeSurum';
 import { alanIzi, baygin0, glarginMi, yut, type Yutma } from './glarginCore';
+import { eldivenEtkin } from './eldiven';
 import { isMagicStriker } from './magicStrike';
 import type { AttackOption, BattleEvent, BattleState, Combatant, CombatantAttack, Command, ExtraDamage, Side, SpellZone } from './types';
 import { adjustDamage, type DamageProfile } from '../rules/damage';
@@ -33,7 +34,7 @@ export function magicalOption(state: BattleState, actor: Combatant, option: Atta
   if (isMagicStriker(actor)) return true;
   const wid = option.weaponId;
   if (wid && wid !== 'unarmed-strike' && actor.buyuluSilahlar?.includes(wid)) return true;
-  if (wid && (actor.itemHits ?? []).some((h) => (h.bound !== undefined ? h.bound : h.weaponId) === wid)) return true;
+  if (wid && (actor.itemHits ?? []).some((h) => !(h.eldiven && !eldivenEtkin(actor)) && (h.bound !== undefined ? h.bound : h.weaponId) === wid)) return true;
   for (const e of actor.effects ?? []) {
     if (wid && e.weaponOverride?.weapons.includes(silahTabani(wid)) && !option.ranged) return true;
     if ((e.weaponPlus ?? 0) > 0 && !option.beast && wid !== 'unarmed-strike') return true;

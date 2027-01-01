@@ -85,6 +85,7 @@ export const TR_EXTRA = {
       stealth: 'Gizlenme (Dexterity/Stealth) zarlarında dezavantaj.',
     },
     /** Küçük asa. */ odak: (n: number): string => (n ? `büyü saldırısı +${n} · yan silah yeri` : 'yan silah yeri'),
+    /** Dövüş eldiveni. */ eldiven: (n: number): string => (n ? `silahsız vuruş +${n} · ana silah yeri` : 'ana silah yeri'),
     /** Katlanır Kalkan. */ kol: (ac: number): string => (ac ? `AC +${ac} · iki el boş` : 'iki el boş'),
     shield: '+2 AC', shieldDetail: 'Kalkan: AC +2. Bir elini kullanır; Monk zırhsız savunmasını kapatır.',
     category: { simple: 'basit', martial: 'savaş' },

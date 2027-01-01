@@ -575,7 +575,8 @@ function withKit(c: SavedCharacter): SavedCharacter {
   const k = recommendedKit(c.sheet.classId, soyunuk, c.buyuluOneri);
   const giyik: CharacterSheet = { ...soyunuk, armorName: k.armorName, shield: k.shield, weapons: k.weapons, offHand: undefined };
   const elde = (k.takim ?? []).reduce<CharacterSheet>((x, n) => kusan(x, n), giyik);
-  const pact = k.ana && !aileTabani(kusanmaEsyasi(k.ana))?.ranged && invocationKit(elde.classId, ownLevel(elde), elde.invocations).pactWeapon;
+  // ELDIVEN-AILESI: dövüş eldiveni silah değil, pakt silahı olmaz.
+  const ana = kusanmaEsyasi(k.ana ?? ''), pact = ana && !ana.eldiven && !aileTabani(ana)?.ranged && invocationKit(elde.classId, ownLevel(elde), elde.invocations).pactWeapon;
   const sheet = withPactWeapon(pact ? { ...elde, pactWeapon: k.ana } : elde);
   const masteries = recommendedMasteries(sheet);
   return { ...c, sheet: { ...sheet, weaponMasteries: masteries.length ? masteries : undefined } };

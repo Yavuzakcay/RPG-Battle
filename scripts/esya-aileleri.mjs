@@ -8,7 +8,7 @@
  * - data/items-katalog.json: aile eşyaları (kimlik `<aile>-l<evre>`, `aile`, `evre`, `yer`, `uyumSinif`, `bonus.weapon`, `paket.s154`),
  *   30 element taşında (Çatlak, Uyanmış, boss) "Silah yuvasında", "Kalkan yuvasında" ve "Değnek yuvasında" satırları;
  * - data/esya-silah-bagi.json: aile eşyası → taban silah;
- * - data/yuva-kurallari.json: `konak.aile` (aile → `true` silah / `"zirh"` / `"odak"`);
+ * - data/yuva-kurallari.json: `konak.aile` (aile → `true` silah / `"zirh"` / `"odak"` / `"eldiven"`);
  * - data/yerlesim.json: dükkân satırları (L7 dükkânda yok, plan §9 karar 6);
  * - data/esya-ikonsuz-izin.json: ikonu henüz kesilmemiş aile eşyaları (grup `silah-aileleri-154`).
  *
@@ -202,9 +202,30 @@ function odakEsyalari(f) {
   });
 }
 
+// ——— Dövüş eldiveni (Görev ELDIVEN-AILESI) ———
+/** Silah satırı açmaz: bonusu (`bonus.unarmed`) ve taşı silahsız vuruşa işler (src/rules/eldiven.ts, src/battle/eldiven.ts). */
+function eldivenEsyalari(f) {
+  const adlar = siniflar(f).map(([, ad]) => ad), kim = liste(adlar, 'ya da');
+  return A.evreler.map((e) => {
+    const ad = f.evreler[e.evre - 1], id = evreKimlik(f.id, e.evre), bonus = e.bonus;
+    const ozellikler = [
+      { ad: 'Silahsız vuruş', metin: `${bonus ? `Silahsız vuruşlarının saldırı ve hasar zarlarına +${bonus} eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir.` : 'Bu evre silahsız vuruşa bonus vermez.'} Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.`, durum: 'calisir', not: 'ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts).' },
+      { ad: 'Boş el', metin: 'Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.', durum: 'calisir', not: 'ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez.' },
+      ...(e.yuva ? [{ ad: 'Element yuvası', metin: `Savaş dışında bir element taşı takılır ya da çıkarılır: ${IZIN[e.yuva]}. Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +${A.tasHasari['1']}, Sv.2 +${A.tasHasari['2']}, Sv.3 +${A.tasHasari['3']}; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.`, durum: 'calisir', not: `ELDIVEN-AILESI: aile konağı (yuva anahtarı \`${f.id}\`, kademe evreden), src/rules/sockets.ts.` }] : []),
+      { ad: 'Sınıf şartı', metin: `Yalnız ${kim} kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.`, durum: 'calisir', not: 'SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames).' },
+    ];
+    return {
+      id, name: ad.en, kaynak: 'katalog-1', attunement: false, text: f.ozet, weight: f.agirlik, effects: {}, ...(bonus ? { bonus: { unarmed: bonus } } : {}),
+      aile: f.id, evre: e.evre, yer: f.yer, eldiven: true, ...kilitAlanlari(f),
+      katalog: { ref: `AILE#${id}`, tr: ad.tr, nadirlik: e.nadirlik, tur: 'sihirli', yuva: f.yuvaMetni, uyumKosulu: adlar.join(', '), fiyatGp: e.fiyatGp, ...(bonus ? { bonus: `Silahsız vuruş: +${bonus}` } : {}), ozet: `${f.ozet} Evre ${e.evre}/7.`, ozellikler,
+        riskler: YER_METNI.ana, kimlerKullanamaz: `${kim} sınıfı olmayan karakter kullanamaz.` },
+    };
+  });
+}
+
 const aileler = A.silah;
 const silahEsya = aileler.flatMap(aileEsyalari);
-const aileEsya = [...silahEsya, ...A.odak.flatMap(odakEsyalari), ...A.zirh.flatMap(kalkanEsyalari)];
+const aileEsya = [...silahEsya, ...A.odak.flatMap(odakEsyalari), ...A.eldiven.flatMap(eldivenEsyalari), ...A.zirh.flatMap(kalkanEsyalari)];
 const uretilen = new Set(aileEsya.map((x) => x.id));
 /** Element taşı → [kademe, tür] (30 taş). */
 const TASLAR = new Map(Object.entries(JSON.parse(oku('data/yuva-kurallari.json')).taslar).map(([id, t]) => [id, [t.kademe, t.tur]]));
@@ -238,7 +259,7 @@ const TASLAR = new Map(Object.entries(JSON.parse(oku('data/yuva-kurallari.json')
 // 3) Yuva kuralları.
 {
   const j = coz(oku('data/yuva-kurallari.json'));
-  j.konak.aile = Object.fromEntries([...A.silah.map((f) => [f.id, true]), ...A.zirh.map((f) => [f.id, 'zirh']), ...A.odak.map((f) => [f.id, 'odak'])]);
+  j.konak.aile = Object.fromEntries([...A.silah.map((f) => [f.id, true]), ...A.zirh.map((f) => [f.id, 'zirh']), ...A.odak.map((f) => [f.id, 'odak']), ...A.eldiven.map((f) => [f.id, 'eldiven'])]);
   yaz('data/yuva-kurallari.json', JSON.stringify(j, null, 1));
 }
 
@@ -262,5 +283,5 @@ const TASLAR = new Map(Object.entries(JSON.parse(oku('data/yuva-kurallari.json')
   yaz('data/esya-ikonsuz-izin.json', `${JSON.stringify(j, null, 1)}\n`);
 }
 
-console.log(`${aileler.length} silah, ${A.odak.length} küçük asa ve ${A.zirh.length} kalkan ailesi, ${aileEsya.length} aile eşyası, ${TASLAR.size} element taşı.`);
+console.log(`${aileler.length} silah, ${A.odak.length} küçük asa, ${A.eldiven.length} eldiven ve ${A.zirh.length} kalkan ailesi, ${aileEsya.length} aile eşyası, ${TASLAR.size} element taşı.`);
 console.log(degisen.length ? `${KURU ? 'Değişecek' : 'Yazıldı'}: ${degisen.join(', ')}` : 'Değişiklik yok.');

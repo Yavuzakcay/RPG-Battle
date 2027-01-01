@@ -15,6 +15,7 @@ import { adjacentFt, adjacentHexes, ftToHex } from '../../rules/hexScale';
 import type { BattleState, Combatant, Side } from '../types';
 import { cmpCode } from '../../rules/order';
 import { uzak169 } from '../govde169';
+import { eldivenEtkin } from '../eldiven';
 
 const P = (aiData as unknown as { guc: GucParams }).guc;
 
@@ -145,7 +146,9 @@ export function actorPower(c: Combatant, foes: Foe): Omit<ActorPower, 'ehp'> {
   // Silah (karakter): saldırı sayısı × (isabet × ortalama + kritik × zar).
   for (const o of c.weaponOptions ?? []) {
     const h = hitP(o.attackBonus, foes.ac);
-    const per = h * diceAvg(o.damage) + P.kritik * diceOnly(o.damage);
+    // ELDIVEN-AILESI (234+): eldivenin taşı silahsız vuruşta.
+    const tas = o.weaponId === 'unarmed-strike' && eldivenEtkin(c) ? c.itemHits?.find((x) => x.eldiven)?.dice : undefined;
+    const per = h * (diceAvg(o.damage) + diceAvg(tas)) + P.kritik * (diceOnly(o.damage) + diceOnly(tas));
     const sneak = c.sneakAttackDice > 0 && (o.ranged || o.finesse) ? h * c.sneakAttackDice * 3.5 : 0;
     opts.push({ dmg: per * Math.max(1, c.attacksPerAction) + sneak, type: o.damageType ?? null, ranged: o.ranged });
   }

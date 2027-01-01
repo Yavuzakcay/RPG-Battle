@@ -1223,6 +1223,7 @@ export const en: Strings = {
       stealth: 'Disadvantage on Dexterity (Stealth) checks.',
     },
     odak: (n: number): string => (n ? `spell attacks +${n} · off weapon slot` : 'off weapon slot'),
+    eldiven: (n: number): string => (n ? `Unarmed Strikes +${n} · main weapon slot` : 'main weapon slot'),
     tasYuvasi: (k: number, n: number): string => (n > 1 ? `${n} level ${k} stone sockets` : `level ${k} stone socket`),
     kol: (ac) => (ac ? `AC +${ac} · both hands free` : 'both hands free'),
     shield: '+2 AC', shieldDetail: 'Shield: +2 AC. Takes one hand; turns off a Monk\'s Unarmored Defense.',

@@ -45,9 +45,9 @@ export function mainAttack(sheet: CharacterSheet): string {
   const b = t().builder;
   // Görev KUSANMA: büyülü silah da, eşya bonusu ve özellikleriyle (savaştaki seçenekler).
   const cb = ((): Combatant | null => { try { return combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' }); } catch { return null; } })();
-  // GLARGIN-MIDE: Aç El'li karakterde silahsız vuruş da ana saldırı adayı (zarı o anki ellere göre).
+  // GLARGIN-MIDE, ELDIVEN-AILESI: Aç El'li ya da eldivenli karakterde silahsız vuruş da ana saldırı adayı (zarı o anki ellere göre).
   const durum = { kuralSurumu: defaultRuleVersion() } as BattleState;
-  const options = kartSecenekleri(cb?.weaponOptions ?? []).filter((o) => (o.weaponId !== 'unarmed-strike' || !!(cb && acElDurumu(durum, cb, o))) && !o.spell && !/ \(fırlatma/.test(o.label))
+  const options = kartSecenekleri(cb?.weaponOptions ?? []).filter((o) => (o.weaponId !== 'unarmed-strike' || !!(cb && (cb.eldiven || acElDurumu(durum, cb, o)))) && !o.spell && !/ \(fırlatma/.test(o.label))
     .map((o) => (cb ? acElGuncel(durum, cb, o) : o));
   let d: ReturnType<typeof deriveStats> | null = null;
   try { d = deriveStats(sheet); } catch { /* eksik karakter: yalnız silahlar */ }

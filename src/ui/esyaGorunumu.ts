@@ -94,7 +94,7 @@ export function satirGorunumu(s: Sahip, x: KusanmaSatiri): EsyaGorunumu {
   if (x.tur === 'zirh') return { ad: x.gorunen, ikon: zirhIkonYolu(s, x.it?.id), deger };
   // Katlanır Kalkan takılıyken açık, çantada kapalı çizimiyle.
   if (x.tur === 'kol') return { ad: x.gorunen, ikon: x.kapali ? `${x.id}-kapali` : x.id, deger };
-  if (x.tur === 'odak') return { ad: aileAdi(s, x.gorunen), ikon: aileIkonu(s, x.it) ?? x.id, deger };
+  if (x.tur === 'odak' || x.tur === 'eldiven') return { ad: aileAdi(s, x.gorunen), ikon: aileIkonu(s, x.it) ?? x.id, deger };
   const kalkan = x.tur === 'kalkan';
   const ad = kalkan ? kalkanAdi(s, x.gorunen) : x.tur === 'silah' ? silahAdi(s, x.gorunen) : x.gorunen;
   const ikon = kalkan ? kalkanIkonYolu(s, x.it?.id) : x.tur === 'silah' ? silahIkonYolu(s, weapons.find((w) => w.name === x.taban)?.id, x.it?.id) : x.id;

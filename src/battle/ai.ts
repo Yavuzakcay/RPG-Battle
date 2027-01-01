@@ -120,6 +120,8 @@ import { imzaEkOrt, imzaSilahOfKey } from './imzaSilah';
 import { esyaIsinlanmalari, esyaYerKarari } from './ai/esyaAi';
 import { esya180On } from './esya180Surum';
 import { kabukPayi } from './elmasKabuk';
+import { eldivenPuani } from './eldiven';
+import { itemHitsFor } from './itemEffects';
 import { abilitiesOf, abilityReady } from './monsterAbilities';
 import { checkReach as reachOk, monsterAttackReach as atkReach } from './range';
 import type { CombatantAttack, MapObject, MultiStep } from './types';
@@ -567,7 +569,9 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     // Görev MAHSER-YOL-A PR2: imza silahının ek zarı ve hedefin Elmas Kabuk'u (yalnız onlarda; başka hedefte çarpan 1).
     // Görev HEX-TAKIM (214): iki formlu silahın ek zarları; sarmalı çözecek satır geriye düşer.
     const imzaEk = imzaEkOrt(o.weaponId) + (o.ikiForm ? ikiFormPuani(state, actor, target, o, damageProfile(target), aiData.hexTakim.birakma) : 0);
-    const base = (avg(o.damage) + imzaEk + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1) * kabukPayi(target, avg(o.damage) + imzaEk, o.damageType);
+    // ELDIVEN-AILESI (234+): eldivenli savaşçıda silahların taşı da puana girer (yumruk ile elindeki silah aynı ölçüyle).
+    const tas = eldivenPuani(actor, () => itemHitsFor(actor, o, target));
+    const base = (avg(o.damage) + imzaEk + tas + mastery + pactExtra + (opens && off ? avg(off.damage) : 0)) * (state ? guardFactor(state, actor, target, o) : 1) * kabukPayi(target, avg(o.damage) + imzaEk, o.damageType);
     out.push({ cmd: { type: 'attack', actorId: actor.id, targetId: target.id, option: o }, score: regenCuttable(target) && cutsRegen(o.damageType) ? base * REGEN_CUT : base });
   }
   for (const s of castable(actor)) {

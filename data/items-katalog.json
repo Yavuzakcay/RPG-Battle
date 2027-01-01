@@ -51731,6 +51731,450 @@
    }
   },
   {
+   "id": "starhunger-gauntlet-l1",
+   "name": "Frayed Handwraps",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "aile": "starhunger-gauntlet",
+   "evre": 1,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l1",
+    "tr": "Yıpranmış El Sargısı",
+    "nadirlik": "siradan",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 10,
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 1/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Bu evre silahsız vuruşa bonus vermez. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l2",
+   "name": "Buckled Leather Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 1
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 2,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l2",
+    "tr": "Tokalı Deri Eldiven",
+    "nadirlik": "olagandisi",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 400,
+    "bonus": "Silahsız vuruş: +1",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 2/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +1 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l3",
+   "name": "Riveted Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 1
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 3,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l3",
+    "tr": "Perçinli Eldiven",
+    "nadirlik": "olagandisi",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 450,
+    "bonus": "Silahsız vuruş: +1",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 3/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +1 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l4",
+   "name": "Steel-Knuckle Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 1
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 4,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l4",
+    "tr": "Çelik Muştalı Eldiven",
+    "nadirlik": "olagandisi",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 500,
+    "bonus": "Silahsız vuruş: +1",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 4/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +1 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 (Çatlak Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l5",
+   "name": "Night Sky Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 2
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 5,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l5",
+    "tr": "Gece Göğü Eldiveni",
+    "nadirlik": "nadir",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 4000,
+    "bonus": "Silahsız vuruş: +2",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 5/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +2 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l6",
+   "name": "Emberstone Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 2
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 6,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l6",
+    "tr": "Kor Taşı Eldiveni",
+    "nadirlik": "nadir",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": 5000,
+    "bonus": "Silahsız vuruş: +2",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 6/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +2 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1 ya da Sv.2 (Çatlak/Uyanmış Element Taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
+   "id": "starhunger-gauntlet-l7",
+   "name": "Starhunger Gauntlet",
+   "kaynak": "katalog-1",
+   "attunement": false,
+   "text": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "weight": 1,
+   "effects": {},
+   "bonus": {
+    "unarmed": 3
+   },
+   "aile": "starhunger-gauntlet",
+   "evre": 7,
+   "yer": "ana",
+   "eldiven": true,
+   "uyumSinif": [
+    "monk",
+    "warlock"
+   ],
+   "uyumAltSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "katalog": {
+    "ref": "AILE#starhunger-gauntlet-l7",
+    "tr": "Aç Yıldız Eldiveni",
+    "nadirlik": "efsanevi",
+    "tur": "sihirli",
+    "yuva": "Eldiven (silahsız vuruş)",
+    "uyumKosulu": "Monk, Warlock (Glargin)",
+    "fiyatGp": null,
+    "bonus": "Silahsız vuruş: +3",
+    "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür. Evre 7/7.",
+    "ozellikler": [
+     {
+      "ad": "Silahsız vuruş",
+      "metin": "Silahsız vuruşlarının saldırı ve hasar zarlarına +3 eklenir ve vuruşların büyülü sayılır. Bu ek, silahsız vuruşa bonus veren başka bir eşyanınkiyle toplanmaz: yüksek olan geçerlidir. Vuruşunun zarı değişmez. Attack eyleminde, bonus eylem vuruşlarında, Flurry of Blows'ta ve fırsat saldırısında işler; Wild Shape ya da Polymorph ile başka biçimdeyken işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `bonus.unarmed` (src/battle/eldiven.ts)."
+     },
+     {
+      "ad": "Boş el",
+      "metin": "Bir çift eldiven tek eşyadır ve ellerini doldurmaz: Grapple, büyü hareketleri ve boş el, zırhsız ya da kalkansız olma isteyen özelliklerin sürer.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI (kural sürümü 234): `weaponOptions` satırı açılmaz; `ellerBos` ve `freeHands` görmez."
+     },
+     {
+      "ad": "Element yuvası",
+      "metin": "Savaş dışında bir element taşı takılır ya da çıkarılır: Sv.1, Sv.2 ya da Sv.3 (boss taşı). Taş silahsız vuruşunun her isabetine kendi türünden ek hasar verir: Sv.1 +1d8, Sv.2 +2d6, Sv.3 +2d8; kritikte zarlar iki katına çıkar. Taşın zırhtaki savunma etkisi burada işlemez.",
+      "durum": "calisir",
+      "not": "ELDIVEN-AILESI: aile konağı (yuva anahtarı `starhunger-gauntlet`, kademe evreden), src/rules/sockets.ts."
+     },
+     {
+      "ad": "Sınıf şartı",
+      "metin": "Yalnız Monk ya da Warlock (Glargin) kullanabilir (çoklu sınıfta bu sınıflardan biri yeter). Uyum hakkı harcamaz. Koşul karşılanmazsa eşyanın hiçbir etkisi uygulanmaz.",
+      "durum": "calisir",
+      "not": "SILAH-AILELERI: `Item.uyumSinif` (src/rules/stats.ts activeItemNames)."
+     }
+    ],
+    "riskler": "Ana silah yerini tutar: aynı anda tek ana aile silahı kuşanılır.",
+    "kimlerKullanamaz": "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz."
+   }
+  },
+  {
    "id": "knight-shield-l1",
    "name": "Militia Shield",
    "kaynak": "katalog-1",
