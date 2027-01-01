@@ -2478,7 +2478,16 @@
   "Midende en az 2 doluluk olmalı (şu an {1}).": "Your stomach must hold at least 2 (now {1}).",
   "Koninin yönünü seç.": "Choose the cone's direction.",
   "Yanlış Kişi": "Wrong Person",
-  "Kandırma": "Beguile"
+  "Kandırma": "Beguile",
+  "{1}: Çıplak ruh kaldı, Teklif başladı.": "{1}: only the bare soul is left, the Offer begins.",
+  "{1}: Teklif’i reddetti.": "{1} refused the Offer.",
+  "{1}: Teklif’i kabul etti.": "{1} accepted the Offer.",
+  "{1}: Bütün kahramanlar reddetti, varlık çözüldü.": "{1}: every hero refused, and it dissolved.",
+  "{1}: {2} kapandı.": "{1}: {2} closed.",
+  "{1}: {2} kapandı, ikinci biçimine geçti.": "{1}: {2} closed, it takes its second form.",
+  "{1}: {2} açıldı.": "{1}: {2} opened.",
+  "{1}: {2} açıldı, ikinci biçimine geçti.": "{1}: {2} opened, it takes its second form.",
+  "Kâmile’nin yanında": "At the Perfected Self's side"
  },
  "veri": {
   "Hayali el 30 ft içinde nesne taşır (10 pound); saldıramaz, büyülü eşya etkinleştiremez": "A spectral hand carries objects within 30 ft (10 pounds); it can't attack or activate magic items",
@@ -2778,6 +2787,25 @@
   "Dans Eşi": "Dance Partner",
   "Aç El: Yuva": "Hungry Hand: Slot",
   "Dipsiz Mide (boş yer)": "Bottomless Stomach (free space)",
-  "Dipsiz Mide (açık)": "Bottomless Stomach (open)"
+  "Dipsiz Mide (açık)": "Bottomless Stomach (open)",
+  "Semiz": "Glutton",
+  "Haris": "Grasper",
+  "Atalet": "Torpor",
+  "Fettan": "Beguiler",
+  "Hasid": "Envier",
+  "Cebin": "Coward",
+  "Gazab": "Wrath",
+  "Hodbin": "Egotist",
+  "Rafet": "Mercy",
+  "Candan": "Heartfelt",
+  "Duru": "Clarity",
+  "Mutedil": "Temperance",
+  "Armağan": "Gift",
+  "Yalın": "Simplicity",
+  "Mahir": "Adept",
+  "Yavuz": "Valor",
+  "Nefs-i Emmare": "The Commanding Self",
+  "Nefs-i Kâmile": "The Perfected Self",
+  "Teklif": "The Offer"
  }
 }

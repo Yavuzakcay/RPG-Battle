@@ -40,7 +40,9 @@ export type ReactionTrigger = 'hit' | 'targeted' | 'leave' | 'cast' | 'damaged' 
   /** Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü (isabet ya da olay tetiğinde) kullanılsın mı (tepki harcanmaz). */
   | 'power'
   /** Görev KATALOG-GUC (218+): yay ya da arbalet atışında özel ok seçimi (tepki harcanmaz; "Kullanma" = düz ok). */
-  | 'ammo';
+  | 'ammo'
+  /** Görev EMMARE-KAMILE (233+): çıplak ruhun Teklif'i (tepki değil; `info.label` varlığın türü, `item` açılacak güç, `left` döneceği can). */
+  | 'offer';
 
 export interface ReactionRequest {
   /** Tepkiyi verecek yaratık. */
@@ -108,7 +110,8 @@ export function decideBy(policy: ReactionPolicy, req: ReactionRequest): Reaction
   // Kuyruk S1: seçim istemi tepki değildir: "Asla" / "Her zaman" ayarında öneri.
   if (req.trigger === 'choice') return req.suggested;
   // KATALOG-GUC: özel ok da tepki değildir: ayar "Asla" / "Her zaman" olsa da oyuncu seçer (ok harcanır).
-  if (req.trigger === 'ammo') return policy === 'ai' ? req.suggested : 'ask';
+  // EMMARE-KAMILE: Teklif de her ayarda oyuncuya sorulur; yapay zekâ reddeder (öneri boş).
+  if (req.trigger === 'ammo' || req.trigger === 'offer') return policy === 'ai' ? req.suggested : 'ask';
   if (policy === 'never') return null;
   if (policy === 'always') return req.sor && !req.suggested ? 'ask' : alwaysAnswer(req);
   return req.suggested;

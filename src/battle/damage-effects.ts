@@ -12,6 +12,7 @@ import { sakatlikFor } from './sakatlik';
 import { catlakAcilir, catlakta, kozmikVurus } from './etki218';
 import { kabukKeser, type HasarParcasi } from './elmasKabuk';
 import { REDUCE_HOOKS } from './damageReduceHook';
+import { nefsEtkisi, nefsRuh } from './nefsSurum';
 
 export function damageEffects(
   target: Combatant,
@@ -26,6 +27,8 @@ export function damageEffects(
 ): { hpAfter: number; effects: DamageEffect[] } {
   const type = damageType.trim().toLowerCase();
   const effects: DamageEffect[] = [];
+  // Görev EMMARE-KAMILE (233+): çıplak ruh hasar almaz; varlığın canı 1'in altına inmez (aşağıda).
+  if (nefsRuh(target)) return { hpAfter: target.hp, effects };
   // Görev KATALOG-GUC (218+ eşya verisi): Kozmik Alev Çatlağı bu vuruşun kendisinde de işler.
   const catlak = catlakta(target) || (kozmikVurus(vurus) && catlakAcilir(target));
   if (catlak && !catlakta(target)) effects.push({ kind: 'kozmik_catlak' });
@@ -65,6 +68,7 @@ export function damageEffects(
   const taken = applied;
   applied -= temp;
   let hpAfter = applyDamage(target.hp, applied);
+  if (hpAfter < 1 && nefsEtkisi(target)) hpAfter = 1;
   // YENILENME-151 (151+ kurulan canavar, `regenAtesAsit`): ateş/asit yalnız Troll ailesinin yenilenmesini keser.
   const blockedNow = target.regeneration > 0 && target.regenAtesAsit !== false && applied > 0 && (type === 'acid' || type === 'fire');
   if (blockedNow) effects.push({ kind: 'regen_blocked' });

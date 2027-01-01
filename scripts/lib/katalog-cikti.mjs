@@ -12,7 +12,7 @@ export const slug = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/ \(.*
 /** Özellik anahtarı (kadim üreticisiyle aynı): `f` = [tür, ad, tr, en, sabit anahtar?]. */
 export const featKey = (id, f) => `${id}/${f[0]}:${f[4] ?? slug(f[1])}`;
 export const mod = (s) => Math.floor((s - 10) / 2);
-export const profOf = (cr) => { const n = Number(cr); return n < 5 ? 2 : n < 9 ? 3 : n < 13 ? 4 : n < 17 ? 5 : n < 21 ? 6 : n < 25 ? 7 : n < 29 ? 8 : 9; };
+export const profOf = (cr) => { const n = Number(cr); return n < 5 ? 2 : n < 9 ? 3 : n < 13 ? 4 : n < 17 ? 5 : n < 21 ? 6 : n < 25 ? 7 : n < 29 ? 8 : n < 33 ? 9 : n < 37 ? 10 : 11; };
 /** "NdM(+K)" ortalaması (aşağı yuvarlanmış; SRD stat bloğu yazımı). */
 export const avg = (dice) => {
   const m = /^(\d+)d(\d+)(?:([+-])(\d+))?$/.exec(String(dice).replace(/\s/g, ''));

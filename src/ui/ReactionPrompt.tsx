@@ -39,9 +39,11 @@ export function reactionAskText(req: ReactionRequest, state: BattleState): { tit
             : req.trigger === 'giant' ? T.giant?.(i.label ?? '')
             // Görev TEMIZLIK-DND (137+): eşyanın yük harcayan gücü.
             : req.trigger === 'ammo' ? T.ammo?.(n(req.sourceId), i.label ?? '')
+            // Görev EMMARE-KAMILE (233+): çıplak ruhun Teklif'i.
+            : req.trigger === 'offer' ? R.offer.line(n(req.sourceId))
             : req.trigger === 'power' ? T.power?.(i.label ?? '', i.item ?? '', i.left ?? 0, i.cost ?? 1)
             : T[req.trigger]?.(n(req.sourceId));
-  return { title: req.trigger === 'choice' || req.trigger === 'ammo' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
+  return { title: req.trigger === 'offer' ? R.offer.title(n(req.reactorId)) : req.trigger === 'choice' || req.trigger === 'ammo' ? R.choiceTitle(n(req.reactorId)) : req.trigger === 'ready' ? R.readyTitle(n(req.reactorId)) : R.title(n(req.reactorId)), line: line ?? '' };
 }
 
 /** Görev BAGISIK-TEPKI-2: hedefin bağışık olduğu seçenek varsa istemdeki not (yoksa null). */
@@ -56,6 +58,8 @@ export function reactionImmuneNote(req: ReactionRequest): string | null {
  */
 export function reactionButtons(req: ReactionRequest): Array<{ key: string; label: string; answer: ReactionAnswer; suggested: boolean; kapali?: boolean }> {
   const R = t().reactions;
+  // Teklif: kabulün sonucu düğmede açık yazar.
+  if (req.trigger === 'offer') return [{ key: 'kabul', label: R.offer.accept(req.info?.label === 'kamile', motorText(req.info?.item ?? ''), req.info?.left ?? 0), answer: { option: 'kabul' }, suggested: false }];
   const same = (a: ReactionAnswer) => !!req.suggested && !!a && a.option === req.suggested.option && a.choice === req.suggested.choice;
   return req.options.flatMap((o) => (o.choices?.length
     ? o.choices.map((c) => {
@@ -77,7 +81,7 @@ export function ReactionPrompt(props: { request: ReactionRequest; state: BattleS
   const buttons = reactionButtons(props.request);
   const ilk = buttons.findIndex((b) => !b.kapali);
   const bagisik = reactionImmuneNote(props.request);
-  const hayir = <button type="button" ref={ilk < 0 ? first : undefined} className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'choice' ? R.noChoice : R.no}</button>;
+  const hayir = <button type="button" ref={ilk < 0 ? first : undefined} className="ghost" onClick={() => props.onAnswer(null)}>{props.request.trigger === 'offer' ? R.offer.refuse(props.request.info?.label === 'kamile') : props.request.trigger === 'choice' ? R.noChoice : R.no}</button>;
   const sorma = props.request.trigger === 'ammo' ? props.onSorma : undefined;
   return (
     <div className="dice-prompt-backdrop">

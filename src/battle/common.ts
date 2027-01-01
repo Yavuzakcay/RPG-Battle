@@ -15,6 +15,7 @@ import { ozgurUyeOn } from './s177Surum';
 import { teslimOldu } from './teslimSurum';
 import { homeSide, yonetenEtki } from './allegiance';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
+import { nefsRuh } from './nefsSurum';
 import { gucKimligi, gucOf } from './katalog109Data';
 import type { BattleEvent, BattleState, Combatant, CommandContext } from './types';
 
@@ -158,6 +159,8 @@ export function isTargetable(c: Combatant): boolean {
   if (c.effects?.some((e) => e.ethereal)) return false;
   // Görev WS92 (92+ işareti): yutanın midesindeki yaratık dışarıdan hedef alınmaz, hücre kaplamaz (Total Cover).
   if (c.effects?.some((e) => e.swallowedBy && e.swallow?.inside)) return false;
+  // Görev EMMARE-KAMILE (233+): çıplak ruh hedef alınmaz.
+  if (nefsRuh(c)) return false;
   return c.hp > 0 || c.regenPending || c.life === 'dying' || c.life === 'stable';
 }
 

@@ -1,4 +1,5 @@
 /** Olayları insanın okuyacağı satırlara çevirir (geçerli dilde; metinler src/i18n/strings.ts `log`). */
+import { nefsEtkisi, nefsTarafId } from '../battle/nefsSurum';
 import { gorevKaldi } from '../app/gorevDurumu';
 import './veriAdlari';
 import { canavarKimligi } from '../battle/shapeMonsterCore';
@@ -219,8 +220,11 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     case 'spell_cast':
       return `${n(event.actorId)}: ${event.label}. ${event.note}`;
     case 'effect_added':
+      // EMMARE-KAMILE: varlığın güç kaydı günlüğe yazılmaz; eşik, ruh ve Teklif kendi satırında (`map_note`).
+      if (event.effect.nefs) return '';
       return L.effectAdded(n(event.targetId), event.effect.name, n(event.effect.sourceId));
     case 'effect_ended':
+      if (event.effectId.startsWith('nefs:') && event.effectId !== nefsTarafId(event.effectId.slice('nefs:taraf:'.length))) return '';
       return L.effectEnded(n(event.targetId), event.name, L.effectWhy[event.reason] ?? event.reason);
     case 'temp_hp':
       if (hid(event.targetId)) return `${n(event.targetId)}: ${event.label} — ${t().oda.hpLog.buff}.`;
@@ -439,6 +443,8 @@ export function describeEvent(olay: BattleEvent, state: BattleState): string {
     case 'legendary_refresh':
       return '';
     case 'phase_changed':
+      // EMMARE-KAMILE: ikinci biçim aynı eşiğin satırında yazar.
+      if (nefsEtkisi(state.combatants[event.targetId])) return '';
       return L.phaseChanged(n(event.targetId), event.note ? event.note[getLang() === 'en' ? 'en' : 'tr'] : null, event.phase);
     case 'spell_immune':
       // Görev BOSS-ATOLYESI (A2): büyü seviyesi bağışıklığı.

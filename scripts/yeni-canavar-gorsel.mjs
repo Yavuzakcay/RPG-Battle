@@ -125,6 +125,11 @@ const YARATIK = [
   { id: 'hiclik-billuru', dosya: 'hiclik-billuru', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
   { id: 'kefen-kurdu', dosya: 'kefen-kurdu', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
   { id: 'kefen-surusu', ayni: 'kefen-kurdu' },
+  // Görev EMMARE-KAMILE: iki CR 40 varlık; ikinci biçim 800 canda, birinci biçim Teklif'teki çıplak ruh.
+  { id: 'nefs-i-emmare', dosya: 'nefs-i-emmare-1', gorunum: 'ruh', ayna: true, parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'nefs-i-emmare-2', dosya: 'nefs-i-emmare-2', kayit: 'nefs-i-emmare', ikinci: true, gorunum: 'canavar', ayna: true, parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'nefs-i-kamile', dosya: 'nefs-i-kamile-1', gorunum: 'ruh', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'nefs-i-kamile-2', dosya: 'nefs-i-kamile-2', kayit: 'nefs-i-kamile', ikinci: true, gorunum: 'kanatli', ayna: true, parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
   // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
   { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
   { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },

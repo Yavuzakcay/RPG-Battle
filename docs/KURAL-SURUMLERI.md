@@ -4,7 +4,11 @@ Eski CLAUDE.md'deki tek "Kural sürümü" satırının aynen, sürüm başına b
 
 ## Satır başı
 
-- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (232; 
+- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (233; 
+
+## Sürüm 233
+
+233 Görev EMMARE-KAMILE (`src/battle/nefsSurum.ts` `NEFS_VERSION`; DECISIONS.md EMMARE-KAMILE): iki CR 40 varlık (veri `scripts/yeni-canavarlar.mjs` + `scripts/lib/yeni-imza.mjs` `EMMARE_GUC`/`KAMILE_GUC` → `YeniOzel.nefs`). Durum tek süren etkide (`ActiveEffect.nefs`: geçilen eşik, kabul sayısı, çıplak ruh, reddedenler); açık güç hesabı ve etkinin aura/zar/AC/Sanctuary parçaları `nefsCore.ts`, kancalar `nefs.ts` (tur başı güçleri ve Teklif, komut sonu eşik/ruh/Rafet/çözülme, en sonda Semiz ve Haris). Can 1'in altına inmez: `damageEffects` ve reducer `nefsTut`. Yeni pasif aura `speedHalf` (`auraHizYari`), yeni istem tetiği `offer` (yapay zekâ hep reddeder). Kayıt sürümü değişmedi. Bu iki varlık yoksa 233 = 232; 
 
 ## Sürüm 232
 

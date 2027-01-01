@@ -13,6 +13,7 @@
  * Döngüsel içe aktarmayı önlemek için saldırı yapan tepkiler (Riposte, Retaliation) saldırıyı çağıranın verdiği
  * fonksiyonla yapar (`Strikes`).
  */
+import { nefsGuc } from './nefsCore';
 import { tekParca } from './elmasKabuk';
 import { sinif97On } from './sinif97Surum';
 import { metinDuzelt7On } from './metinDuzelt7Surum';
@@ -326,6 +327,15 @@ function hitOptions(state: BattleState, ctx: HitContext): { specs: ReactionSpec[
  * Attacks, Deflect Missile). Hasar zarları atılmış olarak sorulur (oyuncu hasarı görerek karar verir).
  */
 export function hitReactions(state: BattleState, ctx: HitContext, rng: Rng): HitOutcome {
+  // Görev EMMARE-KAMILE (233+): Cebin her isabetin hasarından düşer (tepki değil).
+  const cebin = nefsGuc(state, ctx.target, 'cebin');
+  const az = Math.min(ctx.damage, cebin?.azalt ?? 0);
+  if (!cebin || az <= 0) return hitReactionsAsil(state, ctx, rng);
+  const r = hitReactionsAsil(state, { ...ctx, damage: ctx.damage - az }, rng);
+  return r.hit && !r.reacted ? { ...r, reacted: { name: cebin.tr, reduced: az } } : r;
+}
+
+function hitReactionsAsil(state: BattleState, ctx: HitContext, rng: Rng): HitOutcome {
   const own0 = ownHitReactions(state, ctx, rng);
   // Kuyruk 19: Investment of the Chain Master: büyücü tepkisiyle familiar'a direnç (hasar yarıya).
   const cr = own0.hit && own0.damage > 1 ? chainResist(state, ctx.target, own0.damage) : null;

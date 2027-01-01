@@ -105,6 +105,8 @@ export interface ActiveEffect {
   auras?: import('./auraCore').AuraSpec[];
   /** Görev KATALOG-GUC-TAM (sürüm 109): katalog güçlerinin alanları (`katalog109.ts`). */
   k109?: import('./katalog109Types').K109Fx;
+  /** Görev EMMARE-KAMILE (233): varlığın eşik, güç ve Teklif kaydı (`nefsSurum.ts`, `nefsCore.ts`). */
+  nefs?: import('./nefsSurum').NefsDurum;
   /** Görev METIN-DUZELT PR F (209+ eşya verisi): eşyanın "sana işlemez" güçleri ve küçük parçaları (`etki209.ts`). */
   e209?: import('./etki209').Etki209;
   /** Görev METIN-DUZELT PR H (211+ eşya verisi): eşya güçlerinin hedefe, türe ve yakınlığa bağlı parçaları (`etki211.ts`). */
@@ -1068,6 +1070,8 @@ export interface Combatant {
   auraNoTeleport?: true;
   /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
   auraHizSifir?: true;
+  /** EMMARE-KAMILE (233+, `syncAuras`): pasif aura hızını yarıya indirir (Atalet; `speedHexes`). */
+  auraHizYari?: true;
   /** KOZMIK-BESLI (232+, `syncAuras`): pasif aura tepkilerini engeller (Hiçlik Alanı; `canReact`). */
   auraTepkisiz?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */

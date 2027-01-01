@@ -1109,6 +1109,49 @@
    "atilanParca": 0,
    "kenarSizinti": 0,
    "ayni": "kefen-kurdu"
+  },
+  "nefs-i-emmare": {
+   "dosya": "boss/nefs-i-emmare.webp",
+   "kaynak": "nefs-i-emmare-1.jpg",
+   "gorunum": "ruh",
+   "ayna": true,
+   "boyut": [
+    316,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff02fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 121,
+   "atilanParca": 4,
+   "kenarSizinti": 0
+  },
+  "nefs-i-kamile": {
+   "dosya": "boss/nefs-i-kamile.webp",
+   "kaynak": "nefs-i-kamile-1.jpg",
+   "gorunum": "ruh",
+   "boyut": [
+    394,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 31,
+   "atilanParca": 0,
+   "kenarSizinti": 0
   }
  },
  "ikinci": {
@@ -1296,6 +1339,54 @@
    "atilanParca": 7,
    "kenarSizinti": 0,
    "efektSilinen": 186777
+  },
+  "nefs-i-emmare-2": {
+   "kayit": "nefs-i-emmare",
+   "bagli": false,
+   "dosya": "boss/nefs-i-emmare-2.webp",
+   "kaynak": "nefs-i-emmare-2.jpg",
+   "gorunum": "canavar",
+   "ayna": true,
+   "boyut": [
+    438,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff00fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 139,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "nefs-i-kamile-2": {
+   "kayit": "nefs-i-kamile",
+   "bagli": false,
+   "dosya": "boss/nefs-i-kamile-2.webp",
+   "kaynak": "nefs-i-kamile-2.jpg",
+   "gorunum": "kanatli",
+   "ayna": true,
+   "boyut": [
+    512,
+    499
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff01fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 5,
+   "atilanParca": 0,
+   "kenarSizinti": 0
   }
  },
  "npc": {

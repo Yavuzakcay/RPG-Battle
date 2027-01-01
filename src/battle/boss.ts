@@ -4,6 +4,7 @@
  * (Volkan `lairEruption`): tur başında (inisiyatif 20) lav püskürmesi. Uçan boss yapay zekâsı `ai.ts`'te
  * (`bossFlightMove`). Hepsi Game Master anahtarı; eski savaşlar (sürüm < 11) birebir aynı.
  */
+import { nefsGuc } from './nefsCore';
 import { kapaliListe, ozelKapali } from './ozelCanavar';
 import { bossDengeLegendary } from './bossDenge';
 import { gemTamLegendary } from './gemTamEski';
@@ -127,8 +128,8 @@ export function legendaryOf(state: BattleState, c: Combatant): LegendarySpec | n
 /** Boss mu: efsanevi eylemi olan ve Veshrathul Vidua olmayan (boss çubuğu, in olayı, "boss yönetilemez", uçan boss kuralları). */
 export const bossEfsanevi = (state: BattleState, c: Combatant): LegendarySpec | null => (karadulAna(c) ? null : legendaryOf(state, c));
 /** Görev KATALOG-F0 (107+): tur başına hak = veri + Faz 2'nin ek hakkı (`legendaryExtra`). */
-export const legendaryUses = (c: Combatant, spec: LegendarySpec): number => spec.uses + (c.legendaryExtra ?? 0);
-export const legendaryLeft = (c: Combatant, spec: LegendarySpec): number => c.legendaryLeft ?? legendaryUses(c, spec);
+export const legendaryUses = (c: Combatant, spec: LegendarySpec, /** EMMARE-KAMILE (233+): Yavuz bir hak ekler. */ s?: BattleState): number => spec.uses + (c.legendaryExtra ?? 0) + (s ? nefsGuc(s, c, 'yavuz')?.efsanevi ?? 0 : 0);
+export const legendaryLeft = (c: Combatant, spec: LegendarySpec, s?: BattleState): number => c.legendaryLeft ?? legendaryUses(c, spec, s);
 
 const awake = (c: Combatant) => c.hp > 0 && c.life !== 'dead' && !c.asleep && !c.unaware && !c.summon?.gone && !!c.pos && !isIncapacitated(c.conditions);
 const foesOf = (s: BattleState, c: Combatant) =>
@@ -149,7 +150,7 @@ export function legendaryRefreshEvents(state: BattleState, actorId: string): Bat
   const c = state.combatants[actorId];
   const spec = c ? legendaryOf(state, c) : null;
   if (!c || !spec || (c.legendaryLeft === undefined && !c.legendaryUsed?.length)) return [];
-  return [{ type: 'legendary_refresh', actorId, left: legendaryUses(c, spec) }];
+  return [{ type: 'legendary_refresh', actorId, left: legendaryUses(c, spec, state) }];
 }
 
 /** Işın: büyü saldırısı (d20 + bonus, AC'ye karşı), isabette ateş hasarı. */
@@ -194,7 +195,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
   for (const { c: b0, spec } of bosses(state)) {
     const b = cur.combatants[b0.id];
     // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) efsanevi eylem yapmaz.
-    if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec) <= 0 || b.zihin?.konak) continue;
+    if (!b || b.id === endedId || !awake(b) || legendaryLeft(b, spec, cur) <= 0 || b.zihin?.konak) continue;
     const foes = foesOf(cur, b).sort((x, y) => distance(x.pos as Offset, b.pos as Offset) - distance(y.pos as Offset, b.pos as Offset) || x.hp - y.hp);
     // CUGGUL-KAYIT (181+): sakin Ulu Cuggul efsanevi eylemle de saldırmaz; Kök'ünki yalnız bölgesinde düşman varken.
     const sakin = sakinCuggul(cur, b);
@@ -247,7 +248,7 @@ export function legendaryEvents(state: BattleState, endedId: string, rng: Rng): 
       used = a; break;
     }
     if (!used) continue;
-    const note: BattleEvent = { type: 'legendary_used', actorId: b.id, actionId: used.id, name: used.tr, left: legendaryLeft(b, spec) - 1 };
+    const note: BattleEvent = { type: 'legendary_used', actorId: b.id, actionId: used.id, name: used.tr, left: legendaryLeft(b, spec, cur) - 1 };
     events.push(note, ...done);
     cur = applyEvents(cur, [note, ...done]);
   }

@@ -4,6 +4,7 @@ import { imzaSilahOf, imzaSilahOfKey, type ImzaSilahi } from './imzaSilah';
 import { tekParca, vurusParcalari } from './elmasKabuk';
 import { ozelOf } from './ozelCanavar';
 import { reactedTarget } from './bossEsya113';
+import { nefsEkZarlari } from './nefsCore';
 import { dominantType } from './sakatlik';
 import { gucOf } from './katalog109Data';
 import { saveExtraEvents, saveExtraRolls, saveExtraTypes } from './katalog109Hit';
@@ -281,6 +282,12 @@ export function monsterAttackEvents(
       const d = rollDice(isaret.dice, rollTag(rng, { kind: 'damage', by: actor.id }), critical);
       const a = adjustDamage(d.total, isaret.type, profileIn(state, target, false, actor));
       extras = [...extras, { label: isaret.ad, rolls: d.rolls, raw: d.total, applied: a.amount, type: isaret.type, note: a.note }];
+    }
+    // Görev EMMARE-KAMILE (233+): açık güçlerin isabet zarı (Hasid işaretliye, Gazab, Mahir).
+    if (hit) for (const x of nefsEkZarlari(state, actor, target)) {
+      const d = rollDice(x.dice, rollTag(rng, { kind: 'damage', by: actor.id }), critical);
+      const a = adjustDamage(d.total, x.type, profileIn(state, target, false, actor));
+      extras = [...extras, { label: x.ad, rolls: d.rolls, raw: d.total, applied: a.amount, type: x.type, note: a.note }];
     }
     if (guard && hit) extras = guardExtras(extras, guard, profileIn(state, target, false, katalog109On(state) ? actor : undefined));
     // Hedefin isabet tepkisi (Görev R1): Shield ıskalatabilir; Uncanny Dodge, Deflect Attacks hasarı azaltır.

@@ -55,6 +55,8 @@
     {"id": "cuggul-swamp-boss", "rol": "boss", "cr": 15, "senaryo": "k29-batak-kamp", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-swamp-boss": 1}},
     {"id": "cuggul-light-boss", "rol": "boss", "cr": 15, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-light-boss": 1}},
     {"id": "glargin", "rol": "boss", "cr": 24, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"glargin": 1}},
+    {"id": "nefs-i-emmare", "rol": "boss", "cr": 40, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"nefs-i-emmare": 1}},
+    {"id": "nefs-i-kamile", "rol": "boss", "cr": 40, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"nefs-i-kamile": 1}},
     {"id": "mah-i-mevt", "rol": "boss", "cr": 25, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"mah-i-mevt": 1}},
     {"id": "karabasan", "rol": "boss", "cr": 23, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"karabasan": 1}},
     {"id": "fecr-i-kazip", "rol": "boss", "cr": 22, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"fecr-i-kazip": 1}},

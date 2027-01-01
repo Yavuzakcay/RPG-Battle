@@ -72,6 +72,8 @@ export type AuraEffect =
   | { kind: 'noTeleport' }
   /** KUCUK-MOTOR 2 (199 verisi): pasif: auradakinin hızı 0 (`syncAuras` → `auraHizSifir`; `speedHexes`). */
   | { kind: 'speedZero' }
+  /** EMMARE-KAMILE (233 verisi): pasif: auradakinin hızı yarıya iner (`syncAuras` → `auraHizYari`; `speedHexes`). */
+  | { kind: 'speedHalf' }
   /** KOZMIK-BESLI (232 verisi): pasif: auradaki tepki kullanamaz (`syncAuras` → `auraTepkisiz`; `canReact`). */
   | { kind: 'noReactions' };
 export interface AuraSpec {
@@ -175,9 +177,9 @@ export function strongest(list: Array<{ owner: Combatant; spec: AuraSpec }>): Ar
 }
 
 /** Pasif aura alanları (syncAuras): save bonusu, durum bağışıklığı, can yenileyemez, ölüm save dezavantajı. */
-export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean; hizSifir: boolean; tepkisiz: boolean } {
+export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: number; immune: string[]; noHeal: boolean; deathDis: boolean; deathAdv: boolean; resist: string[]; saveDis: boolean; saveDisVs: string[]; healMult: number; ac: number; noTeleport: boolean; hizSifir: boolean; hizYari: boolean; tepkisiz: boolean } {
   const list = strongest(aurasOn(state, v).filter((x) => x.spec.trigger === 'passive'));
-  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false, hizSifir: false, tepkisiz: false };
+  const out = { saveBonus: 0, immune: [] as string[], noHeal: false, deathDis: false, deathAdv: false, resist: [] as string[], saveDis: false, saveDisVs: [] as string[], healMult: 1, ac: 0, noTeleport: false, hizSifir: false, hizYari: false, tepkisiz: false };
   for (const { spec } of list) {
     const e = spec.effect;
     if (e.kind === 'saveBonus') out.saveBonus = Math.max(out.saveBonus, e.amount);
@@ -190,6 +192,7 @@ export function passiveAuraOf(state: BattleState, v: Combatant): { saveBonus: nu
     else if (e.kind === 'acBonus') out.ac = Math.max(out.ac, e.amount);
     else if (e.kind === 'noTeleport') out.noTeleport = true;
     else if (e.kind === 'speedZero') out.hizSifir = true;
+    else if (e.kind === 'speedHalf') out.hizYari = true;
     else if (e.kind === 'noReactions') out.tepkisiz = true;
     else if (e.kind === 'deathSaveDis') out.deathDis = true;
     else if (e.kind === 'deathSaveAdv' && (!e.belowHalf || v.hp < v.maxHp / 2)) out.deathAdv = true;

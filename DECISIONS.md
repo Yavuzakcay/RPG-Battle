@@ -4,6 +4,27 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 18 Aralık 2026'dan eski kararlar `docs/kararlar/<yıl-ay>.md` dosyalarındadır.
 
+## 2027-01-01 — EMMARE-KAMILE: iki CR 40 varlık (kural sürümü 233)
+
+**İstek (kullanıcı, mekanikler onaylı):** Nefs-i Emmare / The Commanding Self (Fiend) ve Nefs-i Kâmile / The Perfected Self (Celestial). Gargantuan, AC 25, 1600 can, +20, DC 28, 400.000 XP, 6 Legendary Resistance, 5 efsanevi eylem. Her 200 can kaybında bir eşik: Emmare'nin gücü kapanır, Kâmile'ninki açılır; 800 canda biçim 2. Can 1'e inince çıplak ruh ve Teklif. 232 ve altı savaş aynen.
+
+**Uygulama:** kayıt `scripts/yeni-canavarlar.mjs` + `scripts/lib/yeni-imza.mjs` (sayılar ve metin `YeniOzel.nefs`); durum tek süren etkide (`ActiveEffect.nefs`), kancalar `src/battle/nefs.ts`, güç hesabı `nefsCore.ts`. Var olan yollar: aura, Sanctuary, Dominate, Dispel, tepki ve seçim istemi. Yeni: pasif aura `speedHalf`, istem tetiği `offer`. Kayıt sürümü değişmedi.
+
+**Yorumlar:**
+- **Teklif'ten sonra güçler:** çıplak ruhta hepsi durur; her kabul bir güç açar. Emmare'de son kapanandan geriye (Gazab, Cebin…), hiç kapanmayan Hodbin de döner. Kâmile'de yalnız kabulle açılanlar çalışır: önce Yavuz, sonra Mahir…
+- **Geçilen eşik** kabulden sonra yeniden işlemez; varlık 200 canla ikinci biçiminde döner.
+- **Çıplak ruh** hedef alınmaz, Incapacitated sayılır (efsanevi eylem de yok).
+- **Ret** varlık çıplak ruh kaldıkça geçerlidir; bir kabulden sonra herkese yeniden sorulur. Çözülme, ayaktaki bütün özgür kahramanlar reddedince hemen işler.
+- **Rafet** ölen kahramanı da kaldırır; kahraman zaten onun tarafındayken 0 cana düşerse kalkmaz, partiye döner. Serbest kalma, hasardan sonra WIS DC 28.
+- **Kabulde büyü yuvası:** harcanmış en yüksek yuva; yoksa Pact yuvası; ikisi de doluysa yalnız can.
+- **Semiz** yalnız saldırı hasarından; **Haris** her iyileşmeden, tur sınırı yok. **Hodbin'in Command'ı** Grovel'dır ve Fettan'ın hedefinden başkasına gider.
+- **Yalın** büyü saldırılarını da kapsar.
+- **İstekte olmayan seçimler:** saldırı adları ve zarları (6d10+9, 15 ft), hız 50 ft, Charmed/Exhaustion/Frightened/Prone bağışıklığı, Fettan ve Command menzili 60 ft, temalar (Emmare Derinlikler, Kâmile Yerleşimler).
+
+**Denge ölçülmedi.**
+
+**Çizim:** dört jeton `public/boss/nefs-i-*.webp`.
+
 ## 2027-01-01 — KOZMIK-BESLI: beş yeni boss (kural sürümü 232)
 
 **İstek (kullanıcı, mekanikler onaylı):** Mah-ı Mevt / The Grave Moon (CR 25), Karabasan / The Nightcoil (CR 23), Fecr-i Kâzip / The False Dawn (CR 22), Hiçlik Billuru / The Null Prism (CR 22), Kefen Kurdu / The Shroudworm Host (CR 21). Hepsinde 3 efsanevi eylem ve 3 Legendary Resistance. Game Master listesinde ve Dungeondex'te; Akın'da yok. 231 ve altındaki savaşlar aynı.

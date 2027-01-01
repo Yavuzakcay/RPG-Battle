@@ -35,6 +35,37 @@ const SUZULUR = ['trait', 'Hover', 'Yürümez, yerin en çok 5 ft üstünde süz
 const KEFEN_SURU = { bagisik: ['necrotic', 'poison'], direnc: ['bludgeoning', 'piercing', 'slashing'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained', 'Stunned'] };
 const uniq = (a) => [...new Set(a)];
 
+/**
+ * Görev EMMARE-KAMILE (kural sürümü 233; `src/battle/nefs.ts`): iki varlığın sekiz gücü, sırayla (TEK YER: sayılar, adlar ve metin). Kart, hedef
+ * bilgisi ve Dungeondex satırları aynı `not`tan. Emmare hepsiyle başlar, eşikte sıradakini kaybeder; Kâmile ilkiyle başlar, eşikte sıradakini kazanır.
+ */
+const NEFS_DC = 28;
+const EMMARE_GUC = [
+  { id: 'semiz', tr: 'Semiz', en: 'Glutton', pay: 0.5, not: { tr: 'Vurduğu hasarın yarısı kadar iyileşir.', en: 'It heals for half the damage its hits deal.' } },
+  { id: 'haris', tr: 'Haris', en: 'Grasper', ft: 60, pay: 0.5, not: { tr: '60 ft içindeki bir düşmanı iyileşince o da iyileşen canın yarısını alır.', en: 'When a foe within 60 feet is healed, it regains half that many Hit Points.' } },
+  { id: 'atalet', tr: 'Atalet', en: 'Torpor', ft: 30, not: { tr: '30 ft içindeki düşmanların hızı yarıya iner, tepki kullanamazlar.', en: 'Foes within 30 feet have half Speed and can\'t take Reactions.' } },
+  { id: 'fettan', tr: 'Fettan', en: 'Beguiler', ft: 60, not: { tr: `Turunun başında 60 ft içindeki bir düşman WIS kurtarma zarı atar (DC ${NEFS_DC}); başaramazsa bir sonraki turuna dek Charmed olur.`, en: `At the start of its turn, one foe within 60 feet makes a DC ${NEFS_DC} Wisdom save or has the Charmed condition until its next turn.` } },
+  { id: 'hasid', tr: 'Hasid', en: 'Envier', dice: '3d8', type: 'poison', not: { tr: 'Turunun başında canı en yüksek düşmanı işaretler; ona isabetleri fazladan 3d8 zehir hasarı verir.', en: 'At the start of its turn it marks the foe with the most Hit Points; its hits on that foe deal an extra 3d8 Poison damage.' } },
+  { id: 'cebin', tr: 'Cebin', en: 'Coward', azalt: 10, not: { tr: 'Aldığı her isabetin hasarı 10 azalır.', en: 'Damage from each hit against it is reduced by 10.' } },
+  { id: 'gazab', tr: 'Gazab', en: 'Wrath', atk: 2, dice: '2d8', type: 'fire', not: { tr: 'Saldırı zarlarına +2 alır; isabetleri fazladan 2d8 ateş hasarı verir.', en: 'It gains +2 to attack rolls, and its hits deal an extra 2d8 Fire damage.' } },
+  { id: 'hodbin', tr: 'Hodbin', en: 'Egotist', ft: 60, not: { tr: `60 ft içinde turuna başlayan düşman WIS kurtarma zarı atar (DC ${NEFS_DC}); başaramazsa bir tur Frightened olur. Kendi turunda bir düşmana Command uygular (WIS, DC ${NEFS_DC}).`, en: `A foe that starts its turn within 60 feet makes a DC ${NEFS_DC} Wisdom save or has the Frightened condition for 1 round. On its own turn it uses Command on one foe (Wisdom save, DC ${NEFS_DC}).` } },
+];
+const KAMILE_GUC = [
+  { id: 'rafet', tr: 'Rafet', en: 'Mercy', ft: 60, pay: 0.5, not: { tr: `60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC ${NEFS_DC}); başarınca kendine gelir.`, en: `A hero reduced to 0 Hit Points within 60 feet doesn\'t die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC ${NEFS_DC} Wisdom save, returning to themselves on a success.` } },
+  { id: 'candan', tr: 'Candan', en: 'Heartfelt', not: { tr: `Ona saldıran önce WIS kurtarma zarı atar (DC ${NEFS_DC}); başaramazsa başka hedef seçer ya da saldırısı boşa gider.`, en: `Anyone who attacks it first makes a DC ${NEFS_DC} Wisdom save; on a failure they choose another target or lose the attack.` } },
+  { id: 'duru', tr: 'Duru', en: 'Clarity', ft: 60, not: { tr: 'Turunun başında 60 ft içindeki düşmanların üstündeki büyü etkilerini siler.', en: 'At the start of its turn it ends the spell effects on foes within 60 feet.' } },
+  { id: 'mutedil', tr: 'Mutedil', en: 'Temperance', ft: 60, pay: 0.5, not: { tr: '60 ft içindeki düşmanlar kazandıkları canın yalnız yarısını alır.', en: 'Foes within 60 feet regain only half as many Hit Points.' } },
+  { id: 'armagan', tr: 'Armağan', en: 'Gift', can: 40, not: { tr: 'Turunun başında 40 can yeniler.', en: 'It regains 40 Hit Points at the start of its turn.' } },
+  { id: 'yalin', tr: 'Yalın', en: 'Simplicity', not: { tr: 'Ona kritik vuruş işlemez.', en: 'Critical Hits against it become normal hits.' } },
+  { id: 'mahir', tr: 'Mahir', en: 'Adept', ac: 2, dice: '2d8', type: 'radiant', not: { tr: 'AC +2 kazanır; isabetleri fazladan 2d8 kutsal ışık hasarı verir.', en: 'It gains +2 AC, and its hits deal an extra 2d8 Radiant damage.' } },
+  { id: 'yavuz', tr: 'Yavuz', en: 'Valor', atk: 2, efsanevi: 1, not: { tr: 'Saldırı zarlarına +2 ve bir efsanevi eylem daha kazanır.', en: 'It gains +2 to attack rolls and one more Legendary Action use.' } },
+];
+const nefsSatir = (g, bas, teklif) => [['trait', bas.en, bas.trNot, bas.enNot],
+  ...g.map((x, i) => ['trait', x.en, `${i + 1}. güç, ${x.tr}: ${x.not.tr}`, `Power ${i + 1}: ${x.not.en}`]),
+  ['trait', 'The Offer', teklif.tr, teklif.en]];
+const NEFS_DURUM = ['Charmed', 'Exhaustion', 'Frightened', 'Prone'];
+const ADIM = (ad) => ({ tr: `Hızının yarısı kadar ilerler ve bir ${ad} saldırısı yapar.`, en: `It moves up to half its Speed and makes one ${ad} attack.` });
+
 export const IMZA = {
   // ------------------------------------------------------------------ 1. madde (kullanıcı tablosu)
   scarecrow: {
@@ -415,6 +446,41 @@ export const IMZA = {
       ['trait', 'Moonfall', `Canı ilk kez yarıya inince gökten üç ay parçası düşer: her biri 10 ft yarıçaplı ayrı bir daire. Dairedeki her düşman DEX kurtarma zarı atar (DC ${T.dc}); kaybeden 6d8 ezici ve 6d8 nekrotik hasar alır, başaran yarısını.`,
         `The first time it is reduced to half its Hit Points, three shards of the moon fall, each on a separate 10-foot-radius circle. Each foe in a circle makes a DC ${T.dc} Dexterity saving throw, taking 27 (6d8) Bludgeoning damage plus 27 (6d8) Necrotic damage on a failure or half as much on a success.`],
     ],
+  },
+  // ------------------------------------------------------------------ EMMARE-KAMILE
+  'nefs-i-emmare': {
+    durum: NEFS_DURUM,
+    fazlar: [{ gorsel: 'boss/nefs-i-emmare-2.webp', hiz: 10, not: { tr: 'Emmare’nin ikinci biçimi', en: 'The Commanding Self’s second form' } }],
+    guc: { faz2: { tekrar: { 'Chained Fist': 3 } } },
+    mek: { nefs: { tip: 'emmare', adim: 200, donus: 200, dc: NEFS_DC, gucler: EMMARE_GUC } },
+    efsanevi: [
+      { id: 'chained-fist', tr: 'Zincirli Yumruk', en: 'Chained Fist', kind: 'strike', attack: 'Chained Fist' },
+      { id: 'prowl', tr: 'Sokuluş', en: 'Prowl', kind: 'strike', attack: 'Chained Fist', halfMove: true },
+      { id: 'rending-claw', tr: 'Yırtıcı Pençe', en: 'Rending Claw', kind: 'strike', attack: 'Rending Claw' },
+    ],
+    calisan: [['legendary', 'Prowl', ADIM('Chained Fist').tr, ADIM('Chained Fist').en]],
+    calisanEk: nefsSatir(EMMARE_GUC,
+      { en: 'Eight Hungers', trNot: 'Sekiz gücün hepsiyle başlar. Kaybettiği her 200 canda sıradaki güç kapanır; iyileşmek kapananı geri açmaz. 800 canda ikinci biçimine geçer: hızı 10 ft artar, bir saldırı fazla yapar.',
+        enNot: 'It starts with all eight powers. Each time it loses 200 Hit Points, the next power closes; healing doesn\'t reopen it. At 800 Hit Points it takes its second form: its Speed increases by 10 feet and it makes one more attack.' },
+      { tr: 'Canı 1\'in altına inmez. 1 canda çıplak ruh olur: saldırmaz, güçleri durur, hasar ve iyileşme almaz. Ayaktaki her kahramana kendi turunun başında sorulur. Kabul eden bütün canını ve bir büyü yuvasını geri alır; Emmare 200 canla döner ve son kaybettiği güç açılır. Reddetmenin bedeli yoktur. Ayaktaki bütün kahramanlar arka arkaya reddederse çözülür ve parti kazanır.',
+        en: 'Its Hit Points can\'t drop below 1. At 1 it becomes a bare soul: it doesn\'t attack, its powers stop, and it takes no damage or healing. Each standing hero is asked at the start of their turn. One who accepts regains all Hit Points and one spell slot; it returns with 200 Hit Points and the power it lost last. Refusing costs nothing. If every standing hero refuses in a row, it dissolves and the party wins.' }),
+  },
+  'nefs-i-kamile': {
+    durum: NEFS_DURUM,
+    fazlar: [{ gorsel: 'boss/nefs-i-kamile-2.webp', hiz: 10, not: { tr: 'Kâmile’nin ikinci biçimi', en: 'The Perfected Self’s second form' } }],
+    guc: { faz2: { tekrar: { 'Golden Palm': 3 } } },
+    mek: { nefs: { tip: 'kamile', adim: 200, donus: 200, dc: NEFS_DC, ret: { dice: '6d10', type: 'radiant' }, gucler: KAMILE_GUC } },
+    efsanevi: [
+      { id: 'golden-palm', tr: 'Altın Avuç', en: 'Golden Palm', kind: 'strike', attack: 'Golden Palm' },
+      { id: 'approach', tr: 'Yaklaşma', en: 'Approach', kind: 'strike', attack: 'Golden Palm', halfMove: true },
+      { id: 'pale-talon', tr: 'Ak Pençe', en: 'Pale Talon', kind: 'strike', attack: 'Pale Talon' },
+    ],
+    calisan: [['legendary', 'Approach', ADIM('Golden Palm').tr, ADIM('Golden Palm').en]],
+    calisanEk: nefsSatir(KAMILE_GUC,
+      { en: 'Eight Virtues', trNot: 'İlk gücüyle başlar. Kaybettiği her 200 canda sıradaki gücü kazanır; iyileşmek kazandığını geri almaz. 800 canda ikinci biçimine geçer: hızı 10 ft artar, bir saldırı fazla yapar.',
+        enNot: 'It starts with its first power. Each time it loses 200 Hit Points, it gains the next one; healing doesn\'t take it away. At 800 Hit Points it takes its second form: its Speed increases by 10 feet and it makes one more attack.' },
+      { tr: 'Canı 1\'in altına inmez. 1 canda çıplak ruh olur: saldırmaz, güçleri durur, hasar ve iyileşme almaz. Ayaktaki her kahramana kendi turunun başında sorulur. Kabul eden bütün canını geri alır ve onun tarafına geçer; Kâmile 200 canla döner ve son kazandığı güç açılır. Reddeden 6d10 kutsal ışık hasarı alır. Ayaktaki bütün kahramanlar arka arkaya reddederse çözülür ve parti kazanır.',
+        en: 'Its Hit Points can\'t drop below 1. At 1 it becomes a bare soul: it doesn\'t attack, its powers stop, and it takes no damage or healing. Each standing hero is asked at the start of their turn. One who accepts regains all Hit Points and joins its side; it returns with 200 Hit Points and the power it gained last. One who refuses takes 33 (6d10) Radiant damage. If every standing hero refuses in a row, it dissolves and the party wins.' }),
   },
   karabasan: {
     bagisik: ['psychic'], direnc: ['necrotic'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Prone'],
