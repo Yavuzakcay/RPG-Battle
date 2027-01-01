@@ -42,15 +42,16 @@ for l in R('harita/belgeler/SRD-KAPSAM.md').split('\n'):
 for l in R('harita/belgeler/GENEL-SAVAS-DENETIM.md').split('\n'):
     m = re.match(r'^\| ([A-H]\d+) \| (.*?) \| (.*?) \| (kısmi|yok|bilinçli sapma|hatalı)[^|]* \| (.*)$', l)
     if m: rows.append(('GENEL-SAVAS-DENETIM ' + m.group(1), m.group(2)[:90], m.group(4), m.group(3)[:200]))
-# 3) DECISIONS satırları
-for i, l in enumerate(R('DECISIONS.md').split('\n')):
+# 3) DECISIONS ve docs/kararlar satırları
+kararlar = ['DECISIONS.md'] + [os.path.relpath(p, ROOT).replace(os.sep, '/') for p in sorted(glob.glob(os.path.join(ROOT, 'docs/kararlar/*.md')), reverse=True)]
+for kaynak, i, l in ((k, i, l) for k in kararlar for i, l in enumerate(R(k).split('\n'))):
     if re.search(r'\*\*(Ertelendi|ertelendi|Doğrulanmadı|Karar gerekli|Eksik, ertelendi|Ertelendi, karar gerekli)[^*]*\*\*', l) or re.search(r'karar gerekli', l, re.I):
-        rows.append((f'DECISIONS.md:{i+1}', re.sub(r'\s+', ' ', l.strip('- '))[:110], 'karar gerekli' if re.search(DEC, l, re.I) else 'ertelendi', ''))
-# 4) CLAUDE.md Bilinen eksikler
-cm = R('CLAUDE.md'); blk = cm[cm.find('## Bilinen eksikler'):cm.find('Önerilen sıra')]
+        rows.append((f'{kaynak}:{i+1}', re.sub(r'\s+', ' ', l.strip('- '))[:110], 'karar gerekli' if re.search(DEC, l, re.I) else 'ertelendi', ''))
+# 4) Bilinen eksikler
+cm = R('docs/BILINEN-EKSIKLER.md'); blk = cm[cm.find('## Bilinen eksikler'):cm.find('Önerilen sıra')]
 for l in blk.split('\n'):
     c = [x.strip() for x in l.split('|')]
-    if len(c) >= 4 and c[2] in ('yok', 'kısmen'): rows.append(('CLAUDE.md Bilinen eksikler', c[1], c[2], c[3][:200]))
+    if len(c) >= 4 and c[2] in ('yok', 'kısmen'): rows.append(('BILINEN-EKSIKLER', c[1], c[2], c[3][:200]))
 # 5) BUYU-TAM-TARAMA Karar gerekli
 bt = R('harita/belgeler/BUYU-TAM-TARAMA.md'); kb = bt[bt.find('## 4. Karar gerekli'):bt.find('<!-- otomatik:başla')]
 for m in re.finditer(r'^(\d+)\. \*\*(.+?)\*\*', kb, re.M): rows.append(('BUYU-TAM-TARAMA §4.' + m.group(1), m.group(2)[:90], 'karar gerekli', ''))
@@ -102,7 +103,7 @@ md = [ '# Eksik taraması (gece kuyruğu Aşama 6)', '',
   '`python3 scripts/eksik-tarama.py` üretir (salt okuma; elle bölümler `scripts/eksik-tarama-elle.md`). Kural sürümü 103, `birlesik`.', '',
   '## Yöntem', '',
   'Kaynaklar: `harita/belgeler/SRD-KAPSAM.md` (kısmi/yok satırları), `GENEL-SAVAS-DENETIM.md` (durum sütunu kısmi/yok/sapma),',
-  '`DECISIONS.md` (ertelendi / doğrulanmadı / karar gerekli satırları), CLAUDE.md "Bilinen eksikler", `BUYU-TAM-TARAMA.md` §4,',
+  '`DECISIONS.md` ve `docs/kararlar/` (ertelendi / doğrulanmadı / karar gerekli satırları), `docs/BILINEN-EKSIKLER.md`, `BUYU-TAM-TARAMA.md` §4,',
   '`BUYU-KISMI.md`, `PAKET-SIGMAYAN.md`, bütün `harita/belgeler/*-DENETIM.md` tablolarındaki yok/ertelendi/açık satırları. Aynı kaynak +',
   'konu bir kez. **Bayatlık:** satırın konusu gece kuyruğunda ya da önceki görevlerde kapanan bir konu listesine (KARAR101, BUYU-TAM,',
   'KAPSAM103, Ready, dinlenme özellikleri) uyuyor ve satırda "[Gece kuyruğu]" güncellemesi yoksa bayat (bölüm 4); kalanlar güncel',
