@@ -11,7 +11,8 @@ import { buyuProfili, type BuyuIpucu } from './mideKanca';
 import { mideOn } from './mideSurum';
 import { ucOn } from './ucAltSinifSurum';
 import weaponData from '../../data/weapons.json';
-import { silahTabani } from '../rules/silahKimlik';
+import { items } from '../data';
+import { silahEsyasi, silahTabani } from '../rules/silahKimlik';
 import { resourceLeft, type ActiveEffect, type AttackOption, type BattleEvent, type BattleState, type Combatant } from './types';
 
 export const GLARGIN = 'imza_glargin';
@@ -119,13 +120,14 @@ export const acElBonusProblem = (state: BattleState, c: Combatant, tur: string):
 // ---- Görev GLARGIN-MIDE (229+): Aç El zarı elindekine göre ----
 
 const BOS_EL_SILAHLARI = weaponData as Array<{ id: string; bosEl?: boolean }>;
-/** Silah eli dolu sayılır mı (`data/weapons.json` `bosEl`: eldiven silahı boş el sayılır). */
-const eliDoldurur = (weaponId: string): boolean => !BOS_EL_SILAHLARI.find((w) => w.id === silahTabani(weaponId))?.bosEl;
+/** Silah eli dolu sayılır mı: eldiven silahı (`data/weapons.json` `bosEl`) ve yan silah yerindeki aile silahı (kartı "elini doldurmaz") boş el sayılır. */
+const eliDoldurur = (weaponId: string): boolean => !BOS_EL_SILAHLARI.find((w) => w.id === silahTabani(weaponId))?.bosEl
+  && items.find((i) => i.id === silahEsyasi(weaponId))?.yer !== 'yan';
 
-/** İki eli de boş mu: silah, takılı kalkan ve büyü odağı yok (bırakılan silah sayılmaz); biçimdeyken eller boş. */
+/** İki eli de boş mu: elde tutulan silah ve takılı kalkan yok (küçük asa ve Katlanır Kalkan el doldurmaz, bırakılan silah sayılmaz); biçimdeyken eller boş. */
 export function ellerBos(c: Combatant): boolean {
   if (c.shape) return true;
-  if ((c.shieldHeld && !c.shieldOff) || c.odakElde) return false;
+  if (c.shieldHeld && !c.shieldOff) return false;
   return !c.weaponOptions.some((o) => o.weaponId && !o.spell && !o.beast && o.weaponId !== 'unarmed-strike' && o.weaponId !== 'improvised'
     && !o.weaponId.startsWith('shield#') && !(c.dropped ?? []).includes(o.weaponId) && eliDoldurur(o.weaponId));
 }

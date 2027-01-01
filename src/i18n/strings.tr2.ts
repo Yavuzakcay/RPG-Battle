@@ -1923,7 +1923,7 @@ export const TR_EXTRA = {
     /** Görev MENU-HASAR-HAK: menü satırının özeti ve kalan hak. */
     menuOzet: {
       // GLARGIN-MIDE: Aç El zarının nedeni (kart ve menü).
-      acElBos: (zar: string): string => `ellerin boş: ${zar}`, acElDolu: (zar: string): string => `elin dolu (silah, kalkan ya da odak): ${zar}`,
+      acElBos: (zar: string): string => `ellerin boş: ${zar}`, acElDolu: (zar: string): string => `elin dolu (elde tutulan silah, kalkan ya da odak): ${zar}`,
       ort: (n: string): string => `ort. ${n}`, can: 'can', gecici: 'geçici can', herTur: 'her tur',
       kosullu: (s: string, ad?: string): string => `${s} koşullu${ad ? ` (${ad})` : ''}`,
       isabet: (s: string): string => `isabet ${s}`, dc: (yetenek: string, dc: number): string => `${yetenek} DC ${dc}`, alan: (ft: number, sekil: string): string => `${ft} ft ${sekil}`,

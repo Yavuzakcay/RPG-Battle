@@ -81,7 +81,7 @@ describe('veri', () => {
 describe('önerilen donanım', () => {
   /** Görev UC-ALT-SINIF: yadigâr ikonu bekleyen üç alt sınıf (yadigâr kaydı yok). */
   const YENI: Record<string, string[]> = { bard: ['imza_dans'], warlock: ['imza_binbir_suret', 'imza_glargin'] };
-  /** GLARGIN-MIDE: elleri boş dövüşen alt sınıf: silah, kalkan ve odak önerilmez. */
+  /** GLARGIN-MIDE: elleri boş dövüşen alt sınıf: ana silah boş; küçük asa ve Katlanır Kalkan önerilir. */
   const BOS_ELLI = ['imza_glargin'];
   const TUM = () => classes.flatMap((c) => [...Object.keys(KAYIT[c.id]!), ...(YENI[c.id] ?? [])].map((a) => [c.id, a] as const));
   it.each([1, 3, 5, 11, 17, 20])('124 alt sınıf, %i. seviye: dört yer dolu, yetkin, sayı ve uyum sınırı aşılmaz, taş yalnız kendi silahına', (L) => {
@@ -92,7 +92,8 @@ describe('önerilen donanım', () => {
       if (!YENI[cls]?.includes(alt)) expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
       expect(sorun(c), ad).toEqual([]);
       expect(isAutoKit(c), ad).toBe(true);
-      if (acik && BOS_ELLI.includes(alt)) { expect([s.weapons ?? [], s.shield, ...evreler(s)], ad).toEqual([[], false, 0, 0, 0]); continue; }
+      // Katlanır Kalkan'ın evreleri 4 (11+) ve 6 (17+).
+      if (acik && BOS_ELLI.includes(alt)) { const [ana, yan, kalkan] = evreler(s); expect([s.weapons ?? [], s.shield, ana, yan, (kalkan ?? 0) > 0], ad).toEqual([[], false, 0, takimEvresi('yan', L), true]); continue; }
       // Dört yer: her yerde tek eşya; ana evre önce büyür, öbürleri 11'de 4., 17'de 6. evre.
       const [ana, yan, kalkan] = evreler(s), buyuk = takimEvresi('ana', L), obur = takimEvresi('yan', L);
       expect([ana, yan, kalkan], ad).toEqual([buyuk, obur, obur]);

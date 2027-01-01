@@ -13,7 +13,7 @@ import { sword } from './fixtures';
 import { sheetWeaponProficient } from '../rules/mastery';
 import { onerilenTakim } from '../rules/altSinifEsya';
 import { recommendedKit } from '../screens/builderDefaults';
-import { weapons } from '../data';
+import { items, weapons } from '../data';
 import { buyucu, high, iyi, kotu, low, mid, olay, secenek, ucSahne, ucSheet, type Sahne } from './ucKit';
 import type { AttackOption, Command } from './types';
 
@@ -107,8 +107,16 @@ describe('3: Aç El zarı seviyeye ve ellere göre', () => {
     expect(zarAt(r).sayi).toBe(2);
   });
 
-  it('büyü odağı eli doldurur; `bosEl` silahı (eldiven ailesi) doldurmaz', () => {
-    expect(zar(S(5, { ...bosEl, itemNames: ['Apprentice\'s Wand'] })).bos).toBe(false);
+  it('küçük asa, Katlanır Kalkan ve yan aile silahı el doldurmaz; ana aile silahı doldurur', () => {
+    const esya = (aile: string) => items.find((i) => i.aile === aile && i.evre === 1)!.name;
+    expect(zar(S(5, { ...bosEl, itemNames: [esya('spell-wand'), esya('folding-buckler')] })).bos).toBe(true);
+    const yan = items.find((i) => i.aile === 'throwing-dagger' && i.evre === 1)!;
+    expect(zar(S(5, { weapons: [{ name: 'Dagger', esya: yan.name }], itemNames: [yan.name] })).bos).toBe(true);
+    const ana = items.find((i) => i.aile === 'eye-medallion' && i.evre === 1)!;
+    expect(zar(S(5, { weapons: [{ name: weapons.find((w) => w.id === ana.katalog!.taban)!.name, esya: ana.name }], itemNames: [ana.name] })).bos).toBe(false);
+  });
+
+  it('`bosEl` silahı (eldiven ailesi) doldurmaz', () => {
     const dagger = weapons.find((w) => w.id === 'dagger')!;
     dagger.bosEl = true;
     try { expect(zar(S(5, {})).bos).toBe(true); } finally { delete dagger.bosEl; }
@@ -144,10 +152,12 @@ describe('3: Aç El zarı seviyeye ve ellere göre', () => {
     expect(zarAt(r).sayi).toBe(1);
   });
 
-  it('hazır donanım silah, kalkan ve odak önermez; yapay zekâ yerden silah almaz', () => {
+  it('hazır donanım ana silahı boş bırakır, küçük asa ve Katlanır Kalkan verir; yapay zekâ yerden silah almaz', () => {
     const s = ucSheet('warlock', GLARGIN, 17, { itemNames: [] });
-    expect(onerilenTakim(s)).toEqual({});
-    for (const buyulu of [false, true]) expect(recommendedKit('warlock', s, buyulu)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [] });
+    const t = onerilenTakim(s);
+    expect([t.ana, t.yan?.aile, t.kalkan?.aile]).toEqual([undefined, 'spell-wand', 'folding-buckler']);
+    expect(recommendedKit('warlock', s)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [] });
+    expect(recommendedKit('warlock', s, true)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [], takim: [t.yan!.name, t.kalkan!.name] });
     const r = S(5, {});
     r.sira('A');
     r.do({ type: 'drop_item', actorId: 'A', item: 'dagger' } as Command);

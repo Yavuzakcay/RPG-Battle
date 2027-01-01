@@ -605,7 +605,6 @@ function combatantFromSheetBase(
     // Kuyruk S2: metal zırh (Heat Metal; zırh verisinde `metal`).
     ...((armor.find((a) => a.name === sheet.armorName) as { metal?: boolean } | undefined)?.metal ? { metalArmor: true } : {}),
     ...(sheet.shield ? { shieldHeld: true } : {}),
-    ...(kit.acEl && sheet.itemNames.some((n) => items.find((i) => i.name === n)?.odak) ? { odakElde: true as const } : {}),
     ...((l) => (l.length ? { giyilen: l } : {}))(sheet.kusanmaKapali ? [] : kusanmaSatirlari(sheet).ustunde.filter((x) => x.tur !== 'silah' && x.it).map((x) => ({ id: x.id, ad: x.gorunen }))),
     // KARAR101: kalkanın AC katkısı (tak/çıkar komutu; yalnız 101+ savaşta okunur).
     ...(d.shieldAc ? { shieldAc: d.shieldAc } : {}),

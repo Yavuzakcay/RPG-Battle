@@ -21,9 +21,10 @@ Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. Kod: `src/battle/glargi
   | Elde silah ya da kalkan / holding a weapon or shield | 1d6 | 1d8 | 1d10 | 1d12 |
   | İki el boş / both hands empty | 1d8 | 1d10 | 1d12 | 2d8 |
 
-  Boş el: ana ve yan elde silah, kalkan ya da büyü odağı (küçük asa) kuşanılmamış; yakalama tutmak, eldiven ve çantadaki silah bozmaz; biçimdeyken
-  eller boş. Eldiven silah ailesi gelince `data/weapons.json` kaydında `bosEl: true`. *Empty hands: no weapon, shield or spell focus equipped.*
-  Hazır donanım silah, kalkan ve odak önermez; yapay zekâ yerden silah almaz. Zırhsız AC
+  Eli yalnız elde tutulan silah, elde tutulan kalkan ve elde tutulan büyü odağı doldurur; yakalama tutmak, eldiven, çantadaki silah ve kartında
+  "elini doldurmaz" yazan eşya (küçük asa, yan silah yerindeki aile silahları, Katlanır Kalkan) bozmaz; biçimdeyken eller boş. Eldiven silah
+  ailesi gelince `data/weapons.json` kaydında `bosEl: true`. *Only a held weapon, shield or spell focus fills a hand.*
+  Hazır donanım ana silahı boş bırakır (göz madalyonu önerilmez), küçük asa ve Katlanır Kalkan verir; yapay zekâ yerden silah almaz. Zırhsız AC
   10 + DEX + CON. 5. seviyede iki saldırı. Seviyeli büyü yok (Mystic Arcanum kalkar; savaş başında listeden düşer, komut reddedilir). İsabetten
   sonra "Aç El: Yuva": Pact yuvası seviyesi × 1d8 Force, turda bir, kritikte iki kat. Attack eyleminin yapıldığı turda bonus eylemle bir silahsız
   vuruş daha (komut `bonus_strike`, menüde "Aç El vuruşu"; Attack hangi silahla yapılmış olursa olsun). Bir turdaki ilk Aç El isabetinde yeterlilik

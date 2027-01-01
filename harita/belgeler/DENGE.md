@@ -18,6 +18,8 @@ Rapier (Shortbow duruyor), DEX zaten CHA'dan sonraki en yüksek puan.
 İkisi de ortalamada hedefin (%60–80) altında, 7. seviyede çok altında. Aşağıdaki 228 ölçümüyle (Glargin %28 / %14, Dans %42 / %4) birebir
 karşılaştırılamaz: puanlar ve donanım farklı. Başka ayar yapılmadı.
 
+**Not (kullanıcı, 2026-12-31):** 7. seviye listeleri karşılaştırma alt sınıflarında da çok düşük; önce listeler test turunda gözden geçirilecek, sonra alt sınıflar.
+
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (2026-12-31, 100 tohum; Glargin ikinci ölçümden sonra kullanıcı kararıyla güçlendi)
 
 `npm run sim:imza -- 100 --alt <alt sınıf> --seviye 3,7`; `k18-bard` ve `k18-warlock` partileri, Çöl, Kale, Mağara, Orman ortalaması. Sayılar parti galibiyeti; karşılaştırma aynı partide sınıfın SRD alt sınıfıyla.
