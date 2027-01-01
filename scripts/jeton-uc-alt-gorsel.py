@@ -7,10 +7,11 @@ Ham sayfalar (depoya girmez) assets-ham/karakter/ (ya da CC_HAM):
   uc-alt-sinif-2-dragonborn.jpg   3 sütun × 2 satır: sütun Dans, Binbir Suret, Glargin; satır erkek, kadın
 Çıktı: public/characters/<ırk>-<erkek|kadin>-<sınıf>-<hücre>.webp (+ kucuk/ 96 px): Dans bard-ID10, Binbir Suret warlock-WL-12,
 Glargin warlock-WL-13 (üçü de yeni hücre; var olan jeton yazılmaz).
-Rapor data/jeton-uc-alt-gorsel-rapor.json, kontak sayfası docs/sabah/jeton-uc-alt-gorsel/kesim.jpg.
+Rapor data/jeton-uc-alt-gorsel-rapor.json, kontak sayfası depo dışında: <geçici klasör>/jeton-uc-alt-gorsel/kesim.jpg.
 Çalıştırma: PYTHONUTF8=1 python scripts/jeton-uc-alt-gorsel.py [--kuru]
 """
 import importlib.util, json, os, sys
+import tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -18,7 +19,7 @@ from scipy import ndimage as ndi
 _s = importlib.util.spec_from_file_location('tk', 'scripts/toplu-kesim.py'); tk = importlib.util.module_from_spec(_s); _s.loader.exec_module(tk)
 RAW = os.environ.get('CC_HAM', 'assets-ham/karakter')
 OUT = 'public/characters'
-DOC = 'docs/sabah/jeton-uc-alt-gorsel'
+DOC = os.path.join(tempfile.gettempdir(), 'jeton-uc-alt-gorsel')
 KURU = '--kuru' in sys.argv
 RACES9 = ['human', 'elf', 'dwarf', 'halfling', 'gnome', 'orc', 'goliath', 'tiefling', 'celestial']   # sayfadaki hücre sırası
 ALT = {'dans': ('bard', 'ID10'), 'binbir-suret': ('warlock', 'WL-12'), 'glargin': ('warlock', 'WL-13')}
