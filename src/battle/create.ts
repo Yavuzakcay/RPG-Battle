@@ -26,6 +26,7 @@ import { buyusuzSilah, kusanmaSatirlari } from '../rules/kusanma';
 import { DORT_YER_VERSION } from './dortYerSurum';
 import { KATALOG_GUC_VERSION } from './katalogGucSurum';
 import { SILAH_EGITIMI_VERSION } from './silahEgitimiSurum';
+import { MIDE_VERSION } from './mideSurum';
 import { kusanili } from '../rules/kusanmaHook';
 import { silahTabani } from '../rules/silahKimlik';
 import { KUSANMA_VERSION, TEK_YUVA_VERSION } from './kusanmaSurum';
@@ -275,7 +276,9 @@ function combatantFromSheetSide(
   const kus1 = v0 < HEX_TAKIM_VERSION ? { ...kus, uyumBedelsiz: true as const } : kus;
   // Görev ALT-SINIF-ESYA (216+): Keskin Ezgi Öğretisi ve Keskinlik Disiplini'nin silah yetkinliği.
   const kus2 = v0 < SILAH_EGITIMI_VERSION ? { ...kus1, silahEgitimiEski: true as const } : kus1;
-  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus2, uyumEski: true as const } : kus2);
+  // Görev GLARGIN-MIDE (229+): Aç El zar tablosu, Dans Koleji'nin silah yetkinliği ve Extra Attack'ı.
+  const kus3 = v0 < MIDE_VERSION ? { ...kus2, uc229Eski: true as const } : kus2;
+  const sheet = activeSheet(v0 < ESYA180_VERSION ? { ...kus3, uyumEski: true as const } : kus3);
   // Görev BOYUT-ALT-SINIF (193+): 7. seviyeden paladin kalıcı bir kademe büyür.
   const buyume = defaultRuleVersion() >= BOYUT3_VERSION ? sinifBuyumesi(classesOf(sheet)) : 0;
   const c = sargili(sheet, withSockets(sheet, ((): Combatant => {
@@ -515,7 +518,7 @@ function combatantFromSheetBase(
   const views: CharacterSheet[] = multi ? classesOf(sheet).map((e) => ({ ...sheet, classes: undefined, classId: e.classId, level: e.level, subclassId: e.subclassId })) : [sheet];
   /** Özellik anahtarının sınıfının seviyesi (tek sınıfta karakter seviyesi). */
   const lvlOf = (key: string | undefined): number => (multi && key ? sheetClassLevel(sheet, keyClassOf(key)) : sheet.level);
-  const kit = multi ? mcImpl().kit(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId, sheet.featureChoices);
+  const kit = multi ? mcImpl().kit(sheet) : classKit(sheet.classId, sheet.level, sheet.subclassId, sheet.featureChoices, !!sheet.uc229Eski);
   // Görev WARLOCK: Eldritch Invocations (veriden).
   const inv = multi ? mcImpl().invocations(sheet) : invocationKit(sheet.classId, sheet.level, sheet.invocations);
   // Görev K3: soy (soy büyüleri, karanlık görüş, Giant Ancestry); kaynaklar soya göre.

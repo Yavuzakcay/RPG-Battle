@@ -17,6 +17,8 @@ import { motorText } from './motorText';
 import { savasSilahAdi } from './esyaGorunumu';
 import { komutOzeti, silahOzeti, type MenuOzet } from './menuOzet';
 import { gucMetni, hakMetni, kaynakMetni, saldiriMetni } from './menuOzetMetin';
+import { acElDurumu } from '../battle/glarginCore';
+import { acElMetni } from './acElMetni';
 
 /** Sınıf gücü olmayan sabit menü anahtarlarının kaynağı. */
 const SABIT: Record<string, string> = { surge: 'actionSurge', wind: 'secondWind', rage: 'rage', superiorDefense: 'focus', 'font-slot': 'sorceryPoints' };
@@ -121,7 +123,9 @@ export function saldiriSatirlari(state: BattleState, c: Combatant): SaldiriSatir
   const M = t().battle.menuOzet;
   const satir = (ad: string, o: Pick<AttackOption, 'range' | 'reachFt' | 'returns' | 'bumerang'>, olcum: MenuOzet | null, ek: Pick<SaldiriSatiri, 'silah' | 'saldiri'>): SaldiriSatiri => {
     const menzil = o.range ? `${M.menzil(o.range[0], o.range[1])}${o.returns || o.bumerang ? `, ${t().equip.doner}` : ''}` : M.erisim(o.reachFt ?? 5);
-    return { ad, ozet: saldiriMetni(olcum, menzil), menzil, olcum, ...ek };
+    // GLARGIN-MIDE (229+): Aç El vuruşunun o anki zarı ve nedeni.
+    const el = ek.silah ? acElDurumu(state, c, ek.silah) : null;
+    return { ad, ozet: [saldiriMetni(olcum, menzil), el ? acElMetni(el) : ''].filter(Boolean).join(' · '), menzil, olcum, ...ek };
   };
   const alan = new Set(areaAttacksOf(c).map((x) => x.index));
   return [

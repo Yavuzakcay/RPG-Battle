@@ -23,7 +23,7 @@ export const TAKIM_YERLERI: readonly TakimYeri[] = ['ana', 'kalkan', 'yan'];
 type Aileler = Record<TakimYeri, string>;
 const D = data as unknown as {
   yadigar: YadigarSilahi[]; evre: Record<TakimYeri, Array<[number, number]>>; /** Kalkanı önce büyüyen hazır karakter: yerler sırasıyla. */ kalkanOnce: Record<TakimYeri, Array<[number, number]>>; govdeEvresi: Array<[number, number]>; kalkanCizimi: boolean;
-  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler>> }>;
+  takim: Record<string, Aileler & { yedek: string; altSinif?: Record<string, Partial<Aileler> & { bosEller?: true }> }>;
   /** DEX'i yüksek karakterde ailenin yerine gelen: sınıf → aile → aile. */ cevikEs: Record<string, Record<string, string>>;
   esyaTablosu: Array<{ enAz: number } & Record<EsyaNadirligi, number>>;
 };
@@ -124,10 +124,12 @@ export function gucluYetenek(s: Pick<CharacterSheet, 'classId'> & Partial<Charac
   return order.indexOf('dex') < order.indexOf('str') ? 'dex' : 'str';
 }
 /** Karakterin eşlemesi: sınıfın üç ailesi, açılmış alt sınıfın ayrıldıklarıyla (yetkinlik ve kilit denetimi olmadan). */
-export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): Aileler | null {
+export function takimAileleri(s: Kimlik & Partial<CharacterSheet>): (Omit<Aileler, 'ana'> & { ana?: string }) | null {
   const t = D.takim[s.classId], alt = acikAltSiniflar(s).find((e) => e.classId === s.classId)?.subclassId;
   if (!t) return null;
   const l = { ana: t.ana, yan: t.yan, kalkan: t.kalkan, ...(alt ? t.altSinif?.[alt] : {}) };
+  // GLARGIN-MIDE: elleri boş dövüşen alt sınıfta ana silah boş kalır (küçük asa ve Katlanır Kalkan el doldurmaz).
+  if (alt && t.altSinif?.[alt]?.bosEller) return { yan: l.yan, kalkan: l.kalkan };
   const es = D.cevikEs[s.classId]?.[l.ana];
   return es && gucluYetenek(s) === 'dex' ? { ...l, ana: es } : l;
 }
@@ -148,7 +150,7 @@ function uygun(s: CharacterSheet, aile: string, dex: boolean): boolean {
 /** Karakterin kullanabildiği ana silah ailesi: eşlemedeki, olmazsa sınıfın `yedek` ailesi (Pact of the Blade'i olmayan Warlock'ta). */
 const anaAilesi = (s: CharacterSheet): string | undefined => {
   const a = takimAileleri(s), dex = !!D.cevikEs[s.classId] && gucluYetenek(s) === 'dex';
-  return a ? [a.ana, D.takim[s.classId]!.yedek].find((x) => uygun(s, x, dex)) : undefined;
+  return a?.ana ? [a.ana, D.takim[s.classId]!.yedek].find((x) => uygun(s, x, dex)) : undefined;
 };
 
 /** Eşya, taşınan öbür eşyalarla sayı ve uyum sınırını aşmadan eklenebilir mi; 1. evre sıradan hâlidir, hak harcamaz. */

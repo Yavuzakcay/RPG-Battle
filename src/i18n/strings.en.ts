@@ -2035,6 +2035,7 @@ export const en: Strings = {
     mapTint: (on: boolean) => (on ? 'Settlement look: On' : 'Settlement look: Off'),
     fxDensity: (d: string): string => `Effect density: ${({ low: 'low', medium: 'medium', high: 'high' } as Record<string, string>)[d] ?? d}`, changeMap: 'Change map', toSetup: 'Back to setup', newBattle: 'New battle', endVideoSkip: 'Skip to results (tap)', bossIntroSkip: 'Go to the map (tap)',
     menuOzet: {
+      acElBos: (zar) => `hands empty: ${zar}`, acElDolu: (zar) => `holding a weapon, shield or focus: ${zar}`,
       ort: (n) => `avg ${n}`, can: 'HP', gecici: 'temporary HP', herTur: 'each turn',
       kosullu: (s, ad) => `${s} conditional${ad ? ` (${ad})` : ''}`,
       isabet: (s) => `${s} to hit`, dc: (yetenek, dc) => `${yetenek} DC ${dc}`, alan: (ft, sekil) => `${ft} ft ${sekil}`,

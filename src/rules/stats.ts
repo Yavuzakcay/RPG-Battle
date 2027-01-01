@@ -79,6 +79,8 @@ export interface CharacterSheet {
   uyumEski?: true;
   /** Görev ALT-SINIF-ESYA: savaş sürümü < 216'da kurulan savaşçıda alt sınıfın yeni silah yetkinliği yok (yalnız motor yazar; kayda girmez). */
   silahEgitimiEski?: true;
+  /** Görev GLARGIN-MIDE: 228 ve altı savaşta kurulan savaşçı (Aç El zarı, Dans Koleji'nin yeni özellikleri yok). */
+  uc229Eski?: true;
   /** Görev TAS-VE-DORT-YER: savaş sürümü < 217'de kurulan savaşçıda eski yuva konakları ve aile eşyalarının uyumu (yalnız motor yazar; kayda girmez). */
   dortYerEski?: true;
   /** Görev KATALOG-GUC: 217 ve altı savaşta kurulan sayfa: katalog eşyasının 218'de gelen AC kuralı ve ek yuvası okunmaz. */

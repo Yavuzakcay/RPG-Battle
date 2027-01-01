@@ -218,6 +218,12 @@ export function triggerEvents(state: BattleState, z: SpellZone, victimId: string
   const spec = override ?? zoneSpecOf(z);
   const y = victim && spec && victim.imza ? alanYut(state, z, victim) : null;
   if (!y || !victim || !spec) return tetikEvents(state, z, victimId, rng, override, opts);
+  // 229+: bağışık olunan alan her tetikte yeniden sorulur (mide dolmaz); turda bir kuralı olan alanda notu da turda bir.
+  if (y.bagisik) {
+    const tur = turnKey(state);
+    if (!kapsar(state, z, spec, victim) || (spec.once && z.hits?.[victim.id] === tur)) return [];
+    return [...(spec.once ? [{ type: 'zone_triggered' as const, zoneId: z.id, targetId: victim.id, turn: tur }] : []), ...y.events];
+  }
   if (!y.tasti) return kapsar(state, z, spec, victim) ? y.events : [];
   const evs = tetikEvents(state, z, victimId, rng, override, opts);
   if (!evs.length) return evs;

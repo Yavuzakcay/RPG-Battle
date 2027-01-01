@@ -169,6 +169,8 @@ export interface Armor {
 export type DamageType = 'slashing' | 'piercing' | 'bludgeoning';
 
 export interface Weapon {
+  /** Görev GLARGIN-MIDE: kuşanılınca eli dolu saymayan silah (eldiven ailesi; Glargin'in Aç El zarı). */
+  bosEl?: boolean;
   /** Sabit kimlik (değişmez; Dungeondex vb. açıklamalar buna bağlanır). */
   id: string;
   /** SRD 5.2.1 karşılığı: `<dosya>:<kimlik>` (data/srd/<dosya>.json). */
@@ -1590,7 +1592,11 @@ export interface FeatureMechanic {
   type: FeatureType;
   status: FeatureStatus;
   /** Görev UC-ALT-SINIF (Glargin Aç El): silahsız vuruş zarı (DEX), sınıf seviyesine göre Attack'taki saldırı sayısı, zırhsız AC yetenekleri. */
-  acEl?: { zar: string; saldiri: Record<string, number>; zirhsizAc: Array<'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'> };
+  /** Görev GLARGIN-MIDE (229+): yalnız 229'dan kurulan savaşçıda ve güncel kâğıtta işleyen özellik. */
+  yeni229?: true;
+  /** 229+: Finesse özellikli Martial yakın dövüş silahlarında yetkinlik (Dans Koleji). */
+  cevikHarp?: true;
+  acEl?: { zar: string; /** GLARGIN-MIDE (229+): elde silah/kalkan/odak varken seviyeye göre zar. */ silahli?: Record<string, string>; saldiri: Record<string, number>; zirhsizAc: Array<'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'> };
   /** Kuyruk P12: ek paket hikâye özelliği (savaş dışı; yalnız gösterim etiketi "Hikâye"). */
   story?: boolean;
   /** Pasif sayının türü. */

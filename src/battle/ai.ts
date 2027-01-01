@@ -27,6 +27,7 @@ import { gemImzaAiCommand } from './gemImza';
 import { gemOmegaTekTur, gemSpec } from './gemImzaCore';
 import { dalisAiCommand, dalisSpec } from './dalis';
 import { ownDroppedNear } from './heldItems';
+import { mideOn } from './mideSurum';
 import { TRANSMUTE_TYPES } from './sorcerer';
 import { buyucu93On } from './buyucu93Surum';
 import { dengeSifirOn } from './dengeSifirSurum';
@@ -173,7 +174,7 @@ import { steedActions } from './steed';
 import { IMZA_SPECS } from './imza';
 import { imzaHintCmds } from './imzaAi';
 import { ritimYuruyusu, ucAdimi, type UcYardim } from './ai/uc228';
-import { yutulur } from './glarginCore';
+import { glarginMi, yutulur } from './glarginCore';
 import { hasImza } from './imzaCore';
 import { ANA_KEY, anaZamani, GAZE_KEY, SPIDER_KEY } from './karadul';
 import { karadulAna } from './karadulBicim';
@@ -574,7 +575,7 @@ function partyOptions(actor: Combatant, target: Combatant, state?: BattleState):
     if (s.area || !m.damage || (m.kind !== 'attack' && m.kind !== 'auto' && m.kind !== 'save')) continue;
     if (s.level > 0 && target.hp < 12) continue; // slotu küçük hedefe harcama
     // Görev BOSS-ATOLYESI (124+): büyü seviyesi bağışıklığına takılan büyü (yukarı slot adayı `withUpcast`'te).
-    if (state && (spellImmuneTo(state, target, actor.side, s.level) || yutulur(state, target, actor.id, s.level))) continue;
+    if (state && (spellImmuneTo(state, target, actor.side, s.level) || yutulur(state, target, actor.id, s.level, { ad: s.name }))) continue;
     // Eldritch Blast'in ışınları seviyeyle; Agonizing Blast (Görev WARLOCK) her ışına büyü yeteneği.
     const rays = m.raysByLevel ? 1 + (actor.level >= 5 ? 1 : 0) + (actor.level >= 11 ? 1 : 0) + (actor.level >= 17 ? 1 : 0) : (m as { rays?: number }).rays ?? 1;
     const scale = m.scalesWithLevel && actor.level >= 5 ? 2 : 1;
@@ -2560,7 +2561,8 @@ function kararVer(state: BattleState): Command {
   const mountCmd = mountDecision(state, actor, (c) => tryCmd(state, actor, c).ok);
   if (mountCmd) return mountCmd;
   // Görev KARAR104-KALAN A7 (104+): bayılınca düşen kendi silahını yerden alır (turda serbest nesne etkileşimi).
-  const dropped = ownDroppedNear(state, actor);
+  // GLARGIN-MIDE (229+): Glargin silah kuşanmaz (boş eller Aç El zarını büyütür).
+  const dropped = mideOn(state) && glarginMi(state, actor) ? undefined : ownDroppedNear(state, actor);
   if (dropped) { const pick: Command = { type: 'pick_up', actorId, objectId: dropped }; if (tryCmd(state, actor, pick).ok) return pick; }
   // Görev MALEK-CAGIRMA (185+): Çekirdek Kulu gibi sade birim (`summon.basit`) kısa yoldan karar verir (telefonda karar süresi).
   // Görev ZEMIN-SRD (225+): şiddetli rüzgârda havadaysa hareketi varken önce iner (turu havada bitiren düşer).

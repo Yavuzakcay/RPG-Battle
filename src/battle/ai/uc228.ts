@@ -12,7 +12,7 @@ import type { Offset } from '../../rules/hex';
 import { withinFt } from '../../rules/hexScale';
 import { dansYolu, DANS, dostEs, esVar, ritimOf } from '../imzaDans';
 import { acElYuvaProblem } from '../imzaGlargin';
-import { acElMi, acElVurusu, GLARGIN, glarginMi } from '../glarginCore';
+import { acElMi, acElVurusu, GLARGIN, glarginMi, MIDE } from '../glarginCore';
 import { kandirilmis, SURET } from '../imzaSuret';
 import { hasImza, imzaLevelOf } from '../imzaCore';
 import { uzak166 } from '../mesafe166';
@@ -58,6 +58,10 @@ export function ucAdimi(s: BattleState, a: Combatant, h: UcYardim): Command | nu
     if (c) return c;
   }
   if (glarginMi(s, a)) {
+    // GLARGIN-MIDE (229+): mide dolmaya yakın (en çok 3 boş yer) ve büyü yapabilen düşman varsa Geğirti (motor sürümü denetler).
+    if (!a.economy.bonus && resourceLeft(a, MIDE) <= 3 && Object.values(s.combatants).some((f) => f.side !== a.side && f.hp > 0 && (f.spellNames.length > 0 || !!f.reactions?.some((r) => r.spell)))) {
+      const c = ilk([guc(a, `${GLARGIN}/belch`)]); if (c) return c;
+    }
     if (!acElYuvaProblem(s, a)) { const c = ilk([guc(a, `${GLARGIN}/slot-force`)]); if (c) return c; }
     const foes = h.foes();
     const yanda = foes.filter((f) => bitisik(s, a, f));

@@ -12,7 +12,7 @@ Kural sürümü 228. Jeton ve yadigâr ikonu henüz yok. DC: 8 + yeterlilik + CH
 - **S6 · Yanlış Kişi / Wrong Person:** isabet eden saldırının hasarı tepkiyle 5 ft içindeki başka bir düşmana (kısa dinlenmede bir; hedef birden
   çoksa sorulur). Savaşın ilk turunda saldırılar avantajlı.
 - **S10 · Kimliksiz / Nameless:** Charmed bağışıklığı; kandırılmış hedefe ilk vuruş avantajlı ve isabette +3d8 Psychic (silah ve büyü saldırısı).
-- **S14 · Gerçek Suret / True Visage** (eylem, 30 ft, tek düşman, uzun dinlenmede bir): WIS: 4d10 Psychic + 1 dakika Frightened (tur sonunda yeniden
+- **S14 · Gerçek Suret / True Visage** (eylem, 30 ft, tek düşman, uzun dinlenmede bir): WIS: 8d10 (228: 4d10) Psychic + 1 dakika Frightened (tur sonunda yeniden
   dener), başaran yarım.
 
 Yapay zekâ: Kandırma'yı 10. seviyeye dek vurmayacağı en tehlikeli düşmana, sonra vuracağı hedefe atar; Gerçek Suret en canlı düşmana.

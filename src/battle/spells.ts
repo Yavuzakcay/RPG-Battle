@@ -1,4 +1,5 @@
 /** Büyü yapma: slot harcama, saldırı ve save büyüleri, iyileştirme, durumlar. */
+import { uykusuz } from './uykusuz';
 import { menzilliIz } from './yakinKarsilikSurum';
 import { alanHasar209 } from './etki209';
 import { durumluDcEk, hedefDcEk } from './etki211';
@@ -386,7 +387,7 @@ function executeAreaCast(state: BattleState, actor: Combatant, cmd: CastCommand,
     // Görev SORCERER: Heightened Spell: alandaki ilk düşmanın save'i dezavantajlı.
     const height = actor.traits?.includes('mm-heightened') && t.id === reached.find((x) => x.c.side !== actor.side)?.c.id;
     // Kuyruk A6 (Sleep, `sleeplessPass`): uyumayan yaratık (Elf Trance) ya da Exhaustion'a bağışık olan save'i kendiliğinden başarır.
-    const sleepless = !!m.sleeplessPass && (t.raceId === 'elf' || (t.effects ?? []).some((e) => e.immune?.includes('Exhaustion')));
+    const sleepless = !!m.sleeplessPass && uykusuz(t);
     // Kuyruk K63 (sürüm 47, `illusion`): Truesight'lı hedef görsel yanılsamaya karşı save'i otomatik geçer.
     const sleepOrSee = sleepless || !!m.illusion && truesightSees(state, t, actor);
     // Görev MORA-GUC-BAGLA B3 (119+): yalnız hasarlı büyüde (durum/süren etki/itme/alan yok) bütün türlere bağışık hedef LR harcamaz.

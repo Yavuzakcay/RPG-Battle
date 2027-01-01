@@ -93,10 +93,10 @@ describe('Binbir Suret', () => {
     expect(r.c('A').effects?.find((e) => e.name === 'Kimliksiz')?.immune ?? (r.c('A') as { conditionImmunities?: string[] }).conditionImmunities).toContain('Charmed');
   });
 
-  it('14: Gerçek Suret: 4d10 Psychic + Frightened (tur sonunda yeniden dener), başaran yarım; uzun dinlenmede bir', () => {
+  it('14: Gerçek Suret: 8d10 Psychic + Frightened (tur sonunda yeniden dener), başaran yarım; uzun dinlenmede bir', () => {
     const r = S(14);
     const e = olay(r.do(F('true-visage', { targetId: 'B' })), 'save_resolved')[0]!;
-    expect(e.damageRolls).toHaveLength(4);
+    expect(e.damageRolls).toHaveLength(8); // GLARGIN-MIDE (229): 4d10 → 8d10
     const korku = (s: BattleState) => (s.combatants.B?.effects ?? []).some((x) => x.name === 'Gerçek Suret') || !!s.combatants.B?.conditions.includes('Frightened');
     expect(korku(r.state)).toBe(true);
     r.koy('B', { saves: iyi });

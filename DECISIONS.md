@@ -2,6 +2,33 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## GLARGIN-MIDE: midede bağışıklık, direnç ve Geğirti (kural sürümü 229)
+
+**İstek (kullanıcı, 2026-12-31):** Glargin'in mide kuralına iki ek; 228 ve altı aynen. (1) Bağışıklık ve direnç mide hesabından önce, dolu ve boş midede aynı: bütün hasar türlerine ve durumlarına bağışık büyü işlemez ve mideye gitmez; bağışık parça sayılmaz; kalan bütün hasar türlerine dirençliyse yarı yer (yukarı, en az 1); yutma sınırı ve Hazım gerçek seviyeden. (2) 6. seviyede Geğirti (EN Belch): bonus eylemle yeterlilik bonusu kadar yer (en çok midedeki), kısa ya da uzun dinlenmede bir kez; yapay zekâ en çok 3 boş yer kaldıysa ve büyü yapabilen düşman varsa kullanır. (3) Kart ve günlük metinleri; Binbir Suret'in Kimliksiz kartında "Charmed olmazsın; bu, hasara karşı koruma sağlamaz."
+
+**Uygulama:** `src/battle/glarginProfil.ts` (kayıt `mideKanca.ts`). Büyünün ne getirdiği zar sonucundan değil kendi verisinden okunur (yapıldığı sürümün mekaniği), böylece isabette, ıskada ve başarılı kurtulmada aynı. Bağışıklık ve direnç yalnız motorun sorgularından: `profileIn` (büyü direnci dahil), `immuneTo`, `wardedFrom`, Uyku için Elf/Exhaustion (`uykusuz.ts`, `spells.ts` ile ortak).
+
+**Yorumlar:**
+- İtme, yavaşlatma, dezavantaj gibi durum adı olmayan etkiler "bütün durum/etkiler"e girer: böyle bir parçası olan büyü bağışık sayılmaz, mideye gider (buz bağışığına Thunderwave değil; itmesi olan her büyü gibi). Profilin tanımadığı alan da böyle sayılır (eski davranış).
+- Zemin, duvar ve alan geometrisi sayılmaz (yutma onları değiştirmiyordu). Moonbeam'in biçim döndürmesi yalnız biçim değiştirmişken sayılır.
+- Emilen hasar türü (absorb) bağışıklık sayılmadı.
+- Mide kilitliyken ya da büyü yutma sınırının üstündeyken ek bir şey yapılmaz: bağışıklığı motor zaten uygular.
+
+**Ekler (kullanıcı, 2026-12-31; PR #350 incelemesinden sonra, aynı sürüm 229; kod ve Thunderwave yorumu onaylı):**
+1. Call Lightning hatası: yapım artık olayın etiketiyle ("… (tekrar)") değil büyünün adıyla tanınır (`yutma.ts` `buyuAdi`: tutulan ya da konsantrasyondaki büyü; iz de adla yazılır). Sürdürülen öbür büyüler (Heat Metal, Vampiric Touch, Sunbeam, Eyebite, Telekinesis, Moonbeam) testte; aynı yolu kullandıkları için hepsi bu düzeltmenin altında.
+2. 0 HP'de mide çalışmaz (yutma, yer, taşma yok; daha önce yutulmuş kalıcı alan da o sırada işler).
+3. Aç El zarı Warlock seviyesiyle ve ellere göre (tablo belge ve kartta). Zar saldırı anında okunur; silahı bırakınca ya da kalkanı çıkarınca büyür.
+4. Dans Koleji: 3'te Finesse Martial yakın dövüş yetkinliği; savaşa 1 Ritim; yürümeyen tur 1 düşürür; 6'da Extra Attack.
+5. Gerçek Suret 8d10.
+
+**Eklerde yorumlar:**
+- **Birleştirme öncesi düzeltme (kullanıcı, 2026-12-31):** eli yalnız elde tutulan silah, kalkan ve büyü odağı doldurur; kendi kartında "elini doldurmaz" yazan eşya (küçük asa, yan silah yerindeki aileler, Katlanır Kalkan) boş eli bozmaz. Bugün silah olmayan elde tutulan odak kaydı yok (elde tutulan asa ve madalyon silahtır), bu yüzden ayrı odak işareti kaldırıldı.
+- Donanım önerisi Glargin'e küçük asa ve Katlanır Kalkan verir; ana silah boş, göz madalyonu önerilmez (`bosEller`). "124 alt sınıfta dört yer dolu" kuralının istisnası yalnız ana silah yeridir. Büyülü öneri kapalıyken öbür sınıflarda olduğu gibi aile eşyası gelmez. Yeniden ölçüm yapılmadı.
+- "Eldiven silah ailesi" için tek işaret silah kaydındaki `bosEl`; aile gelince tabanı o kayıt olur.
+- Biçimdeyken tablo, biçim saldırısının zarıyla karşılaştırılır (ortalaması büyük olan).
+
+**Denge:** yalnız istenen ölçüm (`harita/belgeler/DENGE.md`: Glargin %36 / %14, Dans Koleji %39 / %5, 3. / 7. seviye ortalaması); başka ayar yapılmadı.
+
 ## UC-ALT-SINIF: Dans Koleji, Binbir Suret, Glargin (kural sürümü 228)
 
 **İstek (kullanıcı, 2026-12-31):** üç yeni alt sınıf, herkes seçebilir; yapay zekâ oynayabilsin; jeton ve ikon yok. İki Warlock hamisi yalnız metinde: Glargin sönmek üzere olan aç yıldız, Binbir Suret'inki Biçimlenemeyen Sima (EN the Unshapen Visage).

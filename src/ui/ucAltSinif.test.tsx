@@ -32,13 +32,13 @@ describe('UC-ALT-SINIF: savaş menüsü', () => {
     expect(n).toBeGreaterThan(20);
     expect(kalan).toEqual([]);
   });
-  it('hak satırı ve özet: Büyük Final Ritim kadar zar, Gerçek Suret 4d10; hakkı biten güç "Hak kalmadı"', async () => {
+  it('hak satırı ve özet: Büyük Final Ritim kadar zar, Gerçek Suret 8d10; hakkı biten güç "Hak kalmadı"', async () => {
     await setLang('tr');
     const d = ucSahne('bard', 'imza_dans', 14);
     d.koy('A', { effects: [{ id: 'imza:imza_dans/rhythm:A', name: 'Ritim', sourceId: 'A', ritim: 3 } as never] });
     expect(ogeOzeti(d.state, d.c('A'), 'imza:imza_dans/grand-finale')).toContain('6d8');
     const s = ucSahne('warlock', 'imza_binbir_suret', 14);
-    expect(ogeOzeti(s.state, s.c('A'), 'imza:imza_binbir_suret/true-visage')).toContain('4d10');
+    expect(ogeOzeti(s.state, s.c('A'), 'imza:imza_binbir_suret/true-visage')).toContain('8d10');
     s.koy('A', { resources: { ...s.c('A').resources, imzaGercekSuret: 0 } });
     const [o] = hakliOgeler(s.state, s.c('A'), [{ key: 'imza:imza_binbir_suret/true-visage', label: 'x', reason: 'x', act: () => undefined }]);
     expect(o).toMatchObject({ bitti: true, reason: 'Hak kalmadı' });
@@ -46,7 +46,8 @@ describe('UC-ALT-SINIF: savaş menüsü', () => {
   it('Aç El vuruşu: bonus eylem öğesi, sayısı motordan, açıklaması iki dilde', async () => {
     const r = ucSahne('warlock', 'imza_glargin', 5);
     r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: secenek(r.c('A'), 'unarmed-strike') });
-    expect(ogeOzeti(r.state, r.c('A'), 'ac-el')).toContain('1d6');
+    // GLARGIN-MIDE (229): 5. seviye, elde Dagger: 1d8.
+    expect(ogeOzeti(r.state, r.c('A'), 'ac-el')).toContain('1d8');
     expect(costOfKey('ac-el')).toBe('bonus');
     await setLang('tr');
     expect(ogeAciklamasi(r.state, r.c('A'), 'ac-el').join(' ')).toMatch(/bonus eylemle bir silahsız vuruş daha/);

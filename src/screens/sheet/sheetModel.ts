@@ -15,8 +15,11 @@ import { gainedFeatures } from '../../rules/classFeatures';
 import { findSubclass, subclassMissing, textOf } from '../../rules/subclasses';
 import { lineageName, lineageOf } from '../../rules/lineage';
 import { carryLoad, type CarryRule } from '../../rules/carry';
-import { combatantFromSheet } from '../../battle/create';
+import { combatantFromSheet, defaultRuleVersion } from '../../battle/create';
 import { kartSecenekleri } from '../../battle/weapons';
+import { acElDurumu, acElGuncel } from '../../battle/glarginCore';
+import type { BattleState } from '../../battle/types';
+import { acElMetni } from '../../ui/acElMetni';
 import { acikAltSiniflar, esyaSahibi } from '../../rules/altSinifEsya';
 import { kusanilanlar } from '../../rules/kusanma';
 import { gorunenKusam, silahAdi } from '../../ui/esyaGorunumu';
@@ -87,6 +90,8 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
   const sahip = esyaSahibi(sheet), kusam = kusanilanlar(sheet);
   try {
     const cb = combatantFromSheet(sheet, { id: 'sheet', ownerId: 'sheet' });
+    // GLARGIN-MIDE: Aç El zarı o anki ellere göre, nedeniyle.
+    const durum = { kuralSurumu: defaultRuleVersion() } as BattleState;
     const liste = kartSecenekleri(cb.weaponOptions).filter((o) => !o.spell && o.weaponId !== 'improvised');
     attacks = liste.map((o) => {
       // Fırlatılıp dönen eşya silahının (`silahFirlat`) atışı savaş başında eklenir: menzili yakın satırda.
@@ -94,7 +99,8 @@ export function sheetModel(c: SavedCharacter, lang: Lang, opts: { carryRule?: Ca
       const ek = !o.range && k?.menzil && !liste.some((x) => x.weaponId === o.weaponId && x.range) ? k : null;
       const menzil = menzilMetni({ erisimFt: o.range ? [] : [o.reachFt ?? 5], menzil: o.range ?? ek?.menzil ?? null, doner: !!(o.returns || o.bumerang || ek?.doner) });
       const name = silahAdi(sahip, o.label), gercek = name === o.label ? saldiriTurAdi(o.weaponId) : o.label.replace(/ \(.*$/, '');
-      return { name, attack: o.attackBonus, damage: o.damage, type: hasarAdi(o.damageType ?? ''), menzil: [gercek, menzil].filter(Boolean).join(' · ') };
+      const el = acElDurumu(durum, cb, o);
+      return { name, attack: o.attackBonus, damage: acElGuncel(durum, cb, o).damage, type: hasarAdi(o.damageType ?? ''), menzil: [gercek, menzil, el ? acElMetni(el) : ''].filter(Boolean).join(' · ') };
     });
   } catch { /* sınıf verisi yüklü değil: silah satırı yok */ }
   // Özellikler: sınıf/alt sınıf (ad İngilizce, açıklama Türkçe) + tür özellikleri.

@@ -19,7 +19,7 @@ import { advancementSlots, casterCtx, type AdvancementSlot, type FeatCtx } from 
 import { SKILLS, type Skill } from './skills';
 import { I, IMc } from './issueText';
 
-type Sheet = Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices' | 'silahEgitimiEski'>;
+type Sheet = Pick<CharacterSheet, 'classId' | 'level' | 'subclassId' | 'classes' | 'featureChoices' | 'silahEgitimiEski' | 'uc229Eski'>;
 type Die = 6 | 8 | 10 | 12;
 
 /** Çoklu sınıfın büyü yapısı (SRD 5.2.1 s. 25–26). */
@@ -54,9 +54,9 @@ export const MC_IMPL = {
   /** Silah yetkinliği: ilk sınıfın tamamı; sonrakilerden kutudaki Martial silahlar + o sınıfın özellikleri. */
   weaponProficient(sheet: Sheet, weapon: Weapon): boolean {
     return classesOf(sheet).some((e, i) => i === 0
-      ? weaponProficient(e.classId, weapon, sheet.featureChoices, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}) })
+      ? weaponProficient(e.classId, weapon, sheet.featureChoices, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}), ...(sheet.uc229Eski ? { uc229Eski: true as const } : {}) })
       : weapon.category === 'simple' || ((multiclassInfo(e.classId)?.ek.silah ?? []).includes('martial') && weapon.category === 'martial')
-        || optionTraining(e.classId, sheet.featureChoices).martialWeapons || paketSilahi(packTraining(e.classId, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}) }), weapon));
+        || optionTraining(e.classId, sheet.featureChoices).martialWeapons || paketSilahi(packTraining(e.classId, { subclassId: e.subclassId, level: e.level, ...(sheet.silahEgitimiEski ? { silahEgitimiEski: true as const } : {}), ...(sheet.uc229Eski ? { uc229Eski: true as const } : {}) }), weapon));
   },
 
   /** Sınıf özelliğinden yetenek artışları, her sınıfın kendi seviyesiyle. */
@@ -89,7 +89,7 @@ export const MC_IMPL = {
    * özellikten gelen kurtarma yetkinlikleri, Jack of All Trades, kalkan eğitimi.
    */
   derive(sheet: Sheet & { shield: boolean }, modifiers: Scores, armorType: 'none' | 'light' | 'medium' | 'heavy') {
-    const kits = classesOf(sheet).map((e) => ({ e, kit: classKit(e.classId, e.level, e.subclassId, sheet.featureChoices) }));
+    const kits = classesOf(sheet).map((e) => ({ e, kit: classKit(e.classId, e.level, e.subclassId, sheet.featureChoices, !!sheet.uc229Eski) }));
     const con = modifiers.con;
     const fits = (u: ClassKit['unarmoredDefense']) => !!u && (u.shield || !sheet.shield);
     const udValue = (u: NonNullable<ClassKit['unarmoredDefense']>) => u.abilities.filter((a) => a !== 'dex').reduce((n, a) => n + modifiers[a], 0);
