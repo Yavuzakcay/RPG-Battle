@@ -9098,6 +9098,7 @@
       "adim": 200,
       "donus": 200,
       "dc": 28,
+      "bagDc": 20,
       "ret": {
        "dice": "6d10",
        "type": "radiant"
@@ -9110,8 +9111,8 @@
         "ft": 60,
         "pay": 0.5,
         "not": {
-         "tr": "60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC 28); başarınca kendine gelir.",
-         "en": "A hero reduced to 0 Hit Points within 60 feet doesn't die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC 28 Wisdom save, returning to themselves on a success."
+         "tr": "60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC 20); başarınca kendine gelir.",
+         "en": "A hero reduced to 0 Hit Points within 60 feet doesn't die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC 20 Wisdom save, returning to themselves on a success."
         }
        },
        {
@@ -9119,8 +9120,8 @@
         "tr": "Candan",
         "en": "Heartfelt",
         "not": {
-         "tr": "Ona saldıran önce WIS kurtarma zarı atar (DC 28); başaramazsa başka hedef seçer ya da saldırısı boşa gider.",
-         "en": "Anyone who attacks it first makes a DC 28 Wisdom save; on a failure they choose another target or lose the attack."
+         "tr": "Ona saldıran önce WIS kurtarma zarı atar (DC 20); başaramazsa başka hedef seçer ya da saldırısı boşa gider.",
+         "en": "Anyone who attacks it first makes a DC 20 Wisdom save; on a failure they choose another target or lose the attack."
         }
        },
        {

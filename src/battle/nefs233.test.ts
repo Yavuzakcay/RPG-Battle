@@ -144,10 +144,38 @@ describe('Nefs-i Emmare güçleri', () => {
     const q = saglam(yar(E), 'A', 'B', 'C'); const f = tur(q);
     expect([q.c('A').conditions.includes('Frightened'), olay(f, 'effect_added').some((x) => x.effect.command)]).toEqual([false, false]);
   });
+  it('Hodbin: gövdesinin sığmadığı geçitteki son kahramana, büyülenmiş ve korkmuş olsa da "yaklaş" der; kahraman yürür (savaş donmaz)', () => {
+    const tiles = Array.from({ length: 15 }, (_, y) => '.'.repeat(13) + (y >= 6 && y <= 8 ? '.' : 's').repeat(11));
+    const yok = { hp: 0, life: 'dead' as const };
+    const r = yar(E, { B: yok, C: yok }, { tiles, place: { X: o(7, 7), A: o(19, 7) }, state: { multiHex: true } });
+    const e = olay(tur(r), 'effect_added').map((x) => x.effect.command).filter(Boolean);
+    expect(e).toEqual(['approach']);
+    expect(r.c('A').conditions).toContain('Charmed');
+    kadar(r, 'A');
+    expect(r.c('A').conditions).toContain('Frightened');
+    expect(r.c('A').pos!.col).toBeLessThan(19);
+    // Yürüyüp vurabileceği kahramana "yere kapan"; büyülediği tek kahramana ikinci bir emir yok.
+    const q = yar(E, {}, { state: { multiHex: true } }); expect(olay(tur(q), 'effect_added').map((x) => x.effect.command).filter(Boolean)).toEqual(['grovel']);
+    const t = yar(E, { B: yok, C: yok }, { state: { multiHex: true } }); expect(olay(tur(t), 'effect_added').some((x) => x.effect.command)).toBe(false);
+  });
 });
 
 describe('Nefs-i Kâmile güçleri', () => {
   const oldur = (r: S, z = zar()) => { tur(r); r.yama('A', { hp: 1 }); return vurX(r, z); };
+  it('Candan’ı aşma ve taraftan kendine gelme (Rafet, Teklif) DC 20; öteki kurtarmalar DC 28; kart TR ve EN aynı sayıyı yazar', () => {
+    const bag = (r: S) => r.c('A').effects?.find((x) => x.id === nefsTarafId('X'))?.damageSave;
+    const r = yar(K); oldur(r); expect(bag(r)).toEqual({ ability: 'wis', dc: 20 });
+    const t = yar(K); indir(t, 0); kadar(t, 'A', kabul('A')); expect([t.c('A').side, bag(t)]).toEqual(['enemies', { ability: 'wis', dc: 20 }]);
+    const q = yar(K); indir(q, 1400); expect(olay(vurA(q), 'sanctuary_save').map((x) => x.dc)).toEqual([20]);
+    // WIS +9: 11 atınca 20 ile kurtulur, 28 olsaydı kurtulamazdı.
+    const c = yar(K); indir(c, 1400); c.yama('A', { saves: { str: 0, dex: 0, con: 0, int: 0, wis: 9, cha: 0 } }); expect(olay(vurA(c, zar({ kurtulma: 11 })), 'sanctuary_save').map((x) => [x.total, x.success])).toEqual([[20, true]]);
+    const e = tur(yar(E)); expect(olay(e, 'map_effect').filter((x) => x.roll).map((x) => x.roll!.dc)).toEqual([28, 28]);
+    for (const [id, yirmi] of [[E, []], [K, ['rafet', 'candan']]] as const) {
+      const v = yar(id);
+      for (const g of nefsGucleri(v.state, v.c('X'))) for (const m of [g.not.tr, g.not.en]) for (const dc of m.matchAll(/DC (\d+)/g)) expect(dc[1], g.id).toBe((yirmi as readonly string[]).includes(g.id) ? '20' : '28');
+    }
+    for (const g of nefsGucleri(r.state, r.c('X')).slice(0, 2)) expect([g.not.tr, g.not.en].every((m) => m.includes('DC 20')), g.id).toBe(true);
+  });
   it('Rafet: 60 ft içinde 0 cana düşen kahraman yarı canla onun tarafına geçer; hasarda WIS ile kendine gelir', () => {
     const r = yar(K); oldur(r);
     expect([r.c('A').hp, r.c('A').life, r.c('A').side]).toEqual([200, 'alive', 'enemies']);

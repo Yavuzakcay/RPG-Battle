@@ -6,6 +6,7 @@
  * Açık güçlerin aura, saldırı, AC, Sanctuary ve kritik parçaları süren etkide (`nefsCore.ts` `nefsEtki`); isabet zarları `monsters.ts`,
  * Cebin `reactions.ts`, efsanevi hak `boss.ts`. Can 1'in altına inmez: `damage-effects.ts` ve reducer (`nefsSurum.ts`). Saf.
  */
+import { costsFrom } from '../rules/hex';
 import { hexToFt } from '../rules/hexScale';
 import { isIncapacitated } from '../rules/conditions';
 import { askChoice } from '../rules/choice';
@@ -15,6 +16,7 @@ import { homeSide } from './allegiance';
 import { isTargetable } from './common';
 import { canSee, damageEffect, saveEffect } from './maprules';
 import { uzak166 } from './mesafe166';
+import { bodyFitProblem, moveCostFn, speedHexes } from './movement';
 import { nefsAcik, nefsDurum, nefsEtki, nefsGuc, nefsVeri, type NefsVeri } from './nefsCore';
 import { nefsEtkiId, nefsEtkisi, nefsFettanId, nefsHasidId, nefsOn, nefsRuh, nefsTarafId, type NefsDurum } from './nefsSurum';
 import { applyEvents, immuneTo } from './reduce';
@@ -41,7 +43,18 @@ const rakipler = (s: BattleState, b: Combatant): Combatant[] => Object.values(s.
 const durumYaz = (s: BattleState, b: Combatant, v: NefsVeri, d: NefsDurum): BattleEvent => ({ type: 'effect_added', targetId: b.id, effect: nefsEtki(s, b, v, d) });
 /** Kahramanı varlığın tarafına geçiren etki: her hasarda WIS kurtarma zarı, başarınca ya da 0 canda biter. */
 const tarafEtkisi = (b: Combatant, c: Combatant, v: NefsVeri): BattleEvent => ({ type: 'effect_added', targetId: c.id, effect: {
-  id: nefsTarafId(b.id), name: 'Kâmile’nin yanında', sourceId: b.id, dominate: true, damageSave: { ability: 'wis', dc: v.dc }, dropAtZero: true, icon: '♛' } as ActiveEffect });
+  id: nefsTarafId(b.id), name: 'Kâmile’nin yanında', sourceId: b.id, dominate: true, damageSave: { ability: 'wis', dc: v.bagDc ?? v.dc }, dropAtZero: true, icon: '♛' } as ActiveEffect });
+
+/** Varlık bu tur hedefi vurabileceği bir yere yürüyebilir mi (gövdesi dar yere sığmaz: kahraman orada ulaşılmaz kalır). */
+function ulasir(s: BattleState, b: Combatant, c: Combatant): boolean {
+  const ft = Math.max(5, ...b.attacks.map((a) => a.reachFt ?? 0));
+  if (uzakFt(s, b, c) <= ft || !s.map || !b.pos) return true;
+  const yerler = costsFrom(b.pos, { cols: s.map.tiles[0]?.length ?? 0, rows: s.map.tiles.length }, moveCostFn(s, b), speedHexes(b, s));
+  return [...yerler.keys()].some((k) => {
+    const [col, row] = k.split(',').map(Number) as [number, number], at = { ...b, pos: { col, row } };
+    return uzakFt(s, at, c) <= ft && !bodyFitProblem(s, b, at.pos, [b.id]);
+  });
+}
 
 // ------------------------------------------------------------------ varlığın tur başı
 function varlikTuru(s0: BattleState, b0: Combatant, v: NefsVeri, rng: Rng): BattleEvent[] {
@@ -84,11 +97,13 @@ function varlikTuru(s0: BattleState, b0: Combatant, v: NefsVeri, rng: Rng): Batt
     }
   }
   const hodbin = nefsGuc(s0, b0, 'hodbin');
-  const k = hodbin && sec({ ...hodbin, tr: 'Command' }, (c) => c.id !== buyulenen && !c.effects?.some((e) => e.command), (x, y) => y.hp - x.hp);
+  // Ulaşamadığına "yaklaş", ötekine "yere kapan" der; büyülediğine yalnız o ulaşılmaz yerdeyse ve başka hedef yoksa (yoksa savaş donar).
+  const emir = (uygun: (c: Combatant) => boolean) => hodbin && sec({ ...hodbin, tr: 'Command' }, (c) => uygun(c) && !c.effects?.some((e) => e.command), (x, y) => y.hp - x.hp);
+  const k = emir((c) => c.id !== buyulenen) ?? emir((c) => !ulasir(s0, b0, c));
   if (hodbin && k) {
     const sv = saveEffect(k, 'yakinda', 'Command', 'wis', v.dc, rng);
     out.push(sv);
-    if (sv.type === 'map_effect' && sv.roll && !sv.roll.success) out.push({ type: 'effect_added', targetId: k.id, effect: { id: `command:${b0.id}:${s0.round}:${k.id}`, name: 'Command', sourceId: b0.id, command: 'grovel', until: s0.round + 1 } });
+    if (sv.type === 'map_effect' && sv.roll && !sv.roll.success) out.push({ type: 'effect_added', targetId: k.id, effect: { id: `command:${b0.id}:${s0.round}:${k.id}`, name: 'Command', sourceId: b0.id, command: ulasir(s0, b0, k) ? 'grovel' : 'approach', until: s0.round + 1 } });
   }
   return out;
 }

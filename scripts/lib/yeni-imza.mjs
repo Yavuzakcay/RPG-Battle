@@ -40,6 +40,8 @@ const uniq = (a) => [...new Set(a)];
  * bilgisi ve Dungeondex satırları aynı `not`tan. Emmare hepsiyle başlar, eşikte sıradakini kaybeder; Kâmile ilkiyle başlar, eşikte sıradakini kazanır.
  */
 const NEFS_DC = 28;
+/** Candan'ı aşma ve Kâmile'nin tarafından kendine gelme (Rafet, Teklif; kullanıcı kararı). */
+const BAG_DC = 20;
 const EMMARE_GUC = [
   { id: 'semiz', tr: 'Semiz', en: 'Glutton', pay: 0.5, not: { tr: 'Vurduğu hasarın yarısı kadar iyileşir.', en: 'It heals for half the damage its hits deal.' } },
   { id: 'haris', tr: 'Haris', en: 'Grasper', ft: 60, pay: 0.5, not: { tr: '60 ft içindeki bir düşmanı iyileşince o da iyileşen canın yarısını alır.', en: 'When a foe within 60 feet is healed, it regains half that many Hit Points.' } },
@@ -51,8 +53,8 @@ const EMMARE_GUC = [
   { id: 'hodbin', tr: 'Hodbin', en: 'Egotist', ft: 60, not: { tr: `60 ft içinde turuna başlayan düşman WIS kurtarma zarı atar (DC ${NEFS_DC}); başaramazsa bir tur Frightened olur. Kendi turunda bir düşmana Command uygular (WIS, DC ${NEFS_DC}).`, en: `A foe that starts its turn within 60 feet makes a DC ${NEFS_DC} Wisdom save or has the Frightened condition for 1 round. On its own turn it uses Command on one foe (Wisdom save, DC ${NEFS_DC}).` } },
 ];
 const KAMILE_GUC = [
-  { id: 'rafet', tr: 'Rafet', en: 'Mercy', ft: 60, pay: 0.5, not: { tr: `60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC ${NEFS_DC}); başarınca kendine gelir.`, en: `A hero reduced to 0 Hit Points within 60 feet doesn\'t die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC ${NEFS_DC} Wisdom save, returning to themselves on a success.` } },
-  { id: 'candan', tr: 'Candan', en: 'Heartfelt', not: { tr: `Ona saldıran önce WIS kurtarma zarı atar (DC ${NEFS_DC}); başaramazsa başka hedef seçer ya da saldırısı boşa gider.`, en: `Anyone who attacks it first makes a DC ${NEFS_DC} Wisdom save; on a failure they choose another target or lose the attack.` } },
+  { id: 'rafet', tr: 'Rafet', en: 'Mercy', ft: 60, pay: 0.5, not: { tr: `60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC ${BAG_DC}); başarınca kendine gelir.`, en: `A hero reduced to 0 Hit Points within 60 feet doesn\'t die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC ${BAG_DC} Wisdom save, returning to themselves on a success.` } },
+  { id: 'candan', tr: 'Candan', en: 'Heartfelt', not: { tr: `Ona saldıran önce WIS kurtarma zarı atar (DC ${BAG_DC}); başaramazsa başka hedef seçer ya da saldırısı boşa gider.`, en: `Anyone who attacks it first makes a DC ${BAG_DC} Wisdom save; on a failure they choose another target or lose the attack.` } },
   { id: 'duru', tr: 'Duru', en: 'Clarity', ft: 60, not: { tr: 'Turunun başında 60 ft içindeki düşmanların üstündeki büyü etkilerini siler.', en: 'At the start of its turn it ends the spell effects on foes within 60 feet.' } },
   { id: 'mutedil', tr: 'Mutedil', en: 'Temperance', ft: 60, pay: 0.5, not: { tr: '60 ft içindeki düşmanlar kazandıkları canın yalnız yarısını alır.', en: 'Foes within 60 feet regain only half as many Hit Points.' } },
   { id: 'armagan', tr: 'Armağan', en: 'Gift', can: 40, not: { tr: 'Turunun başında 40 can yeniler.', en: 'It regains 40 Hit Points at the start of its turn.' } },
@@ -469,7 +471,7 @@ export const IMZA = {
     durum: NEFS_DURUM,
     fazlar: [{ gorsel: 'boss/nefs-i-kamile-2.webp', hiz: 10, not: { tr: 'Kâmile’nin ikinci biçimi', en: 'The Perfected Self’s second form' } }],
     guc: { faz2: { tekrar: { 'Golden Palm': 3 } } },
-    mek: { nefs: { tip: 'kamile', adim: 200, donus: 200, dc: NEFS_DC, ret: { dice: '6d10', type: 'radiant' }, gucler: KAMILE_GUC } },
+    mek: { nefs: { tip: 'kamile', adim: 200, donus: 200, dc: NEFS_DC, bagDc: BAG_DC, ret: { dice: '6d10', type: 'radiant' }, gucler: KAMILE_GUC } },
     efsanevi: [
       { id: 'golden-palm', tr: 'Altın Avuç', en: 'Golden Palm', kind: 'strike', attack: 'Golden Palm' },
       { id: 'approach', tr: 'Yaklaşma', en: 'Approach', kind: 'strike', attack: 'Golden Palm', halfMove: true },

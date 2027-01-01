@@ -2,6 +2,18 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## EMMARE-KAMILE: iki CR 40 varlık (kural sürümü 233, 2027-01-01, 20 tohum)
+
+`npx vite-node src/sim/nefsOlcum.ts -- <kimlik> 1 20`; `boss-hedef` partisi, 20. seviye, 4 kişi, büyülü eşya yok, yapay zekâ iki tarafta, `buyuk-magara`. Denge ayarı yapılmadı.
+
+| Varlık | Biten | Çökme | 30 tura takılan | Ortalama tur | Parti galibiyeti | Teklif açılan | Savaş sonunda varlığın canı (ort.) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nefs-i Emmare | 20/20 | 0 | 0 | 5,9 | %0 | 0 | 1594 / 1600 |
+| Nefs-i Kâmile | 20/20 | 0 | 0 | 5,9 | %0 | 0 | 1286 / 1600 |
+
+İlk ölçümde Emmare'nin 16. tohumu 100 turda da bitmedi: dar geçitteki son kahramana ulaşamıyordu (düzeltme DECISIONS.md EMMARE-KAMILE). Teklif evresi bu yüzden ayrıca 150 canla başlatılıp denendi
+(`… 1 5 150`, varlık başına 5 savaş): 10 savaş da bitti, 6'sında Teklif açıldı, yapay zekâ reddettiği için altısını da parti kazandı.
+
 ## KOZMIK-BESLI: beş yeni boss (kural sürümü 232, 2027-01-01, 30 tohum)
 
 `npx vite-node src/sim/yeniDengeRun.ts -- 30 --id <boss> --zorluk normal --tohum 1`; `boss-hedef` partisi: 4 kişi, büyülü eşya yok, yapay zekâ iki tarafta. Harita v2.

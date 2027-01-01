@@ -15,7 +15,7 @@ export interface NefsGuc {
   id: string; tr: string; en: string; not: { tr: string; en: string };
   ft?: number; pay?: number; dice?: string; type?: string; azalt?: number; atk?: number; ac?: number; can?: number; efsanevi?: number;
 }
-export interface NefsVeri { tip: 'emmare' | 'kamile'; /** Eşik aralığı (can). */ adim: number; /** Kabulden sonraki can. */ donus: number; dc: number; /** Reddin bedeli. */ ret?: { dice: string; type: string }; gucler: NefsGuc[] }
+export interface NefsVeri { tip: 'emmare' | 'kamile'; /** Eşik aralığı (can). */ adim: number; /** Kabulden sonraki can. */ donus: number; dc: number; /** Candan'ı aşma ve varlığın tarafından kendine gelme DC'si (yoksa `dc`). */ bagDc?: number; /** Reddin bedeli. */ ret?: { dice: string; type: string }; gucler: NefsGuc[] }
 
 /** Bu savaşçının varlık verisi (233+; yoksa undefined). */
 export const nefsVeri = (s: BattleState, c: Combatant | undefined): NefsVeri | undefined => (c && nefsOn(s) ? yeniOzel(s, c)?.nefs : undefined);
@@ -61,7 +61,7 @@ export function nefsEtki(s: BattleState, c: Combatant, v: NefsVeri, d: NefsDurum
     ...(auras.length ? { auras } : {}),
     ...(atk ? { dice: { die: String(atk), sign: 1 as const, on: ['attack' as const] } } : {}),
     ...(mahir?.ac ? { ac: mahir.ac } : {}),
-    ...(acik.has('candan') ? { sanctuary: { dc: v.dc } } : {}),
+    ...(acik.has('candan') ? { sanctuary: { dc: v.bagDc ?? v.dc } } : {}),
     ...(acik.has('yalin') ? { noCrit: true } : {}),
   };
 }

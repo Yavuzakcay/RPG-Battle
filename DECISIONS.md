@@ -15,13 +15,16 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Geçilen eşik** kabulden sonra yeniden işlemez; varlık 200 canla ikinci biçiminde döner.
 - **Çıplak ruh** hedef alınmaz, Incapacitated sayılır (efsanevi eylem de yok).
 - **Ret** varlık çıplak ruh kaldıkça geçerlidir; bir kabulden sonra herkese yeniden sorulur. Çözülme, ayaktaki bütün özgür kahramanlar reddedince hemen işler.
-- **Rafet** ölen kahramanı da kaldırır; kahraman zaten onun tarafındayken 0 cana düşerse kalkmaz, partiye döner. Serbest kalma, hasardan sonra WIS DC 28.
+- **Rafet** ölen kahramanı da kaldırır; kahraman zaten onun tarafındayken 0 cana düşerse kalkmaz, partiye döner. Serbest kalma, hasardan sonra WIS.
+- **DC 20 (kullanıcı kararı, onay):** Candan'ı aşma ve Kâmile'nin tarafından kendine gelme (Rafet ya da Teklif'i kabul). Öteki bütün kurtarmalar DC 28 (`bagDc`, `dc`).
 - **Kabulde büyü yuvası:** harcanmış en yüksek yuva; yoksa Pact yuvası; ikisi de doluysa yalnız can.
-- **Semiz** yalnız saldırı hasarından; **Haris** her iyileşmeden, tur sınırı yok. **Hodbin'in Command'ı** Grovel'dır ve Fettan'ın hedefinden başkasına gider.
+- **Semiz** yalnız saldırı hasarından; **Haris** her iyileşmeden, tur sınırı yok. **Hodbin'in Command'ı** Grovel'dır ve Fettan'ın hedefinden başkasına gider; Emmare'nin gövdesi sığmadığı için ulaşamadığı kahramana Approach'tur ve başka hedef yoksa büyülediğine de gider. Ölçümde bulundu: dar geçitteki son kahraman Charmed ve Frightened kalınca iki taraf da bir şey yapmıyor, savaş bitmiyordu. Varlığın kendi korkusu bu zorlanan yürüyüşü durdurmaz (`mind.ts`).
 - **Yalın** büyü saldırılarını da kapsar.
 - **İstekte olmayan seçimler:** saldırı adları ve zarları (6d10+9, 15 ft), hız 50 ft, Charmed/Exhaustion/Frightened/Prone bağışıklığı, Fettan ve Command menzili 60 ft, temalar (Emmare Derinlikler, Kâmile Yerleşimler).
 
-**Denge ölçülmedi.**
+**Ölçüm** (`harita/belgeler/DENGE.md`; ayar yapılmadı): 20. seviye partiye karşı 20'şer savaş, hepsi bitti, parti hiç kazanamadı, Teklif hiç açılmadı.
+
+**Oda:** Teklif öteki tepkiler gibi sorulur: 20 saniye yanıt gelmezse ret sayılır. Oyuncu odada yoksa Game Master'a sorulur; soru açıkken düşerse Game Master yanıtlayabilir (`src/screens/nefsOda.test.ts`).
 
 **Çizim:** dört jeton `public/boss/nefs-i-*.webp`.
 
