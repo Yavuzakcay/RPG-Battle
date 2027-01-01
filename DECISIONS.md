@@ -22,8 +22,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 5. Gerçek Suret 8d10.
 
 **Eklerde yorumlar:**
-- Küçük asa "büyü odağı" sayılır (katalogda "Büyü odağı (yan yer)"), kendi metni "elini doldurmaz" dese de: kullanıcının boş el tanımı odağı saydı. Katlanır Kalkan kalkan sayılmadığı için eli doldurmaz, ama önerilmez.
-- Göz madalyonu elde tutulan silah olduğu için Glargin'in eşlemesi boşaltıldı (`bosEller`); "124 alt sınıfta dört yer dolu" kuralının tek istisnası.
+- **Birleştirme öncesi düzeltme (kullanıcı, 2026-12-31):** eli yalnız elde tutulan silah, kalkan ve büyü odağı doldurur; kendi kartında "elini doldurmaz" yazan eşya (küçük asa, yan silah yerindeki aileler, Katlanır Kalkan) boş eli bozmaz. Bugün silah olmayan elde tutulan odak kaydı yok (elde tutulan asa ve madalyon silahtır), bu yüzden ayrı odak işareti kaldırıldı.
+- Donanım önerisi Glargin'e küçük asa ve Katlanır Kalkan verir; ana silah boş, göz madalyonu önerilmez (`bosEller`). "124 alt sınıfta dört yer dolu" kuralının istisnası yalnız ana silah yeridir. Büyülü öneri kapalıyken öbür sınıflarda olduğu gibi aile eşyası gelmez. Yeniden ölçüm yapılmadı.
 - "Eldiven silah ailesi" için tek işaret silah kaydındaki `bosEl`; aile gelince tabanı o kayıt olur.
 - Biçimdeyken tablo, biçim saldırısının zarıyla karşılaştırılır (ortalaması büyük olan).
 
