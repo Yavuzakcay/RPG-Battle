@@ -38,7 +38,7 @@ import { mechanicsAt } from './spellVersion';
 import { auraCoreOn, auraEnterEvents } from './auraCore';
 import { isAirborne } from './flight';
 import { swimsByTrait } from './flight';
-import { BURC_VURUS, burcIsabet, burcVurusu } from './burc';
+import { BURC_VURUS, burcIsabet, burcVurusu, buyuIsareti, isaretSahibi, UYANIS_VURUS } from './burc';
 import { knowsWhere } from './sight';
 import { featuresOn, shiftGrant } from './shift';
 import { gap } from './body';
@@ -238,13 +238,13 @@ export function hitExtras(
   }
   // Kuyruk K20 (ev kuralı): Celestial Göksel Uyanış: kendi turunda bir kez isabete +PB.
   const cel = celestialStrikeOf(state, actor);
-  if (cel && !usedThisTurn(state, actor, 'celestial-strike')) { add('Göksel Uyanış', String(cel.bonus), cel.type); traitTurns['celestial-strike'] = turnKey(state); }
+  if (cel && !usedThisTurn(state, isaretSahibi(state, actor), UYANIS_VURUS)) { add('Göksel Uyanış', String(cel.bonus), cel.type); traitTurns[UYANIS_VURUS] = turnKey(state); }
   // Görev CLERIC: Bestow Curse: lanetleyenin saldırı isabetlerine ek zar (silah ve büyü saldırısı).
   for (const e of target.effects ?? []) if (e.curseDamage && e.sourceId === actor.id) add(e.name, e.curseDamage.dice, e.curseDamage.type);
   // Görev ASTROLOG-BURC (231+): Akrep: turda bir, silah ya da büyü saldırısı isabetine 1d4 Poison.
   const burc = burcVurusu(actor, w?.weaponId === 'unarmed-strike');
   // Çok ışınlı büyüde işaret önceki ışından gelir (`state` ışınlar arasında ilerler, `actor` büyünün başındaki hâli).
-  if (burc && !usedThisTurn(state, state.combatants[actor.id] ?? actor, BURC_VURUS)) { add(burc.ad, burc.zar, burc.tur); traitTurns[BURC_VURUS] = turnKey(state); }
+  if (burc && !usedThisTurn(state, isaretSahibi(state, actor), BURC_VURUS)) { add(burc.ad, burc.zar, burc.tur); traitTurns[BURC_VURUS] = turnKey(state); }
   // Görev UC-ALT-SINIF (228+, Binbir Suret Kimliksiz): kandırılana ilk vuruş (silah ve büyü saldırısı).
   const suret = suretEk(state, actor, target);
   if (suret) add(suret.ad, suret.zar, suret.tur);
@@ -961,7 +961,7 @@ export function executeFollowup(state: BattleState, actor: Combatant, targetId: 
       reasons: sources.map((s) => s.reason), d20: res.d20.rolls, natural: res.d20.kept, total: res.total,
       targetAc: hr?.ac ?? target.ac, hit, critical: hit && res.critical, fumble: res.fumble, damageRolls: hit ? res.damage?.rolls ?? [] : [],
       rawDamage: hit ? raw : 0, appliedDamage: total, damageType: m.damageType ?? '', damageNote: hit ? adj.note : null,
-      targetHpAfter: fx.hpAfter, effects: fx.effects, ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
+      targetHpAfter: fx.hpAfter, effects: fx.effects, ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}), ...buyuIsareti(state, bonus.traitTurns),
       ...(hr?.reacted ? { reacted: hr.reacted } : {}), ...(res.extra ? { bonusDice: res.extra } : {}),
     },
   ];

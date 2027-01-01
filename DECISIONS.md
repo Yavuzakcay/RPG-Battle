@@ -13,6 +13,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 **Yorumlar:**
 - **Yay:** "menzilli" silaha da büyüye de uygulanır; yakın dövüş büyü saldırısı +1 almaz.
 - **Akrep:** Unarmed Strike silah sayılmaz. Çok ışınlı büyüde (Eldritch Blast) yalnız ilk isabete; işaret büyünün olayına yazılır. Kritikte zar iki kat (öbür ek zarlar gibi).
+- **Göksel Uyanış (Celestial):** aynı işaret yoluyla 231'den beri büyü saldırısında da turda bir (çok ışınlı büyü, Spiritual Weapon); 230 ve altında ışın başına işlemeye devam eder.
 - **Terazi:** +2, eşyadan gelen konsantrasyon bonusuna eklenir.
 - **Kova:** 30 ft, Yardım'ın üç kullanımında da geçerli (düşmana karşı, dostu sarsma, kontrole yardım).
 - **Boğa:** çoklu sınıfta yalnız Warlock seviyesi; başka geçici can varsa büyüğü kalır (SRD).

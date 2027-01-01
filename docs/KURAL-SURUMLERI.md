@@ -8,7 +8,7 @@ Eski CLAUDE.md'deki tek "Kural sürümü" satırının aynen, sürüm başına b
 
 ## Sürüm 231
 
-231 Görev ASTROLOG-BURC (`src/battle/burcSurum.ts` `BURC_VERSION`; DECISIONS.md ASTROLOG-BURC): Astrolog'un (Warlock `imza_astrolog`) 3. seviye Burç Ruhu: 12 burç (`data/burclar.json`, `src/rules/burc.ts`, `src/battle/burc.ts`; savaşçıda `burc`, etkiler `imza:burc/<id>` reducer sonunda `syncBurc`). Koç ve Boğa savaş başında (`burcBaslat`), Başak `virgo-heal`, Akrep `hitExtras`, Yay saldırı zarı, Kova Yardım. 230 ve altında `burc` savaş başında silinir. Testler `src/battle/burc.test.ts`.
+231 Görev ASTROLOG-BURC (`src/battle/burcSurum.ts` `BURC_VERSION`; DECISIONS.md ASTROLOG-BURC): Astrolog'un (Warlock `imza_astrolog`) 3. seviye Burç Ruhu: 12 burç (`data/burclar.json`, `src/rules/burc.ts`, `src/battle/burc.ts`; savaşçıda `burc`, etkiler `imza:burc/<id>` reducer sonunda `syncBurc`). Koç ve Boğa savaş başında (`burcBaslat`), Başak `virgo-heal`, Akrep `hitExtras`, Yay saldırı zarı, Kova Yardım. Göksel Uyanış'ın ek hasarı büyü saldırısında da turda bir (`buyuIsareti`). 230 ve altında `burc` savaş başında silinir. Testler `src/battle/burc.test.ts`.
 
 ## Sürüm 230
 

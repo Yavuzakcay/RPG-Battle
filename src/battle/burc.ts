@@ -81,6 +81,17 @@ export function burcVurusu(c: Combatant, silahsiz: boolean): { ad: string; zar: 
   const b = c.burc && !silahsiz ? burcGucu(c) : undefined;
   return b?.isabet ? { ad: `Burç Ruhu: ${b.ad.tr}`, zar: b.isabet.zar, tur: b.isabet.tur } : null;
 }
+/**
+ * Büyü saldırısında turda bir kezlik isabet eklerinin işareti (`attack_resolved.traitTurns`): Akrep ve Göksel Uyanış. Sonraki ışın ve
+ * saldırı görür. 230 ve altında yazılmaz (Göksel Uyanış orada ışın başına işler).
+ */
+export const UYANIS_VURUS = 'celestial-strike';
+export function buyuIsareti(state: BattleState, t: Record<string, string> | undefined): { traitTurns?: Record<string, string> } {
+  const e = (state.kuralSurumu ?? 1) >= BURC_VERSION ? Object.entries(t ?? {}).filter(([k]) => k === BURC_VURUS || k === UYANIS_VURUS) : [];
+  return e.length ? { traitTurns: Object.fromEntries(e) } : {};
+}
+/** İşaretin okunduğu savaşçı: 231+ güncel hâli (`actor` büyünün başındaki hâl olabilir). */
+export const isaretSahibi = (state: BattleState, c: Combatant): Combatant => ((state.kuralSurumu ?? 1) >= BURC_VERSION ? state.combatants[c.id] ?? c : c);
 /** Kova: Yardım eylemi bu uzaklıktan. */
 export function burcYardimi(state: BattleState, a: Combatant, b: Combatant): boolean {
   const ft = a.burc ? burcGucu(a)?.yardimFt : undefined;

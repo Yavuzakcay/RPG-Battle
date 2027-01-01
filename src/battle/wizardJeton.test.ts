@@ -51,8 +51,8 @@ describe('WZ-BAGLA çözüm', () => {
 
 describe('BAGLA-3 Warlock ve Sorcerer', () => {
   const cells = (t: { altSiniflar: Record<string, string> }, pre: string, n: number) => ({ got: Object.values(t.altSiniflar).sort(), want: Array.from({ length: n }, (_, i) => `${pre}-${i + 1}`).sort() });
-  it('hücre tabloları: Warlock WL-1..11, Sorcerer SC-1..9, imza/fikstür kimlikleri gerçek', () => {
-    const w = cells(warlock, 'WL', 11); expect(w.got).toEqual(w.want);
+  it('hücre tabloları: Warlock WL-1..13, Sorcerer SC-1..9, imza/fikstür kimlikleri gerçek', () => {
+    const w = cells(warlock, 'WL', 13); expect(w.got).toEqual(w.want);
     const s = cells(sorcerer, 'SC', 9); expect(s.got).toEqual(s.want);
     expect(warlock.altSiniflar).toMatchObject({ gulyabani: 'WL-8', imza_astrolog: 'WL-11', 'fiend-patron': 'WL-1' });
     expect(sorcerer.altSiniflar).toMatchObject({ 'draconic-sorcery': 'SC-1', imza_dunganga: 'SC-9' });
@@ -62,7 +62,7 @@ describe('BAGLA-3 Warlock ve Sorcerer', () => {
   });
   it('jetonlar kesildi: dosyalar var, alt sınıf jetonu atanır; Dragonborn ve boyalı karakter genel jetonda, eksik "<sınıf>-jeton eksik" yazılır', () => {
     const files = new Set(Object.keys(import.meta.glob('../../public/characters/*-warlock-WL-*.webp', { query: '?url', import: 'default' })).concat(Object.keys(import.meta.glob('../../public/characters/*-sorcerer-SC-*.webp', { query: '?url', import: 'default' }))).map((p) => p.split('/').pop()));
-    for (const [t, cls, pre, n] of [[warlock, 'warlock', 'WL', 11], [sorcerer, 'sorcerer', 'SC', 9]] as const) {
+    for (const [t, cls, pre, n] of [[warlock, 'warlock', 'WL', 13], [sorcerer, 'sorcerer', 'SC', 9]] as const) {
       expect(Object.keys(t.irklar)).toContain('dragonborn');
       for (const [race, gens] of Object.entries(t.irklar)) for (const g of gens) for (let i = 1; i <= n; i++) expect(files.has(`${race}-${g}-${cls}-${pre}-${i}.webp`), `${race}-${g}-${cls}-${pre}-${i}`).toBe(true);
     }

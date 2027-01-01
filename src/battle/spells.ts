@@ -131,7 +131,7 @@ import { nesneUzak166, type Uc, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
 import { yanindaYer169 } from './cagriYeri165';
 import { kandirmaBiter } from './imzaSuret';
-import { BURC_VURUS, burcIsabet } from './burc';
+import { burcIsabet, buyuIsareti } from './burc';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -1332,8 +1332,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         damageType: m.damageType ?? '', damageNote: hit ? adj.note : miss?.note ?? null, targetHpAfter: fx.hpAfter, effects: fx.effects,
         ...(siper === 2 || siper === 5 ? { cover: siper } : {}),
         ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
-        // Görev ASTROLOG-BURC: Akrep turda bir (sonraki ışın ve saldırı görür).
-        ...(bonus.traitTurns?.[BURC_VURUS] ? { traitTurns: { [BURC_VURUS]: bonus.traitTurns[BURC_VURUS] } } : {}),
+        ...buyuIsareti(current, bonus.traitTurns),
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
         ...(res.extra ? { bonusDice: res.extra } : {}), ...menzilliIz(t, rangedSpell),
       };
