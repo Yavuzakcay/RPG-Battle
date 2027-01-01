@@ -3000,8 +3000,11 @@
    "size": "H",
    "ac": 22,
    "hp": 520,
-   "speed": 5,
-   "fly": 40,
+   "speed": 30,
+   "fly": 30,
+   "suzulme": {
+    "ft": 5
+   },
    "avatar": "boss/glargin.webp",
    "abilities": {
     "str": 30,

@@ -2328,7 +2328,7 @@
   "glargin/trait:legendary-resistance": "If Glargin fails a saving throw, it can choose to succeed instead (3/Day).",
   "glargin/action:multiattack": "Glargin makes three Grasping Arm attacks.",
   "glargin/action:grasping-arm": "Melee Attack Roll: +17, reach 15 ft. Hit: 19 (2d8 + 10) Bludgeoning damage plus 9 (2d8) Fire damage. If the target is Huge or smaller, it has the Grappled condition (escape DC 24).",
-  "glargin/trait:hover": "It flies and hovers: it doesn't fall even if its Speed is reduced to 0.",
+  "glargin/trait:hover": "It doesn't walk; it hovers at most 5 feet above the ground: Difficult Terrain doesn't slow it, and it doesn't fall even if its Speed is reduced to 0. Melee attacks can reach it.",
   "glargin/action:collapse": "Each creature within 30 feet makes a Constitution saving throw, taking Force damage plus 36 (8d8) Fire damage on a failure or half as much on a success. Save DC 24; damage 44 (8d10).",
   "glargin/bonus:gravity-well": "Each foe within 60 feet makes a DC 24 Strength saving throw or is pulled 20 feet toward it.",
   "glargin/bonus:swallow": "One Large or smaller creature it is grappling makes a DC 24 Strength saving throw or is swallowed: it has the Blinded and Restrained conditions and takes 28 (8d6) Fire damage at the start of its turns. Glargin can hold one creature this way and regurgitates it after taking 50 damage from inside in a single turn.",

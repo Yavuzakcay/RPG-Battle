@@ -4,7 +4,7 @@
  */
 import { gecici209, olay209, var209 } from './etki209';
 import { gecici218, catlakYamasi, catlakta } from './etki218';
-import { SUZULME_ID } from './suzulmeCore';
+import { bossSuzulur, SUZULME_ID } from './suzulmeCore';
 import { kabukIzi } from './elmasKabuk';
 import { omegaYzOn } from './omegaYzSurum';
 import { s178On } from './s178Surum';
@@ -1110,7 +1110,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const img = event.image ? c.fazlar?.[event.phase - 2]?.gorsel : undefined;
       const g = event.guard;
       // Görev MALEK-CAGIRMA (185+): süzülme yürüme hızında; hız değişince süzülme etkisininki de.
-      const fx = event.speedDelta && c.bossProfil?.suzulme
+      const fx = event.speedDelta && bossSuzulur(c)
         ? (c.effects ?? []).map((e) => (e.id === SUZULME_ID ? { ...e, fly: Math.max(0, c.speed + (event.speedDelta ?? 0)) } : e)) : undefined;
       return withCombatant(state, c.id, {
         faz: event.phase,

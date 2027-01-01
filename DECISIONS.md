@@ -2,6 +2,24 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## KOZMIK-IKI: Glargin ve Biçimlenemeyen Sima (kural sürümü 230)
+
+**İstek (kullanıcı, 2026-12-31 ve 2027-01-01):** iki yeni boss. Glargin CR 24, AC 22, 520 HP; Biçimlenemeyen Sima (EN The Unshapen Visage) CR 20, AC 20, 335 HP ve yarı canda iki Sima Parçası. Üç yeni kural onaylı: Açlık, Yüz Alma'nın kurtarması ve üç kişi sınırı, parçaların Sima ile dağılması. Glargin düzeltmesi: Fly 30 ft (hover), alçak süzülme görünümü, can çubuğu figürün altında, yapay zekâ partinin yakınında.
+
+**Güçler var olan yollardan:** tutma, yutma, çekme, Recharge alanları, ölüm patlaması, yarı can fazı, Command, Confusion, efsanevi eylemler ve Corrosive Form. Yeni olan yalnız onaylı üç kural.
+
+**Yorumlar:**
+- **Açlık:** kazanç komut bitince ölçülür; aynı komutta birden çok düşman iyileşirse en çok kazanan sayılır. Yarısı aşağı yuvarlanır. Geçici can sayılmaz. Hak her turda yenilenir.
+- **Süzülme 5 ft:** istek "en çok 10 ft" ve "yakın dövüşçüler vurabilsin" idi. 10 ft'te 5 ft erişimli silah ulaşmıyor, 5 ft'te ulaşıyor; sınır bu yüzden 5 ft (Malek'in süzülmesiyle aynı sistem). Lav, asit ve uçurum üstünde turunu bitirmez.
+- **Sima çoklu saldırısı:** önce dokunaçla çeker, sonra iki Yalancı Kol vurur.
+- **Akış (efsanevi):** fırsat saldırısı doğurmaz. Öbür türlü motor 60 ft'lik dokunacı "erişimde" sayıp yürümüyordu.
+- **Corrosive Form:** 229'a dek kalıcı büyülü silahı da aşındırıyordu; 230'dan beri bütün oozelarda yalnız büyüsüz silah. Eski savaşlar aynen.
+- **Ölçüm seviyesi:** dört kişilik partinin SRD High bütçesine en yakın seviye Sima için 14 (24.800 / 25.000 XP). Glargin 20'de ölçüldü: bütçede 18 ile 19 arasında.
+
+**Eklenmedi:** büyüsüz zırhın aşınması. Motor savaşçının zırhının büyülü olup olmadığını bilmiyor; var olan zırh aşındırma kuralı büyülü zırhı da aşındırıyor.
+
+**Görünüm:** yeşil zeminden kesim, Glargin'in taşları duruyor, Sima'nın arka kolu opak. Can çubuğu yalnız bu iki görselde figürün altına alındı; öbür Huge bosslarda çubuk eskisi gibi figürün ortasında.
+
 ## GLARGIN-MIDE: midede bağışıklık, direnç ve Geğirti (kural sürümü 229)
 
 **İstek (kullanıcı, 2026-12-31):** Glargin'in mide kuralına iki ek; 228 ve altı aynen. (1) Bağışıklık ve direnç mide hesabından önce, dolu ve boş midede aynı: bütün hasar türlerine ve durumlarına bağışık büyü işlemez ve mideye gitmez; bağışık parça sayılmaz; kalan bütün hasar türlerine dirençliyse yarı yer (yukarı, en az 1); yutma sınırı ve Hazım gerçek seviyeden. (2) 6. seviyede Geğirti (EN Belch): bonus eylemle yeterlilik bonusu kadar yer (en çok midedeki), kısa ya da uzun dinlenmede bir kez; yapay zekâ en çok 3 boş yer kaldıysa ve büyü yapabilen düşman varsa kullanır. (3) Kart ve günlük metinleri; Binbir Suret'in Kimliksiz kartında "Charmed olmazsın; bu, hasara karşı koruma sağlamaz."

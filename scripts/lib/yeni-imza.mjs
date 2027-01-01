@@ -334,7 +334,7 @@ export const IMZA = {
       { id: 'drift', tr: 'Süzülüş', en: 'Drift', kind: 'strike', attack: 'Grasping Arm', halfMove: true },
     ],
     calisan: (T) => [
-      ['trait', 'Hover', 'Uçar ve süzülür: hızı sıfıra inse de düşmez.', 'It flies and hovers: it doesn\'t fall even if its Speed is reduced to 0.'],
+      ['trait', 'Hover', 'Yürümez, yerin en çok 5 ft üstünde süzülür: zorlu arazi onu yavaşlatmaz, hızı sıfıra inse de düşmez. Yakın dövüşle vurulabilir.', 'It doesn\'t walk; it hovers at most 5 feet above the ground: Difficult Terrain doesn\'t slow it, and it doesn\'t fall even if its Speed is reduced to 0. Melee attacks can reach it.'],
       ['action', 'Collapse (Recharge 5–6)', '30 ft içindeki her yaratık CON kurtarma zarı atar; kaybeden güç hasarı ve ayrıca 8d8 ateş hasarı alır, başaran yarısını.',
         'Each creature within 30 feet makes a Constitution saving throw, taking Force damage plus 36 (8d8) Fire damage on a failure or half as much on a success.'],
       ['bonus', 'Gravity Well', `60 ft içindeki her düşman STR kurtarma zarı atar (DC ${T.dc}); kaybeden 20 ft ona doğru çekilir.`, `Each foe within 60 feet makes a DC ${T.dc} Strength saving throw or is pulled 20 feet toward it.`],

@@ -146,7 +146,7 @@ export const YARATIKLAR = [
     sabit: { ac: 13, hp: 45, atk: 5, dc: 11, tur: 15, vurus: 1 }, saldiri: [['Bites', 'Isırıklar', 'piercing', 4, { zarN: 2 }]] },
   // Görev KOZMIK-IKI: iki Warlock hamisi (kullanıcı onaylı AC ve can; saldırı, DC ve vuruş hasarı SRD'nin aynı CR'deki canavarları: Ancient
   // Gold/Red Dragon CR 24, Ancient White/Brass Dragon ve Pit Fiend CR 20) ve Sima'nın parçası. `ozelAd`: adın önüne tanımlık gelmez.
-  { id: 'glargin', en: 'Glargin', tr: 'Glargin', ozelAd: true, rol: 'boss', size: 'H', tur: 'aberration', cr: 24, tema: 'Derinlikler', ortam: [...new Set([...DERINLIK, ...VOLKAN])], hiz: { yurume: 5, ucma: 40 },
+  { id: 'glargin', en: 'Glargin', tr: 'Glargin', ozelAd: true, rol: 'boss', size: 'H', tur: 'aberration', cr: 24, tema: 'Derinlikler', ortam: [...new Set([...DERINLIK, ...VOLKAN])], hiz: { ucma: 30 }, suzulme: 5,
     yetenek: { dex: 10, int: 18, wis: 18, cha: 22 }, sabit: { ac: 22, hp: 520, atk: 17, dc: 24, tur: 86, vurus: 3 }, saldiri: [['Grasping Arm', 'Kavrayan Kol', 'bludgeoning', 8, { zarN: 2, erisim: 15 }]] },
   { id: 'bicimlenemeyen-sima', en: 'The Unshapen Visage', tr: 'Biçimlenemeyen Sima', ozelAd: true, rol: 'boss', size: 'H', tur: 'ooze', cr: 20, tema: 'Derinlikler', ortam: [...DERINLIK, ...BATAKLIK], hiz: { yurume: 30 }, lr: 2,
     karanlikGorus: 120, yetenek: { dex: 8, int: 16, wis: 18, cha: 20 }, sabit: { ac: 20, hp: 335, atk: 14, dc: 21, tur: 72, vurus: 3 },
@@ -321,7 +321,7 @@ function kayit(y) {
   const turHasar = attacks.reduce((t, a) => t + (a.repeat * (avg(a.damageDice) + (a._ekZar ? avg(a._ekZar) : 0))), 0);
   const lr = boss ? y.lr ?? lrOf(y.cr) : 0;
   const yuzucu = !!y.hiz?.yuzme;
-  const hiz = y.hiz?.yurume ?? B.hiz;
+  const hiz = y.hiz?.yurume ?? (y.suzulme ? y.hiz.ucma : B.hiz);
   const multi = n > 1;
   const cokluMetin = (dil) => {
     const parts = attacks.filter((a) => a.repeat > 0).map((a) => (dil === 'en' ? `${SAYI_EN[a.repeat]} ${a.name} attack${a.repeat > 1 ? 's' : ''}` : `${SAYI_TR[a.repeat]} ${a.name}`));
@@ -385,7 +385,7 @@ function kayit(y) {
   return {
     y, T, turHasar, lr,
     rec: {
-      id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(y.hiz?.ucma ? { fly: y.hiz.ucma } : {}), ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
+      id: y.id, name: y.en, size: y.size, ac: T.ac, hp: T.hp, speed: hiz, ...(y.hiz?.ucma ? { fly: y.hiz.ucma } : {}), ...(y.suzulme ? { suzulme: { ft: y.suzulme } } : {}), ...(yuzucu ? { swim: y.hiz.yuzme } : {}),
       ...(y.jeton ? { avatar: y.jeton.dosya, jetonOlcek: y.jeton.olcek } : y.jetonOlcek ? { jetonOlcek: y.jetonOlcek } : {}),
       abilities: ab,
       ...(boss ? { saves: Object.fromEntries([y.ana ?? 'str', 'con', 'wis'].map((k) => [k, mod(ab[k]) + pb])) } : {}),
@@ -448,7 +448,7 @@ for (const d of DEFS) {
 }
 const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
 
-const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'swim', 'avatar', 'eyerli', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
+const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'suzulme', 'swim', 'avatar', 'eyerli', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
   'packTactics', 'faz2', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
@@ -528,7 +528,7 @@ const efs = efsaneviYaz(DEFS.map((d) => ({ id: d.y.id, efsanevi: d.efsanevi })),
 // Belgenin üretilen bölümü: taban stat tablosu.
 const satir = (d) => {
   const R = d.rec;
-  const hiz = [`${R.speed} ft`, ...(R.fly ? [`uçma ${R.fly}`] : []), ...(R.swim ? [`yüzme ${R.swim}`] : []), ...(d.dex.kazma ? [`kazma ${d.dex.kazma}`] : [])].join(', ');
+  const hiz = [...(R.suzulme ? [] : [`${R.speed} ft`]), ...(R.fly ? [`uçma ${R.fly}`] : []), ...(R.swim ? [`yüzme ${R.swim}`] : []), ...(d.dex.kazma ? [`kazma ${d.dex.kazma}`] : [])].join(', ');
   const atk = R.attacks.map((a) => `${a.name} ${a.damageDice}${a.repeat > 1 ? ` ×${a.repeat}` : a.repeat === 0 ? ' (tek)' : ''}`).join('; ');
   return `| ${d.y.id} | ${d.y.en} / ${d.y.tr} | ${ROL_AD[d.y.rol]} | ${d.y.size} | ${d.y.tur} | ${d.y.cr} | ${R.ac} | ${R.hp} | +${d.T.atk} | ${d.T.dc} | ${d.T.tur} / ${d.turHasar} | ${hiz} | ${atk} | ${d.lr || '—'} | ${d.y.tema} |`;
 };

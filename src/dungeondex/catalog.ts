@@ -649,7 +649,7 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
     const speed0 = typeof m.speed === 'number' ? (srd?.toprakBukme ? `${L.speedKind.earthBend} ${L.ft(m.speed)}` : L.ft(m.speed)) : String(m.speed);
     // KATALOG-F2: katalog canavarında uçuş, yüzme, tırmanma ve süzülme de yazılır (METIN-DUZELT PR B: `dex` alanında yoksa savaşın okuduğu "Hız:" notundan).
     const tirmanma = srd?.tirmanma ?? hizNotu(m, 'Climb'), kazma = srd?.kazma ?? hizNotu(m, 'Burrow');
-    const speed = !kat ? speed0 : [speed0, ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
+    const speed = !kat ? speed0 : [...(m.suzulme ? [] : [speed0]), ...(m.fly ? [`${L.speedKind.fly} ${L.ft(m.fly)}`] : []), ...(m.swim ? [`${L.speedKind.swim} ${L.ft(m.swim)}`] : []),
       ...(tirmanma ? [`${L.speedKind.climb} ${L.ft(tirmanma)}`] : []), ...(kazma ? [`${L.speedKind.burrow} ${L.ft(kazma)}`] : []),
       ...(srd?.suzulme || suzulur(m) ? [L.speedKind.hover] : [])].join(' · ');
     const duyu = Object.entries(monsterSenses(m) ?? {}).map(([k, ft]) => `${cap(k)} ${L.ft(ft)}`);

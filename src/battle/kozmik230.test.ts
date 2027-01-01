@@ -14,6 +14,9 @@ import { chooseCommand } from './ai';
 import { legendaryOf, k19Legendary } from './boss';
 import { combatantFromMonster, combatantFromSheet, setDefaultRuleVersion } from './create';
 import { replay } from './index';
+import { altitudeCapFt } from './altitude';
+import { hovers } from './flight';
+import { bossFigure } from '../ui/tokenSize';
 import { KOZMIK_VERSION } from './kozmikSurum';
 import { buyucu, mk, o, olay, yaratikSahnesi, zar, type Kur, type Sahne, type Yaratik } from './metinKit';
 import { applyEvents } from './reduce';
@@ -48,6 +51,44 @@ describe('kayıt', () => {
     expect(legendaryOf(r.state, r.c('X'))?.uses).toBe(3);
     expect(r.c('X').traits).toContain('hover');
     expect(sima().c('X').effects?.flatMap((e) => e.immune ?? [])).not.toContain('Blinded');
+  });
+});
+
+describe('Glargin: süzülme', () => {
+  const KILIC = { label: 'Kılıç', attackBonus: 9, damage: '1d8', damageType: 'slashing', ranged: false, spell: false, tag: 'kılıç' } as never;
+  it('uçuş 30 ft, yürümez; en çok 5 ft yükselir, orada 5 ft erişimle vurulur; 229 kaydında süzülme yok', () => {
+    const r = glargin();
+    expect([r.c('X').speed, hovers(r.c('X')), altitudeCapFt(r.state, r.c('X'))]).toEqual([30, true, 5]);
+    expect(r.yap({ type: 'vertical_move', actorId: 'X', toFt: 10 } as Command).hata).toBeDefined();
+    expect(r.yap({ type: 'vertical_move', actorId: 'X', toFt: 5 } as Command).hata).toBeUndefined();
+    expect(r.c('X').altitudeFt).toBe(5);
+    r.turaGel('A');
+    expect(r.yap({ type: 'attack', actorId: 'A', targetId: 'X', option: KILIC }).hata).toBeUndefined();
+    expect(combatantFromMonster(getMonster('glargin'), { id: 'q', kuralSurumu: ONCE }).suzulur).toBeUndefined();
+  });
+  it('zorlu arazi yavaşlatmaz; hızı sıfıra inse de, sersemlese de düşmez', () => {
+    const tiles = Array.from({ length: 15 }, () => 't'.repeat(24));
+    const yol = (r: S) => r.yap({ type: 'move', actorId: 'X', to: o(5, 11) });
+    const g = glargin({}, { tiles, place: { A: o(12, 5), C: o(20, 12) } });
+    expect(yol(g).hata).toBeUndefined();
+    const v = sima({}, { tiles, place: { A: o(12, 5), C: o(20, 12) } });
+    expect(yol(v).hata).toBeDefined();
+    const d = glargin({ X: { conditions: ['Stunned'] } });
+    d.yama('X', { altitudeFt: 5, conditions: ['Stunned'] });
+    const once = d.c('X').hp;
+    d.turaGel('B');
+    expect([d.c('X').hp, d.events.some((e) => e.type === 'map_effect' && e.targetId === 'X')]).toEqual([once, false]);
+  });
+  it('yapay zekâ partiden kaçmaz: yükselmez, uzaktayken yaklaşır', () => {
+    const r = glargin({}, { place: { A: o(18, 5), B: o(19, 7), C: o(19, 3) } });
+    const uzak = mesafe(r, 'X', 'A');
+    for (let i = 0; i < 12 && r.sira() === 'X' && r.state.status === 'active'; i++) { const s = r.yap(chooseCommand(r.state)); if (s.hata) break; }
+    expect(Math.min(mesafe(r, 'X', 'A'), mesafe(r, 'X', 'B'), mesafe(r, 'X', 'C'))).toBeLessThan(uzak);
+    expect(r.events.some((e) => e.type === 'altitude_changed' && e.targetId === 'X' && e.altitudeFt > 5)).toBe(false);
+  });
+  it('görünüm: iki bossun can çubuğu figürün altında; Sima süzülmez', () => {
+    for (const id of ['glargin', 'bicimlenemeyen-sima']) expect(bossFigure(getMonster(id).avatar)?.ayakta, id).toBe(true);
+    expect(hovers(sima().c('X'))).toBe(false);
   });
 });
 

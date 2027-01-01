@@ -1331,6 +1331,8 @@ export interface Combatant {
    * Efsanevi eylemler (`legendaryOf`), YZ bayrakları, tetikler, görsel ve CR buradan okunur (`bossProfil.ts`).
    */
   bossProfil?: import('./bossProfil').BossProfil;
+  /** Görev KOZMIK-IKI (230+): kaydından süzülen canavar (`Monster.suzulme`; kurallar `suzulmeCore.ts`). */
+  suzulur?: true;
   /**
    * Görev DUSMAN-KAGIT-2B: kâğıt bossun bağlı katalog kaydı (`data/katalog-gucler.json`; profilin `katalog` alanından, yalnız
    * B aşamasından sonra kurulumda yazılır: A'da kurulan savaşçıda yok, eski kayıt aynı çözülür). Okuma `gucKimligi`.
