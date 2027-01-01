@@ -2098,11 +2098,11 @@
     "kind": "swallow",
     "single": true,
     "save": "str",
-    "dc": 24,
+    "dc": 22,
     "dice": "8d6",
     "type": "fire",
     "escapeDamage": 50,
-    "escapeDc": 24,
+    "escapeDc": 22,
     "maxSize": "L"
    },
    {
@@ -2117,7 +2117,7 @@
      "pullFt": 20,
      "save": {
       "ability": "str",
-      "dc": 24
+      "dc": 22
      }
     }
    }
@@ -2126,7 +2126,7 @@
    "deathBurst": {
     "radiusFt": 30,
     "save": "dex",
-    "dc": 24,
+    "dc": 22,
     "dice": "14d6",
     "type": "radiant",
     "half": true

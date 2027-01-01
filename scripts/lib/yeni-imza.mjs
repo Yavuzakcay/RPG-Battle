@@ -329,7 +329,7 @@ export const IMZA = {
       passive: { deathBurst: { radiusFt: 30, save: 'dex', dc: T.dc, dice: '14d6', type: 'radiant', half: true } },
     }),
     efsanevi: [
-      { id: 'drag-in', tr: 'İçe Çek', en: 'Drag In', kind: 'pull', save: 'str', dc: 24, rangeFt: 60, pullFt: 30, oncePerTurn: true },
+      { id: 'drag-in', tr: 'İçe Çek', en: 'Drag In', kind: 'pull', save: 'str', dc: 22, rangeFt: 60, pullFt: 30, oncePerTurn: true },
       { id: 'grasping-arm', tr: 'Kavrayan Kol', en: 'Grasping Arm', kind: 'strike', attack: 'Grasping Arm' },
       { id: 'drift', tr: 'Süzülüş', en: 'Drift', kind: 'strike', attack: 'Grasping Arm', halfMove: true },
     ],

@@ -147,7 +147,7 @@ export const YARATIKLAR = [
   // Görev KOZMIK-IKI: iki Warlock hamisi (kullanıcı onaylı AC ve can; saldırı, DC ve vuruş hasarı SRD'nin aynı CR'deki canavarları: Ancient
   // Gold/Red Dragon CR 24, Ancient White/Brass Dragon ve Pit Fiend CR 20) ve Sima'nın parçası. `ozelAd`: adın önüne tanımlık gelmez.
   { id: 'glargin', en: 'Glargin', tr: 'Glargin', ozelAd: true, rol: 'boss', size: 'H', tur: 'aberration', cr: 24, tema: 'Derinlikler', ortam: [...new Set([...DERINLIK, ...VOLKAN])], hiz: { ucma: 30 }, suzulme: 5,
-    yetenek: { dex: 10, int: 18, wis: 18, cha: 22 }, sabit: { ac: 22, hp: 520, atk: 17, dc: 24, tur: 86, vurus: 3 }, saldiri: [['Grasping Arm', 'Kavrayan Kol', 'bludgeoning', 8, { zarN: 2, erisim: 15 }]] },
+    yetenek: { dex: 10, int: 18, wis: 18, cha: 22 }, sabit: { ac: 22, hp: 430, atk: 17, dc: 22, tur: 86, vurus: 3 }, saldiri: [['Grasping Arm', 'Kavrayan Kol', 'bludgeoning', 8, { zarN: 2, erisim: 15 }]] },
   { id: 'bicimlenemeyen-sima', en: 'The Unshapen Visage', tr: 'Biçimlenemeyen Sima', ozelAd: true, rol: 'boss', size: 'H', tur: 'ooze', cr: 20, tema: 'Derinlikler', ortam: [...DERINLIK, ...BATAKLIK], hiz: { yurume: 30 }, lr: 2,
     karanlikGorus: 120, yetenek: { dex: 8, int: 16, wis: 18, cha: 20 }, sabit: { ac: 20, hp: 335, atk: 14, dc: 21, tur: 72, vurus: 3 },
     tekrar: [1, 2], saldiri: [['Lashing Tendril', 'Kamçı Dokunaç', 'bludgeoning', 6, { zarN: 2, erisim: 60 }], ['Pseudopod', 'Yalancı Kol', 'bludgeoning', 8, { zarN: 2, erisim: 15 }]] },

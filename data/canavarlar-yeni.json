@@ -2999,7 +2999,7 @@
    "name": "Glargin",
    "size": "H",
    "ac": 22,
-   "hp": 520,
+   "hp": 430,
    "speed": 30,
    "fly": 30,
    "suzulme": {
@@ -3032,7 +3032,7 @@
      "damage": "19 (2d8 + 10) Bludgeoning damage plus 9 (2d8) Fire damage.",
      "damageDice": "2d8+10",
      "damageType": "bludgeoning",
-     "rider": "The target has the Grappled condition (escape DC 24)",
+     "rider": "The target has the Grappled condition (escape DC 22)",
      "ranged": false,
      "reachFt": 15,
      "repeat": 3
@@ -3040,10 +3040,10 @@
     {
      "name": "Collapse",
      "bonus": 0,
-     "damage": "Constitution Saving Throw: DC 24, each creature in a 30-foot Emanation originating from it. Failure: 44 (8d10) Force damage. Success: Half damage.",
+     "damage": "Constitution Saving Throw: DC 22, each creature in a 30-foot Emanation originating from it. Failure: 44 (8d10) Force damage. Success: Half damage.",
      "save": {
       "ability": "con",
-      "dc": 24,
+      "dc": 22,
       "halfOnSave": true
      },
      "ranged": true,
@@ -3087,11 +3087,11 @@
       }
      ],
      "grapple": {
-      "escapeDc": 24,
+      "escapeDc": 22,
       "restrained": false,
       "maxSize": "H"
      },
-     "text": "The target has the Grappled condition (escape DC 24)",
+     "text": "The target has the Grappled condition (escape DC 22)",
      "status": "uygulandı"
     }
    },
@@ -6746,9 +6746,9 @@
    "cr": 24,
    "rol": "boss",
    "ac": 22,
-   "hp": 520,
+   "hp": 430,
    "atk": 17,
-   "dc": 24,
+   "dc": 22,
    "tur": 86,
    "vurus": 3,
    "turGercek": 84,

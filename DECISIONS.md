@@ -14,6 +14,7 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Sima çoklu saldırısı:** önce dokunaçla çeker, sonra iki Yalancı Kol vurur.
 - **Akış (efsanevi):** fırsat saldırısı doğurmaz. Öbür türlü motor 60 ft'lik dokunacı "erişimde" sayıp yürümüyordu.
 - **Corrosive Form:** 229'a dek kalıcı büyülü silahı da aşındırıyordu; 230'dan beri bütün oozelarda yalnız büyüsüz silah. Eski savaşlar aynen.
+- **Glargin'in ayarı (iki hak da kullanıldı):** istenen 520 can ve DC 24 ile partinin içinde süzülürken parti %21 kazandı. 460 can + DC 22 → %44; 430 can + DC 22 → %57 (hedef %45–70). AC, isabet ve hasar aynı. Sima ayarsız %57.
 - **Ölçüm seviyesi:** dört kişilik partinin SRD High bütçesine en yakın seviye Sima için 14 (24.800 / 25.000 XP). Glargin 20'de ölçüldü: bütçede 18 ile 19 arasında.
 
 **Eklenmedi:** büyüsüz zırhın aşınması. Motor savaşçının zırhının büyülü olup olmadığını bilmiyor; var olan zırh aşındırma kuralı büyülü zırhı da aşındırıyor.

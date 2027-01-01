@@ -40,7 +40,7 @@ const mesafe = (r: S, a: string, b: string) => Math.abs((r.c(a).pos?.col ?? 0) -
 describe('kayıt', () => {
   it('onaylı sayılar, tür ve boy; efsanevi eylem 3, Legendary Resistance 3 / 2', () => {
     const g = getMonster('glargin'), v = getMonster('bicimlenemeyen-sima'), p = getMonster('sima-parcasi');
-    expect([g.cr, g.ac, g.hp, g.size, g.creatureType]).toEqual(['24', 22, 520, 'H', 'aberration']);
+    expect([g.cr, g.ac, g.hp, g.size, g.creatureType]).toEqual(['24', 22, 430, 'H', 'aberration']);
     expect([v.cr, v.ac, v.hp, v.size, v.creatureType]).toEqual(['20', 20, 335, 'H', 'ooze']);
     expect([p.cr, p.size, p.creatureType]).toEqual(['5', 'L', 'ooze']);
     for (const [id, lr] of [['glargin', 3], ['bicimlenemeyen-sima', 2], ['sima-parcasi', 0]] as const) {
@@ -114,7 +114,7 @@ describe('Glargin', () => {
   it('Açlık: uzaktaki, geçici can, tam can ve 229 savaşı tetiklemez', () => {
     expect(sifa(V, true).r.c('X').hp).toBe(300);
     expect(sifa(ONCE).r.c('X').hp).toBe(300);
-    expect(sifa(V, false, 520).r.c('X').hp).toBe(520);
+    expect(sifa(V, false, 430).r.c('X').hp).toBe(430);
     const r = glargin({ X: { hp: 300 }, B: buyucu(['False Life']) }, { place: { B: o(9, 5) } });
     r.turaGel('B'); r.yama('X', { hp: 300 });
     const ev = r.yap({ type: 'cast_spell', actorId: 'B', spellName: 'False Life', targetId: 'B' } as Command);

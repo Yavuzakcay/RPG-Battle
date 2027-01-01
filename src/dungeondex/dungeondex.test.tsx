@@ -48,11 +48,11 @@ describe('Dungeondex kataloğu', () => {
       // UNUTULANLAR-1: Mahşer'in sekiz iblisi ve sekiz meleği.
       'hodbin', 'haris', 'hasid', 'gazab', 'atalet', 'semiz', 'fettan', 'cebin', 'yavuz', 'yalin', 'armagan', 'candan', 'rafet', 'mahir', 'mutedil', 'duru']);
     // Görev KESIM-VE-EKLEME: + 35 yeni yaratık (`data/canavarlar-yeni.json`; Kaşgarlı Mamut NPC, kaydı yok).
-    // Görev KESIM-VE-EKLEME B: + 26 füzyon, Görev FUZYON-50: + 20 (`data/canavarlar-fuzyon.json`, Görev FUZYON-56: + 6, Görev BINEK-DENIZ-HAVA: + 5 ve iki kuş, Görev BIYOM-BINEK: + 5 ve sekiz yaratık); hiçbir SRD hayvanı düşmez.
+    // Görev KESIM-VE-EKLEME B: + 26 füzyon, Görev FUZYON-50: + 20 (`data/canavarlar-fuzyon.json`, Görev FUZYON-56: + 6, Görev BINEK-DENIZ-HAVA: + 5 ve iki kuş, Görev BIYOM-BINEK: + 5 ve sekiz yaratık, Görev KOZMIK-IKI: + 3 yaratık); hiçbir SRD hayvanı düşmez.
     // Görev CUGGUL-KAYIT: + 36 Cuggul (`data/canavarlar-cuggul.json`).
     // Görev MALEK-CAGIRMA: + Çekirdek Kulu (tek kayıt, altı görünüm; Yankı yok).
     const yeni = new Set([...yeniMonsters(), ...fuzyonMonsters(), ...cuggulMonsters()].map((m) => m.id).concat('cekirdek-kulu'));
-    expect(yeni.size).toBe(35 + 26 + 20 + 6 + 36 + 1 + 7 + 13);
+    expect(yeni.size).toBe(35 + 26 + 20 + 6 + 36 + 1 + 7 + 13 + 3);
     expect(dex.canavar.find((e) => e.id === 'cekirdek-kulu')!.views).toHaveLength(6);
     expect(dex.canavar.some((e) => e.id === 'cekirdek-yankisi')).toBe(false);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);

@@ -87,7 +87,7 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | lava-seadragon | Lava Seadragon / Lav Ejderi | sıradan | H | beast | 6 | 16 | 125 | +8 | 15 | 41 / 41 | 30 ft | Bite 4d8+5; Tail 3d8+5; Magma Jet 6d8 (tek) | — | Volkan |
 | lava-seadragon-elder | Elder Lava Seadragon / Ulu Lav Ejderi | sıradan | H | beast | 12 | 18 | 200 | +12 | 18 | 76 / 76 | 30 ft | Bite 6d10+8; Tail 6d8+8; Magma Jet 10d8 (tek) | — | Volkan |
 | swarm-of-cinder-piranhas | Swarm of Cinder Piranhas / Köz Pirana Sürüsü | sürü | M | beast | 2 | 13 | 45 | +5 | 11 | 15 / 15 | 5 ft | Bites 2d4+3 | — | Volkan |
-| glargin | Glargin / Glargin | boss | H | aberration | 24 | 22 | 520 | +17 | 24 | 86 / 84 | uçma 30 | Grasping Arm 2d8+10 ×3; Collapse 8d10 (tek) | 3 | Derinlikler |
+| glargin | Glargin / Glargin | boss | H | aberration | 24 | 22 | 430 | +17 | 22 | 86 / 84 | uçma 30 | Grasping Arm 2d8+10 ×3; Collapse 8d10 (tek) | 3 | Derinlikler |
 | bicimlenemeyen-sima | The Unshapen Visage / Biçimlenemeyen Sima | boss | H | ooze | 20 | 20 | 335 | +14 | 21 | 72 / 69 | 30 ft | Lashing Tendril 2d6+8; Pseudopod 2d8+8 ×2; Gaze 12d10 (tek) | 2 | Derinlikler |
 | sima-parcasi | Visage Fragment / Sima Parçası | sıradan | L | ooze | 5 | 16 | 101 | +7 | 14 | 34 / 36 | 30 ft | Pseudopod 2d6+4 ×2 | — | Derinlikler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
