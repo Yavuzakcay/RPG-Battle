@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## 2027-01-01 — YUZEY-ASIT: asit gölü tek şekil olarak çizilir (yalnız görünüm)
+
+- Bitişik altıgenler (tek altıgen de) aynı yöntemle tek göl: kıyı dış sınırdan hesaplanır, yumuşatılır ve dünya koordinatlı gürültüyle dalgalanır (`src/ui/surfaceLake.ts`); taş kenar yok, parlak sarı-yeşil çizgi ve dışında yumuşak yanık izi.
+- İç dolgu: su dokusunun asit yeşiline boyanmış kopyası (`doku/asit-su-1|2`, `scripts/asit-doku.py`; su dosyaları aynı) ve seyrek, kodla çizilen kabarcıklar. Kaynak asit çizimleri (iri pikselli) oyunda kullanılmaz; `yuzey-asit-1..3` kesimi PR’a girmedi.
+- Yanındaki başka yüzey dış sınır sayılır: asit geçiş maskesine ve şeritlere girmez. Diğer yüzeylerin çizimi aynı.
+- Dungeondex görsel eşlemesinde asit yüzeyi kaydı yok. Kural, hasar, kural sürümü ve kayıt sürümü değişmedi.
+
 ## 2027-01-01 — UC-ALT-GORSEL: Dans Koleji, Binbir Suret ve Glargin görselleri (yalnız görünüm)
 
 - 60 jeton: Dans = bard ID10, Binbir Suret = warlock WL-12, Glargin = warlock WL-13 (yeni hücreler; var olan jetona yazılmadı). Kesim `scripts/jeton-uc-alt-gorsel.py`.

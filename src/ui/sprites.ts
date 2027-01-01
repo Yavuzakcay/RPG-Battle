@@ -26,11 +26,13 @@ export interface DokuLayer { dosya: string; ayna?: Ayna; kural?: 'ic' | 'oran'; 
 export interface DokuEntry { dosya?: string | string[]; karo?: number; kesit?: number[]; boyut?: number[]; ayna?: Ayna; katmanlar?: DokuLayer[];
   /** Görev YUZEY-GAZ-DOKU: gaz parçaları (dikişsiz saydam kesimler; kenar altıgeni seyrek, iç altıgen yogun). */
   parcalar?: { seyrek: string[]; yogun?: string[] } }
-export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry;
+export interface Entry { sprites: Variant[]; opacity?: number; scale?: number; renk?: string; soft?: boolean; anim?: SpriteAnim; ms?: number; tur?: string; dolgu?: 'opak' | 'yari'; tabanOpak?: number; kenar?: string; doku?: DokuEntry; gol?: LakeLook;
   /** Görev NESNE-DURUM-BAGLA (yalnız nesne): çizilen durumlar (`<taban>-<durum>` dosyası). */
   durumlar?: string[] }
 
 const HAVE = new Set<string>((mevcut as { sprites: string[] }).sprites);
+/** Görev YUZEY-ASIT: tek göl çizimi (`zones.*.gol`): kıyı biçimi (hexW katı) ve çizgi, yanık izi, kabarcık renkleri; iç dolgu türün `doku`su. */
+export interface LakeLook { yumusat: number; kivrim: number; cizgi: number[]; isik: string; iz: string; kabarcik: string }
 /** Görev YUZEY-HEX-2: `public/sprites/doku/` dosyaları (`doku/<ad>`; `npm run sprite-ice -- --doku`). */
 const HAVE_DOKU = new Set<string>((mevcut as { doku?: string[] }).doku ?? []);
 /** Doku dosyası var mı: `sprites/doku/<ad>` listede olmalı; başka yollar (eski efekt dokusu) denetlenmez. */
@@ -263,6 +265,8 @@ export interface ZoneLook {
   layer: SurfaceLayerKind;
   texture: SurfaceTexture | null;
   color: string; soft: boolean; opacity: number; scale: number; anim: SpriteAnim; patches: ZonePatch[];
+  /** Görev YUZEY-ASIT: bitişik altıgenleri tek göl (yalnız dış sınırda kenar). */
+  lake?: LakeLook | null;
   /** Kuyruk 16 K16A: tür (öncelik), opak dolgu mu, taban opaklığı, iç kenar çizgisi. */
   kind: string; solid: boolean; baseAlpha: number; edgeLine: string | null;
 }
@@ -288,6 +292,7 @@ export function zoneLook(z: Pick<SpellZone, 'surface' | 'spellId'>, hexes: reado
   const style = surfaceStyle(kind);
   return {
     style, layer: surfaceLayerOf(kind), texture: textureOf(entry, list, anim === 'flicker', haveDoku), color: style.renk, soft: !!entry.soft, opacity: entry.opacity ?? 1, scale: entry.scale ?? 1.5, anim, patches,
+    lake: entry.gol ?? null,
     kind: entry.tur ?? zoneKey(z), solid, baseAlpha: entry.tabanOpak ?? (solid ? 1 : 0.45), edgeLine: entry.kenar ?? null,
   };
 }
