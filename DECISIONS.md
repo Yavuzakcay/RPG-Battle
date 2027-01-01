@@ -17,6 +17,8 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 - **Glargin'in ayarı (iki hak da kullanıldı):** istenen 520 can ve DC 24 ile partinin içinde süzülürken parti %21 kazandı. 460 can + DC 22 → %44; 430 can + DC 22 → %57 (hedef %45–70). AC, isabet ve hasar aynı. Sima ayarsız %57.
 - **Ölçüm seviyesi:** dört kişilik partinin SRD High bütçesine en yakın seviye Sima için 14 (24.800 / 25.000 XP). Glargin 20'de ölçüldü: bütçede 18 ile 19 arasında.
 
+**Ek (kullanıcı, 2027-01-01):** Vaşincap Large yerine Small (`scripts/fuzyon-canavarlar.ts` istisnası); 229 ve altındaki savaşlarda Large kalır (`data/srd-duzeltme.json`). CR, can, AC, hız ve saldırılar aynı.
+
 **Eklenmedi:** büyüsüz zırhın aşınması. Motor savaşçının zırhının büyülü olup olmadığını bilmiyor; var olan zırh aşındırma kuralı büyülü zırhı da aşındırıyor.
 
 **Görünüm:** yeşil zeminden kesim, Glargin'in taşları duruyor, Sima'nın arka kolu opak. Can çubuğu yalnız bu iki görselde figürün altına alındı; öbür Huge bosslarda çubuk eskisi gibi figürün ortasında.

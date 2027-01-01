@@ -57,7 +57,7 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.canavar.some((e) => e.id === 'cekirdek-yankisi')).toBe(false);
     expect(dex.canavar).toHaveLength(330 + muhur.size + kadim.size + boss.size + yeni.size);
     // MONSTER-BOSS-DENGE: + 5 Kadim mücevher evresi; toplam 390. KESIM-VE-EKLEME: + 35.
-    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20 + 6 + 7 + 36 + 1 + 16 + 7 + 13);
+    expect(dex.canavar).toHaveLength(390 + 35 + 26 + 20 + 6 + 7 + 36 + 1 + 16 + 7 + 13 + 3);
     expect(dex.canavar.filter((e) => gizli.has(e.id))).toEqual([]);
     for (const e of dex.canavar) if (!kadim.has(e.id) && !muhur.has(e.id) && !boss.has(e.id) && !yeni.has(e.id)) expect((srdMonsters.monsters as Record<string, unknown>)[e.id], e.id).toBeDefined();
     const armorCount = armor.filter((a) => (a as { srd?: string }).srd).length;

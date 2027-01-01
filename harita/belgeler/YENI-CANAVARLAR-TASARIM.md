@@ -164,7 +164,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | komodo-salamander | Komodo Semender | Komodo ejderi (vekil Giant Lizard) + Semender (vekil Flying Snake) | M | 13 | 12 | 35, yüzme 30, tırmanma 40 | Bite (Komodo dragon) +2 1d8; Bite (Salamander) +4 1 | Spider Climb | 1/4 | 1/4 |
 | giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 59 | 20, uçma 40 | Proboscis +6 1d8+2 | — | 3 | 1/2 |
 | grizzly-panda | Panda Ayı | Boz ayı (vekil Brown Bear) + Panda (vekil Black Bear) | L | 14 | 102 | 35, tırmanma 30 | Bite +6 2d10+3; Claws +6 3d10+3 (Multiattack) | — | 4 | 4 |
-| squirrel-lynx | Vaşincap | Vaşak (vekil Saber-Toothed Tiger) + Sincap (vekil Giant Weasel) | L | 13 | 68 | 40, tırmanma 30 | Claws +4 2d6+2; Bite +5 2d6+3 (Multiattack) | Running Leap | 2 | 2 |
+| squirrel-lynx | Vaşincap | Vaşak (vekil Saber-Toothed Tiger) + Sincap (vekil Giant Weasel) | S | 13 | 68 | 40, tırmanma 30 | Claws +4 2d6+2; Bite +5 2d6+3 (Multiattack) | Running Leap | 2 | 2 |
 | peaswan | Tavuskuğu | Tavus kuşu (vekil Axe Beak) + Kuğu (vekil Pteranodon) | M | 13 | 45 | 30, uçma 60, yüzme 30 | Beak +4 2d6+1; Wing Buffet +5 2d8+2 | Flyby | 1 | 1 |
 | butterlizard | Kertenkelebek | Kertenkele (vekil Giant Lizard) + Kelebek (vekil Giant Wasp) | M | 13 | 38 | 25, uçma 50, tırmanma 40 | Bite +3 2d8+1 | Spider Climb | 1/2 | 1/2 |
 | parrot-gull | Martağan | Martı (vekil Pteranodon) + Papağan (vekil Eagle) | M | 13 | 16 | 10, uçma 60, yüzme 20 | Beak +4 1d6+2; Talons +4 1d4+2 | Flyby | 1/4 | 1/4 |
