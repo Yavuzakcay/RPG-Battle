@@ -2164,5 +2164,60 @@
   "passive": {
    "corrosive": true
   }
+ },
+ "fecr-i-kazip": {
+  "abilities": [
+   {
+    "id": "false-dawn",
+    "en": "False Dawn",
+    "tr": "Yalancı Tan",
+    "cost": "action",
+    "kind": "save",
+    "faz": 2,
+    "recharge": 5,
+    "save": "con",
+    "dc": 22,
+    "damage": "15d8",
+    "damageType": "radiant",
+    "half": true,
+    "area": {
+     "shape": "cone",
+     "sizeFt": 60,
+     "origin": "self"
+    },
+    "yalnizDusman": true,
+    "conditions": [
+     "Blinded"
+    ],
+    "hedefTurSonu": true
+   }
+  ]
+ },
+ "kefen-kurdu": {
+  "abilities": [
+   {
+    "id": "swallow",
+    "en": "Engulf",
+    "tr": "Yutma",
+    "cost": "bonus",
+    "kind": "swallow",
+    "single": true,
+    "save": "str",
+    "dc": 21,
+    "dice": "6d10",
+    "type": "necrotic",
+    "escapeDamage": 40,
+    "escapeDc": 21,
+    "maxSize": "L"
+   }
+  ],
+  "passive": {
+   "swarm": true
+  }
+ },
+ "kefen-surusu": {
+  "passive": {
+   "swarm": true
+  }
  }
 }

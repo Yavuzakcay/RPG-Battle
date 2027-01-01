@@ -127,6 +127,7 @@ import { evergreenEvents, executeWildResurgence, executeWildShape, shapeCleanup 
 import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionCleanup, possessionCommandProblem, setupWardOf, wardTeleportEvents } from './possession';
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { yeniImzaStartEvents } from './yeniImza';
+import './kozmik5';
 import './cuggul';
 import { cagirmaTurBasi } from './cagirma';
 import { suzulmeTurBasi, suzulmeTurSonu } from './suzulme';

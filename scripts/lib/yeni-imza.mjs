@@ -17,7 +17,7 @@
 //            erisim }.
 //   yeni: yeni saldırılar: { ad, tr, kind: 'save' | 'menzil', ... } (aşağıdaki `kurtarma` ve `menzilli` biçimi).
 //   yetenek: canavar-yetenekleri kaydı { abilities, passive }.   guc: katalog-gucler kaydı (K109Monster).   tepki: monster-reactions listesi.
-//   faz2: Faz2Block.   efsanevi: efsanevi eylemler (varsayılan ana saldırı eyleminin yerine).
+//   faz2: Faz2Block.   fazlar: FazBlock[] (görseli değişen biçim; KOZMIK-BESLI).   efsanevi: efsanevi eylemler (varsayılan ana saldırı eyleminin yerine).
 //   calisan: Dungeondex'e ek özellik satırları [tur, ad, tr, en].
 //   mek: Görev YAKINDA-SIFIR Tur 7 (kural sürümü 136): imza özel kuralları (`src/battle/yeniImzaCore.ts` `YeniOzel`); `data/katalog-gucler.json`
 //        `canavarlar.<id>.ozel.yeni`'ye yazılır. ozel: Monster `ozel` (Relentless; `surum`). boluk: Bölük (faz 2'de saldırı sayısı yarıya).
@@ -30,6 +30,9 @@ const D = (x) => x; // okunabilirlik
 const CONSTRUCT = { bagisik: ['poison', 'psychic'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Paralyzed', 'Petrified', 'Poisoned'] };
 const UNDEAD = { bagisik: ['poison'], durum: ['Exhaustion', 'Poisoned'] };
 const LANETLI_DURUM = ['Charmed'];
+/** KOZMIK-BESLI: süzülen bossun ve Kefen Kurdu sürülerinin (SRD sürü kuralları) ortak satırları. */
+const SUZULUR = ['trait', 'Hover', 'Yürümez, yerin en çok 5 ft üstünde süzülür: zorlu arazi onu yavaşlatmaz, hızı sıfıra inse de düşmez. Yakın dövüşle vurulabilir.', 'It doesn\'t walk; it hovers at most 5 feet above the ground: Difficult Terrain doesn\'t slow it, and it doesn\'t fall even if its Speed is reduced to 0. Melee attacks can reach it.'];
+const KEFEN_SURU = { bagisik: ['necrotic', 'poison'], direnc: ['bludgeoning', 'piercing', 'slashing'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Grappled', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained', 'Stunned'] };
 const uniq = (a) => [...new Set(a)];
 
 export const IMZA = {
@@ -389,6 +392,121 @@ export const IMZA = {
   'sima-parcasi': {
     bagisik: ['acid'], durum: ['Charmed', 'Deafened', 'Exhaustion', 'Frightened', 'Grappled', 'Prone', 'Restrained'],
     saldiri: { Pseudopod: { ek: { tur: 'acid', yuz: 6, pay: 0.35 } } },
+  },
+  // ------------------------------------------------------------------ KOZMIK-BESLI (232; kancalar src/battle/kozmik5.ts)
+  'mah-i-mevt': {
+    bagisik: ['poison', 'necrotic'], direnc: ['cold'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Poisoned', 'Prone'], iz: ['Hover'],
+    saldiri: { 'Bone Crash': { ek: { tur: 'necrotic', yuz: 8, zarN: 1 } } },
+    faz2: { surum: 232, not: { tr: 'Ay Yağmuru: gökten üç ay parçası düşer.', en: 'Moonfall: three shards of the moon fall from the sky.' } },
+    guc: { auralar: [{ id: 'grave-light', name: 'Kabir Işığı', radiusFt: 60, filter: 'enemies', trigger: 'passive', effect: { kind: 'healMult', mult: 0.5 } }] },
+    mek: (T) => ({ kaldir: { monster: 'skeleton', sayi: 2, enCok: 6 },
+      yagmur: { ad: 'Moonfall', sayi: 3, radiusFt: 10, save: 'dex', dc: T.dc, dice: '6d8', type: 'bludgeoning', ek: [{ dice: '6d8', type: 'necrotic' }] } }),
+    efsanevi: [
+      { id: 'bone-crash', tr: 'Kemik Darbesi', en: 'Bone Crash', kind: 'strike', attack: 'Bone Crash' },
+      { id: 'drift', tr: 'Süzülüş', en: 'Drift', kind: 'strike', attack: 'Bone Crash', halfMove: true },
+      { id: 'grave-beam', tr: 'Kabir Işını', en: 'Grave Beam', kind: 'strike', attack: 'Grave Beam' },
+    ],
+    calisan: [SUZULUR,
+      ['legendary', 'Drift', 'Hızının yarısı kadar ilerler ve bir Kemik Darbesi saldırısı yapar.', 'It moves up to half its Speed and makes one Bone Crash attack.']],
+    calisanEk: (T) => [
+      ['trait', 'Grave Light', '60 ft içindeki düşmanlar kazandıkları canın yalnız yarısını alır.', 'Foes within 60 feet regain only half as many Hit Points.'],
+      ['trait', 'Raise the Dead', 'Her turunun başında yanında en çok iki Skeleton kalkar (aynı anda en çok altı); sıraları onun ardındadır. O düşünce iskeletler de dağılır.',
+        'At the start of each of its turns, up to two Skeletons rise beside it (six at a time at most); they act right after it. When the Grave Moon falls, the skeletons crumble.'],
+      ['trait', 'Moonfall', `Canı ilk kez yarıya inince gökten üç ay parçası düşer: her biri 10 ft yarıçaplı ayrı bir daire. Dairedeki her düşman DEX kurtarma zarı atar (DC ${T.dc}); kaybeden 6d8 ezici ve 6d8 nekrotik hasar alır, başaran yarısını.`,
+        `The first time it is reduced to half its Hit Points, three shards of the moon fall, each on a separate 10-foot-radius circle. Each foe in a circle makes a DC ${T.dc} Dexterity saving throw, taking 27 (6d8) Bludgeoning damage plus 27 (6d8) Necrotic damage on a failure or half as much on a success.`],
+    ],
+  },
+  karabasan: {
+    bagisik: ['psychic'], direnc: ['necrotic'], durum: ['Charmed', 'Exhaustion', 'Frightened', 'Prone'],
+    saldiri: { Bite: { rider: { korkan: '2d8' } }, Constrict: { rider: { grapple: { maxSize: 'H', restrained: true }, korkan: '2d8' } } },
+    yeni: [{ ad: 'Dream Tide', tr: 'Düş Dalgası', kind: 'save', yetenek: 'wis', zarN: 14, zar: 10, tur: 'psychic', recharge: 5, alan: { shape: 'cone', sizeFt: 60, origin: 'self', targets: 'enemies' } }],
+    fazlar: [{ gorsel: 'boss/karabasan-2.webp', not: { tr: 'Gözler açılır: kimse ondan saklanamaz, yakınındakiler korkar.', en: 'The eyes open: no one can hide from it, and those nearby are afraid.' } }],
+    guc: (T) => ({ faz2: { auralar: [{ id: 'open-eyes', name: 'Açık Gözler', radiusFt: 30, filter: 'enemies', trigger: 'turnStart', save: { ability: 'wis', dc: T.dc }, cesaret: 0,
+      effect: { kind: 'effect', rounds: 1, effect: { name: 'Karabasan', grants: ['Frightened'], icon: '👁' } } }], etki: { truesight: 300 } } }),
+    mek: { acikGoz: true },
+    efsanevi: [
+      { id: 'bite', tr: 'Isırık', en: 'Bite', kind: 'strike', attack: 'Bite' },
+      { id: 'slither', tr: 'Sürünüş', en: 'Slither', kind: 'strike', attack: 'Bite', halfMove: true, noOA: true },
+      { id: 'constrict', tr: 'Sıkma', en: 'Constrict', kind: 'strike', attack: 'Constrict' },
+    ],
+    calisan: [
+      ['action', 'Dream Tide (Recharge 5–6)', '60 ft konideki her düşman WIS kurtarma zarı atar; kaybeden psişik hasar alır, başaran yarısını.', 'Each foe in a 60-foot Cone makes a Wisdom saving throw, taking Psychic damage on a failure or half as much on a success.'],
+      ['legendary', 'Slither', 'Fırsat saldırısı almadan hızının yarısı kadar ilerler ve bir Isırık saldırısı yapar.', 'It moves up to half its Speed without provoking Opportunity Attacks and makes one Bite attack.']],
+    calisanEk: (T) => [
+      ['trait', 'The Eyes Open', `Canı ilk kez yarıya inince gözlerini açar ve savaş boyunca kapatmaz. Kimse ondan saklanamaz (300 ft Truesight; gizlenmiş saldıran ona karşı avantaj kazanmaz). 30 ft içindeki her düşman turunun başında WIS kurtarma zarı atar (DC ${T.dc}); kaybeden bir sonraki turunun başına dek Frightened olur. Frightened hedefe isabet eden Isırık ve Sıkma ayrıca 2d8 psişik hasar verir.`,
+        `The first time it is reduced to half its Hit Points, its eyes open and stay open. No one can hide from it (Truesight 300 feet; a hidden attacker gains no Advantage against it). Each foe within 30 feet makes a DC ${T.dc} Wisdom saving throw at the start of its turn or has the Frightened condition until the start of its next turn. Its Bite and Constrict deal an extra 9 (2d8) Psychic damage to a Frightened target.`],
+    ],
+  },
+  'fecr-i-kazip': {
+    bagisik: ['radiant'], direnc: ['psychic', 'cold'], durum: ['Blinded', 'Charmed', 'Exhaustion', 'Frightened'],
+    saldiri: { Claw: { ek: { tur: 'radiant', yuz: 8, zarN: 2 }, rider: { grapple: { maxSize: 'L' } } } },
+    fazlar: [{ gorsel: 'boss/fecr-i-kazip-2.webp', not: { tr: 'Tomurcuk açılır: fener söner, içindeki göz bakar.', en: 'The bud opens: the lantern goes dark and the eye within looks out.' } }],
+    mek: (T) => ({ fener: { radiusFt: 60, save: 'wis', dc: T.dc } }),
+    yetenek: (T) => ({ abilities: [{ id: 'false-dawn', en: 'False Dawn', tr: 'Yalancı Tan', cost: 'action', kind: 'save', faz: 2, recharge: 5, save: 'con', dc: T.dc, damage: '15d8', damageType: 'radiant', half: true,
+      area: { shape: 'cone', sizeFt: 60, origin: 'self' }, yalnizDusman: true, conditions: ['Blinded'], hedefTurSonu: true }] }),
+    efsanevi: [
+      { id: 'claw', tr: 'Pençe', en: 'Claw', kind: 'strike', attack: 'Claw' },
+      { id: 'creep', tr: 'Sokuluş', en: 'Creep', kind: 'strike', attack: 'Claw', halfMove: true },
+      { id: 'bite', tr: 'Isırık', en: 'Bite', kind: 'strike', attack: 'Bite' },
+    ],
+    calisan: (T) => [
+      ['action', 'False Dawn (Recharge 5–6)', `Yalnız ikinci biçimde. 60 ft konideki her düşman CON kurtarma zarı atar (DC ${T.dc}); kaybeden 15d8 ışıltı hasarı alır ve bir sonraki turunun sonuna dek Blinded olur, başaran yarı hasar alır.`,
+        `Second form only. Each foe in a 60-foot Cone makes a DC ${T.dc} Constitution saving throw, taking 67 (15d8) Radiant damage and having the Blinded condition until the end of its next turn on a failure, or half as much damage on a success.`],
+      ['legendary', 'Creep', 'Hızının yarısı kadar ilerler ve bir Pençe saldırısı yapar.', 'It moves up to half its Speed and makes one Claw attack.']],
+    calisanEk: (T) => [
+      ['trait', 'Lantern Light', `İlk biçimde: 60 ft içinde onu gören her düşman turunun başında WIS kurtarma zarı atar (DC ${T.dc}); kaybeden hızının yettiği kadar ona doğru yürür, sonra turuna devam eder. Lavdan, tuzaktan, başka tehlikeli zeminden ya da uçurum kenarından geçmez. Onu görmeyen ve tam siperdeki etkilenmez.`,
+        `In its first form, each foe within 60 feet that can see it makes a DC ${T.dc} Wisdom saving throw at the start of its turn; on a failure, it walks toward the False Dawn as far as its Speed allows, then continues its turn. It doesn’t cross lava, traps, other hazardous ground or a cliff edge. A creature that can’t see it or has Total Cover is unaffected.`],
+      ['trait', 'The Bud Opens', 'Canı ilk kez yarıya inince tomurcuk açılır: fener ışığı biter, Yalancı Tan’ı kullanabilir.', 'The first time it is reduced to half its Hit Points, the bud opens: Lantern Light ends and it can use False Dawn.'],
+    ],
+  },
+  'hiclik-billuru': {
+    bagisik: [...CONSTRUCT.bagisik], direnc: ['force'], durum: [...CONSTRUCT.durum, 'Prone'], iz: ['Trait: Magic Resistance', 'Hover'],
+    saldiri: { 'Shard Slam': { ek: { tur: 'force', yuz: 8, zarN: 2 } } },
+    faz2: { surum: 232, ac: -3, not: { tr: 'Kabuğu kırılır: AC 3 düşer, turda bir saldırı fazla yapar.', en: 'Its shell breaks: its AC drops by 3, and it makes one more attack each turn.' } },
+    guc: { auralar: [{ id: 'null-field', name: 'Hiçlik Alanı', radiusFt: 30, filter: 'enemies', trigger: 'passive', effect: { kind: 'noReactions' } }], faz2: { tekrar: { 'Shard Slam': 4 } } },
+    tepki: (T) => [{ id: 'hiclik-billuru:counterspell', name: 'Counterspell', status: 'ok', kind: 'counterspell', save: 'con', dc: T.dc, rangeFt: 60 }],
+    efsanevi: [
+      { id: 'shard-slam', tr: 'Billur Darbesi', en: 'Shard Slam', kind: 'strike', attack: 'Shard Slam' },
+      { id: 'drift', tr: 'Süzülüş', en: 'Drift', kind: 'strike', attack: 'Shard Slam', halfMove: true },
+      { id: 'force-ray', tr: 'Kuvvet Işını', en: 'Force Ray', kind: 'strike', attack: 'Force Ray' },
+    ],
+    calisan: (T) => [SUZULUR,
+      ['trait', 'Magic Resistance', 'Büyülere ve büyülü etkilere karşı kurtarma zarları avantajlıdır.', 'It has Advantage on saving throws against spells and other magical effects.'],
+      ['reaction', 'Counterspell', `60 ft içinde büyü yapan bir düşman CON kurtarma zarı atar (DC ${T.dc}); kaybedenin büyüsü boşa gider.`, `A foe casting a spell within 60 feet makes a DC ${T.dc} Constitution saving throw; on a failure, the spell dissipates with no effect.`],
+      ['legendary', 'Drift', 'Hızının yarısı kadar ilerler ve bir Billur Darbesi saldırısı yapar.', 'It moves up to half its Speed and makes one Shard Slam attack.']],
+    calisanEk: [
+      ['trait', 'Null Field', '30 ft içindeki düşmanlar tepki kullanamaz.', 'Foes within 30 feet can’t take Reactions.'],
+      ['trait', 'Broken Shell', 'Canı ilk kez yarıya inince kabuğu kırılır: AC’si 3 düşer ve Multiattack’ında bir saldırı fazla yapar.', 'The first time it is reduced to half its Hit Points, its shell breaks: its AC drops by 3, and its Multiattack gains one more attack.'],
+    ],
+  },
+  'kefen-kurdu': {
+    ...KEFEN_SURU,
+    saldiri: { Bites: { ek: { tur: 'necrotic', yuz: 6, zarN: 2 }, rider: { grapple: { maxSize: 'L' }, yerine: { when: 'selfBloodied', dice: '3d8+7', type: 'piercing' } } } },
+    faz2: { surum: 232, not: { tr: 'Ayrılma: yanında iki Kefen Sürüsü belirir.', en: 'Scatter: two Shroudworm Swarms break away beside it.' } },
+    guc: (T) => ({ auralar: [{ id: 'grave-stench', name: 'Mezar Kokusu', radiusFt: 10, filter: 'enemies', trigger: 'turnStart', save: { ability: 'con', dc: T.dc }, cesaret: 0,
+      effect: { kind: 'effect', rounds: 1, effect: { name: 'Mezar Kokusu', grants: ['Poisoned'], icon: '☠' } } }], faz2: { cagir: { 'kefen-surusu': 2 }, dagilir: true } }),
+    yetenek: (T) => ({
+      abilities: [{ id: 'swallow', en: 'Engulf', tr: 'Yutma', cost: 'bonus', kind: 'swallow', single: true, save: 'str', dc: T.dc, dice: '6d10', type: 'necrotic', escapeDamage: 40, escapeDc: T.dc, maxSize: 'L' }],
+      passive: { swarm: true },
+    }),
+    efsanevi: [
+      { id: 'shroud-pull', tr: 'Kefen Çekişi', en: 'Shroud Pull', kind: 'pull', save: 'str', dc: 21, rangeFt: 30, pullFt: 20, oncePerTurn: true },
+      { id: 'bites', tr: 'Isırıklar', en: 'Bites', kind: 'strike', attack: 'Bites' },
+      { id: 'crawl', tr: 'Kaynaşma', en: 'Crawl', kind: 'strike', attack: 'Bites', halfMove: true },
+    ],
+    calisan: (T) => [
+      ['trait', 'Grave Stench', `10 ft içindeki her düşman turunun başında CON kurtarma zarı atar (DC ${T.dc}); kaybeden bir sonraki turunun başına dek Poisoned olur.`, `Each foe within 10 feet makes a DC ${T.dc} Constitution saving throw at the start of its turn or has the Poisoned condition until the start of its next turn.`],
+      ['trait', 'Scatter', 'Canı ilk kez yarıya inince yanında iki Kefen Sürüsü belirir; sıraları onun ardındadır. Kefen Kurdu düşünce onlar da dağılır.', 'The first time it is reduced to half its Hit Points, two Shroudworm Swarms break away beside it and act right after it. When the Host falls, they disperse.'],
+      ['bonus', 'Engulf', `Tuttuğu Large ya da küçük bir yaratık STR kurtarma zarı atar (DC ${T.dc}); kaybeden sürünün içine yutulur: Blinded ve Restrained olur, turlarının başında 6d10 nekrotik hasar alır. Aynı anda tek yaratık yutar; içeriden tek turda 40 hasar alırsa bırakır.`,
+        `One Large or smaller creature it is grappling makes a DC ${T.dc} Strength saving throw or is engulfed: it has the Blinded and Restrained conditions and takes 33 (6d10) Necrotic damage at the start of its turns. The Host can hold one creature this way and releases it after taking 40 damage from inside in a single turn.`],
+      ['legendary', 'Shroud Pull', `30 ft içinde, yanında olmayan bir düşman STR kurtarma zarı atar (DC ${T.dc}); kaybeden 20 ft ona doğru çekilir. Turda bir kez.`, `One foe within 30 feet that isn't next to it makes a DC ${T.dc} Strength saving throw or is pulled 20 feet toward it. Once per round.`],
+      ['legendary', 'Crawl', 'Hızının yarısı kadar ilerler ve bir Isırıklar saldırısı yapar.', 'It moves up to half its Speed and makes one Bites attack.'],
+    ],
+  },
+  'kefen-surusu': {
+    ...KEFEN_SURU,
+    yetenek: { passive: { swarm: true } },
+    saldiri: { Bites: { ek: { tur: 'necrotic', yuz: 6, pay: 0.35 } } },
   },
   zulmet: {
     mek: { isiksiz: { sondurFt: 30 } },

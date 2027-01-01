@@ -40,7 +40,7 @@ describe('METIN-DUZELT PR C 3: önce avantajlı zar, sonra Legendary Resistance'
   }).map((m) => m.id);
   const buyu = (v: number, id: string, zarlar: number[], once: (r: Sahne) => void = () => undefined) => {
     const r = yaratikSahnesi(id, { X: { saves: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, conditions: [] }, A: buyucu(['Hold Monster']) }, { surum: v });
-    r.yama('X', { effects: (r.c('X').effects ?? []).map(({ immune: _i, ...e }) => e) });
+    r.yama('X', { reactions: [], effects: (r.c('X').effects ?? []).map(({ immune: _i, ...e }) => e) }); // tepkisiz: Hiçlik Billuru büyüyü Counterspell ile durdurmasın
     r.state = { ...r.state, order: ['A', 'X', 'B', 'C'] };
     once(r);
     const z = sirali(zarlar);
@@ -50,9 +50,9 @@ describe('METIN-DUZELT PR C 3: önce avantajlı zar, sonra Legendary Resistance'
   };
 
   it('iki gücü de olan yaratıklar', () => {
-    expect(ikili().sort()).toEqual(['balor', 'mummy-lord', 'pit-fiend', 'solar', 'statue-golem', 'tarrasque', 'unicorn']);
+    expect(ikili().sort()).toEqual(['balor', 'hiclik-billuru', 'mummy-lord', 'pit-fiend', 'solar', 'statue-golem', 'tarrasque', 'unicorn']);
   });
-  it.each(['balor', 'mummy-lord', 'pit-fiend', 'solar', 'statue-golem', 'tarrasque', 'unicorn'])('%s: ikinci zar tutarsa hak durur; o da tutmazsa hak harcanır; 202: ilk zarda harcanır', (id) => {
+  it.each(['balor', 'hiclik-billuru', 'mummy-lord', 'pit-fiend', 'solar', 'statue-golem', 'tarrasque', 'unicorn'])('%s: ikinci zar tutarsa hak durur; o da tutmazsa hak harcanır; 202: ilk zarda harcanır', (id) => {
     const tutar = buyu(YENI, id, [2, 19]);
     expect([tutar.atilan, kurtarma(tutar.ev).success, lr(tutar.r.c('X')), tutar.r.c('X').lrLock ?? false]).toEqual([2, true, lr(combatantFromMonster([...monsters, ...katalogMonsters].find((m) => m.id === id)!, { id: 'X' })), false]);
     const tutmaz = buyu(YENI, id, [2, 3]);

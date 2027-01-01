@@ -83,6 +83,8 @@ export interface MonsterAbility extends Omit<LegendaryAction, 'kind'>, Pick<K109
   maxSize?: 'T' | 'S' | 'M' | 'L' | 'H'; at?: 'start' | 'end'; disgorge?: boolean;
   /** Görev WS92 (92+): midede yaratık varken kullanılamayan saldırılar (Bite); bir seferde tek yutulan (Giant Toad). */
   blocks?: string[]; single?: boolean;
+  /** KOZMIK-BESLI (232 verisi): yalnız bu fazdan sonra kullanılır (Fecr-i Kâzip Yalancı Tan). */
+  faz?: number;
   /** Görev WS92 (92+): Bubble Dash: su altında yüzme hızı kadar (`full`) ya da yarısı (`half`) fırsat saldırısız hareket (yalnız bu hareket). */
   swimDash?: 'full' | 'half';
   adjacent?: boolean; dice2?: string; type2?: string; type?: string; escapeDamage?: number; escapeDc?: number; small?: boolean; nearTree?: boolean;
@@ -135,7 +137,7 @@ export const passiveOf = (s: BattleState, c: Combatant): MonsterPassive | undefi
 // KAPSAM103: sürümlü yetenekler (`surum`: Cloud Giant Misty Step, Gold Dragon Weakening Breath 103+) eski savaşta yok.
 export const abilitiesOf = (s: BattleState, c: Combatant): MonsterAbility[] => (on(s) && !c.summon?.spellId.startsWith('mab:') && !c.yeniBag
   // Görev KATALOG-GUC-TAM (109+): katalog yetenek yamaları ve eklemeleri (`data/katalog-gucler.json`).
-  ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => !a.surum || ruleVersion(s) >= a.surum))
+  ? k109Abilities(s, formMonsterId(c), (entryOf(c, s)?.abilities ?? []).filter((a) => (!a.surum || ruleVersion(s) >= a.surum) && (!a.faz || (c.faz ?? 1) >= a.faz)))
     .filter((a) => !ozelKapali(c, `yetenek:${a.id}`)).map((a) => (a.dc && tabanDcEk(c) ? { ...a, dc: a.dc + tabanDcEk(c) } : a)).concat(gemAbility(s, c)) : []);
 
 /** Görev GEM-IMZA-HAREKET (130+): taş ejderha imzası (bonus eylem; Gamma Recharge). Biçim değil, kendi canavar kimliği. */

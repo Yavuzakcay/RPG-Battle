@@ -985,6 +985,130 @@
    "atilanParca": 0,
    "kenarSizinti": 0,
    "ayni": "bicimlenemeyen-sima"
+  },
+  "mah-i-mevt": {
+   "dosya": "boss/mah-i-mevt.webp",
+   "kaynak": "mah-i-mevt.jpg",
+   "boyut": [
+    413,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe02fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 37,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "karabasan": {
+   "dosya": "boss/karabasan.webp",
+   "kaynak": "karabasan-1.jpg",
+   "gorunum": "kapali",
+   "boyut": [
+    494,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#00fc01",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "fecr-i-kazip": {
+   "dosya": "boss/fecr-i-kazip.webp",
+   "kaynak": "fecr-i-kazip-1.jpg",
+   "gorunum": "tomurcuk",
+   "boyut": [
+    400,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe03fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 72,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "efektSilinen": 42245
+  },
+  "hiclik-billuru": {
+   "dosya": "boss/hiclik-billuru.webp",
+   "kaynak": "hiclik-billuru.jpg",
+   "boyut": [
+    362,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fc03fc",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 35,
+   "atilanParca": 2,
+   "kenarSizinti": 0
+  },
+  "kefen-kurdu": {
+   "dosya": "boss/kefen-kurdu.webp",
+   "kaynak": "kefen-kurdu.jpg",
+   "boyut": [
+    508,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe02fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 24,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "kefen-surusu": {
+   "dosya": "boss/kefen-kurdu.webp",
+   "kaynak": "kefen-kurdu.jpg",
+   "boyut": [
+    508,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#fe02fd",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 24,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "ayni": "kefen-kurdu"
   }
  },
  "ikinci": {
@@ -1125,6 +1249,53 @@
    "icBosluk": 14,
    "atilanParca": 123,
    "kenarSizinti": 0
+  },
+  "karabasan-2": {
+   "kayit": "karabasan",
+   "bagli": false,
+   "dosya": "boss/karabasan-2.webp",
+   "kaynak": "karabasan-2.jpg",
+   "gorunum": "acik",
+   "boyut": [
+    494,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#00fc01",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 1,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "fecr-i-kazip-2": {
+   "kayit": "fecr-i-kazip",
+   "bagli": false,
+   "dosya": "boss/fecr-i-kazip-2.webp",
+   "kaynak": "fecr-i-kazip-2.jpg",
+   "gorunum": "acik",
+   "boyut": [
+    435,
+    512
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#ff01fe",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 73,
+   "atilanParca": 7,
+   "kenarSizinti": 0,
+   "efektSilinen": 186777
   }
  },
  "npc": {

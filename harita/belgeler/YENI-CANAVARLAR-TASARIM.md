@@ -90,6 +90,12 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | glargin | Glargin / Glargin | boss | H | aberration | 24 | 22 | 430 | +17 | 22 | 86 / 84 | uçma 30 | Grasping Arm 2d8+10 ×3; Collapse 8d10 (tek) | 3 | Derinlikler |
 | bicimlenemeyen-sima | The Unshapen Visage / Biçimlenemeyen Sima | boss | H | ooze | 20 | 20 | 335 | +14 | 21 | 72 / 69 | 30 ft | Lashing Tendril 2d6+8; Pseudopod 2d8+8 ×2; Gaze 12d10 (tek) | 2 | Derinlikler |
 | sima-parcasi | Visage Fragment / Sima Parçası | sıradan | L | ooze | 5 | 16 | 101 | +7 | 14 | 34 / 36 | 30 ft | Pseudopod 2d6+4 ×2 | — | Derinlikler |
+| mah-i-mevt | The Grave Moon / Mah-ı Mevt | boss | G | undead | 25 | 21 | 440 | +17 | 23 | 95 / 87 | uçma 30 | Bone Crash 3d10+9 ×3; Grave Beam 3d10+9 (tek) | 3 | Derinlikler |
+| karabasan | The Nightcoil / Karabasan | boss | G | aberration | 23 | 21 | 540 | +16 | 23 | 100 / 101 | 40 ft | Bite 4d12+9 ×2; Constrict 4d10+9; Dream Tide 14d10 (tek) | 3 | Derinlikler |
+| fecr-i-kazip | The False Dawn / Fecr-i Kâzip | boss | H | aberration | 22 | 20 | 570 | +15 | 22 | 95 / 96 | 40 ft | Claw 3d10+8 ×2; Bite 5d8+8 | 3 | Derinlikler |
+| hiclik-billuru | The Null Prism / Hiçlik Billuru | boss | H | construct | 22 | 22 | 520 | +15 | 22 | 100 / 99 | uçma 30 | Shard Slam 3d10+8 ×3; Force Ray 3d12+8 (tek) | 3 | Derinlikler |
+| kefen-kurdu | The Shroudworm Host / Kefen Kurdu | boss | H | undead | 21 | 18 | 440 | +14 | 21 | 95 / 96 | 40 ft | Bites 4d8+7 ×3 | 3 | Derinlikler |
+| kefen-surusu | Shroudworm Swarm / Kefen Sürüsü | sıradan | M | undead | 5 | 16 | 101 | +7 | 14 | 34 / 36 | 30 ft | Bites 2d6+4 ×2 | — | Derinlikler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 

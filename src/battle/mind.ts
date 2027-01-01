@@ -11,9 +11,13 @@ import { featureLevel } from './classLevel';
 import { adjacentFt, withinFt } from '../rules/hexScale';
 import { wardProtects } from './possessionCore';
 import { spells } from '../data';
-import { AXIAL_DIRECTIONS, costsFrom, distance, offsetToAxial, type Offset } from '../rules/hex';
+import { AXIAL_DIRECTIONS, costsFrom, distance, findPath, hexKey, offsetToAxial, type EnterCost, type Offset } from '../rules/hex';
 import { rollDie, rollTag, type Rng } from '../rules/dice';
-import { executeMove, moveCostFn, occupantAt, speedHexes, terrainAt } from './movement';
+import { executeMove, moveCostFn, occupantAt, speedHexes, terrainAt, walkPath } from './movement';
+import { kenarYeri } from './darKenar';
+import { ayak169 } from './govde169';
+import { isRiskyHex } from './maprules';
+import { zoneSpecOf, zonesAt } from './zones';
 import { applyEvents } from './reduce';
 import { senseSees } from './sight';
 import type { ActiveEffect, BattleEvent, BattleState, Combatant } from './types';
@@ -73,9 +77,10 @@ export function wardedFrom(state: BattleState, targetId: string, sourceId: strin
 
 /**
  * Zorlamayla hareket (sırası gelen yaratık): `approach` kaynağa en yakın (bitişikse durur), `flee` en uzak yere;
- * `dash` önce Dash. Ulaşılabilir boş altıgenler maliyetle (fırsat saldırıları ve zemin yürüyüşün kendisinde).
+ * `dash` önce Dash. `guvenli` (KOZMIK-BESLI, 232+): gövdesi lava, tehlikeli zemine, hasar veren alana ya da uçurum kenarına değen yerden ne
+ * geçer ne orada durur; güvenli yol yoksa yürümez. Ulaşılabilir boş altıgenler maliyetle (fırsat saldırıları ve zemin yürüyüşün kendisinde).
  */
-export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mode: 'approach' | 'flee' | 'direction', rng: Rng): BattleEvent[] {
+export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mode: 'approach' | 'flee' | 'direction', rng: Rng, guvenli = false): BattleEvent[] {
   const c = state.combatants[id];
   const src = state.combatants[e.sourceId];
   if (!state.map || !c?.pos || !src?.pos || c.hp <= 0) return [];
@@ -91,7 +96,20 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
   if (budget <= 0) return events;
   if (mode === 'approach' && adjacentFt(uzak166(current, me, src), current)) return events;
   const size = { cols: current.map?.tiles[0]?.length ?? 0, rows: current.map?.tiles.length ?? 0 };
-  const costs = costsFrom(me.pos as Offset, size, moveCostFn(current, me), budget);
+  const cost0 = moveCostFn(current, me);
+  const tehlike = new Map<string, boolean>();
+  const tehlikeli = (h: Offset): boolean => {
+    const k = hexKey(h);
+    let v = tehlike.get(k);
+    if (v === undefined) {
+      v = !!kenarYeri(current, me, h) || ayak169(current, { ...me, pos: h }).some((b) => isRiskyHex(current, b) || terrainAt(current, b).movement === 'deadly'
+        || zonesAt(current, b).some((z) => !!zoneSpecOf(z)?.damage));
+      tehlike.set(k, v);
+    }
+    return v;
+  };
+  const cost: EnterCost = guvenli ? (h, prev) => (tehlikeli(h) ? null : cost0(h, prev)) : cost0;
+  const costs = costsFrom(me.pos as Offset, size, cost, budget);
   const here = distance(me.pos as Offset, src.pos);
   // Kuyruk 19: Compulsion: büyücünün seçtiği yönde (eksen) mümkün olduğunca ilerle; en güvenli yol (yol bulma maliyeti).
   const dirV = mode === 'direction' && e.compel?.dir !== undefined ? AXIAL_DIRECTIONS[e.compel.dir] : undefined;
@@ -113,6 +131,20 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
     if (better) best = { to, d, cost };
   }
   if (!best || (dirV ? best.d <= 0 : flee ? best.d <= here : best.d >= here)) return events;
+  // Yürüyüşün kendi yolu (`walkPath`) güvenli değilse güvenli yol altıgen altıgen yürünür.
+  const yol = guvenli && walkPath(current, me, best.to, cost0, budget)?.path.some(tehlikeli) ? findPath(me.pos as Offset, best.to, size, cost, budget)?.path : undefined;
+  if (yol) {
+    for (const h of yol) {
+      const w = current.combatants[id];
+      if (!w?.pos || w.hp <= 0 || (hexKey(w.pos) === hexKey(h))) continue;
+      const adim = executeMove(current, w, h, rng);
+      if (!adim.ok) break;
+      events.push(...adim.events);
+      current = applyEvents(current, adim.events);
+      if (hexKey(current.combatants[id]?.pos ?? w.pos) !== hexKey(h)) break;
+    }
+    return events;
+  }
   const r = executeMove(current, me, best.to, rng);
   if (r.ok) events.push(...r.events);
   return events;

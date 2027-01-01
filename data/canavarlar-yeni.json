@@ -1,5 +1,5 @@
 {
- "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (45; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
+ "_not": "Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (54; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC'yi buradan alır).",
  "canavarlar": [
   {
    "id": "scarecrow",
@@ -3278,6 +3278,555 @@
    "imza": "var"
   },
   {
+   "id": "mah-i-mevt",
+   "name": "The Grave Moon",
+   "size": "G",
+   "ac": 21,
+   "hp": 440,
+   "speed": 30,
+   "fly": 30,
+   "suzulme": {
+    "ft": 5
+   },
+   "avatar": "boss/mah-i-mevt.webp",
+   "abilities": {
+    "str": 28,
+    "dex": 10,
+    "con": 28,
+    "int": 20,
+    "wis": 20,
+    "cha": 24
+   },
+   "saves": {
+    "str": 17,
+    "con": 17,
+    "wis": 13
+   },
+   "skills": {
+    "perception": 13
+   },
+   "darkvision": 120,
+   "cr": "25",
+   "multiattack": true,
+   "faz2": {
+    "surum": 232,
+    "not": {
+     "tr": "Ay Yağmuru: gökten üç ay parçası düşer.",
+     "en": "Moonfall: three shards of the moon fall from the sky."
+    }
+   },
+   "attacks": [
+    {
+     "name": "Bone Crash",
+     "bonus": 17,
+     "damage": "25 (3d10 + 9) Bludgeoning damage plus 4 (1d8) Necrotic damage.",
+     "damageDice": "3d10+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Grave Beam",
+     "bonus": 17,
+     "damage": "25 (3d10 + 9) Necrotic damage.",
+     "damageDice": "3d10+9",
+     "damageType": "necrotic",
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "repeat": 0
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day), Hover, Grave Light, Raise the Dead, Moonfall. Multiattack: The Grave Moon makes three attacks, using Bone Crash and Grave Beam in any combination.",
+   "resistances": [
+    "cold"
+   ],
+   "immunities": [
+    "poison",
+    "necrotic"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Poisoned, Prone",
+    "Hover"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bone Crash": {
+     "extra": [
+      {
+       "dice": "1d8",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "karabasan",
+   "name": "The Nightcoil",
+   "size": "G",
+   "ac": 21,
+   "hp": 540,
+   "speed": 40,
+   "avatar": "boss/karabasan.webp",
+   "abilities": {
+    "str": 28,
+    "dex": 14,
+    "con": 28,
+    "int": 18,
+    "wis": 20,
+    "cha": 22
+   },
+   "saves": {
+    "str": 16,
+    "con": 16,
+    "wis": 12
+   },
+   "skills": {
+    "perception": 12
+   },
+   "darkvision": 120,
+   "cr": "23",
+   "multiattack": true,
+   "fazlar": [
+    {
+     "gorsel": "boss/karabasan-2.webp",
+     "not": {
+      "tr": "Gözler açılır: kimse ondan saklanamaz, yakınındakiler korkar.",
+      "en": "The eyes open: no one can hide from it, and those nearby are afraid."
+     }
+    }
+   ],
+   "attacks": [
+    {
+     "name": "Bite",
+     "bonus": 16,
+     "damage": "35 (4d12 + 9) Piercing damage.",
+     "damageDice": "4d12+9",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Constrict",
+     "bonus": 16,
+     "damage": "31 (4d10 + 9) Bludgeoning damage.",
+     "damageDice": "4d10+9",
+     "damageType": "bludgeoning",
+     "rider": "The target has the Grappled condition (escape DC 23) and the Restrained condition while grappled",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 1
+    },
+    {
+     "name": "Dream Tide",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 23, each enemy in a 60-foot Cone. Failure: 77 (14d10) Psychic damage. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 23,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "14d10",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day), The Eyes Open. Multiattack: The Nightcoil makes two Bite attacks and one Constrict attack.",
+   "resistances": [
+    "necrotic"
+   ],
+   "immunities": [
+    "psychic"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Prone"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bite": {
+     "conditional": [
+      {
+       "dice": "2d8",
+       "type": "psychic",
+       "when": "faz2Frightened"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Constrict": {
+     "grapple": {
+      "escapeDc": 23,
+      "restrained": true,
+      "maxSize": "H"
+     },
+     "conditional": [
+      {
+       "dice": "2d8",
+       "type": "psychic",
+       "when": "faz2Frightened"
+      }
+     ],
+     "text": "The target has the Grappled condition (escape DC 23) and the Restrained condition while grappled",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "fecr-i-kazip",
+   "name": "The False Dawn",
+   "size": "H",
+   "ac": 20,
+   "hp": 570,
+   "speed": 40,
+   "avatar": "boss/fecr-i-kazip.webp",
+   "abilities": {
+    "str": 26,
+    "dex": 14,
+    "con": 27,
+    "int": 16,
+    "wis": 18,
+    "cha": 22
+   },
+   "saves": {
+    "str": 15,
+    "con": 15,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 11
+   },
+   "darkvision": 120,
+   "cr": "22",
+   "multiattack": true,
+   "fazlar": [
+    {
+     "gorsel": "boss/fecr-i-kazip-2.webp",
+     "not": {
+      "tr": "Tomurcuk açılır: fener söner, içindeki göz bakar.",
+      "en": "The bud opens: the lantern goes dark and the eye within looks out."
+     }
+    }
+   ],
+   "attacks": [
+    {
+     "name": "Claw",
+     "bonus": 15,
+     "damage": "24 (3d10 + 8) Slashing damage plus 9 (2d8) Radiant damage.",
+     "damageDice": "3d10+8",
+     "damageType": "slashing",
+     "rider": "The target has the Grappled condition (escape DC 22)",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Bite",
+     "bonus": 15,
+     "damage": "30 (5d8 + 8) Piercing damage.",
+     "damageDice": "5d8+8",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 1
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day), Lantern Light, The Bud Opens. Multiattack: The False Dawn makes two Claw attacks and one Bite attack.",
+   "resistances": [
+    "psychic",
+    "cold"
+   ],
+   "immunities": [
+    "radiant"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Blinded, Charmed, Exhaustion, Frightened"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Claw": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "radiant"
+      }
+     ],
+     "grapple": {
+      "escapeDc": 22,
+      "restrained": false,
+      "maxSize": "L"
+     },
+     "text": "The target has the Grappled condition (escape DC 22)",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "hiclik-billuru",
+   "name": "The Null Prism",
+   "size": "H",
+   "ac": 22,
+   "hp": 520,
+   "speed": 30,
+   "fly": 30,
+   "suzulme": {
+    "ft": 5
+   },
+   "avatar": "boss/hiclik-billuru.webp",
+   "abilities": {
+    "str": 26,
+    "dex": 10,
+    "con": 27,
+    "int": 22,
+    "wis": 18,
+    "cha": 10
+   },
+   "saves": {
+    "str": 15,
+    "con": 15,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 11
+   },
+   "darkvision": 120,
+   "cr": "22",
+   "multiattack": true,
+   "faz2": {
+    "surum": 232,
+    "ac": -3,
+    "not": {
+     "tr": "Kabuğu kırılır: AC 3 düşer, turda bir saldırı fazla yapar.",
+     "en": "Its shell breaks: its AC drops by 3, and it makes one more attack each turn."
+    }
+   },
+   "attacks": [
+    {
+     "name": "Shard Slam",
+     "bonus": 15,
+     "damage": "24 (3d10 + 8) Bludgeoning damage plus 9 (2d8) Force damage.",
+     "damageDice": "3d10+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 3
+    },
+    {
+     "name": "Force Ray",
+     "bonus": 15,
+     "damage": "27 (3d12 + 8) Force damage.",
+     "damageDice": "3d12+8",
+     "damageType": "force",
+     "ranged": true,
+     "range": [
+      120,
+      120
+     ],
+     "repeat": 0
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day), Hover, Magic Resistance, Null Field, Broken Shell. Multiattack: The Null Prism makes three attacks, using Shard Slam and Force Ray in any combination.",
+   "resistances": [
+    "force"
+   ],
+   "immunities": [
+    "poison",
+    "psychic"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned, Prone",
+    "Trait: Magic Resistance",
+    "Hover"
+   ],
+   "creatureType": "construct",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Shard Slam": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "force"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "kefen-kurdu",
+   "name": "The Shroudworm Host",
+   "size": "H",
+   "ac": 18,
+   "hp": 440,
+   "speed": 40,
+   "avatar": "boss/kefen-kurdu.webp",
+   "abilities": {
+    "str": 24,
+    "dex": 12,
+    "con": 27,
+    "int": 6,
+    "wis": 16,
+    "cha": 10
+   },
+   "saves": {
+    "str": 14,
+    "con": 15,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 10
+   },
+   "darkvision": 60,
+   "cr": "21",
+   "multiattack": true,
+   "faz2": {
+    "surum": 232,
+    "not": {
+     "tr": "Ayrılma: yanında iki Kefen Sürüsü belirir.",
+     "en": "Scatter: two Shroudworm Swarms break away beside it."
+    }
+   },
+   "attacks": [
+    {
+     "name": "Bites",
+     "bonus": 14,
+     "damage": "25 (4d8 + 7) Piercing damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "4d8+7",
+     "damageType": "piercing",
+     "rider": "The target has the Grappled condition (escape DC 21)",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 3
+    }
+   ],
+   "traits": "Swarm, Legendary Resistance (3/Day), Grave Stench, Scatter. Multiattack: The Shroudworm Host makes three Bites attacks.",
+   "resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
+   "immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "unsupported": [
+    "Trait: Swarm",
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Stunned"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bites": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "necrotic"
+      }
+     ],
+     "replace": {
+      "when": "selfBloodied",
+      "dice": "3d8+7",
+      "type": "piercing"
+     },
+     "grapple": {
+      "escapeDc": 21,
+      "restrained": false,
+      "maxSize": "L"
+     },
+     "text": "The target has the Grappled condition (escape DC 21)",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "kefen-surusu",
+   "name": "Shroudworm Swarm",
+   "size": "M",
+   "ac": 16,
+   "hp": 101,
+   "speed": 30,
+   "avatar": "boss/kefen-kurdu.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 6
+   },
+   "skills": {
+    "perception": 3
+   },
+   "darkvision": 60,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Bites",
+     "bonus": 7,
+     "damage": "11 (2d6 + 4) Piercing damage plus 7 (2d6) Necrotic damage.",
+     "damageDice": "2d6+4",
+     "damageType": "piercing",
+     "ranged": false,
+     "reachFt": 5,
+     "repeat": 2
+    }
+   ],
+   "traits": "Swarm. Multiattack: The Shroudworm Swarm makes two Bites attacks.",
+   "resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
+   "immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "unsupported": [
+    "Trait: Swarm",
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Stunned"
+   ],
+   "creatureType": "undead",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Bites": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "necrotic"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
    "id": "gonca-i-bukrek",
    "name": "Gonca-i Bükrek",
    "size": "G",
@@ -3868,6 +4417,91 @@
     "batak-cukur"
    ]
   },
+  "mah-i-mevt": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon"
+   ]
+  },
+  "karabasan": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "fecr-i-kazip": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "hiclik-billuru": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
+  "kefen-kurdu": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
+  "kefen-surusu": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "col",
+    "col-gemi-enkazi",
+    "col-sutun-harabesi",
+    "col-vaha",
+    "col-kanyon-nehri"
+   ]
+  },
   "gonca-i-bukrek": {
    "tema": "Çöl",
    "ortam": [
@@ -4146,6 +4780,76 @@
     "Restrained"
    ]
   },
+  "mah-i-mevt": {
+   "type": "undead",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Poisoned",
+    "Prone"
+   ]
+  },
+  "karabasan": {
+   "type": "aberration",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Prone"
+   ]
+  },
+  "fecr-i-kazip": {
+   "type": "aberration",
+   "conditionImmunities": [
+    "Blinded",
+    "Charmed",
+    "Exhaustion",
+    "Frightened"
+   ]
+  },
+  "hiclik-billuru": {
+   "type": "construct",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Paralyzed",
+    "Petrified",
+    "Poisoned",
+    "Prone"
+   ]
+  },
+  "kefen-kurdu": {
+   "type": "undead",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Poisoned",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ]
+  },
+  "kefen-surusu": {
+   "type": "undead",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Poisoned",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ]
+  },
   "gonca-i-bukrek": {
    "type": "monstrosity",
    "conditionImmunities": [
@@ -4342,6 +5046,30 @@
   "sima-parcasi": {
    "tr": "Sima Parçası",
    "en": "Visage Fragment"
+  },
+  "mah-i-mevt": {
+   "tr": "Mah-ı Mevt",
+   "en": "The Grave Moon"
+  },
+  "karabasan": {
+   "tr": "Karabasan",
+   "en": "The Nightcoil"
+  },
+  "fecr-i-kazip": {
+   "tr": "Fecr-i Kâzip",
+   "en": "The False Dawn"
+  },
+  "hiclik-billuru": {
+   "tr": "Hiçlik Billuru",
+   "en": "The Null Prism"
+  },
+  "kefen-kurdu": {
+   "tr": "Kefen Kurdu",
+   "en": "The Shroudworm Host"
+  },
+  "kefen-surusu": {
+   "tr": "Kefen Sürüsü",
+   "en": "Shroudworm Swarm"
   },
   "gonca-i-bukrek": {
    "tr": "Gonca-i Bükrek",
@@ -5833,6 +6561,293 @@
     "tur": "action"
    }
   ],
+  "mah-i-mevt": [
+   {
+    "anahtar": "mah-i-mevt/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mah-i-mevt/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mah-i-mevt/action:bone-crash",
+    "ad": "Bone Crash",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mah-i-mevt/action:grave-beam",
+    "ad": "Grave Beam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "mah-i-mevt/trait:hover",
+    "ad": "Hover",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mah-i-mevt/legendary:drift",
+    "ad": "Drift",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "mah-i-mevt/trait:grave-light",
+    "ad": "Grave Light",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mah-i-mevt/trait:raise-the-dead",
+    "ad": "Raise the Dead",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mah-i-mevt/trait:moonfall",
+    "ad": "Moonfall",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "mah-i-mevt/legendary:bone-crash",
+    "ad": "Bone Crash",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "mah-i-mevt/legendary:grave-beam",
+    "ad": "Grave Beam",
+    "tur": "legendary"
+   }
+  ],
+  "karabasan": [
+   {
+    "anahtar": "karabasan/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "karabasan/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "karabasan/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "karabasan/action:constrict",
+    "ad": "Constrict",
+    "tur": "action"
+   },
+   {
+    "anahtar": "karabasan/action:dream-tide",
+    "ad": "Dream Tide (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "karabasan/legendary:slither",
+    "ad": "Slither",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "karabasan/trait:the-eyes-open",
+    "ad": "The Eyes Open",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "karabasan/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "karabasan/legendary:constrict",
+    "ad": "Constrict",
+    "tur": "legendary"
+   }
+  ],
+  "fecr-i-kazip": [
+   {
+    "anahtar": "fecr-i-kazip/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "fecr-i-kazip/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "fecr-i-kazip/action:claw",
+    "ad": "Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "fecr-i-kazip/action:bite",
+    "ad": "Bite",
+    "tur": "action"
+   },
+   {
+    "anahtar": "fecr-i-kazip/action:false-dawn",
+    "ad": "False Dawn (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "fecr-i-kazip/legendary:creep",
+    "ad": "Creep",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "fecr-i-kazip/trait:lantern-light",
+    "ad": "Lantern Light",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "fecr-i-kazip/trait:the-bud-opens",
+    "ad": "The Bud Opens",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "fecr-i-kazip/legendary:claw",
+    "ad": "Claw",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "fecr-i-kazip/legendary:bite",
+    "ad": "Bite",
+    "tur": "legendary"
+   }
+  ],
+  "hiclik-billuru": [
+   {
+    "anahtar": "hiclik-billuru/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hiclik-billuru/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hiclik-billuru/action:shard-slam",
+    "ad": "Shard Slam",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hiclik-billuru/action:force-ray",
+    "ad": "Force Ray",
+    "tur": "action"
+   },
+   {
+    "anahtar": "hiclik-billuru/trait:hover",
+    "ad": "Hover",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hiclik-billuru/trait:magic-resistance",
+    "ad": "Magic Resistance",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hiclik-billuru/reaction:counterspell",
+    "ad": "Counterspell",
+    "tur": "reaction"
+   },
+   {
+    "anahtar": "hiclik-billuru/legendary:drift",
+    "ad": "Drift",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "hiclik-billuru/trait:null-field",
+    "ad": "Null Field",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hiclik-billuru/trait:broken-shell",
+    "ad": "Broken Shell",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "hiclik-billuru/legendary:shard-slam",
+    "ad": "Shard Slam",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "hiclik-billuru/legendary:force-ray",
+    "ad": "Force Ray",
+    "tur": "legendary"
+   }
+  ],
+  "kefen-kurdu": [
+   {
+    "anahtar": "kefen-kurdu/trait:swarm",
+    "ad": "Swarm",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "kefen-kurdu/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "kefen-kurdu/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kefen-kurdu/action:bites",
+    "ad": "Bites",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kefen-kurdu/trait:grave-stench",
+    "ad": "Grave Stench",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "kefen-kurdu/trait:scatter",
+    "ad": "Scatter",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "kefen-kurdu/bonus:engulf",
+    "ad": "Engulf",
+    "tur": "bonus"
+   },
+   {
+    "anahtar": "kefen-kurdu/legendary:shroud-pull",
+    "ad": "Shroud Pull",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "kefen-kurdu/legendary:crawl",
+    "ad": "Crawl",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "kefen-kurdu/legendary:bites",
+    "ad": "Bites",
+    "tur": "legendary"
+   }
+  ],
+  "kefen-surusu": [
+   {
+    "anahtar": "kefen-surusu/trait:swarm",
+    "ad": "Swarm",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "kefen-surusu/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "kefen-surusu/action:bites",
+    "ad": "Bites",
+    "tur": "action"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
@@ -5971,6 +6986,44 @@
      "en": "Single fish"
     },
     "dosya": "boss/swarm-of-cinder-piranhas.webp"
+   }
+  ],
+  "karabasan": [
+   {
+    "id": "kapali",
+    "ad": {
+     "tr": "Gözler kapalı",
+     "en": "Eyes closed"
+    },
+    "dosya": "boss/karabasan.webp",
+    "savas": true
+   },
+   {
+    "id": "acik",
+    "ad": {
+     "tr": "Gözler açık",
+     "en": "Eyes open"
+    },
+    "dosya": "boss/karabasan-2.webp"
+   }
+  ],
+  "fecr-i-kazip": [
+   {
+    "id": "tomurcuk",
+    "ad": {
+     "tr": "Tomurcuk",
+     "en": "Bud"
+    },
+    "dosya": "boss/fecr-i-kazip.webp",
+    "savas": true
+   },
+   {
+    "id": "acik",
+    "ad": {
+     "tr": "Açık göz",
+     "en": "Open eye"
+    },
+    "dosya": "boss/fecr-i-kazip-2.webp"
    }
   ],
   "gonca-i-bukrek": [
@@ -6201,6 +7254,30 @@
   "sima-parcasi": {
    "tr": "Biçimlenemeyen Sima'dan kopan bir parça. Üstündeki yüzler ona ait değildir; Sima düşünce o da dağılır.",
    "en": "A piece torn from the Unshapen Visage. The faces on it are not its own, and when the Visage falls it dissolves as well."
+  },
+  "mah-i-mevt": {
+   "tr": "Çatlamış bir ay gibi göğe asılı, kafatası biçiminde bir ölü gök cismi. Soğuk ışığı yaraları kapatmaz, yalnız mezarları açar; altında yatan kemikler tek tek ayağa kalkar.",
+   "en": "A dead celestial body that hangs in the sky like a cracked moon in the shape of a skull. Its cold light closes no wounds and only opens graves; the bones beneath it get up one by one."
+  },
+  "karabasan": {
+   "tr": "Uyuyanların göğsüne çöken ağırlığın asıl sahibi: gövdesi düşlerden örülmüş dev bir yılan. Gözleri kapalıyken rüyada gezer. Açtığında artık uyanık olmanın da faydası yoktur.",
+   "en": "The true owner of the weight that settles on a sleeper's chest: a vast serpent woven out of dreams. While its eyes are shut it wanders through sleep. Once they open, being awake no longer helps."
+  },
+  "fecr-i-kazip": {
+   "tr": "Karanlıkta asılı fenerler taşıyan kapalı bir tomurcuk. Işığını gören, sabah oldu sanıp ona yürür. Tomurcuk açılınca içinden gün değil, bakan tek bir göz çıkar.",
+   "en": "A closed bud that carries hanging lanterns through the dark. Whoever sees their light takes it for morning and walks toward it. When the bud opens, what comes out is not the day but a single staring eye."
+  },
+  "hiclik-billuru": {
+   "tr": "Kimin yonttuğu bilinmeyen, havada duran bir billur. Çevresinde büyü susar, eller bir an geç kalkar. Kabuğu çatladıkça zayıflar, ama daha hızlı vurur.",
+   "en": "A crystal hanging in the air, cut by no one knows whom. Around it magic falls silent and hands rise a moment too late. As its shell cracks it grows weaker, but it strikes faster."
+  },
+  "kefen-kurdu": {
+   "tr": "Binlerce mezar kurdunun tek bir kefenin içinde birleşmiş hâli. Kefen yürür, kurtlar açtır; yakaladığını içine alır ve geriye yalnız bez kalır.",
+   "en": "Thousands of grave worms joined inside a single shroud. The shroud walks and the worms are hungry; it takes in whatever it catches and leaves only cloth behind."
+  },
+  "kefen-surusu": {
+   "tr": "Kefen Kurdu'ndan kopan bir avuç kurt. Kendi başına uzun yaşamaz; asıl kefen düşünce o da dağılır.",
+   "en": "A handful of worms torn from the Shroudworm Host. It doesn't last long on its own, and when the great shroud falls it scatters as well."
   },
   "gonca-i-bukrek": {
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
@@ -6776,6 +7853,76 @@
    "tur": 34,
    "turGercek": 36
   },
+  "mah-i-mevt": {
+   "cr": 25,
+   "rol": "boss",
+   "ac": 21,
+   "hp": 440,
+   "atk": 17,
+   "dc": 23,
+   "tur": 95,
+   "vurus": 3,
+   "turGercek": 87,
+   "lr": 3
+  },
+  "karabasan": {
+   "cr": 23,
+   "rol": "boss",
+   "ac": 21,
+   "hp": 540,
+   "atk": 16,
+   "dc": 23,
+   "tur": 100,
+   "vurus": 3,
+   "turGercek": 101,
+   "lr": 3
+  },
+  "fecr-i-kazip": {
+   "cr": 22,
+   "rol": "boss",
+   "ac": 20,
+   "hp": 570,
+   "atk": 15,
+   "dc": 22,
+   "tur": 95,
+   "vurus": 3,
+   "turGercek": 96,
+   "lr": 3
+  },
+  "hiclik-billuru": {
+   "cr": 22,
+   "rol": "boss",
+   "ac": 22,
+   "hp": 520,
+   "atk": 15,
+   "dc": 22,
+   "tur": 100,
+   "vurus": 3,
+   "turGercek": 99,
+   "lr": 3
+  },
+  "kefen-kurdu": {
+   "cr": 21,
+   "rol": "boss",
+   "ac": 18,
+   "hp": 440,
+   "atk": 14,
+   "dc": 21,
+   "tur": 95,
+   "vurus": 3,
+   "turGercek": 96,
+   "lr": 3
+  },
+  "kefen-surusu": {
+   "cr": 5,
+   "rol": "siradan",
+   "ac": 16,
+   "hp": 101,
+   "atk": 7,
+   "dc": 14,
+   "tur": 34,
+   "turGercek": 36
+  },
   "gonca-i-bukrek": {
    "cr": 27,
    "rol": "buyukBoss",
@@ -7262,6 +8409,145 @@
      "enCok": 3,
      "tur": "etki"
     }
+   }
+  },
+  "mah-i-mevt": {
+   "auralar": [
+    {
+     "id": "grave-light",
+     "name": "Kabir Işığı",
+     "radiusFt": 60,
+     "filter": "enemies",
+     "trigger": "passive",
+     "effect": {
+      "kind": "healMult",
+      "mult": 0.5
+     }
+    }
+   ],
+   "ozel": {
+    "yeni": {
+     "kaldir": {
+      "monster": "skeleton",
+      "sayi": 2,
+      "enCok": 6
+     },
+     "yagmur": {
+      "ad": "Moonfall",
+      "sayi": 3,
+      "radiusFt": 10,
+      "save": "dex",
+      "dc": 23,
+      "dice": "6d8",
+      "type": "bludgeoning",
+      "ek": [
+       {
+        "dice": "6d8",
+        "type": "necrotic"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "karabasan": {
+   "faz2": {
+    "auralar": [
+     {
+      "id": "open-eyes",
+      "name": "Açık Gözler",
+      "radiusFt": 30,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "save": {
+       "ability": "wis",
+       "dc": 23
+      },
+      "cesaret": 0,
+      "effect": {
+       "kind": "effect",
+       "rounds": 1,
+       "effect": {
+        "name": "Karabasan",
+        "grants": [
+         "Frightened"
+        ],
+        "icon": "👁"
+       }
+      }
+     }
+    ],
+    "etki": {
+     "truesight": 300
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "acikGoz": true
+    }
+   }
+  },
+  "fecr-i-kazip": {
+   "ozel": {
+    "yeni": {
+     "fener": {
+      "radiusFt": 60,
+      "save": "wis",
+      "dc": 22
+     }
+    }
+   }
+  },
+  "hiclik-billuru": {
+   "auralar": [
+    {
+     "id": "null-field",
+     "name": "Hiçlik Alanı",
+     "radiusFt": 30,
+     "filter": "enemies",
+     "trigger": "passive",
+     "effect": {
+      "kind": "noReactions"
+     }
+    }
+   ],
+   "faz2": {
+    "tekrar": {
+     "Shard Slam": 4
+    }
+   }
+  },
+  "kefen-kurdu": {
+   "auralar": [
+    {
+     "id": "grave-stench",
+     "name": "Mezar Kokusu",
+     "radiusFt": 10,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "con",
+      "dc": 21
+     },
+     "cesaret": 0,
+     "effect": {
+      "kind": "effect",
+      "rounds": 1,
+      "effect": {
+       "name": "Mezar Kokusu",
+       "grants": [
+        "Poisoned"
+       ],
+       "icon": "☠"
+      }
+     }
+    }
+   ],
+   "faz2": {
+    "cagir": {
+     "kefen-surusu": 2
+    },
+    "dagilir": true
    }
   },
   "gonca-i-bukrek": {

@@ -4,6 +4,22 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 18 Aralık 2026'dan eski kararlar `docs/kararlar/<yıl-ay>.md` dosyalarındadır.
 
+## 2027-01-01 — KOZMIK-BESLI: beş yeni boss (kural sürümü 232)
+
+**İstek (kullanıcı, mekanikler onaylı):** Mah-ı Mevt / The Grave Moon (CR 25), Karabasan / The Nightcoil (CR 23), Fecr-i Kâzip / The False Dawn (CR 22), Hiçlik Billuru / The Null Prism (CR 22), Kefen Kurdu / The Shroudworm Host (CR 21). Hepsinde 3 efsanevi eylem ve 3 Legendary Resistance. Game Master listesinde ve Dungeondex'te; Akın'da yok. 231 ve altındaki savaşlar aynı.
+
+**Uygulama:** kayıt `scripts/yeni-canavarlar.mjs` + `scripts/lib/yeni-imza.mjs`; kancalar `src/battle/kozmik5.ts` (ölü kaldırma, Ay Yağmuru, Fener Işığı). Ortak yollara dört ek: pasif aura `noReactions`, yetenekte `faz`, rider koşulu `faz2Frightened`, `compelEvents` güvenli yürüyüş. Kayıt sürümü değişmedi.
+
+**Yorumlar:**
+- **Fener Işığı** sıradan karanlıkta görülür; büyülü karanlık ve yoğun örtü keser. Yürüyüş lav, tuzak, hasar alanı ve uçurum kenarından kaçınır, güvenli yol yoksa durur; kurban kalan turunu oynar.
+- **Açık gözler** ("kimse ondan saklanamaz"): 300 ft Truesight; gizlenen de ona karşı avantaj almaz.
+- **İskeletler** Mah-ı Mevt'in kendi turunun başında kalkar, sıraları onun ardındadır. Ay Yağmuru'nun üç dairesi çakışmaz, yalnız düşmanlara işler.
+- **Kefen Kurdu** aynı anda bir kişi yutar; içeriden 40 hasar kusturur.
+- **Yalancı Tan** (Fecr, biçim 2) en çok düşmanı kapsayan yöne kendisi döner.
+- **Can ve DC ayarı** (istekteki tek ayar hakkı): Karabasan 400 → 540 can, DC 22 → 23; Fecr-i Kâzip 380 → 570, DC 21 → 22; Hiçlik Billuru 330 → 520, DC 21 → 22; Kefen Kurdu 380 → 440. Mah-ı Mevt istendiği gibi. Ardından kullanıcı isteğiyle yalnız hasar arttı (Karabasan ve Kefen ≈ %20, Fecr ve Billur ≈ %10–15): Billur %63, Kefen Kurdu %63, Fecr %80, Karabasan %90 (hedef %40–75). Son ikisi test aşamasına kaldı (DENGE.md).
+
+**Çizim:** yedi jeton `public/boss/`; Fecr'in fenerlerindeki pembe hale kesimde temizlendi (`hale`), çizim değişmedi.
+
 ## 2027-01-01 — ASTROLOG-BURC: Astrolog'un Burç Ruhu (kural sürümü 231)
 
 **İstek (kullanıcı):** Astrolog 3. seviyede 12 burçtan birini seçer, uzun dinlenmede değiştirir; ruh yalnız görünür (hedef, altıgen ve sıra yok). Astrolog 0 HP ya da Incapacitated iken bonus çalışmaz. 230 ve altındaki savaşlarda özellik yok. Denge ölçülmedi (istek gereği).

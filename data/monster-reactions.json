@@ -78,6 +78,9 @@
     ],
     "koro-yi-nisyan": [
       { "id": "koro-yi-nisyan:burning-note", "name": "Burning Note", "status": "ok", "kind": "rebuke", "dc": 21, "save": "dex", "rangeFt": 60, "note": "Hasar alınca hasar verene DEX save, 2d10 Fire (Hellish Rebuke kalıbı)" }
+    ],
+    "hiclik-billuru": [
+      { "id": "hiclik-billuru:counterspell", "name": "Counterspell", "status": "ok", "kind": "counterspell", "save": "con", "dc": 22, "rangeFt": 60 }
     ]
   }
 }

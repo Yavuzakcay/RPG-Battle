@@ -62,6 +62,15 @@ export interface YeniOzel {
    * (aşağı yuvarlanır) iyileşir; turda bir. Geçici can sayılmaz.
    */
   aclik?: { radiusFt: number; oran: number };
+  // ---- Görev KOZMIK-BESLI (kural sürümü 232; `kozmik5.ts`).
+  /** Raise the Dead: sahibinin tur başında en çok `sayi` yaratık kalkar (aynı anda `enCok`); sahibi düşünce dağılırlar. */
+  kaldir?: { monster: string; sayi: number; enCok: number };
+  /** Moonfall: ikinci faza geçince `sayi` ayrı daire (`radiusFt` yarıçap), rakiplere; kaybeden tam, başaran yarı hasar. */
+  yagmur?: { ad: string; sayi: number; radiusFt: number; save: 'dex'; dc: number; dice: string; type: string; ek: Array<{ dice: string; type: string }> };
+  /** Lantern Light: ilk biçimde `radiusFt` içinde sahibini gören rakip tur başında kurtarma zarı atar; kaybeden ona doğru yürür. */
+  fener?: { radiusFt: number; save: 'wis'; dc: number };
+  /** The Eyes Open: ikinci biçimde gizlenmiş saldıran bu yaratığa karşı avantaj kazanmaz (`range.ts`; görme faz etkisindeki Truesight'tan). */
+  acikGoz?: boolean;
   // ---- Görev TEMIZLIK-DND (kural sürümü 137; 136 ve altında okunmaz: `yeniImza.ts` `temizlikOn`).
   /** Living Inn / Throne: savaş başında yanında kalp gövdesi (`ad`: Hearth, Throne); can ortak havuzda, mekânın gövdesi her hasara bağışık. */
   kalp?: { ad: string };

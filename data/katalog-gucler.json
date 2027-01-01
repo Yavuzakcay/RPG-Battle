@@ -4269,6 +4269,145 @@
     }
    }
   },
+  "mah-i-mevt": {
+   "auralar": [
+    {
+     "id": "grave-light",
+     "name": "Kabir Işığı",
+     "radiusFt": 60,
+     "filter": "enemies",
+     "trigger": "passive",
+     "effect": {
+      "kind": "healMult",
+      "mult": 0.5
+     }
+    }
+   ],
+   "ozel": {
+    "yeni": {
+     "kaldir": {
+      "monster": "skeleton",
+      "sayi": 2,
+      "enCok": 6
+     },
+     "yagmur": {
+      "ad": "Moonfall",
+      "sayi": 3,
+      "radiusFt": 10,
+      "save": "dex",
+      "dc": 23,
+      "dice": "6d8",
+      "type": "bludgeoning",
+      "ek": [
+       {
+        "dice": "6d8",
+        "type": "necrotic"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "karabasan": {
+   "faz2": {
+    "auralar": [
+     {
+      "id": "open-eyes",
+      "name": "Açık Gözler",
+      "radiusFt": 30,
+      "filter": "enemies",
+      "trigger": "turnStart",
+      "save": {
+       "ability": "wis",
+       "dc": 23
+      },
+      "cesaret": 0,
+      "effect": {
+       "kind": "effect",
+       "rounds": 1,
+       "effect": {
+        "name": "Karabasan",
+        "grants": [
+         "Frightened"
+        ],
+        "icon": "👁"
+       }
+      }
+     }
+    ],
+    "etki": {
+     "truesight": 300
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "acikGoz": true
+    }
+   }
+  },
+  "fecr-i-kazip": {
+   "ozel": {
+    "yeni": {
+     "fener": {
+      "radiusFt": 60,
+      "save": "wis",
+      "dc": 22
+     }
+    }
+   }
+  },
+  "hiclik-billuru": {
+   "auralar": [
+    {
+     "id": "null-field",
+     "name": "Hiçlik Alanı",
+     "radiusFt": 30,
+     "filter": "enemies",
+     "trigger": "passive",
+     "effect": {
+      "kind": "noReactions"
+     }
+    }
+   ],
+   "faz2": {
+    "tekrar": {
+     "Shard Slam": 4
+    }
+   }
+  },
+  "kefen-kurdu": {
+   "auralar": [
+    {
+     "id": "grave-stench",
+     "name": "Mezar Kokusu",
+     "radiusFt": 10,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "con",
+      "dc": 21
+     },
+     "cesaret": 0,
+     "effect": {
+      "kind": "effect",
+      "rounds": 1,
+      "effect": {
+       "name": "Mezar Kokusu",
+       "grants": [
+        "Poisoned"
+       ],
+       "icon": "☠"
+      }
+     }
+    }
+   ],
+   "faz2": {
+    "cagir": {
+     "kefen-surusu": 2
+    },
+    "dagilir": true
+   }
+  },
   "gonca-i-bukrek": {
    "ozel": {
     "yeni": {
