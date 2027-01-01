@@ -7872,7 +7872,7 @@
    "hp": 540,
    "atk": 16,
    "dc": 23,
-   "tur": 90,
+   "tur": 100,
    "vurus": 3,
    "turGercek": 101,
    "lr": 3
@@ -7884,7 +7884,7 @@
    "hp": 570,
    "atk": 15,
    "dc": 22,
-   "tur": 85,
+   "tur": 95,
    "vurus": 3,
    "turGercek": 96,
    "lr": 3
@@ -7896,7 +7896,7 @@
    "hp": 520,
    "atk": 15,
    "dc": 22,
-   "tur": 85,
+   "tur": 100,
    "vurus": 3,
    "turGercek": 99,
    "lr": 3
@@ -7908,7 +7908,7 @@
    "hp": 440,
    "atk": 14,
    "dc": 21,
-   "tur": 80,
+   "tur": 95,
    "vurus": 3,
    "turGercek": 96,
    "lr": 3

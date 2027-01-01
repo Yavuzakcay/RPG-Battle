@@ -130,7 +130,7 @@ describe('Karabasan', () => {
     expect(olay(ev, 'attack_resolved').map((e) => e.label).sort()).toEqual(['Bite', 'Bite', 'Constrict']);
     expect([r.c('A').grapple?.by, r.c('A').conditions.includes('Restrained')]).toEqual(['X', true]);
     const at = (gec: boolean) => { const q = gec ? saglam(yar('karabasan')) : yar('karabasan'); expect(q.yap({ type: 'monster_attack', actorId: 'X', targetId: '', attackIndex: q.idx('Dream Tide'), targetHex: o(9, 5) } as Command).hata).toBeUndefined(); return 400 - q.c('A').hp; };
-    expect([at(false), at(true)]).toEqual([60, 30]);
+    expect([at(false), at(true)]).toEqual([70, 35]);
   });
   it('gözler açılınca jeton değişir, kimse saklanamaz, gizli saldıran avantaj kazanmaz', () => {
     const r = yar('karabasan', { C: { hidden: { dc: 30 } } }, { place: YAN });
@@ -217,7 +217,7 @@ describe('Fecr-i Kâzip', () => {
       return { kayip: 400 - r.c('A').hp, kor: r.c('A').conditions.includes('Blinded'), r };
     };
     const t = at(false), y = at(true);
-    expect([t.kayip, t.kor, y.kayip, y.kor]).toEqual([55, true, 27, false]);
+    expect([t.kayip, t.kor, y.kayip, y.kor]).toEqual([60, true, 30, false]);
     t.r.turaGel('A'); expect(t.r.c('A').conditions).toContain('Blinded');
     t.r.son(); expect(t.r.c('A').conditions).not.toContain('Blinded');
   });
