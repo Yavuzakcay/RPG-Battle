@@ -27,6 +27,7 @@ import { applyEvents } from './reduce';
 import { surfaceEvent } from './surfaces';
 import { triggerEvents, zoneHexes } from './zones';
 import { OBJECTS } from './objectData';
+import { burcIsabet } from './burc';
 import { groundBound } from './flight';
 import { freeHexVersionOn } from './freeHexSurum';
 import type { BattleEvent, BattleState, Combatant, Command, SpellZone } from './types';
@@ -178,7 +179,7 @@ export function executeFireHex(state: BattleState, actor: Combatant, cmd: CastCo
       ...attackSources({ attackerConditions: actor.conditions, targetConditions: [], attackerHeight: 0, targetHeight: 0, ranged: spell.rangeFt > 5, spell: true }),
       ...(lit ? [{ effect: 'advantage' as const, reason: 'Faerie Fire' }] : []),
     ];
-    const r = resolveAttack({ attackBonus: actor.spellAttack ?? 0, targetAc: def.ac + cover, mode: combineModes(sources), damage: dmgDice, autoCritical: false }, rollTag(rng, { by: actor.id }));
+    const r = resolveAttack({ attackBonus: (actor.spellAttack ?? 0) + burcIsabet(actor, spell.rangeFt > 5), targetAc: def.ac + cover, mode: combineModes(sources), damage: dmgDice, autoCritical: false }, rollTag(rng, { by: actor.id }));
     const roll = { d20: r.d20.kept, total: r.total, ac: def.ac + cover, hit: r.hit };
     push(damageObjectEvents(s, obj, r.hit ? r.damage?.total ?? 0 : 0, element ?? 'force', actor.id, `${actor.name}: ${spell.name}`, rng, 0, roll));
   } else if (obj) {

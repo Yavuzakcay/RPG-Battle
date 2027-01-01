@@ -11,6 +11,7 @@ export { applyBattleResult } from './partyStatus';
 export { savasiYaz } from './savasKaydi';
 export { newCharacter } from '../rules/builder';
 export { migrateLineages } from '../rules/lineage';
+export { migrateBurc } from '../rules/burc';
 export { migrateItemNames } from '../rules/itemRename';
 export { repairSlots } from '../rules/characterRest';
 export { kadroDuzenle, kadroIslemi, yolculukKadrosu } from '../rules/kadro';

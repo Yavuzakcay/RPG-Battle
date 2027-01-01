@@ -510,6 +510,7 @@ export const en: Strings = {
     descTrOnly: 'Description available in Turkish only.',
     home: 'Home', cancel: 'Cancel', save: 'Save', edit: 'Edit', delete: 'Delete', confirmDelete: 'Delete? Yes',
     close: 'Close', all: 'All', loading: 'Loading…', loadingMonsters: 'Loading monsters…', monsterLoadError: 'Monster data could not be loaded; reload the page.', classLoadError: 'Class data could not be loaded; reload the page.',
+    burcAssigned: (list: string) => `The Astrologer gained a new power: Zodiac Spirit. Characters without a sign were given Aries (${list}). You can change it in the builder or on a long rest.`,
     lineageAssigned: (list: string) => `Characters without a lineage were given the first lineage (${list}). You can change it in the builder.`,
     // Kuyruk AS1a: species with an optional lineage (Dwarf, Halfling, Orc, Human) keep old saves lineage-less; one-time notice.
     lineagePick: (list: string) => `Pick a sub-lineage: ${list}. Until you do, no sub-lineage effect applies. You can pick it in the builder.`,

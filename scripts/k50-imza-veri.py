@@ -25,6 +25,8 @@ SURUM_METIN = 200
 SURUM_UC = 228
 # Görev GLARGIN-MIDE: Geğirti ve midede bağışıklık/direnç (src/battle/mideSurum.ts).
 SURUM_MIDE = 229
+# Görev ASTROLOG-BURC: Burç Ruhu.
+SURUM_BURC = 231
 HEPSI = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder']
 
 def F(fid, level, tr, en, dtr, den, status='calisir'):
@@ -58,6 +60,8 @@ def sub(sid, cls, tr, en, rtr, ren, feats, beceri=None, kural=True, cinsiyet=Non
 def act(sid, fid, **spec):
     if 'not_' in spec:
         spec['not'] = spec.pop('not_')
+    if spec.pop('k231', False):
+        spec['surumMin'] = SURUM_BURC
     if spec.pop('k54b', False):
         spec['surumMin'] = SURUM_K54B
     if spec.pop('eski', False):
@@ -346,6 +350,8 @@ sub(s, 'warlock', 'Astrolog', 'Astrologer', 'Yıldızlardan yazgı okuyan', 'Rea
     F('expanded', 3, 'Genişletilmiş büyüler', 'Expanded Spells', 'Işık, ay ve kehanet büyülerin hep hazırdır.', 'Your light, moon and divination spells are always prepared.'),
     F('star-reading', 3, 'Yıldız Falı', 'Star Reading', 'Bir dostuna uğur, bir düşmanına uğursuzluk getir: ilk zarı (saldırı, kurtulma ya da yetenek kontrolü) daha iyi ya da daha kötü gelir.', 'Bring luck to an ally or ill luck to a foe: its first roll (attack, save or ability check) goes better or worse.'),
     F('sky-guide', 3, 'Gök Rehberi', 'Sky Guide', 'Arcana becerisinde ustasın. Açık havada partice uzun dinlenme bütün partiye +1 Moral verir (Moral açıkken).', 'You gain Arcana proficiency. A long rest taken together in the open air gives the whole party +1 Morale (with Morale on).', 'calisir'),
+    # Görev ASTROLOG-BURC (231+): 12 burçtan biri (`data/burclar.json`, `src/battle/burc.ts`); seçim uzun dinlenmede değişir.
+    F('zodiac-spirit', 3, 'Burç Ruhu', 'Zodiac Spirit', 'On iki burçtan birini seçersin; göksel ruhu savaşta yanında süzülür ve burcunun gücünü verir. Seçimini uzun dinlenmede değiştirebilirsin. Ruh hedef alınmaz, yer kaplamaz, sıra almaz; canın 0 iken ya da Incapacitated iken güç vermez.', 'Choose one of the twelve signs; its celestial spirit floats beside you in battle and grants the power of that sign. You can change your choice on a long rest. The spirit can’t be targeted, takes no space and no turn, and grants nothing while you are at 0 HP or Incapacitated.'),
     F('fate-turned', 6, 'Yazgı Değişir', 'Fate Turned', 'Bir dostuna isabet eden saldırıyı iskaya çevirirsin; karşılığında sonraki turunda vurmak zorlaşır.', 'Turn a hit on an ally into a miss; your own attacks suffer next turn.'),
     F('comet', 10, 'Kuyruklu Yıldız', 'Comet', 'Açık havada gökten yıldız düşür: alandakiler ışıkla yanar. Kapalı yerde çalışmaz.', 'Under open sky, call down a star: all in the area burn with light.'),
     F('seal-of-fate', 14, 'Yazgı Mührü', 'Seal of Fate', 'Açık havada bir düşmanın yazgısını mühürle: ona vurmak kolaylaşır, o ise zor kurtulur.', 'Under open sky, seal a foe’s fate: easier to hit, harder to resist.'),
@@ -375,6 +381,12 @@ act(s, 'seal-of-fate-2', seviye=14, tur='action', kaynak={'id': 'imzaMuhur', 'sa
     save={'yetenek': 'wis', 'dc': ['cha']}, efsaneviBasariSure=1,
     etki={'name': 'Yazgı Mührü', 'sure': 3, 'fateSeal': {'pb': '$pb'}, 'dice': {'die': '$cha', 'sign': -1, 'on': ['save']}, 'icon': '🔯'}, ad='Yazgı Mührü', k54c=True,
     not_='Her dostun mühürlüye turdaki ilk silah saldırısı kendiliğinden isabet (kritik değil); dostların isabetine +yeterlilik hasar; kurtulmalarına −CHA.')
+BURC = json.load(open(os.path.join(ROOT, 'data', 'burclar.json'), encoding='utf-8'))
+for f_ in alt[-1]['features']:
+    if f_['id'] == 'zodiac-spirit':
+        f_['effect'] = {'type': 'passive', 'status': 'ok', 'options': [{'id': b['id']} for b in BURC['burclar']], 'default': BURC['varsayilan']}
+act(s, 'virgo-heal', seviye=3, tur='bonus', kaynak={'id': 'imzaBurcSifa', 'sayi': 'pb', 'yenilenme': 'long'}, hedef='allyOrSelf', menzilFt=30, iyilestir={'3': '1d6'},
+    param={'burc': 'basak'}, ad='Burç Ruhu: Başak', ozellikAdi='zodiac-spirit', k231=True, not_='Yalnız Başak burcunu seçen Astrolog (`withImza` diğerlerinde eylemi ve kaynağı kaldırır).')
 pas(s, 'fate-turned', 6, {'yazgi': {'menzilFt': 60, 'kaynak': 'imzaYazgi'}, 'kaynak': {'id': 'imzaYazgi', 'sayi': 1, 'yenilenme': 'long'}},
     'Tepki: 60 ft içindeki dosta isabet ıskalanmış sayılır; bedel: sonraki turunun sonuna dek saldırıların dezavantajlı.', k54c=True)
 pas(s, 'expanded', 3, {'alwaysPrepared': {'3': ['Guiding Bolt', 'Faerie Fire', 'Augury', 'Moonbeam'], '5': ['Clairvoyance', 'Daylight'], '7': ['Divination', 'Guardian of Faith'], '9': ['Scrying', 'Flame Strike']}},

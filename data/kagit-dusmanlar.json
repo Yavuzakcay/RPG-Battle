@@ -2690,6 +2690,9 @@
             "subclassId": "imza_astrolog"
           }
         ],
+        "featureChoices": {
+          "warlock/imza_astrolog:zodiac-spirit": "terazi"
+        },
         "baseScores": {
           "str": 8,
           "dex": 14,

@@ -218,6 +218,7 @@ import { seyirciAnimasyonu } from './ui/arena/seyirciPlan';
 import { saveMapTint, storedMapTint } from './ui/mapTintSetting';
 import { storedHexRaw } from './ui/hexRawSetting';
 import { RageFlames } from './ui/RageFlames';
+import { BurcRuhu } from './ui/BurcRuhu';
 import { LOOP_SCALE, MAX_ANIMATED, ROTATE_MS, beamFor, limitBadges, filterStyle, loopEffectsFor, outlineColor, placeLoops, tokenFilters, type BeamKind } from './ui/statusFx';
 import { useDiceFlow, type RemoteAsker } from './ui/diceFlow';
 import { DicePrompt } from './ui/DicePrompt';
@@ -3083,6 +3084,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                       {/* Görev BINEK-GORSEL: uçuş ışığı bineğin üstünde, binicinin altında (binici sonra çizilir); figürle birlikte sallanır. */}
                       {lift > 0 && <g className={sal ? 'salinir' : undefined} style={sal} onAnimationStart={sal ? salinimHizala : undefined}><BinekIsigi c={c} cx={p.x} cy={p.y} r={r * scale} flip={!c.civilian && facesLeft(c)} sabit={!salOlur} /></g>}
                     </g>
+                    {/* Görev ASTROLOG-BURC: seçili burcun ruhu jetonun solunda (yalnız görünüm). */}
+                    {c.burc && view === 'normal' && <BurcRuhu c={c} x={p.x} y={p.y} r={r} sabit={reduceMotion} />}
                     {filters.includes('rage') && c.hp > 0 && <RageFlames x={p.x} y={top} r={r * Math.max(1, scale)} />}
                     {c.unaware && <text x={p.x + r * 0.7} y={top + 6} className="unaware-mark" aria-hidden="true">?</text>}
                     {/* Görev E1: baygın jetonun üstünde yüzen Z (uyuyanın Zzz rozeti ayrı); animasyon ayarı/hareketi azalt kapatır. */}

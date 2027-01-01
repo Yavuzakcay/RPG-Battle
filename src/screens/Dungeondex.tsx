@@ -410,7 +410,7 @@ function Card(props: { entry: DexEntry; onLink: (l: DexLink) => void }) {
           <ul>
             {s.rows.map((r, i) => (
               <li key={`${r.name}-${i}`}>
-                <strong>{r.level !== undefined && <span className="dex-lvl">{L.levelShort(r.level)} </span>}{r.name}<GlyphBadges list={[r.glif]} /></strong>
+                <strong>{r.img && <img className="dex-burc" src={`${BASE}${r.img}`} alt="" loading="lazy" decoding="async" />}{r.level !== undefined && <span className="dex-lvl">{L.levelShort(r.level)} </span>}{r.name}<GlyphBadges list={[r.glif]} /></strong>
                 {r.tag && <span className="dex-tag">{r.tag}</span>}
                 <Text d={r.text} />
               </li>

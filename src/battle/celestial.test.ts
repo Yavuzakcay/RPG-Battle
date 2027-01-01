@@ -17,6 +17,8 @@ import type { Rng } from '../rules/dice';
 import type { CharacterSheet } from '../rules/stats';
 import type { BattleEvent, BattleState, Combatant, Command, CommandContext } from './types';
 import { AWAKEN_KEY, HEAL_KEY } from './celestial';
+import { olay, secenek, ucSahne } from './ucKit';
+import { BURC_KEY } from '../rules/burc';
 
 const o = (col: number, row: number): Offset => ({ col, row });
 const high: Rng = () => 0.99;
@@ -154,5 +156,44 @@ describe('Göksel Uyanış', () => {
     r.do({ type: 'use_feature', actorId: 'A', feature: AWAKEN_KEY });
     expect(r.c('A').resources.celestialAwakening).toBe(0);
     expect(r.try({ type: 'use_feature', actorId: 'A', feature: AWAKEN_KEY }).ok).toBe(false);
+  });
+});
+
+/** Görev ASTROLOG-BURC (231+): Göksel Uyanış'ın ek hasarı büyü saldırısında da turda bir; 230 ve altı aynen (ışın başına). */
+describe('Göksel Uyanış: çok ışınlı büyü', () => {
+  const sahne = (surum: number, burc?: string) => {
+    const r = ucSahne('warlock', 'imza_astrolog', 5, { surum, sheet: { raceId: 'celestial', celestialAwakening: 'parlayan-ruh', spellNames: ['Eldritch Blast'], ...(burc ? { featureChoices: { [BURC_KEY]: burc } } : {}) } });
+    r.do({ type: 'use_feature', actorId: 'A', feature: AWAKEN_KEY });
+    return r;
+  };
+  const ek = (evs: BattleEvent[], ad = 'Göksel Uyanış') => olay(evs, 'attack_resolved').flatMap((e) => e.extra ?? []).filter((x) => x.label === ad).length;
+  const isin = (r: ReturnType<typeof sahne>) => r.do({ type: 'cast_spell', actorId: 'A', spellName: 'Eldritch Blast', targetId: 'B' }, () => 0.8);
+  const hancer = (r: ReturnType<typeof sahne>) => { r.taze(); return r.do({ type: 'attack', actorId: 'A', targetId: 'B', option: secenek(r.c('A'), 'dagger') }, () => 0.8); };
+  it('231: iki ışından yalnız ilki, aynı turdaki silah isabeti de almaz; sonraki turda yine işler', () => {
+    const r = sahne(231);
+    const evs = isin(r);
+    expect(olay(evs, 'attack_resolved').filter((e) => e.hit)).toHaveLength(2);
+    expect(ek(evs)).toBe(1);
+    expect(replay(r.events)).toEqual(r.state);
+    expect(ek(hancer(r))).toBe(0);
+    r.tur();
+    expect(ek(isin(r))).toBe(1);
+  });
+  it('230: eskisi gibi ışın başına, sonra silahla da bir kez', () => {
+    const r = sahne(230);
+    expect(ek(isin(r))).toBe(2);
+    expect(ek(hancer(r))).toBe(1);
+  });
+  it('büyünün gücüyle saldırı (Spiritual Weapon) da aynı turda ikinci kez tetiklemez; Akrep de', () => {
+    const say = (surum: number) => {
+      const r = sahne(surum, 'akrep');
+      r.koy('A', { concentration: null, spellNames: ['Spiritual Weapon'], spellSlots: [0, 2, 0, 0, 0, 0, 0, 0, 0] }); r.taze();
+      r.do({ type: 'cast_spell', actorId: 'A', spellName: 'Spiritual Weapon', targetId: 'B' }, () => 0.8);
+      r.tur();
+      const evs = [...r.do({ type: 'spell_followup', actorId: 'A', targetId: 'B' }, () => 0.8), ...hancer(r)];
+      return [olay(evs, 'attack_resolved').filter((e) => e.hit).length, ek(evs), ek(evs, 'Burç Ruhu: Akrep')];
+    };
+    expect(say(231)).toEqual([2, 1, 1]);
+    expect(say(230)).toEqual([2, 2, 0]);
   });
 });

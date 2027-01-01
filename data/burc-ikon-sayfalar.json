@@ -1,0 +1,8 @@
+{
+ "note": "Görev ASTROLOG-BURC (yalnız görünüm): Astrolog'un 12 burç ruhu ikonunun kesim düzeni (biçim data/esya-ikon-sayfalar.json ile aynı; yeşil zemin, 3×2). Ham sayfalar assets-ham/esya/ altında, depo dışı. Kimlik = data/burclar.json burç kimliği. Kesim: node scripts/burc-ikon.mjs.",
+ "hepsiniTut": ["kova", "balik"],
+ "sayfalar": [
+  {"dosya": "burc-ruhlari-1.jpg", "kolon": 3, "satir": 2, "ogeler": [{"id": "koc"}, {"id": "boga"}, {"id": "ikizler"}, {"id": "yengec"}, {"id": "aslan"}, {"id": "basak"}]},
+  {"dosya": "burc-ruhlari-2.jpg", "kolon": 3, "satir": 2, "ogeler": [{"id": "terazi"}, {"id": "akrep"}, {"id": "yay"}, {"id": "oglak"}, {"id": "kova"}, {"id": "balik"}]}
+ ]
+}

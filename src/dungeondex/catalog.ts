@@ -27,6 +27,7 @@ import { CURRENT_RULES } from '../battle/ruleVersion';
 import { spellRitual } from '../rules/spellComponents';
 import { actionGlyph, itemGlyphs, spellGlyphs } from '../ui/glyph/glyphs';
 import { getLang, t, type Lang } from '../i18n';
+import { BURCLAR, BURC_KEY } from '../rules/burc';
 import cfg from '../../data/dungeondex.json';
 import srdSpecies from '../../data/srd/species.json';
 import altSoyMetin from '../../data/alt-soy-metin.json';
@@ -49,7 +50,7 @@ export const DEX_TAB_KEY = 'grup';
  * kimliklerle eklenince `en` dolar), `ui` arayüzün o dilde ürettiği özet (eşya etki özeti, silah/zırh satırı).
  */
 export interface DexText { tr?: string; en?: string; ui?: string }
-export interface DexRow { name: string; text?: DexText; tag?: string; level?: number; /** Ortak simge (glif): eylem türü. */ glif?: string }
+export interface DexRow { name: string; text?: DexText; tag?: string; level?: number; /** Ortak simge (glif): eylem türü. */ glif?: string; /** Görev ASTROLOG-BURC: özelliğin altındaki seçenek (burç ikonu, `public/` yolu). */ img?: string }
 export interface DexLink { cat: DexCat; id?: string; filter?: [string, string]; label: string }
 export interface DexEntry {
   cat: DexCat; id: string; name: string; alt?: string; header: string;
@@ -768,10 +769,10 @@ export function buildDex(x: DexExtras): Record<DexCat, DexEntry[]> {
       header: `${c.name} · ${(getLang() === 'en' ? s.role?.en : undefined) ?? s.role?.tr ?? ''}`.replace(/ · $/, ''),
       summary: s.role ? { tr: s.role.tr, en: s.role.en } : undefined,
       facts: [],
-      sections: [{ title: L.sec.features, rows: s.features.map((f) => ({
+      sections: [{ title: L.sec.features, rows: s.features.flatMap((f): DexRow[] => [{
         name: f.name.en || f.name.tr, level: f.level, tag: L.status[f.status] ?? f.status, glif: actionGlyph(f.effect?.type),
         text: { tr: trAciklama('altsinif', `${c.id}/${s.id}:${f.id}`) ?? f.description?.tr, en: en('altsinif', `${c.id}/${s.id}:${f.id}`) ?? f.description?.en },
-      })) }],
+      }, ...(`${c.id}/${s.id}:${f.id}` === BURC_KEY ? BURCLAR.map((b): DexRow => ({ name: getLang() === 'en' ? b.ad.en : `${b.ad.tr} (${b.ad.en})`, text: b.kisa, img: `burc/kucuk/${b.id}.webp` })) : [])]) }],
       links: [{ cat: 'altsinif', filter: ['cls', c.id], label: L.subclassesOf(c.name) }, { cat: 'buyu', filter: ['cls', c.id], label: L.spellsOf(c.name) }]
         .filter((l) => l.cat !== 'buyu' || spells.some((sp) => spellClassIds(sp).includes(c.id))) as DexLink[],
       tags: [...(s.ev ? [L.houseRule] : []), ...(s.cinsiyet === 'kadin' ? [L.women] : s.cinsiyet === 'erkek' ? [L.men] : []),

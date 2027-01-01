@@ -20,6 +20,7 @@ import { deriveStats, type CharacterSheet } from './stats';
 import { classesOf, isMultiSheet, keyClassOf, mcImpl, sheetClassLevel } from './mcHook';
 import type { Rng } from './dice';
 import { HEROIC_RESOURCE } from './heroicInspiration';
+import { burcKaynaklari } from './burc';
 
 /** Görev KADRO-YEDEK: ne zaman ve nasıl öldü (bilinmeyen alan yazılmaz). */
 export interface OlumKaydi {
@@ -186,7 +187,7 @@ export function fullStatus(sheet: CharacterSheet): CharacterStatus {
   // F1: feat kaynakları (Magic Initiate) da uzun dinlenmede dolar.
   // Görev TE99: yüklü eşyaların yükü de durumda (SRD 5.2.1 s. 206 Charges; yenilenme `itemCharges.ts`).
   // Görev MC4: çoklu sınıfta sınıf başına, sınıf seviyesiyle (K6 `kaynak@sınıf`; savaşçıyla aynı işlev).
-  const resources = { ...(isMultiSheet(sheet) ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, d.scores)
+  const resources = { ...burcKaynaklari(sheet, isMultiSheet(sheet) ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, d.scores)
     : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineageOf(sheet)?.id, sheet.subclassId, d.scores)), ...featResources(activeSheet(sheet)), ...itemResources(sheet) };
   // Kuyruk P12: sayaç kaynağı (paket `yenilenme: depo`) dinlenmiş durumda başlangıç değerinde; en çok değer üst sınır.
   return { hp: d.maxHp, hitDiceSpent: 0, resources: depotStart(resources), slots: [...d.spellSlots], slotMax: [...d.spellSlots], resourceMax: { ...resources }, hpMax: d.maxHp,

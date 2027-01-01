@@ -4,6 +4,25 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 18 Aralık 2026'dan eski kararlar `docs/kararlar/<yıl-ay>.md` dosyalarındadır.
 
+## 2027-01-01 — ASTROLOG-BURC: Astrolog'un Burç Ruhu (kural sürümü 231)
+
+**İstek (kullanıcı):** Astrolog 3. seviyede 12 burçtan birini seçer, uzun dinlenmede değiştirir; ruh yalnız görünür (hedef, altıgen ve sıra yok). Astrolog 0 HP ya da Incapacitated iken bonus çalışmaz. 230 ve altındaki savaşlarda özellik yok. Denge ölçülmedi (istek gereği).
+
+**Uygulama:** veri `data/burclar.json`; seçim karakterde `featureChoices` (`src/rules/burc.ts`); savaşta savaşçıda `burc` ve reducer sonunda eşitlenen süren etki (`src/battle/burc.ts` `syncBurc`). Bonuslar motorda var olan alanlarla; yeni iki alan: `concBonusEk` (Terazi), `zorluYok` (Oğlak). Başak `data/imza.json` eylemi (`virgo-heal`, kaynak `imzaBurcSifa`).
+
+**Yorumlar:**
+- **Yay:** "menzilli" silaha da büyüye de uygulanır; yakın dövüş büyü saldırısı +1 almaz.
+- **Akrep:** Unarmed Strike silah sayılmaz. Çok ışınlı büyüde (Eldritch Blast) yalnız ilk isabete; işaret büyünün olayına yazılır. Kritikte zar iki kat (öbür ek zarlar gibi).
+- **Göksel Uyanış (Celestial):** aynı işaret yoluyla 231'den beri büyü saldırısında da turda bir (çok ışınlı büyü, Spiritual Weapon); 230 ve altında ışın başına işlemeye devam eder.
+- **Terazi:** +2, eşyadan gelen konsantrasyon bonusuna eklenir.
+- **Kova:** 30 ft, Yardım'ın üç kullanımında da geçerli (düşmana karşı, dostu sarsma, kontrole yardım).
+- **Boğa:** çoklu sınıfta yalnız Warlock seviyesi; başka geçici can varsa büyüğü kalır (SRD).
+- **Oğlak:** batak ve derin kar da zorlu arazi sayılır.
+- **Aslan:** "dost" aynı taraftaki canlı yaratık; birden çok Aslan birikmez.
+- Burcu boş eski Astrolog Koç olur ve bir kez bildirilir. Kara Malek'in Astrolog seviyesine Terazi verildi (konsantrasyon büyücüsü); 231 savaşında konsantrasyonu +2.
+
+**Görsel:** 12 ikon `public/burc/` (`node scripts/burc-ikon.mjs`, mevcut eşya ikonu kesimi). Yay'ın tepesindeki ayrı ok kullanıcı isteğiyle alınmadı. Savaşta ruh jetonun solunda, can çubuğunun üstünde ve rozetlerin altında; hareketi azaltta sabit.
+
 ## 2027-01-01 — YUZEY-ASIT: asit gölü tek şekil olarak çizilir (yalnız görünüm)
 
 - Bitişik altıgenler (tek altıgen de) aynı yöntemle tek göl: kıyı dış sınırdan hesaplanır, yumuşatılır ve dünya koordinatlı gürültüyle dalgalanır (`src/ui/surfaceLake.ts`); taş kenar yok, parlak sarı-yeşil çizgi ve dışında yumuşak yanık izi.

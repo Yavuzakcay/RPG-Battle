@@ -130,7 +130,7 @@ export function damageEffects(
     const extra = rollExtras(marked ? saveDice(target, 'con').filter((d) => d.sign < 0) : saveDice(target, 'con'), 'save', rollTag(rng, { by: target.id }));
     // Görev YZ-DUZELT (114; yalnız 114+ kurulan savaşçıda eşya `paket.s114`): konsantrasyon kurtulmasına sabit ek (en büyüğü).
     const concBonus = Math.max(0, ...(target.effects ?? []).map((e) => (catlak && e.e218?.catlakKapatir ? 0 : e.concBonus ?? 0)));
-    const total = roll.kept + target.saves.con + extrasTotal(extra) + concBonus;
+    const total = roll.kept + target.saves.con + extrasTotal(extra) + concBonus + (target.effects ?? []).reduce((n, e) => n + (e.concBonusEk ?? 0), 0);
     effects.push({ kind: 'concentration', spell: target.concentration.spell, dc, natural: roll.kept, total, success: total >= dc, ...(extra.length ? { extra } : {}) });
   }
 

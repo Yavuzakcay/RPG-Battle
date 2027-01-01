@@ -131,6 +131,7 @@ import { nesneUzak166, type Uc, uzak166 } from './mesafe166';
 import { govde169On } from './govde169';
 import { yanindaYer169 } from './cagriYeri165';
 import { kandirmaBiter } from './imzaSuret';
+import { burcIsabet, buyuIsareti } from './burc';
 
 type CastCommand = Extract<Command, { type: 'cast_spell' }>;
 
@@ -1251,7 +1252,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
       const mode = combineModes(elusiveFilter(t, sources));
       // Görev YAKINDA-SIFIR Tur 5 (136+): eliksir kritik eşiği büyü saldırısında da (`pkCritOn`, eliksir etkisi).
       const crit136 = yakindaOn(current) ? Math.min(20, ...(actor.effects ?? []).filter((e) => e.eliksir136).map((e) => e.pkCritOn ?? 20)) : 20;
-      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0), targetAc: effectiveAc(current, t) + siper, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor, true), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
+      const attackInput = { attackBonus: (actor.spellAttack ?? 0) + (esyaKip?.bonus ?? 0) + burcIsabet(actor, rangedSpell), targetAc: effectiveAc(current, t) + siper, mode, damage: expr, autoCritical: isAutoCritical(t.conditions, near5(t)), extra: [...attackDice(actor, true), ...hedefEkZarlari(current, actor, dT, { spell: true })], ...(crit136 < 20 ? { critOn: crit136 } : {}) };
       // Görev YZ-HIZ: yapay zekâ yalnız geçerliliği ve kipi soruyorsa zar atılmaz (`yzSuzgec.ts`).
       if (saldiriSuzuldu({ targetId: t.id, mode, cover: siper === 2 || siper === 5 ? siper : 0, autoMiss: false, damageType: m.damageType ?? '' }, r === 0 && !redirected?.events.length)) return fail(SUZULDU);
       let res = resolveAttack(attackInput, rollTag(rng, { by: actor.id }));
@@ -1331,6 +1332,7 @@ function castSpell(state: BattleState, actor: Combatant, cmd: CastCommand, spell
         damageType: m.damageType ?? '', damageNote: hit ? adj.note : miss?.note ?? null, targetHpAfter: fx.hpAfter, effects: fx.effects,
         ...(siper === 2 || siper === 5 ? { cover: siper } : {}),
         ...(bonus.extras.length > 0 ? { extra: bonus.extras } : {}),
+        ...buyuIsareti(current, bonus.traitTurns),
         ...(hr?.reacted ? { reacted: hr.reacted } : {}),
         ...(res.extra ? { bonusDice: res.extra } : {}), ...menzilliIz(t, rangedSpell),
       };

@@ -2324,3 +2324,16 @@ input[type="range"]:disabled { accent-color: var(--off); }
 .kusanma-paneli .eq-row .eq-main b { overflow-wrap: break-word; font-size: 14px; }
 .kusanma-paneli .eq-row > button { flex: none; width: auto; min-height: 44px; padding: 0 10px; font-size: 14px; }
 .giyilen { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+/* Görev ASTROLOG-BURC: 12 burç seçimi, savaşta jetonun yanındaki ruh, Dungeondex burç satırları. */
+.burc-sec { margin: 6px 0 2px; }
+.burc-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; max-width: 560px; }
+.burc-izgara .burc { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 84px; padding: 6px 4px; border-radius: 10px; font-size: 13px; }
+.burc-izgara .burc img { width: 56px; height: 56px; object-fit: contain; }
+.burc-izgara .burc.on { outline: 2px solid var(--gold, #e0b04a); outline-offset: -2px; }
+.burc-bonus { margin: 6px 0 0; font-size: 14px; }
+.token .burc-ruhu { opacity: 0.82; pointer-events: none; filter: drop-shadow(0 0 2px rgba(200, 220, 255, 0.75)); animation: burc-suzul 3.6s ease-in-out infinite; }
+.token .burc-ruhu.sabit { animation: none; }
+@keyframes burc-suzul { 0%, 100% { translate: 0 2px; } 50% { translate: 0 -2px; } }
+@media (prefers-reduced-motion: reduce) { .token .burc-ruhu { animation: none; } }
+.dex-burc { width: 36px; height: 36px; object-fit: contain; vertical-align: middle; margin-right: 6px; }
