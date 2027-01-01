@@ -11,7 +11,8 @@ export const SUZULME_ID = 'boss:suzulme';
 /** Yalnız kendi turunda süren uçuş etkisi (`suzulme.ucusFt`; `suzulme.ts` ekler ve kaldırır). */
 export const KANAT_ID = 'boss:suzulme:kanat';
 
-export const bossSuzulur = (c: Pick<Combatant, 'bossProfil'>): boolean => !!c.bossProfil?.suzulme;
+/** Süzülen boss: profilinden ya da (KOZMIK-IKI, 230+) canavar kaydından. */
+export const bossSuzulur = (c: Pick<Combatant, 'bossProfil' | 'suzulur'>): boolean => !!c.bossProfil?.suzulme || !!c.suzulur;
 
 /** Savaş başı: süzülme etkisi (yürüme hızında) ve `hover` işareti; alan yoksa savaşçı aynen. */
 export function withSuzulme(c: Combatant, s: BossSuzulme | undefined): Combatant {
@@ -21,4 +22,9 @@ export function withSuzulme(c: Combatant, s: BossSuzulme | undefined): Combatant
     effects: [...(c.effects ?? []), { id: SUZULME_ID, name: 'Süzülme', sourceId: c.id, fly: c.speed, hover: true, flyCapFt: s.ft, icon: '🪶' }],
     traits: [...(c.traits ?? []), 'hover'],
   };
+}
+
+/** Görev KOZMIK-IKI (230+): canavar kaydındaki `suzulme`: uçuş hızı yürüme hızının yerine geçer; aynı süzülme etkisi. */
+export function kayittanSuzul(c: Combatant, s: { ft: number } | undefined): Combatant {
+  return s && c.fly > 0 ? withSuzulme({ ...c, speed: c.fly, fly: 0, suzulur: true }, s) : c;
 }

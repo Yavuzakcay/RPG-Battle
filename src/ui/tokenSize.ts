@@ -73,7 +73,7 @@ export function uzunSigdir(cy: number, radius: number, u: Uzama, enUst: number):
 export const tokenScaleAt = (c: Parameters<typeof tokenScale>[0], state: { hexFeet?: number }): number => tokenScale(c) * (5 / (state.hexFeet ?? 5));
 
 const BOSS_FIG = (sizes as unknown as { bossFigur?: { ust: number; alt: number; rozetBosluk: number; oran: Record<string, number> } }).bossFigur;
-const JETON = figurler as unknown as { olcu: { enCokEn: number; enCokBoy: number; ayak: number; ayakOzel?: Record<string, number> }; jeton: Record<string, { oran: number; en?: number; kutu?: [number, number, number, number] }> };
+const JETON = figurler as unknown as { olcu: { enCokEn: number; enCokBoy: number; ayak: number; ayakOzel?: Record<string, number>; cubukAltta?: string[] }; jeton: Record<string, { oran: number; en?: number; kutu?: [number, number, number, number] }> };
 /**
  * JETON-SIGDIRMA (yalnız görünüm; `data/jeton-figur.json`): kare olmayan jetonun figürü kırpılmadan ve orantılı. Alan kare jetonunkine
  * eşit (en × boy = 1 jeton kutusu²), üst sınırlarla; uzun kenar hiçbir zaman jeton kutusundan kısa değil, okunabilirlik alt sınırı
@@ -87,7 +87,9 @@ function sigdirilmis(src: string): BossFigure | null {
   const { enCokEn, enCokBoy } = JETON.olcu, ayak = JETON.olcu.ayakOzel?.[src] ?? JETON.olcu.ayak;
   // TUTSAK-UYKU: `en` = başka jetonla eşit gövde uzunluğu (`olcu.esitUzunluk`; uyuyan ↔ uyanık), alan kuralının yerine.
   const en = j.en ?? Math.min(Math.sqrt(j.oran), enCokEn, enCokBoy * j.oran), boy = en / j.oran;
-  return { ust: ayak - boy, alt: ayak, oran: j.oran, rozetBosluk: 0, sigdir: { kutu: j.kutu ?? [0, 0, 1, 1], en, boy } };
+  return { ust: ayak - boy, alt: ayak, oran: j.oran, rozetBosluk: 0, sigdir: { kutu: j.kutu ?? [0, 0, 1, 1], en, boy },
+    // KOZMIK-IKI: can çubuğu figürün ayağının altında, rozetler başının üstünde (`ayakta`, KARADUL-BICIM ile aynı yol).
+    ...(JETON.olcu.cubukAltta?.includes(src) ? { ayakta: true as const } : {}) };
 }
 /** Görselin boss figür ölçüsü (iki listede de yoksa null: kare görsel, jeton eskisi gibi tam kutu). */
 export function bossFigure(src: string | null | undefined): BossFigure | null {

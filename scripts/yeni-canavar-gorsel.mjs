@@ -111,6 +111,11 @@ const YARATIK = [
   { id: 'swarm-of-cinder-piranhas-jeton', kayit: 'swarm-of-cinder-piranhas', rol: 'jeton', binek: 'biyom', dosya: 'binek-koz-pirana', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]] },
     suru: [[0.3, 0.17, 0.25, -8], [0.62, 0.13, 0.24, 6], [0.83, 0.3, 0.27, 10], [0.14, 0.36, 0.25, -12], [0.47, 0.32, 0.29, 0], [0.7, 0.45, 0.28, -6],
       [0.3, 0.5, 0.28, 8], [0.87, 0.58, 0.25, -10], [0.13, 0.63, 0.25, 5], [0.53, 0.6, 0.31, 4], [0.33, 0.74, 0.28, -7], [0.74, 0.77, 0.28, 9], [0.52, 0.88, 0.25, -4]] },
+  // Görev KOZMIK-IKI: Glargin'in çevresindeki kopuk taşlar kalır. Sima'nın sağ arka kolu kaynakta yarı saydam: yeşil payı çıkarılıp opak
+  // yapılır (`opak`). Sima Parçası aynı çizim (jeton ölçeği boydan).
+  { id: 'glargin', dosya: 'glargin-boss', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'bicimlenemeyen-sima', dosya: 'bicimlenemeyen-sima', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], opak: [0.71, 0.58, 0.93, 0.74] } },
+  { id: 'sima-parcasi', ayni: 'bicimlenemeyen-sima' },
   // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
   { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
   { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },
@@ -271,9 +276,10 @@ function isikDekontamine(px, raw, w, h, B, { renk: F, alan, tol = 36, sil = 0.1 
  * `mavi`: kalan mor (B en yüksek, R ≥ G) maviye çekilir (R düşer, G biraz artar; yumuşak geçişle). `notr`: açık ve soluk pembe (saydam kanat; en koyu kanal > 110, fark < 75)
  * griye çekilir; doygun kırmızı ve kahverengi damar aynen. `gorunen`: yalnız kesimden sonra görünür kalan pikseller (2×2 sayfada komşu
  * figür geri gelmesin; BIYOM-BINEK). `sicak` { alan, oran }: yeşil zeminle karışıp sarıya dönen ince turuncu yer (Kor Aksolotl'ın solungacı):
- * zemin payı, G/R oranı `oran`a inene kadar.
+ * zemin payı, G/R oranı `oran`a inene kadar. `opak` [x0, y0, x1, y1] (KOZMIK-IKI, Sima'nın bulanık kenarlı arka kolu): kutuda yeşile kayan
+ * (G > B) kırmızı pikselin zemin payı G/R 0,6'ya inene kadar çıkarılır; yarıdan çoğu figür olan piksel tam opak, gerisi saydam.
  */
-function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, notr = false, gorunen = false, sicak }) {
+function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, notr = false, gorunen = false, sicak, opak }) {
   // Zeminin baskın kanalları (macenta R+B, yeşil G); fazla = min(baskın) − max(öbür).
   const K = [0, 1, 2].filter((c) => B[c] > 128), O = [0, 1, 2].filter((c) => B[c] <= 128);
   const fazla = (q, i) => Math.min(...K.map((c) => q[i + c])) - Math.max(...O.map((c) => q[i + c]));
@@ -287,10 +293,12 @@ function renkAnahtari(px, raw, w, h, B, { alanlar, taban = 0.12, mavi = false, n
       let pay = Math.max(0, fazla(raw, i)) / top;
       if (sicak && x >= sicak.alan[0] * w && y >= sicak.alan[1] * h && x < sicak.alan[2] * w && y < sicak.alan[3] * h && raw[i] > raw[i + 2] + 45)
         pay = Math.max(pay, (raw[i + 1] - sicak.oran * raw[i]) / (B[1] - sicak.oran * B[0]));
+      const sert = opak && x >= opak[0] * w && y >= opak[1] * h && x < opak[2] * w && y < opak[3] * h;
+      if (sert && raw[i + 1] > raw[i + 2] + 4) pay = Math.max(pay, (raw[i + 1] - 0.6 * raw[i]) / (B[1] - 0.6 * B[0]));
       const a = 1 - pay;
-      if (a < taban) { px[o + 3] = 0; continue; }
+      if (a < (sert ? 0.5 : taban)) { px[o + 3] = 0; continue; }
       for (let k = 0; k < 3; k++) px[o + k] = Math.max(0, Math.min(255, Math.round((raw[i + k] - pay * B[k]) / a)));
-      px[o + 3] = Math.round(255 * Math.min(1, (a - taban) / (0.95 - taban)));
+      px[o + 3] = sert ? 255 : Math.round(255 * Math.min(1, (a - taban) / (0.95 - taban)));
       const [r, g, b] = [px[o], px[o + 1], px[o + 2]], ust = Math.max(r, b), alt = Math.min(r, g, b);
       if (mavi && b >= r && r > g - 15) { // yumuşak geçiş: r − g −15 → 0, 20 → tam
         const t = Math.min(1, (r - g + 15) / 35), g2 = g + 0.34 * (b - g);

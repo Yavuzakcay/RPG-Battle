@@ -2603,7 +2603,7 @@
   {
    "id": "squirrel-lynx",
    "name": "Squirrel Lynx",
-   "size": "L",
+   "size": "S",
    "ac": 13,
    "hp": 68,
    "speed": 40,
@@ -8443,7 +8443,7 @@
    "boyut": "ortalama",
    "istisna": {
     "cr": "2",
-    "size": "L",
+    "size": "S",
     "hp": 68,
     "saldiri": {
      "Rend": {

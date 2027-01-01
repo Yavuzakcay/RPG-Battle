@@ -121,6 +121,19 @@ export const ANLATI = {
     tr: 'Büyüyü yiyen dev kurbağa. Havada bir büyü örüldüğünde dili fırlar; yuttuğu büyüyle daha da şişer.',
     en: 'A giant toad that eats magic. When a spell is woven in the air its tongue lashes out, and it swells larger with every spell it swallows.',
   },
+  // KOZMIK-IKI: iki Warlock hamisi (`data/imza.json` `imza_glargin`, `imza_binbir_suret`).
+  glargin: {
+    tr: 'Sönmek üzere olan aç bir yıldız: ışığı, sıcaklığı ve büyüyü yutar, hiç doymaz. Adını taşıyan Warlock\'lar onunla anlaşmış, açlığından pay almıştır. Çevresinde dönen taşlar, yuttuğu dünyalardan artakalandır.',
+    en: 'A starving star on the verge of going out: it swallows light, warmth and magic and is never full. Warlocks who carry its name have struck a bargain with it and taken a share of its hunger. The stones that circle it are what is left of the worlds it has eaten.',
+  },
+  'bicimlenemeyen-sima': {
+    tr: 'Kendi yüzü olmayan kozmik bir kütle; gördüğü her yüz bir gün üstünde belirir. Binbir Suret Warlock\'larının hamisidir: onlara suret verir, karşılığında kendi yüzlerini unutturur. Tek gözü hep yeni bir yüz arar.',
+    en: 'A cosmic mass with no face of its own; every face it has seen surfaces on it one day. It is the patron of the Thousand Faces Warlocks: it gives them shapes and, in return, makes them forget their own face. Its single eye is always looking for a new one.',
+  },
+  'sima-parcasi': {
+    tr: 'Biçimlenemeyen Sima\'dan kopan bir parça. Üstündeki yüzler ona ait değildir; Sima düşünce o da dağılır.',
+    en: 'A piece torn from the Unshapen Visage. The faces on it are not its own, and when the Visage falls it dissolves as well.',
+  },
   'horned-huntsman': {
     tr: 'Sonbaharda ormandan boru sesi gelir; Boynuzlu Avcı ava çıkmıştır. Avı hayvan değildir. Azılı kurtlar onun sürüsüdür.',
     en: 'In autumn a horn sounds from the forest: the Horned Huntsman is on the hunt. Its prey is not an animal. The tuskwolves are its pack.',

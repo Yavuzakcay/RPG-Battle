@@ -87,6 +87,9 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | lava-seadragon | Lava Seadragon / Lav Ejderi | sıradan | H | beast | 6 | 16 | 125 | +8 | 15 | 41 / 41 | 30 ft | Bite 4d8+5; Tail 3d8+5; Magma Jet 6d8 (tek) | — | Volkan |
 | lava-seadragon-elder | Elder Lava Seadragon / Ulu Lav Ejderi | sıradan | H | beast | 12 | 18 | 200 | +12 | 18 | 76 / 76 | 30 ft | Bite 6d10+8; Tail 6d8+8; Magma Jet 10d8 (tek) | — | Volkan |
 | swarm-of-cinder-piranhas | Swarm of Cinder Piranhas / Köz Pirana Sürüsü | sürü | M | beast | 2 | 13 | 45 | +5 | 11 | 15 / 15 | 5 ft | Bites 2d4+3 | — | Volkan |
+| glargin | Glargin / Glargin | boss | H | aberration | 24 | 22 | 430 | +17 | 22 | 86 / 84 | uçma 30 | Grasping Arm 2d8+10 ×3; Collapse 8d10 (tek) | 3 | Derinlikler |
+| bicimlenemeyen-sima | The Unshapen Visage / Biçimlenemeyen Sima | boss | H | ooze | 20 | 20 | 335 | +14 | 21 | 72 / 69 | 30 ft | Lashing Tendril 2d6+8; Pseudopod 2d8+8 ×2; Gaze 12d10 (tek) | 2 | Derinlikler |
+| sima-parcasi | Visage Fragment / Sima Parçası | sıradan | L | ooze | 5 | 16 | 101 | +7 | 14 | 34 / 36 | 30 ft | Pseudopod 2d6+4 ×2 | — | Derinlikler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 
@@ -161,7 +164,7 @@ Kullanıcının kuralı: kıtanın hayvanları iki hayvanın karışımıdır. 2
 | komodo-salamander | Komodo Semender | Komodo ejderi (vekil Giant Lizard) + Semender (vekil Flying Snake) | M | 13 | 12 | 35, yüzme 30, tırmanma 40 | Bite (Komodo dragon) +2 1d8; Bite (Salamander) +4 1 | Spider Climb | 1/4 | 1/4 |
 | giant-mosquito | Dev Sivrisinek | Sivrisinek (vekil Stirge) + Fil (vekil Ankylosaurus) | H | 14 | 59 | 20, uçma 40 | Proboscis +6 1d8+2 | — | 3 | 1/2 |
 | grizzly-panda | Panda Ayı | Boz ayı (vekil Brown Bear) + Panda (vekil Black Bear) | L | 14 | 102 | 35, tırmanma 30 | Bite +6 2d10+3; Claws +6 3d10+3 (Multiattack) | — | 4 | 4 |
-| squirrel-lynx | Vaşincap | Vaşak (vekil Saber-Toothed Tiger) + Sincap (vekil Giant Weasel) | L | 13 | 68 | 40, tırmanma 30 | Claws +4 2d6+2; Bite +5 2d6+3 (Multiattack) | Running Leap | 2 | 2 |
+| squirrel-lynx | Vaşincap | Vaşak (vekil Saber-Toothed Tiger) + Sincap (vekil Giant Weasel) | S | 13 | 68 | 40, tırmanma 30 | Claws +4 2d6+2; Bite +5 2d6+3 (Multiattack) | Running Leap | 2 | 2 |
 | peaswan | Tavuskuğu | Tavus kuşu (vekil Axe Beak) + Kuğu (vekil Pteranodon) | M | 13 | 45 | 30, uçma 60, yüzme 30 | Beak +4 2d6+1; Wing Buffet +5 2d8+2 | Flyby | 1 | 1 |
 | butterlizard | Kertenkelebek | Kertenkele (vekil Giant Lizard) + Kelebek (vekil Giant Wasp) | M | 13 | 38 | 25, uçma 50, tırmanma 40 | Bite +3 2d8+1 | Spider Climb | 1/2 | 1/2 |
 | parrot-gull | Martağan | Martı (vekil Pteranodon) + Papağan (vekil Eagle) | M | 13 | 16 | 10, uçma 60, yüzme 20 | Beak +4 1d6+2; Talons +4 1d4+2 | Flyby | 1/4 | 1/4 |

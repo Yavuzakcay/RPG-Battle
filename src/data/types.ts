@@ -1458,6 +1458,8 @@ export interface Monster {
   speed: number;
   /** Uçuş hızı (ft). */
   fly?: number;
+  /** Görev KOZMIK-IKI (230+): yalnız süzülür (yürümez): uçuş hızı `fly`, yerden en çok `ft`; boss süzülmesiyle aynı yol (`suzulmeCore.ts`). */
+  suzulme?: { ft: number };
   /** `public/` altındaki jeton resmi; verilmezse `monsters/<id>.webp` (uyurken `avatarUyku`, o da yoksa `<id>-uyku.webp`). */
   avatar?: string;
   /** Görev BIYOM-BINEK: binicisi üstündeyken savaşta çizilen eyerli görsel (yalnız görünüm); yoksa `avatar`. */

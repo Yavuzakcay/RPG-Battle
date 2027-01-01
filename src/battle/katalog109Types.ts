@@ -109,6 +109,8 @@ export interface K109Faz {
   efsaneviOnce?: string;
   /** Çağrılan canavarlar (kimlik → sayı). */
   cagir?: Record<string, number>;
+  /** Görev KOZMIK-IKI (230+): çağrılanlar boss düşünce dağılır, belirdikleri tur oynamaz (`summon.bekle`; MALEK-CAGIRMA'nın kuralı). */
+  dagilir?: boolean;
   /** Saldırı tekrarı değişimi (Multiattack: ad → sayı). */
   tekrar?: Record<string, number>;
   /** Yapay zekâ saldırı önceliği (önce denenecek saldırı adları). */

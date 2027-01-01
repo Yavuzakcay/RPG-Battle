@@ -1052,6 +1052,16 @@
    "sayfa": 0,
    "surum": 224,
    "not": "Görev BIYOM-BINEK (kullanıcı kararı): Deve Kuşu'nun hızı 224+ 60 ft; 223 ve altı 30 ft (füzyon kuralının ortalaması)"
+  },
+  {
+   "dosya": "data/canavarlar-fuzyon.json",
+   "kayit": "squirrel-lynx",
+   "alan": "size",
+   "eski": "L",
+   "yeni": "S",
+   "sayfa": 0,
+   "surum": 230,
+   "not": "Kullanıcı kararı (KOZMIK-IKI eki): Vaşincap 230+ Small; 229 ve altı Large"
   }
  ]
 }

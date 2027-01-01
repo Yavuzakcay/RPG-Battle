@@ -52,6 +52,12 @@ export interface A2Spec {
   /** `charge` (YAKINDA-SIFIR Tur 7, 136+): yalnız en az bu kadar ft düz hücumla vurunca (Battering Ram: Push); 135 ve altında hiç. */
   push?: { mode: 'push' | 'pull'; ft: number; maxSize?: string; adjacent?: boolean; charge?: number; /** Ses dalgası (METIN-DUZELT PR F, 209: `sesItmez` olan kımıldamaz). */ ses?: true };
   effect?: EffectSpec;
+  /**
+   * Görev KOZMIK-IKI (230+ verisi): `effect` önce kurtulma ister (başarıda etki yok; etki zaten üstündeyse zar atılmaz) ve aynı saldıranın
+   * bu etkisi aynı anda en çok `enCok` canlıda durur (sınır doluysa zar atılmaz; Yüz Alma).
+   */
+  effectSave?: { ability: Ability; dc: number };
+  enCok?: number;
   self?: EffectSpec;
   extra?: Part[];
   areaDamage?: Part;
@@ -264,7 +270,9 @@ export function a2Events(state: BattleState, actor: Combatant, target: Combatant
     }
   }
   // Süren etki (hedef) ve saldıranın kendine etkisi.
-  if (a.effect && !(a.effect.unique && target.effects?.some((e) => e.id.startsWith(`a2:${monsterId}:${attackName}:`) || e.name.endsWith(`: ${a.effect?.name}`)))) {
+  const doluMu = a.enCok !== undefined && Object.values(state.combatants).filter((o) => o.life !== 'dead' && o.effects?.some((e) => e.id === key)).length >= a.enCok;
+  if (a.effect && !doluMu && !(a.effect.unique && target.effects?.some((e) => e.id.startsWith(`a2:${monsterId}:${attackName}:`) || e.name.endsWith(`: ${a.effect?.name}`)))
+    && (!a.effectSave || saveFails(target, a.effectSave, rng, out, a.effect.name))) {
     if (a.effect.replaceOwn) {
       for (const o of Object.values(state.combatants)) {
         const prev = o.effects?.find((e) => e.id === key);

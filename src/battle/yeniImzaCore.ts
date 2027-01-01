@@ -57,6 +57,11 @@ export interface YeniOzel {
   kivrim?: { sayi: number; saldiri: string };
   /** Kidnap: yakaladığı masumla harita kenarındaki altıgende turunu bitirince ikisi savaştan çıkar (masum kaybedilir). */
   kacir?: boolean;
+  /**
+   * Hunger (Glargin; Görev KOZMIK-IKI, 230+): `radiusFt` içindeki bir düşman gerçek can kazanınca sahibi kazanılanın `oran` katı kadar
+   * (aşağı yuvarlanır) iyileşir; turda bir. Geçici can sayılmaz.
+   */
+  aclik?: { radiusFt: number; oran: number };
   // ---- Görev TEMIZLIK-DND (kural sürümü 137; 136 ve altında okunmaz: `yeniImza.ts` `temizlikOn`).
   /** Living Inn / Throne: savaş başında yanında kalp gövdesi (`ad`: Hearth, Throne); can ortak havuzda, mekânın gövdesi her hasara bağışık. */
   kalp?: { ad: string };

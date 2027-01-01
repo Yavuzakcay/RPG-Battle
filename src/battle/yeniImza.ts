@@ -8,6 +8,7 @@
  * - Tur başı: Drag Under (yapışanı derin suya çeker), Lightless (yakındaki ışıkları söndürür), Edict (ferman), Hidden Head (baş
  *   ayaktayken Cellat kalkar).
  * - Komut sonu: Deck Breaker (geçtiği tahta çürür), Edict ihlali, Hidden Head (Cellat yığılınca baş açığa çıkar), Kidnap.
+ * - Komut sonu (230+): Hunger (yakındaki düşman can kazanınca iyileşir).
  * - Büyü: Spell Eater (yakında büyü yapılınca geçici can ve avantaj).
  * 135 ve altında hiçbiri işlemez (`yeniOzel` sürüme bakar). Saf; `rng` enjekte.
  */
@@ -18,6 +19,8 @@ import { adjacentFt, ftToHex, hexesWithin, hexToFt } from '../rules/hexScale';
 import tagData from '../../data/zemin-etiketleri.json';
 import { yakindaOn } from './yakindaSurum';
 import { temizlikOn } from './temizlikSurum';
+import { kozmikOn } from './kozmikSurum';
+import { turnKey } from './economy';
 import { metinDuzelt2On } from './metinDuzelt2Surum';
 import { kenarMi, yeniOzel, zeminOk, type YeniOzel } from './yeniImzaCore';
 import { damageEffect, saveEffect } from './maprules';
@@ -38,6 +41,8 @@ import { ayak169, uzak169 } from './govde169';
 
 const TAGS = (tagData as { zemin: Record<string, string[]> }).zemin;
 const FAR = 600;
+/** Hunger (230+): turda bir işareti (`traitTurns`). */
+const ACLIK = 'yeni:aclik';
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const charAt = (s: BattleState, h: Offset) => s.map?.tiles[h.row]?.[h.col] ?? '';
 const walkable = (s: BattleState, h: Offset) => {
@@ -423,6 +428,48 @@ registerCommandEnd((before, next, events, cmd, rng) => {
   }
   return out;
 });
+
+// ------------------------------------------------------------------ komut sonu: Hunger (230+)
+/** Gerçek can kazandıran olaylar (geçici can `temp_hp` sayılmaz). */
+const CAN_OLAYI: Partial<Record<BattleEvent['type'], (e: BattleEvent) => string>> = {
+  healed: (e) => (e as Extract<BattleEvent, { type: 'healed' }>).targetId,
+  life_restored: (e) => (e as Extract<BattleEvent, { type: 'life_restored' }>).targetId,
+  regeneration: (e) => (e as Extract<BattleEvent, { type: 'regeneration' }>).actorId,
+};
+// Kazanılan can olay olay, gerçekten işlenen miktarla ölçülür (en çok can, iyileşme yasağı ve çarpanı reducer'da). Aynı komutta aynı
+// turda birden çok düşman iyileşirse en çok kazanan sayılır.
+registerCommandEnd((before, next, events) => {
+  if (!kozmikOn(next) || !next.map) return [];
+  const aclar = Object.values(next.combatants).filter((c) => alive(c) && c.pos && yeniOzel(next, c)?.aclik);
+  if (!aclar.length || !events.some((e) => CAN_OLAYI[e.type])) return [];
+  const enCok = new Map<string, { id: string; key: string; kazanc: number; kim: string }>();
+  let cur = before;
+  for (const e of events) {
+    const once = cur;
+    cur = applyEvents(cur, [e]);
+    const hedef = CAN_OLAYI[e.type]?.(e);
+    const o = hedef ? cur.combatants[hedef] : undefined;
+    const kazanc = o ? o.hp - (once.combatants[o.id]?.hp ?? 0) : 0;
+    if (!o?.pos || kazanc <= 0) continue;
+    for (const g of aclar) {
+      const c = cur.combatants[g.id];
+      const y = yeniOzel(cur, c)?.aclik;
+      if (!y || !alive(c) || !c.pos || c.side === o.side || hexToFt(uzak166(cur, o, c), cur) > y.radiusFt) continue;
+      const key = turnKey(cur);
+      const k = `${c.id}|${key}`;
+      if (c.traitTurns?.[ACLIK] !== key && kazanc > (enCok.get(k)?.kazanc ?? 0)) enCok.set(k, { id: c.id, key, kazanc, kim: o.name });
+    }
+  }
+  const out: BattleEvent[] = [];
+  for (const x of enCok.values()) {
+    const c = applyEvents(next, out).combatants[x.id] as Combatant;
+    const amount = Math.min(c.maxHp - c.hp, Math.floor(x.kazanc * (yeniOzel(next, c)?.aclik?.oran ?? 0)));
+    if (amount <= 0) continue;
+    out.push({ type: 'trait_turn', actorId: c.id, trait: ACLIK, key: x.key }, { type: 'map_note', text: `${c.name}: Hunger — ${x.kim} ${x.kazanc} can kazandı.` },
+      { type: 'healed', actorId: c.id, targetId: c.id, label: 'Hunger', amount, targetHpAfter: c.hp + amount });
+  }
+  return out;
+}, true);
 
 // ------------------------------------------------------------------ adım: Under the Ice (137+)
 // Görev TEMIZLIK-DND: gizli buz pususu, bir düşman bitişiğine (buzun üstüne) yürüyerek basınca buzu kırıp çıkar: açığa çıkar, basan

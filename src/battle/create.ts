@@ -36,6 +36,8 @@ import { KANCA122_VERSION } from './kanca122Surum';
 import { KARAR101_VERSION } from './karar101Surum';
 import { KAPSAM103_VERSION } from './kapsam103Surum';
 import { FAZ2_VERSION, faz2Kopya } from './faz2Surum';
+import { KOZMIK_VERSION } from './kozmikSurum';
+import { kayittanSuzul } from './suzulmeCore';
 import { monsterSenses } from '../rules/duyu';
 export { monsterSenses };
 import { BOSS_ATOLYE_VERSION } from './bossAtolyeSurum';
@@ -836,7 +838,7 @@ export function combatantFromMonster(
   // Görev BOSS-ATOLYESI (B, 124+): Game Master'ın kayıtlı canavarı şablonun kimliğiyle savaşır (şablonun yetenek/tepki/efsanevi/
   // büyü/ek verisi); değerler kaydın kendisinden (kopya: savaş kaydı kayıtlı canavardan bağımsız). 123 ve altı: kendi kimliği.
   const sablon = v >= BOSS_ATOLYE_VERSION && monster.sablon ? monster.sablon : undefined;
-  return {
+  const kayit: Combatant = {
     id: opts.id,
     monsterId: sablon ?? monster.id,
     ...(sablon ? { ozel: { id: monster.id, kapali: [...(monster.kapali ?? [])], notlar: [...(monster.unsupported ?? [])] } } : {}),
@@ -942,6 +944,7 @@ export function combatantFromMonster(
     size: monster.size ?? 'M',
     proficiency: crProficiency(monster.cr),
   };
+  return v >= KOZMIK_VERSION ? kayittanSuzul(kayit, monster.suzulme) : kayit;
 }
 
 /** Haritalı savaş seçenekleri: harita, varyant (varsayılan ilki) ve yatay aynalama. */
