@@ -1944,6 +1944,9 @@
     "lava-seadragon": {"kaynak":"jeton","ref":"boss/lava-seadragon.webp","durum":"var","ad":"Lava Seadragon"},
     "lava-seadragon-elder": {"kaynak":"jeton","ref":"boss/lava-seadragon.webp","durum":"var","ad":"Elder Lava Seadragon"},
     "swarm-of-cinder-piranhas": {"kaynak":"jeton","ref":"boss/swarm-of-cinder-piranhas-jeton.webp","durum":"var","ad":"Swarm of Cinder Piranhas"},
+    "glargin": {"kaynak":"jeton","ref":"boss/glargin.webp","durum":"var","ad":"Glargin"},
+    "bicimlenemeyen-sima": {"kaynak":"jeton","ref":"boss/bicimlenemeyen-sima.webp","durum":"var","ad":"The Unshapen Visage"},
+    "sima-parcasi": {"kaynak":"jeton","ref":"boss/bicimlenemeyen-sima.webp","durum":"var","ad":"Visage Fragment"},
     "gonca-i-bukrek": {"kaynak":"jeton","ref":"boss/gonca-i-bukrek-bas.webp","durum":"var","ad":"Gonca-i Bükrek"},
     "tuskwolf": {"kaynak":"jeton","ref":"boss/tuskwolf.webp","durum":"var","ad":"Tuskwolf"},
     "finjaw": {"kaynak":"jeton","ref":"boss/finjaw.webp","durum":"var","ad":"Finjaw"},
@@ -2374,7 +2377,7 @@
     "steam": {"kaynak":"efekt","ref":"sprites/doku/gaz-buhar-yogun-1.webp","durum":"var","ad":"steam","not":"doku gaz-buhar-yogun-1, gaz-buhar-yogun-2, gaz-buhar-yogun-3, gaz-buhar-yogun-4, gaz-buhar-seyrek-1, gaz-buhar-seyrek-2, gaz-buhar-seyrek-3, gaz-buhar-seyrek-4"},
     "slick": {"kaynak":"efekt","ref":"sprites/yuzey-gres-1.webp","durum":"var","ad":"slick","not":"yuzey-gres-1, yuzey-gres-2, yuzey-gres-3"},
     "poison": {"kaynak":"efekt","ref":"sprites/doku/gaz-zehir-yogun-1.webp","durum":"var","ad":"poison","not":"doku gaz-zehir-yogun-1, gaz-zehir-yogun-2, gaz-zehir-yogun-3, gaz-zehir-yogun-4, gaz-zehir-seyrek-1, gaz-zehir-seyrek-2, gaz-zehir-seyrek-3, gaz-zehir-seyrek-4"},
-    "acid": {"kaynak":"yedek","ref":"yedek:alan","durum":"yedek","ad":"acid"},
+    "acid": {"kaynak":"efekt","ref":"sprites/doku/asit-su-1.webp","durum":"var","ad":"acid","not":"doku "},
     "warning": {"kaynak":"efekt","ref":"sprites/yuzey-warning-1.webp","durum":"var","ad":"warning","not":"yuzey-warning-1"}
   },
   "nesne": {

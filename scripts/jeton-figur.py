@@ -25,7 +25,8 @@ NOT = ('JETON-SIGDIRMA (yalnız görünüm; `python -X utf8 scripts/jeton-figur.
        '`olcu.enCokBoy` (jeton kutusunun katı) aşılmaz, ayak çizgisi `olcu.ayak`. `olcu.esitUzunluk` (TUTSAK-UYKU): uyuyan jeton → uyanık jeton; '
        'uyuyan kayda `en` yazılır, kuyruk–burun uzunluğu uyanıkla eşit (en az jeton kutusu); `olcu.uykuBuyut` (HEX-TAKIM) bu uzunluğun çarpanı: '
        'dik duran uyanık ejderhanın yanında yatan figür küçük kalmasın (baş boyu eşit). `olcu.ayakOzel`: görsele özel ayak çizgisi; yatan '
-       'alçak figür altıgenin alt kenarında değil üstünde durur (Lav Gölü: kraterin lavının içinde). Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
+       'alçak figür altıgenin alt kenarında değil üstünde durur (Lav Gölü: kraterin lavının içinde). `olcu.cubukAltta` (KOZMIK-IKI): can çubuğu figürün altında, rozetler üstünde. '
+       'Jeton ölçeği, tokenReadability alt sınırları, ayak izi ve tıklama '
        'alanı değişmez. `bossFigur` (data/token-sizes.json) listesindeki görseller burada yok.')
 
 

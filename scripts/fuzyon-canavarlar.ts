@@ -203,7 +203,7 @@ const TANIMLAR: Tanim[] = [
     istisna: { cr: '4', size: 'L', hp: 102, ac: 14, bonusEk: 1, hiz: { swim: 0 },
       saldiri: { Bite: { ad: 'Bite', zar: '2d10' }, Rend: { ad: 'Claws', tur: 'slashing', zar: '3d10' } } } },
   { id: 'squirrel-lynx', en: 'Squirrel Lynx', tr: 'Vaşincap', a: V56.vasak, b: V56.sincap, boyut: 'ortalama', yeni: true,
-    istisna: { cr: '2', size: 'L', hp: 68, saldiri: { Rend: { ad: 'Claws', tur: 'slashing', zar: '2d6' }, Bite: { ad: 'Bite', zar: '2d6' } } } },
+    istisna: { cr: '2', size: 'S', hp: 68, saldiri: { Rend: { ad: 'Claws', tur: 'slashing', zar: '2d6' }, Bite: { ad: 'Bite', zar: '2d6' } } } },
   { id: 'peaswan', en: 'Peaswan', tr: 'Tavuskuğu', a: V56.tavus, b: V56.kugu, boyut: 'ortalama', yeni: true,
     istisna: { cr: '1', size: 'M', hp: 45, ac: 13, bonusEk: 1, hiz: { swim: 30 },
       saldiri: { Beak: { ad: 'Beak', zar: '2d6' }, Bite: { ad: 'Wing Buffet', tur: 'bludgeoning', zar: '2d8' } } },

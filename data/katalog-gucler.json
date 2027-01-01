@@ -3161,400 +3161,9 @@
     ]
    }
   },
-  "quill-pard": {
-   "pasif": {
-    "k109": {
-     "meleeRetaliate": {
-      "dice": "1d6",
-      "type": "piercing"
-     }
-    }
-   }
-  },
-  "drowned-crew": {
-   "faz2": {
-    "tekrar": {
-     "Cutlass": 1,
-     "Hook": 0
-    }
-   },
-   "ekler": {
-    "Hook": {
-     "push": {
-      "mode": "pull",
-      "ft": 10
-     },
-     "tur": "cekme"
-    }
-   }
-  },
-  "statue-golem": {
-   "faz2": {
-    "etki": {
-     "speedFt": 10
-    }
-   }
-  },
-  "mire-catfish": {
-   "ozel": {
-    "yeni": {
-     "kamuflaj": {
-      "ad": "Mud Camouflage",
-      "zemin": "mudWater"
-     }
-    }
-   },
-   "ekler": {
-    "Bite": {
-     "swallow": {
-      "dice": "6d6",
-      "escapeDc": 17,
-      "type": "acid",
-      "escapeDamage": 30,
-      "maxSize": "M",
-      "grappledOnly": true
-     },
-     "tur": "yutma"
-    },
-    "Shock": {
-     "effect": {
-      "name": "Çarpma",
-      "noReactions": true,
-      "sure": "ownTurnStart",
-      "sureEski": {
-       "surum": 201,
-       "sure": "sourceTurnStart"
-      }
-     },
-     "tur": "etki"
-    }
-   }
-  },
-  "hullworm": {
-   "kusatma": true,
-   "ozel": {
-    "yeni": {
-     "kilik": {
-      "dc": 18
-     },
-     "curut": {
-      "harfler": [
-       "p"
-      ]
-     }
-    }
-   }
-  },
-  "maelstrom-maw": {
-   "auralar": [
-    {
-     "id": "maelstrom",
-     "name": "Maelstrom",
-     "radiusFt": 30,
-     "filter": "enemies",
-     "trigger": "turnStart",
-     "save": {
-      "ability": "str",
-      "dc": 19
-     },
-     "cesaret": 0,
-     "effect": {
-      "kind": "pull",
-      "ft": 10
-     }
-    }
-   ],
-   "ekler": {
-    "Bite": {
-     "swallow": {
-      "dice": "8d6",
-      "escapeDc": 19,
-      "type": "acid",
-      "escapeDamage": 40,
-      "maxSize": "L",
-      "grappledOnly": true
-     },
-     "tur": "yutma"
-    }
-   }
-  },
-  "walking-grove": {
-   "bagliAlanlar": [
-    {
-     "name": "Tangled Roots",
-     "radiusFt": 10,
-     "spec": {
-      "difficult": 2,
-      "difficultFor": "enemies",
-      "targets": "all",
-      "color": "#4f7a3a",
-      "icon": "🌿"
-     }
-    }
-   ]
-  },
-  "cursed-jailer": {
-   "yakalamaSiniri": 2
-  },
-  "koro-yi-nisyan": {
-   "auralar": [
-    {
-     "id": "nisyan-song",
-     "name": "Song of Oblivion",
-     "radiusFt": 60,
-     "filter": "enemies",
-     "trigger": "turnStart",
-     "save": {
-      "ability": "wis",
-      "dc": 21
-     },
-     "cesaret": 0,
-     "duyma": 136,
-     "dcTur": 9,
-     "effect": {
-      "kind": "effect",
-      "rounds": 1,
-      "effect": {
-       "name": "Nisyan",
-       "icon": "🎵",
-       "charm": true,
-       "attackDisVs": "$owner",
-       "attackedAdvBy": "$owner"
-      }
-     }
-    }
-   ]
-  },
-  "gonca-i-bukrek": {
-   "ozel": {
-    "yeni": {
-     "kivrim": {
-      "sayi": 2,
-      "saldiri": "Body Slam"
-     }
-    }
-   },
-   "ekler": {
-    "Bite": {
-     "swallow": {
-      "dice": "10d6",
-      "escapeDc": 25,
-      "type": "acid",
-      "escapeDamage": 60,
-      "maxSize": "H",
-      "grappledOnly": true
-     },
-     "tur": "yutma"
-    }
-   }
-  },
   "sigmlet": {
    "eskiAdlar": {
     "Radiant Breath": "Rainbow Burst"
-   }
-  },
-  "scarecrow": {
-   "ozel": {
-    "yeni": {
-     "kilik": {
-      "dc": 11
-     }
-    }
-   }
-  },
-  "snatcher": {
-   "ozel": {
-    "yeni": {
-     "kacir": true
-    }
-   }
-  },
-  "yeti": {
-   "ozel": {
-    "yeni": {
-     "kamuflaj": {
-      "ad": "Snow Camouflage",
-      "zemin": "snow"
-     }
-    }
-   }
-  },
-  "lake-horse": {
-   "ozel": {
-    "yeni": {
-     "kilik": {
-      "dc": 13
-     },
-     "yapiskan": {
-      "dc": 13
-     },
-     "dibeCek": {
-      "ft": 10,
-      "dc": 13
-     },
-     "binekTuzak": true
-    }
-   }
-  },
-  "bone-serpent": {
-   "ozel": {
-    "yeni": {
-     "kilik": {
-      "dc": 14
-     }
-    }
-   }
-  },
-  "ice-lurker": {
-   "ozel": {
-    "yeni": {
-     "kilik": {
-      "dc": 14
-     },
-     "yakala": {
-      "dc": 14
-     },
-     "dibeCek": {
-      "ft": 10,
-      "dc": 14
-     },
-     "buzPatlama": {
-      "dc": 14
-     }
-    }
-   }
-  },
-  "nazire": {
-   "ozel": {
-    "yeni": {
-     "kopya": true
-    }
-   }
-  },
-  "mora-company": {
-   "faz2": {
-    "tekrar": {
-     "Spear": 1,
-     "Shield Bash": 0
-    }
-   }
-  },
-  "yar-i-kadim": {
-   "ozel": {
-    "yeni": {
-     "eskiDost": {
-      "dc": 16
-     }
-    }
-   }
-  },
-  "han-i-yagma": {
-   "ozel": {
-    "yeni": {
-     "kalp": {
-      "ad": "Hearth"
-     },
-     "mekan": {
-      "kapiKilit": true
-     },
-     "mobilya": {
-      "ad": "Living Inn",
-      "radiusFt": 30,
-      "dice": "3d8",
-      "type": "bludgeoning",
-      "dc": 16
-     }
-    }
-   }
-  },
-  "cursed-gladiator": {
-   "ozel": {
-    "yeni": {
-     "bagliSilah": true
-    }
-   },
-   "ekler": {
-    "Stocks": {
-     "push": {
-      "mode": "push",
-      "ft": 10,
-      "charge": 20
-     },
-     "tur": "itme"
-    }
-   }
-  },
-  "zulmet": {
-   "ozel": {
-    "yeni": {
-     "isiksiz": {
-      "sondurFt": 30
-     }
-    }
-   }
-  },
-  "taht-i-yagma": {
-   "ozel": {
-    "yeni": {
-     "kalp": {
-      "ad": "Throne"
-     },
-     "mekan": {
-      "kapiKilit": true
-     },
-     "mobilya": {
-      "ad": "Living Throne",
-      "radiusFt": 30,
-      "dice": "4d8",
-      "type": "bludgeoning",
-      "dc": 18
-     }
-    }
-   }
-  },
-  "cursed-executioner": {
-   "ozel": {
-    "yeni": {
-     "sakliBas": {
-      "ac": 15,
-      "hp": 40,
-      "dc": 15
-     }
-    }
-   }
-  },
-  "efsunbaga": {
-   "ozel": {
-    "yeni": {
-     "buyuYiyen": {
-      "radiusFt": 30,
-      "can": 5
-     }
-    }
-   }
-  },
-  "horned-huntsman": {
-   "ozel": {
-    "yeni": {
-     "gizlenZemin": "forest",
-     "isaretZari": "1d8"
-    }
-   }
-  },
-  "cursed-judge": {
-   "ozel": {
-    "yeni": {
-     "ferman": {
-      "radiusFt": 60,
-      "dice": "4d10",
-      "type": "psychic",
-      "sira": [
-       "saldiri",
-       "buyu",
-       "hareket"
-      ]
-     }
-    }
    }
   },
   "malek-kizil": {
@@ -4190,6 +3799,374 @@
     }
    }
   },
+  "scarecrow": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 11
+     }
+    }
+   }
+  },
+  "snatcher": {
+   "ozel": {
+    "yeni": {
+     "kacir": true
+    }
+   }
+  },
+  "yeti": {
+   "ozel": {
+    "yeni": {
+     "kamuflaj": {
+      "ad": "Snow Camouflage",
+      "zemin": "snow"
+     }
+    }
+   }
+  },
+  "quill-pard": {
+   "pasif": {
+    "k109": {
+     "meleeRetaliate": {
+      "dice": "1d6",
+      "type": "piercing"
+     }
+    }
+   }
+  },
+  "lake-horse": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 13
+     },
+     "yapiskan": {
+      "dc": 13
+     },
+     "dibeCek": {
+      "ft": 10,
+      "dc": 13
+     },
+     "binekTuzak": true
+    }
+   }
+  },
+  "bone-serpent": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 14
+     }
+    }
+   }
+  },
+  "ice-lurker": {
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 14
+     },
+     "yakala": {
+      "dc": 14
+     },
+     "dibeCek": {
+      "ft": 10,
+      "dc": 14
+     },
+     "buzPatlama": {
+      "dc": 14
+     }
+    }
+   }
+  },
+  "nazire": {
+   "ozel": {
+    "yeni": {
+     "kopya": true
+    }
+   }
+  },
+  "mora-company": {
+   "faz2": {
+    "tekrar": {
+     "Spear": 1,
+     "Shield Bash": 0
+    }
+   }
+  },
+  "yar-i-kadim": {
+   "ozel": {
+    "yeni": {
+     "eskiDost": {
+      "dc": 16
+     }
+    }
+   }
+  },
+  "han-i-yagma": {
+   "ozel": {
+    "yeni": {
+     "kalp": {
+      "ad": "Hearth"
+     },
+     "mekan": {
+      "kapiKilit": true
+     },
+     "mobilya": {
+      "ad": "Living Inn",
+      "radiusFt": 30,
+      "dice": "3d8",
+      "type": "bludgeoning",
+      "dc": 16
+     }
+    }
+   }
+  },
+  "drowned-crew": {
+   "faz2": {
+    "tekrar": {
+     "Cutlass": 1,
+     "Hook": 0
+    }
+   },
+   "ekler": {
+    "Hook": {
+     "push": {
+      "mode": "pull",
+      "ft": 10
+     },
+     "tur": "cekme"
+    }
+   }
+  },
+  "statue-golem": {
+   "faz2": {
+    "etki": {
+     "speedFt": 10
+    }
+   }
+  },
+  "mire-catfish": {
+   "ozel": {
+    "yeni": {
+     "kamuflaj": {
+      "ad": "Mud Camouflage",
+      "zemin": "mudWater"
+     }
+    }
+   },
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "6d6",
+      "escapeDc": 17,
+      "type": "acid",
+      "escapeDamage": 30,
+      "maxSize": "M",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
+    },
+    "Shock": {
+     "effect": {
+      "name": "Çarpma",
+      "noReactions": true,
+      "sure": "ownTurnStart",
+      "sureEski": {
+       "surum": 201,
+       "sure": "sourceTurnStart"
+      }
+     },
+     "tur": "etki"
+    }
+   }
+  },
+  "cursed-gladiator": {
+   "ozel": {
+    "yeni": {
+     "bagliSilah": true
+    }
+   },
+   "ekler": {
+    "Stocks": {
+     "push": {
+      "mode": "push",
+      "ft": 10,
+      "charge": 20
+     },
+     "tur": "itme"
+    }
+   }
+  },
+  "zulmet": {
+   "ozel": {
+    "yeni": {
+     "isiksiz": {
+      "sondurFt": 30
+     }
+    }
+   }
+  },
+  "hullworm": {
+   "kusatma": true,
+   "ozel": {
+    "yeni": {
+     "kilik": {
+      "dc": 18
+     },
+     "curut": {
+      "harfler": [
+       "p"
+      ]
+     }
+    }
+   }
+  },
+  "taht-i-yagma": {
+   "ozel": {
+    "yeni": {
+     "kalp": {
+      "ad": "Throne"
+     },
+     "mekan": {
+      "kapiKilit": true
+     },
+     "mobilya": {
+      "ad": "Living Throne",
+      "radiusFt": 30,
+      "dice": "4d8",
+      "type": "bludgeoning",
+      "dc": 18
+     }
+    }
+   }
+  },
+  "cursed-executioner": {
+   "ozel": {
+    "yeni": {
+     "sakliBas": {
+      "ac": 15,
+      "hp": 40,
+      "dc": 15
+     }
+    }
+   }
+  },
+  "efsunbaga": {
+   "ozel": {
+    "yeni": {
+     "buyuYiyen": {
+      "radiusFt": 30,
+      "can": 5
+     }
+    }
+   }
+  },
+  "horned-huntsman": {
+   "ozel": {
+    "yeni": {
+     "gizlenZemin": "forest",
+     "isaretZari": "1d8"
+    }
+   }
+  },
+  "cursed-judge": {
+   "ozel": {
+    "yeni": {
+     "ferman": {
+      "radiusFt": 60,
+      "dice": "4d10",
+      "type": "psychic",
+      "sira": [
+       "saldiri",
+       "buyu",
+       "hareket"
+      ]
+     }
+    }
+   }
+  },
+  "maelstrom-maw": {
+   "auralar": [
+    {
+     "id": "maelstrom",
+     "name": "Maelstrom",
+     "radiusFt": 30,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "str",
+      "dc": 19
+     },
+     "cesaret": 0,
+     "effect": {
+      "kind": "pull",
+      "ft": 10
+     }
+    }
+   ],
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "8d6",
+      "escapeDc": 19,
+      "type": "acid",
+      "escapeDamage": 40,
+      "maxSize": "L",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
+    }
+   }
+  },
+  "walking-grove": {
+   "bagliAlanlar": [
+    {
+     "name": "Tangled Roots",
+     "radiusFt": 10,
+     "spec": {
+      "difficult": 2,
+      "difficultFor": "enemies",
+      "targets": "all",
+      "color": "#4f7a3a",
+      "icon": "🌿"
+     }
+    }
+   ]
+  },
+  "cursed-jailer": {
+   "yakalamaSiniri": 2
+  },
+  "koro-yi-nisyan": {
+   "auralar": [
+    {
+     "id": "nisyan-song",
+     "name": "Song of Oblivion",
+     "radiusFt": 60,
+     "filter": "enemies",
+     "trigger": "turnStart",
+     "save": {
+      "ability": "wis",
+      "dc": 21
+     },
+     "cesaret": 0,
+     "duyma": 136,
+     "dcTur": 9,
+     "effect": {
+      "kind": "effect",
+      "rounds": 1,
+      "effect": {
+       "name": "Nisyan",
+       "icon": "🎵",
+       "charm": true,
+       "attackDisVs": "$owner",
+       "attackedAdvBy": "$owner"
+      }
+     }
+    }
+   ]
+  },
   "lava-seadragon-young": {
    "ozel": {
     "binekBag": {
@@ -4232,6 +4209,86 @@
       "icon": "🌋"
      },
      "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "glargin": {
+   "saveEk": {
+    "Collapse": [
+     {
+      "dice": "8d8",
+      "type": "fire"
+     }
+    ]
+   },
+   "ozel": {
+    "yeni": {
+     "aclik": {
+      "radiusFt": 60,
+      "oran": 0.5
+     }
+    }
+   }
+  },
+  "bicimlenemeyen-sima": {
+   "faz2": {
+    "cagir": {
+     "sima-parcasi": 2
+    },
+    "dagilir": true
+   },
+   "ekler": {
+    "Lashing Tendril": {
+     "push": {
+      "mode": "pull",
+      "ft": 60,
+      "adjacent": true,
+      "maxSize": "L"
+     },
+     "tur": "cekme"
+    },
+    "Pseudopod": {
+     "effect": {
+      "name": "Yüzsüz",
+      "sure": "rounds:10",
+      "unique": true,
+      "icon": "😶",
+      "muted": true,
+      "attackDis": {},
+      "repeatSave": {
+       "ability": "wis",
+       "dc": 21
+      }
+     },
+     "effectSave": {
+      "ability": "wis",
+      "dc": 21
+     },
+     "enCok": 3,
+     "tur": "etki"
+    }
+   }
+  },
+  "gonca-i-bukrek": {
+   "ozel": {
+    "yeni": {
+     "kivrim": {
+      "sayi": 2,
+      "saldiri": "Body Slam"
+     }
+    }
+   },
+   "ekler": {
+    "Bite": {
+     "swallow": {
+      "dice": "10d6",
+      "escapeDc": 25,
+      "type": "acid",
+      "escapeDamage": 60,
+      "maxSize": "H",
+      "grappledOnly": true
+     },
+     "tur": "yutma"
     }
    }
   }

@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Büyü | 339 | 223 | 8 | 108 | efekt 230, ikon 1, yedek 108 |
 | Eşya | 1120 | 1120 | 0 | 0 | ikon 1120 |
-| Canavar | 557 | 557 | 0 | 0 | jeton 557 |
+| Canavar | 560 | 560 | 0 | 0 | jeton 560 |
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
@@ -20,13 +20,13 @@
 | Feat | 17 | 0 | 0 | 17 | yedek 17 |
 | Geçmiş | 18 | 0 | 0 | 18 | yedek 18 |
 | Durum | 15 | 15 | 0 | 0 | efekt 8, ikon 7 |
-| Yüzey | 10 | 9 | 0 | 1 | efekt 9, yedek 1 |
+| Yüzey | 10 | 10 | 0 | 0 | efekt 10 |
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2451** | **2254** | **15** | **182** | |
+| **Toplam** | **2454** | **2258** | **15** | **181** | |
 
-Dungeondex denetimi: Dungeondex'in 2260 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 117 satır.
+Dungeondex denetimi: Dungeondex'in 2263 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -1239,7 +1239,7 @@ Tür `src/rules/itemCategory.ts` (`itemKind`: SRD sihirli eşya türü + ad söz
 
 ## (c) Canavarlar (330)
 
-Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **557/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 352 farklı görüntü.
+Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **560/330 dosyası var, silüet ya da yer tutucu yok** (yer tutucu baş harfli daire yalnız Game Master'ın eklediği özel canavarda). Klasör 352 dosya = 330 ana + 22 `-uyku`; çözülmüş piksel özdeşliğiyle 352 farklı görüntü.
 
 **Genel (0):** ejderhaların dört yaşı (wyrmling, young, adult, ancient) aynı görüntü, 0 renk: . Uyuyan varyant (`-uyku`, 22): `adult-gold-dragon`, `adult-red-dragon`, `ancient-gold-dragon`, `ancient-red-dragon`, `bandit-captain`, `bandit`, `brown-bear`, `dire-wolf`, `goblin-warrior`, `gold-dragon-wyrmling`, `hell-hound`, `hill-giant`, `hobgoblin-warrior`, `minotaur-of-baphomet`, `ogre`, `owlbear`, `red-dragon-wyrmling`, `troll`, `wolf`, `wyvern`, `young-gold-dragon`, `young-red-dragon`.
 
@@ -1310,7 +1310,7 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **557/330 do
 ## (e) Durumlar, yüzeyler, nesneler, alanlar, zar temaları
 
 - **Durum (15):** 15/15 ikon (`sprites/efekt-ikon-*`); döngü şeridi 8 (charmed, frightened, grappled, incapacitated, paralyzed, poisoned, restrained, stunned); CSS jeton filtresi 6 (petrified, blinded, invisible, unconscious, prone, exhaustion). Savaş rozetinde Blinded, Petrified, Unconscious ikonu bilinçli olarak yok (E1: karartma, taş filtresi, yüzen Z; test `damageFloats.test.ts`); bu üç ikon yalnız galeri/vitrinde. Ekranda en çok 8 döngü animasyonu (`statusFx`), efekt bütçesi ekranda 12, jeton başına 2.
-- **Yüzey (10):** sprite 9; yok: `acid`.
+- **Yüzey (10):** sprite 10; yok: —.
 - **Harita nesnesi (34):** sprite 34 (oilBarrel, powderKeg, chest, table, door, gate, brazier, lever, statueEye, tent, tree, bridge, bonePile, plaque, boulderPile, cauldron, iceSeal, crackedWall, key, benchLeg, chain, bucket, cudgel, ballista, frozenFall, rock, droppedItem, spellbook, sword, statue, potion, wand, amulet, ring), emoji 0: .
 - **Büyü alanı (savaştaki 36 kalıcı alan):** doku 36, varsayılan aura 0 (), renkli altıgen yer tutucusu 0 ().
 - **Zar teması:** `zar-gorselleri.json` 80 tema; görsel seti (d4…d100, 7 görsel) 80; seti olmayan 0 (: `seti` yazılı, klasör yok → klasik görsel + 3D renkleri). **72 → 100 sorunu:** kullanıcı hedefi 100 tema; veride 80 tanımlı, yalnız 80'ünün görseli var. 100'e ulaşmak için 20 yeni tema kimliği (henüz yok; uydurma kimlik eklenmedi, karar kullanıcıda) + 9 Alignment seti = 20 ham sayfa (`assets-ham/zarlar/zar-<tema>.jpg` → `npm run zarlar`). Kategori dağılımı: (malzeme) 12, (sinif) 12, (irk) 10, (harita) 15, (dusman) 12, (esya) 2, (hizalanma) 9, (boss) 8.

@@ -2,6 +2,21 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## KOZMIK-IKI: Glargin ve Biçimlenemeyen Sima (kural sürümü 230, 2027-01-01, 100 tohum)
+
+`npx vite-node src/sim/yeniDengeRun.ts -- 20 --id glargin,bicimlenemeyen-sima --zorluk normal --tohum 1` (1, 21, 41, 61, 81); `boss-hedef` partisi: 4 kişi, büyülü eşya yok, yapay zekâ
+iki tarafta. Haritalar v2. Hedef (Normal) %45–70.
+
+| Boss | CR | Harita | Parti seviyesi | Ayar | Parti galibiyeti | Tur |
+|---|---:|---|---:|---|---:|---:|
+| Glargin | 24 | `buyuk-magara` | 20 | 520 can, DC 24 | %21 | 5,9 |
+| Glargin | 24 | `buyuk-magara` | 20 | 460 can, DC 22 | %44 | 5,9 |
+| **Glargin** | 24 | `buyuk-magara` | 20 | **430 can, DC 22** | **%57** | 5,6 |
+| **Biçimlenemeyen Sima** | 20 | `k29-batak-kamp` | 14 | ayarsız (335 can, DC 21) | **%57** | 13,5 |
+
+Seviye: SRD High bütçesi 14. seviyede 24.800 XP (CR 20 = 25.000); CR 24'ün 62.000 XP'si 18 (56.800) ile 19 (68.800) arasında. Glargin'in haritası hedefsiz seçildi:
+Derinlikler'in öbür haritalarında parti merdivene ulaşınca savaş boss ayaktayken bitiyor.
+
 ## GLARGIN-MIDE: Glargin ve Dans Koleji (kural sürümü 229, 2026-12-31, 100 tohum)
 
 `npx vite-node src/sim/glarginOlcumRun.ts -- 100 --alt <alt sınıf> --seviye <n>`; `k18-warlock` ve `k18-bard` partileri. Puan ve donanım yalnız ölçüm betiğinde değişti:

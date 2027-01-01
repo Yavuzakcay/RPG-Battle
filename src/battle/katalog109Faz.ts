@@ -10,6 +10,7 @@ import { ftToHex, hexesWithin } from '../rules/hexScale';
 import { getMonster } from '../data';
 import { gucKimligi, gucOf } from './katalog109Data';
 import { katalog109On } from './katalog109Surum';
+import { kozmikOn } from './kozmikSurum';
 import { combatantFromMonster } from './create';
 import { lateSummonEvents } from './monsterSetup';
 import { occupantAt, terrainAt } from './movement';
@@ -24,7 +25,7 @@ const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: 
 const free = (s: BattleState, h: Offset) => !occupantAt(s, h) && terrainAt(s, h).movement !== 'blocked';
 
 /** Sahibinin çevresine `count` canavar (boş, geçilebilir altıgenler; yakından uzağa). */
-export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: string, count: number, tag: string): BattleEvent[] {
+export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: string, count: number, tag: string, /** KOZMIK-IKI (230+): sahibi düşünce dağılır. */ dagilir = false): BattleEvent[] {
   if (!state.map || !owner.pos || count <= 0) return [];
   const size = sizeOf(state);
   let m;
@@ -39,7 +40,7 @@ export function spawnMonsters(state: BattleState, owner: Combatant, monsterId: s
     let id = `${owner.id}-${tag}-${state.round}-${k}`;
     for (let n = 2; state.combatants[id] || state.order.includes(id); n++) id = `${owner.id}-${tag}-${state.round}-${k}-${n}`;
     const base = combatantFromMonster(m, { id, name: `${m.name} (${owner.name})`, kuralSurumu: state.kuralSurumu ?? 1 });
-    const c: Combatant = { ...base, side: owner.side, pos, initiative: owner.initiative, summon: { by: owner.id, spellId: `k109:${tag}`, spell: tag, level: 0, turn: 'after-owner' } };
+    const c: Combatant = { ...base, side: owner.side, pos, initiative: owner.initiative, summon: { by: owner.id, spellId: `k109:${tag}`, spell: tag, level: 0, turn: 'after-owner', ...(dagilir ? { endsOnOwnerDeath: true, bekle: state.round } : {}) } };
     out.push(...lateSummonEvents(state, { type: 'summoned', ownerId: owner.id, spell: tag, combatant: c, index: idx + k }));
   }
   return out;
@@ -81,7 +82,7 @@ export function k109PhaseEvents(state: BattleState, c: Combatant): BattleEvent[]
     const hexes = cevre166(state, c, c.pos, Math.floor(ftToHex(f.alan.radiusFt, state)), size).filter((h) => uzak166(state, h, c) > 0);
     out.push(zone(f.alan.name, hexes, f.alan.rounds, f.alan.spec));
   }
-  for (const [mid, n] of Object.entries(f.cagir ?? {})) out.push(...spawnMonsters(state, c, mid, n, `faz2-${mid}`));
+  for (const [mid, n] of Object.entries(f.cagir ?? {})) out.push(...spawnMonsters(state, c, mid, n, `faz2-${mid}`, !!f.dagilir && kozmikOn(state)));
   return out;
 }
 

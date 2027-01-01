@@ -90,6 +90,7 @@ import { markSources, masteryEvents } from './mastery';
 import { giantHit } from './giant';
 import { hurlEvents } from './apex';
 import { itemAttackPlus, itemHitsFor } from './itemEffects';
+import { kozmikOn } from './kozmikSurum';
 
 /** Kuyruk 19 (Corrosive Form): oozea vuran büyüsüz silahın birikimli cezası (−5'te silah yok olur, burada −5'te kalır). */
 function corrodeEvent(a: Combatant, o: AttackOption): BattleEvent {
@@ -580,7 +581,7 @@ export function weaponAttackEvents(
       // Kuyruk 19 (11–20): Hurl Through Hell (Fiend 14): isabette CHA save.
       ...(hit ? hurlEvents(s1, a1, t1, rng) : []),
       // Kuyruk 19 (srdK19 Corrosive Form): büyüsüz silah oozea hasar verince birikimli −1.
-      ...(hit && !option.spell && t1.traits?.includes('corrosive-form') && itemAttackPlus(a1, option, k19i) === 0 ? [corrodeEvent(a1, option)] : []),
+      ...(hit && !option.spell && t1.traits?.includes('corrosive-form') && (kozmikOn(state) ? !magicalOption(state, a1, option) : itemAttackPlus(a1, option, k19i) === 0) ? [corrodeEvent(a1, option)] : []),
     ];
     // Kuyruk 19: Lifedrinker: HP zarı harcayıp zar + CON kadar iyileşme (eksik HP en az ortalama zar kadarsa).
     if (hit && bonus.extras.some((x) => x.label === 'Lifedrinker') && globalRule(state, 'lifedrinkerFull') && (a1.hitDice?.left ?? 0) > 0) {

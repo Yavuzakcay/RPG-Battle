@@ -4,6 +4,7 @@
  * yeniden üretip karşılaştırma), kimlik/görsel/ortam, Game Master seçicisi, Dungeondex (etiket, ebeveyn adları) ve Wild Shape/Polymorph
  * havuzu (FUZYON-56'dan beri bütün Beast füzyonlar). Görseller yalnız dosya adıyla denetlenir.
  */
+import { hexCount } from '../rules/footprint';
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { combatantFromMonster } from '../battle';
@@ -341,7 +342,7 @@ describe('FUZYON-56: 6 yeni füzyon', () => {
 
   /** Kullanıcı kararı: kimlik → EN ad, ebeveynler (gerçek hayvan, TR), boy, CR. */
   const ALTI: Record<string, [string, string, string, string]> = {
-    'grizzly-panda': ['Grizzly Panda', 'Boz ayı + Panda', 'L', '4'], 'squirrel-lynx': ['Squirrel Lynx', 'Vaşak + Sincap', 'L', '2'],
+    'grizzly-panda': ['Grizzly Panda', 'Boz ayı + Panda', 'L', '4'], 'squirrel-lynx': ['Squirrel Lynx', 'Vaşak + Sincap', 'S', '2'],
     peaswan: ['Peaswan', 'Tavus kuşu + Kuğu', 'M', '1'], butterlizard: ['Butterlizard', 'Kertenkele + Kelebek', 'M', '1/2'],
     'parrot-gull': ['Parrot Gull', 'Martı + Papağan', 'M', '1/4'], 'unlucky-wasp': ['Unlucky Wasp', 'Eşek arısı + Uğur böceği', 'S', '1/8'],
   };
@@ -356,6 +357,14 @@ describe('FUZYON-56: 6 yeni füzyon', () => {
       expect(F.anlati[id]!.en, id).toMatch(/Kara Malek's experiments\.$/);
       expect(pub(`boss/${id}.webp`), id).toBe(true);
     }
+  });
+
+  it('Vaşincap 230+ Small ve tek altıgen; 229 ve altındaki savaşta Large; öbür sayıları aynı', () => {
+    const yeni = combatantFromMonster(getMonster('squirrel-lynx'), { id: 'v', kuralSurumu: 230 });
+    const eski = combatantFromMonster(getMonster('squirrel-lynx'), { id: 'v', kuralSurumu: 229 });
+    expect([yeni.size, hexCount('S'), eski.size]).toEqual(['S', 1, 'L']);
+    expect({ ...yeni, size: 'L' }).toEqual(eski);
+    expect([yeni.ac, yeni.maxHp, yeni.speed]).toEqual([13, 68, 40]);
   });
 
   it('hareket çizimdeki hayvana göre: uçan, yüzen ve tırmanan', () => {
