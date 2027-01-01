@@ -27,6 +27,8 @@ import { stormRangeBonusFt } from './desert';
 import { againstStrongWind } from './forest';
 import { havaArada } from './hava';
 import { zemin225On } from './zemin225Surum';
+import { kozmik5On } from './kozmik5Surum';
+import { yeniOzel } from './yeniImzaCore';
 import { gap } from './body';
 import { reachFt } from './altitude';
 import { k9Ft } from './vertical';
@@ -154,7 +156,8 @@ export function checkReach(
   const ft = hj && up > 0 ? Math.max(hexToFt(d, state), up - hj) : reachFt(state, attacker, target, hexToFt(d, state));
   const sources: ModeSource[] = [...tahminSrc];
   // Gizlenmiş saldıran görünmez sayılır: saldırı zarında avantaj (ardından ortaya çıkar).
-  if (attacker.hidden) sources.push({ effect: 'advantage', reason: 'Gizlenmiş saldıran' });
+  // KOZMIK-BESLI (232+): açık gözlü yaratıktan saklanılamaz (Karabasan'ın ikinci biçimi).
+  if (attacker.hidden && !(kozmik5On(state) && (target.faz ?? 1) >= 2 && yeniOzel(state, target)?.acikGoz)) sources.push({ effect: 'advantage', reason: 'Gizlenmiş saldıran' });
   if (reach.kind === 'melee') {
     if (ft > reach.reachFt) return fail(`Hedef erişim dışında: ${feetText(d, state)}, erişim ${reach.reachFt} ft.`);
   } else if (reach.kind === 'effect') {

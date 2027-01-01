@@ -4,7 +4,11 @@ Eski CLAUDE.md'deki tek "Kural sürümü" satırının aynen, sürüm başına b
 
 ## Satır başı
 
-- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (231; 
+- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (232; 
+
+## Sürüm 232
+
+232 Görev KOZMIK-BESLI (src/battle/kozmik5Surum.ts KOZMIK5_VERSION; motor src/battle/kozmik5.ts): beş yeni boss: The Grave Moon (iyileşme yarıya, iskelet kaldırma, yarı canda Ay Yağmuru), The Nightcoil (yarı canda gözler açılır: saklanılamaz, tur başında korku, Frightened hedefe ek Psychic), The False Dawn (Fener Işığı'yla güvenli zorlama yürüyüşü, ikinci biçimde Yalancı Tan), The Null Prism (30 ft'te tepki yok, Counterspell, yarı canda AC -3 ve bir saldırı fazla), The Shroudworm Host (yutma, koku, yarı canda iki sürü). 231 ve altı savaş aynen. Testler `src/battle/kozmik232.test.ts`; DECISIONS.md KOZMIK-BESLI.
 
 ## Sürüm 231
 

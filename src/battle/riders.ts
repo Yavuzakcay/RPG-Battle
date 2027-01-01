@@ -16,13 +16,15 @@ import { chargeHolds, fitsSize } from './grapple';
 import { rollDice, type Rng, type RollMode } from '../rules/dice';
 import { riderResist108On } from './riderResist108Surum';
 import { bossDengeRider } from './bossDenge';
+import { kozmik5On } from './kozmik5Surum';
 import { gemTamRider } from './gemTamEski';
 import { profileIn } from './zones';
 import type { BattleState, Combatant, ExtraDamage } from './types';
 
 /** `aberration` (GEM-TAM Faz 1, 132+ veride): hedef Aberration (Far Realm yaratığı; Alfa Attribute 20 +2d10). */
 /** `targetProne` (YAKINDA-SIFIR Tur 7, 136+ veride): hedef Prone (Hooves on the Fallen); 135 ve altında tutmaz. */
-type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge' | 'aberration' | 'targetProne';
+/** `faz2Frightened` (KOZMIK-BESLI, 232+ veride): saldıran ikinci biçimde ve hedef Frightened (Karabasan). */
+type When = 'advantage' | 'targetBloodied' | 'selfBloodied' | 'charge' | 'aberration' | 'targetProne' | 'faz2Frightened';
 interface Part { dice: string; type: string }
 type Save = { ability: Ability; dc: number };
 export interface RiderSpec {
@@ -87,6 +89,7 @@ const bloodied = (c: Combatant) => c.hp <= c.maxHp / 2;
 function holds(when: When, mode: RollMode, actor: Combatant, target: Combatant, s: HexScaleSrc, feet = 20): boolean {
   if (when === 'advantage') return mode === 'advantage';
   if (when === 'targetProne') return target.conditions.includes('Prone') && yakindaOn(s as Pick<BattleState, 'kuralSurumu'>);
+  if (when === 'faz2Frightened') return (actor.faz ?? 1) >= 2 && target.conditions.includes('Frightened') && kozmik5On(s as Pick<BattleState, 'kuralSurumu'>);
   if (when === 'charge') return chargeHolds(actor, target, feet, s);
   if (when === 'aberration') return (target.creatureType ?? '').toLowerCase() === 'aberration';
   return bloodied(when === 'selfBloodied' ? actor : target);

@@ -2,6 +2,25 @@
 
 5. seviye 5 kişilik parti (Bor, Mira, Tavi, Sela, Kael), her senaryo 200 savaş, tohum 1–200, iki taraf da yapay zekâ ile. Komut: `npm run sim -- 200`. Hedef: parti galibiyeti %60–80. Canavar sayıları ve değerleri değiştirilmedi.
 
+## KOZMIK-BESLI: beş yeni boss (kural sürümü 232, 2027-01-01, 30 tohum)
+
+`npx vite-node src/sim/yeniDengeRun.ts -- 30 --id <boss> --zorluk normal --tohum 1`; `boss-hedef` partisi: 4 kişi, büyülü eşya yok, yapay zekâ iki tarafta. Harita v2.
+Hedef %40–75. İstek gereği boss başına tek ayar (yalnız can ve DC); son satırlar olduğu gibi yazıldı.
+
+| Boss | CR | Harita | Parti seviyesi | Ayar | Parti galibiyeti | Tur |
+|---|---:|---|---:|---|---:|---:|
+| **Mah-ı Mevt** | 25 | `buyuk-magara` | 20 | ayarsız (440 can, DC 23) | **%63** | 6,0 |
+| Karabasan | 23 | `buyuk-magara` | 20 | 400 can, DC 22 | %100 | 3,8 |
+| **Karabasan** | 23 | `buyuk-magara` | 20 | 540 can, DC 23 | **%90** (hedef üstü) | 5,5 |
+| Fecr-i Kâzip | 22 | `buyuk-magara` | 20 | 380 can, DC 21 | %100 | 3,5 |
+| **Fecr-i Kâzip** | 22 | `buyuk-magara` | 20 | 570 can, DC 22 | **%80** (hedef üstü) | 6,5 |
+| Hiçlik Billuru | 22 | `buyuk-magara` | 20 | 330 can, DC 21 | %100 | 3,3 |
+| **Hiçlik Billuru** | 22 | `buyuk-magara` | 20 | 520 can, DC 22 | **%83** (hedef üstü) | 6,1 |
+| Kefen Kurdu | 21 | `buyuk-magara` | 20 | 380 can, DC 21 | %87 | 6,1 |
+| **Kefen Kurdu** | 21 | `buyuk-magara` | 20 | 440 can, DC 21 | **%90** (hedef üstü) | 6,7 |
+
+30 tohumda hata payı geniştir (%80 için yaklaşık ±14 puan); Kefen Kurdu'nun %87 → %90 farkı bu payın içinde.
+
 ## KOZMIK-IKI: Glargin ve Biçimlenemeyen Sima (kural sürümü 230, 2027-01-01, 100 tohum)
 
 `npx vite-node src/sim/yeniDengeRun.ts -- 20 --id glargin,bicimlenemeyen-sima --zorluk normal --tohum 1` (1, 21, 41, 61, 81); `boss-hedef` partisi: 4 kişi, büyülü eşya yok, yapay zekâ

@@ -1068,6 +1068,8 @@ export interface Combatant {
   auraNoTeleport?: true;
   /** KUCUK-MOTOR 2 (199+): pasif aura hızını 0 yaptı (`auraCore.ts` `speedZero`; Korku Aurası). */
   auraHizSifir?: true;
+  /** KOZMIK-BESLI (232+, `syncAuras`): pasif aura tepkilerini engeller (Hiçlik Alanı; `canReact`). */
+  auraTepkisiz?: true;
   /** Görev KATALOG-GUC-TAM (109): pasif aura iyileşme çarpanı (`auraCore` `healMult`). */
   auraHealMult?: number;
   auraDeathDis?: true;

@@ -95,7 +95,8 @@ describe('Canavar özellik ve eylem açıklamaları', () => {
     for (const r of rows) expect(r.text?.tr ?? r.text?.ui, r.name).toBeTruthy();
     // KATALOG-DEX-DENGE-HAZIRLIK: Mühür Ruhu kartının satırları veriden üretilir (`ui`, açıklama dosyası yok); ayrı denetlenir.
     const muhur = new Set(muhurMonsters().map((m) => m.id));
-    const missing = canavar.filter((e) => !muhur.has(e.id)).flatMap((e) => e.sections.flatMap((s) => s.rows)).filter((r) => !r.text?.tr).length;
+    // KOZMIK-BESLI: çok fazlı kaydın "Faz 2/2" satırı da veriden üretilir (`ui`).
+    const missing = canavar.filter((e) => !muhur.has(e.id)).flatMap((e) => e.sections.flatMap((s) => s.rows)).filter((r) => !r.text?.tr && !(r.text?.ui && /^Faz \d/.test(r.name))).length;
     expect(missing).toBe(ALL.length - Object.keys(TR).length);
     const muhurRows = canavar.filter((e) => muhur.has(e.id)).flatMap((e) => e.sections.flatMap((s) => s.rows));
     expect(muhurRows.length).toBeGreaterThan(0);

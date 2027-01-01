@@ -121,6 +121,31 @@ export const ANLATI = {
     tr: 'Büyüyü yiyen dev kurbağa. Havada bir büyü örüldüğünde dili fırlar; yuttuğu büyüyle daha da şişer.',
     en: 'A giant toad that eats magic. When a spell is woven in the air its tongue lashes out, and it swells larger with every spell it swallows.',
   },
+  // KOZMIK-BESLI
+  'mah-i-mevt': {
+    tr: 'Çatlamış bir ay gibi göğe asılı, kafatası biçiminde bir ölü gök cismi. Soğuk ışığı yaraları kapatmaz, yalnız mezarları açar; altında yatan kemikler tek tek ayağa kalkar.',
+    en: 'A dead celestial body that hangs in the sky like a cracked moon in the shape of a skull. Its cold light closes no wounds and only opens graves; the bones beneath it get up one by one.',
+  },
+  karabasan: {
+    tr: 'Uyuyanların göğsüne çöken ağırlığın asıl sahibi: gövdesi düşlerden örülmüş dev bir yılan. Gözleri kapalıyken rüyada gezer. Açtığında artık uyanık olmanın da faydası yoktur.',
+    en: 'The true owner of the weight that settles on a sleeper\'s chest: a vast serpent woven out of dreams. While its eyes are shut it wanders through sleep. Once they open, being awake no longer helps.',
+  },
+  'fecr-i-kazip': {
+    tr: 'Karanlıkta asılı fenerler taşıyan kapalı bir tomurcuk. Işığını gören, sabah oldu sanıp ona yürür. Tomurcuk açılınca içinden gün değil, bakan tek bir göz çıkar.',
+    en: 'A closed bud that carries hanging lanterns through the dark. Whoever sees their light takes it for morning and walks toward it. When the bud opens, what comes out is not the day but a single staring eye.',
+  },
+  'hiclik-billuru': {
+    tr: 'Kimin yonttuğu bilinmeyen, havada duran bir billur. Çevresinde büyü susar, eller bir an geç kalkar. Kabuğu çatladıkça zayıflar, ama daha hızlı vurur.',
+    en: 'A crystal hanging in the air, cut by no one knows whom. Around it magic falls silent and hands rise a moment too late. As its shell cracks it grows weaker, but it strikes faster.',
+  },
+  'kefen-kurdu': {
+    tr: 'Binlerce mezar kurdunun tek bir kefenin içinde birleşmiş hâli. Kefen yürür, kurtlar açtır; yakaladığını içine alır ve geriye yalnız bez kalır.',
+    en: 'Thousands of grave worms joined inside a single shroud. The shroud walks and the worms are hungry; it takes in whatever it catches and leaves only cloth behind.',
+  },
+  'kefen-surusu': {
+    tr: 'Kefen Kurdu\'ndan kopan bir avuç kurt. Kendi başına uzun yaşamaz; asıl kefen düşünce o da dağılır.',
+    en: 'A handful of worms torn from the Shroudworm Host. It doesn\'t last long on its own, and when the great shroud falls it scatters as well.',
+  },
   // KOZMIK-IKI: iki Warlock hamisi (`data/imza.json` `imza_glargin`, `imza_binbir_suret`).
   glargin: {
     tr: 'Sönmek üzere olan aç bir yıldız: ışığı, sıcaklığı ve büyüyü yutar, hiç doymaz. Adını taşıyan Warlock\'lar onunla anlaşmış, açlığından pay almıştır. Çevresinde dönen taşlar, yuttuğu dünyalardan artakalandır.',

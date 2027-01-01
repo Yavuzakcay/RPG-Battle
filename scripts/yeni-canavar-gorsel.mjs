@@ -116,6 +116,15 @@ const YARATIK = [
   { id: 'glargin', dosya: 'glargin-boss', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
   { id: 'bicimlenemeyen-sima', dosya: 'bicimlenemeyen-sima', parca: 'enBuyuk', anahtar: { alanlar: [[0, 0, 1, 1]], opak: [0.71, 0.58, 0.93, 0.74] } },
   { id: 'sima-parcasi', ayni: 'bicimlenemeyen-sima' },
+  // Görev KOZMIK-BESLI: beş boss; ikinci biçimler ayrı görsel (`ikinci`, kayıtta `fazlar[].gorsel`).
+  { id: 'mah-i-mevt', dosya: 'mah-i-mevt', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'karabasan', dosya: 'karabasan-1', gorunum: 'kapali', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'karabasan-2', dosya: 'karabasan-2', kayit: 'karabasan', ikinci: true, gorunum: 'acik', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'fecr-i-kazip', dosya: 'fecr-i-kazip-1', gorunum: 'tomurcuk', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] }, hale: { alan: [0, 0.69, 1, 1] } },
+  { id: 'fecr-i-kazip-2', dosya: 'fecr-i-kazip-2', kayit: 'fecr-i-kazip', ikinci: true, gorunum: 'acik', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] }, hale: [{ alan: [0, 0.69, 1, 1] }, { alan: [0, 0, 1, 0.3], esik: 120, pay: 0.12, yayil: false }] },
+  { id: 'hiclik-billuru', dosya: 'hiclik-billuru', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'kefen-kurdu', dosya: 'kefen-kurdu', parca: 'hepsi', anahtar: { alanlar: [[0, 0, 1, 1]] } },
+  { id: 'kefen-surusu', ayni: 'kefen-kurdu' },
   // Kaşgarlı Mamut: NPC, stat yok; tek kimlik, iki görünüm (bağlanmaz).
   { id: 'kasgarli-mamut', dosya: 'kasgarli-mamut', gorunum: 'alim', npc: true },
   { id: 'kasgarli-mamut-arena', kayit: 'kasgarli-mamut', dosya: 'kasgarli-mamut-arena', gorunum: 'arena', npc: true, ikinci: true },
@@ -346,6 +355,10 @@ async function ayir(girdi, kayit, { onceki } = {}) {
     const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
     renkAnahtari(px, data, w, h, z.zemin, kayit.anahtar);
   }
+  if (kayit.hale) {
+    const { data } = await sharp(girdi ?? z.kaynakBuf).removeAlpha().resize(w, h).raw().toBuffer({ resolveWithObject: true });
+    for (const e of [kayit.hale].flat()) efektSilinen += haleSil(px, data, w, h, z.zemin, e);
+  }
   if (kayit.pembeKenar) kenarTonu(px, w, h, kayit.pembeKenar);
   if (kayit.ustKes) for (let y = 0; y < Math.round(h * kayit.ustKes); y++) for (let x = 0; x < w; x++) px[(y * w + x) * 4 + 3] = 0;
   const { comps } = bilesenler(px, w, h);
@@ -358,6 +371,45 @@ async function ayir(girdi, kayit, { onceki } = {}) {
       atilanParca: comps.length - keep.length, kenarSizinti: Number((z.edge ? z.leak / z.edge : 0).toFixed(3)), ...(efektSilinen ? { efektSilinen } : {}),
     },
   };
+}
+
+/**
+ * KOZMIK-BESLI `hale` { alan, esik }: ışığın zemine karışmış halesi (Fecr'in fenerleri; macenta zeminde pembe). Kutuda zemine çalan açık
+ * pikselden başlayıp açık (R ≥ `esik`) komşulara yayılır, hepsi silinir; koyu çizgide durur: fenerin camı ve ince ipi yerinde kalır. Sınırın
+ * 3 px'lik geçişi yeniden ayrılır (`yayil: false`: yalnız payı `pay`ı aşan pikseller; çizgisiz sarı yaprağın yanındaki ışık izleri): ön renk yakındaki en koyu piksel, arka renk yakındaki hale.
+ */
+function haleSil(px, raw, w, h, B, { alan, esik = 205, pay: enAz = 0.3, yayil = true }) {
+  const [x0, y0, x1, y1] = [alan[0] * w, alan[1] * h, alan[2] * w, alan[3] * h].map(Math.round);
+  const fazla = (i) => Math.min(raw[i], raw[i + 2]) - raw[i + 1], top = Math.min(B[0], B[2]) - B[1];
+  const sil = new Uint8Array(w * h), yigin = [];
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const j = y * w + x, i = j * 3; if (raw[i] >= esik && fazla(i) > enAz * top) { sil[j] = 1; yigin.push(j); } }
+  while (yayil && yigin.length) {
+    const j = yigin.pop(), x = j % w, y = (j - x) / w;
+    for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+      if (nx < x0 || ny < y0 || nx >= x1 || ny >= y1) continue;
+      const k = ny * w + nx;
+      if (!sil[k] && raw[k * 3] >= esik) { sil[k] = 1; yigin.push(k); }
+    }
+  }
+  let n = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const j = y * w + x, o = j * 4;
+    if (sil[j]) { if (px[o + 3]) n++; px[o + 3] = 0; continue; }
+    let on = j, sayi = 0; const arka = [0, 0, 0];
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < x0 || ny < y0 || nx >= x1 || ny >= y1) continue;
+      const k = ny * w + nx;
+      if (sil[k]) { sayi++; for (let c = 0; c < 3; c++) arka[c] += raw[k * 3 + c]; } else if (raw[k * 3] < raw[on * 3]) on = k;
+    }
+    if (!sayi) continue;
+    let pay = 0, boy = 0;
+    for (let c = 0; c < 3; c++) { const a = arka[c] / sayi, f = raw[on * 3 + c] - a; pay += (raw[j * 3 + c] - a) * f; boy += f * f; }
+    const alfa = boy ? Math.max(0, Math.min(1, pay / boy)) : 1;
+    for (let c = 0; c < 3; c++) px[o + c] = raw[on * 3 + c];
+    px[o + 3] = Math.round(255 * alfa);
+  }
+  return n;
 }
 
 /** Tek kayıt: `ayir` → kırp → 512 → (ayna) WebP. */

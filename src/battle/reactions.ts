@@ -71,6 +71,8 @@ export const OPPORTUNITY = 'opportunity-attack';
 export function canReact(c: Combatant | undefined): c is Combatant {
   // Görev B1: Slow'lanan yaratık tepki alamaz.
   return !!c && c.hp > 0 && !c.civilian && !c.asleep && !c.economy.reaction && !c.reactionLocked && !isIncapacitated(c.conditions) && !c.effects?.some((e) => e.noReactions)
+    // KOZMIK-BESLI (232+): Hiçlik Alanı.
+    && !c.auraTepkisiz
     // Görev ZIHIN-ATLAMA-1 (116): boş beden (zihni konakta) tepki yapmaz.
     && !c.zihin?.konak
     // Görev B2: dokunulamaz çağrı (Flaming Sphere, ruh sürüsü) tepki yapmaz.

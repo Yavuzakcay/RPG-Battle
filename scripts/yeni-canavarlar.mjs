@@ -153,6 +153,29 @@ export const YARATIKLAR = [
     tekrar: [1, 2], saldiri: [['Lashing Tendril', 'Kamçı Dokunaç', 'bludgeoning', 6, { zarN: 2, erisim: 60 }], ['Pseudopod', 'Yalancı Kol', 'bludgeoning', 8, { zarN: 2, erisim: 15 }]] },
   { id: 'sima-parcasi', en: 'Visage Fragment', tr: 'Sima Parçası', rol: 'siradan', size: 'L', tur: 'ooze', cr: 5, tema: 'Derinlikler', ortam: [...DERINLIK, ...BATAKLIK], hiz: { yurume: 30 },
     saldiri: [['Pseudopod', 'Yalancı Kol', 'bludgeoning', 6, { erisim: 10 }]] },
+  // Görev KOZMIK-BESLI: beş boss (kullanıcı onaylı CR, AC, can, saldırı, DC; dördünün canı, üçünün DC'si tek ölçüm ayarıyla arttı: harita/belgeler/DENGE.md) ve Kefen Kurdu'nun küçük sürüsü. `coklu`: Multiattack metni (plan
+  // `data/multiattack-bizim.json`). Biçim değiştirenin ikinci görünümü `gorunum`da.
+  { id: 'mah-i-mevt', en: 'The Grave Moon', tr: 'Mah-ı Mevt', ozelAd: true, rol: 'boss', size: 'G', tur: 'undead', cr: 25, tema: 'Derinlikler', ortam: DERINLIK, hiz: { ucma: 30 }, suzulme: 5,
+    karanlikGorus: 120, yetenek: { dex: 10, int: 20, wis: 20, cha: 24 }, sabit: { ac: 21, hp: 440, atk: 17, dc: 23, tur: 95, vurus: 3 },
+    coklu: { tr: 'Üç saldırı yapar; Kemik Darbesi (Bone Crash) ve Kabir Işını’nı (Grave Beam) dilediği gibi karıştırır.', en: 'The Grave Moon makes three attacks, using Bone Crash and Grave Beam in any combination.' },
+    saldiri: [['Bone Crash', 'Kemik Darbesi', 'bludgeoning', 10, { zarN: 3, erisim: 15 }], ['Grave Beam', 'Kabir Işını', 'necrotic', 10, { zarN: 3, menzil: [120, 120], tek: true }]] },
+  { id: 'karabasan', en: 'The Nightcoil', tr: 'Karabasan', ozelAd: true, rol: 'boss', size: 'G', tur: 'aberration', cr: 23, tema: 'Derinlikler', ortam: [...DERINLIK, ...BATAKLIK], hiz: { yurume: 40 },
+    yetenek: { dex: 14, int: 18, wis: 20, cha: 22 }, sabit: { ac: 21, hp: 540, atk: 16, dc: 23, tur: 90, vurus: 3 }, tekrar: [2, 1],
+    gorunum: [['kapali', 'Gözler kapalı', 'Eyes closed'], ['acik', 'Gözler açık', 'Eyes open', 'boss/karabasan-2.webp']],
+    saldiri: [['Bite', 'Isırık', 'piercing', 12, { zarN: 3, erisim: 15 }], ['Constrict', 'Sıkma', 'bludgeoning', 10, { zarN: 3, erisim: 15 }]] },
+  { id: 'fecr-i-kazip', en: 'The False Dawn', tr: 'Fecr-i Kâzip', ozelAd: true, rol: 'boss', size: 'H', tur: 'aberration', cr: 22, tema: 'Derinlikler', ortam: [...DERINLIK, ...BATAKLIK], hiz: { yurume: 40 },
+    yetenek: { dex: 14, int: 16, wis: 18, cha: 22 }, sabit: { ac: 20, hp: 570, atk: 15, dc: 22, tur: 85, vurus: 3 }, tekrar: [2, 1],
+    gorunum: [['tomurcuk', 'Tomurcuk', 'Bud'], ['acik', 'Açık göz', 'Open eye', 'boss/fecr-i-kazip-2.webp']],
+    saldiri: [['Claw', 'Pençe', 'slashing', 10, { zarN: 3, erisim: 15 }], ['Bite', 'Isırık', 'piercing', 12, { zarN: 3, erisim: 10 }]] },
+  { id: 'hiclik-billuru', en: 'The Null Prism', tr: 'Hiçlik Billuru', ozelAd: true, rol: 'boss', size: 'H', tur: 'construct', cr: 22, tema: 'Derinlikler', ortam: [...DERINLIK, ...DAG], hiz: { ucma: 30 }, suzulme: 5,
+    karanlikGorus: 120, yetenek: { dex: 10, int: 22, wis: 18, cha: 10 }, sabit: { ac: 22, hp: 520, atk: 15, dc: 22, tur: 85, vurus: 3 },
+    coklu: { tr: 'Üç saldırı yapar; Billur Darbesi (Shard Slam) ve Kuvvet Işını’nı (Force Ray) dilediği gibi karıştırır.', en: 'The Null Prism makes three attacks, using Shard Slam and Force Ray in any combination.' },
+    saldiri: [['Shard Slam', 'Billur Darbesi', 'bludgeoning', 10, { zarN: 3, erisim: 10 }], ['Force Ray', 'Kuvvet Işını', 'force', 10, { zarN: 3, menzil: [120, 120], tek: true }]] },
+  { id: 'kefen-kurdu', en: 'The Shroudworm Host', tr: 'Kefen Kurdu', ozelAd: true, rol: 'boss', size: 'H', tur: 'undead', cr: 21, tema: 'Derinlikler', ortam: [...DERINLIK, ...COL], hiz: { yurume: 40 },
+    yetenek: { dex: 12, int: 6, wis: 16, cha: 10 }, ozellik: ['Swarm'], suruBoyu: { tr: 'bir kurdun', en: 'worm' }, sabit: { ac: 18, hp: 440, atk: 14, dc: 21, tur: 80, vurus: 3 },
+    saldiri: [['Bites', 'Isırıklar', 'piercing', 8, { zarN: 3, erisim: 10 }]] },
+  { id: 'kefen-surusu', en: 'Shroudworm Swarm', tr: 'Kefen Sürüsü', rol: 'siradan', size: 'M', tur: 'undead', cr: 5, tema: 'Derinlikler', ortam: [...DERINLIK, ...COL], hiz: { yurume: 30 },
+    ozellik: ['Swarm'], suruBoyu: { tr: 'bir kurdun', en: 'worm' }, saldiri: [['Bites', 'Isırıklar', 'piercing', 6]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
   { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },
     sabit: { ac: 24, hp: 610, atk: 18, dc: 25, tur: 120 }, jeton: { dosya: 'boss/gonca-i-bukrek-bas.webp', olcek: 3.3 },
@@ -226,6 +249,8 @@ function riderYaz(im, ekZar, T, vurus) {
     out.conditional = [{ dice: `${n}d8`, type: 'bludgeoning', when: 'targetProne' }];
     text.push(`If the target is Prone, +${n}d8 Bludgeoning`);
   }
+  // KOZMIK-BESLI (232+): ikinci biçimde Frightened hedefe ek hasar (`when: faz2Frightened`).
+  if (r.korkan) out.conditional = [...(out.conditional ?? []), { dice: r.korkan, type: 'psychic', when: 'faz2Frightened' }];
   if (r.charge && !r.charge.zar) {
     const n = Math.max(1, Math.round((vurus * r.charge.extraFrac) / 4.5));
     out.charge = { feet: r.charge.feet, extra: [{ dice: `${n}d8`, type: 'bludgeoning' }], ...(r.charge.prone ? { prone: true } : {}), ...(r.charge.save ? { save: { ability: r.charge.save, dc: T.dc } } : {}) };
@@ -262,6 +287,9 @@ const OZELLIK = {
   Swarm: ['trait', 'Swarm', 'Sürü başka bir yaratığın alanını paylaşabilir (karşılıklı) ve Tiny bir balığın sığabileceği her açıklıktan geçebilir. Sürü Hit Point kazanamaz, geçici Hit Point de alamaz.', 'The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny fish. The swarm can’t regain Hit Points or gain Temporary Hit Points.'],
   Flyby: ['trait', 'Flyby', 'Uçarak düşmanın erişiminden çıkınca fırsat saldırısı almaz.', 'It doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.'],
 };
+
+/** KOZMIK-BESLI: balıktan başka sürünün Swarm satırı (tek hayvanın adı `suruBoyu`; `en` çıplak ad, `tr` tamlayan). */
+const suruMetni = (b) => [OZELLIK.Swarm[0], OZELLIK.Swarm[1], OZELLIK.Swarm[2].replace('bir balığın', b.tr), OZELLIK.Swarm[3].replace('Tiny fish', `Tiny ${b.en}`)];
 
 /** Bir yaratığın kaydı ve Dungeondex özellikleri. */
 function kayit(y) {
@@ -324,6 +352,7 @@ function kayit(y) {
   const hiz = y.hiz?.yurume ?? (y.suzulme ? y.hiz.ucma : B.hiz);
   const multi = n > 1;
   const cokluMetin = (dil) => {
+    if (y.coklu) return y.coklu[dil];
     const parts = attacks.filter((a) => a.repeat > 0).map((a) => (dil === 'en' ? `${SAYI_EN[a.repeat]} ${a.name} attack${a.repeat > 1 ? 's' : ''}` : `${SAYI_TR[a.repeat]} ${a.name}`));
     return dil === 'en' ? `${kim(y)} makes ${parts.join(' and ')}.` : `${parts.join(' ve ')} saldırısı yapar.`.replace(/^./, (c) => c.toUpperCase());
   };
@@ -360,7 +389,7 @@ function kayit(y) {
   const efsTr = y.saldiri[efsAtk._k][1];
   const features = [
     ...(yuzucu ? [['trait', 'Amphibious', 'Hem havada hem suda soluyabilir.', 'It can breathe air and water.']] : []),
-    ...(y.ozellik ?? []).map((o) => OZELLIK[o]),
+    ...(y.ozellik ?? []).map((o) => (o === 'Swarm' && y.suruBoyu ? suruMetni(y.suruBoyu) : OZELLIK[o])),
     ...lavOzelligi(y.id),
     ...(lr ? [['trait', `Legendary Resistance (${lr}/Day)`, `Başarısız olduğu kurtarma zarını başarılı sayar (günde ${lr} kez).`,
       `If ${kim(y, 't')} fails a saving throw, it can choose to succeed instead (${lr}/Day).`, 'legendary-resistance']] : []),
@@ -397,6 +426,8 @@ function kayit(y) {
       ...(I.direnc ? { resistances: I.direnc } : {}), ...(I.bagisik ? { immunities: I.bagisik } : {}), ...(I.zayif ? { vulnerabilities: I.zayif } : {}),
       ...(I.pack ? { packTactics: true } : {}),
       ...(I.faz2 ? { faz2: I.faz2 } : I.boluk ? { faz2: { surum: 136, not: I.boluk } } : {}),
+      // KOZMIK-BESLI: görseli değişen faz (`FazBlock[]`, 124+).
+      ...(I.fazlar ? { fazlar: I.fazlar } : {}),
       ...(I.ozel ? { ozel: I.ozel } : {}),
       ...(Object.keys(riders).length ? { riders } : {}),
       // `unsupported`: srdK19 canavar özelliği ayrıştırıcısının okuduğu iz satırları (durum bağışıklığı, duyular, Magic Resistance) + planlılar.
@@ -449,7 +480,7 @@ for (const d of DEFS) {
 const giris = Object.fromEntries(Object.entries(GORSEL.giris ?? {}).filter(([id, v]) => ids.has(id) && fs.existsSync(P(`public/${v.dosya}`))).map(([id, v]) => [id, v.dosya]));
 
 const MONSTER_KEYS = ['id', 'name', 'size', 'ac', 'hp', 'speed', 'fly', 'suzulme', 'swim', 'avatar', 'eyerli', 'jetonOlcek', 'abilities', 'saves', 'skills', 'darkvision', 'cr', 'multiattack',
-  'packTactics', 'faz2', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
+  'packTactics', 'faz2', 'fazlar', 'ozel', 'attacks', 'traits', 'resistances', 'immunities', 'vulnerabilities', 'unsupported', 'creatureType', 'kaynak', 'riders', 'imza'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
 const AILELER = [{ id: 'lava-seadragon', tr: 'Lav Ejderi', en: 'Lava Seadragon', uyeler: ['lava-seadragon-young', 'lava-seadragon', 'lava-seadragon-elder'],
@@ -458,7 +489,7 @@ const AILELER = [{ id: 'lava-seadragon', tr: 'Lav Ejderi', en: 'Lava Seadragon',
 const anlatiOf = (id) => (FUZYON_EK[id] ? { tr: `${ANLATI[id].tr} ${FUZYON_EK_NOT.tr}`, en: `${ANLATI[id].en} ${FUZYON_EK_NOT.en}` } : ANLATI[id]);
 
 const out = {
-  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (45; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
+  _not: 'Görev KESIM-VE-EKLEME A2: yeni yaratıkların taban kayıtları (54; kaynak belge harita/belgeler/YENI-CANAVARLAR-TASARIM.md). `node scripts/yeni-canavarlar.mjs` üretir, elle düzenlenmez. `canavarlar`: Monster biçimi (`kaynak: yeni-1`, `imza: bekliyor`); `loadMonsters` `katalogMonsters` dizisine ekler, Game Master seçicisinde ve Dungeondex\'te görünür. `yer`: tema (grup) ve ortam (harita kimlikleri). `dex`: Dungeondex yan tablosu (tür, kazma). `adlar`: TR/EN ad. `ozellikler`: Dungeondex özellik/eylem listesi. `gorunumler`: Dungeondex vitrin görünümleri (`savas`: savaşta kullanılan). `giris`: boss giriş kartı görseli. `ebeveyn`: füzyon sayılan kayıtlar (FUZYON-EK-4; yalnız etiket ve hikâye) ve ebeveyn adları. `taban`: CR eğrisi değerleri ve rol (2. görevin imza özellikleri DC\'yi buradan alır).',
   canavarlar: DEFS.map((d) => pick(d.rec, MONSTER_KEYS)),
   yer: Object.fromEntries(DEFS.map((d) => [d.y.id, { tema: d.y.tema, ortam: d.y.ortam }])),
   dex: Object.fromEntries(DEFS.map((d) => [d.y.id, d.dex])),

@@ -28,7 +28,8 @@ describe('Dungeondex Kitap', () => {
     // FUZYON-56: + 6 füzyon (505 → 511).
     // BINEK-DENIZ-HAVA: + 5 füzyon kaydı, + 2 kuş (511 → 518).
     // BIYOM-BINEK: + 5 füzyon, + 8 yaratık (518 → 531).
-    expect(m).toContain('531 canavar');
+    // KOZMIK-BESLI: + 5 boss, + Kefen Sürüsü; KOZMIK-IKI: + 3 (531 → 540).
+    expect(m).toContain('540 canavar');
     expect(m).toContain('splash-kapali-kanat');
     expect(m).not.toContain('dex-cat-buyu');
   });
