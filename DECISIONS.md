@@ -2,6 +2,19 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## 2027-01-01 — YUZEY-ASIT: asit gölü tek şekil olarak çizilir (yalnız görünüm)
+
+- Bitişik altıgenler (tek altıgen de) aynı yöntemle tek göl: kıyı dış sınırdan hesaplanır, yumuşatılır ve dünya koordinatlı gürültüyle dalgalanır (`src/ui/surfaceLake.ts`); taş kenar yok, parlak sarı-yeşil çizgi ve dışında yumuşak yanık izi.
+- İç dolgu: su dokusunun asit yeşiline boyanmış kopyası (`doku/asit-su-1|2`, `scripts/asit-doku.py`; su dosyaları aynı) ve seyrek, kodla çizilen kabarcıklar. Kaynak asit çizimleri (iri pikselli) oyunda kullanılmaz; `yuzey-asit-1..3` kesimi PR’a girmedi.
+- Yanındaki başka yüzey dış sınır sayılır: asit geçiş maskesine ve şeritlere girmez. Diğer yüzeylerin çizimi aynı.
+- Dungeondex görsel eşlemesinde asit yüzeyi kaydı yok. Kural, hasar, kural sürümü ve kayıt sürümü değişmedi.
+
+## 2027-01-01 — UC-ALT-GORSEL: Dans Koleji, Binbir Suret ve Glargin görselleri (yalnız görünüm)
+
+- 60 jeton: Dans = bard ID10, Binbir Suret = warlock WL-12, Glargin = warlock WL-13 (yeni hücreler; var olan jetona yazılmadı). Kesim `scripts/jeton-uc-alt-gorsel.py`.
+- Ten maskesi 42 jeton (`data/maske-duzelt.json`; kırmızı elbise, kuşak ve kastanyet tende değil), Dragonborn pul maskesi ve kanat kökü 6, Celestial hale konumu 6 (yalnız yeni kayıtlar eklendi).
+- 3 yadigâr ikonu (güç yok) ve 6 gövde ikonu (L6, L7). Kemer tokasının fırça izli kayış uçları manifestte `zeminBoya` ile kesildi (`scripts/esya-ikon.mjs`: dikdörtgene isteğe bağlı beşinci değer, renk). Gövde sayfasında `sınıf/altsınıf` sahibi sayfanın sınıfını ezer.
+- Kural sürümü ve kayıt sürümü değişmedi.
 ## KOZMIK-IKI: Glargin ve Biçimlenemeyen Sima (kural sürümü 230)
 
 **İstek (kullanıcı, 2026-12-31 ve 2027-01-01):** iki yeni boss. Glargin CR 24, AC 22, 520 HP; Biçimlenemeyen Sima (EN The Unshapen Visage) CR 20, AC 20, 335 HP ve yarı canda iki Sima Parçası. Üç yeni kural onaylı: Açlık, Yüz Alma'nın kurtarması ve üç kişi sınırı, parçaların Sima ile dağılması. Glargin düzeltmesi: Fly 30 ft (hover), alçak süzülme görünümü, can çubuğu figürün altında, yapay zekâ partinin yakınında.

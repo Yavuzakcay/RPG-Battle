@@ -25,7 +25,9 @@
    "8": "Gulyabani",
    "9": "Paradoks",
    "10": "Ruhsar",
-   "11": "Astrolog"
+   "11": "Astrolog",
+   "12": "Binbir Suret (UC-ALT-GORSEL, sayfa binbir-suret-*.jpg)",
+   "13": "Glargin (UC-ALT-GORSEL, sayfa glargin-*.jpg)"
   },
   "sorcerer": {
    "1": "Pulkanat",
@@ -58,7 +60,8 @@
    "6": "Hatip",
    "7": "Islık",
    "8": "Varoluş",
-   "9": "Şair"
+   "9": "Şair",
+   "10": "Dans Koleji (UC-ALT-GORSEL, sayfa dans-*.jpg)"
   },
   "cleric": {
    "1": "Yaşam Manastırı (life-domain)",

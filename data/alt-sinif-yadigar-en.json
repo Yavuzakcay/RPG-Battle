@@ -1,6 +1,18 @@
 {
  "_aciklama": "KUCUK-ARTIK-2: yadigar adları ve metinlerinin İngilizcesi (anahtar data/alt-sinif-yadigar.json ikon yolu). Yalnız İngilizce arayüzde yüklenir (src/ui/yadigar.ts); eksik kayıt testte kırmızı.",
  "yadigar": {
+  "esya/yadigar/yadigar-warlock-imza_glargin.webp": {
+   "ad": "Hungry-Maw Buckle",
+   "metin": "A brass belt buckle whose toothed mouth opens onto starless dark. However tight it is drawn, its wearer never quite feels fed."
+  },
+  "esya/yadigar/yadigar-warlock-imza_binbir_suret.webp": {
+   "ad": "Cracked White Mask",
+   "metin": "A blank mask with a thin crack running from brow to cheek. Whoever wears it searches the mirror for the faces that came before."
+  },
+  "esya/yadigar/yadigar-bard-imza_dans.webp": {
+   "ad": "Rose-Carved Castanets",
+   "metin": "A pair of castanets carved with roses and tied with a crimson cord. At the first click, feet in search of a partner begin to stir on their own."
+  },
   "esya/yadigar/yadigar-barbarian-path-of-the-berserker.webp": {
    "ad": "Bearskin Collar",
    "metin": "A thick collar cut from bearskin, a bear's head at its front. The smell of blood never washes out; its bearer remembers their fury by it."

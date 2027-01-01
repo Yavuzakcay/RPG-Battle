@@ -387,7 +387,8 @@ def main():
         for sahip, sv, ikon in sec:
             buyuk, kucuk = kes(a, bg, alfa, ikon, s.get('despill', 'kenar'), t1)
             gorseller[(ad, ikon['x0'], ikon['y0'])] = (buyuk, kucuk)
-            sinif, alt = s['sinif'], sahip
+            # UC-ALT-GORSEL: 'sınıf/altsınıf' sahibi sayfanın sınıfını ezer (bir sayfada iki sınıf)
+            sinif, alt = sahip.split('/') if '/' in sahip else (s['sinif'], sahip)
             adlar = [(sinif, alt, sv)]
             for o in es.get('odunc', []):
                 if o['sayfa'] == ad and o['kaynakSutun'] == alt and o['kaynakSeviye'] == sv:

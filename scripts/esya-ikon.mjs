@@ -737,9 +737,11 @@ export async function sayfaIsle(dosyaYolu, sayfa, hepsiniTut, tamDespill = new S
   if (Array.isArray(sayfa.zeminBoya)) {
     const z = /^#?([0-9a-f]{6})$/i.exec(String(sayfa.zeminRenk ?? '#FF00FF'))[1];
     const zc = [0, 2, 4].map((i) => parseInt(z.slice(i, i + 2), 16));
-    for (const [a, b, c2, d] of sayfa.zeminBoya) {
+    // UC-ALT-GORSEL: isteğe bağlı beşinci değer o dikdörtgenin rengi (kesilen kayış ucuna düz kontur).
+    for (const [a, b, c2, d, renk] of sayfa.zeminBoya) {
+      const rc = renk ? [1, 3, 5].map((i) => parseInt(renk.slice(i, i + 2), 16)) : zc;
       for (let y = Math.max(0, b); y < Math.min(H, d); y++) for (let x = Math.max(0, a); x < Math.min(W, c2); x++) {
-        const i = (y * W + x) * 3; data[i] = zc[0]; data[i + 1] = zc[1]; data[i + 2] = zc[2];
+        const i = (y * W + x) * 3; data[i] = rc[0]; data[i + 1] = rc[1]; data[i + 2] = rc[2];
       }
     }
   }

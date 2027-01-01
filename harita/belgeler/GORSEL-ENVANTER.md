@@ -14,19 +14,19 @@
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
-| Alt sınıf | 124 | 121 | 3 | 0 | jeton 124 |
+| Alt sınıf | 124 | 124 | 0 | 0 | jeton 124 |
 | Eldritch Invocation | 28 | 0 | 0 | 28 | yedek 28 |
 | Metamagic | 10 | 0 | 0 | 10 | yedek 10 |
 | Feat | 17 | 0 | 0 | 17 | yedek 17 |
 | Geçmiş | 18 | 0 | 0 | 18 | yedek 18 |
 | Durum | 15 | 15 | 0 | 0 | efekt 8, ikon 7 |
-| Yüzey | 10 | 9 | 0 | 1 | efekt 9, yedek 1 |
+| Yüzey | 10 | 10 | 0 | 0 | efekt 10 |
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2454** | **2254** | **18** | **182** | |
+| **Toplam** | **2454** | **2258** | **15** | **181** | |
 
-Dungeondex denetimi: Dungeondex'in 2263 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 120 satır.
+Dungeondex denetimi: Dungeondex'in 2263 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 116 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -1305,12 +1305,12 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **560/330 do
 | `celestial/kirik-kanat` | var | kanat (celestial-kirik-kanat) |
 
 - **Sınıf:** 12/12 sınıf-genel jeton. Eldritch Invocation (28) ve Metamagic (10) DUNGEONDEX-DUZEN'den beri ayrı Dungeondex kategorisi, görselsiz (glif; bkz. g).
-- **Alt sınıf:** 124 (jeton tabloları `data/<sınıf>-jeton.json`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton 121/124, yedek 0**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik 0/124** bu ortamda (yerel `icerik/`); tarayıcıda `icerik/` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).
+- **Alt sınıf:** 124 (jeton tabloları `data/<sınıf>-jeton.json`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton 124/124, yedek 0**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik 0/124** bu ortamda (yerel `icerik/`); tarayıcıda `icerik/` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).
 
 ## (e) Durumlar, yüzeyler, nesneler, alanlar, zar temaları
 
 - **Durum (15):** 15/15 ikon (`sprites/efekt-ikon-*`); döngü şeridi 8 (charmed, frightened, grappled, incapacitated, paralyzed, poisoned, restrained, stunned); CSS jeton filtresi 6 (petrified, blinded, invisible, unconscious, prone, exhaustion). Savaş rozetinde Blinded, Petrified, Unconscious ikonu bilinçli olarak yok (E1: karartma, taş filtresi, yüzen Z; test `damageFloats.test.ts`); bu üç ikon yalnız galeri/vitrinde. Ekranda en çok 8 döngü animasyonu (`statusFx`), efekt bütçesi ekranda 12, jeton başına 2.
-- **Yüzey (10):** sprite 9; yok: `acid`.
+- **Yüzey (10):** sprite 10; yok: —.
 - **Harita nesnesi (34):** sprite 34 (oilBarrel, powderKeg, chest, table, door, gate, brazier, lever, statueEye, tent, tree, bridge, bonePile, plaque, boulderPile, cauldron, iceSeal, crackedWall, key, benchLeg, chain, bucket, cudgel, ballista, frozenFall, rock, droppedItem, spellbook, sword, statue, potion, wand, amulet, ring), emoji 0: .
 - **Büyü alanı (savaştaki 36 kalıcı alan):** doku 36, varsayılan aura 0 (), renkli altıgen yer tutucusu 0 ().
 - **Zar teması:** `zar-gorselleri.json` 80 tema; görsel seti (d4…d100, 7 görsel) 80; seti olmayan 0 (: `seti` yazılı, klasör yok → klasik görsel + 3D renkleri). **72 → 100 sorunu:** kullanıcı hedefi 100 tema; veride 80 tanımlı, yalnız 80'ünün görseli var. 100'e ulaşmak için 20 yeni tema kimliği (henüz yok; uydurma kimlik eklenmedi, karar kullanıcıda) + 9 Alignment seti = 20 ham sayfa (`assets-ham/zarlar/zar-<tema>.jpg` → `npm run zarlar`). Kategori dağılımı: (malzeme) 12, (sinif) 12, (irk) 10, (harita) 15, (dusman) 12, (esya) 2, (hizalanma) 9, (boss) 8.

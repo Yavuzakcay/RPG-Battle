@@ -10,7 +10,7 @@
     "zehir": { "renk": "#7d9440", "kenar": "#d6e48a", "dolguOpak": 0.3, "kenarKalinlik": 1.6, "dokuOpak": 1, "anim": "nabiz" },
     "buhar": { "renk": "#e6ecef", "kenar": "#ffffff", "dolguOpak": 0.26, "kenarKalinlik": 2, "dokuOpak": 1, "anim": "nabiz" },
     "sis": { "renk": "#b4c0c2", "kenar": "#e3ebec", "dolguOpak": 0.38, "kenarKalinlik": 1.4, "dokuOpak": 1, "anim": "nabiz" },
-    "asit": { "renk": "#86a81c", "kenar": "#d9f27a", "dolguOpak": 0.72, "kenarKalinlik": 2, "dokuOpak": 0.8, "anim": "nabiz" },
+    "asit": { "renk": "#82b52a", "kenar": "#c6e253", "dolguOpak": 0.72, "kenarKalinlik": 2, "dokuOpak": 0.8, "anim": "nabiz" },
     "ag": { "renk": "#b8c2ad", "kenar": "#eef2e6", "dolguOpak": 0, "kenarKalinlik": 1.2, "kenarOpak": 0.3, "dokuOpak": 0.95, "anim": "yok" },
     "warning": { "renk": "#e0b000", "kenar": "#2a2418", "dolguOpak": 1, "kenarKalinlik": 1.5, "kenarOpak": 0.6, "dokuOpak": 1, "anim": "nabiz" }
   },

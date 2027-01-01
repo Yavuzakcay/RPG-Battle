@@ -403,6 +403,11 @@
    "y": 26,
    "olcek": 1.09
   },
+  "erkek-bard-ID10": {
+   "x": 140,
+   "y": 8,
+   "olcek": 1.25
+  },
   "erkek-bard-ID3": {
    "x": 122,
    "y": 49,
@@ -633,6 +638,16 @@
    "y": 6,
    "olcek": 1.09
   },
+  "erkek-warlock-WL-12": {
+   "x": 119,
+   "y": 8,
+   "olcek": 1.25
+  },
+  "erkek-warlock-WL-13": {
+   "x": 123,
+   "y": 8,
+   "olcek": 1.25
+  },
   "erkek-warlock-WL-2": {
    "x": 98,
    "y": 16,
@@ -687,6 +702,11 @@
    "x": 149,
    "y": 20,
    "olcek": 1.16
+  },
+  "kadin-bard-ID10": {
+   "x": 124,
+   "y": 14,
+   "olcek": 1.12
   },
   "kadin-bard-ID3": {
    "x": 138,
@@ -872,6 +892,16 @@
    "x": 130,
    "y": 0,
    "olcek": 1.22
+  },
+  "kadin-warlock-WL-12": {
+   "x": 120,
+   "y": 8,
+   "olcek": 1.22
+  },
+  "kadin-warlock-WL-13": {
+   "x": 120,
+   "y": 8,
+   "olcek": 1.2
   },
   "kadin-warlock-WL-2": {
    "x": 120,

@@ -7,6 +7,7 @@
 import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { neighbors, type Offset } from '../rules/hex';
 import { SURFACE_ANIM, SURFACE_BLEND, SURFACE_GAS, SURFACE_MARK, gasMotionOf, gasPieceOf, type GasMotion, overlayIndexOf, priorityOf, surfaceOwners, transitionStrip, type Ayna, type SurfaceTexture, type ZoneLook, type ZonePatch } from './sprites';
+import { lakeBubbles, lakeShape } from './surfaceLake';
 import { blendOpts, blendRaster, featherRaster, groundEdges, hexEdges, type MaskRaster, type Pt } from './surfaceMask';
 
 /**
@@ -414,6 +415,63 @@ function MarkTiles({ uid, kind, hexes, look, hexW, base, hexPoints, hexCenter, a
 }
 
 /**
+ * Görev YUZEY-ASIT: göl yüzeyi. Tek altıgen de bitişik küme de aynı yöntemle tek şekildir: dışta yumuşak yanık izi (üst üste
+ * soluk çizgiler; filtre yok), sıvı (türün kesintisiz dokusu ve üst katmanı, seyrek kabarcıklar) ve kıyıda yumuşak parlak
+ * çizgi. Başka yüzeyle komşu kenar da dış sınırdır.
+ */
+function Lake({ uid, kind, ids, look, comps, overlays, hexW, base, animate }: { uid: string; kind: string; ids: string[]; look: ZoneLook; comps: LakeComp[]; overlays: OverlayItem[]; hexW: number; base: string; animate: boolean }) {
+  const l = look.lake!, st = look.style;
+  const tex = look.texture?.kind === 'dosya' ? look.texture : null;
+  const pulse = animate && st.anim === 'nabiz';
+  return (
+    <g className={`surface-zone surface-lake kind-${kind}`} data-zone={ids.join(' ')} data-kind={kind} data-lake="">
+      <defs>
+        {tex && <TexturePatterns id={`${uid}-p`} tex={tex} hexW={hexW} base={base} />}
+        <radialGradient id={`${uid}-kabarcik`}>
+          <stop offset="0" stopColor={l.kabarcik} stopOpacity={0.1} /><stop offset="0.6" stopColor={l.kabarcik} stopOpacity={0.3} />
+          <stop offset="0.82" stopColor={l.kabarcik} stopOpacity={0.75} /><stop offset="1" stopColor={l.kabarcik} stopOpacity={0} />
+        </radialGradient>
+        {overlays.map((o) => (o.mask
+          ? <mask key={o.j} id={`${uid}-v-${o.j}`} maskUnits="userSpaceOnUse" x={o.box.x} y={o.box.y} width={o.box.w} height={o.box.h}>{o.mask.map((m, i) => <image key={i} href={m.url} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" />)}</mask>
+          : <clipPath key={o.j} id={`${uid}-v-${o.j}`}><path d={o.clipD} /></clipPath>))}
+      </defs>
+      {comps.map((c) => {
+        const h = c.hexes[0]!;
+        const clip = `${uid}-c-${h.col}-${h.row}`;
+        return (
+          <g key={keyOf(h)} data-body="">
+            <clipPath id={clip}><path d={c.shape.d} /></clipPath>
+            <g fill="none" stroke={l.iz} strokeLinejoin="round">
+              {LAKE_SCORCH.map(([w, a]) => <path key={w} d={c.shape.d} strokeWidth={hexW * w} strokeOpacity={a} />)}
+            </g>
+            <path d={c.shape.d} fill={st.renk} />
+            <g clipPath={`url(#${clip})`}>
+              <g className={pulse ? 'surface-fill anim-nabiz' : undefined} style={pulse ? { ['--surf-lo' as string]: SURFACE_ANIM.nabizDusuk, animationDuration: `${SURFACE_ANIM.sureTik * TICK_MS}ms` } : undefined}>
+                {tex && <path d={c.shape.d} fill={`url(#${uid}-p-0)`} opacity={st.dokuOpak} />}
+                {tex && overlays.map((o) => (
+                  <path key={o.j} d={c.shape.d} fill={`url(#${uid}-p-o${o.j})`} opacity={st.dokuOpak} mask={o.mask ? `url(#${uid}-v-${o.j})` : undefined} clipPath={o.mask ? undefined : `url(#${uid}-v-${o.j})`} />
+                ))}
+              </g>
+              {c.bubbles.map((b, i) => (
+                <g key={i} data-bubble="">
+                  <circle cx={b.x} cy={b.y} r={b.r} fill={`url(#${uid}-kabarcik)`} />
+                  <circle cx={b.x - b.r * 0.3} cy={b.y - b.r * 0.35} r={b.r * 0.2} fill={l.kabarcik} fillOpacity={0.8} />
+                </g>
+              ))}
+            </g>
+            <path d={c.shape.d} fill="none" stroke={l.isik} strokeWidth={hexW * 0.04} strokeOpacity={0.35} strokeLinejoin="round" />
+            <path d={c.shape.line} fill={l.isik} fillOpacity={0.9} fillRule="evenodd" />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+type LakeComp = { hexes: Offset[]; shape: ReturnType<typeof lakeShape>; bubbles: ReturnType<typeof lakeBubbles> };
+/** Yanık izi: [çizgi eni (hexW katı), saydamlık]; dıştan içe koyulaşır, kenarı zemine yumuşakça karışır. */
+const LAKE_SCORCH: Array<[number, number]> = [[0.26, 0.07], [0.21, 0.09], [0.16, 0.12], [0.11, 0.16], [0.07, 0.22]];
+
+/**
  * Görev YUZEY-HEX-1 (Aşama 1; YUZEY-HEX-PLAN B + işaret A): üç katman.
  * 1) Zemin (su, buz, yağ, gres, alev, ağ): tür başına tek dolgu, dünya koordinatlı kesintisiz doku deseni (`<pattern
  *    patternUnits="userSpaceOnUse">`; doku `data/sprite-esleme.json` zones `doku`, yoksa türün sprite'larından geçici desen),
@@ -448,6 +506,13 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
       return kinds;
     };
     const ground = group(byLayer('zemin'));
+    // Görev YUZEY-ASIT: göl türleri geçiş maskesine ve şeritlere girmez (komşu yüzey onlar için dış sınır), ayrı çizilir.
+    const lakes = [...ground].filter(([, g]) => g.look.lake).map(([k, g]) => {
+      ground.delete(k);
+      const l = g.look.lake!;
+      const comps: LakeComp[] = components(g.hexes, g.keys).map((comp) => ({ hexes: comp, shape: lakeShape(comp, geo, { yumusat: l.yumusat, dalga: l.kivrim, cizgi: l.cizgi }), bubbles: lakeBubbles(comp, geo) }));
+      return { kind: k, ids: g.ids, look: g.look, comps, overlays: overlayPlan(k, g.look.texture, g.hexes, g.keys, geo, blendOpts(geo, SURFACE_BLEND)) };
+    });
     const order = [...ground.keys()].sort((a, b) => priorityOf(b) - priorityOf(a));
     const edges = groundEdges(new Map([...ground].map(([k, g]) => [k, g.hexes])), order, geo);
     const bo = blendOpts(geo, SURFACE_BLEND);
@@ -499,7 +564,7 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
     });
     const marks = [...group(byLayer('isaret'))].map(([k, g]) => ({ kind: k, ...g }));
     const allGround = hexUnionPath(groundOut.flatMap((g) => g.hexes), hexPoints);
-    return { groundOut, strips, gas, marks, allGround };
+    return { groundOut, strips, gas, marks, allGround, lakes };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig, hexW]);
   const vis = (h: Offset) => !visible || visible.has(keyOf(h));
@@ -576,6 +641,9 @@ export function SurfaceLayer({ items, visible, animate, hexW, base, hexPoints, h
           </g>
         </g>
       )}
+      {plan.lakes.map((g) => (
+        <Lake key={g.kind} uid={`${uid}-l-${g.kind}`} kind={g.kind} ids={g.ids} look={g.look} comps={g.comps.filter((c) => c.hexes.some(vis))} overlays={g.overlays} hexW={hexW} base={base} animate={animate} />
+      ))}
       {plan.gas.length > 0 && (
         <g className="surface-gas" data-layer="gaz">
           {plan.gas.map((g, i) => {

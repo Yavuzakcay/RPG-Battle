@@ -12,6 +12,7 @@
    "genel": "sınıfın genel gövde ikonları (sayfada `genel: true`, ham sayfa alt-sinif-zirh/ klasörünün üstünde): üst sıra L1–L4, alt sıra L5–L7; çıktı govde-<sınıf>-l1..l7.webp, veride `genel`; L6/L7 kendi ikonu olmayan alt sınıfların yedeği"
   },
   "sayfalar": [
+   { "dosya": "../govde-uc-yeni.jpg", "sinif": "bard", "duzen": "std", "ogeler": ["imza_dans", "warlock/imza_binbir_suret", "warlock/imza_glargin"] },
    { "dosya": "govde-barbarian.jpg", "sinif": "barbarian", "duzen": "genel", "genel": true },
    { "dosya": "govde-bard.jpg", "sinif": "bard", "duzen": "genel", "genel": true },
    { "dosya": "govde-cleric.jpg", "sinif": "cleric", "duzen": "genel", "genel": true },
