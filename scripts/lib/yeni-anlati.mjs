@@ -126,6 +126,14 @@ export const ANLATI = {
     tr: 'Çatlamış bir ay gibi göğe asılı, kafatası biçiminde bir ölü gök cismi. Soğuk ışığı yaraları kapatmaz, yalnız mezarları açar; altında yatan kemikler tek tek ayağa kalkar.',
     en: 'A dead celestial body that hangs in the sky like a cracked moon in the shape of a skull. Its cold light closes no wounds and only opens graves; the bones beneath it get up one by one.',
   },
+  'nefs-i-emmare': {
+    tr: 'Hiç kimseye hayır diyememiş, istediği her şeyi yutmuş ve sonunda kendi zincirleriyle bağlanmış bir ruh. Göğsündeki ateş onun değil, emrettiği herkesindir. Vuruldukça açlıkları bir bir söner; geriye kalan, eline uzanan çıplak bir ruhtur.',
+    en: 'A soul that never refused itself anything, swallowed all it wanted and ended bound in its own chains. The fire in its chest belongs to everyone it has commanded. Each wound puts out another of its hungers, until only a bare soul is left, holding out its hand.',
+  },
+  'nefs-i-kamile': {
+    tr: 'Kusurlarını tek tek söküp atmış, geriye yalnız erdemlerini bırakmış bir varlık. Göğsündeki boşluk, attıklarının yeridir. Yenildikçe daha da olgunlaşır ve karşısındakini öldürmez: bağışlar, sonra da kendine katar.',
+    en: 'A being that cut away its flaws one by one and kept only its virtues. The hollow in its chest is where they used to be. Defeat only perfects it further, and it does not kill those who face it: it forgives them, then makes them its own.',
+  },
   karabasan: {
     tr: 'Uyuyanların göğsüne çöken ağırlığın asıl sahibi: gövdesi düşlerden örülmüş dev bir yılan. Gözleri kapalıyken rüyada gezer. Açtığında artık uyanık olmanın da faydası yoktur.',
     en: 'The true owner of the weight that settles on a sleeper\'s chest: a vast serpent woven out of dreams. While its eyes are shut it wanders through sleep. Once they open, being awake no longer helps.',

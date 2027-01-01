@@ -3827,6 +3827,140 @@
    "imza": "var"
   },
   {
+   "id": "nefs-i-emmare",
+   "name": "The Commanding Self",
+   "size": "G",
+   "ac": 25,
+   "hp": 1600,
+   "speed": 50,
+   "avatar": "boss/nefs-i-emmare.webp",
+   "abilities": {
+    "str": 28,
+    "dex": 14,
+    "con": 28,
+    "int": 20,
+    "wis": 24,
+    "cha": 28
+   },
+   "saves": {
+    "str": 20,
+    "con": 20,
+    "wis": 18
+   },
+   "skills": {
+    "perception": 18
+   },
+   "darkvision": 120,
+   "cr": "40",
+   "multiattack": true,
+   "fazlar": [
+    {
+     "gorsel": "boss/nefs-i-emmare-2.webp",
+     "hiz": 10,
+     "not": {
+      "tr": "Emmare’nin ikinci biçimi",
+      "en": "The Commanding Self’s second form"
+     }
+    }
+   ],
+   "attacks": [
+    {
+     "name": "Chained Fist",
+     "bonus": 20,
+     "damage": "42 (6d10 + 9) Bludgeoning damage.",
+     "damageDice": "6d10+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Rending Claw",
+     "bonus": 20,
+     "damage": "42 (6d10 + 9) Slashing damage.",
+     "damageDice": "6d10+9",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    }
+   ],
+   "traits": "Legendary Resistance (6/Day), Eight Hungers, Glutton, Grasper, Torpor, Beguiler, Envier, Coward, Wrath, Egotist, The Offer. Multiattack: The Commanding Self makes two Chained Fist attacks and two Rending Claw attacks.",
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Prone"
+   ],
+   "creatureType": "fiend",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
+   "id": "nefs-i-kamile",
+   "name": "The Perfected Self",
+   "size": "G",
+   "ac": 25,
+   "hp": 1600,
+   "speed": 50,
+   "avatar": "boss/nefs-i-kamile.webp",
+   "abilities": {
+    "str": 28,
+    "dex": 14,
+    "con": 28,
+    "int": 24,
+    "wis": 28,
+    "cha": 28
+   },
+   "saves": {
+    "str": 20,
+    "con": 20,
+    "wis": 20
+   },
+   "skills": {
+    "perception": 20
+   },
+   "darkvision": 120,
+   "cr": "40",
+   "multiattack": true,
+   "fazlar": [
+    {
+     "gorsel": "boss/nefs-i-kamile-2.webp",
+     "hiz": 10,
+     "not": {
+      "tr": "Kâmile’nin ikinci biçimi",
+      "en": "The Perfected Self’s second form"
+     }
+    }
+   ],
+   "attacks": [
+    {
+     "name": "Golden Palm",
+     "bonus": 20,
+     "damage": "42 (6d10 + 9) Bludgeoning damage.",
+     "damageDice": "6d10+9",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Pale Talon",
+     "bonus": 20,
+     "damage": "42 (6d10 + 9) Slashing damage.",
+     "damageDice": "6d10+9",
+     "damageType": "slashing",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    }
+   ],
+   "traits": "Legendary Resistance (6/Day), Eight Virtues, Mercy, Heartfelt, Clarity, Temperance, Gift, Simplicity, Adept, Valor, The Offer. Multiattack: The Perfected Self makes two Golden Palm attacks and two Pale Talon attacks.",
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Prone"
+   ],
+   "creatureType": "celestial",
+   "kaynak": "yeni-1",
+   "imza": "var"
+  },
+  {
    "id": "gonca-i-bukrek",
    "name": "Gonca-i Bükrek",
    "size": "G",
@@ -4502,6 +4636,34 @@
     "col-kanyon-nehri"
    ]
   },
+  "nefs-i-emmare": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane"
+   ]
+  },
+  "nefs-i-kamile": {
+   "tema": "Yerleşimler",
+   "ortam": [
+    "beyaz-sehir-dis-kapi",
+    "beyaz-sehir-saray-avlusu",
+    "sehir-meydani",
+    "dag",
+    "dag-karakol",
+    "dag-kayalik",
+    "dag-kopru",
+    "dag-nobetci"
+   ]
+  },
   "gonca-i-bukrek": {
    "tema": "Çöl",
    "ortam": [
@@ -4850,6 +5012,24 @@
     "Stunned"
    ]
   },
+  "nefs-i-emmare": {
+   "type": "fiend",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Prone"
+   ]
+  },
+  "nefs-i-kamile": {
+   "type": "celestial",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Prone"
+   ]
+  },
   "gonca-i-bukrek": {
    "type": "monstrosity",
    "conditionImmunities": [
@@ -5070,6 +5250,14 @@
   "kefen-surusu": {
    "tr": "Kefen Sürüsü",
    "en": "Shroudworm Swarm"
+  },
+  "nefs-i-emmare": {
+   "tr": "Nefs-i Emmare",
+   "en": "The Commanding Self"
+  },
+  "nefs-i-kamile": {
+   "tr": "Nefs-i Kâmile",
+   "en": "The Perfected Self"
   },
   "gonca-i-bukrek": {
    "tr": "Gonca-i Bükrek",
@@ -6848,6 +7036,180 @@
     "tur": "action"
    }
   ],
+  "nefs-i-emmare": [
+   {
+    "anahtar": "nefs-i-emmare/trait:legendary-resistance",
+    "ad": "Legendary Resistance (6/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-emmare/action:chained-fist",
+    "ad": "Chained Fist",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-emmare/action:rending-claw",
+    "ad": "Rending Claw",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-emmare/legendary:prowl",
+    "ad": "Prowl",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:eight-hungers",
+    "ad": "Eight Hungers",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:glutton",
+    "ad": "Glutton",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:grasper",
+    "ad": "Grasper",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:torpor",
+    "ad": "Torpor",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:beguiler",
+    "ad": "Beguiler",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:envier",
+    "ad": "Envier",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:coward",
+    "ad": "Coward",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:wrath",
+    "ad": "Wrath",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:egotist",
+    "ad": "Egotist",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/trait:the-offer",
+    "ad": "The Offer",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-emmare/legendary:chained-fist",
+    "ad": "Chained Fist",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "nefs-i-emmare/legendary:rending-claw",
+    "ad": "Rending Claw",
+    "tur": "legendary"
+   }
+  ],
+  "nefs-i-kamile": [
+   {
+    "anahtar": "nefs-i-kamile/trait:legendary-resistance",
+    "ad": "Legendary Resistance (6/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-kamile/action:golden-palm",
+    "ad": "Golden Palm",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-kamile/action:pale-talon",
+    "ad": "Pale Talon",
+    "tur": "action"
+   },
+   {
+    "anahtar": "nefs-i-kamile/legendary:approach",
+    "ad": "Approach",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:eight-virtues",
+    "ad": "Eight Virtues",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:mercy",
+    "ad": "Mercy",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:heartfelt",
+    "ad": "Heartfelt",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:clarity",
+    "ad": "Clarity",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:temperance",
+    "ad": "Temperance",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:gift",
+    "ad": "Gift",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:simplicity",
+    "ad": "Simplicity",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:adept",
+    "ad": "Adept",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:valor",
+    "ad": "Valor",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/trait:the-offer",
+    "ad": "The Offer",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "nefs-i-kamile/legendary:golden-palm",
+    "ad": "Golden Palm",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "nefs-i-kamile/legendary:pale-talon",
+    "ad": "Pale Talon",
+    "tur": "legendary"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
@@ -7024,6 +7386,44 @@
      "en": "Open eye"
     },
     "dosya": "boss/fecr-i-kazip-2.webp"
+   }
+  ],
+  "nefs-i-emmare": [
+   {
+    "id": "ruh",
+    "ad": {
+     "tr": "Birinci biçim",
+     "en": "First form"
+    },
+    "dosya": "boss/nefs-i-emmare.webp",
+    "savas": true
+   },
+   {
+    "id": "canavar",
+    "ad": {
+     "tr": "İkinci biçim",
+     "en": "Second form"
+    },
+    "dosya": "boss/nefs-i-emmare-2.webp"
+   }
+  ],
+  "nefs-i-kamile": [
+   {
+    "id": "ruh",
+    "ad": {
+     "tr": "Birinci biçim",
+     "en": "First form"
+    },
+    "dosya": "boss/nefs-i-kamile.webp",
+    "savas": true
+   },
+   {
+    "id": "kanatli",
+    "ad": {
+     "tr": "İkinci biçim",
+     "en": "Second form"
+    },
+    "dosya": "boss/nefs-i-kamile-2.webp"
    }
   ],
   "gonca-i-bukrek": [
@@ -7278,6 +7678,14 @@
   "kefen-surusu": {
    "tr": "Kefen Kurdu'ndan kopan bir avuç kurt. Kendi başına uzun yaşamaz; asıl kefen düşünce o da dağılır.",
    "en": "A handful of worms torn from the Shroudworm Host. It doesn't last long on its own, and when the great shroud falls it scatters as well."
+  },
+  "nefs-i-emmare": {
+   "tr": "Hiç kimseye hayır diyememiş, istediği her şeyi yutmuş ve sonunda kendi zincirleriyle bağlanmış bir ruh. Göğsündeki ateş onun değil, emrettiği herkesindir. Vuruldukça açlıkları bir bir söner; geriye kalan, eline uzanan çıplak bir ruhtur.",
+   "en": "A soul that never refused itself anything, swallowed all it wanted and ended bound in its own chains. The fire in its chest belongs to everyone it has commanded. Each wound puts out another of its hungers, until only a bare soul is left, holding out its hand."
+  },
+  "nefs-i-kamile": {
+   "tr": "Kusurlarını tek tek söküp atmış, geriye yalnız erdemlerini bırakmış bir varlık. Göğsündeki boşluk, attıklarının yeridir. Yenildikçe daha da olgunlaşır ve karşısındakini öldürmez: bağışlar, sonra da kendine katar.",
+   "en": "A being that cut away its flaws one by one and kept only its virtues. The hollow in its chest is where they used to be. Defeat only perfects it further, and it does not kill those who face it: it forgives them, then makes them its own."
   },
   "gonca-i-bukrek": {
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
@@ -7923,6 +8331,30 @@
    "tur": 34,
    "turGercek": 36
   },
+  "nefs-i-emmare": {
+   "cr": 40,
+   "rol": "boss",
+   "ac": 25,
+   "hp": 1600,
+   "atk": 20,
+   "dc": 28,
+   "tur": 168,
+   "vurus": 4,
+   "turGercek": 168,
+   "lr": 6
+  },
+  "nefs-i-kamile": {
+   "cr": 40,
+   "rol": "boss",
+   "ac": 25,
+   "hp": 1600,
+   "atk": 20,
+   "dc": 28,
+   "tur": 168,
+   "vurus": 4,
+   "turGercek": 168,
+   "lr": 6
+  },
   "gonca-i-bukrek": {
    "cr": 27,
    "rol": "buyukBoss",
@@ -8548,6 +8980,216 @@
      "kefen-surusu": 2
     },
     "dagilir": true
+   }
+  },
+  "nefs-i-emmare": {
+   "faz2": {
+    "tekrar": {
+     "Chained Fist": 3
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "nefs": {
+      "tip": "emmare",
+      "adim": 200,
+      "donus": 200,
+      "dc": 28,
+      "gucler": [
+       {
+        "id": "semiz",
+        "tr": "Semiz",
+        "en": "Glutton",
+        "pay": 0.5,
+        "not": {
+         "tr": "Vurduğu hasarın yarısı kadar iyileşir.",
+         "en": "It heals for half the damage its hits deal."
+        }
+       },
+       {
+        "id": "haris",
+        "tr": "Haris",
+        "en": "Grasper",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içindeki bir düşmanı iyileşince o da iyileşen canın yarısını alır.",
+         "en": "When a foe within 60 feet is healed, it regains half that many Hit Points."
+        }
+       },
+       {
+        "id": "atalet",
+        "tr": "Atalet",
+        "en": "Torpor",
+        "ft": 30,
+        "not": {
+         "tr": "30 ft içindeki düşmanların hızı yarıya iner, tepki kullanamazlar.",
+         "en": "Foes within 30 feet have half Speed and can't take Reactions."
+        }
+       },
+       {
+        "id": "fettan",
+        "tr": "Fettan",
+        "en": "Beguiler",
+        "ft": 60,
+        "not": {
+         "tr": "Turunun başında 60 ft içindeki bir düşman WIS kurtarma zarı atar (DC 28); başaramazsa bir sonraki turuna dek Charmed olur.",
+         "en": "At the start of its turn, one foe within 60 feet makes a DC 28 Wisdom save or has the Charmed condition until its next turn."
+        }
+       },
+       {
+        "id": "hasid",
+        "tr": "Hasid",
+        "en": "Envier",
+        "dice": "3d8",
+        "type": "poison",
+        "not": {
+         "tr": "Turunun başında canı en yüksek düşmanı işaretler; ona isabetleri fazladan 3d8 zehir hasarı verir.",
+         "en": "At the start of its turn it marks the foe with the most Hit Points; its hits on that foe deal an extra 3d8 Poison damage."
+        }
+       },
+       {
+        "id": "cebin",
+        "tr": "Cebin",
+        "en": "Coward",
+        "azalt": 10,
+        "not": {
+         "tr": "Aldığı her isabetin hasarı 10 azalır.",
+         "en": "Damage from each hit against it is reduced by 10."
+        }
+       },
+       {
+        "id": "gazab",
+        "tr": "Gazab",
+        "en": "Wrath",
+        "atk": 2,
+        "dice": "2d8",
+        "type": "fire",
+        "not": {
+         "tr": "Saldırı zarlarına +2 alır; isabetleri fazladan 2d8 ateş hasarı verir.",
+         "en": "It gains +2 to attack rolls, and its hits deal an extra 2d8 Fire damage."
+        }
+       },
+       {
+        "id": "hodbin",
+        "tr": "Hodbin",
+        "en": "Egotist",
+        "ft": 60,
+        "not": {
+         "tr": "60 ft içinde turuna başlayan düşman WIS kurtarma zarı atar (DC 28); başaramazsa bir tur Frightened olur. Kendi turunda bir düşmana Command uygular (WIS, DC 28).",
+         "en": "A foe that starts its turn within 60 feet makes a DC 28 Wisdom save or has the Frightened condition for 1 round. On its own turn it uses Command on one foe (Wisdom save, DC 28)."
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "nefs-i-kamile": {
+   "faz2": {
+    "tekrar": {
+     "Golden Palm": 3
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "nefs": {
+      "tip": "kamile",
+      "adim": 200,
+      "donus": 200,
+      "dc": 28,
+      "bagDc": 20,
+      "ret": {
+       "dice": "6d10",
+       "type": "radiant"
+      },
+      "gucler": [
+       {
+        "id": "rafet",
+        "tr": "Rafet",
+        "en": "Mercy",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC 20); başarınca kendine gelir.",
+         "en": "A hero reduced to 0 Hit Points within 60 feet doesn't die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC 20 Wisdom save, returning to themselves on a success."
+        }
+       },
+       {
+        "id": "candan",
+        "tr": "Candan",
+        "en": "Heartfelt",
+        "not": {
+         "tr": "Ona saldıran önce WIS kurtarma zarı atar (DC 20); başaramazsa başka hedef seçer ya da saldırısı boşa gider.",
+         "en": "Anyone who attacks it first makes a DC 20 Wisdom save; on a failure they choose another target or lose the attack."
+        }
+       },
+       {
+        "id": "duru",
+        "tr": "Duru",
+        "en": "Clarity",
+        "ft": 60,
+        "not": {
+         "tr": "Turunun başında 60 ft içindeki düşmanların üstündeki büyü etkilerini siler.",
+         "en": "At the start of its turn it ends the spell effects on foes within 60 feet."
+        }
+       },
+       {
+        "id": "mutedil",
+        "tr": "Mutedil",
+        "en": "Temperance",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içindeki düşmanlar kazandıkları canın yalnız yarısını alır.",
+         "en": "Foes within 60 feet regain only half as many Hit Points."
+        }
+       },
+       {
+        "id": "armagan",
+        "tr": "Armağan",
+        "en": "Gift",
+        "can": 40,
+        "not": {
+         "tr": "Turunun başında 40 can yeniler.",
+         "en": "It regains 40 Hit Points at the start of its turn."
+        }
+       },
+       {
+        "id": "yalin",
+        "tr": "Yalın",
+        "en": "Simplicity",
+        "not": {
+         "tr": "Ona kritik vuruş işlemez.",
+         "en": "Critical Hits against it become normal hits."
+        }
+       },
+       {
+        "id": "mahir",
+        "tr": "Mahir",
+        "en": "Adept",
+        "ac": 2,
+        "dice": "2d8",
+        "type": "radiant",
+        "not": {
+         "tr": "AC +2 kazanır; isabetleri fazladan 2d8 kutsal ışık hasarı verir.",
+         "en": "It gains +2 AC, and its hits deal an extra 2d8 Radiant damage."
+        }
+       },
+       {
+        "id": "yavuz",
+        "tr": "Yavuz",
+        "en": "Valor",
+        "atk": 2,
+        "efsanevi": 1,
+        "not": {
+         "tr": "Saldırı zarlarına +2 ve bir efsanevi eylem daha kazanır.",
+         "en": "It gains +2 to attack rolls and one more Legendary Action use."
+        }
+       }
+      ]
+     }
+    }
    }
   },
   "gonca-i-bukrek": {

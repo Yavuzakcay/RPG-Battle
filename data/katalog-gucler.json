@@ -4408,6 +4408,216 @@
     "dagilir": true
    }
   },
+  "nefs-i-emmare": {
+   "faz2": {
+    "tekrar": {
+     "Chained Fist": 3
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "nefs": {
+      "tip": "emmare",
+      "adim": 200,
+      "donus": 200,
+      "dc": 28,
+      "gucler": [
+       {
+        "id": "semiz",
+        "tr": "Semiz",
+        "en": "Glutton",
+        "pay": 0.5,
+        "not": {
+         "tr": "Vurduğu hasarın yarısı kadar iyileşir.",
+         "en": "It heals for half the damage its hits deal."
+        }
+       },
+       {
+        "id": "haris",
+        "tr": "Haris",
+        "en": "Grasper",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içindeki bir düşmanı iyileşince o da iyileşen canın yarısını alır.",
+         "en": "When a foe within 60 feet is healed, it regains half that many Hit Points."
+        }
+       },
+       {
+        "id": "atalet",
+        "tr": "Atalet",
+        "en": "Torpor",
+        "ft": 30,
+        "not": {
+         "tr": "30 ft içindeki düşmanların hızı yarıya iner, tepki kullanamazlar.",
+         "en": "Foes within 30 feet have half Speed and can't take Reactions."
+        }
+       },
+       {
+        "id": "fettan",
+        "tr": "Fettan",
+        "en": "Beguiler",
+        "ft": 60,
+        "not": {
+         "tr": "Turunun başında 60 ft içindeki bir düşman WIS kurtarma zarı atar (DC 28); başaramazsa bir sonraki turuna dek Charmed olur.",
+         "en": "At the start of its turn, one foe within 60 feet makes a DC 28 Wisdom save or has the Charmed condition until its next turn."
+        }
+       },
+       {
+        "id": "hasid",
+        "tr": "Hasid",
+        "en": "Envier",
+        "dice": "3d8",
+        "type": "poison",
+        "not": {
+         "tr": "Turunun başında canı en yüksek düşmanı işaretler; ona isabetleri fazladan 3d8 zehir hasarı verir.",
+         "en": "At the start of its turn it marks the foe with the most Hit Points; its hits on that foe deal an extra 3d8 Poison damage."
+        }
+       },
+       {
+        "id": "cebin",
+        "tr": "Cebin",
+        "en": "Coward",
+        "azalt": 10,
+        "not": {
+         "tr": "Aldığı her isabetin hasarı 10 azalır.",
+         "en": "Damage from each hit against it is reduced by 10."
+        }
+       },
+       {
+        "id": "gazab",
+        "tr": "Gazab",
+        "en": "Wrath",
+        "atk": 2,
+        "dice": "2d8",
+        "type": "fire",
+        "not": {
+         "tr": "Saldırı zarlarına +2 alır; isabetleri fazladan 2d8 ateş hasarı verir.",
+         "en": "It gains +2 to attack rolls, and its hits deal an extra 2d8 Fire damage."
+        }
+       },
+       {
+        "id": "hodbin",
+        "tr": "Hodbin",
+        "en": "Egotist",
+        "ft": 60,
+        "not": {
+         "tr": "60 ft içinde turuna başlayan düşman WIS kurtarma zarı atar (DC 28); başaramazsa bir tur Frightened olur. Kendi turunda bir düşmana Command uygular (WIS, DC 28).",
+         "en": "A foe that starts its turn within 60 feet makes a DC 28 Wisdom save or has the Frightened condition for 1 round. On its own turn it uses Command on one foe (Wisdom save, DC 28)."
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "nefs-i-kamile": {
+   "faz2": {
+    "tekrar": {
+     "Golden Palm": 3
+    }
+   },
+   "ozel": {
+    "yeni": {
+     "nefs": {
+      "tip": "kamile",
+      "adim": 200,
+      "donus": 200,
+      "dc": 28,
+      "bagDc": 20,
+      "ret": {
+       "dice": "6d10",
+       "type": "radiant"
+      },
+      "gucler": [
+       {
+        "id": "rafet",
+        "tr": "Rafet",
+        "en": "Mercy",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içinde 0 cana düşen kahraman ölmez: yarı canla kalkar ve onun tarafına geçer. Hasar aldıkça WIS kurtarma zarı atar (DC 20); başarınca kendine gelir.",
+         "en": "A hero reduced to 0 Hit Points within 60 feet doesn't die: they rise with half their Hit Points and join its side. Whenever they take damage they repeat a DC 20 Wisdom save, returning to themselves on a success."
+        }
+       },
+       {
+        "id": "candan",
+        "tr": "Candan",
+        "en": "Heartfelt",
+        "not": {
+         "tr": "Ona saldıran önce WIS kurtarma zarı atar (DC 20); başaramazsa başka hedef seçer ya da saldırısı boşa gider.",
+         "en": "Anyone who attacks it first makes a DC 20 Wisdom save; on a failure they choose another target or lose the attack."
+        }
+       },
+       {
+        "id": "duru",
+        "tr": "Duru",
+        "en": "Clarity",
+        "ft": 60,
+        "not": {
+         "tr": "Turunun başında 60 ft içindeki düşmanların üstündeki büyü etkilerini siler.",
+         "en": "At the start of its turn it ends the spell effects on foes within 60 feet."
+        }
+       },
+       {
+        "id": "mutedil",
+        "tr": "Mutedil",
+        "en": "Temperance",
+        "ft": 60,
+        "pay": 0.5,
+        "not": {
+         "tr": "60 ft içindeki düşmanlar kazandıkları canın yalnız yarısını alır.",
+         "en": "Foes within 60 feet regain only half as many Hit Points."
+        }
+       },
+       {
+        "id": "armagan",
+        "tr": "Armağan",
+        "en": "Gift",
+        "can": 40,
+        "not": {
+         "tr": "Turunun başında 40 can yeniler.",
+         "en": "It regains 40 Hit Points at the start of its turn."
+        }
+       },
+       {
+        "id": "yalin",
+        "tr": "Yalın",
+        "en": "Simplicity",
+        "not": {
+         "tr": "Ona kritik vuruş işlemez.",
+         "en": "Critical Hits against it become normal hits."
+        }
+       },
+       {
+        "id": "mahir",
+        "tr": "Mahir",
+        "en": "Adept",
+        "ac": 2,
+        "dice": "2d8",
+        "type": "radiant",
+        "not": {
+         "tr": "AC +2 kazanır; isabetleri fazladan 2d8 kutsal ışık hasarı verir.",
+         "en": "It gains +2 AC, and its hits deal an extra 2d8 Radiant damage."
+        }
+       },
+       {
+        "id": "yavuz",
+        "tr": "Yavuz",
+        "en": "Valor",
+        "atk": 2,
+        "efsanevi": 1,
+        "not": {
+         "tr": "Saldırı zarlarına +2 ve bir efsanevi eylem daha kazanır.",
+         "en": "It gains +2 to attack rolls and one more Legendary Action use."
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
   "gonca-i-bukrek": {
    "ozel": {
     "yeni": {

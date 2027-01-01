@@ -128,6 +128,7 @@ import { executePossessionLeave, executeSetupWard, hallowSyncEvents, possessionC
 import { executeMindJump, executeMindReturn, mindOpeningEvents, zihinCleanup, zihinCommandProblem, zihinGate } from './zihinAtlama';
 import { yeniImzaStartEvents } from './yeniImza';
 import './kozmik5';
+import { nefsDonusleri, nefsSavasi } from './nefs';
 import './cuggul';
 import { cagirmaTurBasi } from './cagirma';
 import { suzulmeTurBasi, suzulmeTurSonu } from './suzulme';
@@ -508,6 +509,14 @@ function executeInner(state: BattleState, cmd: Command, ctx: CommandContext, rng
     const kazanan = next.goals || next.status !== 'active' ? null : winnerOf(next);
     if (kazanan) { const bitti: BattleEvent = { type: 'battle_finished', winner: kazanan, ...(retreatedLoser(next, kazanan) ? { retreat: true } : {}) }; next = applyEvents(next, [bitti]); events = [...events, bitti]; }
   }
+  // Görev EMMARE-KAMILE (233+): çözülme, Rafet ve Teklif'in bedeli savaşı komutun sonunda bitirebilir.
+  if (!next.goals && next.status === 'active' && nefsSavasi(state)) {
+    const kazanan = winnerOf(next);
+    if (kazanan) { const bitti: BattleEvent = { type: 'battle_finished', winner: kazanan }; next = applyEvents(next, [bitti]); events = [...events, bitti]; }
+  }
+  // Savaş bitince varlığın tarafına geçen kahramanlar partiye döner.
+  const donen = state.status === 'active' && next.status !== 'active' ? nefsDonusleri(next) : [];
+  if (donen.length) { next = applyEvents(next, donen); events = [...events, ...donen]; }
   // Görev A1: ortak can havuzu üyeleri komutun sonunda havuzun HP'sine eşitlenir.
   const pooled = poolSyncEvents(next);
   if (pooled.length) { next = applyEvents(next, pooled); events = [...events, ...pooled]; }

@@ -1953,6 +1953,8 @@
     "hiclik-billuru": {"kaynak":"jeton","ref":"boss/hiclik-billuru.webp","durum":"var","ad":"The Null Prism"},
     "kefen-kurdu": {"kaynak":"jeton","ref":"boss/kefen-kurdu.webp","durum":"var","ad":"The Shroudworm Host"},
     "kefen-surusu": {"kaynak":"jeton","ref":"boss/kefen-kurdu.webp","durum":"var","ad":"Shroudworm Swarm"},
+    "nefs-i-emmare": {"kaynak":"jeton","ref":"boss/nefs-i-emmare.webp","durum":"var","ad":"The Commanding Self"},
+    "nefs-i-kamile": {"kaynak":"jeton","ref":"boss/nefs-i-kamile.webp","durum":"var","ad":"The Perfected Self"},
     "gonca-i-bukrek": {"kaynak":"jeton","ref":"boss/gonca-i-bukrek-bas.webp","durum":"var","ad":"Gonca-i Bükrek"},
     "tuskwolf": {"kaynak":"jeton","ref":"boss/tuskwolf.webp","durum":"var","ad":"Tuskwolf"},
     "finjaw": {"kaynak":"jeton","ref":"boss/finjaw.webp","durum":"var","ad":"Finjaw"},

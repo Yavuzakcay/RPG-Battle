@@ -176,6 +176,16 @@ export const YARATIKLAR = [
     saldiri: [['Bites', 'Isırıklar', 'piercing', 8, { zarN: 4, erisim: 10 }]] },
   { id: 'kefen-surusu', en: 'Shroudworm Swarm', tr: 'Kefen Sürüsü', rol: 'siradan', size: 'M', tur: 'undead', cr: 5, tema: 'Derinlikler', ortam: [...DERINLIK, ...COL], hiz: { yurume: 30 },
     ozellik: ['Swarm'], suruBoyu: { tr: 'bir kurdun', en: 'worm' }, saldiri: [['Bites', 'Isırıklar', 'piercing', 6]] },
+  // Görev EMMARE-KAMILE: iki CR 40 varlık (kullanıcı onaylı AC, can, saldırı, DC, 6 Legendary Resistance, 5 efsanevi eylem; saldırı zarları taban eğrisinin
+  // CR 40'a uzatılmışı). Yeterlilik +11 (CR 37–40), STR 28: +20 ve DC 28 (CHA 28) bundan çıkar. Sekiz güç ve Teklif: `mek.nefs`.
+  { id: 'nefs-i-emmare', en: 'The Commanding Self', tr: 'Nefs-i Emmare', ozelAd: true, rol: 'boss', size: 'G', tur: 'fiend', cr: 40, tema: 'Derinlikler', ortam: [...new Set([...DERINLIK, ...VOLKAN])], hiz: { yurume: 50 }, lr: 6, efsaneviHak: 5,
+    karanlikGorus: 120, yetenek: { dex: 14, con: 28, int: 20, wis: 24, cha: 28 }, sabit: { ac: 25, hp: 1600, atk: 20, dc: 28, tur: 168, vurus: 4 }, tekrar: [2, 2],
+    gorunum: [['ruh', 'Birinci biçim', 'First form'], ['canavar', 'İkinci biçim', 'Second form', 'boss/nefs-i-emmare-2.webp']],
+    saldiri: [['Chained Fist', 'Zincirli Yumruk', 'bludgeoning', 10, { zarN: 6, erisim: 15 }], ['Rending Claw', 'Yırtıcı Pençe', 'slashing', 10, { zarN: 6, erisim: 15 }]] },
+  { id: 'nefs-i-kamile', en: 'The Perfected Self', tr: 'Nefs-i Kâmile', ozelAd: true, rol: 'boss', size: 'G', tur: 'celestial', cr: 40, tema: 'Yerleşimler', ortam: [...BEYAZ_SEHIR, ...DAG], hiz: { yurume: 50 }, lr: 6, efsaneviHak: 5,
+    karanlikGorus: 120, yetenek: { dex: 14, con: 28, int: 24, wis: 28, cha: 28 }, sabit: { ac: 25, hp: 1600, atk: 20, dc: 28, tur: 168, vurus: 4 }, tekrar: [2, 2],
+    gorunum: [['ruh', 'Birinci biçim', 'First form'], ['kanatli', 'İkinci biçim', 'Second form', 'boss/nefs-i-kamile-2.webp']],
+    saldiri: [['Golden Palm', 'Altın Avuç', 'bludgeoning', 10, { zarN: 6, erisim: 15 }], ['Pale Talon', 'Ak Pençe', 'slashing', 10, { zarN: 6, erisim: 15 }]] },
   // Kullanıcı onaylı sayılar: AC 24, can ≈ 610, saldırı +18, DC 25, tur hasarı ≈ 120. Savaş jetonu kumdan fırlamış baş.
   { id: 'gonca-i-bukrek', en: 'Gonca-i Bükrek', tr: 'Gonca-i Bükrek', rol: 'buyukBoss', size: 'G', tur: 'monstrosity', cr: 27, tema: 'Çöl', ortam: COL, hiz: { kazma: 40 },
     sabit: { ac: 24, hp: 610, atk: 18, dc: 25, tur: 120 }, jeton: { dosya: 'boss/gonca-i-bukrek-bas.webp', olcek: 3.3 },
@@ -195,7 +205,7 @@ const BOYUT = {
 };
 /** Türün zihin puanları (INT, WIS, CHA). */
 const ZIHIN = { construct: [3, 10, 1], humanoid: [10, 11, 10], monstrosity: [4, 12, 6], fey: [10, 14, 14], undead: [8, 10, 6], giant: [8, 10, 8],
-  aberration: [14, 14, 12], plant: [4, 12, 6], beast: [3, 14, 7], ooze: [2, 8, 2] };
+  aberration: [14, 14, 12], plant: [4, 12, 6], beast: [3, 14, 7], ooze: [2, 8, 2], fiend: [14, 14, 16], celestial: [16, 18, 18] };
 /** Rol eki (yetenek → artı). */
 const ROL_EK = { pusu: { dex: 4 }, kacak: { dex: 4 }, suru: { dex: 2, wis: 2 }, destek: { wis: 2, cha: 4 }, boluk: { con: 2 }, boss: { con: 2, wis: 2, cha: 2 },
   buyukBoss: { con: 2, wis: 2, cha: 2 }, tekil: {}, siradan: {} };
@@ -446,7 +456,7 @@ function kayit(y) {
     imzaOzet: { calisan: [...(I.calisan ?? []), ...(I.calisanEk ?? [])].map((f) => f[1]) },
     ...(I.kismi ? { kismi: I.kismi } : {}),
     a2, yetenek: I.yetenek, guc: gucYaz(I, attacks.filter((a) => a.repeat > 0), n), tepki: I.tepki,
-    ...(boss ? { efsanevi: { uses: 3, srd: I.efsanevi ? 'ANLATI-VE-MEKANIK (harita/belgeler/YENI-YARATIK-MEKANIK.md): 3 hak, imza eylemleri' : 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem',
+    ...(boss ? { efsanevi: { uses: y.efsaneviHak ?? 3, srd: I.efsanevi ? `ANLATI-VE-MEKANIK (harita/belgeler/YENI-YARATIK-MEKANIK.md): ${y.efsaneviHak ?? 3} hak, imza eylemleri` : 'KESIM-VE-EKLEME (taban; harita/belgeler/YENI-CANAVARLAR-TASARIM.md §2): 3 hak, ana yakın dövüş saldırısını yineleyen tek eylem',
       actions: I.efsanevi ?? [{ id: slug(efsAtk.name), tr: efsTr, en: efsAtk.name, kind: 'strike', attack: efsAtk.name }] } } : {}),
   };
 }

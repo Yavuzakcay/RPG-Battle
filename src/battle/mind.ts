@@ -12,6 +12,7 @@ import { adjacentFt, withinFt } from '../rules/hexScale';
 import { wardProtects } from './possessionCore';
 import { spells } from '../data';
 import { AXIAL_DIRECTIONS, costsFrom, distance, findPath, hexKey, offsetToAxial, type EnterCost, type Offset } from '../rules/hex';
+import { nefsEtkisi } from './nefsSurum';
 import { rollDie, rollTag, type Rng } from '../rules/dice';
 import { executeMove, moveCostFn, occupantAt, speedHexes, terrainAt, walkPath } from './movement';
 import { kenarYeri } from './darKenar';
@@ -86,6 +87,8 @@ export function compelEvents(state: BattleState, id: string, e: ActiveEffect, mo
   if (!state.map || !c?.pos || !src?.pos || c.hp <= 0) return [];
   const events: BattleEvent[] = [];
   let current = state;
+  // Nefs-i Emmare (233): kendi korkusu, zorladığı yaklaşmayı durdurmaz (korku yalnız isteyerek yaklaşmayı yasaklar).
+  if (mode === 'approach' && nefsEtkisi(src)) current = { ...state, combatants: { ...state.combatants, [id]: { ...c, conditions: c.conditions.filter((x) => x !== 'Frightened') } } };
   if (e.fleeDash && mode === 'flee') {
     const dash: BattleEvent = { type: 'dashed', actorId: id };
     events.push(dash);

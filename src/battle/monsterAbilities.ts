@@ -9,6 +9,7 @@
  *   (bağlı alan), Hydra başları, zıplama; tur başı/sonu (`monsterTurnEvents`), ölüm patlaması (`deathBurstEvents`),
  *   hasar tepkileri (`damage-effects.ts`: emme, Freeze, Aversion to Fire).
  */
+import { nefsKur } from './nefsCore';
 import { adimliBoyut, asilBoyut } from './boyutSurum';
 import { basariBagisikId, basariBagisikOn } from './basariBagisikSurum';
 import { yakindaOn } from './yakindaSurum';
@@ -272,6 +273,7 @@ export function monsterAbilitySetup(state: BattleState, c0: Combatant, m0?: Mons
 function k109Setup(state: BattleState, c0: Combatant, c: Combatant): void {
   // Görev KATALOG-GUC-TAM (109+): katalog canavar auraları ve pasifleri (`data/katalog-gucler.json`).
   const k109 = k109SetupEffect(state, c0);
+  nefsKur(state, c); // EMMARE-KAMILE (233+)
   if (k109 && !c.effects?.some((x) => x.id === k109.id)) c.effects = [...(c.effects ?? []), k109];
   // GECE-KATALOG-KALAN (110+): katalog kayıtlarının duyuları ve Siege Monster (`duyular`, `kusatma`; SRD kayıtlarının yolu `senses`/`siege-monster`).
   const g110 = gucOf(state, gucKimligi(c0));

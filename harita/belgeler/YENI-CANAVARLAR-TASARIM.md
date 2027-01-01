@@ -96,6 +96,8 @@ Görseller `node scripts/yeni-canavar-gorsel.mjs` ile kesilir (`data/yeni-canava
 | hiclik-billuru | The Null Prism / Hiçlik Billuru | boss | H | construct | 22 | 22 | 520 | +15 | 22 | 100 / 99 | uçma 30 | Shard Slam 3d10+8 ×3; Force Ray 3d12+8 (tek) | 3 | Derinlikler |
 | kefen-kurdu | The Shroudworm Host / Kefen Kurdu | boss | H | undead | 21 | 18 | 440 | +14 | 21 | 95 / 96 | 40 ft | Bites 4d8+7 ×3 | 3 | Derinlikler |
 | kefen-surusu | Shroudworm Swarm / Kefen Sürüsü | sıradan | M | undead | 5 | 16 | 101 | +7 | 14 | 34 / 36 | 30 ft | Bites 2d6+4 ×2 | — | Derinlikler |
+| nefs-i-emmare | The Commanding Self / Nefs-i Emmare | boss | G | fiend | 40 | 25 | 1600 | +20 | 28 | 168 / 168 | 50 ft | Chained Fist 6d10+9 ×2; Rending Claw 6d10+9 ×2 | 6 | Derinlikler |
+| nefs-i-kamile | The Perfected Self / Nefs-i Kâmile | boss | G | celestial | 40 | 25 | 1600 | +20 | 28 | 168 / 168 | 50 ft | Golden Palm 6d10+9 ×2; Pale Talon 6d10+9 ×2 | 6 | Yerleşimler |
 | gonca-i-bukrek | Gonca-i Bükrek / Gonca-i Bükrek | büyük boss | G | monstrosity | 27 | 24 | 610 | +18 | 25 | 120 / 122 | 50 ft, kazma 40 | Bite 3d12+10 ×2; Body Slam 4d10+10 ×2; Sand Spray 22d10 (tek) | 4 | Çöl |
 <!-- /uret:yeni-stat -->
 

@@ -16,6 +16,8 @@ import type { BattleState, Combatant } from './types';
 export type YeniZemin = 'snow' | 'mudWater' | 'forest';
 
 export interface YeniOzel {
+  /** EMMARE-KAMILE (233+): sekiz güç, eşik ve Teklif sayıları (`nefsCore.ts`). */
+  nefs?: import('./nefsCore').NefsVeri;
   /** False Appearance / Under the Ice / Deck Breaker: savaşa gizlenmiş başlar (bulunma DC'si); `zemin` varsa yalnız o zeminde başlarsa. */
   kilik?: { dc: number; zemin?: YeniZemin };
   /** Snow / Mud Camouflage: bu zeminde Gizlen (Stealth) kontrolleri avantajlı (süren etki `checkAdvSkill`, adı `ad`). */

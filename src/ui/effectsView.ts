@@ -34,7 +34,7 @@ export function effectRows(state: BattleState, c: Combatant): EffectRow[] {
     inj.push({ key: `sakatlik:${r.id}`, icon: '🩹', name: S.effectName(b.kademeAd), detail: S.permanent, text: [b.ad, b.etki].filter(Boolean).join(': '), harmful: true, ...(img ? { img } : {}) });
   }
   for (const e of c.effects ?? []) {
-    if (e.id.startsWith('sakatlik:')) continue;
+    if (e.id.startsWith('sakatlik:') || e.nefs) continue; // EMMARE-KAMILE: kaydı kendi listesinde (`NefsGucler`)
     const sp = spellOfSrd(e.id);
     const icon = e.icon ?? sp?.mechanics.effect?.icon ?? sp?.mechanics.ongoing?.icon ?? '✦';
     const left = e.concentration ? E.concentration(n(e.sourceId)) : e.until !== undefined && e.until < 100_000 ? E.rounds(Math.max(1, e.until - state.round + 1)) : '';

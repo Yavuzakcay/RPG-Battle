@@ -233,6 +233,13 @@ export const TR_EXTRA = {
     choiceLine: (label: string): string => `${label}: birini seç.`,
     noChoice: 'Seçme',
     /** Hazırla (Ready): tetik gelince. */
+    /** Görev EMMARE-KAMILE: çıplak ruhun Teklif'i; kabulün ve reddin sonucu düğmede. */
+    offer: {
+      title: (who: string): string => `Teklif: ${who}`,
+      line: (src: string): string => `${src} sana bir Teklif sunuyor. Ayaktaki herkes reddederse çözülür.`,
+      accept: (taraf: boolean, guc: string, can: number): string => `Kabul: canın tamamen dolar, ${taraf ? 'onun tarafına geçersin' : 'bir büyü yuvan geri gelir'}; o ${can} canla döner ve ${guc} açılır`,
+      refuse: (bedel: boolean): string => (bedel ? 'Reddet: 6d10 Radiant hasar alırsın' : 'Reddet: bedeli yok'),
+    },
     readyTitle: (who: string): string => `Hazırlanan eylemi uygula? (${who})`,
     readyLine: (src: string, trig: string): string => `${src}: ${trig}.`,
     suggested: 'önerilen',
@@ -2054,6 +2061,8 @@ export const TR_EXTRA = {
     cikis: { title: 'Çıkılsın mı?', stay: 'Savaşa dön', go: 'Çık',
       durum: { kayitli: 'Savaş kayıtlı; kaldığın yerden devam edebilirsin.', kayitsiz: 'Savaş kaydedilemedi: bu cihazda yer yok. Çıkarsan kaybolur.', kurulum: 'Yerleşim kaydedilmez; savaş yeniden kurulur.',
         egitim: 'Bu eğitim savaşı kaydedilmez.', izleme: 'Savaş Game Master\'ın cihazında sürer.' } },
+    /** Görev EMMARE-KAMILE: sekiz güç (kart, hedef bilgisi). */
+    nefs: { title: (n: number, toplam: number): string => `Güçler: ${toplam} gücün ${n} tanesi açık`, on: 'açık', off: 'kapalı', soul: 'Çıplak ruh: güçleri durdu, Teklif sürüyor.' },
     tepkiSonuc: { iska: 'ıska olur', yineIsabet: (ac: number): string => `AC ${ac}, yine isabet`, yetmez: (z: string): string => `${z} yetmez, yine isabet`,
       zar: (z: string, n: number): string => `${z}, ${n}+ gelirse ıska`, hasar: (a: number, b: number): string => `hasar ${a} → ${b}`, azalt: (a: number, z: string): string => `hasar ${a} − (${z})`, hasarYok: 'hasar yok',
       karsiBuyu: (ab: string, dc: number): string => `${ab} DC ${dc}, tutturamazsa büyü boşa gider`, kurtarma: (ab: string, dc: number, z: string): string => `${ab} DC ${dc}, tutturamazsa ${z} hasar`,

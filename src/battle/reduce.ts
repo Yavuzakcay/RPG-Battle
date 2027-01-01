@@ -2,6 +2,7 @@
  * Olayları duruma uygular. Saf fonksiyondur: aynı olaylar aynı sırayla uygulanınca
  * her cihazda ve sunucuda tamamen aynı durum çıkar.
  */
+import { nefsCanTut, nefsJetonu, nefsOn } from './nefsSurum';
 import { gecici209, olay209, var209 } from './etki209';
 import { gecici218, catlakYamasi, catlakta } from './etki218';
 import { bossSuzulur, SUZULME_ID } from './suzulmeCore';
@@ -100,7 +101,8 @@ export function speedHexes(c: Combatant, /** PR-B3: ızgara ölçeği (savaş du
   if (c.effects?.some((e) => e.pinned)) return 0;
   // Haste ×2, Slow ×0,5 (Görev S1; etkilerin çarpımı).
   const mult0 = (c.effects ?? []).reduce((m, e) => m * (e.speedMult !== undefined && !(e.turAtla !== undefined && e.turAtla === (s as { round?: number } | null)?.round) ? e.speedMult : 1), 1);
-  const mult = free ? Math.max(1, mult0) : mult0;
+  // EMMARE-KAMILE (233+): Atalet aurası hızı yarıya indirir; Freedom of Movement bunu da aşar.
+  const mult = free ? Math.max(1, mult0) : c.auraHizYari ? mult0 / 2 : mult0;
   const bonus = (c.effects ?? []).reduce((n, e) => n + (free ? Math.max(0, e.speedFt ?? 0) : e.speedFt ?? 0), 0);
   // Kuyruk K73c (sürüm 64+): yer altındaki (kazan) yaratık kazma hızıyla ilerler (işaret yalnız 64+ komutlarından gelir).
   const base = c.burrowed && c.burrowFt ? c.burrowFt : fly > 0 ? fly : c.lavHizi !== undefined ? c.lavHizi : c.inWater && c.swimFt ? Math.max(c.speed, c.swimFt) : c.speed; // KQ6-8: suda yüzme hızı
@@ -550,7 +552,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
   if (!event) return state0;
   const state = esnekBirak(state0, event);
   const esitle = !(yalin(event) && esitlenmis.has(state));
-  let s = applyRaw(state, event);
+  let s = nefsTut(state, applyRaw(state, event));
   if (esitle) {
     s = markDeaths(state, s);
     s = dropOnDamage(state, s, event);
@@ -577,6 +579,17 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
   const next = esnekEsitle(state, s);
   esitlenmis.add(next);
   return next;
+}
+
+/** Görev EMMARE-KAMILE (233+): iki varlığın canı 1'in altına inmez, çıplak ruhunki değişmez (ölüm işaretinden önce). */
+function nefsTut(prev: BattleState, s: BattleState): BattleState {
+  if (prev.combatants === s.combatants || !nefsOn(s)) return s;
+  let out = s;
+  for (const [id, c] of Object.entries(s.combatants)) {
+    const t = c === prev.combatants[id] ? c : nefsCanTut(prev.combatants[id], c);
+    if (t !== c) out = { ...out, combatants: { ...out.combatants, [id]: t } };
+  }
+  return out;
 }
 
 /** Görev BOYUT-ALT-SINIF (193+): boyutu yazan olay (boyut etkisi, biçim) kalıcı büyümüş yaratığın kendi boyuna uygulanır. */
@@ -1088,7 +1101,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (k?.sizeAt) return syncWater(withCombatant(state, c.id, { effects, ...resized }), c.id);
       // Görev BOYUT-GERCEK-2 (190+): uzayan kılık: dikey boy `syncBoyut`te tavana göre.
       if (effect.uzun) return withCombatant(state, c.id, { effects, boyFt: effect.uzun.boyFt });
-      return withCombatant(state, c.id, { effects, ...resized, ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
+      return withCombatant(state, c.id, { effects, ...resized, ...(effect.nefs ? nefsJetonu(c, effect.nefs) : {}), ...(grants.length ? { conditions: [...c.conditions, ...grants] } : {}) });
     }
     case 'effect_ended': {
       const c = state.combatants[event.targetId];

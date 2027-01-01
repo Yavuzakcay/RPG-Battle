@@ -170,6 +170,7 @@ import { contextStarters } from './ui/contextActions';
 import { sarjBekler } from './battle/nefesKip';
 import { mountControlled } from './battle/binekMb2';
 import { acElDurumu, acElVurusu } from './battle/glarginCore';
+import { NefsGucler } from './ui/NefsGucler';
 import { acElEtiketi } from './ui/acElMetni';
 import { activeSpecialGroups, costOfKey, pageOf, spellGroups, splitMenu, visible, type MenuItem, type SpecialGroup } from './ui/actionMenu';
 import { BuyuOzeti, BuyuSekmesi, HedefOncesi, Kap, OgeOzeti, ogeMetni, ortakHak } from './ui/MenuSatirlari';
@@ -469,6 +470,8 @@ function Drawer(props: { /** Çizilen hâli (GORUNUM-SIRASI: zar dönerken eski 
         const lines = [...(toplam > 1 ? [defenseReason('faz', getLang() === 'en' ? 'en' : 'tr', { n: c.faz ?? 1, toplam })] : []), ...defenseIcons(c).map((d) => `${d.icon} ${d.title}`)];
         return lines.length ? <p className="boss-defense">{lines.join(' · ')}</p> : null;
       })()}
+      {/* Görev EMMARE-KAMILE (233+): sekiz güç, açık ve kapalı. */}
+      <NefsGucler state={props.state} c={c} />
       {/* Görev GEM-IMZA-HAREKET (130+): taş ejderha hat imzası. */}
       {(() => {
         const g = gemLineOf(props.state, c);
@@ -4221,7 +4224,7 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
           {/* Kuyruk 33: boss kartı (efsanevi eylemler, in olayı) kısa özet; düdükle çağrılan yoldaş boss değildir. */}
           {active && bosses(gosterilen).filter(({ c }) => c.hp > 0 && !c.asleep && !c.yoldas?.duduk && !karadulAna(c)).map(({ c, spec }) => (
             <div key={`boss-${c.id}`} className="goals-strip boss-card" aria-label={B.boss.title}>
-              <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec), spec.uses, spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
+              <span className="goal">☠ {B.boss.legendary(c.name, legendaryLeft(c, spec, state), legendaryUses(c, spec, state), spec.actions.map((x) => (getLang() === 'en' ? x.en : x.tr)).join(', '))}</span>
               {c.resources.legendaryResistance !== undefined && <span className="goal">🛡 {B.boss.resistance(c.resources.legendaryResistance)}</span>}
               {ruleOf(state, 'lairEruption') && <span className="goal">🌋 {B.boss.lair}</span>}
               {sayaclar.filter((x) => x.ownerId === c.id).map(sayacSatiri)}
@@ -4538,7 +4541,8 @@ export function Battle(props: { initial: Session; /** Görev OD1C: haritada tama
                 {/* Kuyruk MB6: altıgendeki bineğin binicisi ya da binicinin bineği (yalnız görsel). */}
                 {(() => { const who = occupantAt(state, infoHex); const rid = who?.rider ? state.combatants[who.rider] : undefined; const mnt = who?.riding ? state.combatants[who.riding] : undefined;
                   return rid ? `${B.mb6.ridden(displayName(rid))} · ` : mnt ? `${B.mb6.riding(displayName(mnt))} · ` : ''; })()}
-                {terrainInfo(state, infoHex, actor, { raw: storedHexRaw() })}</span>
+                {terrainInfo(state, infoHex, actor, { raw: storedHexRaw() })}
+                {(() => { const who = occupantAt(state, infoHex); return who ? <NefsGucler state={state} c={who} kisa /> : null; })()}</span>
               <button className="hud-btn small" aria-label={t().common.close} onClick={() => setInfoHex(null)}>✕</button>
             </div>
           )}

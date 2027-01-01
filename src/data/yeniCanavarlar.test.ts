@@ -55,12 +55,14 @@ const TABLO: Record<string, [string, string, string, number]> = {
   // Görev KOZMIK-IKI: iki Warlock hamisi ve Sima Parçası.
   glargin: ['boss', 'H', 'aberration', 24], 'bicimlenemeyen-sima': ['boss', 'H', 'ooze', 20], 'sima-parcasi': ['siradan', 'L', 'ooze', 5],
   // Görev KOZMIK-BESLI: beş boss ve Kefen Kurdu'nun küçük sürüsü.
+  // EMMARE-KAMILE: + 2 (54 → 56).
+  'nefs-i-emmare': ['boss', 'G', 'fiend', 40], 'nefs-i-kamile': ['boss', 'G', 'celestial', 40],
   'mah-i-mevt': ['boss', 'G', 'undead', 25], karabasan: ['boss', 'G', 'aberration', 23], 'fecr-i-kazip': ['boss', 'H', 'aberration', 22],
   'hiclik-billuru': ['boss', 'H', 'construct', 22], 'kefen-kurdu': ['boss', 'H', 'undead', 21], 'kefen-surusu': ['siradan', 'M', 'undead', 5],
 };
 const LANETLI = ['cursed-gladiator', 'cursed-king', 'cursed-oathbreaker', 'cursed-executioner', 'cursed-judge', 'cursed-jailer'];
 /** Görev metninde eğriden ayrı verilen Legendary Resistance (KOZMIK-IKI). */
-const LR_OZEL: Record<string, number> = { 'bicimlenemeyen-sima': 2 };
+const LR_OZEL: Record<string, number> = { /* EMMARE-KAMILE */ 'nefs-i-emmare': 6, 'nefs-i-kamile': 6, 'bicimlenemeyen-sima': 2 };
 const lrBeklenen = (cr: number) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
 
 let dex: DexEntry[];
@@ -71,7 +73,7 @@ beforeAll(async () => {
 });
 
 describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
-  it('54 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
+  it('56 kayıt, görev tablosundaki kimlik, boyut, tür ve CR; SRD ile çakışmaz; imza yazıldı (ANLATI-VE-MEKANIK)', () => {
     expect(Y.canavarlar.map((m) => m.id).sort()).toEqual(Object.keys(TABLO).sort());
     expect(yeniMonsters().map((m) => m.id)).toEqual(Y.canavarlar.map((m) => m.id));
     expect(monsters).toHaveLength(330);
@@ -140,7 +142,7 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       expect(lr, m.id).toBe(boss ? LR_OZEL[m.id] ?? lrBeklenen(T.cr) : 0);
       const ef = EF[m.id];
       if (!boss) { expect(ef, m.id).toBeUndefined(); continue; }
-      expect(ef?.uses, m.id).toBe(3);
+      expect(ef?.uses, m.id).toBe(m.id.startsWith('nefs-i-') ? 5 : 3);
       // ANLATI-VE-MEKANIK 1: efsanevi eylemler imzalardan seçilir (1–3 eylem); strike eylemleri kaydın saldırısına bağlı.
       expect(ef!.actions.length, m.id).toBeGreaterThan(0);
       for (const a of ef!.actions.filter((x) => x.kind === 'strike')) expect(m.attacks.some((x) => x.name === a.attack), `${m.id}/${a.attack}`).toBe(true);
