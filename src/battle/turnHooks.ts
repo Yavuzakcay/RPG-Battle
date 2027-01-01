@@ -29,11 +29,13 @@ export const turnEndHookEvents = (state: BattleState, id: string, rng: Rng): Bat
 /** Komut sonu kancası: komutun öncesi, sonrası, olayları ve komutu (Ortak Şifa, Peşini Bırakmayan). */
 type EndHook = (before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command, rng: Rng) => BattleEvent[];
 const END: EndHook[] = [];
-export const registerCommandEnd = (h: EndHook): void => { END.push(h); };
+/** `son` (KOZMIK-IKI): bütün öbür kancalardan sonra, onların olaylarını da görür (Hunger). */
+const END_SON: EndHook[] = [];
+export const registerCommandEnd = (h: EndHook, son = false): void => { (son ? END_SON : END).push(h); };
 export function commandEndHookEvents(before: BattleState, next: BattleState, events: BattleEvent[], cmd: Command, rng: Rng, apply: (s: BattleState, e: BattleEvent[]) => BattleState): BattleEvent[] {
   const out: BattleEvent[] = [];
   let cur = next;
-  for (const h of END) {
+  for (const h of [...END, ...END_SON]) {
     const evs = h(before, cur, [...events, ...out], cmd, rng);
     if (!evs.length) continue;
     out.push(...evs);

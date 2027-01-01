@@ -1832,6 +1832,81 @@
    }
   }
  },
+ "tentacle-cat": {
+  "passive": {
+   "jump": {
+    "long": 15
+   }
+  }
+ },
+ "angora-budgie": {
+  "passive": {
+   "traits": [
+    "agile"
+   ]
+  }
+ },
+ "parrot-moray": {
+  "passive": {
+   "bloodFrenzy": true
+  }
+ },
+ "wolf-sheep": {
+  "passive": {
+   "traits": [
+    "agile"
+   ]
+  }
+ },
+ "piranha": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "hunter-shark": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "giant-shark": {
+  "passive": {
+   "yarali": true
+  }
+ },
+ "lanternfin": {
+  "passive": {
+   "yarali": [
+    "Bite (Anglerfish)"
+   ]
+  }
+ },
+ "squirrel-lynx": {
+  "passive": {
+   "jump": {
+    "long": 25
+   }
+  }
+ },
+ "peaswan": {
+  "abilities": [
+   {
+    "id": "dazzling-display",
+    "en": "Dazzling Display",
+    "tr": "Gösterişli Kuyruk",
+    "cost": "action",
+    "kind": "save",
+    "save": "wis",
+    "dc": 12,
+    "rangeFt": 30,
+    "conditions": [
+     "Charmed"
+    ],
+    "noHalf": true,
+    "breakOnDamage": true,
+    "recharge": 5
+   }
+  ]
+ },
  "scarecrow": {
   "abilities": [
    {
@@ -2007,85 +2082,87 @@
    }
   ]
  },
- "tentacle-cat": {
-  "passive": {
-   "jump": {
-    "long": 15
-   }
-  }
- },
- "angora-budgie": {
-  "passive": {
-   "traits": [
-    "agile"
-   ]
-  }
- },
- "parrot-moray": {
-  "passive": {
-   "bloodFrenzy": true
-  }
- },
- "wolf-sheep": {
-  "passive": {
-   "traits": [
-    "agile"
-   ]
-  }
- },
- "piranha": {
-  "passive": {
-   "yarali": true
-  }
- },
- "hunter-shark": {
-  "passive": {
-   "yarali": true
-  }
- },
- "giant-shark": {
-  "passive": {
-   "yarali": true
-  }
- },
- "lanternfin": {
-  "passive": {
-   "yarali": [
-    "Bite (Anglerfish)"
-   ]
-  }
- },
- "squirrel-lynx": {
-  "passive": {
-   "jump": {
-    "long": 25
-   }
-  }
- },
- "peaswan": {
-  "abilities": [
-   {
-    "id": "dazzling-display",
-    "en": "Dazzling Display",
-    "tr": "Gösterişli Kuyruk",
-    "cost": "action",
-    "kind": "save",
-    "save": "wis",
-    "dc": 12,
-    "rangeFt": 30,
-    "conditions": [
-     "Charmed"
-    ],
-    "noHalf": true,
-    "breakOnDamage": true,
-    "recharge": 5
-   }
-  ]
- },
  "swarm-of-cinder-piranhas": {
   "passive": {
    "swarm": true,
    "yarali": true
+  }
+ },
+ "glargin": {
+  "abilities": [
+   {
+    "id": "swallow",
+    "en": "Swallow",
+    "tr": "Yutma",
+    "cost": "bonus",
+    "kind": "swallow",
+    "single": true,
+    "save": "str",
+    "dc": 24,
+    "dice": "8d6",
+    "type": "fire",
+    "escapeDamage": 50,
+    "escapeDc": 24,
+    "maxSize": "L"
+   },
+   {
+    "id": "pull",
+    "en": "Gravity Well",
+    "tr": "Çekim",
+    "cost": "bonus",
+    "kind": "save",
+    "pre": {
+     "kind": "pull",
+     "rangeFt": 60,
+     "pullFt": 20,
+     "save": {
+      "ability": "str",
+      "dc": 24
+     }
+    }
+   }
+  ],
+  "passive": {
+   "deathBurst": {
+    "radiusFt": 30,
+    "save": "dex",
+    "dc": 24,
+    "dice": "14d6",
+    "type": "radiant",
+    "half": true
+   }
+  }
+ },
+ "bicimlenemeyen-sima": {
+  "abilities": [
+   {
+    "id": "swallow",
+    "en": "Swallow",
+    "tr": "Yutma",
+    "cost": "bonus",
+    "kind": "swallow",
+    "single": true,
+    "save": "str",
+    "dc": 21,
+    "dice": "6d6",
+    "type": "acid",
+    "escapeDamage": 40,
+    "escapeDc": 21,
+    "maxSize": "L"
+   },
+   {
+    "id": "confusion",
+    "en": "Confusion",
+    "tr": "Confusion",
+    "cost": "action",
+    "kind": "spell",
+    "spell": "Confusion",
+    "dc": 21,
+    "uses": 1
+   }
+  ],
+  "passive": {
+   "corrosive": true
   }
  }
 }

@@ -53,6 +53,8 @@
     {"id": "cuggul-root-boss", "rol": "boss", "cr": 15, "senaryo": "derin-mantar", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-root-boss": 1}},
     {"id": "cuggul-sand-boss", "rol": "boss", "cr": 15, "senaryo": "col", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-sand-boss": 1}},
     {"id": "cuggul-swamp-boss", "rol": "boss", "cr": 15, "senaryo": "k29-batak-kamp", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-swamp-boss": 1}},
-    {"id": "cuggul-light-boss", "rol": "boss", "cr": 15, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-light-boss": 1}}
+    {"id": "cuggul-light-boss", "rol": "boss", "cr": 15, "senaryo": "k34-beyaz-sehir-dis-kapi", "parti": "boss-hedef", "seviye": 10, "normal": {"cuggul-light-boss": 1}},
+    {"id": "glargin", "rol": "boss", "cr": 24, "senaryo": "buyuk-magara", "parti": "boss-hedef", "seviye": 20, "normal": {"glargin": 1}},
+    {"id": "bicimlenemeyen-sima", "rol": "boss", "cr": 20, "senaryo": "k29-batak-kamp", "parti": "boss-hedef", "seviye": 14, "normal": {"bicimlenemeyen-sima": 1}}
   ]
 }

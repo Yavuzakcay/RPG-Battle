@@ -52,8 +52,12 @@ const TABLO: Record<string, [string, string, string, number]> = {
   'lava-seadragon': ['siradan', 'H', 'beast', 6],
   'lava-seadragon-elder': ['siradan', 'H', 'beast', 12],
   'swarm-of-cinder-piranhas': ['suru', 'M', 'beast', 2],
+  // Görev KOZMIK-IKI: iki Warlock hamisi ve Sima Parçası.
+  glargin: ['boss', 'H', 'aberration', 24], 'bicimlenemeyen-sima': ['boss', 'H', 'ooze', 20], 'sima-parcasi': ['siradan', 'L', 'ooze', 5],
 };
 const LANETLI = ['cursed-gladiator', 'cursed-king', 'cursed-oathbreaker', 'cursed-executioner', 'cursed-judge', 'cursed-jailer'];
+/** Görev metninde eğriden ayrı verilen Legendary Resistance (KOZMIK-IKI). */
+const LR_OZEL: Record<string, number> = { 'bicimlenemeyen-sima': 2 };
 const lrBeklenen = (cr: number) => (cr >= 27 ? 4 : cr >= 17 ? 3 : cr >= 13 ? 2 : cr >= 9 ? 1 : 0);
 
 let dex: DexEntry[];
@@ -130,7 +134,7 @@ describe('KESIM-VE-EKLEME: yeni yaratık kayıtları', () => {
       for (const a of m.attacks) expect(a.save ? a.save.dc : a.bonus, `${m.id}/${a.name}`).toBe(a.save ? T.dc : T.atk);
       expect(Math.abs(T.turGercek - T.tur) / T.tur, m.id).toBeLessThan(0.15);
       const lr = Number(/Legendary Resistance \((\d+)\/Day/.exec(m.traits)?.[1] ?? 0);
-      expect(lr, m.id).toBe(boss ? lrBeklenen(T.cr) : 0);
+      expect(lr, m.id).toBe(boss ? LR_OZEL[m.id] ?? lrBeklenen(T.cr) : 0);
       const ef = EF[m.id];
       if (!boss) { expect(ef, m.id).toBeUndefined(); continue; }
       expect(ef?.uses, m.id).toBe(3);

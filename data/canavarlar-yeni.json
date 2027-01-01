@@ -2995,6 +2995,286 @@
    "imza": "var"
   },
   {
+   "id": "glargin",
+   "name": "Glargin",
+   "size": "H",
+   "ac": 22,
+   "hp": 520,
+   "speed": 5,
+   "fly": 40,
+   "avatar": "boss/glargin.webp",
+   "abilities": {
+    "str": 30,
+    "dex": 10,
+    "con": 28,
+    "int": 18,
+    "wis": 18,
+    "cha": 22
+   },
+   "saves": {
+    "str": 17,
+    "con": 16,
+    "wis": 11
+   },
+   "skills": {
+    "perception": 11
+   },
+   "darkvision": 120,
+   "cr": "24",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Grasping Arm",
+     "bonus": 17,
+     "damage": "19 (2d8 + 10) Bludgeoning damage plus 9 (2d8) Fire damage.",
+     "damageDice": "2d8+10",
+     "damageType": "bludgeoning",
+     "rider": "The target has the Grappled condition (escape DC 24)",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 3
+    },
+    {
+     "name": "Collapse",
+     "bonus": 0,
+     "damage": "Constitution Saving Throw: DC 24, each creature in a 30-foot Emanation originating from it. Failure: 44 (8d10) Force damage. Success: Half damage.",
+     "save": {
+      "ability": "con",
+      "dc": 24,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      30,
+      30
+     ],
+     "damageDice": "8d10",
+     "damageType": "force",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "emanation",
+      "sizeFt": 30,
+      "origin": "self",
+      "targets": "all"
+     }
+    }
+   ],
+   "traits": "Legendary Resistance (3/Day), Hover, Last Light, Hunger. Multiattack: Glargin makes three Grasping Arm attacks.",
+   "resistances": [
+    "force",
+    "radiant"
+   ],
+   "immunities": [
+    "fire"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Exhaustion, Frightened, Prone",
+    "Duyu: Blindsight 60 ft",
+    "Hover"
+   ],
+   "creatureType": "aberration",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Grasping Arm": {
+     "extra": [
+      {
+       "dice": "2d8",
+       "type": "fire"
+      }
+     ],
+     "grapple": {
+      "escapeDc": 24,
+      "restrained": false,
+      "maxSize": "H"
+     },
+     "text": "The target has the Grappled condition (escape DC 24)",
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "bicimlenemeyen-sima",
+   "name": "The Unshapen Visage",
+   "size": "H",
+   "ac": 20,
+   "hp": 335,
+   "speed": 30,
+   "avatar": "boss/bicimlenemeyen-sima.webp",
+   "abilities": {
+    "str": 26,
+    "dex": 8,
+    "con": 26,
+    "int": 16,
+    "wis": 18,
+    "cha": 20
+   },
+   "saves": {
+    "str": 14,
+    "con": 14,
+    "wis": 10
+   },
+   "skills": {
+    "perception": 10
+   },
+   "darkvision": 120,
+   "cr": "20",
+   "multiattack": true,
+   "faz2": {
+    "surum": 230,
+    "not": {
+     "tr": "Bölünme: yanında iki Sima Parçası belirir.",
+     "en": "Split: two Visage Fragments appear beside it."
+    }
+   },
+   "attacks": [
+    {
+     "name": "Lashing Tendril",
+     "bonus": 14,
+     "damage": "15 (2d6 + 8) Bludgeoning damage.",
+     "damageDice": "2d6+8",
+     "damageType": "bludgeoning",
+     "rider": "The target has the Grappled condition (escape DC 21)",
+     "ranged": false,
+     "reachFt": 60,
+     "repeat": 1
+    },
+    {
+     "name": "Pseudopod",
+     "bonus": 14,
+     "damage": "17 (2d8 + 8) Bludgeoning damage plus 10 (3d6) Acid damage.",
+     "damageDice": "2d8+8",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 15,
+     "repeat": 2
+    },
+    {
+     "name": "Gaze",
+     "bonus": 0,
+     "damage": "Wisdom Saving Throw: DC 21, each enemy in a 60-foot Cone. Failure: 66 (12d10) Psychic damage and the Frightened condition until the end of its next turn. Success: Half damage.",
+     "save": {
+      "ability": "wis",
+      "dc": 21,
+      "halfOnSave": true
+     },
+     "ranged": true,
+     "range": [
+      60,
+      60
+     ],
+     "damageDice": "12d10",
+     "damageType": "psychic",
+     "recharge": 5,
+     "repeat": 0,
+     "area": {
+      "shape": "cone",
+      "sizeFt": 60,
+      "origin": "self",
+      "targets": "enemies"
+     }
+    }
+   ],
+   "traits": "Legendary Resistance (2/Day), Steal Face, Corrosive Form, Reeling Grip, Split. Multiattack: The Unshapen Visage makes one Lashing Tendril attack and two Pseudopod attacks.",
+   "immunities": [
+    "acid"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Deafened, Exhaustion, Frightened, Grappled, Prone, Restrained"
+   ],
+   "creatureType": "ooze",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Lashing Tendril": {
+     "grapple": {
+      "escapeDc": 21,
+      "restrained": false,
+      "maxSize": "L"
+     },
+     "text": "The target has the Grappled condition (escape DC 21)",
+     "status": "uygulandı"
+    },
+    "Pseudopod": {
+     "extra": [
+      {
+       "dice": "3d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    },
+    "Gaze": {
+     "conditions": [
+      {
+       "condition": "Frightened",
+       "owner": "target",
+       "end": "turnEnd",
+       "rounds": 1
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
+   "id": "sima-parcasi",
+   "name": "Visage Fragment",
+   "size": "L",
+   "ac": 16,
+   "hp": 101,
+   "speed": 30,
+   "avatar": "boss/bicimlenemeyen-sima.webp",
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 8,
+    "cha": 2
+   },
+   "skills": {
+    "perception": 2
+   },
+   "darkvision": 60,
+   "cr": "5",
+   "multiattack": true,
+   "attacks": [
+    {
+     "name": "Pseudopod",
+     "bonus": 7,
+     "damage": "11 (2d6 + 4) Bludgeoning damage plus 7 (2d6) Acid damage.",
+     "damageDice": "2d6+4",
+     "damageType": "bludgeoning",
+     "ranged": false,
+     "reachFt": 10,
+     "repeat": 2
+    }
+   ],
+   "traits": "Multiattack: The Visage Fragment makes two Pseudopod attacks.",
+   "immunities": [
+    "acid"
+   ],
+   "unsupported": [
+    "Durum bağışıklığı: Charmed, Deafened, Exhaustion, Frightened, Grappled, Prone, Restrained"
+   ],
+   "creatureType": "ooze",
+   "kaynak": "yeni-1",
+   "riders": {
+    "Pseudopod": {
+     "extra": [
+      {
+       "dice": "2d6",
+       "type": "acid"
+      }
+     ],
+     "status": "uygulandı"
+    }
+   },
+   "imza": "var"
+  },
+  {
    "id": "gonca-i-bukrek",
    "name": "Gonca-i Bükrek",
    "size": "G",
@@ -3540,6 +3820,51 @@
     "derinlikler-lav-salonu"
    ]
   },
+  "glargin": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "volkan",
+    "isinlanma-salonu",
+    "lav-tapinagi",
+    "kanyon-koprusu",
+    "volkanik-demirhane"
+   ]
+  },
+  "bicimlenemeyen-sima": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
+  "sima-parcasi": {
+   "tema": "Derinlikler",
+   "ortam": [
+    "derinlikler-mezar-labirenti",
+    "derinlikler-magara-karakol",
+    "derinlikler-mantar-magarasi",
+    "derinlikler-lav-salonu",
+    "dungeon",
+    "bataklik",
+    "batak-kamp",
+    "batak-kale",
+    "batak-adalar",
+    "batak-cukur"
+   ]
+  },
   "gonca-i-bukrek": {
    "tema": "Çöl",
    "ortam": [
@@ -3785,6 +4110,39 @@
     "Stunned"
    ]
   },
+  "glargin": {
+   "type": "aberration",
+   "conditionImmunities": [
+    "Charmed",
+    "Exhaustion",
+    "Frightened",
+    "Prone"
+   ]
+  },
+  "bicimlenemeyen-sima": {
+   "type": "ooze",
+   "conditionImmunities": [
+    "Charmed",
+    "Deafened",
+    "Exhaustion",
+    "Frightened",
+    "Grappled",
+    "Prone",
+    "Restrained"
+   ]
+  },
+  "sima-parcasi": {
+   "type": "ooze",
+   "conditionImmunities": [
+    "Charmed",
+    "Deafened",
+    "Exhaustion",
+    "Frightened",
+    "Grappled",
+    "Prone",
+    "Restrained"
+   ]
+  },
   "gonca-i-bukrek": {
    "type": "monstrosity",
    "conditionImmunities": [
@@ -3969,6 +4327,18 @@
   "swarm-of-cinder-piranhas": {
    "tr": "Köz Pirana Sürüsü",
    "en": "Swarm of Cinder Piranhas"
+  },
+  "glargin": {
+   "tr": "Glargin",
+   "en": "Glargin"
+  },
+  "bicimlenemeyen-sima": {
+   "tr": "Biçimlenemeyen Sima",
+   "en": "The Unshapen Visage"
+  },
+  "sima-parcasi": {
+   "tr": "Sima Parçası",
+   "en": "Visage Fragment"
   },
   "gonca-i-bukrek": {
    "tr": "Gonca-i Bükrek",
@@ -5314,6 +5684,152 @@
     "tur": "action"
    }
   ],
+  "glargin": [
+   {
+    "anahtar": "glargin/trait:legendary-resistance",
+    "ad": "Legendary Resistance (3/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "glargin/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "glargin/action:grasping-arm",
+    "ad": "Grasping Arm",
+    "tur": "action"
+   },
+   {
+    "anahtar": "glargin/trait:hover",
+    "ad": "Hover",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "glargin/action:collapse",
+    "ad": "Collapse (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "glargin/bonus:gravity-well",
+    "ad": "Gravity Well",
+    "tur": "bonus"
+   },
+   {
+    "anahtar": "glargin/bonus:swallow",
+    "ad": "Swallow",
+    "tur": "bonus"
+   },
+   {
+    "anahtar": "glargin/trait:last-light",
+    "ad": "Last Light",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "glargin/legendary:drag-in",
+    "ad": "Drag In",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "glargin/legendary:drift",
+    "ad": "Drift",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "glargin/trait:hunger",
+    "ad": "Hunger",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "glargin/legendary:grasping-arm",
+    "ad": "Grasping Arm",
+    "tur": "legendary"
+   }
+  ],
+  "bicimlenemeyen-sima": [
+   {
+    "anahtar": "bicimlenemeyen-sima/trait:legendary-resistance",
+    "ad": "Legendary Resistance (2/Day)",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/action:lashing-tendril",
+    "ad": "Lashing Tendril",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/action:pseudopod",
+    "ad": "Pseudopod",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/trait:steal-face",
+    "ad": "Steal Face",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/trait:corrosive-form",
+    "ad": "Corrosive Form",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/trait:reeling-grip",
+    "ad": "Reeling Grip",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/trait:split",
+    "ad": "Split",
+    "tur": "trait"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/action:gaze",
+    "ad": "Gaze (Recharge 5–6)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/action:confusion",
+    "ad": "Confusion (1/Day)",
+    "tur": "action"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/bonus:swallow",
+    "ad": "Swallow",
+    "tur": "bonus"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/legendary:borrowed-voice",
+    "ad": "Borrowed Voice",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/legendary:ooze-forward",
+    "ad": "Ooze Forward",
+    "tur": "legendary"
+   },
+   {
+    "anahtar": "bicimlenemeyen-sima/legendary:pseudopod",
+    "ad": "Pseudopod",
+    "tur": "legendary"
+   }
+  ],
+  "sima-parcasi": [
+   {
+    "anahtar": "sima-parcasi/action:multiattack",
+    "ad": "Multiattack",
+    "tur": "action"
+   },
+   {
+    "anahtar": "sima-parcasi/action:pseudopod",
+    "ad": "Pseudopod",
+    "tur": "action"
+   }
+  ],
   "gonca-i-bukrek": [
    {
     "anahtar": "gonca-i-bukrek/trait:legendary-resistance",
@@ -5670,6 +6186,18 @@
   "swarm-of-cinder-piranhas": {
    "tr": "Lavda yaşayan, tek başına bir santimetreden küçük közlü balıklar; binlercesi tek gövde gibi yüzer. Lavdan çıkamazlar, kıyıya fazla yaklaşanı lavın içinden ısırırlar.",
    "en": "Smoldering fish of the lava, each less than a centimeter long; thousands swim as one body. They can’t leave the lava, but they bite anyone who comes too close to its shore."
+  },
+  "glargin": {
+   "tr": "Sönmek üzere olan aç bir yıldız: ışığı, sıcaklığı ve büyüyü yutar, hiç doymaz. Adını taşıyan Warlock'lar onunla anlaşmış, açlığından pay almıştır. Çevresinde dönen taşlar, yuttuğu dünyalardan artakalandır.",
+   "en": "A starving star on the verge of going out: it swallows light, warmth and magic and is never full. Warlocks who carry its name have struck a bargain with it and taken a share of its hunger. The stones that circle it are what is left of the worlds it has eaten."
+  },
+  "bicimlenemeyen-sima": {
+   "tr": "Kendi yüzü olmayan kozmik bir kütle; gördüğü her yüz bir gün üstünde belirir. Binbir Suret Warlock'larının hamisidir: onlara suret verir, karşılığında kendi yüzlerini unutturur. Tek gözü hep yeni bir yüz arar.",
+   "en": "A cosmic mass with no face of its own; every face it has seen surfaces on it one day. It is the patron of the Thousand Faces Warlocks: it gives them shapes and, in return, makes them forget their own face. Its single eye is always looking for a new one."
+  },
+  "sima-parcasi": {
+   "tr": "Biçimlenemeyen Sima'dan kopan bir parça. Üstündeki yüzler ona ait değildir; Sima düşünce o da dağılır.",
+   "en": "A piece torn from the Unshapen Visage. The faces on it are not its own, and when the Visage falls it dissolves as well."
   },
   "gonca-i-bukrek": {
    "tr": "Çölün altındaki dev solucan. Halk adını anmaktan çekinir; kum dalga gibi kabardığında çöl köyleri ışıklarını söndürür. Başı açtığında bir çiçek gibi açılır.",
@@ -6211,6 +6739,40 @@
    "vurus": 1,
    "turGercek": 15
   },
+  "glargin": {
+   "cr": 24,
+   "rol": "boss",
+   "ac": 22,
+   "hp": 520,
+   "atk": 17,
+   "dc": 24,
+   "tur": 86,
+   "vurus": 3,
+   "turGercek": 84,
+   "lr": 3
+  },
+  "bicimlenemeyen-sima": {
+   "cr": 20,
+   "rol": "boss",
+   "ac": 20,
+   "hp": 335,
+   "atk": 14,
+   "dc": 21,
+   "tur": 72,
+   "vurus": 3,
+   "turGercek": 69,
+   "lr": 2
+  },
+  "sima-parcasi": {
+   "cr": 5,
+   "rol": "siradan",
+   "ac": 16,
+   "hp": 101,
+   "atk": 7,
+   "dc": 14,
+   "tur": 34,
+   "turGercek": 36
+  },
   "gonca-i-bukrek": {
    "cr": 27,
    "rol": "buyukBoss",
@@ -6639,6 +7201,63 @@
       "icon": "🌋"
      },
      "binekEylemi": "Magma Jet"
+    }
+   }
+  },
+  "glargin": {
+   "saveEk": {
+    "Collapse": [
+     {
+      "dice": "8d8",
+      "type": "fire"
+     }
+    ]
+   },
+   "ozel": {
+    "yeni": {
+     "aclik": {
+      "radiusFt": 60,
+      "oran": 0.5
+     }
+    }
+   }
+  },
+  "bicimlenemeyen-sima": {
+   "faz2": {
+    "cagir": {
+     "sima-parcasi": 2
+    },
+    "dagilir": true
+   },
+   "ekler": {
+    "Lashing Tendril": {
+     "push": {
+      "mode": "pull",
+      "ft": 60,
+      "adjacent": true,
+      "maxSize": "L"
+     },
+     "tur": "cekme"
+    },
+    "Pseudopod": {
+     "effect": {
+      "name": "Yüzsüz",
+      "sure": "rounds:10",
+      "unique": true,
+      "icon": "😶",
+      "muted": true,
+      "attackDis": {},
+      "repeatSave": {
+       "ability": "wis",
+       "dc": 21
+      }
+     },
+     "effectSave": {
+      "ability": "wis",
+      "dc": 21
+     },
+     "enCok": 3,
+     "tur": "etki"
     }
    }
   },

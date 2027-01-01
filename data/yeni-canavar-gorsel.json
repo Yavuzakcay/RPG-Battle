@@ -924,6 +924,67 @@
    "kenarSizinti": 0,
    "jeton": "boss/swarm-of-cinder-piranhas-jeton.webp",
    "jetonKaynak": "binek-koz-pirana.jpg"
+  },
+  "glargin": {
+   "dosya": "boss/glargin.webp",
+   "kaynak": "glargin-boss.jpg",
+   "boyut": [
+    512,
+    473
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#01fd00",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 35,
+   "atilanParca": 4,
+   "kenarSizinti": 0
+  },
+  "bicimlenemeyen-sima": {
+   "dosya": "boss/bicimlenemeyen-sima.webp",
+   "kaynak": "bicimlenemeyen-sima.jpg",
+   "boyut": [
+    512,
+    331
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#00fe00",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 3,
+   "atilanParca": 0,
+   "kenarSizinti": 0
+  },
+  "sima-parcasi": {
+   "dosya": "boss/bicimlenemeyen-sima.webp",
+   "kaynak": "bicimlenemeyen-sima.jpg",
+   "boyut": [
+    512,
+    331
+   ],
+   "hamBoyut": [
+    2048,
+    2048
+   ],
+   "zemin": "#00fe00",
+   "esik": [
+    28,
+    83
+   ],
+   "icBosluk": 3,
+   "atilanParca": 0,
+   "kenarSizinti": 0,
+   "ayni": "bicimlenemeyen-sima"
   }
  },
  "ikinci": {
