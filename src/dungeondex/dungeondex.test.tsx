@@ -73,6 +73,15 @@ describe('Dungeondex kataloğu', () => {
     expect(dex.altsinif.map((e) => e.id).sort()).toEqual(classes.flatMap((c) => subclassesOf(c.id).map((s) => s.id)).sort());
     for (const c of DEX_CATS) expect(new Set(dex[c].map((e) => e.id)).size, c).toBe(dex[c].length);
   });
+  it('Görev ASTROLOG-BURC: Astrolog kartında Burç Ruhu özelliğinin hemen altında 12 burç (ikon, TR ve EN)', () => {
+    const rows = dex.altsinif.find((e) => e.id === 'imza_astrolog')!.sections[0]!.rows;
+    const i = rows.findIndex((r) => r.name === 'Zodiac Spirit');
+    const burc = rows.filter((r) => r.img);
+    expect([i >= 0, rows.slice(i + 1, i + 13)]).toEqual([true, burc]);
+    expect(burc).toHaveLength(12);
+    for (const r of burc) expect([!!r.text?.tr, !!r.text?.en], r.name).toEqual([true, true]);
+    expect(html({ cat: 'altsinif', id: 'imza_astrolog' } as DexView).match(/class="dex-burc"/g)).toHaveLength(12);
+  });
   it('Türkçe açıklama kapsamı; SRD İngilizce ham metni hiçbir kartta yok', () => {
     for (const c of ['buyu', 'altsoy', 'feat', 'gecmis', 'durum'] as const) for (const e of dex[c]) expect(e.desc?.tr, `${c}/${e.id}`).toBeTruthy();
     for (const e of dex.esya) expect(e.desc?.tr ?? e.desc?.ui, e.id).toBeTruthy();

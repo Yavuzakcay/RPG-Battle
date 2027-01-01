@@ -1083,6 +1083,62 @@
      }
     },
     {
+     "id": "zodiac-spirit",
+     "level": 3,
+     "name": {
+      "tr": "Burç Ruhu",
+      "en": "Zodiac Spirit"
+     },
+     "status": "calisir",
+     "description": {
+      "tr": "On iki burçtan birini seçersin; göksel ruhu savaşta yanında süzülür ve burcunun gücünü verir. Seçimini uzun dinlenmede değiştirebilirsin. Ruh hedef alınmaz, yer kaplamaz, sıra almaz; canın 0 iken ya da Incapacitated iken güç vermez.",
+      "en": "Choose one of the twelve signs; its celestial spirit floats beside you in battle and grants the power of that sign. You can change your choice on a long rest. The spirit can’t be targeted, takes no space and no turn, and grants nothing while you are at 0 HP or Incapacitated."
+     },
+     "effect": {
+      "type": "passive",
+      "status": "ok",
+      "options": [
+       {
+        "id": "koc"
+       },
+       {
+        "id": "boga"
+       },
+       {
+        "id": "ikizler"
+       },
+       {
+        "id": "yengec"
+       },
+       {
+        "id": "aslan"
+       },
+       {
+        "id": "basak"
+       },
+       {
+        "id": "terazi"
+       },
+       {
+        "id": "akrep"
+       },
+       {
+        "id": "yay"
+       },
+       {
+        "id": "oglak"
+       },
+       {
+        "id": "kova"
+       },
+       {
+        "id": "balik"
+       }
+      ],
+      "default": "koc"
+     }
+    },
+    {
      "id": "fate-turned",
      "level": 6,
      "name": {
@@ -1991,6 +2047,18 @@
    ],
    "uses": {
     "fixed": 1
+   },
+   "recharge": {
+    "long": "all"
+   }
+  },
+  "imzaBurcSifa": {
+   "name": "Burç Ruhu: Başak",
+   "feature": [
+    "warlock/imza_astrolog:zodiac-spirit"
+   ],
+   "uses": {
+    "proficiency": true
    },
    "recharge": {
     "long": "all"
@@ -3608,6 +3676,28 @@
    "ad": "Yazgı Mührü",
    "not": "Her dostun mühürlüye turdaki ilk silah saldırısı kendiliğinden isabet (kritik değil); dostların isabetine +yeterlilik hasar; kurtulmalarına −CHA.",
    "surumMin": 28
+  },
+  "imza:imza_astrolog/virgo-heal": {
+   "sinif": "imza_astrolog",
+   "ozellik": "zodiac-spirit",
+   "seviye": 3,
+   "tur": "bonus",
+   "kaynak": {
+    "id": "imzaBurcSifa",
+    "sayi": "pb",
+    "yenilenme": "long"
+   },
+   "hedef": "allyOrSelf",
+   "menzilFt": 30,
+   "iyilestir": {
+    "3": "1d6"
+   },
+   "param": {
+    "burc": "basak"
+   },
+   "ad": "Burç Ruhu: Başak",
+   "not": "Yalnız Başak burcunu seçen Astrolog (`withImza` diğerlerinde eylemi ve kaynağı kaldırır).",
+   "surumMin": 231
   },
   "imza:imza_birlik/forge-bond": {
    "sinif": "imza_birlik",

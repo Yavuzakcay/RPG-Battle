@@ -79,6 +79,8 @@ import { celestialFeatures, withCelestial } from './celestial';
 import { withMorale } from './morale';
 import { karadulFeatures, withKaradul } from './karadul';
 import { imzaFeatures, imzaId, isImza, withImza } from './imza';
+import { burcBaslat, syncBurc } from './burc';
+import { burcKaynaklari, sheetBurc } from '../rules/burc';
 import { itemBag, itemSpells136, itemStat136, mergeBags, paketBag, weaponProps136, bumerangProps, type PaketBag, type WeaponProps136 } from './paket/bag';
 import { YAKINDA_VERSION } from './yakindaSurum';
 import { METIN_DUZELT2_VERSION } from './metinDuzelt2Surum';
@@ -526,7 +528,7 @@ function combatantFromSheetBase(
   // Görev K3: soy (soy büyüleri, karanlık görüş, Giant Ancestry); kaynaklar soya göre.
   const lineage = lineageOf(sheet);
   // F1: feat kaynakları (Magic Initiate'in uzun dinlenmede bir kez slotsuz büyüsü) sınıf kaynaklarına eklenir.
-  const resources = { ...(multi ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineage?.id, d.scores)
+  const resources = { ...burcKaynaklari(sheet, multi ? mcImpl().resources(sheet, d.modifiers, sheet.raceId, lineage?.id, d.scores)
     : classResources(sheet.classId, sheet.level, d.modifiers, sheet.raceId, lineage?.id, sheet.subclassId, d.scores)), ...featResources(sheet) };
   // Kaynakla slotsuz yapılan büyü her zaman hazır (Favored Enemy → Hunter's Mark).
   const freeSpells = Object.keys(resources).map((id) => resourceDef(id)?.freeSpell).filter((x): x is string => !!x);
@@ -739,6 +741,8 @@ function combatantFromSheetBase(
     ...((): Partial<Combatant> => { const f = [...kit.usable, ...lineageFeatures(lineage), ...soyFeatures(sheet, d.speed), ...celestialFeatures(sheet.raceId, sheet.level, sheet.celestialAwakening), ...views.flatMap(karadulFeatures), ...views.flatMap(imzaFeatures), ...boonFeatures(featEffects(sheetFeats(sheet)).traits)]; return f.length > 0 ? { features: f } : {}; })(),
     // Kuyruk K50: imza alt sınıfı (pasifler ve saldırı kancası; kural kapalıysa `withImza` etkisiz bırakır).
     ...((): Partial<Combatant> => { const v = views.find((x) => isImza(x.subclassId) && x.level >= 3); return v ? { imza: imzaId(v.subclassId) as string } : {}; })(),
+    // Görev ASTROLOG-BURC: seçili burç (230 ve altı savaşta `burcBaslat` siler).
+    ...((): Partial<Combatant> => { const b = sheetBurc(sheet); return b ? { burc: b } : {}; })(),
     // Görev P0: ek paket ilkelleri ve yaratıkları (veri savaşçıda; düğmeler/pasifler `withPaket`).
     // Görev MC4: çoklu sınıfta her sınıfın paket alt sınıfı kendi seviyesiyle (torbalar birleşir).
     ...((): Partial<Combatant> => { const bag = views.map((v) => paketBag(v)).reduce<PaketBag | undefined>((a, b) => (a && b ? mergeBags(a, b) : a ?? b), undefined); return bag ? { paket: bag } : {}; })(),
@@ -1250,6 +1254,8 @@ export function startBattle(
     const { freeSpellsPre94: old, ...rest } = p;
     return rules >= B94_VERSION ? rest as Combatant : { ...rest, freeSpells: { ...old, ...(p.freeSpells ?? {}) } } as Combatant;
   });
+  // Görev ASTROLOG-BURC (231+): Koç inisiyatif bonusu ve Boğa geçici canı.
+  participants = participants.map((p) => burcBaslat(p, rules));
   const rolled = participants.map((p) => {
     const tag = rollTag(rng, { kind: 'initiative', by: p.id, bonus: p.initiativeBonus });
     // Kuyruk 17 H: inisiyatif atılırken Incapacitated olan dezavantajlı atar (SRD 5.2.1 Incapacitated "Surprised");
@@ -1304,7 +1310,7 @@ export function startBattle(
   };
   // Kuyruk 24: Orman mekaniklerinin savaş başı kısmı (alarm grupları, kütük siperi, nehir; kural sürümü 3 ve Game Master anahtarı).
   // Kuyruk K48: Moral tam modu (ev kuralı + sürüm 20): karakterlere havuz; kapalıysa kayıtlı Moral alanı silinir.
-  const built = kendiMerkezliDugmeler(withPaket(withImza(withKaradul(withMorale(withSoy(withYurt(withCelestial(stripItemsWhenOff(map ? applyForestStart(state) : state)))))))));
+  const built = syncBurc(kendiMerkezliDugmeler(withPaket(withImza(withKaradul(withMorale(withSoy(withYurt(withCelestial(stripItemsWhenOff(map ? applyForestStart(state) : state))))))))));
   // Mekanik matris (sürüm 83+): durum bilmeyen save yolları için sürüm işareti baştan (sonra `syncAuras` korur; replay aynı).
   const m83 = matrisOn(built);
   const g96 = genel96On(built);

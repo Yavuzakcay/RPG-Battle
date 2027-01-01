@@ -1,0 +1,19 @@
+{
+ "note": "Görev ASTROLOG-BURC (kural sürümü 231+): Astrolog'un (Warlock, imza_astrolog) 3. seviye Burç Ruhu. Kullanıcının onayladığı ev kuralı; etkisi src/battle/burc.ts. `etki` süren etkinin alanları (Astrolog 0 HP ya da Incapacitated iken kalkar); dostFt: etki yalnız bu uzaklıkta dost varken; auraFt: etki bu yarıçaptaki dostlara da; isabet: turda bir ek hasar; menzilliIsabet, yardimFt, yuzme. Koç (inisiyatif) ve Boğa (geçici can) savaş başında; Başak'ın iyileştirmesi data/imza.json eylemi (`param.burc`). İkon public/burc/<id>.webp.",
+ "ozellik": "warlock/imza_astrolog:zodiac-spirit",
+ "varsayilan": "koc",
+ "burclar": [
+  {"id": "koc", "simge": "♈︎", "ad": {"tr": "Koç", "en": "Aries"}, "kisa": {"tr": "İnisiyatif zarına yeterlilik bonusunu eklersin.", "en": "Add your proficiency bonus to your initiative roll."}},
+  {"id": "boga", "simge": "♉︎", "ad": {"tr": "Boğa", "en": "Taurus"}, "kisa": {"tr": "Savaş başında Warlock seviyen kadar geçici can kazanırsın.", "en": "At the start of battle you gain temporary HP equal to your Warlock level."}},
+  {"id": "ikizler", "simge": "♊︎", "ad": {"tr": "İkizler", "en": "Gemini"}, "kisa": {"tr": "5 ft içinde bir dostun varken kurtulmalarına +1.", "en": "+1 to your saving throws while an ally is within 5 ft."}, "etki": {"saveMod": {"str": 1, "dex": 1, "con": 1, "int": 1, "wis": 1, "cha": 1}}, "dostFt": 5},
+  {"id": "yengec", "simge": "♋︎", "ad": {"tr": "Yengeç", "en": "Cancer"}, "kisa": {"tr": "AC +1.", "en": "+1 AC."}, "etki": {"ac": 1}},
+  {"id": "aslan", "simge": "♌︎", "ad": {"tr": "Aslan", "en": "Leo"}, "kisa": {"tr": "Sen ve 10 ft içindeki dostların Frightened kurtulmasını avantajlı atar.", "en": "You and allies within 10 ft have advantage on saves against Frightened."}, "etki": {"saveAdvAgainst": ["Frightened"]}, "auraFt": 10},
+  {"id": "basak", "simge": "♍︎", "ad": {"tr": "Başak", "en": "Virgo"}, "kisa": {"tr": "Bonus eylem: 30 ft içinde kendini ya da bir dostunu 1d6 iyileştirirsin; uzun dinlenmede yeterlilik bonusun kadar.", "en": "Bonus action: heal yourself or an ally within 30 ft for 1d6; uses equal to your proficiency bonus per long rest."}},
+  {"id": "terazi", "simge": "♎︎", "ad": {"tr": "Terazi", "en": "Libra"}, "kisa": {"tr": "Konsantrasyon kurtulmasına +2.", "en": "+2 to saves to maintain concentration."}, "etki": {"concBonusEk": 2}},
+  {"id": "akrep", "simge": "♏︎", "ad": {"tr": "Akrep", "en": "Scorpio"}, "kisa": {"tr": "Turda bir, silah ya da büyü saldırısı isabetine +1d4 Poison.", "en": "Once per turn, a weapon or spell attack hit deals +1d4 Poison."}, "isabet": {"zar": "1d4", "tur": "poison"}},
+  {"id": "yay", "simge": "♐︎", "ad": {"tr": "Yay", "en": "Sagittarius"}, "kisa": {"tr": "Menzilli silah ve büyü saldırılarında isabete +1.", "en": "+1 to hit with ranged weapon and ranged spell attacks."}, "menzilliIsabet": 1},
+  {"id": "oglak", "simge": "♑︎", "ad": {"tr": "Oğlak", "en": "Capricorn"}, "kisa": {"tr": "Yürüme hızın kadar tırmanma hızın olur; zorlu arazi seni yavaşlatmaz.", "en": "You have a climb speed equal to your speed, and difficult terrain does not slow you."}, "etki": {"climb": true, "zorluYok": true}},
+  {"id": "kova", "simge": "♒︎", "ad": {"tr": "Kova", "en": "Aquarius"}, "kisa": {"tr": "Yardım eylemini 30 ft uzaktan yaparsın.", "en": "You can take the Help action from 30 ft away."}, "yardimFt": 30},
+  {"id": "balik", "simge": "♓︎", "ad": {"tr": "Balık", "en": "Pisces"}, "kisa": {"tr": "Yürüme hızın kadar yüzme hızın olur, suda solursun ve Cold direncin olur.", "en": "You have a swim speed equal to your speed, you can breathe underwater, and you have Cold resistance."}, "etki": {"swim": true, "waterBreathing": true, "resist": ["cold"]}, "yuzme": true}
+ ]
+}

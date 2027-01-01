@@ -7,6 +7,7 @@
  * Saldırı ve büyü etkilerinin süreleri `data/condition-effects.json`'da.
  */
 import { adjacent3D, k73bOn } from './adjacency';
+import { burcYardimi } from './burc';
 import { adjacentFt } from '../rules/hexScale';
 import { saveDice } from './effectDice';
 import effectsJson from '../../data/condition-effects.json';
@@ -218,6 +219,9 @@ export function executeDodge(state: BattleState, actor: Combatant): CommandResul
 const near5 = (state: BattleState, a: Combatant, b: Combatant): boolean =>
   (k73bOn(state) ? adjacent3D(state, a, b) : adjacentFt(distance(a.pos as Offset, b.pos as Offset), state));
 
+/** Yardım menzili: 5 ft; Kova burcunda (Görev ASTROLOG-BURC, 231+) 30 ft. */
+const yardimda = (state: BattleState, a: Combatant, b: Combatant): boolean => near5(state, a, b) || burcYardimi(state, a, b);
+
 /** Yardım: eylem; bitişik düşmana karşı tarafının ilk saldırısı avantajlı, sonraki turunun başına dek. */
 export function executeHelp(state: BattleState, actor: Combatant, targetId: string, rng?: Rng, skill?: string): CommandResult {
   const target = state.combatants[targetId];
@@ -226,7 +230,7 @@ export function executeHelp(state: BattleState, actor: Combatant, targetId: stri
   // Kuyruk A6 (sürüm 35): bitişik dosta yardım = sarsarak uyandırma (Sleep, Hypnotic Pattern: "someone … takes an action
   // to shake it"); hasarla biten uyku sayaçları ve `shakeable` etkiler biter.
   if (target.side === actor.side && target.id !== actor.id && ruleVersion(state) >= 35) {
-    if (state.map && (!actor.pos || !target.pos || !near5(state, actor, target))) return fail('Sarsmak için dost bitişik olmalı.');
+    if (state.map && (!actor.pos || !target.pos || !yardimda(state, actor, target))) return fail('Sarsmak için dost bitişik olmalı.');
     const timers = (target.conditionTimers ?? []).filter((t) => t.wakeOnDamage && target.conditions.includes(t.condition));
     const effs = (target.effects ?? []).filter((e) => e.shakeable);
     // Ensnaring Strike: dostu sarmaşıktan kurtarma (Athletics).
@@ -241,7 +245,7 @@ export function executeHelp(state: BattleState, actor: Combatant, targetId: stri
   }
   if (target.side === actor.side) return fail('Yardım için bitişik bir düşman seç.');
   // Haritasız savaşta mesafe yok (yakın dövüş menzilinde sayılır).
-  if (state.map && (!actor.pos || !target.pos || !near5(state, actor, target))) return fail('Hedef düşman bitişik olmalı.');
+  if (state.map && (!actor.pos || !target.pos || !yardimda(state, actor, target))) return fail('Hedef düşman bitişik olmalı.');
   const spec: Spec = { condition: helpMark(actor.side), owner: 'source', end: 'turnStart' };
   // GENEL96: etiketin sonu `genel96.ts` `HELP_LABEL` (yardım edenin kendisi yararlanmaz; Stunning Strike ayrı).
   return finish(state, [timedCondition(state, target.id, spec, actor.id, `${actor.name}: Yardım`)]);
@@ -258,7 +262,7 @@ function executeHelpCheck(state: BattleState, actor: Combatant, target: Combatan
   if (!proficientIn(actor, skill)) return fail(`${helpKeyName(skill)}: yardım için bu beceride/alette yetkin olmalısın.`);
   if (target.id === actor.id || target.side !== actor.side) return fail('Kontrole yardım için 5 ft içinde bir dost seç.');
   if (isIncapacitated(target.conditions)) return fail(`${target.name} şu an kontrol yapamaz.`);
-  if (state.map && (!actor.pos || !target.pos || !near5(state, actor, target))) return fail('Kontrole yardım için dost 5 ft içinde olmalı.');
+  if (state.map && (!actor.pos || !target.pos || !yardimda(state, actor, target))) return fail('Kontrole yardım için dost 5 ft içinde olmalı.');
   const name = `${actor.name}: Yardım (${helpKeyName(skill)})`;
   return finish(state, [{ type: 'effect_added', targetId: target.id, effect: { id: `${HELP_CHECK_PREFIX}${actor.id}:${skill}`, name, sourceId: actor.id,
     // Yardım edenin sonraki tur başı (`untilSourceTurn`); yardım eden sırasını hiç oynamazsa (düştü, ayrıldı) en geç sonraki turun sonu.

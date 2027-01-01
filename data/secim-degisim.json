@@ -19,7 +19,7 @@
       "cantrip": { "seviye": 1 },
       "hazir": { "seviye": 1 },
       "invocations": { "seviye": 1 },
-      "secenek": { "warlock:mystic-arcanum/": { "seviye": 1 }, ":fiendish-resilience": { "dinlenme": "hepsi" } }
+      "secenek": { "warlock:mystic-arcanum/": { "seviye": 1 }, ":fiendish-resilience": { "dinlenme": "hepsi" }, ":zodiac-spirit": { "dinlenme": "hepsi" } }
     },
     "bard": {
       "cantrip": { "seviye": 1 },

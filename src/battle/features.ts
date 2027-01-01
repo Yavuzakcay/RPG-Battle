@@ -38,6 +38,7 @@ import { mechanicsAt } from './spellVersion';
 import { auraCoreOn, auraEnterEvents } from './auraCore';
 import { isAirborne } from './flight';
 import { swimsByTrait } from './flight';
+import { BURC_VURUS, burcIsabet, burcVurusu } from './burc';
 import { knowsWhere } from './sight';
 import { featuresOn, shiftGrant } from './shift';
 import { gap } from './body';
@@ -240,6 +241,10 @@ export function hitExtras(
   if (cel && !usedThisTurn(state, actor, 'celestial-strike')) { add('Göksel Uyanış', String(cel.bonus), cel.type); traitTurns['celestial-strike'] = turnKey(state); }
   // Görev CLERIC: Bestow Curse: lanetleyenin saldırı isabetlerine ek zar (silah ve büyü saldırısı).
   for (const e of target.effects ?? []) if (e.curseDamage && e.sourceId === actor.id) add(e.name, e.curseDamage.dice, e.curseDamage.type);
+  // Görev ASTROLOG-BURC (231+): Akrep: turda bir, silah ya da büyü saldırısı isabetine 1d4 Poison.
+  const burc = burcVurusu(actor, w?.weaponId === 'unarmed-strike');
+  // Çok ışınlı büyüde işaret önceki ışından gelir (`state` ışınlar arasında ilerler, `actor` büyünün başındaki hâli).
+  if (burc && !usedThisTurn(state, state.combatants[actor.id] ?? actor, BURC_VURUS)) { add(burc.ad, burc.zar, burc.tur); traitTurns[BURC_VURUS] = turnKey(state); }
   // Görev UC-ALT-SINIF (228+, Binbir Suret Kimliksiz): kandırılana ilk vuruş (silah ve büyü saldırısı).
   const suret = suretEk(state, actor, target);
   if (suret) add(suret.ad, suret.zar, suret.tur);
@@ -385,7 +390,7 @@ export function weaponAttackEvents(
   const vurus212 = { spell: !!option.spell, ...(option.weaponId ? { weaponId: option.weaponId } : {}) };
   const rolled = resolveAttack(
     {
-      attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
+      attackBonus: Math.min(option.isabetTavan ?? Infinity, option.attackBonus + itemAttackPlus(actor, option, k19i) - corrodedOf(actor, option) + m136.bonus + burcIsabet(actor, !!option.ranged)), targetAc, mode, ...(k19i && target.effects?.some((e) => e.noCrit) ? { noCrit: true } : {}), damage: swap?.dice ?? option.damage, autoCritical: isAutoCritical(target.conditions, withinFiveFt(state, actor, target, !option.ranged)) || kissReady(state, actor, target, option),
       // Kuyruk K54c: Yazgı Mührü: mühürlüye turun ilk saldırısı kendiliğinden isabet (kritik değil).
       extra: sealed ? [{ label: 'Yazgı Mührü', die: 'hit', sign: 1, reroll: 'success' }, ...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)] : [...attackDice(actor), ...hedefEkZarlari(state, actor, target, vurus212)],
       // Kuyruk MB1 (68+, B23): binekte tek elle tutulan Lance (diğer el dolu) iki elli sayılmaz: Great Weapon Fighting yok.

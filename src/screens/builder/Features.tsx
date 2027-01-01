@@ -26,6 +26,8 @@ import type { SubclassDef } from '../../data/types';
 import { wishPickKey } from '../../battle/paket/bag';
 import { getLang, t } from '../../i18n';
 import { Fold, InfoPop, InfoTip } from './shared';
+import { BurcSecici } from './BurcSecici';
+import { BURC_KEY } from '../../rules/burc';
 import { GlyphBadges, GlyphText } from '../../ui/glyph/Glyph';
 import { actionGlyph } from '../../ui/glyph/glyphs';
 
@@ -245,7 +247,8 @@ export function FeaturesPanel(props: {
           {packOff && <span className="feature-tag pack-off">{W.packOffTag}</span>}
         </span>
         {sum && <small className="feature-sum"><GlyphText text={sum} /></small>}
-        {f.mechanic?.options && (
+        {f.key === BURC_KEY && <BurcSecici ad={f.name} secili={props.choices[f.key]} onSec={(id) => props.onChoose(f.key, id)} />}
+        {f.mechanic?.options && f.key !== BURC_KEY && (
           <select aria-label={f.name} value={props.choices[f.key] ?? f.mechanic.default ?? f.mechanic.options[0]?.id}
             onChange={(e: { target: { value: string } }) => props.onChoose(f.key, e.target.value)}>
             {f.mechanic.options.map((o) => <option key={o.id} value={o.id}>{T.featureOption[o.id] ?? o.id}</option>)}

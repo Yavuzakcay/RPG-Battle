@@ -35,6 +35,7 @@ import { buyuKimlikle } from '../data';
 import { homeSide, syncAllegiance } from './allegiance';
 import { POSSESS_FLOOR } from './possessionCore';
 import { syncAuras } from './auras';
+import { syncBurc } from './burc';
 import { TESLIM_FLOOR } from './teslimSurum';
 import { applyFloorChange } from './floorState';
 import { globalRule } from './ruleControl';
@@ -565,6 +566,7 @@ function applyEventCore(state0: BattleState, event0: BattleEvent): BattleState {
     s = trackPools(state, s, event);
     s = syncAllegiance(s);
     s = syncAuras(s);
+    s = syncBurc(s);
     s = syncDominatedReactions(s);
     s = syncRiders(s, state);
     s = syncAuthority(s);

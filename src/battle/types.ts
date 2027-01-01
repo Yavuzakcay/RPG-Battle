@@ -189,6 +189,10 @@ export interface ActiveEffect {
   breakOnDamageTypes?: string[];
   /** Görev YZ-DUZELT (114; paket `koruma.konsantrasyonBonusu`): konsantrasyon kurtulmasına sabit ek (Kör Nokta Cübbesi +3; en büyüğü). */
   concBonus?: number;
+  /** Görev ASTROLOG-BURC (231+): eşyanın `concBonus`'una eklenen konsantrasyon bonusu (Terazi). */
+  concBonusEk?: number;
+  /** Görev ASTROLOG-BURC (231+): zorlu arazi yavaşlatmaz (Oğlak; `moveCostFn`). */
+  zorluYok?: boolean;
   /**
    * Görev BOSS-ESYA-KANCA (113; `paket/p113.ts`): eşya kancalarının işaretleri. `perde`: hasar veren saldırı/büyüden sonra bu
    * görünmezlik turun sonunda açılır (Zihin Perdesi; `acilir` işaretlendi); `suret`: sahibinin sonraki tur başında patlayan
@@ -1045,6 +1049,8 @@ export interface Combatant {
   freeSpellsPre94?: Record<string, string>;
   /** Kuyruk K50: imza alt sınıfı (`data/imza.json`; pasifler, saldırı kancası). */
   imza?: string;
+  /** Görev ASTROLOG-BURC (231+): seçili burç (`data/burclar.json`, `burc.ts`); ruh yalnız görünür, savaşçı değildir. */
+  burc?: string;
   /** Görev UC-ALT-SINIF (Glargin): midenin kapasitesi (CON puanı); kalan yer `resources.imzaMide`. */
   mideEnCok?: number;
   /** PAKET-DUZELT-156 (156+ savaş başı, `withImza`): çoklu sınıfta bütün imza alt sınıfları (iki ve üstüyse; ilki `imza`). */

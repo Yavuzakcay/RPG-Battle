@@ -158,7 +158,7 @@ export function withImza(state: BattleState): BattleState {
     if (hepsi) c = { ...c, imzalar: hepsi };
     const old = v < K54_VERSION;
     const feats0 = c.features ?? [];
-    const feats = feats0.filter((f) => specLive(IMZA_SPECS[f.key], v));
+    const feats = feats0.filter((f) => specLive(IMZA_SPECS[f.key], v) && (!IMZA_SPECS[f.key]?.param?.burc || IMZA_SPECS[f.key]?.param?.burc === c.burc));
     if (feats.length !== feats0.length) c = { ...c, features: feats };
     const adds: ActiveEffect[] = pasifler(c).filter((p) => typeof p.etki.name === 'string' && !(old && p.k54) && v >= (p.surumMin ?? 0))
       .map((p) => {

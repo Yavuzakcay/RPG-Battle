@@ -57,6 +57,7 @@ import { a2Of } from './ridersA2';
 // Görev KALE-DONGU-DUZELT: kapı koruması kayıtla (`kaleKapi.ts` `registerGateGuard`); doğrudan içe aktarma döngü kuruyordu.
 import { moduleSlots } from './moduleHooks';
 import { alanda166 } from './mesafe166';
+import { burcIsabet } from './burc';
 
 const sizeOf = (s: BattleState) => ({ cols: s.map?.tiles[0]?.length ?? 0, rows: s.map?.tiles.length ?? 0 });
 const tileOf = (s: BattleState, h: Offset) => terrainOf(s.map?.tiles[h.row]?.[h.col] ?? '#');
@@ -199,7 +200,7 @@ export function executeAttackObject(state: BattleState, actor: Combatant, object
   if (gateWhy) return fail(gateWhy);
   // Kuyruk S1 (Faerie Fire): parlayan nesneye saldırı avantajlı.
   const lit = obj.outlined !== undefined && obj.outlined >= state.round;
-  const r = resolveAttack({ attackBonus: option.attackBonus, targetAc: def.ac, mode: lit ? 'advantage' : 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
+  const r = resolveAttack({ attackBonus: option.attackBonus + burcIsabet(actor, !!option.ranged), targetAc: def.ac, mode: lit ? 'advantage' : 'normal', damage: option.damage, autoCritical: false }, rollTag(rng, { by: actor.id }));
   // Kuyruk 19 (srdK19 Siege Monster): nesnelere ve yapılara çift hasar.
   const dealt = (r.hit ? (r.damage?.total ?? 0) + nesneEkHasari(state, actor, option, r.critical, rng) : 0) * (actor.traits?.includes('siege-monster') ? 2 : 1);
   const roll = { d20: r.d20.kept, total: r.total, ac: def.ac, hit: r.hit };

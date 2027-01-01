@@ -340,23 +340,26 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
   useEffect(() => {
     if (!classInfo.ready) return;
     // Görev BOSS-IMZA-GORSEL: adı değişen eşyalar (Kaltakkıran → Hex'in zırhı, kılıç Kaltakkıran) eski kayıtta yeni ada çevrilir.
-    const { migrateItemNames, migrateLineages, repairSlots } = hazirIsler();
+    const { migrateItemNames, migrateLineages, migrateBurc, repairSlots } = hazirIsler();
     const m = { list: migrateItemNames(characters) };
     // Görev K3: soyu boş (ya da bulunmayan) Elf/Gnome/Goliath/Tiefling/Dragonborn karakterlere ilk soy (bir kerelik not).
     // Görev KUSANMA: büyülü zırh giyilen zırhın yerine geçer, büyülü silah kendi başına silah (hiçbir eşya silinmez; bir kerelik not).
     const kus = kusanmaImpl()?.gecis(m.list) ?? { list: m.list, notlar: [] };
     const g = migrateLineages(kus.list);
     // H-SLOT: eski kayıtlı durumda (slot en çoğu yok) slotlar sınıf ve seviyenin tablosuna tamamlanır.
-    const r = repairSlots(g.list);
+    // Görev ASTROLOG-BURC: burcu seçilmemiş eski Astrolog Koç olur (seçim kayda yazılır; bir kerelik not).
+    const burc = migrateBurc(g.list);
+    const r = repairSlots(burc.list);
     // Kuyruk AS1a: soyu isteğe bağlı türdeki eski kayıtlar soysuz kalır; her karakter için yalnızca bir kez bildirilir.
     const pick = newPendingLineages(g.pending);
     if (kus.list === characters && g.assigned.length === 0 && r.list === g.list && pick.length === 0) return;
     store(r.list);
-    if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0 && kus.notlar.length === 0) return;
+    if (g.assigned.length === 0 && r.repaired.length === 0 && pick.length === 0 && kus.notlar.length === 0 && burc.adlar.length === 0) return;
     const W = t().builder.wiz;
     setSubclassNotice([
       kus.notlar.length ? W.kusanmaGecis(kus.notlar.map(({ ad, not }) => { const c = not.canta.join(', '); return [not.giyilen ? W.kusanmaGiydi(ad, not.giyilen, c) : not.kalan ? W.kusanmaKaldi(ad, not.kalan, c) : c ? W.kusanmaCanta(ad, c) : '', not.taslar ? W.tasDondu(not.taslar.join(', '), ad) : ''].filter(Boolean).join(' '); }).join(' ')) : '',
       g.assigned.length ? t().common.lineageAssigned(g.assigned.map((a) => `${a.name}: ${a.lineage}`).join(', ')) : '',
+      burc.adlar.length ? t().common.burcAssigned(burc.adlar.join(', ')) : '',
       r.repaired.length ? t().common.slotsRepaired(r.repaired.join(', ')) : '',
       pick.length ? t().common.lineagePick(pick.map((p) => `${p.name} (${p.race})`).join(', ')) : '',
     ].filter(Boolean).join(' '));
@@ -425,7 +428,9 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         gmCopy={!!screen.kopyaOda} {...(screen.seviye ? { seviyeOnerisi: screen.seviye } : {})}
         takenNames={screen.kopyaOda ? [] : characters.filter((x) => x.id !== screen.character.id).map((x) => x.sheet.name)}
         onCancel={() => setScreen(screen.kopyaOda ? { name: 'oda', roomId: screen.kopyaOda } : geri())}
-        onSave={(c) => {
+        onSave={(c0) => {
+          // Görev ASTROLOG-BURC: görünen varsayılan burç (Koç) kaydedilince karaktere yazılır.
+          const c = hazirIsler().migrateBurc([c0]).list[0] ?? c0;
           const kopyaOda = screen.kopyaOda;
           if (kopyaOda) {
             // Kopya Game Master'ın karakter deposuna yazılmaz: oda kaydına ve (çevrimiçiyse) sahibine.

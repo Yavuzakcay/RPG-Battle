@@ -1623,7 +1623,7 @@ export interface FeatureMechanic {
     /** Görev B93: büyü kitabından seçilir ve her zaman hazırdır (hazır sayısına girmez; Spell Mastery, Signature Spells). */ fromBook?: boolean;
     /** Görev B93: yalnız bu yapım süresindeki büyü (Spell Mastery: Action). */ castingTime?: string }>;
   /** Görev F: oyuncunun seçtiği seçenek (Hunter's Prey, Defensive Tactics): her biri bir işaret; `default` seçilmediyse. */
-  options?: Array<{ id: string; trait: string; armor?: Array<'light' | 'medium' | 'heavy' | 'shield'>; martialWeapons?: boolean; cantrips?: number; resist?: string[];
+  options?: Array<{ id: string; /** Yoksa işaretsiz seçenek (Burç Ruhu: `src/rules/burc.ts`). */ trait?: string; armor?: Array<'light' | 'medium' | 'heavy' | 'shield'>; martialWeapons?: boolean; cantrips?: number; resist?: string[];
     /** Görev DRUID: seçeneğe bağlı her zaman hazır büyüler (arazi) ve Nature's Ward direnci. */
     alwaysPrepared?: Record<string, string[]>; ward?: string }>;
   default?: string;

@@ -499,6 +499,8 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
   // KQ6-8 (sürüm 82): yüzücü canavar için su altıgenleri (derin, sığ, nehir) zorlu zemin değil.
   const swimmer = !!actor.swimFt && yuzmeOn(state);
   const freeMove = !!actor.effects?.some((e) => e.freeMove || e.burrow);
+  // Görev ASTROLOG-BURC (231+): Oğlak: zorlu arazi (batak ve derin kar dahil) yavaşlatmaz.
+  const zorluYok = !!actor.effects?.some((e) => e.zorluYok);
   // Görev GEM-TAM Faz 1 (132+): Omega Toprak Bükme (yürüyerek): zorlu arazi yok, su/çukur/uçurum yok.
   const earthBend = !flying && !aloft && gemToprakBukme(state, actor);
   // Kuyruk K54b: Mevzi İşareti / Yol aç / Kuşbakışı Plan: korunan altıgende zor zemin yok.
@@ -608,12 +610,12 @@ function hexCostFn(state: BattleState, actor: Combatant, dyn?: AltRef): (h: Offs
     // Kuyruk 19: Freedom of Movement: zorlu arazi etkilemez.
     // GEM-TAM Faz 1 (132+): Toprak Bükme suya (sığ, derin, nehir) ve boşluğa (çukur; uçurum zaten kapalı) geçemez; batak çamur topraktır.
     if (earthBend && ((isLiquidTile(t0) && t0.rule !== 'bog') || t0.rule === 'pitFall')) return null;
-    const free = freeMove || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
+    const free = freeMove || zorluYok || earthBend || (!!ward && ward(h)) || (!!yol && yol(h));
     const t1 = (walker && isLiquidTile(t0)) || ((free || (iceWalk && (t0.char === 'i' || t0.char === 'q')) || (plantWalk && plantChar(t0.char)) || (swimmer && swimTile(t0.char)) || (!!easyTiles && easyTiles.has(t0.char)) || (!!kolayNesne && kolayNesne(h)) || (z226 && kucukEsya(state, actor, h))) && t0.movement === 'difficult') ? { ...t0, movement: 'normal' as const, ...(walker && isLiquidTile(t0) ? { rule: undefined } : {}) } : t0;
     const t = dikler && !free && t1.movement === 'normal' && dikRampada(state, h) ? { ...t1, movement: 'difficult' as const } : t1;
     const wall = (!!phase && t.movement === 'blocked' && !t.outOfBounds && !t.flyersPass && enterCost(t, flying) === null) || (squeeze && doorAt(h));
     const terrain = wall ? through : overTop || climbOver ? 1 : lavGir && t.movement === 'deadly' ? 1 : hov && t.movement === 'deadly' ? null : enterCost(t, flying);
-    const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, !!easyTiles && easyTiles.has(t0.char), karda);
+    const base0 = terrain === null || flying || wall || (walker && isLiquidTile(t0)) ? terrain : mapEnterCost(state, prev, h, terrain, climber || !!hstep, zorluYok || (!!easyTiles && easyTiles.has(t0.char)), zorluYok || karda);
     const base = base0 === null ? null : base0 + lift;
     const enemy = enemyFor(hexKey(h));
     const zc0 = handsOut ? (((z) => (z === null ? null : Math.max(z, interposeCost(state, actor, h))))(zoneCost(h))) : zoneCost(h);

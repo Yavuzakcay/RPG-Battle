@@ -269,7 +269,7 @@ export function classKit(classId: string, level: number, subclassId?: string, ch
     if (idTrait && m.status !== 'none' && !kit.traits.includes(idTrait)) kit.traits.push(idTrait);
     if (m.options && m.status !== 'none') {
       const pick = m.options.find((o) => o.id === choices[f.key]) ?? m.options.find((o) => o.id === m.default) ?? m.options[0];
-      if (pick && !kit.traits.includes(pick.trait)) kit.traits.push(pick.trait);
+      if (pick?.trait && !kit.traits.includes(pick.trait)) kit.traits.push(pick.trait);
       for (const r of pick?.resist ?? []) if (!kit.resist.includes(r)) kit.resist.push(r);
       for (const [l, names] of Object.entries(pick?.alwaysPrepared ?? {})) {
         if (level >= Number(l)) for (const n of names) if (!kit.alwaysPrepared.includes(n)) kit.alwaysPrepared.push(n);
