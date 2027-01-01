@@ -14,7 +14,7 @@
 | Tür | 10 | 10 | 0 | 0 | jeton 10 |
 | Alt soy | 41 | 34 | 7 | 0 | jeton 41 |
 | Sınıf | 12 | 12 | 0 | 0 | jeton 12 |
-| Alt sınıf | 124 | 121 | 3 | 0 | jeton 124 |
+| Alt sınıf | 124 | 124 | 0 | 0 | jeton 124 |
 | Eldritch Invocation | 28 | 0 | 0 | 28 | yedek 28 |
 | Metamagic | 10 | 0 | 0 | 10 | yedek 10 |
 | Feat | 17 | 0 | 0 | 17 | yedek 17 |
@@ -24,9 +24,9 @@
 | Harita nesnesi | 34 | 34 | 0 | 0 | efekt 34 |
 | Büyü alanı (savaşta) | 36 | 36 | 0 | 0 | efekt 36 |
 | Zar teması | 80 | 80 | 0 | 0 | ikon 80 |
-| **Toplam** | **2451** | **2251** | **18** | **182** | |
+| **Toplam** | **2451** | **2254** | **15** | **182** | |
 
-Dungeondex denetimi: Dungeondex'in 2260 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 120 satır.
+Dungeondex denetimi: Dungeondex'in 2260 kaydının hepsi eşlemede, her `ref` çözülüyor (public/ dosyası ya da `yedekler` anahtarı): sorun 0. CSV 117 satır.
 
 ## Eksik ve düzeltilecek
 
@@ -1305,7 +1305,7 @@ Jeton: `public/monsters/<kimlik>.webp` (256×256; `monsterAvatar`). **557/330 do
 | `celestial/kirik-kanat` | var | kanat (celestial-kirik-kanat) |
 
 - **Sınıf:** 12/12 sınıf-genel jeton. Eldritch Invocation (28) ve Metamagic (10) DUNGEONDEX-DUZEN'den beri ayrı Dungeondex kategorisi, görselsiz (glif; bkz. g).
-- **Alt sınıf:** 124 (jeton tabloları `data/<sınıf>-jeton.json`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton 121/124, yedek 0**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik 0/124** bu ortamda (yerel `icerik/`); tarayıcıda `icerik/` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).
+- **Alt sınıf:** 124 (jeton tabloları `data/<sınıf>-jeton.json`; Barış Alanı kaldırıldı, Birlik Manastırı hücresini paylaşırdı). **Gerçek jeton 124/124, yedek 0**; her alt sınıfın kendi hücresi ve 10 tür × izinli cinsiyet jetonu var (cinsiyet kısıtı: Karadul yalnız kadın, İmparator yalnız erkek; ikinci form: Pehlivan 10+). **İçerik eksik 0/124** bu ortamda (yerel `icerik/`); tarayıcıda `icerik/` yoksa yalnız 12 bizim alt sınıf yüklenir (108/120 "içerik eksik"), jeton yine çözülür (jeton tablosu içerikten bağımsız).
 
 ## (e) Durumlar, yüzeyler, nesneler, alanlar, zar temaları
 

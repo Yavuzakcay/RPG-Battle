@@ -2,6 +2,13 @@
 
 Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
+## 2027-01-01 — UC-ALT-GORSEL: Dans Koleji, Binbir Suret ve Glargin görselleri (yalnız görünüm)
+
+- 60 jeton: Dans = bard ID10, Binbir Suret = warlock WL-12, Glargin = warlock WL-13 (yeni hücreler; var olan jetona yazılmadı). Kesim `scripts/jeton-uc-alt-gorsel.py`.
+- Ten maskesi 42 jeton (`data/maske-duzelt.json`; kırmızı elbise, kuşak ve kastanyet tende değil), Dragonborn pul maskesi ve kanat kökü 6, Celestial hale konumu 6 (yalnız yeni kayıtlar eklendi).
+- 3 yadigâr ikonu (güç yok) ve 6 gövde ikonu (L6, L7). Kemer tokasının fırça izli kayış uçları manifestte `zeminBoya` ile kesildi (`scripts/esya-ikon.mjs`: dikdörtgene isteğe bağlı beşinci değer, renk). Gövde sayfasında `sınıf/altsınıf` sahibi sayfanın sınıfını ezer.
+- Kural sürümü ve kayıt sürümü değişmedi.
+
 ## GLARGIN-MIDE: midede bağışıklık, direnç ve Geğirti (kural sürümü 229)
 
 **İstek (kullanıcı, 2026-12-31):** Glargin'in mide kuralına iki ek; 228 ve altı aynen. (1) Bağışıklık ve direnç mide hesabından önce, dolu ve boş midede aynı: bütün hasar türlerine ve durumlarına bağışık büyü işlemez ve mideye gitmez; bağışık parça sayılmaz; kalan bütün hasar türlerine dirençliyse yarı yer (yukarı, en az 1); yutma sınırı ve Hazım gerçek seviyeden. (2) 6. seviyede Geğirti (EN Belch): bonus eylemle yeterlilik bonusu kadar yer (en çok midedeki), kısa ya da uzun dinlenmede bir kez; yapay zekâ en çok 3 boş yer kaldıysa ve büyü yapabilen düşman varsa kullanır. (3) Kart ve günlük metinleri; Binbir Suret'in Kimliksiz kartında "Charmed olmazsın; bu, hasara karşı koruma sağlamaz."

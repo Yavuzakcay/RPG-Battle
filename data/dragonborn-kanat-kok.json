@@ -215,6 +215,10 @@
    116,
    172
   ],
+  "erkek-bard-ID10": [
+   89,
+   172
+  ],
   "erkek-bard-ID3": [
    105,
    159
@@ -479,6 +483,14 @@
    119,
    172
   ],
+  "erkek-warlock-WL-12": [
+   114,
+   183
+  ],
+  "erkek-warlock-WL-13": [
+   116,
+   180
+  ],
   "erkek-warlock-WL-2": [
    98,
    165
@@ -574,6 +586,10 @@
   "kadin-bard-ID1": [
    129,
    182
+  ],
+  "kadin-bard-ID10": [
+   73,
+   168
   ],
   "kadin-bard-ID4": [
    99,
@@ -810,6 +826,14 @@
   "kadin-warlock-WL-11": [
    112,
    182
+  ],
+  "kadin-warlock-WL-12": [
+   113,
+   170
+  ],
+  "kadin-warlock-WL-13": [
+   112,
+   168
   ],
   "kadin-warlock-WL-2": [
    91,

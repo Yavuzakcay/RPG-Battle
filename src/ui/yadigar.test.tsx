@@ -20,17 +20,14 @@ const SINIFLAR = data.siniflar as Record<string, Record<string, YadigarKaydi>>;
 const KAYIT = Object.entries(SINIFLAR).flatMap(([c, m]) => Object.entries(m).map(([s, k]) => ({ c, s, k })));
 const esyalar = (k: YadigarKaydi) => [k.subclassRelic, ...(k.ek ?? [])];
 
-/** Görev UC-ALT-SINIF: ikonu henüz çizilmemiş alt sınıflar (kart yadigâr bölümünü çizmez); ikon gelince buradan silinir. */
-const IKON_BEKLEYEN = ['bard/imza_dans', 'warlock/imza_binbir_suret', 'warlock/imza_glargin'];
-
 describe('Alt sınıf yadigârları', () => {
-  it('ikonu bekleyen üçü dışında bilinen 124 alt sınıfın her birinin bir yadigârı var, fazlası yok', () => {
+  it('bilinen 124 alt sınıfın her birinin bir yadigârı var, fazlası yok', () => {
     const b = new Set<string>();
     for (const [yol, p] of Object.entries(PAKET)) for (const s of p.subclasses ?? []) b.add(`${ad(yol).replace(/^ek-|\.json$/g, '')}/${s.id}`);
     for (const s of (imza as { altSiniflar: Array<{ id: string; class: string }> }).altSiniflar) b.add(`${s.class}/${s.id}`);
     b.add(`druid/${(karadul as { subclass: { id: string } }).subclass.id}`);
     expect(b.size).toBe(124);
-    expect(KAYIT.map((x) => `${x.c}/${x.s}`).sort()).toEqual([...b].filter((x) => !IKON_BEKLEYEN.includes(x)).sort());
+    expect(KAYIT.map((x) => `${x.c}/${x.s}`).sort()).toEqual([...b].sort());
   });
   it('her ikonun 256 ve 96 px dosyası var, aynı ikon iki yerde kullanılmaz', () => {
     const ikon = KAYIT.flatMap(({ k }) => [...esyalar(k), ...(k.asa ? [k.asa] : [])].map((o) => o.ikon));

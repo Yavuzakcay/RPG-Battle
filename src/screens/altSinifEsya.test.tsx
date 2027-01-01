@@ -79,17 +79,15 @@ describe('veri', () => {
 });
 
 describe('önerilen donanım', () => {
-  /** Görev UC-ALT-SINIF: yadigâr ikonu bekleyen üç alt sınıf (yadigâr kaydı yok). */
-  const YENI: Record<string, string[]> = { bard: ['imza_dans'], warlock: ['imza_binbir_suret', 'imza_glargin'] };
   /** GLARGIN-MIDE: elleri boş dövüşen alt sınıf: ana silah boş; küçük asa ve Katlanır Kalkan önerilir. */
   const BOS_ELLI = ['imza_glargin'];
-  const TUM = () => classes.flatMap((c) => [...Object.keys(KAYIT[c.id]!), ...(YENI[c.id] ?? [])].map((a) => [c.id, a] as const));
+  const TUM = () => classes.flatMap((c) => Object.keys(KAYIT[c.id]!).map((a) => [c.id, a] as const));
   it.each([1, 3, 5, 11, 17, 20])('124 alt sınıf, %i. seviye: dört yer dolu, yetkin, sayı ve uyum sınırı aşılmaz, taş yalnız kendi silahına', (L) => {
     expect(TUM()).toHaveLength(124);
     for (const [cls, alt] of TUM()) {
       const ad = `${cls}/${alt} ${L}`, c = yeni(cls, alt, L), s = c.sheet, acik = acikAltSiniflar(s).length > 0;
       expect([s.subclassId, acik], ad).toEqual([alt, L >= 3]);
-      if (!YENI[cls]?.includes(alt)) expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
+      expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
       expect(sorun(c), ad).toEqual([]);
       expect(isAutoKit(c), ad).toBe(true);
       // Katlanır Kalkan'ın evreleri 4 (11+) ve 6 (17+).
@@ -144,7 +142,7 @@ describe('önerilen donanım', () => {
     const ROGUE: Record<string, string[]> = { suikastci: ['duelist-rapier', 'wrist-blade'], kasif: ['shadow-whip', 'throwing-dagger'], imza_infazci: ['headsman-axe', 'throwing-dagger'], taktisyen: ['wayfarer-staff', 'throwing-dagger'], 'psisik-hancerler-kirpi': ['duelist-rapier', 'crystal-dagger'], illuzyonist: ['shadow-whip', 'crystal-dagger'] };
     for (const a of Object.keys(KAYIT.rogue!)) expect(say('rogue', a), a).toEqual([...(ROGUE[a] ?? ['duelist-rapier', 'throwing-dagger']), KOL]);
     for (const a of Object.keys(KAYIT.sorcerer!)) expect(say('sorcerer', a), a).toEqual(['eye-medallion', W, KOL]);
-    for (const a of Object.keys(KAYIT.warlock!)) expect(say('warlock', a), a).toEqual([['muhterem', 'paradoks'].includes(a) ? 'arcane-staff' : a === 'imza_astrolog' ? 'eye-medallion' : 'pact-blade', W, KOL]);
+    for (const a of Object.keys(KAYIT.warlock!)) expect(say('warlock', a), a).toEqual([['muhterem', 'paradoks'].includes(a) ? 'arcane-staff' : a === 'imza_astrolog' ? 'eye-medallion' : BOS_ELLI.includes(a) ? '' : 'pact-blade', W, KOL]);
     for (const a of Object.keys(KAYIT.wizard!)) expect(say('wizard', a), a).toEqual(['arcane-staff', a === 'kilic-sarkisi-ogretisi' ? 'flying-sword' : W, KOL]);
     // Alt sınıf açılmadan önce sınıfın kendi takımı.
     for (const c of ['fighter', 'paladin']) for (const L of [1, 2]) expect(aileler(yeni(c, undefined, L).sheet), `${c} ${L}`).toEqual(['knight-sword', 'chakram', K]);

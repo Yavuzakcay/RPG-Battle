@@ -51,7 +51,9 @@
   "gulyabani": "WL-8",
   "paradoks": "WL-9",
   "ruhsar": "WL-10",
-  "imza_astrolog": "WL-11"
+  "imza_astrolog": "WL-11",
+  "imza_binbir_suret": "WL-12",
+  "imza_glargin": "WL-13"
  },
  "hucreAdi": {
   "WL-1": "İblis Hamisi",
@@ -64,7 +66,9 @@
   "WL-8": "Gulyabani (dikey uzun hücre)",
   "WL-9": "Paradoks",
   "WL-10": "Ruhsar",
-  "WL-11": "Astrolog (imza)"
+  "WL-11": "Astrolog (imza)",
+  "WL-12": "Binbir Suret (imza)",
+  "WL-13": "Glargin (imza)"
  },
  "cozulemeyen": []
 }

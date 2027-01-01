@@ -5815,6 +5815,260 @@
      162
     ]
    ]
+  },
+  "human-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "human-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "human-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "human-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "human-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "human-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "elf-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "dwarf-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "dwarf-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "dwarf-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "dwarf-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel",
+   "include": [
+    [
+     150,
+     196,
+     190,
+     226
+    ]
+   ]
+  },
+  "dwarf-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "dwarf-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "gnome-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "orc-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "orc-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "orc-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "orc-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel"
+  },
+  "orc-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     60,
+     100,
+     100,
+     126
+    ]
+   ],
+   "not": "gri pelerin"
+  },
+  "orc-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "goliath-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     112,
+     86,
+     170,
+     134
+    ],
+    [
+     40,
+     232,
+     84,
+     248
+    ]
+   ],
+   "not": "gri gömlek ve ayakkabı parıltısı tenle aynı tonda: dışarıda"
+  },
+  "goliath-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     100,
+     80,
+     148,
+     100
+    ],
+    [
+     120,
+     130,
+     150,
+     150
+    ]
+   ],
+   "not": "pelerin tokası ve kemer tokası"
+  },
+  "goliath-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "goliath-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [],
+   "include": [
+    [
+     140,
+     190,
+     170,
+     232
+    ],
+    [
+     62,
+     222,
+     92,
+     238
+    ]
+   ],
+   "not": "etek altındaki bacaklar"
+  },
+  "goliath-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "goliath-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "tiefling-erkek-bard-ID10": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     72,
+     150,
+     175,
+     202
+    ]
+   ],
+   "not": "kırmızı kuşak ten değil"
+  },
+  "tiefling-erkek-warlock-WL-12": {
+   "neden": "uc-alt-gorsel"
+  },
+  "tiefling-erkek-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
+  },
+  "tiefling-kadin-bard-ID10": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     64,
+     166,
+     214,
+     206
+    ],
+    [
+     100,
+     130,
+     150,
+     165
+    ],
+    [
+     100,
+     96,
+     114,
+     122
+    ],
+    [
+     96,
+     44,
+     122,
+     70
+    ]
+   ],
+   "not": "kırmızı elbise ve saç çiçeği ten değil",
+   "include": [
+    [
+     165,
+     200,
+     178,
+     226
+    ],
+    [
+     90,
+     218,
+     101,
+     232
+    ]
+   ]
+  },
+  "tiefling-kadin-warlock-WL-12": {
+   "neden": "uc-alt-gorsel",
+   "exclude": [
+    [
+     108,
+     186,
+     185,
+     245
+    ],
+    [
+     84,
+     155,
+     104,
+     168
+    ]
+   ],
+   "not": "paltonun kırmızı astarı ve kol ağzı"
+  },
+  "tiefling-kadin-warlock-WL-13": {
+   "neden": "uc-alt-gorsel"
   }
  },
  "ayri": [
@@ -5968,6 +6222,15 @@
    ],
    "tohum": 871,
    "px": 1949
+  },
+  "dwarf-erkek-bard-ID10": {
+   "ref": [
+    79.6,
+    21.2,
+    30.7
+   ],
+   "tohum": 1056,
+   "px": 2051
   },
   "dwarf-erkek-bard-ID2": {
    "ref": [
@@ -6806,6 +7069,24 @@
    "tohum": 1146,
    "px": 1822
   },
+  "dwarf-erkek-warlock-WL-12": {
+   "ref": [
+    80.1,
+    20.0,
+    30.5
+   ],
+   "tohum": 1105,
+   "px": 2236
+  },
+  "dwarf-erkek-warlock-WL-13": {
+   "ref": [
+    79.7,
+    21.4,
+    29.1
+   ],
+   "tohum": 1068,
+   "px": 1917
+  },
   "dwarf-erkek-warlock-WL-2": {
    "ref": [
     77.0,
@@ -7227,6 +7508,15 @@
    ],
    "tohum": 2052,
    "px": 3204
+  },
+  "dwarf-kadin-bard-ID10": {
+   "ref": [
+    78.4,
+    24.2,
+    29.5
+   ],
+   "tohum": 2091,
+   "px": 6467
   },
   "dwarf-kadin-bard-ID2": {
    "ref": [
@@ -8065,6 +8355,24 @@
    "tohum": 2147,
    "px": 2602
   },
+  "dwarf-kadin-warlock-WL-12": {
+   "ref": [
+    79.6,
+    22.5,
+    29.0
+   ],
+   "tohum": 2223,
+   "px": 3545
+  },
+  "dwarf-kadin-warlock-WL-13": {
+   "ref": [
+    78.4,
+    24.7,
+    29.6
+   ],
+   "tohum": 2228,
+   "px": 3226
+  },
   "dwarf-kadin-warlock-WL-2": {
    "ref": [
     76.7,
@@ -8397,6 +8705,15 @@
    "tohum": 382,
    "px": 2040
   },
+  "elf-erkek-bard-ID10": {
+   "ref": [
+    77.9,
+    24.8,
+    31.8
+   ],
+   "tohum": 2369,
+   "px": 2449
+  },
   "elf-erkek-bard-ID7": {
    "ref": [
     76.8,
@@ -8551,6 +8868,24 @@
    "bos": true,
    "px": 0
   },
+  "elf-erkek-warlock-WL-12": {
+   "ref": [
+    77.9,
+    24.2,
+    32.6
+   ],
+   "tohum": 3092,
+   "px": 2261
+  },
+  "elf-erkek-warlock-WL-13": {
+   "ref": [
+    77.9,
+    24.8,
+    32.8
+   ],
+   "tohum": 2439,
+   "px": 2377
+  },
   "elf-erkek-warlock-WL-2": {
    "ref": [
     77.6,
@@ -8590,6 +8925,15 @@
    ],
    "tohum": 387,
    "px": 1935
+  },
+  "elf-kadin-bard-ID10": {
+   "ref": [
+    80.3,
+    21.1,
+    28.0
+   ],
+   "tohum": 2260,
+   "px": 3951
   },
   "elf-kadin-bard-ID7": {
    "ref": [
@@ -8745,6 +9089,24 @@
    "bos": true,
    "px": 0
   },
+  "elf-kadin-warlock-WL-12": {
+   "ref": [
+    80.1,
+    21.2,
+    29.0
+   ],
+   "tohum": 3905,
+   "px": 2508
+  },
+  "elf-kadin-warlock-WL-13": {
+   "ref": [
+    79.5,
+    22.4,
+    30.4
+   ],
+   "tohum": 2552,
+   "px": 2464
+  },
   "elf-kadin-warlock-WL-4": {
    "bos": true,
    "px": 0
@@ -8865,6 +9227,15 @@
    ],
    "tohum": 1755,
    "px": 2584
+  },
+  "gnome-erkek-bard-ID10": {
+   "ref": [
+    78.7,
+    22.6,
+    34.1
+   ],
+   "tohum": 2154,
+   "px": 2770
   },
   "gnome-erkek-bard-ID2": {
    "ref": [
@@ -9703,6 +10074,24 @@
    "tohum": 1847,
    "px": 2315
   },
+  "gnome-erkek-warlock-WL-12": {
+   "ref": [
+    78.9,
+    21.6,
+    34.7
+   ],
+   "tohum": 1746,
+   "px": 2633
+  },
+  "gnome-erkek-warlock-WL-13": {
+   "ref": [
+    79.6,
+    20.7,
+    35.0
+   ],
+   "tohum": 1752,
+   "px": 2671
+  },
   "gnome-erkek-warlock-WL-2": {
    "ref": [
     78.1,
@@ -10124,6 +10513,15 @@
    ],
    "tohum": 1228,
    "px": 1732
+  },
+  "gnome-kadin-bard-ID10": {
+   "ref": [
+    78.2,
+    24.9,
+    28.6
+   ],
+   "tohum": 1575,
+   "px": 5052
   },
   "gnome-kadin-bard-ID2": {
    "ref": [
@@ -10957,6 +11355,24 @@
    "tohum": 1798,
    "px": 2816
   },
+  "gnome-kadin-warlock-WL-12": {
+   "ref": [
+    78.6,
+    23.6,
+    30.5
+   ],
+   "tohum": 1866,
+   "px": 2768
+  },
+  "gnome-kadin-warlock-WL-13": {
+   "ref": [
+    78.4,
+    23.7,
+    32.9
+   ],
+   "tohum": 1940,
+   "px": 3110
+  },
   "gnome-kadin-warlock-WL-2": {
    "ref": [
     77.8,
@@ -11378,6 +11794,15 @@
    ],
    "tohum": 1455,
    "px": 2135
+  },
+  "goliath-erkek-bard-ID10": {
+   "ref": [
+    66.9,
+    -3.4,
+    -5.2
+   ],
+   "tohum": 1799,
+   "px": 2455
   },
   "goliath-erkek-bard-ID2": {
    "ref": [
@@ -12216,6 +12641,24 @@
    "tohum": 2115,
    "px": 4421
   },
+  "goliath-erkek-warlock-WL-12": {
+   "ref": [
+    65.6,
+    -3.5,
+    -5.3
+   ],
+   "tohum": 1834,
+   "px": 3535
+  },
+  "goliath-erkek-warlock-WL-13": {
+   "ref": [
+    67.8,
+    -3.1,
+    -5.2
+   ],
+   "tohum": 1961,
+   "px": 2325
+  },
   "goliath-erkek-warlock-WL-2": {
    "ref": [
     58.0,
@@ -12637,6 +13080,15 @@
    ],
    "tohum": 2047,
    "px": 2144
+  },
+  "goliath-kadin-bard-ID10": {
+   "ref": [
+    77.2,
+    -1.9,
+    -5.2
+   ],
+   "tohum": 3040,
+   "px": 5221
   },
   "goliath-kadin-bard-ID2": {
    "ref": [
@@ -13470,6 +13922,24 @@
    "tohum": 2793,
    "px": 4206
   },
+  "goliath-kadin-warlock-WL-12": {
+   "ref": [
+    75.8,
+    -2.1,
+    -6.2
+   ],
+   "tohum": 3930,
+   "px": 3890
+  },
+  "goliath-kadin-warlock-WL-13": {
+   "ref": [
+    75.4,
+    -2.1,
+    -5.4
+   ],
+   "tohum": 3880,
+   "px": 3233
+  },
   "goliath-kadin-warlock-WL-2": {
    "ref": [
     69.5,
@@ -13802,6 +14272,15 @@
    "tohum": 1625,
    "px": 2794
   },
+  "human-erkek-bard-ID10": {
+   "ref": [
+    79.8,
+    21.7,
+    29.0
+   ],
+   "tohum": 2115,
+   "px": 2220
+  },
   "human-erkek-bard-ID7": {
    "ref": [
     40.3,
@@ -13944,6 +14423,24 @@
    "tohum": 1908,
    "px": 1654
   },
+  "human-erkek-warlock-WL-12": {
+   "ref": [
+    80.3,
+    20.4,
+    30.3
+   ],
+   "tohum": 2146,
+   "px": 2129
+  },
+  "human-erkek-warlock-WL-13": {
+   "ref": [
+    80.2,
+    20.4,
+    30.5
+   ],
+   "tohum": 2130,
+   "px": 2132
+  },
   "human-erkek-warlock-WL-2": {
    "ref": [
     78.4,
@@ -14001,6 +14498,15 @@
    ],
    "tohum": 324,
    "px": 1264
+  },
+  "human-kadin-bard-ID10": {
+   "ref": [
+    82.4,
+    18.2,
+    25.1
+   ],
+   "tohum": 2234,
+   "px": 3728
   },
   "human-kadin-bard-ID5": {
    "ref": [
@@ -14184,6 +14690,24 @@
    "tohum": 2139,
    "px": 1892
   },
+  "human-kadin-warlock-WL-12": {
+   "ref": [
+    83.3,
+    16.6,
+    24.5
+   ],
+   "tohum": 2113,
+   "px": 2036
+  },
+  "human-kadin-warlock-WL-13": {
+   "ref": [
+    82.6,
+    17.5,
+    26.9
+   ],
+   "tohum": 2178,
+   "px": 2197
+  },
   "human-kadin-warlock-WL-2": {
    "ref": [
     78.8,
@@ -14331,6 +14855,15 @@
    ],
    "tohum": 2851,
    "px": 3657
+  },
+  "orc-erkek-bard-ID10": {
+   "ref": [
+    57.7,
+    -21.1,
+    20.0
+   ],
+   "tohum": 4094,
+   "px": 4354
   },
   "orc-erkek-bard-ID2": {
    "ref": [
@@ -15169,6 +15702,24 @@
    "tohum": 2354,
    "px": 3420
   },
+  "orc-erkek-warlock-WL-12": {
+   "ref": [
+    58.1,
+    -19.2,
+    18.8
+   ],
+   "tohum": 4232,
+   "px": 4415
+  },
+  "orc-erkek-warlock-WL-13": {
+   "ref": [
+    58.7,
+    -20.5,
+    20.3
+   ],
+   "tohum": 4277,
+   "px": 4306
+  },
   "orc-erkek-warlock-WL-2": {
    "ref": [
     51.8,
@@ -15590,6 +16141,15 @@
    ],
    "tohum": 1465,
    "px": 2278
+  },
+  "orc-kadin-bard-ID10": {
+   "ref": [
+    58.2,
+    -10.4,
+    10.9
+   ],
+   "tohum": 1852,
+   "px": 4452
   },
   "orc-kadin-bard-ID2": {
    "ref": [
@@ -16426,6 +16986,24 @@
    "tohum": 1395,
    "px": 2033
   },
+  "orc-kadin-warlock-WL-12": {
+   "ref": [
+    57.9,
+    -10.8,
+    10.7
+   ],
+   "tohum": 2675,
+   "px": 3217
+  },
+  "orc-kadin-warlock-WL-13": {
+   "ref": [
+    60.2,
+    -21.6,
+    22.3
+   ],
+   "tohum": 2945,
+   "px": 3290
+  },
   "orc-kadin-warlock-WL-2": {
    "ref": [
     58.9,
@@ -16767,6 +17345,15 @@
    "tohum": 4313,
    "px": 4998
   },
+  "tiefling-erkek-bard-ID10": {
+   "ref": [
+    40.3,
+    55.9,
+    10.9
+   ],
+   "tohum": 3884,
+   "px": 3004
+  },
   "tiefling-erkek-bard-ID3": {
    "ref": [
     38.4,
@@ -17021,6 +17608,24 @@
    "tohum": 1543,
    "px": 4657
   },
+  "tiefling-erkek-warlock-WL-12": {
+   "ref": [
+    40.1,
+    55.5,
+    10.0
+   ],
+   "tohum": 3927,
+   "px": 2959
+  },
+  "tiefling-erkek-warlock-WL-13": {
+   "ref": [
+    40.1,
+    56.2,
+    11.2
+   ],
+   "tohum": 3859,
+   "px": 2865
+  },
   "tiefling-erkek-warlock-WL-4": {
    "bos": true,
    "px": 0
@@ -17177,6 +17782,15 @@
    ],
    "tohum": 4413,
    "px": 2773
+  },
+  "tiefling-kadin-bard-ID10": {
+   "ref": [
+    41.6,
+    55.0,
+    8.3
+   ],
+   "tohum": 3083,
+   "px": 5043
   },
   "tiefling-kadin-bard-ID3": {
    "ref": [
@@ -17593,6 +18207,24 @@
   "tiefling-kadin-warlock-WL-10": {
    "bos": true,
    "px": 0
+  },
+  "tiefling-kadin-warlock-WL-12": {
+   "ref": [
+    42.4,
+    51.1,
+    10.0
+   ],
+   "tohum": 2432,
+   "px": 2797
+  },
+  "tiefling-kadin-warlock-WL-13": {
+   "ref": [
+    42.7,
+    53.8,
+    12.9
+   ],
+   "tohum": 1897,
+   "px": 2547
   },
   "tiefling-kadin-warlock-WL-2": {
    "ref": [

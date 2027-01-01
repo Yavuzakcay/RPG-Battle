@@ -56,6 +56,10 @@
     "l6": "esya/govde/govde-bard-harp-koleji-l6.webp",
     "l7": "esya/govde/govde-bard-harp-koleji-l7.webp"
    },
+   "imza_dans": {
+    "l6": "esya/govde/govde-bard-imza_dans-l6.webp",
+    "l7": "esya/govde/govde-bard-imza_dans-l7.webp"
+   },
    "imza_sair": {
     "l6": "esya/govde/govde-bard-imza_sair-l6.webp",
     "l7": "esya/govde/govde-bard-imza_sair-l7.webp"
@@ -337,6 +341,14 @@
    "fiend-patron": {
     "l6": "esya/govde/govde-warlock-fiend-patron-l6.webp",
     "l7": "esya/govde/govde-warlock-fiend-patron-l7.webp"
+   },
+   "imza_binbir_suret": {
+    "l6": "esya/govde/govde-warlock-imza_binbir_suret-l6.webp",
+    "l7": "esya/govde/govde-warlock-imza_binbir_suret-l7.webp"
+   },
+   "imza_glargin": {
+    "l6": "esya/govde/govde-warlock-imza_glargin-l6.webp",
+    "l7": "esya/govde/govde-warlock-imza_glargin-l7.webp"
    },
    "kargisci": {
     "l6": "esya/govde/govde-warlock-kargisci-l6.webp",

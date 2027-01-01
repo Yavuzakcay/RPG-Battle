@@ -21,7 +21,8 @@
    "akrobat-koleji": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-akrobat-koleji.webp", "ad": "Hançerli Lobut", "metin": "Gövdesinde ince bir hançer saklayan jonglör lobutu. Gösteri bitene dek seyirci bunu fark etmez."}},
    "harp-koleji": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-harp-koleji.webp", "ad": "Mehter Tuğu", "metin": "At kılından püskülleri olan bir mehter tuğu. Davullar sustuğunda bile ordunun yürüyüşünü o gösterir."}},
    "islik-koleji": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-islik-koleji.webp", "ad": "Düdük Kolye", "metin": "Boyunda taşınan küçük metal bir düdük. Sesini çoğu kulak duymaz; duyanlar arkasına bakar."}},
-   "imza_sair": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-imza_sair.webp", "ad": "Hokka ve Kalem", "metin": "Şairin yanından ayırmadığı hokka ile tüy kalem. Övgü de hiciv de aynı mürekkepten çıkar."}}
+   "imza_sair": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-imza_sair.webp", "ad": "Hokka ve Kalem", "metin": "Şairin yanından ayırmadığı hokka ile tüy kalem. Övgü de hiciv de aynı mürekkepten çıkar."}},
+   "imza_dans": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-bard-imza_dans.webp", "ad": "Gül İşli Kastanyet", "metin": "Kapağına gül işlenmiş, kızıl kordonla bağlı bir çift kastanyet. İlk tıkırtısında eşini arayan ayaklar kendiliğinden kıpırdar."}}
   },
   "cleric": {
    "life-domain": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-cleric-life-domain.webp", "ad": "Şifacının Beyaz Eldivenleri", "metin": "Bir çift tertemiz beyaz eldiven. Dünyanın yaralarını sarmaya ant içenler takar."}},
@@ -127,7 +128,9 @@
    "gulyabani": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-gulyabani.webp", "ad": "Kıllı Halka", "metin": "Kaba kıllarla sarılmış tekinsiz bir halka. Geceleri sahibinin kolunda ısındığı söylenir."}},
    "paradoks": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-paradoks.webp", "ad": "Pirinç Cep Saati", "metin": "Kapağı pirinçten bir cep saati. Akrebi ileri, yelkovanı geri gider; yine de hep doğru saati gösterir."}, "ek": [{"ikon": "esya/yadigar/yadigar-warlock-paradoks-2.webp", "ad": "Paradoks Asası", "metin": "Zamanın farklı anlarından parçalarla birleştirilmiş bir asa. Aynı çizik bir gün vardır, ertesi gün henüz olmamıştır."}, {"ikon": "esya/yadigar/yadigar-warlock-paradoks-3.webp", "ad": "Paradoks Değneği", "metin": "Tuhaf ışıklı ucuyla ince bir değnek. Ne zaman yapıldığı sorulduğunda iki ayrı tarih söylenir."}]},
    "hortlak": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-hortlak.webp", "ad": "Mezar Toprağı Halkası", "metin": "Taş ve kilden yapılmış, köklerin sardığı kaba bir halka. Üstündeki toprak, sahibinin kendi mezarındandır."}},
-   "imza_astrolog": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-imza_astrolog.webp", "ad": "Kristal Küre", "metin": "İçinde karanlık bir gökyüzü dönen kristal bir küre. Yazgıyı göstermez; hangi yıldıza sorulacağını gösterir."}}
+   "imza_astrolog": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-imza_astrolog.webp", "ad": "Kristal Küre", "metin": "İçinde karanlık bir gökyüzü dönen kristal bir küre. Yazgıyı göstermez; hangi yıldıza sorulacağını gösterir."}},
+   "imza_glargin": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-imza_glargin.webp", "ad": "Aç Ağızlı Toka", "metin": "Dişli bir ağzın içinde yıldızsız karanlığa açılan pirinç bir kemer tokası. Ne kadar sıkılırsa sıkılsın, takanın karnı doymuş gibi olmaz."}},
+   "imza_binbir_suret": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-warlock-imza_binbir_suret.webp", "ad": "Çatlak Beyaz Maske", "metin": "Alnından yanağına ince bir çatlak inen ifadesiz bir maske. Takan kişi aynaya baktığında kendinden önceki yüzleri arar."}}
   },
   "wizard": {
    "evoker": {"subclassRelic": {"ikon": "esya/yadigar/yadigar-wizard-evoker.webp", "ad": "Yanık Parşömen", "metin": "Kenarları hâlâ közlenen bir parşömen. Üstündeki büyü, yazıldığı gün kâtibin masasını da yakmıştır."}, "asa": {"ikon": "esya/yadigar/asa-wizard-evoker.webp", "ad": "Azap Asası"}},
