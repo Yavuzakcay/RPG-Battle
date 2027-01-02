@@ -1151,6 +1151,42 @@
    "fiyat": 5000
   },
   {
+   "id": "starhunger-gauntlet-l1",
+   "tr": "Yıpranmış El Sargısı",
+   "en": "Frayed Handwraps",
+   "fiyat": 10
+  },
+  {
+   "id": "starhunger-gauntlet-l2",
+   "tr": "Tokalı Deri Eldiven",
+   "en": "Buckled Leather Gauntlet",
+   "fiyat": 400
+  },
+  {
+   "id": "starhunger-gauntlet-l3",
+   "tr": "Perçinli Eldiven",
+   "en": "Riveted Gauntlet",
+   "fiyat": 450
+  },
+  {
+   "id": "starhunger-gauntlet-l4",
+   "tr": "Çelik Muştalı Eldiven",
+   "en": "Steel-Knuckle Gauntlet",
+   "fiyat": 500
+  },
+  {
+   "id": "starhunger-gauntlet-l5",
+   "tr": "Gece Göğü Eldiveni",
+   "en": "Night Sky Gauntlet",
+   "fiyat": 4000
+  },
+  {
+   "id": "starhunger-gauntlet-l6",
+   "tr": "Kor Taşı Eldiveni",
+   "en": "Emberstone Gauntlet",
+   "fiyat": 5000
+  },
+  {
    "id": "knight-shield-l1",
    "tr": "Milis Kalkanı",
    "en": "Militia Shield",

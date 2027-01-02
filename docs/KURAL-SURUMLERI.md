@@ -4,7 +4,11 @@ Eski CLAUDE.md'deki tek "Kural sürümü" satırının aynen, sürüm başına b
 
 ## Satır başı
 
-- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (233; 
+- **Kural sürümü** (`src/battle/ruleVersion.ts`, `data/kural-surumu.json`; Kuyruk 16 K16E): savaş durumunda `kuralSurumu` (yoksa 1: eski kayıt/replay eski kurallar); yeni savaş güncel sürüm (234; 
+
+## Sürüm 234
+
+234 Görev ELDIVEN-AILESI (`src/battle/eldivenSurum.ts` `ELDIVEN_VERSION`; DECISIONS.md ELDIVEN-AILESI): dövüş eldiveni ailesi `starhunger-gauntlet`. Kurulumda etkin eldivenin bonusu `unarmed-strike` seçeneğine ve `bonusStrike`'a, taşı `unarmed-strike`'a bağlı isabet ekine yazılır (`create.ts` `eldivenli`, `src/battle/eldiven.ts` `eldivenKur`; savaşçıda `eldiven`). Toplanmama: `eldivenUstu` (sabit bonus: `p136.ts`, `itemAttackPlus`), `eldivenEkZari` (`ekHasar`), `eldivenEkleri` (isabet ekleri). Biçimde `bonusStrike` eldivensiz hâline döner (`reduce.ts` `shape_changed`). Eldiven yoksa 234 = 233; 233 ve altı savaş aynen (`startBattle` `eldivensiz`). Testler `src/battle/eldiven.test.ts`.
 
 ## Sürüm 233
 

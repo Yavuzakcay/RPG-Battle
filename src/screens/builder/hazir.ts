@@ -58,7 +58,7 @@ export function esyalarAt(p: HazirPlan, level: number): HazirEsya[] {
   const duz = duzKarakter(p, level).sheet, takim = onerilenTakim(duz, p.kalkanOnce), kol = takim.kalkan?.kolKalkani ? takim.kalkan : undefined, silah = silahlarAt(p, level);
   // Alt sınıf açılmadan da kalkanlı plan kalkanla başlar (Katlanır Kalkan yerine aynı evrenin kalkanı).
   if (kol && duz.shield) takim.kalkan = items.find((i) => i.yer === 'kalkan' && !i.kolKalkani && i.evre === kol.evre) ?? kol;
-  const aile = takimAdlari(takim).map((ad) => { const it = kusanmaEsyasi(ad)!; return { it, e: { ad, ...(aileTabani(it) ? { yerine: yerineGectigi(it, silah) ?? '' } : {}) } as HazirEsya }; });
+  const aile = takimAdlari(takim).map((ad) => { const it = kusanmaEsyasi(ad)!; return { it, e: { ad, ...(aileTabani(it) || it.eldiven ? { yerine: yerineGectigi(it, silah) ?? '' } : {}) } as HazirEsya }; });
   const kendi = (t: Nadirlik): HazirEsya[] => aile.filter((x) => x.it.evre !== 1 && itemTier(x.it) === t).map((x) => x.e);
   const plan = (k: Nadirlik): HazirEsya[] => p.esya[k].filter((e) => !e.birak || level < e.birak);
   const l = [...aile.filter((x) => x.it.evre === 1).map((x) => x.e), ...NADIRLIKLER.flatMap((t) => [...kendi(t), ...plan(t)].slice(0, n[t]))];

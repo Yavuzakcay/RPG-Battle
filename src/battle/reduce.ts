@@ -1290,6 +1290,8 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       if (!c) return state;
       const base = c.shape?.prev ?? { ac: c.ac, speed: c.speed, fly: c.fly, size: asilBoyut(c), modifiers: c.modifiers, saves: c.saves,
         weaponOptions: c.weaponOptions, attacksPerAction: c.attacksPerAction, avatar: c.avatar,
+        // Görev ELDIVEN-AILESI (234+): eldiven biçimde işlemez; bırakınca geri gelir.
+        ...(c.eldiven?.yalinBonus && event.stats && !event.stats.possession ? { bonusStrike: c.bonusStrike } : {}),
         // Kuyruk 18 H2: Polymorph canavar saldırılarını da değiştirir.
         ...(event.stats?.attacks ? { attacks: c.attacks, multiattack: c.multiattack } : {}),
         // Kural sürümü 87 (`bicimYuzme`): biçimin yüzme hızı; bırakınca eski yüzme hızı.
@@ -1318,6 +1320,7 @@ function applyRaw(state: BattleState, event: BattleEvent): BattleState {
       const shaped = withCombatant(state1, c.id, { shape: { ...s, prev: mon ? { ...base, mon } : base }, ac: s.ac, speed: s.speed, fly: s.fly, size: s.size, ...(c.boyutAsil !== undefined ? { boyutAsil: s.size } : {}), modifiers: s.modifiers,
         saves: s.saves, weaponOptions: s.weaponOptions, attacksPerAction: s.attacksPerAction, avatar: s.avatar,
         ...(s.attacks ? { attacks: s.attacks, multiattack: !!s.multiattack } : {}),
+        ...(c.eldiven?.yalinBonus && !s.possession ? { bonusStrike: c.eldiven.yalinBonus } : {}),
         ...(event.at ? { pos: event.at } : {}), ...('swimFt' in s ? { swimFt: s.swimFt || undefined } : {}), ...(s.skills ? { skills: s.skills } : {}),
         ...('nonProfSkills' in s ? { nonProfSkills: s.nonProfSkills?.length ? s.nonProfSkills : undefined } : {}),
         ...(s.scores ? { strScore: s.scores.str, dexScore: s.scores.dex, carryCapLb: undefined } : {}) });

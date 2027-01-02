@@ -32,13 +32,13 @@ interface Special { yuva: number; kademe: Tier; yalnizKademe?: Tier; kalici?: bo
   /** Görev HEX-TAKIM: kaynaşmış taş sayısına göre uyum bedeli (artan). */ uyum?: Array<{ enAz: number; bedel: number }>;
   kademeler?: Array<{ enAz: number; etki: Record<string, unknown> }>; vurus?: Array<{ enAz: number; zar: string; /** 209+ savaşta */ direncYokSay?: boolean }> }
 const D = data as unknown as { konak: { kademe2Nadirlik: string[]; turler: Record<string, boolean>; cubbeYuvasi: string; cubbeEnAz: Tier; ozel: Record<string, Special>;
-  /** Görev SILAH-AILELERI: aile kimliği → `true` (silah yuvası), `"zirh"` (kalkan) ya da `"odak"` (küçük asa). */ aile?: Record<string, true | 'zirh' | 'odak'> }; taslar: Record<string, Stone>;
+  /** Görev SILAH-AILELERI: aile kimliği → `true` (silah yuvası), `"zirh"` (kalkan), `"odak"` (küçük asa) ya da `"eldiven"` (silahsız vuruş). */ aile?: Record<string, true | 'zirh' | 'odak' | 'eldiven'> }; taslar: Record<string, Stone>;
   eskiTaslar: { kayitlar: Record<string, { ad: string; tur: string }> } };
 export const TAS_YERLERI: readonly TasYeri[] = ['govde', 'kalkan', 'ana', 'yan'];
 interface Aile { id: string; buyuSilahi?: boolean; yer: Exclude<TasYeri, 'govde'> }
 const AILE = aileVeri as unknown as { evreler: Array<{ evre: number; yuva: Tier; /** 216 ve altı. */ yuvaEski: 0 | Tier }>; tasHasari: Record<string, string>; tasTurdaBir: number[]; /** 216 ve altı. */ tasTurdaBirEski: number[];
-  silah: Aile[]; zirh: Aile[]; odak: Aile[] };
-const AILE_YERI = new Map([...AILE.silah, ...AILE.zirh, ...AILE.odak].map((f) => [f.id, f.yer]));
+  silah: Aile[]; zirh: Aile[]; odak: Aile[]; eldiven: Aile[] };
+const AILE_YERI = new Map([...AILE.silah, ...AILE.zirh, ...AILE.odak, ...AILE.eldiven].map((f) => [f.id, f.yer]));
 /** Zırh yerinin bu seviyedeki kademesi (görünen gövde evresinden: 1–4 Sv.1, 5–6 Sv.2, 7 Sv.3). */
 const govdeKademesi = (seviye: number): Tier => evreTier((altVeri as unknown as { govdeEvresi: Array<[number, number]> }).govdeEvresi.filter(([n]) => seviye >= n).pop()?.[1]);
 /** SILAH-AILELERI: büyü silahı ailesi mi (taş takılıyken silahın kendi hasarı da taşın türüne döner; plan §4.4). */
@@ -88,7 +88,7 @@ export function socketHosts(raw: SheetLike): SocketHost[] {
     const fam = it.aile ? D.konak.aile?.[it.aile] : undefined;
     if (fam && it.aile) {
       const tier = evreTier(it.evre), yer = AILE_YERI.get(it.aile);
-      if (yer) diger.push({ key: it.aile, name: it.name, slots: 1, tier, family: it.aile, yer, ...(fam === true ? { weapon: true } : {}), ...(fam === 'odak' ? { odak: true } : {}) });
+      if (yer) diger.push({ key: it.aile, name: it.name, slots: 1, tier, family: it.aile, yer, ...(fam === true ? { weapon: true } : {}), ...(fam === 'odak' ? { odak: true } : {}), ...(fam === 'eldiven' ? { weapon: true, silah: 'unarmed-strike' } : {}) });
       continue;
     }
     const sp = D.konak.ozel[it.id];
@@ -143,7 +143,7 @@ function eskiKonaklar(raw: SheetLike): SocketHost[] {
     if (!it || !k) continue;
     // Görev SILAH-AILELERI: aile konağı (anahtar aile kimliği: evre yükselince taş yeni evreye taşınmadan geçer). Bir aileden tek eşya.
     const fam = it.aile ? D.konak.aile?.[it.aile] : undefined;
-    if (fam === 'odak') continue;
+    if (fam === 'odak' || fam === 'eldiven') continue;
     if (fam && it.aile) {
       const tier = eskiEvreTier(it.evre);
       if (tier && !out.some((h) => h.key === it.aile)) out.push({ key: it.aile, name: it.name, slots: 1, tier, family: it.aile, ...(fam === true ? { weapon: true } : {}) });

@@ -2292,5 +2292,59 @@
    ],
    "yer": "kalkan"
   }
+ ],
+ "eldiven": [
+  {
+   "id": "starhunger-gauntlet",
+   "yer": "ana",
+   "siniflar": [
+    [
+     "monk",
+     "Monk"
+    ],
+    [
+     "warlock",
+     "Warlock (Glargin)"
+    ]
+   ],
+   "altSinif": {
+    "warlock": [
+     "imza_glargin"
+    ]
+   },
+   "agirlik": 1,
+   "yuvaMetni": "Eldiven (silahsız vuruş)",
+   "ozet": "Bir çift dövüş eldiveni: ayrı bir silah değildir, silahsız vuruşunu güçlendirir ve ellerini boş bırakır. Evre yükseldikçe büyülü bonusu ve element taşı yuvası büyür.",
+   "evreler": [
+    {
+     "en": "Frayed Handwraps",
+     "tr": "Yıpranmış El Sargısı"
+    },
+    {
+     "en": "Buckled Leather Gauntlet",
+     "tr": "Tokalı Deri Eldiven"
+    },
+    {
+     "en": "Riveted Gauntlet",
+     "tr": "Perçinli Eldiven"
+    },
+    {
+     "en": "Steel-Knuckle Gauntlet",
+     "tr": "Çelik Muştalı Eldiven"
+    },
+    {
+     "en": "Night Sky Gauntlet",
+     "tr": "Gece Göğü Eldiveni"
+    },
+    {
+     "en": "Emberstone Gauntlet",
+     "tr": "Kor Taşı Eldiveni"
+    },
+    {
+     "en": "Starhunger Gauntlet",
+     "tr": "Aç Yıldız Eldiveni"
+    }
+   ]
+  }
  ]
 }

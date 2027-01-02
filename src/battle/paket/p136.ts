@@ -6,6 +6,7 @@
  * Saf; zar `rng` ile.
  */
 import { silahTabani } from '../../rules/silahKimlik';
+import { eldivenUstu } from '../eldiven';
 import { iska218, registerAttackMods136, registerKosul136, type AttackMods136 } from './p136hook';
 import { registerHitHook } from '../hitHooks';
 import { registerAfterAttack } from '../reactionHooks';
@@ -144,7 +145,8 @@ registerAttackMods136((state, actor, target, option, opportunity): AttackMods136
     if (p.etki === 'siperYok') { out.coverIgnore = Math.max(out.coverIgnore ?? 0, p.miktar !== undefined ? flatNum(p.miktar, actor) : 2); continue; }
     if (p.etki === 'kalkanYok') { if (target.shieldHeld && !target.shieldOff) out.bonus += 2; continue; }
     if (p.etki === 'konsDc') { out.konsDc = Math.max(out.konsDc ?? 0, flatNum(p.miktar, actor)); continue; }
-    push(p.etki as string, (p.ad as string | undefined) ?? feat.ad, p.miktar !== undefined ? flatNum(p.miktar, actor) : 0);
+    const miktar = p.miktar !== undefined ? flatNum(p.miktar, actor) : 0;
+    push(p.etki as string, (p.ad as string | undefined) ?? feat.ad, feat.key.startsWith('esya:') ? eldivenUstu(actor, option.weaponId, miktar) : miktar);
   }
   // Sana yapılan saldırılar (`yon: bana`): koşul savunanın gözünden (hedef = saldıran).
   for (const feat of target.paket?.ozellikler ?? []) for (const p of feat.ilkeller) {

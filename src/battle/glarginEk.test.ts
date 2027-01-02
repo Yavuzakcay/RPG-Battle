@@ -152,12 +152,12 @@ describe('3: Aç El zarı seviyeye ve ellere göre', () => {
     expect(zarAt(r).sayi).toBe(1);
   });
 
-  it('hazır donanım ana silahı boş bırakır, küçük asa ve Katlanır Kalkan verir; yapay zekâ yerden silah almaz', () => {
+  it('hazır donanım ana yerde eldiven (el doldurmaz), küçük asa ve Katlanır Kalkan verir; yapay zekâ yerden silah almaz', () => {
     const s = ucSheet('warlock', GLARGIN, 17, { itemNames: [] });
     const t = onerilenTakim(s);
-    expect([t.ana, t.yan?.aile, t.kalkan?.aile]).toEqual([undefined, 'spell-wand', 'folding-buckler']);
+    expect([t.ana?.aile, t.yan?.aile, t.kalkan?.aile]).toEqual(['starhunger-gauntlet', 'spell-wand', 'folding-buckler']);
     expect(recommendedKit('warlock', s)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [] });
-    expect(recommendedKit('warlock', s, true)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [], takim: [t.yan!.name, t.kalkan!.name] });
+    expect(recommendedKit('warlock', s, true)).toEqual({ armorName: 'Zırhsız', shield: false, weapons: [], takim: [t.yan!.name, t.ana!.name, t.kalkan!.name], ana: t.ana!.name });
     const r = S(5, {});
     r.sira('A');
     r.do({ type: 'drop_item', actorId: 'A', item: 'dagger' } as Command);

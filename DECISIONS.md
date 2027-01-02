@@ -4,6 +4,19 @@ Projede alınan içerik ve kural kararlarının kaydı. En yeni karar en üstte.
 
 18 Aralık 2026'dan eski kararlar `docs/kararlar/<yıl-ay>.md` dosyalarındadır.
 
+## 2027-01-02 — ELDIVEN-AILESI: dövüş eldiveni ailesi (kural sürümü 234)
+
+**İstek (kullanıcı, onaylı):** yeni silah ailesi `starhunger-gauntlet`, 7 evre, ana yer; Monk (bütün alt sınıflar) ve Warlock'ta yalnız Glargin. Ayrı silah saldırısı açmaz: bonusu ve taşı silahsız vuruşa işler. Zar değişmez, el dolmaz, Wild Shape ve Polymorph'ta işlemez, aynı türden bonus toplanmaz. 233 ve altı savaş ve kayıtlar aynen.
+
+**Uygulama:** aile `data/esya-aileleri.json` `eldiven` → `scripts/esya-aileleri.mjs`; kural `src/battle/eldiven.ts`. Hazır donanım: Glargin ve Open Hand Monk'ta ana yerde eldiven (`data/alt-sinif-esya.json`; Glargin'in `bosEller` istisnası kalktı). Kayıt sürümü değişmedi.
+
+**Yorumlar:**
+- **Uyum:** ailelerin hiçbir evresi uyum istemiyor; eldiven de istemez. Kural yine de bağlı: uyum isteyen bir evre çıkarsa uyumsuzken bonus ve taş çalışmaz (test).
+- **Toplanmama** bütün silahlara işleyen eşya bonuslarını da kapsar (Dexterous Silk Gloves, windstep sandaletleri, dövüş ve ayak sargıları): silahsız vuruşta büyük olan geçer, öteki silahlarda eşyanın bonusu aynen. Başka türden ek zar (Force, öteki element) kalır. Sınıf özelliği ve büyü bonusu eşya değildir, toplanır.
+- **1. evre** (+0) taşsızken büyülü sayılmaz; taşlıyken sayılır (öbür ailelerle aynı).
+- **Open Hand'in** düz silahlarından Spear'ın yerini eldiven alır, Dagger kalır; yan yeri chakram.
+- Yapay zekâ, eldivenli savaşçıda silah taşlarını da puana katar; eldivensiz savaşçının kararları değişmedi.
+
 ## 2027-01-01 — EMMARE-KAMILE: iki CR 40 varlık (kural sürümü 233)
 
 **İstek (kullanıcı, mekanikler onaylı):** Nefs-i Emmare / The Commanding Self (Fiend) ve Nefs-i Kâmile / The Perfected Self (Celestial). Gargantuan, AC 25, 1600 can, +20, DC 28, 400.000 XP, 6 Legendary Resistance, 5 efsanevi eylem. Her 200 can kaybında bir eşik: Emmare'nin gücü kapanır, Kâmile'ninki açılır; 800 canda biçim 2. Can 1'e inince çıplak ruh ve Teklif. 232 ve altı savaş aynen.

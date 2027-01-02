@@ -77,7 +77,8 @@
   } },
   "monk": { "ana": "wayfarer-staff", "yan": "chakram", "kalkan": "folding-buckler", "yedek": "wayfarer-staff", "altSinif": {
    "keskinlik-disiplini": {"ana": "katana"},
-   "karanlik-disiplini": {"yan": "throwing-star"}
+   "karanlik-disiplini": {"yan": "throwing-star"},
+   "warrior-of-the-open-hand": {"ana": "starhunger-gauntlet"}
   } },
   "paladin": { "ana": "knight-sword", "yan": "chakram", "kalkan": "knight-shield", "yedek": "oath-greatsword", "altSinif": {
    "asi-yemin-bozan": {"ana": "oath-greatsword", "kalkan": "folding-buckler"},
@@ -107,7 +108,7 @@
    "muhterem": {"ana": "arcane-staff"},
    "paradoks": {"ana": "arcane-staff"},
    "imza_astrolog": {"ana": "eye-medallion"},
-   "imza_glargin": {"bosEller": true}
+   "imza_glargin": {"ana": "starhunger-gauntlet"}
   } },
   "wizard": { "ana": "arcane-staff", "yan": "spell-wand", "kalkan": "folding-buckler", "yedek": "arcane-staff", "altSinif": {
    "kilic-sarkisi-ogretisi": {"yan": "flying-sword"}

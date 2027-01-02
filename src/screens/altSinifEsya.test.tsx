@@ -79,7 +79,7 @@ describe('veri', () => {
 });
 
 describe('önerilen donanım', () => {
-  /** GLARGIN-MIDE: elleri boş dövüşen alt sınıf: ana silah boş; küçük asa ve Katlanır Kalkan önerilir. */
+  /** GLARGIN-MIDE, ELDIVEN-AILESI: elleri boş dövüşen alt sınıf: silahı yok, ana yerde dövüş eldiveni. */
   const BOS_ELLI = ['imza_glargin'];
   const TUM = () => classes.flatMap((c) => Object.keys(KAYIT[c.id]!).map((a) => [c.id, a] as const));
   it.each([1, 3, 5, 11, 17, 20])('124 alt sınıf, %i. seviye: dört yer dolu, yetkin, sayı ve uyum sınırı aşılmaz, taş yalnız kendi silahına', (L) => {
@@ -90,8 +90,7 @@ describe('önerilen donanım', () => {
       expect(yadigarOf(cls, alt)?.subclassRelic.ad, ad).toBeTruthy();
       expect(sorun(c), ad).toEqual([]);
       expect(isAutoKit(c), ad).toBe(true);
-      // Katlanır Kalkan'ın evreleri 4 (11+) ve 6 (17+).
-      if (acik && BOS_ELLI.includes(alt)) { const [ana, yan, kalkan] = evreler(s); expect([s.weapons ?? [], s.shield, ana, yan, (kalkan ?? 0) > 0], ad).toEqual([[], false, 0, takimEvresi('yan', L), true]); continue; }
+      if (acik && BOS_ELLI.includes(alt)) expect([s.weapons ?? [], s.shield], ad).toEqual([[], false]);
       // Dört yer: her yerde tek eşya; ana evre önce büyür, öbürleri 11'de 4., 17'de 6. evre.
       const [ana, yan, kalkan] = evreler(s), buyuk = takimEvresi('ana', L), obur = takimEvresi('yan', L);
       expect([ana, yan, kalkan], ad).toEqual([buyuk, obur, obur]);
@@ -120,7 +119,7 @@ describe('önerilen donanım', () => {
       expect(h.map((x) => x.yer), ad).toEqual(['govde', 'kalkan', 'ana', 'yan']);
       const tas = ['cracked-elemental-stone-fire', 'cracked-elemental-stone-cold', 'cracked-elemental-stone-acid', 'cracked-elemental-stone-poison'];
       const dolu = { ...s, yuvalar: Object.fromEntries(h.map((x, i) => [x.key, [tas[i]!]])) }, hits = combatantFromSheet({ ...withSkills(c).sheet, yuvalar: dolu.yuvalar }, { id: 'A', ownerId: 'p1' }).itemHits ?? [];
-      for (const x of weaponSocketHits(dolu)) expect(hits.filter((q) => q.type === x.type && q.dice === '1d8').map((q) => q.bound?.split('#')[1]), `${ad} ${x.type}`).toEqual([items.find((i) => i.name === x.itemName)!.id]);
+      for (const x of weaponSocketHits(dolu)) expect(hits.filter((q) => q.type === x.type && q.dice === '1d8').map((q) => q.bound?.split('#')[1]), `${ad} ${x.type}`).toEqual([((it) => (it.eldiven ? undefined : it.id))(items.find((i) => i.name === x.itemName)!)]);
     }
   });
   it('alt sınıfın dört yeri (kullanıcının listesi)', () => {
@@ -134,7 +133,7 @@ describe('önerilen donanım', () => {
       samuray: ['war-yataghan', 'chakram', KOL], 'sahin-gozlu': ['war-bow', 'boomerang', KOL], pehlivan: ['knight-sword', 'boomerang', KOL], sancaktar: ['war-halberd', 'boomerang', KOL], 'hissi-kablel': ['war-halberd', 'crystal-dagger', KOL],
       hokkabaz: ['knight-sword', 'throwing-dagger', KOL], ninja: ['katana', 'throwing-star', KOL] };
     for (const a of Object.keys(KAYIT.fighter!)) expect(say('fighter', a), a).toEqual(FIGHTER[a]);
-    for (const a of Object.keys(KAYIT.monk!)) expect(say('monk', a), a).toEqual([a === 'keskinlik-disiplini' ? 'katana' : 'wayfarer-staff', a === 'karanlik-disiplini' ? 'throwing-star' : 'chakram', KOL]);
+    for (const a of Object.keys(KAYIT.monk!)) expect(say('monk', a), a).toEqual([a === 'keskinlik-disiplini' ? 'katana' : a === 'warrior-of-the-open-hand' ? 'starhunger-gauntlet' : 'wayfarer-staff', a === 'karanlik-disiplini' ? 'throwing-star' : 'chakram', KOL]);
     for (const a of Object.keys(KAYIT.paladin!)) expect(say('paladin', a), a).toEqual(['asi-yemin-bozan', 'intikam-yemini', 'kefaret-yemini'].includes(a) ? ['oath-greatsword', 'chakram', KOL]
       : a === 'imza_hizir' ? ['arcane-staff', 'flying-sword', K] : [a === 'fetih-yemini' ? 'war-yataghan' : 'knight-sword', 'chakram', K]);
     const RANGER: Record<string, string> = { hunter: 'war-bow', izci: 'war-bow', kovanci: 'war-bow', avare: 'war-bow', seyyah: 'war-yataghan', ibliskiran: 'duelist-rapier', 'ejder-muhafizi': 'duelist-rapier', coban: 'arcane-staff', imza_ciftci: 'arcane-staff', imza_dalgic: 'tide-trident' };
@@ -142,7 +141,7 @@ describe('önerilen donanım', () => {
     const ROGUE: Record<string, string[]> = { suikastci: ['duelist-rapier', 'wrist-blade'], kasif: ['shadow-whip', 'throwing-dagger'], imza_infazci: ['headsman-axe', 'throwing-dagger'], taktisyen: ['wayfarer-staff', 'throwing-dagger'], 'psisik-hancerler-kirpi': ['duelist-rapier', 'crystal-dagger'], illuzyonist: ['shadow-whip', 'crystal-dagger'] };
     for (const a of Object.keys(KAYIT.rogue!)) expect(say('rogue', a), a).toEqual([...(ROGUE[a] ?? ['duelist-rapier', 'throwing-dagger']), KOL]);
     for (const a of Object.keys(KAYIT.sorcerer!)) expect(say('sorcerer', a), a).toEqual(['eye-medallion', W, KOL]);
-    for (const a of Object.keys(KAYIT.warlock!)) expect(say('warlock', a), a).toEqual([['muhterem', 'paradoks'].includes(a) ? 'arcane-staff' : a === 'imza_astrolog' ? 'eye-medallion' : BOS_ELLI.includes(a) ? '' : 'pact-blade', W, KOL]);
+    for (const a of Object.keys(KAYIT.warlock!)) expect(say('warlock', a), a).toEqual([['muhterem', 'paradoks'].includes(a) ? 'arcane-staff' : a === 'imza_astrolog' ? 'eye-medallion' : BOS_ELLI.includes(a) ? 'starhunger-gauntlet' : 'pact-blade', W, KOL]);
     for (const a of Object.keys(KAYIT.wizard!)) expect(say('wizard', a), a).toEqual(['arcane-staff', a === 'kilic-sarkisi-ogretisi' ? 'flying-sword' : W, KOL]);
     // Alt sınıf açılmadan önce sınıfın kendi takımı.
     for (const c of ['fighter', 'paladin']) for (const L of [1, 2]) expect(aileler(yeni(c, undefined, L).sheet), `${c} ${L}`).toEqual(['knight-sword', 'chakram', K]);

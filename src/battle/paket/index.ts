@@ -6,6 +6,7 @@
  * Saf; zar `rng` ile. Paketsiz savaşta kancalar hiçbir olay üretmez.
  */
 import { tarafKilidiOn } from '../tarafKilidiSurum';
+import { eldivenEkZari } from '../eldiven';
 import { tekParca, vurusaEkle } from '../elmasKabuk';
 import { gap64 } from '../adjacency';
 import { adjacentFt, ftToHex, hexToFt } from '../../rules/hexScale';
@@ -1331,9 +1332,12 @@ registerHitHook((state, actor, target, ctx, rng) => {
     if (bagli && !fired.has(feat.key)) return;
     if ((p.silahsizHaric === true && ctx.weaponId === 'unarmed-strike') || !kaplamaUygun(actor, p, ctx.weaponId)) return;
     if (!okKind || !kosulOk(state, actor, p, target, ctx.advantage, ctx.critical) || (!bagli && !canPay(actor, p)) || (p.turdaBir && usedThisTurn(state, actor, feat.key, i))) return;
+    // ELDIVEN-AILESI (234+): silahsız vuruşta eldivenin bonusu ve taşıyla toplanmaz.
+    const ekZar = eldivenEkZari(actor, feat.key, ctx.weaponId, val<string>(p, 'hasarTuru'), enCokla(formul(p.zar, actor), p.enCok));
+    if (ekZar === null) return;
     // Görev TEMIZLIK-DND (137+): yük harcayan güç isabetten sonra, hasar zarından önce sorulur.
     if (!bagli && !powerOk(state, actor, feat, p, i, costOf(actor, p), 'isabet', rng, target.id)) return;
-    const roll = rollDice(enCokla(formul(p.zar, actor), p.enCok), rollTag(rng, { kind: 'damage', by: actor.id }), ctx.critical && p.tekZar !== true);
+    const roll = rollDice(ekZar, rollTag(rng, { kind: 'damage', by: actor.id }), ctx.critical && p.tekZar !== true);
     const type = val<string>(p, 'hasarTuru') === 'silah' ? ctx.weaponType : val<string>(p, 'hasarTuru');
     // P10 (sürüm 39+): yan hedef: vurulana bitişik başka bir düşmana (yoksa vurulana).
     const side = p.yanHedef === true && p10On(state) && target.pos ? Object.values(state.combatants)

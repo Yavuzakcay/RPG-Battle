@@ -1199,7 +1199,8 @@ export interface Combatant {
   fateFoe?: string;
   /** Kuyruk 19 (SRD denetimi): eşya isabet ekleri, yüklü büyülerin DC/saldırısı (kaynak → değer), yalnızca eşyadan bilinen büyüler. */
   itemHits?: Array<{ label: string; dice: string; type: string; vs?: string[]; ranged?: boolean; melee?: boolean; critOnly?: boolean; /** Görev TE99 */ ammo?: boolean; weaponId?: string; replaceType?: boolean; /** Görev KARAR104 (A10) */ bound?: string | null; /** KANCA-122 */ forceType?: string; /** KATALOG-GUC (218) */ derinSudaYok?: true;
-    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (209+) */ direncYokSay?: true }>;
+    /** Görev BOSS-ESYA-KANCA (113): turda bir (`traitTurns` anahtarı) ve seçilebilir türler (Hükümdar Vuruşu: kaynaşmış taşların türleri). */ turdaBir?: string; secim?: string[]; /** METIN-DUZELT PR F (209+) */ direncYokSay?: true;
+    /** ELDIVEN-AILESI (234+): eldivenin taşı; `tas` başka eşyanın silahsız vuruşa bağlı taşı. */ eldiven?: true; tas?: true }>;
   itemCasts?: Record<string, { dc?: number; attack?: number; mod?: number }>;
   /** Görev BOSS-ATOLYESI (A1, 124+): büyülü eşyanın bağlı olduğu silahlar (silah kimlikleri; büyüsüz silah savunmasını aşar). */
   buyuluSilahlar?: string[];
@@ -1568,6 +1569,8 @@ export interface Combatant {
    * Strike, Open Hand Technique.
    */
   bonusStrike?: AttackOption;
+  /** Görev ELDIVEN-AILESI (234+): etkin dövüş eldiveni ve eldivensiz vuruşlar (`src/battle/eldiven.ts`). */
+  eldiven?: { bonus: number; yalinVurus?: AttackOption; yalinBonus?: AttackOption };
   focusActions?: Array<{ id: string; name: string; resource: string; strikes?: number; actions?: Array<'disengage' | 'dodge' | 'dash'> }>;
   metabolism?: { refill: string; die: string; resource: string; max: number };
   deflect?: { dice: string; bonus: number; types: string[]; redirect?: { resource: string; dice: string; save: Ability; dc: number } };

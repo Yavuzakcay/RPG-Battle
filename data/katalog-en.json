@@ -281,7 +281,12 @@
   "Büyü odağı (yan yer)": "Spellcasting focus (side place)",
   "Büyü saldırısı: +1": "Spell attack: +1",
   "Büyü saldırısı: +2": "Spell attack: +2",
-  "Büyü saldırısı: +3": "Spell attack: +3"
+  "Büyü saldırısı: +3": "Spell attack: +3",
+  "Eldiven (silahsız vuruş)": "Gauntlets (Unarmed Strike)",
+  "Monk, Warlock (Glargin)": "Monk, Warlock (Glargin)",
+  "Silahsız vuruş: +1": "Unarmed Strike: +1",
+  "Silahsız vuruş: +2": "Unarmed Strike: +2",
+  "Silahsız vuruş: +3": "Unarmed Strike: +3"
  },
  "paragraf": {
   "Zırh giyiliyken bitirilen her savaş ve uzun dinlenme Kararma Sayacı'nı yükseltir; kaynaşmış taş sayısı arttıkça kararma katlanır. 50+ Kararmada iyi diyalog seçimleri kapanır, 75+ Kararmada zırhı çıkarmak WIS kurtarma zarı ister, 100 Kararmada zırh bedene kilitlenir. Ayrıca ejderha veya kadim varlıklar karşısında Üstün Varlık Çekimi (İhanet) riski doğar.": "Every battle and Long Rest you finish while wearing the armor raises the Darkening Counter; the more stones are fused, the faster the Darkening grows. At 50+ Darkening, good dialogue choices close; at 75+ Darkening, taking the armor off requires a Wisdom saving throw; at 100 Darkening, the armor locks onto your body. Facing dragons or ancient beings also brings the risk of the Pull of the Superior Being (Betrayal).",
@@ -927,7 +932,8 @@
   "Doğrudan seni hedef alan yıldırım büyülerine (ör. Lightning Bolt, Call Lightning) karşı tam bağışıklık değil, yalnızca direnç verir.": "Against Lightning spells aimed directly at you (such as Lightning Bolt and Call Lightning) it gives only Resistance, not full Immunity.",
   "12 geçici can tükendiği anda −2 hasar azaltma etkisi de sona erer; büyü ve element hasarlarını azaltmaz.": "The moment the 12 Temporary Hit Points are gone, the −2 damage reduction ends too; it doesn't reduce spell or elemental damage.",
   "Geçici can kırıldığında büyü kurtarma avantajı da kalkar; mevcut geçici canla üst üste birikmez.": "When the Temporary Hit Points are gone, the Advantage on saving throws against spells ends too; it doesn't stack with Temporary Hit Points you already have.",
-  "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.": "The dodge benefit shuts off while you are Restrained, Grappled, or at Speed 0; it doesn't spare you the saving throws of area spells."
+  "Restrained, Grappled veya hız 0 durumlarında savuşturma avantajı kapanır; alan büyülerinin kurtarma zarlarını engellemez.": "The dodge benefit shuts off while you are Restrained, Grappled, or at Speed 0; it doesn't spare you the saving throws of area spells.",
+  "Monk ya da Warlock (Glargin) sınıfı olmayan karakter kullanamaz.": "A character who isn't a Monk or Warlock (Glargin) can't use it."
  },
  "esyalar": {
   "giantbreaker-blade": {
@@ -11309,6 +11315,153 @@
     "Sınıf şartı": {
      "ad": "Class requirement",
      "metin": "Only classes that cast spells can use it: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock, or Wizard. It doesn't take an attunement slot."
+    }
+   }
+  },
+  "starhunger-gauntlet-l1": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 1/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "This stage gives no bonus to Unarmed Strikes. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l2": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 2/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +1 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l3": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 3/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +1 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l4": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 4/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +1 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 (Cracked Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l5": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 5/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +2 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked or Awakened Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l6": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 6/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +2 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1 or level 2 (Cracked or Awakened Elemental Stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
+    }
+   }
+  },
+  "starhunger-gauntlet-l7": {
+   "ozet": "A pair of fighting gauntlets: not a separate weapon, they strengthen your Unarmed Strike and leave your hands free. As the stage rises, their magic bonus and elemental stone socket grow. Stage 7/7.",
+   "gucler": {
+    "Silahsız vuruş": {
+     "ad": "Unarmed Strike",
+     "metin": "Your Unarmed Strikes gain a +3 bonus to attack and damage rolls and count as magical. This bonus doesn't stack with another item's bonus to Unarmed Strikes: the higher one applies. The die of your strike doesn't change. It works with the Attack action, Bonus Action strikes, Flurry of Blows, and Opportunity Attacks; it doesn't work while you are in another form through Wild Shape or Polymorph."
+    },
+    "Boş el": {
+     "ad": "Free Hands",
+     "metin": "A pair of gauntlets is a single item and doesn't fill your hands: you can still grapple, perform Somatic components, and use features that need a free hand, no armor, or no shield."
+    },
+    "Element yuvası": {
+     "ad": "Element socket",
+     "metin": "Outside battle, an elemental stone can be set or removed: level 1, level 2, or level 3 (boss stone). The stone adds damage of its own type to every hit with your Unarmed Strike: level 1 +1d8, level 2 +2d6, level 3 +2d8; the dice are doubled on a Critical Hit. The defensive effect the stone has in armor doesn't work here."
+    },
+    "Sınıf şartı": {
+     "ad": "Class requirement",
+     "metin": "Only a Monk or Warlock (Glargin) can use it (for a multiclass character, one of these classes is enough). It doesn't take an attunement slot. If the requirement isn't met, none of the item's effects apply."
     }
    }
   }

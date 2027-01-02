@@ -30,6 +30,7 @@ function deger(it: Item, taban: string | null): string {
   if (tur === 'kalkan') return `AC +${kalkanAc(it)}`;
   if (tur === 'kol') return t().equip.kol(it.effects.acBonus ?? 0);
   if (tur === 'odak') return t().equip.odak(it.bonus?.spellAttack ?? 0);
+  if (tur === 'eldiven') return t().equip.eldiven(it.bonus?.unarmed ?? 0);
   if (tur === 'zirh') { const a = taban ? zirhKarti(it, taban) : null; return a ? `${ad} · ${armorSummary(a)}` : ''; }
   const k = taban ? silahKarti(it, taban) : null;
   return k ? `${ad} · ${silahKartMetni(k)}` : it.bonus?.weapon ? `+${it.bonus.weapon}` : '';

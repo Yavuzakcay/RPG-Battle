@@ -3558,6 +3558,43 @@
    ]
   },
   {
+   "dosya": "eldiven-ailesi.jpg",
+   "kolon": 4,
+   "satir": 2,
+   "yerlesim": "bilesen",
+   "not": "Silahsız vuruş ailesi (ELDIVEN-AILESI): yeşil zemin, 4 + 3 dizilim; hücre bağlı bileşenden, okuma sırası L1–L7.",
+   "ogeler": [
+    {
+     "id": "starhunger-gauntlet-l1",
+     "ad": "Frayed Handwraps"
+    },
+    {
+     "id": "starhunger-gauntlet-l2",
+     "ad": "Buckled Leather Gauntlet"
+    },
+    {
+     "id": "starhunger-gauntlet-l3",
+     "ad": "Riveted Gauntlet"
+    },
+    {
+     "id": "starhunger-gauntlet-l4",
+     "ad": "Steel-Knuckle Gauntlet"
+    },
+    {
+     "id": "starhunger-gauntlet-l5",
+     "ad": "Night Sky Gauntlet"
+    },
+    {
+     "id": "starhunger-gauntlet-l6",
+     "ad": "Emberstone Gauntlet"
+    },
+    {
+     "id": "starhunger-gauntlet-l7",
+     "ad": "Starhunger Gauntlet"
+    }
+   ]
+  },
+  {
    "dosya": "katalog-duzeltme-01.jpg",
    "kolon": 4,
    "satir": 4,
