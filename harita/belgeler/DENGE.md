@@ -18,6 +18,8 @@ Silahsız vuruşla bir tur (Attack + bonus vuruş; Flurry satırında 1 Focus), 
 | Glargin | 11 | 17 | 28,8 | 37,2 (5) | 56,5 |
 | Glargin | 17 | 19 | 35,1 | 44,4 (6) | 64,1 |
 
+Flurry + Sv.3 taş hasarı yaklaşık ikiye katlıyor (Sv. 11: 41 → 87); Akın dengesinde bakılacak.
+
 ## EMMARE-KAMILE: iki CR 40 varlık (kural sürümü 233, 2027-01-01, 20 tohum)
 
 `npx vite-node src/sim/nefsOlcum.ts -- <kimlik> 1 20`; `boss-hedef` partisi, 20. seviye, 4 kişi, büyülü eşya yok, yapay zekâ iki tarafta, `buyuk-magara`. Denge ayarı yapılmadı.
